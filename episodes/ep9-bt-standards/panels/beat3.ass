@@ -2,19 +2,38 @@
 ScriptType: v4.00+
 PlayResX: 720
 PlayResY: 1280
+WrapStyle: 2
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,DejaVu Sans,34,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,-1,0,1,2,0,2,30,30,36,1
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:06.98,Cap,,0,0,0,,But a standard is more than its triangle: it is a whole package.
-Dialogue: 0,0:00:06.98,0:00:13.41,Cap,,0,0,0,,It pins down the primaries and the white point, and also the
-Dialogue: 0,0:00:13.41,0:00:18.78,Cap,,0,0,0,,resolution, the frame rates, the scanning, the bit depth, and
-Dialogue: 0,0:00:18.78,0:00:23.61,Cap,,0,0,0,,how colors become numbers. Rec.601, from 1982, turned analog
-Dialogue: 0,0:00:23.61,0:00:28.97,Cap,,0,0,0,,television into digital video: 720 across, 486 or 576 lines,
-Dialogue: 0,0:00:28.97,0:00:35.41,Cap,,0,0,0,,interlaced, 25 or just under 30 frames a second. Rec.709, in the
-Dialogue: 0,0:00:35.41,0:00:40.78,Cap,,0,0,0,,1990s, rebuilt it for high definition: 1920 by 1080, 16:9,
-Dialogue: 0,0:00:40.78,0:00:46.14,Cap,,0,0,0,,progressive, frame rates from 24 to 60. Its triangle grows
-Dialogue: 0,0:00:46.14,0:00:52.58,Cap,,0,0,0,,slightly, on the same D65. And the twist: sRGB uses exactly the
-Dialogue: 0,0:00:52.58,0:00:59.02,Cap,,0,0,0,,same primaries and white point, so HD colors are also the web's
-Dialogue: 0,0:00:59.02,0:00:59.56,Cap,,0,0,0,,colors.
+Dialogue: 0,0:00:00.00,0:00:05.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 59 858 l 661 858 b 669 858 675 864 675 872 l 675 961 b 675 969 669 975 661 975 l 59 975 b 51 975 45 969 45 961 l 45 872 b 45 864 51 858 59 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:05.24,Cap,,0,0,0,,But a standard is more than its\Ntriangle: it is a whole package.
+Dialogue: 0,0:00:05.24,0:00:08.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 61 858 l 659 858 b 667 858 673 864 673 872 l 673 961 b 673 969 667 975 659 975 l 61 975 b 53 975 47 969 47 961 l 47 872 b 47 864 53 858 61 858{\p0}
+Dialogue: 1,0:00:05.24,0:00:08.11,Cap,,0,0,0,,It pins down the primaries and\Nthe white point,
+Dialogue: 0,0:00:08.11,0:00:12.30,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 858 l 691 858 b 699 858 705 864 705 872 l 705 961 b 705 969 699 975 691 975 l 29 975 b 21 975 15 969 15 961 l 15 872 b 15 864 21 858 29 858{\p0}
+Dialogue: 1,0:00:08.11,0:00:12.30,Cap,,0,0,0,,and also the resolution, the frame\Nrates, the scanning,
+Dialogue: 0,0:00:12.30,0:00:16.13,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 71 858 l 649 858 b 656 858 663 864 663 872 l 663 961 b 663 969 656 975 649 975 l 71 975 b 64 975 57 969 57 961 l 57 872 b 57 864 64 858 71 858{\p0}
+Dialogue: 1,0:00:12.30,0:00:16.13,Cap,,0,0,0,,the bit depth, and how colors\Nbecome numbers.
+Dialogue: 0,0:00:16.13,0:00:18.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 161 910 l 559 910 b 567 910 573 916 573 924 l 573 961 b 573 969 567 975 559 975 l 161 975 b 153 975 147 969 147 961 l 147 924 b 147 916 153 910 161 910{\p0}
+Dialogue: 1,0:00:16.13,0:00:18.24,Cap,,0,0,0,,Rec.601, from 1982,
+Dialogue: 0,0:00:18.24,0:00:24.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 78 858 l 642 858 b 649 858 656 864 656 872 l 656 961 b 656 969 649 975 642 975 l 78 975 b 71 975 64 969 64 961 l 64 872 b 64 864 71 858 78 858{\p0}
+Dialogue: 1,0:00:18.24,0:00:24.26,Cap,,0,0,0,,turned analog television into\Ndigital video: 720 across,
+Dialogue: 0,0:00:24.26,0:00:28.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 81 910 l 639 910 b 646 910 653 916 653 924 l 653 961 b 653 969 646 975 639 975 l 81 975 b 74 975 67 969 67 961 l 67 924 b 67 916 74 910 81 910{\p0}
+Dialogue: 1,0:00:24.26,0:00:28.48,Cap,,0,0,0,,486 or 576 lines, interlaced,
+Dialogue: 0,0:00:28.48,0:00:32.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 79 858 l 641 858 b 649 858 655 864 655 872 l 655 961 b 655 969 649 975 641 975 l 79 975 b 71 975 65 969 65 961 l 65 872 b 65 864 71 858 79 858{\p0}
+Dialogue: 1,0:00:28.48,0:00:32.04,Cap,,0,0,0,,25 or just under 30 frames a\Nsecond.
+Dialogue: 0,0:00:32.04,0:00:39.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 693 858 699 864 699 872 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 872 b 21 864 27 858 35 858{\p0}
+Dialogue: 1,0:00:32.04,0:00:39.72,Cap,,0,0,0,,Rec.709, in the 1990s, rebuilt it\Nfor high definition: 1920 by 1080,
+Dialogue: 0,0:00:39.72,0:00:45.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 65 858 l 655 858 b 663 858 669 864 669 872 l 669 961 b 669 969 663 975 655 975 l 65 975 b 57 975 51 969 51 961 l 51 872 b 51 864 57 858 65 858{\p0}
+Dialogue: 1,0:00:39.72,0:00:45.50,Cap,,0,0,0,,16:9, progressive, frame rates\Nfrom 24 to 60.
+Dialogue: 0,0:00:45.50,0:00:50.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 858 l 682 858 b 689 858 696 864 696 872 l 696 961 b 696 969 689 975 682 975 l 38 975 b 31 975 24 969 24 961 l 24 872 b 24 864 31 858 38 858{\p0}
+Dialogue: 1,0:00:45.50,0:00:50.09,Cap,,0,0,0,,Its triangle grows slightly, on the\Nsame D65.
+Dialogue: 0,0:00:50.09,0:00:51.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 218 910 l 502 910 b 510 910 516 916 516 924 l 516 961 b 516 969 510 975 502 975 l 218 975 b 210 975 204 969 204 961 l 204 924 b 204 916 210 910 218 910{\p0}
+Dialogue: 1,0:00:50.09,0:00:51.59,Cap,,0,0,0,,And the twist:
+Dialogue: 0,0:00:51.59,0:00:56.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 80 858 l 640 858 b 648 858 654 864 654 872 l 654 961 b 654 969 648 975 640 975 l 80 975 b 72 975 66 969 66 961 l 66 872 b 66 864 72 858 80 858{\p0}
+Dialogue: 1,0:00:51.59,0:00:56.20,Cap,,0,0,0,,sRGB uses exactly the same\Nprimaries and white point,
+Dialogue: 0,0:00:56.20,0:00:58.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 858 l 671 858 b 678 858 685 864 685 872 l 685 961 b 685 969 678 975 671 975 l 49 975 b 42 975 35 969 35 961 l 35 872 b 35 864 42 858 49 858{\p0}
+Dialogue: 1,0:00:56.20,0:00:58.98,Cap,,0,0,0,,so HD colors are also the web's\Ncolors.

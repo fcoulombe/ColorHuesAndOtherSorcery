@@ -89,6 +89,7 @@ book is parked).
 24. **Screens Technology** (Displays tab) — TEXT — **was 12**
     LCD/LED-LCD · Mini-LED · QLED · OLED · MicroLED · Plasma (historic) · IPS/VA (bare headings, no text)
 25. **How does paint work?** (Paint tab) — TEXT, source-quality problem
+26. **H.273 / CICP** (Color Fundamental) — PLANNED (added Dec 3, 2026): the former Episode 9 beat 6, moved out of Ep9 to shorten it; working slug ep26-h273-cicp; source material held in episodes/ep9-bt-standards/held-beat6-h273.md; title to follow the "What is ...?" convention; not yet produced, no folder yet
     No paint-specific research in the tab; the paint-relevant material is the subtractive cluster: Subtractive Color (dyes/pigments/painting, Kubelka–Munk) · CMYK · Cyan · Magenta · Yellow · Black. The rest of the tab duplicates the general survey from Episodes 1–24.
 
 Open structural notes (author's call, not yet raised as tasks):

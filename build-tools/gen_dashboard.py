@@ -40,6 +40,7 @@ TITLES = {
     "ep23-projectors": "Projectors",
     "ep24-screens": "Screens",
     "ep25-paint": "Paint",
+    "ep26-h273-cicp": "H.273 / CICP",
 }
 
 # Canonical series order + public episode numbers (owner reorder,
@@ -58,6 +59,8 @@ TITLES = {
 # pass renamed the folders to this FINAL 25-episode order, so slug
 # prefixes and public numbers agree again. Episodes 14-19 have no
 # folders yet; they are listed so their numbers are reserved.
+# Ep26 (ep26-h273-cicp, H.273 / CICP) was added later on Dec 3, 2026:
+# Ep9's former beat 6, moved out to shorten Ep9; planned, no folder.
 ORDER = [
     "ep1-intro", "ep2-whats-a-color-model", "ep3-hsv",
     "ep4-lms-pantone-xyz", "ep5-color-space", "ep6-dynamic-range",
@@ -67,7 +70,7 @@ ORDER = [
     "ep17-dolby-vision", "ep18-rgbm", "ep19-bc6h",
     "ep20-light-perception", "ep21-optics-lenses",
     "ep22-display-fundamentals", "ep23-projectors", "ep24-screens",
-    "ep25-paint",
+    "ep25-paint", "ep26-h273-cicp",
 ]
 EPNUM = {slug: i + 1 for i, slug in enumerate(ORDER)}
 

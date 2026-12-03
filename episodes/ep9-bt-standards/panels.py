@@ -6,6 +6,7 @@ spellings), DISPLAY is the caption text. write_ass(idx, dur) is called by
 build.py with the real segment duration. Panel PNGs are no longer used by
 the current portrait pattern (full-frame visual + burned captions).
 """
+import json
 import os
 import re
 from PIL import Image, ImageDraw, ImageFont
@@ -24,15 +25,13 @@ TITLES = [
     "Rec.601 and Rec.709",
     "Rec.2020 and Rec.2100",
     "BT.1886 — the SDR display curve",
-    "H.273 / CICP — code points",
 ]
 NARR = [
-    "These standards have an author, and it helps to meet it first. The I T U is the International Telecommunication Union, the United Nations agency for communication technology. Its radiocommunication sector, the I T U R, publishes Recommendations: formal documents, each with a series and a number, defining how broadcasting is supposed to work. The B T series is the television series. Rec. seven oh nine, Recommendation B T seven oh nine, is the document that fixed the colors of H D T V. Rec. twenty twenty is its successor for ultra high definition, with a far wider gamut. So a B T number is not a color space by itself: it is the address of the document that defines one. And these documents are not loose suggestions: they pin down the numbers everyone must agree on, so a program made anywhere plays correctly everywhere.",
+    "You've probably heard these names: Rec. seven oh nine, Rec. twenty twenty, S T twenty eighty-four. But what are they? Documents — and the two recommendations share an author, the I T U: the International Telecommunication Union, the United Nations agency for communication technology. Its radiocommunication sector, the I T U R, publishes Recommendations: formal documents, each with a series and a number, defining how broadcasting is supposed to work. The B T series is the television series. Rec. seven oh nine, Recommendation B T seven oh nine, is the document that fixed the colors of H D T V. Rec. twenty twenty is its successor for ultra high definition, with a far wider gamut. So a B T number is not a color space by itself: it is the address of the document that defines one. And these documents are not loose suggestions: they pin down the numbers everyone must agree on, so a program made anywhere plays correctly everywhere.",
     "Every standard here can be drawn as one picture. Take the map of all visible colors: the chromaticity diagram. A standard picks three primaries, a red, a green, and a blue, and joins them into a triangle. That triangle is the gamut: every color the system can reproduce lives inside it. And one thing never changes: the white point, D sixty-five, the daylight white sitting in the middle. Standards differ because their triangles differ.",
     "But a standard is more than its triangle: it is a whole package. It pins down the primaries and the white point, and also the resolution, the frame rates, the scanning, the bit depth, and how colors become numbers. Rec. six oh one, from nineteen eighty-two, turned analog television into digital video: seven twenty across, four eighty-six or five seventy-six lines, interlaced, twenty-five or just under thirty frames a second. Rec. seven oh nine, in the nineteen nineties, rebuilt it for high definition: nineteen twenty by ten eighty, sixteen by nine, progressive, frame rates from twenty-four to sixty. Its triangle grows slightly, on the same D sixty-five. And the twist: s R G B uses exactly the same primaries and white point, so H D colors are also the web's colors.",
     "Rec. twenty twenty, from twenty twelve, takes the package to ultra high definition: four K and eight K pictures, progressive only, ten or twelve bits deep, frame rates up to one hundred and twenty. And the triangle leaps: all three primaries sit on the edge of the visible map itself, single wavelengths of pure color. Rec. twenty-one hundred, from twenty sixteen, keeps that wide gamut and that frame-rate range, and changes the one thing left: how brightness is encoded. Out goes the old gamma curve; in come P Q and H L G, two transfer functions built for high dynamic range. That is H D R television, and the pattern is the point: every generation keeps the shape of the package, and widens every number in it.",
     "One piece Rec. seven oh nine left open: what the display itself does with the signal. B T eighteen eighty-six, from twenty eleven, filled that gap: it is the reference display curve for standard dynamic range. Roughly a gamma of two point four, with a small offset at black: the response of the old C R T studio monitors, written down so every screen aims at the same target. It says nothing about color at all: purely how brightness in becomes brightness out.",
-    "The last document is not a way to make pictures at all: it is the dictionary for labelling them. H dot two seven three, known as C I C P, gives every color choice a number: which primaries, which transfer, which matrix. Those three numbers ride inside the stream and the file, in H dot two six four, H dot two six five, and the codecs that followed. So a player knows whether the numbers mean six oh one, seven oh nine, or twenty twenty, and shows the picture as it was meant to look.",
 ]
 DISPLAY = [
     t.replace("B T six oh one", "BT.601").replace("Rec. six oh one", "Rec.601")
@@ -43,6 +42,7 @@ DISPLAY = [
      .replace("Y C B C R", "YCbCr").replace("four two two", "4:2:2")
      .replace("D V D", "DVD").replace("nineteen eighty-two", "1982")
      .replace("BT seven oh nine", "BT.709")
+     .replace("S T twenty eighty-four", "ST 2084")
      .replace("Rec. seven oh nine", "Rec.709").replace("seven oh nine", "709")
      .replace("One thousand eighty", "1080").replace("nineteen twenty", "1920")
      .replace("sixteen by nine", "16:9").replace("s R G B", "sRGB")
@@ -71,7 +71,7 @@ DISPLAY = [t.replace("Seven oh nine", "709").replace("HD R", "HDR")
             for t in DISPLAY]
 
 # minimal legacy panel stills (unused by current build)
-for i in range(6):
+for i in range(len(TITLES)):
     im = Image.new("RGB", (W, H), BG); dr = ImageDraw.Draw(im)
     dr.text((36, 34), "COLOR, HUES, AND OTHER SORCERY", font=F(FB, 25), fill=ACC_TXT)
     dr.text((36, 72), "Episode 14 · BT Standards", font=F(FR, 24), fill=MUT)
@@ -272,18 +272,78 @@ def _rrect_path(x0, y0, x1, y1, r):
 
 
 
+_TIMINGS = None
+
+
+def _timings():
+    global _TIMINGS
+    if _TIMINGS is None:
+        p = os.path.join(HERE, "timings.json")
+        _TIMINGS = json.load(open(p)) if os.path.exists(p) else False
+    return _TIMINGS or None
+
+
+def sentence_windows(idx, speech_dur):
+    """Per-sentence (start, end, word_starts|None) for beat idx (0-based),
+    segment-relative seconds. ASR-anchored when timings.json exists
+    (make_timings.py — Dec 3, 2026 port of the Ep7/Ep8 fix: the old
+    word-share timing drifted up to 5.6 s against measured onsets on
+    this episode); otherwise word share over the speech duration.
+    This episode has no TAIL_PAD: the segment IS the fitted take, so
+    `speech_dur` is the full segment duration."""
+    t = _timings()
+    if t:
+        return [(s["start"], s["end"], s["word_starts"])
+                for s in t["beats"][idx]["sentences"]]
+    sents = split_sentences(DISPLAY[idx])
+    tot = sum(len(s.split()) for s in sents)
+    out, t0 = [], 0.0
+    for s in sents:
+        d = speech_dur * len(s.split()) / tot
+        out.append((t0, t0 + d, None))
+        t0 += d
+    return out
+
+
+def chunk_bounds(chunks, win):
+    """(start, end) per cue chunk of ONE sentence, given its window
+    (w0, w1, word_starts|None) from sentence_windows(). With ASR word
+    anchors, each chunk starts at its first word's measured onset;
+    otherwise the sentence window is shared out by word count."""
+    w0, w1, starts = win
+    bounds, t = [], w0
+    if starts:
+        idx = 0
+        for c in chunks:
+            bounds.append((starts[idx], 0.0))
+            idx += len(c.split())
+        bounds = [(b[0], bounds[k + 1][0] if k + 1 < len(bounds) else w1)
+                  for k, b in enumerate(bounds)]
+        return bounds
+    tot = sum(len(c.split()) for c in chunks)
+    for c in chunks:
+        d = (w1 - w0) * len(c.split()) / tot
+        bounds.append((t, t + d))
+        t += d
+    return bounds
+
+
 def write_ass(idx, dur):
     """Caption file for beat idx (0-based) timed to the real segment
-    length. Cues are sentence/clause chunks (cue_chunks); each cue is
-    preceded by its rounded backing-box drawing, sized from the PIL-
-    measured display lines the cue text carries as \\N breaks."""
-    chunks = []
-    for s in split_sentences(DISPLAY[idx]):
-        chunks.extend(cue_chunks(s, "en", measure=lambda t: len(cap_lines(t))))
-    total = sum(len(c.split()) for c in chunks)
-    lines, t = [], 0.0
-    for c in chunks:
-        d = dur * len(c.split()) / total
+    length. Cues are sentence/clause chunks (cue_chunks) timed by
+    sentence_windows()/chunk_bounds() — ASR-anchored when timings.json
+    exists; each cue is preceded by its rounded backing-box drawing,
+    sized from the PIL-measured display lines the cue text carries as
+    \\N breaks."""
+    wins = sentence_windows(idx, dur)
+    timed = []
+    for si, s in enumerate(split_sentences(DISPLAY[idx])):
+        chunks = cue_chunks(s, "en", measure=lambda t: len(cap_lines(t)))
+        for (t0, t1), c in zip(chunk_bounds(chunks, wins[si]), chunks):
+            timed.append((t0, t1, c))
+    lines = []
+    for t, t_end, c in timed:
+        d = t_end - t
         disp = cap_lines(c)
         tw = max(_cap_draw.textlength(ln, font=_capf()) for ln in disp)
         bw = tw + 2 * BOX_PAD_X

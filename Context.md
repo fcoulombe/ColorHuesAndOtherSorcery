@@ -376,7 +376,7 @@ Folders under `episodes/`, map in `series-episode-map.md`:
 | 6 | ep6-dynamic-range | What is dynamic range? |
 | 7 | ep7-sdr | What is SDR? |
 | 8 | ep8-srgb-texture | What is an sRGB texture? |
-| 9 | ep9-bt-standards | What is ITU Recommendations BT Standards? (Rec.601/709/2020/2100…) |
+| 9 | ep9-bt-standards | What is ITU Recommendations BT Standards? (Rec.601/709/2020/2100…) (Dec 3, 2026: beat 1 re-opened naming Rec.709/Rec.2020/ST 2084 up front + re-recorded, subtitles ported to ASR timing, beat 6 moved out to Ep26 — now 5 beats, 250.9 s plain) |
 | 10 | ep10-ycbcr | What is Y'CbCr / YUV? |
 | 11 | ep11-ycbcr-texture | What is a YCbCr texture? (PRODUCED Dec 3, 2026) |
 | 12 | ep12-dci-p3 | What is DCI-P3? |
@@ -393,6 +393,7 @@ Folders under `episodes/`, map in `series-episode-map.md`:
 | 23 | ep23-projectors | Projectors Technology |
 | 24 | ep24-screens | Screens Technology |
 | 25 | ep25-paint | How does paint work? |
+| 26 | ep26-h273-cicp | H.273 / CICP (PLANNED Dec 3, 2026 — Ep9's former beat 6, not yet produced, no folder yet) |
 
 Series reorder (owner, Nov 28, 2026): the old episodes 13–16 (SDR,
 Y'CbCr, DCI-P3, HDR) moved up to positions 7–10, and the old 7–12

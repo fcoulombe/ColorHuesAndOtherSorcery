@@ -2,9 +2,15 @@
 """Sentence-level subtitles for Episode 9 — BT Standards, 7 languages.
 English from panels.DISPLAY; translations sentence-aligned 1:1, glossary
 terms (color space / espace de couleur etc.) per files/i18n/glossary.md.
-Timing: word-share within each beat (char count for zh), offsets from
-final segment durations, plain-episode timing. Outputs script.<lang>.md
-and subtitles/ep9-bt-standards.<lang>.srt (7 languages)."""
+Timing (Dec 3, 2026 — replaces word share, which drifted up to 5.6 s
+against ASR-measured onsets on this episode): sentence windows come
+from panels.sentence_windows() — ASR-anchored onsets from timings.json
+(make_timings.py) when it exists, else word share over the beat's
+segment duration. English chunks start at their first word's measured
+onset; other languages share their sentence's window by word count
+(character count for zh), since the audio is the English take in every
+track. Beat offsets are cumulative segment durations. Outputs
+script.<lang>.md and subtitles/ep9-bt-standards.<lang>.srt (7 languages)."""
 import json, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import panels  # noqa: E402
@@ -13,8 +19,9 @@ ATEMPO = 0.92
 EN = [panels.split_sentences(t) for t in panels.DISPLAY]
 
 FR = [
- ["Ces normes ont un auteur, et il vaut la peine de le rencontrer d'abord.",
-  "L'ITU est l'Union internationale des télécommunications, l'agence des Nations Unies pour les technologies de la communication.",
+ ["Vous avez probablement déjà entendu ces noms : Rec.709, Rec.2020, ST 2084.",
+  "Mais qu'est-ce que c'est ?",
+  "Des documents — et les deux recommandations partagent un auteur, l'ITU : l'Union internationale des télécommunications, l'agence des Nations Unies pour les technologies de la communication.",
   "Son secteur des radiocommunications, l'ITU-R, publie les Recommandations : des documents formels, chacun avec une série et un numéro, qui définissent comment la diffusion est censée fonctionner.",
   "La série BT est la série de la télévision.",
   "Rec.709, la Recommandation BT.709, est le document qui a fixé les couleurs de la HDTV.",
@@ -42,14 +49,11 @@ FR = [
   "BT.1886, en 2011, a comblé ce vide : c'est la courbe d'affichage de référence pour la plage dynamique standard.",
   "En gros, un gamma de 2,4, avec un petit décalage au niveau du noir : la réponse des anciens moniteurs studio à tube cathodique, écrite noir sur blanc pour que chaque écran vise la même cible.",
   "Elle ne dit rien de la couleur : purement comment la luminosité qui entre devient la luminosité qui sort."],
- ["Le dernier document n'est pas une façon de fabriquer des images : c'est le dictionnaire pour les étiqueter.",
-  "H.273, connu sous le nom de CICP, donne un numéro à chaque choix de couleur : quelles primaires, quel transfert, quelle matrice.",
-  "Ces trois numéros voyagent dans le flux et dans le fichier, en H.264, en H.265, et dans les codecs qui ont suivi.",
-  "Alors un lecteur sait si les numéros veulent dire 601, 709 ou 2020, et montre l'image comme elle devait être vue."],
 ]
 ES = [
- ["Estos estándares tienen un autor, y conviene conocerlo primero.",
-  "La ITU es la Unión Internacional de Telecomunicaciones, la agencia de las Naciones Unidas para la tecnología de la comunicación.",
+ ["Probablemente ya has oído estos nombres: Rec.709, Rec.2020, ST 2084.",
+  "¿Pero qué son?",
+  "Documentos — y las dos recomendaciones comparten un autor, la ITU: la Unión Internacional de Telecomunicaciones, la agencia de las Naciones Unidas para la tecnología de la comunicación.",
   "Su sector de radiocomunicaciones, el ITU-R, publica las Recomendaciones: documentos formales, cada uno con una serie y un número, que definen cómo se supone que debe funcionar la radiodifusión.",
   "La serie BT es la serie de la televisión.",
   "Rec.709, la Recomendación BT.709, es el documento que fijó los colores de la HDTV.",
@@ -77,14 +81,11 @@ ES = [
   "BT.1886, de 2011, llenó ese hueco: es la curva de pantalla de referencia para el rango dinámico estándar.",
   "Aproximadamente un gamma de 2,4, con un pequeño desplazamiento en el negro: la respuesta de los viejos monitores de estudio CRT, escrita para que cada pantalla apunte al mismo objetivo.",
   "No dice nada sobre el color: puramente cómo el brillo que entra se convierte en el brillo que sale."],
- ["El último documento no es una forma de hacer imágenes: es el diccionario para etiquetarlas.",
-  "H.273, conocido como CICP, da un número a cada elección de color: qué primarios, qué transferencia, qué matriz.",
-  "Esos tres números viajan dentro del flujo y del archivo, en H.264, en H.265 y en los códecs que siguieron.",
-  "Así, un reproductor sabe si los números significan 601, 709 o 2020, y muestra la imagen como debía verse."],
 ]
 IT = [
- ["Questi standard hanno un autore, e vale la pena conoscerlo per primo.",
-  "L'ITU è l'Unione Internazionale delle Telecomunicazioni, l'agenzia delle Nazioni Unite per le tecnologie della comunicazione.",
+ ["Probabilmente avete già sentito questi nomi: Rec.709, Rec.2020, ST 2084.",
+  "Ma cosa sono?",
+  "Documenti — e le due raccomandazioni condividono un autore, l'ITU: l'Unione Internazionale delle Telecomunicazioni, l'agenzia delle Nazioni Unite per le tecnologie della comunicazione.",
   "Il suo settore delle radiocomunicazioni, l'ITU-R, pubblica le Raccomandazioni: documenti formali, ciascuno con una serie e un numero, che definiscono come la radiodiffusione dovrebbe funzionare.",
   "La serie BT è la serie della televisione.",
   "Rec.709, la Raccomandazione BT.709, è il documento che ha fissato i colori dell'HDTV.",
@@ -112,14 +113,11 @@ IT = [
   "BT.1886, del 2011, ha colmato quel vuoto: è la curva di visualizzazione di riferimento per la gamma dinamica standard.",
   "All'incirca un gamma di 2,4, con un piccolo scostamento sul nero: la risposta dei vecchi monitor da studio CRT, messa per iscritto perché ogni schermo punti allo stesso obiettivo.",
   "Non dice nulla sul colore: puramente come la luminosità in entrata diventa luminosità in uscita."],
- ["L'ultimo documento non è un modo per creare immagini: è il dizionario per etichettarle.",
-  "H.273, noto come CICP, assegna un numero a ogni scelta di colore: quali primari, quale trasferimento, quale matrice.",
-  "Quei tre numeri viaggiano dentro il flusso e il file, in H.264, in H.265 e nei codec che sono seguiti.",
-  "Così un lettore sa se i numeri significano 601, 709 o 2020, e mostra l'immagine come doveva apparire."],
 ]
 PT = [
- ["Estes padrões têm um autor, e vale a pena conhecê-lo primeiro.",
-  "A ITU é a União Internacional de Telecomunicações, a agência das Nações Unidas para a tecnologia da comunicação.",
+ ["Provavelmente já ouviu estes nomes: Rec.709, Rec.2020, ST 2084.",
+  "Mas o que são?",
+  "Documentos — e as duas recomendações partilham um autor, a ITU: a União Internacional de Telecomunicações, a agência das Nações Unidas para a tecnologia da comunicação.",
   "O seu setor de radiocomunicações, o ITU-R, publica as Recomendações: documentos formais, cada um com uma série e um número, que definem como a difusão deve funcionar.",
   "A série BT é a série da televisão.",
   "Rec.709, a Recomendação BT.709, é o documento que fixou as cores da HDTV.",
@@ -147,14 +145,11 @@ PT = [
   "BT.1886, de 2011, preencheu essa lacuna: é a curva de exibição de referência para o alcance dinâmico padrão.",
   "Aproximadamente um gama de 2,4, com um pequeno desvio no preto: a resposta dos antigos monitores de estúdio CRT, escrita para que cada ecrã aponte para o mesmo alvo.",
   "Não diz nada sobre a cor: puramente como o brilho que entra se torna o brilho que sai."],
- ["O último documento não é uma forma de fazer imagens: é o dicionário para as rotular.",
-  "H.273, conhecido como CICP, dá um número a cada escolha de cor: quais primárias, qual transferência, qual matriz.",
-  "Esses três números viajam dentro do fluxo e do ficheiro, em H.264, em H.265 e nos codecs que se seguiram.",
-  "Assim, um reprodutor sabe se os números significam 601, 709 ou 2020, e mostra a imagem como devia parecer."],
 ]
 ZH = [
- ["这些标准有一位作者，先认识它一下很有帮助。",
-  "ITU 是国际电信联盟，是联合国负责通信技术的机构。",
+ ["你大概听说过这些名字：Rec.709、Rec.2020、ST 2084。",
+  "但它们是什么？",
+  "是文件 — 而两份建议书出自同一位作者，ITU：国际电信联盟，是联合国负责通信技术的机构。",
   "它的无线电通信部门 ITU-R 发布建议书：正式文件，每一份都有系列和编号，定义广播应该如何运作。",
   "BT 系列就是电视系列。",
   "Rec.709，即建议书 BT.709，是固定了 HDTV 色彩的文件。",
@@ -182,14 +177,11 @@ ZH = [
   "2011 年的 BT.1886 填补了它：它是标准动态范围的参考显示曲线。",
   "大致是一条 2.4 的伽马曲线，在黑色处带一点小偏移：老式 CRT 演播室监视器的响应，被写下来让每一块屏幕都瞄准同一个目标。",
   "它完全不谈颜色：纯粹是输入的亮度如何变成输出的亮度。"],
- ["最后一份文件根本不是制作画面的方法：它是给画面贴标签的字典。",
-  "H.273，也就是 CICP，给每一种颜色选择一个编号：哪组三原色、哪条传递函数、哪个矩阵。",
-  "这三个数字就搭载在码流和文件里，在 H.264、H.265 以及随后到来的编解码器中。",
-  "这样播放器就知道这些数字指的是 601、709 还是 2020，并按画面本来的样子显示它。"],
 ]
 PA = [
- ["ਇਹਨਾਂ ਮਿਆਰਾਂ ਦਾ ਇੱਕ ਲੇਖਕ ਹੈ, ਅਤੇ ਪਹਿਲਾਂ ਉਸਨੂੰ ਮਿਲਣਾ ਲਾਭਦਾਇਕ ਹੈ।",
-  "ITU ਅੰਤਰਰਾਸ਼ਟਰੀ ਦੂਰਸੰਚਾਰ ਯੂਨੀਅਨ ਹੈ, ਜੋ ਸੰਚਾਰ ਤਕਨਾਲੋਜੀ ਲਈ ਸੰਯੁਕਤ ਰਾਸ਼ਟਰ ਦੀ ਏਜੰਸੀ ਹੈ।",
+ ["ਤੁਸੀਂ ਸ਼ਾਇਦ ਇਹ ਨਾਂ ਸੁਣੇ ਹੋਣਗੇ: Rec.709, Rec.2020, ST 2084।",
+  "ਪਰ ਇਹ ਹਨ ਕੀ?",
+  "ਦਸਤਾਵੇਜ਼ — ਅਤੇ ਦੋਵੇਂ ਸਿਫ਼ਾਰਸ਼ਾਂ ਇੱਕੋ ਲੇਖਕ ਸਾਂਝਾ ਕਰਦੀਆਂ ਹਨ, ITU: ਅੰਤਰਰਾਸ਼ਟਰੀ ਦੂਰਸੰਚਾਰ ਯੂਨੀਅਨ, ਜੋ ਸੰਚਾਰ ਤਕਨਾਲੋਜੀ ਲਈ ਸੰਯੁਕਤ ਰਾਸ਼ਟਰ ਦੀ ਏਜੰਸੀ ਹੈ।",
   "ਇਸਦਾ ਰੇਡੀਓ ਸੰਚਾਰ ਖੇਤਰ, ITU-R, ਸਿਫ਼ਾਰਸ਼ਾਂ ਪ੍ਰਕਾਸ਼ਿਤ ਕਰਦਾ ਹੈ: ਰਸਮੀ ਦਸਤਾਵੇਜ਼, ਹਰ ਇੱਕ ਦੀ ਇੱਕ ਲੜੀ ਅਤੇ ਇੱਕ ਨੰਬਰ ਨਾਲ, ਜੋ ਪਰਿਭਾਸ਼ਿਤ ਕਰਦੇ ਹਨ ਕਿ ਪ੍ਰਸਾਰਣ ਕਿਵੇਂ ਕੰਮ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ।",
   "BT ਲੜੀ ਟੈਲੀਵਿਜ਼ਨ ਦੀ ਲੜੀ ਹੈ।",
   "Rec.709, ਸਿਫ਼ਾਰਸ਼ BT.709, ਉਹ ਦਸਤਾਵੇਜ਼ ਹੈ ਜਿਸਨੇ HDTV ਦੇ ਰੰਗ ਤੈਅ ਕੀਤੇ।",
@@ -217,10 +209,6 @@ PA = [
   "BT.1886, 2011 ਤੋਂ, ਨੇ ਉਹ ਖਾਲੀ ਥਾਂ ਭਰੀ: ਇਹ ਸਟੈਂਡਰਡ ਡਾਇਨਾਮਿਕ ਰੇਂਜ ਲਈ ਹਵਾਲਾ ਡਿਸਪਲੇ ਕਰਵ ਹੈ।",
   "ਲਗਭਗ 2.4 ਦਾ ਗਾਮਾ, ਕਾਲੇ 'ਤੇ ਇੱਕ ਛੋਟੇ ਜਿਹੇ ਔਫਸੈੱਟ ਨਾਲ: ਪੁਰਾਣੇ CRT ਸਟੂਡੀਓ ਮਾਨੀਟਰਾਂ ਦਾ ਜਵਾਬ, ਲਿਖਿਆ ਗਿਆ ਤਾਂ ਜੋ ਹਰ ਸਕ੍ਰੀਨ ਇੱਕੋ ਨਿਸ਼ਾਨੇ 'ਤੇ ਟਿਕੇ।",
   "ਇਹ ਰੰਗ ਬਾਰੇ ਕੁਝ ਨਹੀਂ ਕਹਿੰਦਾ: ਸਿਰਫ਼ ਇਹ ਕਿ ਅੰਦਰ ਆਉਂਦੀ ਚਮਕ ਬਾਹਰ ਜਾਂਦੀ ਚਮਕ ਕਿਵੇਂ ਬਣਦੀ ਹੈ।"],
- ["ਆਖਰੀ ਦਸਤਾਵੇਜ਼ ਤਸਵੀਰਾਂ ਬਣਾਉਣ ਦਾ ਤਰੀਕਾ ਬਿਲਕੁਲ ਨਹੀਂ ਹੈ: ਇਹ ਉਹਨਾਂ 'ਤੇ ਲੇਬਲ ਲਗਾਉਣ ਦਾ ਸ਼ਬਦਕੋਸ਼ ਹੈ।",
-  "H.273, ਜਿਸਨੂੰ CICP ਕਿਹਾ ਜਾਂਦਾ ਹੈ, ਹਰ ਰੰਗ ਚੋਣ ਨੂੰ ਇੱਕ ਨੰਬਰ ਦਿੰਦਾ ਹੈ: ਕਿਹੜੀਆਂ ਪ੍ਰਾਇਮਰੀਆਂ, ਕਿਹੜਾ ਟ੍ਰਾਂਸਫਰ, ਕਿਹੜਾ ਮੈਟ੍ਰਿਕਸ।",
-  "ਉਹ ਤਿੰਨ ਨੰਬਰ ਸਟ੍ਰੀਮ ਅਤੇ ਫਾਈਲ ਦੇ ਅੰਦਰ ਸਫ਼ਰ ਕਰਦੇ ਹਨ, H.264, H.265, ਅਤੇ ਉਸ ਤੋਂ ਬਾਅਦ ਆਏ ਕੋਡੈਕਾਂ ਵਿੱਚ।",
-  "ਇਸ ਲਈ ਇੱਕ ਪਲੇਅਰ ਜਾਣਦਾ ਹੈ ਕਿ ਨੰਬਰਾਂ ਦਾ ਮਤਲਬ 601, 709 ਜਾਂ 2020 ਹੈ, ਅਤੇ ਤਸਵੀਰ ਨੂੰ ਉਸੇ ਤਰ੍ਹਾਂ ਵਿਖਾਉਂਦਾ ਹੈ ਜਿਵੇਂ ਉਹ ਦਿਖਣੀ ਚਾਹੀਦੀ ਸੀ।"],
 ]
 
 LANGS = {"en": EN, "fr": FR, "es": ES, "it": IT, "pt": PT, "zh": ZH, "pa": PA}
@@ -230,7 +218,7 @@ def dur(path):
     return float(json.loads(out.stdout)["format"]["duration"])
 def seg_durs():
     ds = []
-    for b in range(1, 7):
+    for b in range(1, 6):
         seg = os.path.join(HERE, "out", "seg", f"seg{b}.mp4")
         ds.append(dur(seg) if os.path.exists(seg) else dur(os.path.join(HERE, "audio", f"beat{b}.mp3")) / ATEMPO)
     return ds
@@ -238,22 +226,31 @@ def weight(s): return len(s.split()) if " " in s else len(s)
 def srt_time(t):
     ms = int(round(t * 1000)); h, ms = divmod(ms, 3600000); m, ms = divmod(ms, 60000); s, ms = divmod(ms, 1000)
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
-def beat_chunks(beat, lang):
-    """Cues for one beat: every sentence chunked by panels.cue_chunks.
-    English uses the PIL line measure too, so its cues are identical
-    to the burned portrait .ass cues."""
+def sent_chunks(sentence, lang):
+    """Cues for ONE sentence, chunked by panels.cue_chunks. English
+    uses the PIL line measure too, so its cues are identical to the
+    burned portrait .ass cues."""
     measure = (lambda t: len(panels.cap_lines(t))) if lang == "en" else None
-    return [c for s in beat for c in panels.cue_chunks(s, lang, measure)]
+    return panels.cue_chunks(sentence, lang, measure)
 
 
 def write_srt(lang, beats, ds):
     lines, n, offset = [], 0, 0.0
-    for beat, d in zip(beats, ds):
-        chunks = beat_chunks(beat, lang)
-        total = sum(weight(c) for c in chunks); t = offset
-        for s in chunks:
-            sd = d * weight(s) / total; n += 1
-            lines.append(f"{n}\n{srt_time(t)} --> {srt_time(t+sd)}\n{s}\n"); t += sd
+    for bi, (beat, d) in enumerate(zip(beats, ds)):
+        wins = panels.sentence_windows(bi, d)
+        for si, s in enumerate(beat):
+            chunks = sent_chunks(s, lang)
+            if lang == "en":
+                bounds = panels.chunk_bounds(chunks, wins[si])
+            else:
+                w0, w1, _ = wins[si]
+                tot = sum(weight(c) for c in chunks); t = w0; bounds = []
+                for c in chunks:
+                    cd = (w1 - w0) * weight(c) / tot
+                    bounds.append((t, t + cd)); t += cd
+            for (b0, b1), c in zip(bounds, chunks):
+                n += 1
+                lines.append(f"{n}\n{srt_time(offset + b0)} --> {srt_time(offset + b1)}\n{c}\n")
         offset += d
     path = os.path.join(SUBS, f"ep9-bt-standards.{lang}.srt")
     with open(path, "w", encoding="utf-8") as f: f.write("\n".join(lines))
@@ -271,7 +268,7 @@ def main():
     ds = seg_durs(); print("segment durations:", [round(d, 2) for d in ds], "total", round(sum(ds), 2))
     counts = {}
     for lang, beats in LANGS.items():
-        assert len(beats) == 6, lang
+        assert len(beats) == 5, lang
         for b, (tb, eb) in enumerate(zip(beats, EN)):
             assert len(tb) == len(eb), f"{lang} beat {b+1}: {len(tb)} != {len(eb)} sentences (EN {eb})"
         p, n = write_srt(lang, beats, ds); counts[lang] = n; print("srt", p, n, "cues")

@@ -331,3 +331,57 @@ pixels (lowercase caption) will be reused.
 
 ## Nov 28, 2026 — series reorder: this episode is now Episode 12 (was 8)
 Owner reorder (Nov 28, 2026): the old episodes 13–16 (SDR, Y'CbCr, DCI-P3, HDR) moved up to positions 7–10; the old 7–12 shifted to 11–16. Folder slug unchanged — the number is presentation, not identity. Card hue follows the NEW number (golden-angle formula in build-tools/make_intro_cards.py): this episode's rotation is now 72.6°. Intro cards (landscape + portrait) and outro cards (landscape + portrait) regenerated on the VM; verified 10.00 s / 6.000 s where sampled, portrait block ends at y=897, and the centre-tile hue lands on the same value the owner-approved golden-angle demo produced for this rotation. The Google Doc's tag for this episode now reads "Episode 12" (renumbered via a collision-safe placeholder pass, verified by re-reading the Doc: numbers 1–17 each used exactly once, no placeholders left). build_all.py, gen_dashboard.py, series-episode-map.md and Context.md encode the new order. Cards feed only the join — no cache-clear needed for the card change itself.
+
+## Dec 3, 2026 — owner review fixes: new beat-1 opening, ASR subtitle timing, beat 6 moved out to Ep26
+
+Three owner review items applied in one rebuild:
+
+1. **Beat 1 opening rewritten (owner: the episode must START by naming the
+standards the viewer has heard of).** The old opening ("These standards have
+an author, and it helps to meet it first.") is gone. Beat 1 now opens:
+"You've probably heard these names: Rec. seven oh nine, Rec. twenty twenty,
+S T twenty eighty-four. But what are they? Documents — and the two
+recommendations share an author, the I T U: ..." then flows into the
+existing ITU / ITU-R / BT-series substance unchanged. ("The two
+recommendations" because ST 2084 is SMPTE's standard, not an ITU document —
+it is named up front as a familiar name only, never attributed to the ITU.)
+Beat 1 re-recorded with Rueful Umbrella; old take preserved as
+audio-umbrella/beat1-pre-naming-fix.bak.mp3. New take: 67.60 s raw →
+73.48 s fitted (was 65.17 s). Beat 1 is now 161 words / 9 sentences.
+make_beat1_diagram.py phase constants re-anchored to the new take's ASR
+onsets; clips/beat1.mp4 re-rendered (74.00 s).
+
+2. **Subtitle timing ported to the ASR pipeline (owner: subtitles off
+timing).** The episode was on the old word-share timing. Audit before the
+fix (shipped EN SRT sentence onsets vs ASR-measured onsets): worst offset
+−5.56 s (beat 1), with −4.94 s, +4.80 s and +3.26 s elsewhere. New
+make_timings.py (modelled on ep8-srgb-texture's) → timings.json; panels.py
+write_ass and make_subtitles.py now place every cue from measured word
+onsets for all beats and all 7 language tracks. After the rebuild, all 29
+sentence onsets land within 0.01 s of the ASR measurements.
+
+3. **Beat 6 (H.273 / CICP) moved OUT — the episode is now 5 beats, ending
+on BT.1886.** The beat's script text, panels and all six translations are
+preserved in held-beat6-h273.md in this folder; its narration take is kept
+as audio-umbrella/beat6-held-h273.bak.mp3 (clips/beat6.mp4 left in place,
+unreferenced). The material becomes Episode 26 (working slug
+ep26-h273-cicp, end of series; number/slug reserved in build_all.py,
+clean_all.py, make_intro_cards.py, gen_dashboard.py and
+series-episode-map.md — no folder, no production yet).
+
+New durations: segments [73.48, 33.47, 59.57, 50.40, 33.97] = 250.88 s
+plain; finals 267.93 s landscape / 267.97 s portrait with intro+outro
+(was 298.23 / 298.30 s). Verified on the VM: 7 subtitle tracks in every
+final, loudness −15.94 LUFS (landscape) / −15.95 LUFS (portrait), no
+bare-silence pads at the beat joins (longest exact-zero run ≤ 0.048 s),
+portrait frame grabs confirm the new opening caption ("You've probably
+heard these names: Rec.709, Rec.2020, ST 2084.") and the BT.1886 ending.
+chapters.md created (the episode had none): beats at 0:10 / 1:23 / 1:57 /
+2:57 / 3:47.
+
+Pickup note for the local build: this episode's build SKIPS
+duration-matching segments, and every segment's captions changed — clear
+the caches before the next local build_all:
+`rm -rf episodes/ep9-bt-standards/out/seg episodes/ep9-bt-standards/out/pseg`
+(or run clean_all.py for this episode). The Mac copy of the old beat-6
+take was renamed to beat6-held-h273.bak.mp3 to match.

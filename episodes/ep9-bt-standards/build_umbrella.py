@@ -20,7 +20,7 @@ import panels  # noqa: E402
 OUT = os.path.join(HERE, "out"); SEG = os.path.join(OUT, "seg"); PSEG = os.path.join(OUT, "pseg")
 for d in (OUT, SEG, PSEG): os.makedirs(d, exist_ok=True)
 SHARED = os.path.abspath(os.path.join(HERE, "..", "..", "episode"))
-ATEMPO = 0.92; NBEATS = 6; SLUG = "ep9-bt-standards"
+ATEMPO = 0.92; NBEATS = 5; SLUG = "ep9-bt-standards"
 
 def run(cmd): subprocess.run(cmd, check=True, capture_output=True)
 def dur(path):

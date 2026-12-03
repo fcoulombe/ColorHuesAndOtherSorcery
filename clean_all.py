@@ -35,9 +35,9 @@ import sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 EPS = os.path.join(ROOT, "episodes")
 
-# Final 25-episode order (owner, Dec 3, 2026) -- same list as
-# build_all.py. Episodes 14-19 are drafts only (no folders yet);
-# all_slugs() filters by os.path.isdir.
+# Final series order (owner, Dec 3, 2026; Ep26 added the same day) --
+# same list as build_all.py. Episodes 14-19 and 26 are drafts/planned
+# only (no folders yet); all_slugs() filters by os.path.isdir.
 CANONICAL = [
     "ep1-intro", "ep2-whats-a-color-model", "ep3-hsv", "ep4-lms-pantone-xyz",
     "ep5-color-space", "ep6-dynamic-range", "ep7-sdr", "ep8-srgb-texture",
@@ -45,7 +45,7 @@ CANONICAL = [
     "ep13-hdr", "ep14-swapchain-colorspace", "ep15-pq", "ep16-hlog",
     "ep17-dolby-vision", "ep18-rgbm", "ep19-bc6h",
     "ep20-light-perception", "ep21-optics-lenses", "ep22-display-fundamentals",
-    "ep23-projectors", "ep24-screens", "ep25-paint",
+    "ep23-projectors", "ep24-screens", "ep25-paint", "ep26-h273-cicp",
 ]
 
 

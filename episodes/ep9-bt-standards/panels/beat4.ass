@@ -2,18 +2,38 @@
 ScriptType: v4.00+
 PlayResX: 720
 PlayResY: 1280
+WrapStyle: 2
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,DejaVu Sans,34,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,-1,0,1,2,0,2,30,30,36,1
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:04.54,Cap,,0,0,0,,Rec.2020, from 2012, takes the package to ultra high definition:
-Dialogue: 0,0:00:04.54,0:00:09.99,Cap,,0,0,0,,4K and 8K pictures, progressive only, 10 or 12 bits deep, frame
-Dialogue: 0,0:00:09.99,0:00:15.44,Cap,,0,0,0,,rates up to 120. And the triangle leaps: all three primaries sit
-Dialogue: 0,0:00:15.44,0:00:20.43,Cap,,0,0,0,,on the edge of the visible map itself, single wavelengths of
-Dialogue: 0,0:00:20.43,0:00:25.43,Cap,,0,0,0,,pure color. Rec.2100, from 2016, keeps that wide gamut and that
-Dialogue: 0,0:00:25.43,0:00:29.97,Cap,,0,0,0,,frame-rate range, and changes the one thing left: how brightness
-Dialogue: 0,0:00:29.97,0:00:35.87,Cap,,0,0,0,,is encoded. Out goes the old gamma curve; in come PQ and HLG,
-Dialogue: 0,0:00:35.87,0:00:40.86,Cap,,0,0,0,,two transfer functions built for high dynamic range. That is HDR
-Dialogue: 0,0:00:40.86,0:00:45.41,Cap,,0,0,0,,television, and the pattern is the point: every generation keeps
-Dialogue: 0,0:00:45.41,0:00:50.40,Cap,,0,0,0,,the shape of the package, and widens every number in it.
+Dialogue: 0,0:00:00.00,0:00:04.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 45 858 l 675 858 b 682 858 689 864 689 872 l 689 961 b 689 969 682 975 675 975 l 45 975 b 38 975 31 969 31 961 l 31 872 b 31 864 38 858 45 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:04.83,Cap,,0,0,0,,Rec.2020, from 2012, takes the\Npackage to ultra high definition:
+Dialogue: 0,0:00:04.83,0:00:10.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 858 l 678 858 b 686 858 692 864 692 872 l 692 961 b 692 969 686 975 678 975 l 42 975 b 34 975 28 969 28 961 l 28 872 b 28 864 34 858 42 858{\p0}
+Dialogue: 1,0:00:04.83,0:00:10.46,Cap,,0,0,0,,4K and 8K pictures, progressive\Nonly, 10 or 12 bits deep,
+Dialogue: 0,0:00:10.46,0:00:12.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 142 910 l 578 910 b 585 910 592 916 592 924 l 592 961 b 592 969 585 975 578 975 l 142 975 b 135 975 128 969 128 961 l 128 924 b 128 916 135 910 142 910{\p0}
+Dialogue: 1,0:00:10.46,0:00:12.54,Cap,,0,0,0,,frame rates up to 120.
+Dialogue: 0,0:00:12.54,0:00:14.63,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 134 910 l 586 910 b 594 910 600 916 600 924 l 600 961 b 600 969 594 975 586 975 l 134 975 b 126 975 120 969 120 961 l 120 924 b 120 916 126 910 134 910{\p0}
+Dialogue: 1,0:00:12.54,0:00:14.63,Cap,,0,0,0,,And the triangle leaps:
+Dialogue: 0,0:00:14.63,0:00:18.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 697 858 704 864 704 872 l 704 961 b 704 969 697 975 690 975 l 30 975 b 23 975 16 969 16 961 l 16 872 b 16 864 23 858 30 858{\p0}
+Dialogue: 1,0:00:14.63,0:00:18.52,Cap,,0,0,0,,all three primaries sit on the edge\Nof the visible map itself,
+Dialogue: 0,0:00:18.52,0:00:21.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 32 910 l 688 910 b 695 910 702 916 702 924 l 702 961 b 702 969 695 975 688 975 l 32 975 b 25 975 18 969 18 961 l 18 924 b 18 916 25 910 32 910{\p0}
+Dialogue: 1,0:00:18.52,0:00:21.00,Cap,,0,0,0,,single wavelengths of pure color.
+Dialogue: 0,0:00:21.00,0:00:24.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 148 910 l 572 910 b 579 910 586 916 586 924 l 586 961 b 586 969 579 975 572 975 l 148 975 b 141 975 134 969 134 961 l 134 924 b 134 916 141 910 148 910{\p0}
+Dialogue: 1,0:00:21.00,0:00:24.22,Cap,,0,0,0,,Rec.2100, from 2016,
+Dialogue: 0,0:00:24.22,0:00:27.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 858 l 671 858 b 679 858 685 864 685 872 l 685 961 b 685 969 679 975 671 975 l 49 975 b 41 975 35 969 35 961 l 35 872 b 35 864 41 858 49 858{\p0}
+Dialogue: 1,0:00:24.22,0:00:27.67,Cap,,0,0,0,,keeps that wide gamut and that\Nframe-rate range,
+Dialogue: 0,0:00:27.67,0:00:32.47,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 53 858 l 667 858 b 674 858 681 864 681 872 l 681 961 b 681 969 674 975 667 975 l 53 975 b 46 975 39 969 39 961 l 39 872 b 39 864 46 858 53 858{\p0}
+Dialogue: 1,0:00:27.67,0:00:32.47,Cap,,0,0,0,,and changes the one thing left:\Nhow brightness is encoded.
+Dialogue: 0,0:00:32.47,0:00:37.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 50 858 l 670 858 b 678 858 684 864 684 872 l 684 961 b 684 969 678 975 670 975 l 50 975 b 42 975 36 969 36 961 l 36 872 b 36 864 42 858 50 858{\p0}
+Dialogue: 1,0:00:32.47,0:00:37.04,Cap,,0,0,0,,Out goes the old gamma curve;\Nin come PQ and HLG,
+Dialogue: 0,0:00:37.04,0:00:41.12,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 58 858 l 662 858 b 670 858 676 864 676 872 l 676 961 b 676 969 670 975 662 975 l 58 975 b 50 975 44 969 44 961 l 44 872 b 44 864 50 858 58 858{\p0}
+Dialogue: 1,0:00:37.04,0:00:41.12,Cap,,0,0,0,,two transfer functions built for\Nhigh dynamic range.
+Dialogue: 0,0:00:41.12,0:00:44.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 58 858 l 662 858 b 670 858 676 864 676 872 l 676 961 b 676 969 670 975 662 975 l 58 975 b 50 975 44 969 44 961 l 44 872 b 44 864 50 858 58 858{\p0}
+Dialogue: 1,0:00:41.12,0:00:44.65,Cap,,0,0,0,,That is HDR television, and the\Npattern is the point:
+Dialogue: 0,0:00:44.65,0:00:47.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 89 858 l 631 858 b 639 858 645 864 645 872 l 645 961 b 645 969 639 975 631 975 l 89 975 b 81 975 75 969 75 961 l 75 872 b 75 864 81 858 89 858{\p0}
+Dialogue: 1,0:00:44.65,0:00:47.65,Cap,,0,0,0,,every generation keeps the\Nshape of the package,
+Dialogue: 0,0:00:47.65,0:00:49.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 55 910 l 665 910 b 672 910 679 916 679 924 l 679 961 b 679 969 672 975 665 975 l 55 975 b 48 975 41 969 41 961 l 41 924 b 41 916 48 910 55 910{\p0}
+Dialogue: 1,0:00:47.65,0:00:49.98,Cap,,0,0,0,,and widens every number in it.

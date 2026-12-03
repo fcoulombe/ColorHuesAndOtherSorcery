@@ -7,7 +7,10 @@ video and NO Ken Burns: the diagram itself animates. Replaces the old
 narration was expanded to introduce the ITU-R properly, with Rec.709
 and Rec.2020 as the headline examples, before the BT table beats.
 
-Story, timed to the narration's word share:
+Phase timing constants below are anchored to ASR-measured word onsets
+(timings.json, Dec 3, 2026 — the beat-1 rewrite that opens by naming
+Rec.709 / Rec.2020 / ST 2084 re-timed every phase to the new take).
+Story, timed to the narration:
   A. A stack of ITU-R documents slides in ("ITU-R / RECOMMENDATIONS",
      caption: International Telecommunication Union, a UN agency); a
      shelf of Recommendation series chips appears (BS, BT, M, P, S, SM)
@@ -181,13 +184,13 @@ def frame_a(u):
                              fill=(172, 170, 162))
     dr.text((x, 468), "RADIOCOMMUNICATION SECTOR", font=F(FR, 17), fill=(140, 138, 130))
     # right-hand captions
-    a1 = ease((u - 0.08) / 0.08)
+    a1 = ease((u - 0.185) / 0.08)
     if a1 > 0:
         dr.text((620, 196), "International", font=F(FB, 36), fill=blend(BG, FG, a1))
         dr.text((620, 240), "Telecommunication Union", font=F(FB, 36), fill=blend(BG, FG, a1))
         dr.text((620, 292), "The United Nations agency for communication technology",
                 font=F(FR, 22), fill=blend(BG, MUT, a1))
-    a2 = ease((u - 0.235) / 0.08)
+    a2 = ease((u - 0.326) / 0.08)
     if a2 > 0:
         dr.text((620, 356), "ITU-R publishes Recommendations:", font=F(FB, 27),
                 fill=blend(BG, FG, a2))
@@ -195,9 +198,9 @@ def frame_a(u):
                 font=F(FR, 22), fill=blend(BG, MUT, a2))
     # series shelf
     dr.text((90, 548), "RECOMMENDATION SERIES", font=F(FR, 19), fill=MUT)
-    hi = ease((u - 0.385) / 0.045)  # BT highlight as its sentence lands
+    hi = ease((u - 0.469) / 0.045)  # BT highlight as its sentence lands
     for i, (code, sub) in enumerate(SERIES):
-        a = ease((u - (0.22 + i * 0.022)) / 0.05)
+        a = ease((u - (0.311 + i * 0.022)) / 0.05)
         if a <= 0:
             continue
         cx = 90 + i * 168
@@ -241,23 +244,23 @@ def frame_b(u):
     im = PLOT.copy()
     dr = ImageDraw.Draw(im)
     # BT.709 card + triangle
-    a1 = ease((u - 0.455) / 0.045)
+    a1 = ease((u - 0.543) / 0.045)
     doc_card(dr, 60, 105, a1, "BT.709", CYAN, "HDTV", "high-definition television", True)
-    draw_tri(dr, T709, (255, 255, 255), 5, frac=ease((u - 0.49) / 0.085))
-    if u > 0.575:
+    draw_tri(dr, T709, (255, 255, 255), 5, frac=ease((u - 0.578) / 0.052))
+    if u > 0.630:
         text_outlined(dr, (852, 428), "BT.709", F(FB, 24), FG)
         px, py = P(*D65)
         dr.ellipse([px - 8, py - 8, px + 8, py + 8], fill=(255, 255, 255),
                    outline=(0, 0, 0), width=3)
         text_outlined(dr, (px - 54, py - 12), "D65", F(FB, 20), FG)
     # BT.2020 card + triangle
-    a2 = ease((u - 0.595) / 0.045)
+    a2 = ease((u - 0.649) / 0.045)
     doc_card(dr, 60, 315, a2, "BT.2020", ACC, "UHDTV", "ultra high definition · wide gamut", True, ncol=ACC_TXT)
-    draw_tri(dr, T2020, CYAN, 5, frac=ease((u - 0.625) / 0.07))
-    if u > 0.695:
+    draw_tri(dr, T2020, CYAN, 5, frac=ease((u - 0.680) / 0.059))
+    if u > 0.739:
         text_outlined(dr, (742, 128), "BT.2020", F(FB, 24), CYAN)
     # closing caption
-    a3 = ease((u - 0.85) / 0.07)
+    a3 = ease((u - 0.852) / 0.07)
     if a3 > 0:
         cap = "Not loose suggestions — they pin down the numbers everyone must agree on"
         tw = dr.textlength(cap, font=F(FR, 22))
@@ -267,11 +270,11 @@ def frame_b(u):
 
 def frame(t, total):
     u = min(t / total, 1.0)
-    if u < 0.434:
+    if u < 0.522:
         return frame_a(u)
-    if u > 0.478:
+    if u > 0.566:
         return frame_b(u)
-    m = ease((u - 0.434) / 0.044)
+    m = ease((u - 0.522) / 0.044)
     a = frame_a(u).convert("RGB")
     b = frame_b(u).convert("RGB")
     return Image.blend(a, b, m)

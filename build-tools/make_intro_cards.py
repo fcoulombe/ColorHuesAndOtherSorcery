@@ -115,7 +115,7 @@ _EPISODE_ORDER = [
     "ep17-dolby-vision", "ep18-rgbm", "ep19-bc6h",
     "ep20-light-perception", "ep21-optics-lenses",
     "ep22-display-fundamentals", "ep23-projectors", "ep24-screens",
-    "ep25-paint",
+    "ep25-paint", "ep26-h273-cicp",
 ]
 EPISODE_HUES = {
     slug: round((n * 137.508) % 360.0, 1)
