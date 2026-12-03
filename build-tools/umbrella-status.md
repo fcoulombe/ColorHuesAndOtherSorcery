@@ -15,14 +15,14 @@ Pass-1 results below are VM-side history (superseded by local builds).
 | ep4-lms-pantone-xyz | ✓ 6 segs | ✓ 197.85s | ✓ 34 cues ×7 | pass 2 | ✓ plains | ✓ SYNCED (pass-1 set) |
 | ep5-color-space | ✓ 6 segs | ✓ 196.12/196.03s | ✓ 35 cues ×7 | pass 2 | ✓ plains | ✓ SYNCED (pass-1 set) |
 | ep6-dynamic-range | ✓ 6 segs | ✓ 178.95s | ✓ 39 cues ×7 | pass 2 | ✓ plains | ✓ SYNCED (Mac awake) |
-| ep7-light-perception | ✓ 7 segs | ✓ 194.89s | ✓ 38 cues ×7 | pass 2 | ✓ plains | PENDING (Mac asleep again) |
-| ep8-bt-standards | queued | | | | | |
-| ep9-optics-lenses | ✓ 7 segs (VM) | REASSIGNED — user builds locally on Mac (pilot); VM rebuild skipped, nothing synced to Mac out/ | | | | parent verifies |
-| ep10-display-fundamentals | queued | | | | | |
-| ep11-projectors | queued | | | | | |
-| ep12-screens | ✓ 6 segs | INPUT PREP DONE (build_umbrella.py to spec, helpers present, py_compile OK) — sync PENDING, flush running |
-| ep13-sdr | ✓ 4 segs | ✓ 129.65s | ✓ 21 cues ×7 | pass 2 | ✓ plains | ✓ SYNCED (pass-1 set) |
-| ep14-ycbcr | ✓ 6 segs | INPUT PREP DONE — sync PARTIAL (script+beat1/2 landed; beat3–6 pending, flush running) |
-| ep15-dci-p3 | ✓ 3 segs | ✓ 62.45s | ✓ 11 cues ×7 | pass 2 | ✓ plains | ✓ SYNCED (pass-1 set) |
-| ep16-hdr | ✓ 6 segs | INPUT PREP DONE — sync PARTIAL (build_umbrella.py landed; panels.py+audio pending, flush running) |
-| ep17-paint | ✓ 6 segs | INPUT PREP DONE (build_umbrella.py+panels.py to spec) — sync PENDING, flush running |
+| ep13-light-perception | ✓ 7 segs | ✓ 194.89s | ✓ 38 cues ×7 | pass 2 | ✓ plains | PENDING (Mac asleep again) |
+| ep14-bt-standards | queued | | | | | |
+| ep15-optics-lenses | ✓ 7 segs (VM) | REASSIGNED — user builds locally on Mac (pilot); VM rebuild skipped, nothing synced to Mac out/ | | | | parent verifies |
+| ep16-display-fundamentals | queued | | | | | |
+| ep17-projectors | queued | | | | | |
+| ep18-screens | ✓ 6 segs | INPUT PREP DONE (build_umbrella.py to spec, helpers present, py_compile OK) — sync PENDING, flush running |
+| ep7-sdr | ✓ 4 segs | ✓ 129.65s | ✓ 21 cues ×7 | pass 2 | ✓ plains | ✓ SYNCED (pass-1 set) |
+| ep9-ycbcr | ✓ 6 segs | INPUT PREP DONE — sync PARTIAL (script+beat1/2 landed; beat3–6 pending, flush running) |
+| ep11-dci-p3 | ✓ 3 segs | ✓ 62.45s | ✓ 11 cues ×7 | pass 2 | ✓ plains | ✓ SYNCED (pass-1 set) |
+| ep12-hdr | ✓ 6 segs | INPUT PREP DONE — sync PARTIAL (build_umbrella.py landed; panels.py+audio pending, flush running) |
+| ep19-paint | ✓ 6 segs | INPUT PREP DONE (build_umbrella.py+panels.py to spec) — sync PENDING, flush running |

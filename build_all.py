@@ -8,7 +8,7 @@ For each episode folder under episodes/, runs in order:
 
 Usage:
   python3 build_all.py                     # all episodes, in order
-  python3 build_all.py ep9-optics-lenses   # one episode
+  python3 build_all.py ep15-optics-lenses   # one episode
   python3 build_all.py ep3 ep5 ep16        # several, by number or folder name
   python3 build_all.py --from ep7          # from this episode onward
   python3 build_all.py --collect-only      # skip building; just collect finals
@@ -19,12 +19,12 @@ After each episode builds, its publishable cuts — the with-intro-outro
 landscape and portrait videos in its out/ folder — are copied into the
 project-level out/ folder, so all finished episodes end up in one place.
 
-With --marathon, once the build (and collect) finishes, the 18
+With --marathon, once the build (and collect) finishes, the
 with-intro-outro finals in out/ are also concatenated in episode order
 into out/series-marathon-landscape.mp4 and
 out/series-marathon-portrait.mp4 — one file per orientation for a
 full-series review watch. Stream copy only, no re-encode; an
-orientation is skipped with a warning unless all 18 of its finals are
+orientation is skipped with a warning unless all of its finals are
 present, and a marathon failure never fails the build. See
 build_marathon() for the subtitle-track note.
 
@@ -70,14 +70,15 @@ def collect(slug):
 # Canonical series order (owner reorder, Nov 28, 2026: old 13-16 --
 # SDR, Y'CbCr, DCI-P3, HDR -- moved to positions 7-10; old 7-12
 # shifted to 11-16; folder slugs unchanged. Dec 1, 2026: Ep7 split --
-# its beats 5-6 became the new Episode 8, ep18-srgb-hardware, and the
+# its beats 5-6 became the new Episode 8, ep8-srgb-texture, and the
 # old Episodes 8-17 shifted to 9-18; the series is now 18 episodes.)
 CANONICAL = [
     "ep1-intro", "ep2-whats-a-color-model", "ep3-hsv", "ep4-lms-pantone-xyz",
-    "ep5-color-space", "ep6-dynamic-range", "ep13-sdr", "ep18-srgb-hardware",
-    "ep14-ycbcr", "ep15-dci-p3", "ep16-hdr", "ep7-light-perception",
-    "ep8-bt-standards", "ep9-optics-lenses", "ep10-display-fundamentals",
-    "ep11-projectors", "ep12-screens", "ep17-paint",
+    "ep5-color-space", "ep6-dynamic-range", "ep7-sdr", "ep8-srgb-texture",
+    "ep9-ycbcr", "ep10-ycbcr-texture", "ep11-dci-p3", "ep12-hdr",
+    "ep13-light-perception",
+    "ep14-bt-standards", "ep15-optics-lenses", "ep16-display-fundamentals",
+    "ep17-projectors", "ep18-screens", "ep19-paint",
 ]
 
 
@@ -85,7 +86,7 @@ def all_slugs():
     # Canonical episodes only (fix, Nov 27, 2026): build_all used to scan
     # episodes/ for any "ep*" folder, so stray scratch copies
     # (ep1-intro-swap, ep1-intro-frbuild) were picked up as episodes and
-    # failed the run. Only the canonical 18 ever build now.
+    # failed the run. Only the canonical series ever builds now.
     return [s for s in CANONICAL if os.path.isdir(os.path.join(EPS, s))]
 
 
@@ -149,7 +150,7 @@ def _probe(path):
 
 
 def build_marathon(failed=()):
-    """Concatenate the 18 with-intro-outro finals in out/ into one
+    """Concatenate the CANONICAL with-intro-outro finals in out/ into one
     series-length review file per orientation:
         out/series-marathon-landscape.mp4
         out/series-marathon-portrait.mp4
@@ -160,14 +161,14 @@ def build_marathon(failed=()):
     video+audio only — and the concat demuxer silently drops mismatched
     streams instead of failing (verified Nov 28, 2026: concatenating
     Ep1 + Ep3 with a plain -c copy exits 0 but loses the subtitles).
-    So: if all 18 stream signatures are identical, the copy keeps every
+    So: if all stream signatures are identical, the copy keeps every
     stream; otherwise only video+audio are mapped, which is the
     deterministic outcome either way. The marathon is a review cut, not
     a publishable — the portrait finals carry burned captions, and the
     landscape soft subtitles live on the per-episode finals.
 
-    An orientation is skipped with a warning unless all 18 finals are
-    present in out/. The marathon file names are not per-episode
+    An orientation is skipped with a warning unless all CANONICAL finals
+    are present in out/. The marathon file names are not per-episode
     canonical names and live only in the project out/, so collect()
     never picks them up. Failures here never fail the build.
     """
@@ -181,7 +182,7 @@ def build_marathon(failed=()):
                        if not os.path.isfile(f)]
             if missing:
                 print(f"  ! MARATHON {orient}: skipped — {len(missing)} of "
-                      f"18 finals missing from out/ (first: {missing[0]})")
+                      f"{len(files)} finals missing from out/ (first: {missing[0]})")
                 continue
             sigs = set()
             total = 0.0
@@ -222,7 +223,7 @@ def build_marathon(failed=()):
             note = ("all streams copied" if keep_all else
                     "video+audio only — subtitle tracks dropped "
                     "(the finals' stream layouts differ)")
-            print(f"  = MARATHON {orient}: 18 episodes, {total / 60:.1f} min "
+            print(f"  = MARATHON {orient}: {len(files)} episodes, {total / 60:.1f} min "
                   f"-> out/{out_name} ({note})")
             made.append(out_name)
         except Exception as e:  # a marathon failure must not fail the build

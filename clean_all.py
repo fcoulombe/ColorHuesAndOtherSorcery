@@ -6,16 +6,23 @@ Deletes the cached build segments of the chosen episodes:
 
 Episode builds skip cached segments whose duration matches, so any
 change to narration, titles, captions or margins only takes effect
-after the stale segments are removed. This script is exactly those
-deletions — nothing else is touched: finals, panels, subtitles and
-clips all stay.
+after the stale segments are removed. By default this script is exactly
+those deletions — finals stay, so a failed rebuild never costs the last
+good final.
+
+With --out it also deletes everything else in out/ (the finals and the
+concat lists), leaving the chosen episodes' out/ folders empty — and,
+when every episode is selected, the project-level out/ folder too (the
+collected finals and marathons that build_all.py gathers there). A true
+full clean before a from-scratch build.
 
 Usage (same episode selection as build_all.py):
   python3 clean_all.py                     # all episodes
-  python3 clean_all.py ep9-optics-lenses   # one episode
+  python3 clean_all.py ep15-optics-lenses   # one episode
   python3 clean_all.py ep3 ep5 ep16        # several, by number or folder name
   python3 clean_all.py --from ep7          # from this episode onward
   python3 clean_all.py --dry-run ep8       # show what would be deleted
+  python3 clean_all.py --out               # full clean: empty out/ too
 
 Typical rebuild:
   python3 clean_all.py ep3 ep4 ep5
@@ -30,10 +37,11 @@ EPS = os.path.join(ROOT, "episodes")
 
 CANONICAL = [
     "ep1-intro", "ep2-whats-a-color-model", "ep3-hsv", "ep4-lms-pantone-xyz",
-    "ep5-color-space", "ep6-dynamic-range", "ep7-light-perception",
-    "ep8-bt-standards", "ep9-optics-lenses", "ep10-display-fundamentals",
-    "ep11-projectors", "ep12-screens", "ep13-sdr", "ep14-ycbcr",
-    "ep15-dci-p3", "ep16-hdr", "ep17-paint", "ep18-srgb-hardware",
+    "ep5-color-space", "ep6-dynamic-range", "ep13-light-perception",
+    "ep14-bt-standards", "ep15-optics-lenses", "ep16-display-fundamentals",
+    "ep17-projectors", "ep18-screens", "ep7-sdr", "ep9-ycbcr",
+    "ep11-dci-p3", "ep12-hdr", "ep19-paint", "ep8-srgb-texture",
+    "ep10-ycbcr-texture",
 ]
 
 
@@ -52,15 +60,23 @@ def resolve(arg, slugs):
     return None
 
 
-def clean_episode(slug, dry_run):
+def clean_episode(slug, dry_run, deep=False):
     removed = 0
     bytes_freed = 0
+    targets = []
     for sub in ("seg", "pseg"):
-        for f in glob.glob(os.path.join(EPS, slug, "out", sub, "*.mp4")):
-            bytes_freed += os.path.getsize(f)
-            removed += 1
-            if not dry_run:
-                os.remove(f)
+        targets += glob.glob(os.path.join(EPS, slug, "out", sub, "*.mp4"))
+    if deep:
+        out_dir = os.path.join(EPS, slug, "out")
+        if os.path.isdir(out_dir):
+            targets += [os.path.join(out_dir, name)
+                        for name in os.listdir(out_dir)
+                        if os.path.isfile(os.path.join(out_dir, name))]
+    for f in targets:
+        bytes_freed += os.path.getsize(f)
+        removed += 1
+        if not dry_run:
+            os.remove(f)
     return removed, bytes_freed
 
 
@@ -69,6 +85,7 @@ def main(argv):
         print(__doc__)
         return 0
     dry_run = "--dry-run" in argv
+    deep = "--out" in argv
     slugs = all_slugs()
     args = [a for a in argv if not a.startswith("--")]
     if "--from" in argv:
@@ -85,13 +102,28 @@ def main(argv):
             picked.append(s)
         slugs = picked
     verb = "Would delete" if dry_run else "Deleted"
+    kind = "file(s) incl. finals" if deep else "cached segment(s)"
     total_files = 0
     total_bytes = 0
     for slug in slugs:
-        n, b = clean_episode(slug, dry_run)
+        n, b = clean_episode(slug, dry_run, deep)
         total_files += n
         total_bytes += b
-        print(f"  {slug}: {n} cached segment(s), {b / 1e6:.1f} MB")
+        print(f"  {slug}: {n} {kind}, {b / 1e6:.1f} MB")
+    if deep and len(slugs) == len(all_slugs()):
+        root_out = os.path.join(ROOT, "out")
+        n = b = 0
+        if os.path.isdir(root_out):
+            for name in os.listdir(root_out):
+                f = os.path.join(root_out, name)
+                if os.path.isfile(f):
+                    b += os.path.getsize(f)
+                    n += 1
+                    if not dry_run:
+                        os.remove(f)
+        total_files += n
+        total_bytes += b
+        print(f"  (project out/): {n} {kind}, {b / 1e6:.1f} MB")
     print(f"{verb} {total_files} file(s), {total_bytes / 1e6:.1f} MB "
           f"across {len(slugs)} episode(s)")
     return 0

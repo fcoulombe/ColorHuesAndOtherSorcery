@@ -12,7 +12,7 @@ probably valid for all episodes." Audit result (measured Nov 26, 2026):
   the same text in 22.9 s; ratio 4.05×, speech itself slowed, same
   failure as Ep14 beat 2). Re-recorded in sentence groups with the same
   voice → 26.6 s (ratio 1.16×); defective take kept as
-  `ep9-optics-lenses/beat4-defective.bak.mp3`. A series-wide audit the
+  `ep15-optics-lenses/beat4-defective.bak.mp3`. A series-wide audit the
   same day (every audio-umbrella file vs its Helio original, flag
   >1.4×) found NO other dragged takes. With the narration fixed, beat
   4's segment is ~29 s over a 10 s clip (~2.9× loop) — Ep9 joins the

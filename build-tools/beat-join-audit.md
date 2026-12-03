@@ -20,17 +20,17 @@ whatever trailing silence the raw TTS take itself happens to contain.
 |---|---|---|---|---|---|---|
 | ep3-hsv | seg1 -> seg2 | 0.22 | 0.00 | **0.22** | -65.9 dB | Tight |
 | ep3-hsv | seg3 -> seg4 | 0.26 | 0.00 | **0.26** | -68.3 dB | Tight |
-| ep9-optics-lenses | seg2 -> seg3 | 0.00 | 0.00 | **0.00** | -74.4 dB | Zero air — next beat starts at 0.00 s |
-| ep11-projectors | seg4 -> seg5 | 0.00 | 0.12 | **0.12** | -62.6 dB | Owner-reported (LCoS → Light sources); decay clipped |
-| ep11-projectors | seg5 -> seg6 | 0.24 | 0.00 | **0.24** | -66.4 dB | Tight |
-| ep13-sdr | seg3 -> seg4 | 0.00 | 0.11 | **0.11** | -47.1 dB | Owner-reported (sRGB → sRGB Transfer Function); decay clipped |
-| ep14-ycbcr | seg2 -> seg3 | 0.00 | 0.12 | **0.12** | -35.8 dB | TRUNCATION — loudest cut in the series |
-| ep14-ycbcr | seg4 -> seg5 | 0.23 | 0.11 | **0.34** | -68.3 dB | Tight |
-| ep14-ycbcr | seg5 -> seg6 | 0.34 | 0.00 | **0.34** | -67.3 dB | Tight |
-| ep15-dci-p3 | seg1 -> seg2 | 0.14 | 0.10 | **0.24** | -67.1 dB | Tight |
-| ep15-dci-p3 | seg2 -> seg3 | 0.30 | 0.00 | **0.30** | -61.7 dB | Tight |
-| ep17-paint | seg1 -> seg2 | 0.32 | 0.00 | **0.32** | -64.8 dB | Tight |
-| ep17-paint | seg4 -> seg5 | 0.28 | 0.00 | **0.28** | -67.9 dB | Tight |
+| ep15-optics-lenses | seg2 -> seg3 | 0.00 | 0.00 | **0.00** | -74.4 dB | Zero air — next beat starts at 0.00 s |
+| ep17-projectors | seg4 -> seg5 | 0.00 | 0.12 | **0.12** | -62.6 dB | Owner-reported (LCoS → Light sources); decay clipped |
+| ep17-projectors | seg5 -> seg6 | 0.24 | 0.00 | **0.24** | -66.4 dB | Tight |
+| ep7-sdr | seg3 -> seg4 | 0.00 | 0.11 | **0.11** | -47.1 dB | Owner-reported (sRGB → sRGB Transfer Function); decay clipped |
+| ep9-ycbcr | seg2 -> seg3 | 0.00 | 0.12 | **0.12** | -35.8 dB | TRUNCATION — loudest cut in the series |
+| ep9-ycbcr | seg4 -> seg5 | 0.23 | 0.11 | **0.34** | -68.3 dB | Tight |
+| ep9-ycbcr | seg5 -> seg6 | 0.34 | 0.00 | **0.34** | -67.3 dB | Tight |
+| ep11-dci-p3 | seg1 -> seg2 | 0.14 | 0.10 | **0.24** | -67.1 dB | Tight |
+| ep11-dci-p3 | seg2 -> seg3 | 0.30 | 0.00 | **0.30** | -61.7 dB | Tight |
+| ep19-paint | seg1 -> seg2 | 0.32 | 0.00 | **0.32** | -64.8 dB | Tight |
+| ep19-paint | seg4 -> seg5 | 0.28 | 0.00 | **0.28** | -67.9 dB | Tight |
 
 Total: 13 tight joins in 7 episodes (ep3, ep9, ep11, ep13, ep14, ep15, ep17).
 The Ep11 beat 4→5 join was previously measured in the Ep4-audio chat as 0.10 s tail /
@@ -108,7 +108,7 @@ Take-derived (see note above): seg1r→seg2r 0.64 · seg2r→seg3r 0.39 · seg3r
 | seg6 -> seg7 | 0.31 | 0.12 | 0.44 |
 | (last segment seg7 tail — feeds the outro hold+crossfade) | 0.33 | — | — |
 
-### ep7-light-perception
+### ep13-light-perception
 
 | Join | Prev tail (s) | Next lead-in (s) | Air (s) |
 |---|---|---|---|
@@ -120,7 +120,7 @@ Take-derived (see note above): seg1r→seg2r 0.64 · seg2r→seg3r 0.39 · seg3r
 | seg6r -> seg7r | 0.47 | 0.12 | 0.59 |
 | (last segment seg7r tail — feeds the outro hold+crossfade) | 0.45 | — | — |
 
-### ep8-bt-standards
+### ep14-bt-standards
 
 | Join | Prev tail (s) | Next lead-in (s) | Air (s) |
 |---|---|---|---|
@@ -131,7 +131,7 @@ Take-derived (see note above): seg1r→seg2r 0.64 · seg2r→seg3r 0.39 · seg3r
 | seg5 -> seg6 | 0.33 | 0.13 | 0.46 |
 | (last segment seg6 tail — feeds the outro hold+crossfade) | 0.36 | — | — |
 
-### ep9-optics-lenses
+### ep15-optics-lenses
 
 | Join | Prev tail (s) | Next lead-in (s) | Air (s) |
 |---|---|---|---|
@@ -143,7 +143,7 @@ Take-derived (see note above): seg1r→seg2r 0.64 · seg2r→seg3r 0.39 · seg3r
 | seg6 -> seg7 | 0.35 | 0.00 | 0.35 |
 | (last segment seg7 tail — feeds the outro hold+crossfade) | 0.15 | — | — |
 
-### ep10-display-fundamentals
+### ep16-display-fundamentals
 
 | Join | Prev tail (s) | Next lead-in (s) | Air (s) |
 |---|---|---|---|
@@ -153,7 +153,7 @@ Take-derived (see note above): seg1r→seg2r 0.64 · seg2r→seg3r 0.39 · seg3r
 | seg4 -> seg5 | 0.37 | 0.12 | 0.49 |
 | (last segment seg5 tail — feeds the outro hold+crossfade) | 0.36 | — | — |
 
-### ep11-projectors
+### ep17-projectors
 
 | Join | Prev tail (s) | Next lead-in (s) | Air (s) |
 |---|---|---|---|
@@ -164,7 +164,7 @@ Take-derived (see note above): seg1r→seg2r 0.64 · seg2r→seg3r 0.39 · seg3r
 | seg5 -> seg6 | 0.24 | 0.00 | 0.24 **TIGHT** |
 | (last segment seg6 tail — feeds the outro hold+crossfade) | 0.29 | — | — |
 
-### ep12-screens
+### ep18-screens
 
 | Join | Prev tail (s) | Next lead-in (s) | Air (s) |
 |---|---|---|---|
@@ -175,7 +175,7 @@ Take-derived (see note above): seg1r→seg2r 0.64 · seg2r→seg3r 0.39 · seg3r
 | seg5 -> seg6 | 0.41 | 0.12 | 0.54 |
 | (last segment seg6 tail — feeds the outro hold+crossfade) | 0.21 | — | — |
 
-### ep13-sdr
+### ep7-sdr
 
 | Join | Prev tail (s) | Next lead-in (s) | Air (s) |
 |---|---|---|---|
@@ -184,7 +184,7 @@ Take-derived (see note above): seg1r→seg2r 0.64 · seg2r→seg3r 0.39 · seg3r
 | seg3 -> seg4 | 0.00 | 0.11 | 0.11 **TIGHT** |
 | (last segment seg4 tail — feeds the outro hold+crossfade) | 0.31 | — | — |
 
-### ep14-ycbcr
+### ep9-ycbcr
 
 | Join | Prev tail (s) | Next lead-in (s) | Air (s) |
 |---|---|---|---|
@@ -195,7 +195,7 @@ Take-derived (see note above): seg1r→seg2r 0.64 · seg2r→seg3r 0.39 · seg3r
 | seg5 -> seg6 | 0.34 | 0.00 | 0.34 **TIGHT** |
 | (last segment seg6 tail — feeds the outro hold+crossfade) | 0.31 | — | — |
 
-### ep15-dci-p3
+### ep11-dci-p3
 
 | Join | Prev tail (s) | Next lead-in (s) | Air (s) |
 |---|---|---|---|
@@ -204,7 +204,7 @@ Take-derived (see note above): seg1r→seg2r 0.64 · seg2r→seg3r 0.39 · seg3r
 | seg3 -> seg4 | 0.35 | 0.13 | 0.48 |
 | (last segment seg4 tail — feeds the outro hold+crossfade) | 0.39 | — | — |
 
-### ep16-hdr
+### ep12-hdr
 
 | Join | Prev tail (s) | Next lead-in (s) | Air (s) |
 |---|---|---|---|
@@ -215,7 +215,7 @@ Take-derived (see note above): seg1r→seg2r 0.64 · seg2r→seg3r 0.39 · seg3r
 | seg5 -> seg6 | 0.28 | 0.12 | 0.40 |
 | (last segment seg6 tail — feeds the outro hold+crossfade) | 0.39 | — | — |
 
-### ep17-paint
+### ep19-paint
 
 | Join | Prev tail (s) | Next lead-in (s) | Air (s) |
 |---|---|---|---|
@@ -240,20 +240,20 @@ every fixed join re-measured after the fix:
 
 | Episode | Join | Air before (s) | Air after (s) | Prev tail before → after (s) |
 |---|---|---|---|---|
-| ep13-sdr | seg3 → seg4 | 0.11 | 0.84 | 0.00 → 0.73 |
-| ep11-projectors | seg4 → seg5 | 0.12 | 0.90 | 0.00 → 0.78 |
-| ep11-projectors | seg5 → seg6 | 0.24 | 0.71 | 0.24 → 0.71 |
+| ep7-sdr | seg3 → seg4 | 0.11 | 0.84 | 0.00 → 0.73 |
+| ep17-projectors | seg4 → seg5 | 0.12 | 0.90 | 0.00 → 0.78 |
+| ep17-projectors | seg5 → seg6 | 0.24 | 0.71 | 0.24 → 0.71 |
 | ep3-hsv | seg1 → seg2 | 0.22 | 0.70 | 0.22 → 0.70 |
 | ep3-hsv | seg3 → seg4 | 0.26 | 0.71 | 0.26 → 0.71 |
-| ep9-optics-lenses | seg2 → seg3 | 0.00 | 0.79 | 0.00 → 0.79 |
-| ep14-ycbcr | seg2 → seg3 | 0.12 | 0.79 | 0.00 → 0.67 |
-| ep14-ycbcr | seg4 → seg5 | 0.34 | 0.80 | 0.23 → 0.70 |
-| ep14-ycbcr | seg5 → seg6 | 0.34 | 0.70 | 0.34 → 0.70 |
-| ep15-dci-p3 | seg1 → seg2 | 0.24 | 0.78 | 0.14 → 0.68 |
-| ep15-dci-p3 | seg2 → seg3 | 0.30 | 0.70 | 0.30 → 0.70 |
-| ep17-paint | seg1 → seg2 | 0.32 | 0.71 | 0.32 → 0.71 |
-| ep17-paint | seg4 → seg5 | 0.28 | 0.70 | 0.28 → 0.70 |
-| ep9-optics-lenses | seg6 → seg7 | 0.34 | 0.70 | 0.34 → 0.70 |
+| ep15-optics-lenses | seg2 → seg3 | 0.00 | 0.79 | 0.00 → 0.79 |
+| ep9-ycbcr | seg2 → seg3 | 0.12 | 0.79 | 0.00 → 0.67 |
+| ep9-ycbcr | seg4 → seg5 | 0.34 | 0.80 | 0.23 → 0.70 |
+| ep9-ycbcr | seg5 → seg6 | 0.34 | 0.70 | 0.34 → 0.70 |
+| ep11-dci-p3 | seg1 → seg2 | 0.24 | 0.78 | 0.14 → 0.68 |
+| ep11-dci-p3 | seg2 → seg3 | 0.30 | 0.70 | 0.30 → 0.70 |
+| ep19-paint | seg1 → seg2 | 0.32 | 0.71 | 0.32 → 0.71 |
+| ep19-paint | seg4 → seg5 | 0.28 | 0.70 | 0.28 → 0.70 |
+| ep15-optics-lenses | seg6 → seg7 | 0.34 | 0.70 | 0.34 → 0.70 |
 
 Unpadded segment durations were unchanged (±0.02 s encode rounding); total episode
 durations shift only by the sum of their pads. Borderline note: ep9's beat 6 → 7 join
@@ -262,7 +262,7 @@ detector jitter on unchanged takes); it was not below the 0.35 s fix threshold i
 audit of record and was left unchanged.
 
 Follow-up (Nov 28, 2026): the owner called for padding this join too. Fixed with
-`TAIL_PAD {6: 0.356}` in ep9-optics-lenses/build_umbrella.py (pad = 0.70 − 0.344,
+`TAIL_PAD {6: 0.356}` in ep15-optics-lenses/build_umbrella.py (pad = 0.70 − 0.344,
 the tail re-measured on the built segment; beat 7's lead-in is 0.00 s). Verified
 on a full VM build through the episode's real build path: seg6 tail 0.34 → 0.70 s,
 join air 0.34 → 0.70 s, and beat 7's first subtitle cue lands at 00:02:53,230 —

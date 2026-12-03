@@ -1,6 +1,6 @@
 # CHAOS — Project Context
 
-*For any agent (local or remote) picking up this project. Last updated Nov 26, 2026.*
+*For any agent (local or remote) picking up this project. Last updated Dec 3, 2026.*
 *Owner: François Coulombe (Montréal). He checks accuracy himself and catches errors — verify before asserting.*
 
 ## What this is
@@ -374,18 +374,19 @@ Folders under `episodes/`, map in `series-episode-map.md`:
 | 4 | ep4-lms-pantone-xyz | LMS, Pantone, LUV, XYZ |
 | 5 | ep5-color-space | What is a Color Space? |
 | 6 | ep6-dynamic-range | Dynamic Range, Transfer Function, Tone Mapping |
-| 7 | ep13-sdr | What is SDR? |
-| 8 | ep18-srgb-hardware | What is an sRGB texture? |
-| 9 | ep14-ycbcr | What is Y'CbCr / YUV? |
-| 10 | ep15-dci-p3 | What is DCI-P3? |
-| 11 | ep16-hdr | What is HDR? |
-| 12 | ep7-light-perception | Light and Perception |
-| 13 | ep8-bt-standards | ITU BT Standards (Rec.601/709/2020/2100…) |
-| 14 | ep9-optics-lenses | Optics and Lenses |
-| 15 | ep10-display-fundamentals | Display Fundamentals |
-| 16 | ep11-projectors | Projectors Technology |
-| 17 | ep12-screens | Screens Technology |
-| 18 | ep17-paint | How does paint work? |
+| 7 | ep7-sdr | What is SDR? |
+| 8 | ep8-srgb-texture | What is an sRGB texture? |
+| 9 | ep9-ycbcr | What is Y'CbCr / YUV? |
+| 10 | ep10-ycbcr-texture | What is a YCbCr texture? (planned — not yet produced; no folder yet) |
+| 11 | ep11-dci-p3 | What is DCI-P3? |
+| 12 | ep12-hdr | What is HDR? |
+| 13 | ep13-light-perception | Light and Perception |
+| 14 | ep14-bt-standards | ITU BT Standards (Rec.601/709/2020/2100…) |
+| 15 | ep15-optics-lenses | Optics and Lenses |
+| 16 | ep16-display-fundamentals | Display Fundamentals |
+| 17 | ep17-projectors | Projectors Technology |
+| 18 | ep18-screens | Screens Technology |
+| 19 | ep19-paint | How does paint work? |
 
 Series reorder (owner, Nov 28, 2026): the old episodes 13–16 (SDR,
 Y'CbCr, DCI-P3, HDR) moved up to positions 7–10, and the old 7–12
@@ -421,6 +422,29 @@ spliced into the take. The Google Doc's "Episode N" tags were NOT
 renumbered for this split (the book is parked; the tags are the
 manuscript's own structure, and the new episode's material lives in
 the SDR tab's API section).
+
+Folder rename + new Episode 10 (owner, Dec 3, 2026): the episode
+folders were renamed to match the episode numbers — ep13-sdr →
+ep7-sdr, ep18-srgb-hardware → ep8-srgb-texture, ep14-ycbcr →
+ep9-ycbcr, ep15-dci-p3 → ep11-dci-p3, ep16-hdr → ep12-hdr,
+ep7-light-perception → ep13-light-perception, ep8-bt-standards →
+ep14-bt-standards, ep9-optics-lenses → ep15-optics-lenses,
+ep10-display-fundamentals → ep16-display-fundamentals,
+ep11-projectors → ep17-projectors, ep12-screens → ep18-screens,
+ep17-paint → ep19-paint — and every slug reference in code and docs
+was rewritten to match (subtitle filenames included; generated media
+in out/ keeps its old names until the next build regenerates it under
+the new slug). A NEW Episode 10, "What is a YCbCr texture?" (sampler
+YCbCr conversion in graphics APIs — VK_KHR_sampler_ycbcr_conversion
+and its Metal/Direct3D counterparts), was decided the same day; it is
+planned, not yet produced, and has no folder yet (ep10-ycbcr-texture
+is reserved in the canonical lists so the numbering and the card hues
+are already correct). Ep9's content is unchanged — the owner ruled it
+fine as-is; the new episode is new material, not a split of Ep9. The
+series is now 19 episodes; DCI-P3..Paint shifted to 11–19 and their
+card hues follow the new numbers. Earlier dated entries in this file
+keep the old folder names — they record what the folders were called
+at the time.
 
 Episode 1 specifics: 7 beats; beat 2 (the "Color" section) is split into two
 narration files (beat2a/beat2b) with two visuals (eye, then paint-swatch wall);

@@ -21,24 +21,25 @@ TITLES = {
     "ep4-lms-pantone-xyz": "LMS, Pantones, LUV, XYZ",
     "ep5-color-space": "What is a Color Space?",
     "ep6-dynamic-range": "Dynamic Range, Transfer Function, Tone Mapping",
-    "ep13-sdr": "SDR",
-    "ep18-srgb-hardware": "What is an sRGB texture?",
-    "ep14-ycbcr": "Y'CbCr",
-    "ep15-dci-p3": "DCI-P3",
-    "ep16-hdr": "HDR",
-    "ep7-light-perception": "Light and Perception",
-    "ep8-bt-standards": "ITU BT Standards",
-    "ep9-optics-lenses": "Optics and Lenses",
-    "ep10-display-fundamentals": "Display Fundamentals",
-    "ep11-projectors": "Projectors",
-    "ep12-screens": "Screens",
-    "ep17-paint": "Paint",
+    "ep7-sdr": "SDR",
+    "ep8-srgb-texture": "What is an sRGB texture?",
+    "ep9-ycbcr": "Y'CbCr",
+    "ep10-ycbcr-texture": "What is a YCbCr texture?",
+    "ep11-dci-p3": "DCI-P3",
+    "ep12-hdr": "HDR",
+    "ep13-light-perception": "Light and Perception",
+    "ep14-bt-standards": "ITU BT Standards",
+    "ep15-optics-lenses": "Optics and Lenses",
+    "ep16-display-fundamentals": "Display Fundamentals",
+    "ep17-projectors": "Projectors",
+    "ep18-screens": "Screens",
+    "ep19-paint": "Paint",
 }
 
 # Canonical series order + public episode numbers (owner reorder,
 # Nov 28, 2026: old 13-16 moved to positions 7-10, old 7-12 shifted
 # to 11-16; Dec 1, 2026: Ep7 split -- its beats 5-6 became the new
-# Episode 8, ep18-srgb-hardware, and old 8-17 shifted to 9-18).
+# Episode 8, ep8-srgb-texture, and old 8-17 shifted to 9-18).
 # Folder slugs keep their original numbers -- the slug is identity,
 # the position here is the episode's public number, so the
 # dashboard's Ep column and row order come from this map, NOT from
@@ -46,10 +47,11 @@ TITLES = {
 ORDER = [
     "ep1-intro", "ep2-whats-a-color-model", "ep3-hsv",
     "ep4-lms-pantone-xyz", "ep5-color-space", "ep6-dynamic-range",
-    "ep13-sdr", "ep18-srgb-hardware", "ep14-ycbcr", "ep15-dci-p3",
-    "ep16-hdr", "ep7-light-perception", "ep8-bt-standards",
-    "ep9-optics-lenses", "ep10-display-fundamentals",
-    "ep11-projectors", "ep12-screens", "ep17-paint",
+    "ep7-sdr", "ep8-srgb-texture", "ep9-ycbcr", "ep10-ycbcr-texture",
+    "ep11-dci-p3",
+    "ep12-hdr", "ep13-light-perception", "ep14-bt-standards",
+    "ep15-optics-lenses", "ep16-display-fundamentals",
+    "ep17-projectors", "ep18-screens", "ep19-paint",
 ]
 EPNUM = {slug: i + 1 for i, slug in enumerate(ORDER)}
 
