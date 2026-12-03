@@ -17,8 +17,8 @@ Files per episode come from the project `out/` folder: `<slug>-episode-landscape
 - **YouTube:** "Color, Hues, And Other Sorcery" — Ep1 PUBLIC; REPOSTED Nov 28, 2026 as https://youtu.be/KcWKO7TU578 (the updated cut: title-first intro card, mirrored outro, raised captions, show-name masthead); the Nov 27 upload RZycWB4dGqY was DELETED Nov 28, 2026 at the owner's decision; series playlist Public (PLWO5bX6m1JgA), new video is its only Ep1 entry; four superseded test uploads remain Unlisted. Custom thumbnails were NOT yet available — the channel needed phone-number verification first (noted Nov 28, 2026). UPDATE Nov 28, 2026 (late evening): the owner completed phone verification and explicitly enabled Advanced features — Studio Settings → Channel → Feature eligibility now shows Standard, Intermediate and Advanced all "Enabled" — so custom thumbnails are now UNLOCKED. TRANSLATION ROLLOUT Nov 30, 2026: manual subtitle tracks in 7 languages (fr/es/it/pt-BR/zh-Hans/pa/hi) are published on all of Ep1–Ep6, and studio dubs in 5 languages (fr/es/it/pt/zh) are published on all of Ep1–Ep6 (per-episode dub notes below); Hindi is subtitles-only for now — its dub decision is pending the owner. UPDATE Dec 2, 2026: Ep7's 8 manual subtitle tracks (EN + the same 7 languages, incl. a newly created Hindi track) are published; Ep7 dubs are not yet recorded.
 - **Facebook Page:** "Color, Hues, And Other Sorcery" — https://www.facebook.com/ColorHuesAndOtherSorcery (ID 61597002361246), created Nov 27, 2026, empty.
 - **Facebook Page intro post / series TOC:** https://www.facebook.com/share/p/1NJmG2RgFc/ — posted by the owner Nov 28, 2026: the Page's intro post carrying the series table of contents — all episodes in canonical order and titles, with Facebook Reel links for the published episodes (Ep1–Ep6) and the rest listed as "coming soon". STANDING: at each episode launch, edit this post to swap that episode's "coming soon" entry for its Reel link (owner's direction: "we'll patch the links as we go" — the per-episode step is in the Template below). **PATCHED Dec 2, 2026 at the Ep7 launch:** the post now carries the corrected 18-episode list, with Reel links for Ep1–Ep7 and Ep8–Ep18 "coming soon" (the corrected text is in the "Series TOC post — corrected text" section below). Before that patch it still listed the pre-split order from the Dec 1, 2026 restructure (Ep7–Ep17 "coming soon", 17 episodes).
-- **TikTok:** SETTLED Nov 28, 2026 — **wait: new account after Dec 28, 2026 with the exact handle.** Background: @[former personal handle] was rebranded to the show identity Nov 28, 2026 (verified live: https://www.tiktok.com/@ColorHuesAndOtherSorcery — display name "Color, Hues, And Other Sorcery", show bio, cover-art profile photo; 0 videos, nothing posted), then the owner reversed ("for tiktok dont use [former personal handle]. create a new account"). The handle is locked on the rebranded account until Dec 28, 2026 (username cooldown; nickname until Dec 5, 2026). PLAN for Mon Dec 28, 2026 (a one-off scheduled task ~9 AM Toronto is set in the publishing chat to run this with him): rename the rebranded [former personal handle] account away (first choice: [former personal handle]) to free @ColorHuesAndOtherSorcery, then create a NEW TikTok account (signup email [owner's email], his code/password step) and claim the handle, with the same name/bio/cover-art photo. UNTIL THEN: no TikTok posting — the rebranded account sits branded but unused, and the Ep1–Ep3 TikTok steps are DEFERRED to the new account.
-- **Instagram:** DECIDED Nov 28, 2026 — separate show identity: @frankycou (his established personal account, Business type, 352 posts, 262 followers) stays PERSONAL and untouched. CONFIRMED Nov 28, 2026: a NEW show Instagram account @ColorHuesAndOtherSorcery will be created, linked to the Facebook Page (signup email CONFIRMED Nov 28, 2026: [owner's email]; account creation starting from the publishing chat, with his code/password step); episodes post as Reels from the NEW show account once it exists, and @frankycou can share/amplify like his Facebook profile does. (This supersedes the earlier "post Reels from @frankycou" recommendation.)
+- **TikTok:** SETTLED Nov 28, 2026 — **wait: new account after Dec 28, 2026 with the exact handle.** Background: @bakazoo0 was rebranded to the show identity Nov 28, 2026 (verified live: https://www.tiktok.com/@ColorHuesAndOtherSorcery — display name "Color, Hues, And Other Sorcery", show bio, cover-art profile photo; 0 videos, nothing posted), then the owner reversed ("for tiktok dont use bakazoo. create a new account"). The handle is locked on the rebranded account until Dec 28, 2026 (username cooldown; nickname until Dec 5, 2026). PLAN for Mon Dec 28, 2026 (a one-off scheduled task ~9 AM Toronto is set in the publishing chat to run this with him): rename the rebranded bakazoo account away (first choice: bakazoo0) to free @ColorHuesAndOtherSorcery, then create a NEW TikTok account (signup email francisco.coulombe@gmail.com, his code/password step) and claim the handle, with the same name/bio/cover-art photo. UNTIL THEN: no TikTok posting — the rebranded account sits branded but unused, and the Ep1–Ep3 TikTok steps are DEFERRED to the new account.
+- **Instagram:** DECIDED Nov 28, 2026 — separate show identity: @frankycou (his established personal account, Business type, 352 posts, 262 followers) stays PERSONAL and untouched. CONFIRMED Nov 28, 2026: a NEW show Instagram account @ColorHuesAndOtherSorcery will be created, linked to the Facebook Page (signup email CONFIRMED Nov 28, 2026: francisco.coulombe@gmail.com; account creation starting from the publishing chat, with his code/password step); episodes post as Reels from the NEW show account once it exists, and @frankycou can share/amplify like his Facebook profile does. (This supersedes the earlier "post Reels from @frankycou" recommendation.)
 - **Threads:** DECIDED Nov 28, 2026 — follows Instagram: the show's Threads comes from the new show Instagram account @ColorHuesAndOtherSorcery. His @frankycou Threads (active, ~197 posts) stays personal.
 - **LinkedIn:** François Coulombe — linkedin.com/in/francoiscoulombe (Graphics Software Engineer at Meta, Montréal; 500+ connections; posting dormant ~3 years; no Page administered). Plan: personal-profile native video + written insight; no Page needed. DECIDED Nov 28, 2026: LinkedIn is the ONLY platform that stays on his personal profile. **PLAN SETTLED Nov 30, 2026 (owner):** (1) a launch post presenting the show first, then (2) two episode posts per week to catch up through Ep1–Ep6 (~3 weeks), then (3) one post per episode in sync with the weekly releases (LinkedIn stays last in the launch sequence). Drafts — the launch post plus all six episode posts, each a native landscape video with a short professional hook and the YouTube + Facebook Reel links — live in `publishing/linkedin-plan.md`. **HOLD LIFTED Nov 30, 2026** — the owner approved the launch-post text and gave the final go ("Post the launch post as drafted"), lifting the Nov 28, 2026 "hold off posting on linkedin" hold. **LAUNCH POST LIVE Nov 30, 2026** on his personal profile: https://www.linkedin.com/feed/update/urn:li:activity:7533210820072366081/ — native Ep1 landscape video with the approved launch text, plus both owner adds applied: the show cover art (`files/cover-original.png`) set as the video’s custom thumbnail, and a "YouTube channel: https://www.youtube.com/channel/UCFpOE1dInU0ZuboeaW1r-zQ" line added after the Facebook Page line. Audience Anyone/Global, no hashtags. The episode posts follow the settled pace above (two per week catching up through Ep6, then weekly in sync); drafts in `publishing/linkedin-plan.md`.
 
@@ -34,22 +34,28 @@ Episode 2 — What is a Color Model? — https://www.facebook.com/reel/253933525
 Episode 3 — What is a Color Model? HSV — https://www.facebook.com/reel/2173790600012348
 Episode 4 — What is a Color Model? LMS, Pantones, LUV, XYZ — https://www.facebook.com/reel/4565483517095917
 Episode 5 — What is a Color Space? — https://www.facebook.com/reel/1647516082981184
-Episode 6 — Dynamic Range, Transfer Function and Tone Mapping — https://www.facebook.com/reel/2564070840728503
+Episode 6 — What is dynamic range? — https://www.facebook.com/reel/2564070840728503
 Episode 7 — What is SDR? — https://www.facebook.com/reel/4770764346486503
 Episode 8 — What is an sRGB texture? — coming soon
-Episode 9 — What is Y'CbCr / YUV? — coming soon
-Episode 10 — What is a YCbCr texture? — coming soon
-Episode 11 — What is DCI-P3? — coming soon
-Episode 12 — What is HDR? — coming soon
-Episode 13 — Light and Perception — coming soon
-Episode 14 — What is ITU Recommendations BT Standards? — coming soon
-Episode 15 — Optic and Lenses — coming soon
-Episode 16 — Display Fundamentals — coming soon
-Episode 17 — Projectors Technology — coming soon
-Episode 18 — Screens Technology — coming soon
-Episode 19 — How does paint work? — coming soon
+Episode 9 — What is ITU Recommendations BT Standards? — coming soon
+Episode 10 — What is Y'CbCr / YUV? — coming soon
+Episode 11 — What is a YCbCr texture? — coming soon
+Episode 12 — What is DCI-P3? — coming soon
+Episode 13 — What is HDR? — coming soon
+Episode 14 — What is VK_EXT_swapchain_colorspace? — coming soon
+Episode 15 — What is PQ? — coming soon
+Episode 16 — What is HLOG? — coming soon
+Episode 17 — What is Dolby Vision? — coming soon
+Episode 18 — What is RGBM? — coming soon
+Episode 19 — What is BC6H? — coming soon
+Episode 20 — What is Light and Perception? — coming soon
+Episode 21 — What is Optic and Lenses? — coming soon
+Episode 22 — Display Fundamentals — coming soon
+Episode 23 — Projectors Technology — coming soon
+Episode 24 — Screens Technology — coming soon
+Episode 25 — How does paint work? — coming soon
 
-(Episode list updated Dec 3, 2026: new Episode 10 inserted and the old Episodes 10–18 renumbered to 11–19, for the folder rename + the new YCbCr texture episode. The live Facebook TOC post still shows the 18-episode list — patch it at the next launch.)
+(Episode list updated Dec 3, 2026 to the FINAL 25-episode order in the rename pass: BT Standards moved to Episode 9, and the six new HDR-arc episodes — VK_EXT_swapchain_colorspace, PQ, HLOG, Dolby Vision, RGBM, BC6H — were inserted as Episodes 14–19. The live Facebook TOC post still shows the older list — patch it at the next launch.)
 ```
 
 ---
@@ -61,7 +67,7 @@ Episode 19 — How does paint work? — coming soon
 ### Release details (fill once, reuse everywhere)
 - **Title:** 
 - **Description:** (always end it with the footer line: "© <year> François Coulombe — all rights reserved.")
-- **Captions / subtitles status:** EN ☐ · FR ☐ · ES ☐ · IT ☐ · PT ☐ · ZH ☐ · PA ☐ (sidecar SRTs are timed to the plain cut; Studio uploads need the +10 s intro-card shift)
+- **Captions / subtitles status:** EN ☐ · FR ☐ · ES ☐ · IT ☐ · PT-BR ☐ · PT-PT ☐ · ZH ☐ · PA ☐ (sidecar SRTs are timed to the plain cut; Studio uploads need the +10 s intro-card shift)
 - **Chapters (YouTube description):** generated from the build — "0:00 Intro", then one chapter per sub-section at its exact start (10 s intro card + cumulative segment durations), titled with the manuscript's sub-section names (the same names shown on screen). Rules: first at 0:00, at least 3 chapters, each at least 10 s. Per-episode list lives in the episode folder as `chapters.md`. ☐ pasted into the description, above the © footer
 - **Hashtags / tags:** 
 - **AI disclosure:** Yes — synthetic narration voice (set on every upload that offers the setting)
@@ -279,7 +285,7 @@ Episode 4 of Color, Hues, And Other Sorcery, a series explaining the complicated
 ```
   (Chapter list also lives in `episodes/ep4-lms-pantone-xyz/chapters.md`; timestamps = 10 s intro card + cumulative segment durations from the Mac build's `seg_durs.json`, cross-checked against the built final's runtime and the Mac build's regenerated EN SRT's beat boundaries — the first cue of each beat lands exactly on its cumulative boundary. Whole seconds floored, the Ep3 convention. All gaps ≥ 29 s.)
 - **Facebook caption:** the owner-approved caption text is held in the main chat (approved Nov 28, 2026) — paste it at upload, with the YouTube URL filled in.
-- **Captions / subtitles status:** EN ☑ (published on the YouTube upload from `episodes/ep4-lms-pantone-xyz/subtitles/lms-pantone-xyz.en.studio.srt` — built from the Mac build's regenerated `ep4-lms-pantone-xyz.en.srt` + 10 s intro-card shift) · FR ☑ · ES ☑ · IT ☑ · PT ☑ · ZH ☑ · PA ☑ · HI ☑ — manual subtitle tracks in 7 languages (fr/es/it/pt-BR/zh-Hans/pa/hi) published on YouTube Nov 30, 2026 in the translation rollout (staged in `~/workspace/translation-rollout/`)
+- **Captions / subtitles status:** EN ☑ (published on the YouTube upload from `episodes/ep4-lms-pantone-xyz/subtitles/lms-pantone-xyz.en.studio.srt` — built from the Mac build's regenerated `ep4-lms-pantone-xyz.en.srt` + 10 s intro-card shift) · FR ☑ · ES ☑ · IT ☑ · PT ☑ · ZH ☑ · PA ☑ · HI ☑ — manual subtitle tracks in 7 languages (fr/es/it/pt-BR/zh-Hans/pa/hi) published on YouTube Nov 30, 2026 in the translation rollout (staged in `~/workspace/translation-rollout/`) CORRECTION Dec 2, 2026: the Portuguese text uploaded for Ep4 is a MIXED register (European-leaning), not clean Brazilian; clean pt-BR + pt-PT tracks now exist in the episode folder and the Studio-side replacement is pending (see the Ep4 manifest's Dec 2, 2026 note).
 - **French dub:** Savvy Trinket track recorded Nov 30, 2026 (duration-matched to the published final). Uploaded and PUBLISHED Nov 30, 2026 via Languages → French → Audio. Audio only — no French title/description translation was added.
 - **Spanish dub:** Determined Lighthouse track recorded Nov 30, 2026 (duration-matched to the published final). Uploaded and PUBLISHED Nov 30, 2026 via Languages → Spanish → Audio. Audio only — no Spanish title/description translation was added.
 - **Italian dub:** Affectionate Suitcase track recorded Nov 30, 2026 (`avocado_v2:vd2_r8_rep1k_0447_v068_28k_g5k`; provisional voice picked by the assistant after the owner approved doing the other languages too — swappable if he dislikes it on listening). Uploaded and PUBLISHED Nov 30, 2026 via Languages → Italian → Audio. Audio only — no Italian title/description translation was added.
@@ -383,12 +389,12 @@ Episode 4 — What is a Color Model? LMS, Pantones, LUV, XYZ — previous episod
 
 ---
 
-## Episode 6: Dynamic Range, Transfer Function and Tone Mapping
+## Episode 6: What is dynamic range?
 
-**Episode:** 6 · **Slug:** ep6-dynamic-range · **Status:** **LAUNCHED Nov 30, 2026; currently PUBLIC.** YouTube: https://youtu.be/4c-PfuIss3o (Public; playlist PLWO5bX6m1JgA; custom thumbnail applied at upload; EN Studio subtitles published; AI disclosure Yes; description/chapters as packaged, with the Previous link to Ep5). Facebook Reel: https://www.facebook.com/reel/2564070840728503 (Public, AI-content label ON, rose intro-card cover; the Page now holds 6 Reels). Chain updates done and verified at launch: Ep5's Reel caption gained the final line "Episode 6 — Dynamic Range, Transfer Function and Tone Mapping — is out now: https://www.facebook.com/reel/2564070840728503"; Ep5's YouTube description gained "▶ Next episode: Dynamic Range, Transfer Function and Tone Mapping — https://youtu.be/4c-PfuIss3o"; the series TOC post's Ep6 entry now carries the Reel link (Ep7–Ep17 remain "coming soon"). The owner held the launch earlier on Nov 30, 2026 ("Hold Ep6 — I'll say when") and lifted the hold the same day after reviewing the portrait cut. Finals verified on the Mac (landscape and portrait both 249.700 s, 7 subtitle streams) and in the VM build, whose segment durations reproduce the Mac final. Content of the cut: the SDR-qualified beat 2 ("Cameras can capture all of that, and files can keep it — but an SDR screen can't show it all. A good SDR display might manage eight or nine stops. The scene has fourteen.") and the beat-7 tone-mapping photo demo (crushed shadows/highlights recovering through the toe and shoulder bends), both verified in the built finals Nov 30, 2026. Remaining circuit: profile share, Shorts, TikTok (deferred), Instagram/Threads, LinkedIn (hold) — see CORE below.
+**Episode:** 6 · **Slug:** ep6-dynamic-range · **Status:** **LAUNCHED Nov 30, 2026; currently PUBLIC.** YouTube: https://youtu.be/4c-PfuIss3o (Public; playlist PLWO5bX6m1JgA; custom thumbnail applied at upload; EN Studio subtitles published; AI disclosure Yes; description/chapters as packaged, with the Previous link to Ep5). Facebook Reel: https://www.facebook.com/reel/2564070840728503 (Public, AI-content label ON, rose intro-card cover; the Page now holds 6 Reels). Chain updates done and verified at launch: Ep5's Reel caption gained the final line "Episode 6 — What is dynamic range? — is out now: https://www.facebook.com/reel/2564070840728503"; Ep5's YouTube description gained "▶ Next episode: What is dynamic range? — https://youtu.be/4c-PfuIss3o"; the series TOC post's Ep6 entry now carries the Reel link (Ep7–Ep17 remain "coming soon"). The owner held the launch earlier on Nov 30, 2026 ("Hold Ep6 — I'll say when") and lifted the hold the same day after reviewing the portrait cut. Finals verified on the Mac (landscape and portrait both 249.700 s, 7 subtitle streams) and in the VM build, whose segment durations reproduce the Mac final. Content of the cut: the SDR-qualified beat 2 ("Cameras can capture all of that, and files can keep it — but an SDR screen can't show it all. A good SDR display might manage eight or nine stops. The scene has fourteen.") and the beat-7 tone-mapping photo demo (crushed shadows/highlights recovering through the toe and shoulder bends), both verified in the built finals Nov 30, 2026. Remaining circuit: profile share, Shorts, TikTok (deferred), Instagram/Threads, LinkedIn (hold) — see CORE below.
 
 ### Release details
-- **Title:** Dynamic Range, Transfer Function and Tone Mapping
+- **Title:** What is dynamic range?
 - **Description:**
 ```
 Episode 6 of Color, Hues, And Other Sorcery, a series explaining the complicated science of color.
@@ -409,7 +415,7 @@ Episode 6 of Color, Hues, And Other Sorcery, a series explaining the complicated
   (Chapter list also lives in `episodes/ep6-dynamic-range/chapters.md`; timestamps = 10 s intro card + cumulative segment durations probed from the build's seg files (30.078 / 31.774 / 28.000 / 33.835 / 30.300 / 28.833 / 49.833 s), cross-checked against the build's EN SRT — the first cue of each beat lands exactly on its cumulative boundary in the Studio SRT. Whole seconds floored, the Ep3/Ep4 convention. All gaps ≥ 28 s. Chapter titles are the build's HEADERS list, the Ep4/Ep5 convention; NOTE, different from Ep5's flag: `panels.py` TITLES diverge from HEADERS on beats 1–5 ("Dynamic range: count in stops", "The squeeze", "Gamma: a deliberate bend", "Why gamma works: your eyes", "BT.1886: gamma as transfer function"), but per `files/subsection-title-audit.md` those panel titles are not composited — build_umbrella.py's HEADERS render for both orientations, so the chapter titles are what both formats show.)
 - **Facebook caption (use verbatim, with the YouTube URL filled in):**
 ```
-Dynamic Range, Transfer Function and Tone Mapping — Episode 6 of Color, Hues, And Other Sorcery is live.
+What is dynamic range? — Episode 6 of Color, Hues, And Other Sorcery is live.
 A real scene can hold fourteen stops of light and an SDR screen only eight or nine — this episode counts the stops, bends the range with gamma, and ends on the toe and shoulder that squeeze one into the other without crushing either end.
 Watch it on YouTube: <YouTube URL>
 By François Coulombe.
@@ -424,7 +430,7 @@ Episode 5 — What is a Color Space? — previous episode: https://www.facebook.
 - **Hindi:** Subtitle track published Nov 30, 2026 (manual track, staged in `~/workspace/translation-rollout/`; script.hi.md newly created for Ep6, sentence counts 7/8/6/8/5/5/9). Hindi dub NOT recorded — casting done Nov 30, 2026 (6 auditions, all fits 1.49–1.56, outside the 0.85–1.15 comfort band); the dub decision (pilot one voice on a beat vs leave Hindi subtitles-only) is pending the owner.
 - **Hashtags / tags:** —
 - **AI disclosure:** Yes — synthetic narration voice (set on every upload that offers the setting)
-- **Thumbnail / title-card check:** ☑ verified on the extracted portrait intro-card frame — title-first card reads "Dynamic Range, Transfer Function and Tone Mapping" in Ep6's rose hue (327.5°), label-free centre tile; cover asset: `publishing/assets/ep6-reel-cover-introcard.png` (settled 6.5 s frame of `episodes/ep6-dynamic-range/intro-card-portrait.mp4`)
+- **Thumbnail / title-card check:** ☑ verified on the extracted portrait intro-card frame — title-first card reads "What is dynamic range?" in Ep6's rose hue (327.5°), label-free centre tile; cover asset: `publishing/assets/ep6-reel-cover-introcard.png` (settled 6.5 s frame of `episodes/ep6-dynamic-range/intro-card-portrait.mp4`)
 - **Custom YouTube thumbnail:** prepared — `publishing/assets/ep6-youtube-thumbnail.png` (settled 6.5 s landscape intro-card frame, rose); apply at upload (custom thumbnails unlocked Nov 28, 2026).
 
 ### CORE
@@ -433,7 +439,7 @@ Episode 5 — What is a Color Space? — previous episode: https://www.facebook.
 
 - ☑ **YouTube (landscape)** — uploaded as UNLISTED, flipped to Public after the Reel verified (Nov 30, 2026). Title/description/chapters exact as above; playlist PLWO5bX6m1JgA; audience Not made for kids; AI disclosure Yes; EN Studio subtitles published from `dynamic-range.en.studio.srt`; custom thumbnail `publishing/assets/ep6-youtube-thumbnail.png` applied at upload. URL: https://youtu.be/4c-PfuIss3o
 - ☑ **Facebook — Page post (portrait — Reels / native video)** — NEW Reel via the Reel creator, as the Page, public, AI-content label ON, caption verbatim as above with the YouTube URL filled in, cover = `publishing/assets/ep6-reel-cover-introcard.png` (rose intro-card frame) verified on the Page's Reels grid — Page now holds 6 Reels. URL: https://www.facebook.com/reel/2564070840728503
-- ☑ **Cross-link chain (STANDING)** — done and verified at launch: Ep5's Reel caption gained the final line "Episode 6 — Dynamic Range, Transfer Function and Tone Mapping — is out now: https://www.facebook.com/reel/2564070840728503"; Ep5's YouTube description gained "▶ Next episode: Dynamic Range, Transfer Function and Tone Mapping — https://youtu.be/4c-PfuIss3o". (Ep6's own caption and description already carry their Previous lines, above.)
+- ☑ **Cross-link chain (STANDING)** — done and verified at launch: Ep5's Reel caption gained the final line "Episode 6 — What is dynamic range? — is out now: https://www.facebook.com/reel/2564070840728503"; Ep5's YouTube description gained "▶ Next episode: What is dynamic range? — https://youtu.be/4c-PfuIss3o". (Ep6's own caption and description already carry their Previous lines, above.)
 - ☑ **Series TOC post — patch the link (STANDING)** — done at launch: the Page's intro post (https://www.facebook.com/share/p/1NJmG2RgFc/) Ep6 entry now carries the Reel link https://www.facebook.com/reel/2564070840728503 in place of "coming soon" (Ep7–Ep17 remain "coming soon").
 - ☐ **Facebook — profile share** — François shares the Page post to his personal profile with a short personal note. URL: 
 - ☐ **YouTube Shorts (portrait)** — same portrait file. URL: 
@@ -468,7 +474,7 @@ Episode 7 of Color, Hues, And Other Sorcery, a series explaining the complicated
 1:11 sRGB
 1:49 sRGB Transfer Function
 
-▶ Previous episode: Dynamic Range, Transfer Function and Tone Mapping — https://youtu.be/4c-PfuIss3o
+▶ Previous episode: What is dynamic range? — https://youtu.be/4c-PfuIss3o
 
 © 2026 François Coulombe — all rights reserved.
 ```
@@ -479,9 +485,9 @@ What is SDR? — Episode 7 of Color, Hues, And Other Sorcery is live.
 SDR is the video world we inherited from the CRT — a thousand-to-one range, the Rec.709 gamut, and the sRGB curve whose short straight toe near black keeps the darkest steps usable.
 Watch it on YouTube: https://youtu.be/Vji9DSTaQbc
 By François Coulombe.
-Episode 6 — Dynamic Range, Transfer Function and Tone Mapping — previous episode: https://www.facebook.com/reel/2564070840728503
+Episode 6 — What is dynamic range? — previous episode: https://www.facebook.com/reel/2564070840728503
 ```
-- **Captions / subtitles status:** EN ☑ · FR ☑ · ES ☑ · IT ☑ · PT ☑ · ZH ☑ · PA ☑ · HI ☑ — all 8 manual subtitle tracks PUBLISHED in YouTube Studio Dec 2, 2026 (~17:38 EST, verified in Studio): English (Studio SRT, `episodes/ep7-sdr/subtitles/sdr.en.studio.srt`, 59 cues, +10 s intro-card shift, last cue ends 207.747 s) + French, Spanish, Italian, Portuguese (BR), Chinese (Simplified), Punjabi, Hindi — all on the intro-offset Studio timing. The Hindi track was newly created for Ep7 (`episodes/ep7-sdr/script.hi.md` + `episodes/ep7-sdr/subtitles/ep7-sdr.hi.srt` in the ep7-sdr folder). Automatic tracks were left untouched.
+- **Captions / subtitles status:** EN ☑ · FR ☑ · ES ☑ · IT ☑ · PT ☑ · ZH ☑ · PA ☑ · HI ☑ — all 8 manual subtitle tracks PUBLISHED in YouTube Studio Dec 2, 2026 (~17:38 EST, verified in Studio): English (Studio SRT, `episodes/ep7-sdr/subtitles/sdr.en.studio.srt`, 59 cues, +10 s intro-card shift, last cue ends 207.747 s) + French, Spanish, Italian, Portuguese (European text — recorded as (BR) in error; true pt-BR + pt-PT Studio files are now staged, see the Ep7 manifest's Dec 2, 2026 Portuguese-split note), Chinese (Simplified), Punjabi, Hindi — all on the intro-offset Studio timing. The Hindi track was newly created for Ep7 (`episodes/ep7-sdr/script.hi.md` + `episodes/ep7-sdr/subtitles/ep7-sdr.hi.srt` in the ep7-sdr folder). Automatic tracks were left untouched.
 - **Dubs:** NOT recorded for Ep7 — studio dubs in 5 languages (fr/es/it/pt/zh) remain the open translation item for Ep7, to follow the Ep1–Ep6 pattern. Hindi dub also not recorded (series-wide Hindi dub decision still pending the owner).
 - **Hashtags / tags:** —
 - **AI disclosure:** Yes — synthetic narration voice (set on every upload that offers the setting)
@@ -541,7 +547,7 @@ Watch it on YouTube: <YouTube URL>
 By François Coulombe.
 Episode 7 — What is SDR? — previous episode: <Ep7 Reel URL, filled in at this launch>
 ```
-- **Captions / subtitles status:** EN ☐ (Studio subtitles prepared — `episodes/ep8-srgb-texture/subtitles/srgb-hardware.en.studio.srt`, built from the plain `ep8-srgb-texture.en.srt` + 10 s intro-card shift, 101 cues; first cue 10.000 s, last cue ends 340.873 s; publish at upload) · FR ☐ · ES ☐ · IT ☐ · PT ☐ · ZH ☐ · PA ☐ · HI ☐ — translated subtitle tracks and dubs follow the Ep1–Ep6 pattern after launch (translated scripts exist for fr/es/it/pt/zh/pa, moved from ep7-sdr with the split; as of the Dec 2, 2026 three-beat build they carry beats 2–3 only — beat 1's translations are PENDING and its cues are absent from those tracks for now; Hindi script not created — Hindi scripts exist for Episodes 1–6 only)
+- **Captions / subtitles status:** EN ☐ (Studio subtitles prepared — `episodes/ep8-srgb-texture/subtitles/srgb-hardware.en.studio.srt`, built from the plain `ep8-srgb-texture.en.srt` + 10 s intro-card shift, 101 cues; first cue 10.000 s, last cue ends 340.873 s; publish at upload) · FR ☐ · ES ☐ · IT ☐ · PT-BR ☐ · PT-PT ☐ · ZH ☐ · PA ☐ · HI ☐ — translated subtitle tracks and dubs follow the Ep1–Ep6 pattern after launch (translated scripts exist for fr/es/it/pt/zh/pa, moved from ep7-sdr with the split; as of the Dec 2, 2026 three-beat build they carry beats 2–3 only — beat 1's translations are PENDING and its cues are absent from those tracks for now; Hindi script not created — Hindi scripts exist for Episodes 1–6 only) UPDATE Dec 2, 2026: beat-1 translations are complete in all six languages, and Portuguese was split into separate pt-BR + pt-PT tracks (see the Ep8 manifest).
 - **Hashtags / tags:** —
 - **AI disclosure:** Yes — synthetic narration voice (set on every upload that offers the setting)
 - **Thumbnail / title-card check:** ☑ verified on the extracted portrait intro-card frame — title-first card reads "What is an sRGB texture?" in Ep8's violet hue (242.6°), label-free centre tile; cover asset: `publishing/assets/ep8-reel-cover-introcard.png` (settled 6.5 s frame of the portrait card)

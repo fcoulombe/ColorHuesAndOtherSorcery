@@ -20,20 +20,26 @@ TITLES = {
     "ep3-hsv": "Color Models: HSV",
     "ep4-lms-pantone-xyz": "LMS, Pantones, LUV, XYZ",
     "ep5-color-space": "What is a Color Space?",
-    "ep6-dynamic-range": "Dynamic Range, Transfer Function, Tone Mapping",
+    "ep6-dynamic-range": "What is dynamic range?",
     "ep7-sdr": "SDR",
     "ep8-srgb-texture": "What is an sRGB texture?",
-    "ep9-ycbcr": "Y'CbCr",
-    "ep10-ycbcr-texture": "What is a YCbCr texture?",
-    "ep11-dci-p3": "DCI-P3",
-    "ep12-hdr": "HDR",
-    "ep13-light-perception": "Light and Perception",
-    "ep14-bt-standards": "ITU BT Standards",
-    "ep15-optics-lenses": "Optics and Lenses",
-    "ep16-display-fundamentals": "Display Fundamentals",
-    "ep17-projectors": "Projectors",
-    "ep18-screens": "Screens",
-    "ep19-paint": "Paint",
+    "ep9-bt-standards": "ITU BT Standards",
+    "ep10-ycbcr": "Y'CbCr",
+    "ep11-ycbcr-texture": "What is a YCbCr texture?",
+    "ep12-dci-p3": "DCI-P3",
+    "ep13-hdr": "HDR",
+    "ep14-swapchain-colorspace": "VK_EXT_swapchain_colorspace",
+    "ep15-pq": "What is PQ?",
+    "ep16-hlog": "What is HLOG?",
+    "ep17-dolby-vision": "What is Dolby Vision?",
+    "ep18-rgbm": "What is RGBM?",
+    "ep19-bc6h": "What is BC6H?",
+    "ep20-light-perception": "What is Light and Perception?",
+    "ep21-optics-lenses": "What is Optic and Lenses?",
+    "ep22-display-fundamentals": "Display Fundamentals",
+    "ep23-projectors": "Projectors",
+    "ep24-screens": "Screens",
+    "ep25-paint": "Paint",
 }
 
 # Canonical series order + public episode numbers (owner reorder,
@@ -46,17 +52,22 @@ TITLES = {
 # the slug prefix.
 # Dec 3, 2026 (owner): BT Standards moves to Episode 9 (right after
 # the sRGB texture episode); YCbCr becomes Episode 10 and the
-# YCbCr texture episode becomes Episode 11. Folder renames ride
-# the single rename pass; the ORDER below already reflects the
-# new public numbers.
+# YCbCr texture episode becomes Episode 11. Six new HDR-arc
+# episodes (14-19: swapchain colour space, PQ, HLOG, Dolby Vision,
+# RGBM, BC6H) were added as script drafts, and the single rename
+# pass renamed the folders to this FINAL 25-episode order, so slug
+# prefixes and public numbers agree again. Episodes 14-19 have no
+# folders yet; they are listed so their numbers are reserved.
 ORDER = [
     "ep1-intro", "ep2-whats-a-color-model", "ep3-hsv",
     "ep4-lms-pantone-xyz", "ep5-color-space", "ep6-dynamic-range",
-    "ep7-sdr", "ep8-srgb-texture", "ep14-bt-standards", "ep9-ycbcr",
-    "ep10-ycbcr-texture", "ep11-dci-p3",
-    "ep12-hdr", "ep13-light-perception",
-    "ep15-optics-lenses", "ep16-display-fundamentals",
-    "ep17-projectors", "ep18-screens", "ep19-paint",
+    "ep7-sdr", "ep8-srgb-texture", "ep9-bt-standards", "ep10-ycbcr",
+    "ep11-ycbcr-texture", "ep12-dci-p3", "ep13-hdr",
+    "ep14-swapchain-colorspace", "ep15-pq", "ep16-hlog",
+    "ep17-dolby-vision", "ep18-rgbm", "ep19-bc6h",
+    "ep20-light-perception", "ep21-optics-lenses",
+    "ep22-display-fundamentals", "ep23-projectors", "ep24-screens",
+    "ep25-paint",
 ]
 EPNUM = {slug: i + 1 for i, slug in enumerate(ORDER)}
 

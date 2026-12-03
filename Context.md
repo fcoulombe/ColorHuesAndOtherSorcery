@@ -376,17 +376,23 @@ Folders under `episodes/`, map in `series-episode-map.md`:
 | 6 | ep6-dynamic-range | What is dynamic range? |
 | 7 | ep7-sdr | What is SDR? |
 | 8 | ep8-srgb-texture | What is an sRGB texture? |
-| 9 | ep9-ycbcr | What is Y'CbCr / YUV? |
-| 10 | ep10-ycbcr-texture | What is a YCbCr texture? (PRODUCED Dec 3, 2026 — public number is Episode 11 after the owner's Dec 3 renumbering: BT Standards → Ep 9, YCbCr → Ep 10; folder rename to ep11-ycbcr-texture rides the rename pass) |
-| 11 | ep11-dci-p3 | What is DCI-P3? |
-| 12 | ep12-hdr | What is HDR? |
-| 13 | ep13-light-perception | What is Light and Perception? |
-| 14 | ep14-bt-standards | ITU BT Standards (Rec.601/709/2020/2100…) |
-| 15 | ep15-optics-lenses | Optics and Lenses |
-| 16 | ep16-display-fundamentals | Display Fundamentals |
-| 17 | ep17-projectors | Projectors Technology |
-| 18 | ep18-screens | Screens Technology |
-| 19 | ep19-paint | How does paint work? |
+| 9 | ep9-bt-standards | What is ITU Recommendations BT Standards? (Rec.601/709/2020/2100…) |
+| 10 | ep10-ycbcr | What is Y'CbCr / YUV? |
+| 11 | ep11-ycbcr-texture | What is a YCbCr texture? (PRODUCED Dec 3, 2026) |
+| 12 | ep12-dci-p3 | What is DCI-P3? |
+| 13 | ep13-hdr | What is HDR? |
+| 14 | ep14-swapchain-colorspace | What is VK_EXT_swapchain_colorspace? (SCRIPT DRAFT Dec 3, 2026 — not yet produced, no folder yet) |
+| 15 | ep15-pq | What is PQ? (SCRIPT DRAFT Dec 3, 2026 — not yet produced, no folder yet) |
+| 16 | ep16-hlog | What is HLOG? (SCRIPT DRAFT Dec 3, 2026 — not yet produced, no folder yet) |
+| 17 | ep17-dolby-vision | What is Dolby Vision? (SCRIPT DRAFT Dec 3, 2026 — not yet produced, no folder yet) |
+| 18 | ep18-rgbm | What is RGBM? (SCRIPT DRAFT Dec 3, 2026 — not yet produced, no folder yet) |
+| 19 | ep19-bc6h | What is BC6H? (SCRIPT DRAFT Dec 3, 2026 — not yet produced, no folder yet) |
+| 20 | ep20-light-perception | What is Light and Perception? |
+| 21 | ep21-optics-lenses | What is Optic and Lenses? |
+| 22 | ep22-display-fundamentals | Display Fundamentals |
+| 23 | ep23-projectors | Projectors Technology |
+| 24 | ep24-screens | Screens Technology |
+| 25 | ep25-paint | How does paint work? |
 
 Series reorder (owner, Nov 28, 2026): the old episodes 13–16 (SDR,
 Y'CbCr, DCI-P3, HDR) moved up to positions 7–10, and the old 7–12
@@ -426,19 +432,19 @@ the SDR tab's API section).
 Folder rename + new Episode 10 (owner, Dec 3, 2026): the episode
 folders were renamed to match the episode numbers — ep13-sdr →
 ep7-sdr, ep18-srgb-hardware → ep8-srgb-texture, ep14-ycbcr →
-ep9-ycbcr, ep15-dci-p3 → ep11-dci-p3, ep16-hdr → ep12-hdr,
-ep7-light-perception → ep13-light-perception, ep8-bt-standards →
-ep14-bt-standards, ep9-optics-lenses → ep15-optics-lenses,
-ep10-display-fundamentals → ep16-display-fundamentals,
-ep11-projectors → ep17-projectors, ep12-screens → ep18-screens,
-ep17-paint → ep19-paint — and every slug reference in code and docs
+ep10-ycbcr, ep15-dci-p3 → ep12-dci-p3, ep16-hdr → ep13-hdr,
+ep7-light-perception → ep20-light-perception, ep8-bt-standards →
+ep9-bt-standards, ep9-optics-lenses → ep21-optics-lenses,
+ep10-display-fundamentals → ep22-display-fundamentals,
+ep11-projectors → ep23-projectors, ep12-screens → ep24-screens,
+ep17-paint → ep25-paint — and every slug reference in code and docs
 was rewritten to match (subtitle filenames included; generated media
 in out/ keeps its old names until the next build regenerates it under
 the new slug). A NEW Episode 10, "What is a YCbCr texture?" (sampler
 YCbCr conversion in graphics APIs — VK_KHR_sampler_ycbcr_conversion
 and its Metal/Direct3D counterparts), was decided the same day; it was
 PRODUCED the same day (Dec 3, 2026, built + VM-verified; see the
-episode manifest) in folder ep10-ycbcr-texture. A later owner decision
+episode manifest) in folder ep11-ycbcr-texture. A later owner decision
 the same day moved BT Standards to Episode 9, making YCbCr Episode 10
 and this episode Episode 11 (card hue 295.1°); its folder rename to
 ep11-ycbcr-texture rides the single rename pass. Ep9's content is unchanged — the owner ruled it
@@ -447,6 +453,36 @@ series is now 19 episodes; DCI-P3..Paint shifted to 11–19 and their
 card hues follow the new numbers. Earlier dated entries in this file
 keep the old folder names — they record what the folders were called
 at the time.
+
+Rename pass to the FINAL 25-episode order (owner decisions, Dec 3,
+2026; pass executed the same day): BT Standards moved to Episode 9,
+immediately after "What is an sRGB texture?", and six new HDR-arc
+episodes were inserted after HDR — "What is
+VK_EXT_swapchain_colorspace?" (14), "What is PQ?" (15), "What is
+HLOG?" (16), "What is Dolby Vision?" (17), "What is RGBM?" (18),
+"What is BC6H?" (19) — all six as script drafts in doc-review/,
+awaiting the owner's approval, with no folders yet (their slugs and
+golden-angle hues are reserved in build_all.py, clean_all.py,
+make_intro_cards.py and gen_dashboard.py). Folder renames in this
+pass: ep9-ycbcr → ep10-ycbcr, ep10-ycbcr-texture →
+ep11-ycbcr-texture, ep11-dci-p3 → ep12-dci-p3, ep12-hdr → ep13-hdr,
+ep14-bt-standards → ep9-bt-standards, ep13-light-perception →
+ep20-light-perception, ep15-optics-lenses → ep21-optics-lenses,
+ep16-display-fundamentals → ep22-display-fundamentals,
+ep17-projectors → ep23-projectors, ep18-screens → ep24-screens,
+ep19-paint → ep25-paint. Subtitle filenames followed their folders;
+generated media in out/ keeps its old names until the next build.
+Card hues follow the new numbers (golden angle): BT(9)=20.1°,
+YCbCr(10)=157.6°, DCI-P3(12)=72.6°, HDR(13)=210.1°,
+Light(20)=92.7°, Optics(21)=230.2°, Display(22)=7.7°,
+Projectors(23)=145.2°, Screens(24)=282.7°, Paint(25)=60.2°
+(YCbCr texture stays 295.1° at 11); intro and outro cards for the
+renumbered episodes were regenerated in this pass, and the finals
+pick them up at the next build. One spoken reference broke and was
+fixed in this pass: ep13-hdr beat 1's "Episode Thirteen takes that
+standard apart" (BT Standards) is now "Episode Nine" — re-recorded
+with Rueful Umbrella, with the same cue updated in every translated
+script and subtitle track.
 
 Episode 1 specifics: 7 beats; beat 2 (the "Color" section) is split into two
 narration files (beat2a/beat2b) with two visuals (eye, then paint-swatch wall);

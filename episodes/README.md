@@ -13,26 +13,33 @@ clips are kept), `audio/` (archived TTS narration), `panels/` + `panels.py`
 (portrait frames and captions), `build.py` (run it to rebuild all outputs
 into `out/`), `manifest.md` (inputs, prompts, assignments, known issues).
 
-Series order (folder names match the episode numbers — renamed Dec 3, 2026):
+Series order (folder names match the episode numbers — final
+25-episode order, rename pass Dec 3, 2026):
 1. `ep1-intro/` — Intro: Colors are complicated (series opener)
 2. `ep2-whats-a-color-model/` — What's a Color Model (Color Fundamental arc)
 3. `ep3-hsv/` — What is a Color Model? HSV
 4. `ep4-lms-pantone-xyz/` — What is a Color Model? LMS, Pantones, LUV, XYZ
 5. `ep5-color-space/` — What is a Color Space?
-6. `ep6-dynamic-range/` — Dynamic Range, Transfer Function and Tone Mapping
+6. `ep6-dynamic-range/` — What is dynamic range?
 7. `ep7-sdr/` — What is SDR? (Standard Dynamic Range)
 8. `ep8-srgb-texture/` — What is an sRGB texture?
-9. `ep9-ycbcr/` — What is Y'CbCr / YUV?
-10. `ep10-ycbcr-texture/` — What is a YCbCr texture? (planned — not yet produced; folder does not exist yet)
-11. `ep11-dci-p3/` — What is DCI-P3? (source tab is two sentences — short episode)
-12. `ep12-hdr/` — What is HDR? (High Dynamic Range)
-13. `ep13-light-perception/` — Light and Perception
-14. `ep14-bt-standards/` — What is ITU Recommendations BT Standards?
-15. `ep15-optics-lenses/` — Optic and Lenses
-16. `ep16-display-fundamentals/` — Display Fundamentals
-17. `ep17-projectors/` — Projectors Technology
-18. `ep18-screens/` — Screens Technology
-19. `ep19-paint/` — How does paint work? (paint tab has no paint-specific research — built only from its subtractive-mixing material; see its source.md)
+9. `ep9-bt-standards/` — What is ITU Recommendations BT Standards?
+10. `ep10-ycbcr/` — What is Y'CbCr / YUV?
+11. `ep11-ycbcr-texture/` — What is a YCbCr texture?
+12. `ep12-dci-p3/` — What is DCI-P3? (source tab is two sentences — short episode)
+13. `ep13-hdr/` — What is HDR? (High Dynamic Range)
+14. `ep14-swapchain-colorspace/` — What is VK_EXT_swapchain_colorspace? (script draft only — folder does not exist yet)
+15. `ep15-pq/` — What is PQ? (script draft only — folder does not exist yet)
+16. `ep16-hlog/` — What is HLOG? (script draft only — folder does not exist yet)
+17. `ep17-dolby-vision/` — What is Dolby Vision? (script draft only — folder does not exist yet)
+18. `ep18-rgbm/` — What is RGBM? (script draft only — folder does not exist yet)
+19. `ep19-bc6h/` — What is BC6H? (script draft only — folder does not exist yet)
+20. `ep20-light-perception/` — What is Light and Perception?
+21. `ep21-optics-lenses/` — What is Optic and Lenses?
+22. `ep22-display-fundamentals/` — Display Fundamentals
+23. `ep23-projectors/` — Projectors Technology
+24. `ep24-screens/` — Screens Technology
+25. `ep25-paint/` — How does paint work? (paint tab has no paint-specific research — built only from its subtractive-mixing material; see its source.md)
 
 Shared series assets stay in `../episode/` (sting MP4s, dub track) and
 `../cover-page-image.png`. Production rules: no presenter to camera;

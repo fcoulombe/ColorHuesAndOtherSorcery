@@ -8,7 +8,7 @@ For each episode folder under episodes/, runs in order:
 
 Usage:
   python3 build_all.py                     # all episodes, in order
-  python3 build_all.py ep15-optics-lenses   # one episode
+  python3 build_all.py ep21-optics-lenses   # one episode
   python3 build_all.py ep3 ep5 ep16        # several, by number or folder name
   python3 build_all.py --from ep7          # from this episode onward
   python3 build_all.py --collect-only      # skip building; just collect finals
@@ -67,18 +67,22 @@ def collect(slug):
     return len(names)
 
 
-# Canonical series order (owner reorder, Nov 28, 2026: old 13-16 --
-# SDR, Y'CbCr, DCI-P3, HDR -- moved to positions 7-10; old 7-12
-# shifted to 11-16; folder slugs unchanged. Dec 1, 2026: Ep7 split --
-# its beats 5-6 became the new Episode 8, ep8-srgb-texture, and the
-# old Episodes 8-17 shifted to 9-18; the series is now 18 episodes.)
+# Canonical series order -- FINAL 25-episode order (owner, Dec 3,
+# 2026; the single rename pass moved the folders to match): BT
+# Standards sits at Episode 9, right after the sRGB texture episode;
+# six new HDR-arc episodes (swapchain colour space, PQ, HLOG, Dolby
+# Vision, RGBM, BC6H) are Episodes 14-19. Episodes 14-19 are
+# script drafts only -- they have no folders yet, and all_slugs()
+# filters CANONICAL by os.path.isdir, so they join the build
+# automatically once produced.
 CANONICAL = [
     "ep1-intro", "ep2-whats-a-color-model", "ep3-hsv", "ep4-lms-pantone-xyz",
     "ep5-color-space", "ep6-dynamic-range", "ep7-sdr", "ep8-srgb-texture",
-    "ep9-ycbcr", "ep10-ycbcr-texture", "ep11-dci-p3", "ep12-hdr",
-    "ep13-light-perception",
-    "ep14-bt-standards", "ep15-optics-lenses", "ep16-display-fundamentals",
-    "ep17-projectors", "ep18-screens", "ep19-paint",
+    "ep9-bt-standards", "ep10-ycbcr", "ep11-ycbcr-texture", "ep12-dci-p3",
+    "ep13-hdr", "ep14-swapchain-colorspace", "ep15-pq", "ep16-hlog",
+    "ep17-dolby-vision", "ep18-rgbm", "ep19-bc6h",
+    "ep20-light-perception", "ep21-optics-lenses", "ep22-display-fundamentals",
+    "ep23-projectors", "ep24-screens", "ep25-paint",
 ]
 
 

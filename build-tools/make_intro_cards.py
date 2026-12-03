@@ -74,14 +74,14 @@ GREY = (190, 190, 200)
 # FOLDER RENAME + NEW EPISODE 10 (owner, Dec 3, 2026): the episode
 # folders were renamed to match the episode numbers (old -> new:
 # ep13-sdr -> ep7-sdr, ep18-srgb-hardware -> ep8-srgb-texture,
-# ep14-ycbcr -> ep9-ycbcr, ep15-dci-p3 -> ep11-dci-p3,
-# ep16-hdr -> ep12-hdr, ep7-light-perception -> ep13-light-perception,
-# ep8-bt-standards -> ep14-bt-standards,
-# ep9-optics-lenses -> ep15-optics-lenses,
-# ep10-display-fundamentals -> ep16-display-fundamentals,
-# ep11-projectors -> ep17-projectors, ep12-screens -> ep18-screens,
-# ep17-paint -> ep19-paint), and a NEW Episode 10 was inserted:
-# ep10-ycbcr-texture, "What is a YCbCr texture?" (planned, not yet
+# ep14-ycbcr -> ep10-ycbcr, ep15-dci-p3 -> ep12-dci-p3,
+# ep16-hdr -> ep13-hdr, ep7-light-perception -> ep20-light-perception,
+# ep8-bt-standards -> ep9-bt-standards,
+# ep9-optics-lenses -> ep21-optics-lenses,
+# ep10-display-fundamentals -> ep22-display-fundamentals,
+# ep11-projectors -> ep23-projectors, ep12-screens -> ep24-screens,
+# ep17-paint -> ep25-paint), and a NEW Episode 10 was inserted:
+# ep11-ycbcr-texture, "What is a YCbCr texture?" (planned, not yet
 # produced -- it is listed here so positions and hues are correct;
 # its folder does not exist yet). The series is now 19 episodes.
 # DCI-P3..Paint shifted to 11-19 and their hues follow the new
@@ -89,25 +89,33 @@ GREY = (190, 190, 200)
 # BT(14)=347.6, Optics(15)=125.1, Display(16)=262.6,
 # Projectors(17)=40.1, Screens(18)=177.6, Paint(19)=315.1.
 # Episodes 1-9 keep their hues.
-# BT STANDARDS MOVE (owner, Dec 3, 2026): "What is ITU
-# Recommendations BT Standards?" moves to immediately after the
-# sRGB texture episode: BT Standards becomes Episode 9, YCbCr
-# becomes Episode 10, and the YCbCr texture episode becomes
-# Episode 11; DCI-P3..Paint shift to 12-19 and their hues follow
-# the new positions: BT(9)=20.1, YCbCr(10)=157.6, YCbCr
-# texture(11)=295.1, DCI-P3(12)=72.6, HDR(13)=210.1,
-# Light(14)=347.6, Optics(15)=125.1, Display(16)=262.6,
-# Projectors(17)=40.1, Screens(18)=177.6, Paint(19)=315.1.
-# Folder renames ride along in the single rename pass; the slugs
-# below are the current folder names in the NEW order.
+# BT STANDARDS MOVE + HDR ARC + THE RENAME PASS (owner, Dec 3,
+# 2026): BT Standards moved to Episode 9 (immediately after the
+# sRGB texture episode), and six new HDR-arc episodes were inserted
+# after HDR: VK_EXT_swapchain_colorspace (14), PQ (15), HLOG (16),
+# Dolby Vision (17), RGBM (18), BC6H (19) -- script drafts only, no
+# folders yet; they are listed here so positions and hues are
+# reserved. The single rename pass then renamed the folders to the
+# FINAL 25-episode order below (ep9-ycbcr -> ep10-ycbcr;
+# ep14-bt-standards -> ep9-bt-standards;
+# ep13-light-perception -> ep20-light-perception; etc.), and the
+# renumbered episodes' hues follow the new positions:
+# BT(9)=20.1, YCbCr(10)=157.6, YCbCr texture(11)=295.1,
+# DCI-P3(12)=72.6, HDR(13)=210.1, swapchain(14)=347.6, PQ(15)=125.1,
+# HLOG(16)=262.6, Dolby Vision(17)=40.1, RGBM(18)=177.6,
+# BC6H(19)=315.1, Light(20)=92.7, Optics(21)=230.2,
+# Display(22)=7.7, Projectors(23)=145.2, Screens(24)=282.7,
+# Paint(25)=60.2.
 _EPISODE_ORDER = [
     "ep1-intro", "ep2-whats-a-color-model", "ep3-hsv",
     "ep4-lms-pantone-xyz", "ep5-color-space", "ep6-dynamic-range",
-    "ep7-sdr", "ep8-srgb-texture", "ep14-bt-standards", "ep9-ycbcr",
-    "ep10-ycbcr-texture", "ep11-dci-p3", "ep12-hdr",
-    "ep13-light-perception", "ep15-optics-lenses",
-    "ep16-display-fundamentals", "ep17-projectors", "ep18-screens",
-    "ep19-paint",
+    "ep7-sdr", "ep8-srgb-texture", "ep9-bt-standards", "ep10-ycbcr",
+    "ep11-ycbcr-texture", "ep12-dci-p3", "ep13-hdr",
+    "ep14-swapchain-colorspace", "ep15-pq", "ep16-hlog",
+    "ep17-dolby-vision", "ep18-rgbm", "ep19-bc6h",
+    "ep20-light-perception", "ep21-optics-lenses",
+    "ep22-display-fundamentals", "ep23-projectors", "ep24-screens",
+    "ep25-paint",
 ]
 EPISODE_HUES = {
     slug: round((n * 137.508) % 360.0, 1)
