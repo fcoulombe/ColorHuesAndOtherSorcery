@@ -1,0 +1,37 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 858 l 687 858 b 695 858 701 864 701 872 l 701 961 b 701 969 695 975 687 975 l 33 975 b 25 975 19 969 19 961 l 19 872 b 19 864 25 858 33 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:04.94,Cap,,0,0,0,,That brightness channel is called\Nluma, and the prime matters.
+Dialogue: 0,0:00:04.94,0:00:11.86,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 48 858 l 672 858 b 680 858 686 864 686 872 l 686 961 b 686 969 680 975 672 975 l 48 975 b 40 975 34 969 34 961 l 34 872 b 34 864 40 858 48 858{\p0}
+Dialogue: 1,0:00:04.94,0:00:11.86,Cap,,0,0,0,,The Y in Y′CbCr is a Y′, and a Y′\Nis not plain Y.
+Dialogue: 0,0:00:11.86,0:00:16.30,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 77 858 l 643 858 b 650 858 657 864 657 872 l 657 961 b 657 969 650 975 643 975 l 77 975 b 70 975 63 969 63 961 l 63 872 b 63 864 70 858 77 858{\p0}
+Dialogue: 1,0:00:11.86,0:00:16.30,Cap,,0,0,0,,Plain Y is luminance, a linear\Nmeasure of light.
+Dialogue: 0,0:00:16.30,0:00:18.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 98 858 l 622 858 b 629 858 636 864 636 872 l 636 961 b 636 969 629 975 622 975 l 98 975 b 91 975 84 969 84 961 l 84 872 b 84 864 91 858 98 858{\p0}
+Dialogue: 1,0:00:16.30,0:00:18.78,Cap,,0,0,0,,The Y′ is gamma-encoded\Nbrightness,
+Dialogue: 0,0:00:18.78,0:00:20.75,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 124 858 l 596 858 b 603 858 610 864 610 872 l 610 961 b 610 969 603 975 596 975 l 124 975 b 117 975 110 969 110 961 l 110 872 b 110 864 117 858 124 858{\p0}
+Dialogue: 1,0:00:18.78,0:00:20.75,Cap,,0,0,0,,computed from\Ngamma-corrected RGB.
+Dialogue: 0,0:00:20.75,0:00:24.21,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 56 910 l 664 910 b 672 910 678 916 678 924 l 678 961 b 678 969 672 975 664 975 l 56 975 b 48 975 42 969 42 961 l 42 924 b 42 916 48 910 56 910{\p0}
+Dialogue: 1,0:00:20.75,0:00:24.21,Cap,,0,0,0,,In BT.601, it is a weighted sum:
+Dialogue: 0,0:00:24.21,0:00:27.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 63 858 l 657 858 b 665 858 671 864 671 872 l 671 961 b 671 969 665 975 657 975 l 63 975 b 55 975 49 969 49 961 l 49 872 b 49 864 55 858 63 858{\p0}
+Dialogue: 1,0:00:24.21,0:00:27.67,Cap,,0,0,0,,zero point two nine nine times\Nred,
+Dialogue: 0,0:00:27.67,0:00:31.62,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 51 858 l 669 858 b 677 858 683 864 683 872 l 683 961 b 683 969 677 975 669 975 l 51 975 b 43 975 37 969 37 961 l 37 872 b 37 864 43 858 51 858{\p0}
+Dialogue: 1,0:00:27.67,0:00:31.62,Cap,,0,0,0,,plus zero point five eight seven\Ntimes green,
+Dialogue: 0,0:00:31.62,0:00:35.57,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 82 858 l 638 858 b 646 858 652 864 652 872 l 652 961 b 652 969 646 975 638 975 l 82 975 b 74 975 68 969 68 961 l 68 872 b 68 864 74 858 82 858{\p0}
+Dialogue: 1,0:00:31.62,0:00:35.57,Cap,,0,0,0,,plus zero point one one four\Ntimes blue.
+Dialogue: 0,0:00:35.57,0:00:38.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 910 l 677 910 b 684 910 691 916 691 924 l 691 961 b 691 969 684 975 677 975 l 43 975 b 36 975 29 969 29 961 l 29 924 b 29 916 36 910 43 910{\p0}
+Dialogue: 1,0:00:35.57,0:00:38.04,Cap,,0,0,0,,Cb is the blue-difference signal,
+Dialogue: 0,0:00:38.04,0:00:41.01,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 86 858 l 634 858 b 642 858 648 864 648 872 l 648 961 b 648 969 642 975 634 975 l 86 975 b 78 975 72 969 72 961 l 72 872 b 72 864 78 858 86 858{\p0}
+Dialogue: 1,0:00:38.04,0:00:41.01,Cap,,0,0,0,,and Cr is the red-difference\Nsignal.
+Dialogue: 0,0:00:41.01,0:00:42.99,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 139 910 l 581 910 b 588 910 595 916 595 924 l 595 961 b 595 969 588 975 581 975 l 139 975 b 132 975 125 969 125 961 l 125 924 b 125 916 132 910 139 910{\p0}
+Dialogue: 1,0:00:41.01,0:00:42.99,Cap,,0,0,0,,Green is never stored.
+Dialogue: 0,0:00:42.99,0:00:45.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 66 910 l 654 910 b 661 910 668 916 668 924 l 668 961 b 668 969 661 975 654 975 l 66 975 b 59 975 52 969 52 961 l 52 924 b 52 916 59 910 66 910{\p0}
+Dialogue: 1,0:00:42.99,0:00:45.46,Cap,,0,0,0,,It comes back by subtraction.

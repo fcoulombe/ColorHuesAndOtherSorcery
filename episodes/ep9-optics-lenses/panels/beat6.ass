@@ -1,0 +1,29 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.69,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 74 858 l 646 858 b 654 858 660 864 660 872 l 660 961 b 660 969 654 975 646 975 l 74 975 b 66 975 60 969 60 961 l 60 872 b 60 864 66 858 74 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:03.69,Cap,,0,0,0,,Exposure range is the span a\Nsystem can capture.
+Dialogue: 0,0:00:03.69,0:00:08.21,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 858 l 682 858 b 690 858 696 864 696 872 l 696 961 b 696 969 690 975 682 975 l 38 975 b 30 975 24 969 24 961 l 24 872 b 24 864 30 858 38 858{\p0}
+Dialogue: 1,0:00:03.69,0:00:08.21,Cap,,0,0,0,,It can mean the sensitivity range\Nof film or a sensor,
+Dialogue: 0,0:00:08.21,0:00:11.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 68 858 l 652 858 b 660 858 666 864 666 872 l 666 961 b 666 969 660 975 652 975 l 68 975 b 60 975 54 969 54 961 l 54 872 b 54 864 60 858 68 858{\p0}
+Dialogue: 1,0:00:08.21,0:00:11.50,Cap,,0,0,0,,or the luminosity range of the\Nscene itself.
+Dialogue: 0,0:00:11.50,0:00:13.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 50 910 l 670 910 b 678 910 684 916 684 924 l 684 961 b 684 969 678 975 670 975 l 50 975 b 42 975 36 969 36 961 l 36 924 b 36 916 42 910 50 910{\p0}
+Dialogue: 1,0:00:11.50,0:00:13.96,Cap,,0,0,0,,It is usually expressed in stops,
+Dialogue: 0,0:00:13.96,0:00:16.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 112 858 l 608 858 b 616 858 622 864 622 872 l 622 961 b 622 969 616 975 608 975 l 112 975 b 104 975 98 969 98 961 l 98 872 b 98 864 104 858 112 858{\p0}
+Dialogue: 1,0:00:13.96,0:00:16.83,Cap,,0,0,0,,from the logarithm of the\Ncontrast ratio.
+Dialogue: 0,0:00:16.83,0:00:20.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 79 858 l 641 858 b 649 858 655 864 655 872 l 655 961 b 655 969 649 975 641 975 l 79 975 b 71 975 65 969 65 961 l 65 872 b 65 864 71 858 79 858{\p0}
+Dialogue: 1,0:00:16.83,0:00:20.94,Cap,,0,0,0,,Average digital video covers\Nabout five and a half stops.
+Dialogue: 0,0:00:20.94,0:00:22.58,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 56 910 l 664 910 b 672 910 678 916 678 924 l 678 961 b 678 969 672 975 664 975 l 56 975 b 48 975 42 969 42 961 l 42 924 b 42 916 48 910 56 910{\p0}
+Dialogue: 1,0:00:20.94,0:00:22.58,Cap,,0,0,0,,Film reaches roughly fourteen.
+Dialogue: 0,0:00:22.58,0:00:25.86,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 858 l 674 858 b 682 858 688 864 688 872 l 688 961 b 688 969 682 975 674 975 l 46 975 b 38 975 32 969 32 961 l 32 872 b 32 864 38 858 46 858{\p0}
+Dialogue: 1,0:00:22.58,0:00:25.86,Cap,,0,0,0,,Changing your exposure moves\Nyou inside that range.
+Dialogue: 0,0:00:25.86,0:00:28.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 76 858 l 644 858 b 652 858 658 864 658 872 l 658 961 b 658 969 652 975 644 975 l 76 975 b 68 975 62 969 62 961 l 62 872 b 62 864 68 858 76 858{\p0}
+Dialogue: 1,0:00:25.86,0:00:28.74,Cap,,0,0,0,,It does not change the range\Nitself.

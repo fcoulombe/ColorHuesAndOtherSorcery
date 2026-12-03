@@ -1,0 +1,31 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.95,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 113 910 l 607 910 b 614 910 621 916 621 924 l 621 961 b 621 969 614 975 607 975 l 113 975 b 106 975 99 969 99 961 l 99 924 b 99 916 106 910 113 910{\p0}
+Dialogue: 1,0:00:00.00,0:00:01.95,Cap,,0,0,0,,Dynamic range is a ratio:
+Dialogue: 0,0:00:01.95,0:00:06.25,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 47 858 l 673 858 b 681 858 687 864 687 872 l 687 961 b 687 969 681 975 673 975 l 47 975 b 39 975 33 969 33 961 l 33 872 b 33 864 39 858 47 858{\p0}
+Dialogue: 1,0:00:01.95,0:00:06.25,Cap,,0,0,0,,the largest value a system can\Nhandle, divided by the smallest.
+Dialogue: 0,0:00:06.25,0:00:09.38,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 59 858 l 661 858 b 668 858 675 864 675 872 l 675 961 b 675 969 668 975 661 975 l 59 975 b 52 975 45 969 45 961 l 45 872 b 45 864 52 858 59 858{\p0}
+Dialogue: 1,0:00:06.25,0:00:09.38,Cap,,0,0,0,,For light, we usually count it in\Nstops.
+Dialogue: 0,0:00:09.38,0:00:12.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 59 910 l 661 910 b 669 910 675 916 675 924 l 675 961 b 675 969 669 975 661 975 l 59 975 b 51 975 45 969 45 961 l 45 924 b 45 916 51 910 59 910{\p0}
+Dialogue: 1,0:00:09.38,0:00:12.11,Cap,,0,0,0,,One stop is a doubling of light.
+Dialogue: 0,0:00:12.11,0:00:14.45,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 51 910 l 669 910 b 677 910 683 916 683 924 l 683 961 b 683 969 677 975 669 975 l 51 975 b 43 975 37 969 37 961 l 37 924 b 37 916 43 910 51 910{\p0}
+Dialogue: 1,0:00:12.11,0:00:14.45,Cap,,0,0,0,,Two stops, four times as much.
+Dialogue: 0,0:00:14.45,0:00:16.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 79 858 l 641 858 b 649 858 655 864 655 872 l 655 961 b 655 969 649 975 641 975 l 79 975 b 71 975 65 969 65 961 l 65 872 b 65 864 71 858 79 858{\p0}
+Dialogue: 1,0:00:14.45,0:00:16.80,Cap,,0,0,0,,Ten stops, about a thousand\Ntimes.
+Dialogue: 0,0:00:16.80,0:00:21.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 51 858 l 669 858 b 677 858 683 864 683 872 l 683 961 b 683 969 677 975 669 975 l 51 975 b 43 975 37 969 37 961 l 37 872 b 37 864 43 858 51 858{\p0}
+Dialogue: 1,0:00:16.80,0:00:21.09,Cap,,0,0,0,,A real scene at sunset can hold\Nfourteen stops or more,
+Dialogue: 0,0:00:21.09,0:00:23.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 858 l 671 858 b 679 858 685 864 685 872 l 685 961 b 685 969 679 975 671 975 l 49 975 b 41 975 35 969 35 961 l 35 872 b 35 864 41 858 49 858{\p0}
+Dialogue: 1,0:00:21.09,0:00:23.83,Cap,,0,0,0,,from deep shadow to the bright\Nsky.
+Dialogue: 0,0:00:23.83,0:00:26.95,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 858 l 677 858 b 685 858 691 864 691 872 l 691 961 b 691 969 685 975 677 975 l 43 975 b 35 975 29 969 29 961 l 29 872 b 29 864 35 858 43 858{\p0}
+Dialogue: 1,0:00:23.83,0:00:26.95,Cap,,0,0,0,,That gap, between the brightest\Nand the darkest,
+Dialogue: 0,0:00:26.95,0:00:30.08,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 45 858 l 675 858 b 683 858 689 864 689 872 l 689 961 b 689 969 683 975 675 975 l 45 975 b 37 975 31 969 31 961 l 31 872 b 31 864 37 858 45 858{\p0}
+Dialogue: 1,0:00:26.95,0:00:30.08,Cap,,0,0,0,,is the range everything else has\Nto fit.

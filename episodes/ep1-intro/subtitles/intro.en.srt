@@ -1,0 +1,255 @@
+1
+00:00:00,000 --> 00:00:02,462
+"sRGB. That thing is pretty straightforward, right?"
+
+2
+00:00:02,462 --> 00:00:05,979
+That is the question that got me into this mess.
+
+3
+00:00:05,979 --> 00:00:11,255
+I asked it to the head of lookdev at the VFX studio I was working
+
+4
+00:00:11,255 --> 00:00:12,310
+at.
+
+5
+00:00:12,310 --> 00:00:14,772
+He just stared back at me, shell-shocked.
+
+6
+00:00:14,772 --> 00:00:18,641
+You could tell he had one too many color battle scars.
+
+7
+00:00:18,641 --> 00:00:20,400
+And that picked my interest.
+
+8
+00:00:20,400 --> 00:00:22,391
+So what are colors anyway?
+
+9
+00:00:22,391 --> 00:00:24,381
+When you think about it,
+
+10
+00:00:24,381 --> 00:00:27,964
+a color doesn't really exist without an observer —
+
+11
+00:00:27,964 --> 00:00:31,150
+light bounces off the world, reaches your eye,
+
+12
+00:00:31,150 --> 00:00:35,131
+and your visual system interprets it as a colorful image.
+
+13
+00:00:35,131 --> 00:00:39,908
+Red doesn't really exist, except as a word for a certain hue.
+
+14
+00:00:39,908 --> 00:00:41,501
+And you've probably wondered:
+
+15
+00:00:41,501 --> 00:00:44,686
+is your green the same as my green?
+
+16
+00:00:44,686 --> 00:00:47,871
+We can agree easily that something is red.
+
+17
+00:00:47,871 --> 00:00:51,056
+But try communicating one specific shade of red.
+
+18
+00:00:51,056 --> 00:00:53,843
+Dark, light, vibrant — that's not precise.
+
+19
+00:00:53,843 --> 00:00:57,028
+Try explaining it to the hardware store guy.
+
+20
+00:00:57,028 --> 00:00:59,815
+A photo won't do it either —
+
+21
+00:00:59,815 --> 00:01:03,000
+nobody knows what light it was taken under.
+
+22
+00:01:03,000 --> 00:01:08,156
+Fast forward five years, and I am still trying to figure out sRGB,
+
+23
+00:01:08,156 --> 00:01:11,328
+and everything else that spins around color science.
+
+24
+00:01:11,328 --> 00:01:14,104
+Because colors are fundamental to computer graphics.
+
+25
+00:01:14,104 --> 00:01:17,674
+You decode color from every image that comes in,
+
+26
+00:01:17,674 --> 00:01:22,036
+and you encode it again on the way to the display.
+
+27
+00:01:22,036 --> 00:01:25,605
+Get it wrong and you get noise, imprecision, clipping:
+
+28
+00:01:25,605 --> 00:01:29,175
+bad visual quality that no algorithm downstream can undo.
+
+29
+00:01:29,175 --> 00:01:33,934
+You land one color fix, and you break three other use cases.
+
+30
+00:01:33,934 --> 00:01:36,313
+That is color hell, my friend.
+
+31
+00:01:36,313 --> 00:01:38,279
+And here is the paradox.
+
+32
+00:01:38,279 --> 00:01:40,639
+Most people think they understand colors.
+
+33
+00:01:40,639 --> 00:01:42,212
+Deep down, they don't.
+
+34
+00:01:42,212 --> 00:01:46,145
+So the whole topic gets neglected, kicked down the road,
+
+35
+00:01:46,145 --> 00:01:48,898
+hacked and patched, until the very end,
+
+36
+00:01:48,898 --> 00:01:51,651
+when someone finds the one edge case
+
+37
+00:01:51,651 --> 00:01:54,011
+that makes bad colors a show-stopper.
+
+38
+00:01:54,011 --> 00:01:55,584
+Then you are back-paddling,
+
+39
+00:01:55,584 --> 00:01:59,517
+applying fixes that change colors not just on one product,
+
+40
+00:01:59,517 --> 00:02:02,270
+but on a whole line of products.
+
+41
+00:02:02,270 --> 00:02:04,579
+Why is it this fragile?
+
+42
+00:02:04,579 --> 00:02:07,350
+Because color is not one thing.
+
+43
+00:02:07,350 --> 00:02:10,122
+Cameras and sensors interpret it differently.
+
+44
+00:02:10,122 --> 00:02:12,431
+File formats store it differently.
+
+45
+00:02:12,431 --> 00:02:17,050
+APIs, libraries, and hardware each read it their own way.
+
+46
+00:02:17,050 --> 00:02:19,360
+And the standards keep evolving.
+
+47
+00:02:19,360 --> 00:02:23,979
+If you don't define color strictly, your whole pipeline suffers,
+
+48
+00:02:23,979 --> 00:02:25,826
+quietly, at every step.
+
+49
+00:02:25,826 --> 00:02:30,896
+And at the receiving end sits the strangest part of the pipeline:
+
+50
+00:02:30,896 --> 00:02:32,164
+your visual system.
+
+51
+00:02:32,164 --> 00:02:35,544
+Everyone has one, and everyone's is slightly different.
+
+52
+00:02:35,544 --> 00:02:39,769
+Remember the dress nobody could agree on, blue and black,
+
+53
+00:02:39,769 --> 00:02:41,459
+or white and gold?
+
+54
+00:02:41,459 --> 00:02:42,304
+Same image.
+
+55
+00:02:42,304 --> 00:02:43,150
+Different colors.
+
+56
+00:02:43,150 --> 00:02:45,685
+Because your brain is incredibly flexible:
+
+57
+00:02:45,685 --> 00:02:49,065
+it involuntarily fills in information, guessing the light,
+
+58
+00:02:49,065 --> 00:02:51,600
+before you ever see the result.
+
+59
+00:02:51,600 --> 00:02:53,775
+So: same numbers, different colors.
+
+60
+00:02:53,775 --> 00:02:55,515
+Same image, different brains.
+
+61
+00:02:55,515 --> 00:03:01,170
+If you want to learn how to dig yourself out of color hell,
+
+62
+00:03:01,170 --> 00:03:05,955
+how color actually works, from light, to numbers, to your screen,
+
+63
+00:03:05,955 --> 00:03:07,695
+this is for you.
+
+64
+00:03:07,695 --> 00:03:09,000
+Let's untangle it.

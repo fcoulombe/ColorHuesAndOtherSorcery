@@ -1,0 +1,33 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.75,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 56 858 l 664 858 b 672 858 678 864 678 872 l 678 961 b 678 969 672 975 664 975 l 56 975 b 48 975 42 969 42 961 l 42 872 b 42 864 48 858 56 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:02.75,Cap,,0,0,0,,Brightness that extreme needs\Ninstructions.
+Dialogue: 0,0:00:02.75,0:00:04.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 54 910 l 666 910 b 674 910 680 916 680 924 l 680 961 b 680 969 674 975 666 975 l 54 975 b 46 975 40 969 40 961 l 40 924 b 40 916 46 910 54 910{\p0}
+Dialogue: 1,0:00:02.75,0:00:04.94,Cap,,0,0,0,,HDR10 carries static metadata:
+Dialogue: 0,0:00:04.94,0:00:08.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 69 858 l 651 858 b 659 858 665 864 665 872 l 665 961 b 665 969 659 975 651 975 l 69 975 b 61 975 55 969 55 961 l 55 872 b 55 864 61 858 69 858{\p0}
+Dialogue: 1,0:00:04.94,0:00:08.24,Cap,,0,0,0,,one description for the whole\Nfilm.
+Dialogue: 0,0:00:08.24,0:00:12.64,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 676 858 682 864 682 872 l 682 961 b 682 969 676 975 668 975 l 52 975 b 44 975 38 969 38 961 l 38 872 b 38 864 44 858 52 858{\p0}
+Dialogue: 1,0:00:08.24,0:00:12.64,Cap,,0,0,0,,ST 2086 records the mastering\Ndisplay's color volume,
+Dialogue: 0,0:00:12.64,0:00:17.03,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 82 858 l 638 858 b 645 858 652 864 652 872 l 652 961 b 652 969 645 975 638 975 l 82 975 b 75 975 68 969 68 961 l 68 872 b 68 864 75 858 82 858{\p0}
+Dialogue: 1,0:00:12.64,0:00:17.03,Cap,,0,0,0,,while MaxCLL and MaxFALL\Nrecord the brightest pixel
+Dialogue: 0,0:00:17.03,0:00:19.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 910 l 684 910 b 692 910 698 916 698 924 l 698 961 b 698 969 692 975 684 975 l 36 975 b 28 975 22 969 22 961 l 22 924 b 22 916 28 910 36 910{\p0}
+Dialogue: 1,0:00:17.03,0:00:19.78,Cap,,0,0,0,,and the brightest average frame.
+Dialogue: 0,0:00:19.78,0:00:21.43,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 187 910 l 533 910 b 541 910 547 916 547 924 l 547 961 b 547 969 541 975 533 975 l 187 975 b 179 975 173 969 173 961 l 173 924 b 173 916 179 910 187 910{\p0}
+Dialogue: 1,0:00:19.78,0:00:21.43,Cap,,0,0,0,,Useful, but fixed.
+Dialogue: 0,0:00:21.43,0:00:24.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 67 858 l 653 858 b 661 858 667 864 667 872 l 667 961 b 667 969 661 975 653 975 l 67 975 b 59 975 53 969 53 961 l 53 872 b 53 864 59 858 67 858{\p0}
+Dialogue: 1,0:00:21.43,0:00:24.17,Cap,,0,0,0,,HDR10+ makes that metadata\Ndynamic:
+Dialogue: 0,0:00:24.17,0:00:29.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 69 858 l 651 858 b 659 858 665 864 665 872 l 665 961 b 665 969 659 975 651 975 l 69 975 b 61 975 55 969 55 961 l 55 872 b 55 864 61 858 69 858{\p0}
+Dialogue: 1,0:00:24.17,0:00:29.67,Cap,,0,0,0,,it updates scene by scene, or\Neven frame by frame,
+Dialogue: 0,0:00:29.67,0:00:34.06,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 858 l 682 858 b 690 858 696 864 696 872 l 696 961 b 696 969 690 975 682 975 l 38 975 b 30 975 24 969 24 961 l 24 872 b 24 864 30 858 38 858{\p0}
+Dialogue: 1,0:00:29.67,0:00:34.06,Cap,,0,0,0,,so every display tone-maps with\Nthe full picture,
+Dialogue: 0,0:00:34.06,0:00:36.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 126 910 l 594 910 b 601 910 608 916 608 924 l 608 961 b 608 969 601 975 594 975 l 126 975 b 119 975 112 969 112 961 l 112 924 b 112 916 119 910 126 910{\p0}
+Dialogue: 1,0:00:34.06,0:00:36.26,Cap,,0,0,0,,not one average guess.

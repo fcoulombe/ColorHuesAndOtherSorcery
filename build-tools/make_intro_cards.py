@@ -1,0 +1,251 @@
+#!/usr/bin/env python3
+"""Render merged intro cards for every CHAOS episode.
+
+One opening screen per episode: the series sting (cover art + CHAOS +
+subtitle + credit) with the EPISODE title faded in on the same screen,
+held to 10.0 s total while the dub master plays continuously (fade-out
+over the last 0.8 s). Replaces the old sting + separate title card.
+
+Outputs per episode folder: intro-card.mp4 (1280x720) and
+intro-card-portrait.mp4 (720x1280). Titles are read from each episode's
+build_umbrella.py (EP_LABEL / EP_TITLE). VM-side authoring tool: the
+cards are finished assets that get synced to the Mac like the clips.
+
+Each episode's card can carry its own colour identity: EPISODE_HUES
+below maps slug -> hue rotation in degrees, applied to the composed
+card (see make_card). 0 = the series orange, unchanged.
+"""
+import os
+import re
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+EPS = os.path.join(ROOT, "episodes")
+SHARED = os.path.join(ROOT, "episode")
+DUB = os.path.join(SHARED, "dub-intro-melodica.wav")
+STING = {"landscape": os.path.join(SHARED, "series-intro-sting-48k.mp4"),
+         "portrait": os.path.join(SHARED, "series-intro-sting-portrait-48k.mp4")}
+FB = ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+      if os.path.exists("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
+      else os.path.expanduser("~/Library/Fonts/DejaVuSans-Bold.ttf"))
+FR = ("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+      if os.path.exists("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
+      else os.path.expanduser("~/Library/Fonts/DejaVuSans.ttf"))
+ORANGE = (255, 128, 0)
+WHITE = (245, 245, 245)
+GREY = (190, 190, 200)
+
+# Per-episode HUE rotation in degrees — GOLDEN-ANGLE system
+# (owner-approved and applied to production Nov 28, 2026; supersedes
+# the even-wheel strawman demo of the same day, whose ~21.2° steps
+# left neighbouring episodes nearly indistinguishable). Each
+# episode's card gets its own colour identity by rotating the hue of
+# the COMPOSED card (ffmpeg hue filter applied after the title
+# overlay is composited, so the sting art, the acrostic's orange
+# first letters and the overlay's orange accent bar all shift
+# together; the white/grey title text is achromatic and unaffected).
+# Layout, timing and audio are untouched. Ep1 = 0: the series orange
+# stays the home base. Assignment: golden-angle spacing by episode
+# order, hue(n) = ((n - 1) * 137.508) % 360, so consecutive episodes
+# always land ~137.5° apart and read as distinct identities. Values
+# are computed from the formula (rounded to 0.1°, as in the approved
+# demo) over the explicit episode order below. Running this tool
+# regenerates cards WITH these hues.
+# SERIES REORDER (owner, Nov 28, 2026): the old episodes 13-16 (SDR,
+# Y'CbCr, DCI-P3, HDR) moved up to positions 7-10; the old 7-12
+# (Light and Perception, BT Standards, Optics, Display Fundamentals,
+# Projectors, Screens) shifted to 11-16. Folder slugs are NOT renamed
+# -- the number is presentation, not identity -- so the list below is
+# the canonical ORDER, and each slug's hue follows its NEW position:
+# SDR(7)=105.0, Y'CbCr(8)=242.6, DCI-P3(9)=20.1, HDR(10)=157.6,
+# Light(11)=295.1, BT(12)=72.6, Optics(13)=210.1, Display(14)=347.6,
+# Projectors(15)=125.1, Screens(16)=262.6. Episodes 1-6 and 17 keep
+# their hues.
+# EPISODE 7 SPLIT (owner, Dec 1, 2026): Ep7's beats 5-6 became a NEW
+# Episode 8 (ep18-srgb-hardware, "What is sRGB Hardware
+# Acceleration?"); the old Episodes 8-17 shifted to 9-18 and their
+# hues follow the NEW positions: SDR(7)=105.0, sRGB HW(8)=242.6,
+# Y'CbCr(9)=20.1, DCI-P3(10)=157.6, HDR(11)=295.1, Light(12)=72.6,
+# BT(13)=210.1, Optics(14)=347.6, Display(15)=125.1,
+# Projectors(16)=262.6, Screens(17)=40.1, Paint(18)=177.6.
+# Episodes 1-6 (published) are unmoved.
+_EPISODE_ORDER = [
+    "ep1-intro", "ep2-whats-a-color-model", "ep3-hsv",
+    "ep4-lms-pantone-xyz", "ep5-color-space", "ep6-dynamic-range",
+    "ep13-sdr", "ep18-srgb-hardware", "ep14-ycbcr", "ep15-dci-p3",
+    "ep16-hdr", "ep7-light-perception", "ep8-bt-standards",
+    "ep9-optics-lenses", "ep10-display-fundamentals",
+    "ep11-projectors", "ep12-screens", "ep17-paint",
+]
+EPISODE_HUES = {
+    slug: round((n * 137.508) % 360.0, 1)
+    for n, slug in enumerate(_EPISODE_ORDER)
+}
+
+
+def hue_for(slug):
+    """Hue rotation (degrees) for an episode slug; 0 = unchanged."""
+    return EPISODE_HUES.get(slug, 0.0)
+
+
+def run(cmd):
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError(" ".join(cmd[:3]) + " ...\n" + r.stderr[-800:])
+
+
+def fit(draw, text, path, start, maxw):
+    from PIL import ImageFont
+    size = start
+    while size > 24:
+        f = ImageFont.truetype(path, size)
+        if draw.textlength(text, font=f) <= maxw:
+            return f
+        size -= 2
+    return ImageFont.truetype(path, 24)
+
+
+def wrap(draw, text, font, maxw):
+    lines, cur = [], ""
+    for w in text.split():
+        t = (cur + " " + w).strip()
+        if draw.textlength(t, font=font) <= maxw:
+            cur = t
+        else:
+            if cur:
+                lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def fit_wrap(draw, text, path, start, maxw, max_lines=2):
+    """Largest size <= start whose wrap fits within max_lines lines.
+
+    TITLE-FIRST sizing (Nov 28, 2026): the old fit() shrank the title
+    until the WHOLE title fit on one line, which is what made episode
+    titles read small (~36 px) next to the acrostic. The title may now
+    wrap to two lines at full size, so it stays the strongest read.
+    """
+    from PIL import ImageFont
+    size = start
+    while size > 24:
+        f = ImageFont.truetype(path, size)
+        if len(wrap(draw, text, f, maxw)) <= max_lines:
+            return f
+        size -= 2
+    return ImageFont.truetype(path, 24)
+
+
+def overlay_png(path, W, H, label, title):
+    from PIL import Image, ImageDraw, ImageFont
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(im)
+    if W > H:  # landscape: right column, TITLE-FIRST (Nov 28, 2026,
+        # Ep1 pilot): the episode title is the first/strongest read, at
+        # the TOP of the column — orange bar, EPISODE N label, then the
+        # title at up to 60 px — ABOVE the acrostic + credit baked into
+        # the sting (now lower, y 308..618, as secondary branding).
+        # The intro card is the ONE place the episode number appears
+        # (owner rule, Nov 26, 2026) — label + title here, nowhere else.
+        x0, maxw = 745, 488
+        f_label = ImageFont.truetype(FR, 25)
+        dr.rectangle([x0, 84, x0 + 120, 88], fill=ORANGE + (255,))
+        dr.text((x0, 102), label, font=f_label, fill=GREY + (255,))
+        f_title = fit_wrap(dr, title, FB, 60, maxw)
+        y = 140
+        for ln in wrap(dr, title, f_title, maxw)[:2]:
+            dr.text((x0, y), ln, font=f_title, fill=WHITE + (255,))
+            y += f_title.size + 10
+    else:  # portrait: centred title only (no episode label here — the
+        # number appears on the landscape card only).
+        # TITLE-FIRST (Nov 28, 2026, Ep1 pilot): the title is the
+        # first/strongest read — centred in the reserved zone under the
+        # cover art (orange accent bar y=452, title from y=468 at up to
+        # 60 px, <=2 lines, zone ends ~600), ABOVE the acrostic +
+        # credit baked into the sting (y 624..~899, secondary). The
+        # SOCIAL SAFE ZONE still binds the whole block: it ends with
+        # the credit at ~899 <= 920 (build_sting_portrait.py).
+        cx = W // 2
+        dr.rectangle([cx - 60, 452, cx + 60, 456], fill=ORANGE + (255,))
+        f_title = fit_wrap(dr, title, FB, 60, 620)
+        y = 468
+        for ln in wrap(dr, title, f_title, 620)[:2]:
+            tw = dr.textlength(ln, font=f_title)
+            dr.text((cx - tw / 2, y), ln, font=f_title, fill=WHITE + (255,))
+            y += f_title.size + 8
+    im.save(path)
+
+
+def make_card(ep_dir, orient, label, title, hue=0.0, out_path=None):
+    W, H = (1280, 720) if orient == "landscape" else (720, 1280)
+    png = os.path.join(ep_dir, f".intro-overlay-{orient}.png")
+    overlay_png(png, W, H, label, title)
+    out = out_path or os.path.join(
+        ep_dir, "intro-card.mp4" if orient == "landscape"
+        else "intro-card-portrait.mp4")
+    # Per-episode hue: rotate the COMPOSED card (sting + overlay) so
+    # every coloured element shifts together. Skipped at 0 degrees.
+    hue_f = f",hue=h={hue:g}" if hue else ""
+    run(["ffmpeg", "-y", "-v", "error",
+         "-i", STING[orient],
+         "-loop", "1", "-framerate", "30", "-i", png,
+         "-i", DUB,
+         "-filter_complex",
+         # the sting fades to black over its last ~0.5 s; trim before the
+         # fade and freeze the settled bright frame for the hold
+         "[0:v]trim=0:5.4,setpts=PTS-STARTPTS,"
+         "tpad=stop_mode=clone:stop_duration=5,fps=30,format=yuv420p[base];"
+         "[1:v]format=rgba,fade=t=in:st=3.2:d=0.8[ov];"
+         f"[base][ov]overlay=0:0{hue_f}[v]",
+         "-map", "[v]", "-map", "2:a",
+         "-af", "afade=t=out:st=9.2:d=0.8",
+         "-t", "10",
+         "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+         "-video_track_timescale", "15360",
+         "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2", out])
+    os.remove(png)
+    return out
+
+
+def titles_for(ep_dir):
+    for name in ("build_umbrella.py", "build.py"):
+        p = os.path.join(ep_dir, name)
+        if not os.path.exists(p):
+            continue
+        src = open(p).read()
+        t = re.search(r'EP_TITLE\s*=\s*"([^"]+)"', src)
+        l = re.search(r'EP_LABEL\s*=\s*"([^"]+)"', src)
+        if t:
+            return (l.group(1) if l else "", t.group(1))
+    return None
+
+
+def main():
+    only = sys.argv[1:]
+    done, missing = [], []
+    for slug in sorted(os.listdir(EPS)):
+        ep_dir = os.path.join(EPS, slug)
+        if not os.path.isdir(ep_dir) or (only and slug not in only):
+            continue
+        tt = titles_for(ep_dir)
+        if not tt:
+            missing.append(slug)
+            continue
+        label, title = tt
+        for orient in ("landscape", "portrait"):
+            make_card(ep_dir, orient, label, title, hue=hue_for(slug))
+        done.append(f"{slug}: {label} - {title}")
+        print("card done", slug)
+    for d in done:
+        print(" ", d)
+    if missing:
+        print("NO TITLES FOUND:", missing)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

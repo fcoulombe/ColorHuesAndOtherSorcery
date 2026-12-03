@@ -1,0 +1,29 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.30,0:00:03.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 70 858 l 650 858 b 657 858 664 864 664 872 l 664 961 b 664 969 657 975 650 975 l 70 975 b 63 975 56 969 56 961 l 56 872 b 56 864 63 858 70 858{\p0}
+Dialogue: 1,0:00:00.30,0:00:03.96,Cap,,0,0,0,,Limiting the values like this is\Ncalled quantization.
+Dialogue: 0,0:00:03.96,0:00:08.08,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 56 858 l 664 858 b 671 858 678 864 678 872 l 678 961 b 678 969 671 975 664 975 l 56 975 b 49 975 42 969 42 961 l 42 872 b 42 864 49 858 56 858{\p0}
+Dialogue: 1,0:00:03.96,0:00:08.08,Cap,,0,0,0,,The real world is continuous: a\Nsunset changes smoothly,
+Dialogue: 0,0:00:08.08,0:00:09.45,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 217 910 l 503 910 b 511 910 517 916 517 924 l 517 961 b 517 969 511 975 503 975 l 217 975 b 209 975 203 969 203 961 l 203 924 b 203 916 209 910 217 910{\p0}
+Dialogue: 1,0:00:08.08,0:00:09.45,Cap,,0,0,0,,with no steps.
+Dialogue: 0,0:00:09.45,0:00:13.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 858 l 678 858 b 686 858 692 864 692 872 l 692 961 b 692 969 686 975 678 975 l 42 975 b 34 975 28 969 28 961 l 28 872 b 28 864 34 858 42 858{\p0}
+Dialogue: 1,0:00:09.45,0:00:13.11,Cap,,0,0,0,,Quantization forces that smooth\Nchange onto a staircase.
+Dialogue: 0,0:00:13.11,0:00:17.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 53 858 l 667 858 b 675 858 681 864 681 872 l 681 961 b 681 969 675 975 667 975 l 53 975 b 45 975 39 969 39 961 l 39 872 b 39 864 45 858 53 858{\p0}
+Dialogue: 1,0:00:13.11,0:00:17.22,Cap,,0,0,0,,Every in-between color is\Nrounded to the nearest allowed
+Dialogue: 0,0:00:17.22,0:00:17.68,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 303 910 l 417 910 b 424 910 431 916 431 924 l 431 961 b 431 969 424 975 417 975 l 303 975 b 296 975 289 969 289 961 l 289 924 b 289 916 296 910 303 910{\p0}
+Dialogue: 1,0:00:17.22,0:00:17.68,Cap,,0,0,0,,step.
+Dialogue: 0,0:00:17.68,0:00:21.34,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 96 858 l 624 858 b 632 858 638 864 638 872 l 638 961 b 638 969 632 975 624 975 l 96 975 b 88 975 82 969 82 961 l 82 872 b 82 864 88 858 96 858{\p0}
+Dialogue: 1,0:00:17.68,0:00:21.34,Cap,,0,0,0,,Bit depth is the size of that\Nstaircase.
+Dialogue: 0,0:00:21.34,0:00:23.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 141 910 l 579 910 b 587 910 593 916 593 924 l 593 961 b 593 969 587 975 579 975 l 141 975 b 133 975 127 969 127 961 l 127 924 b 127 916 133 910 141 910{\p0}
+Dialogue: 1,0:00:21.34,0:00:23.17,Cap,,0,0,0,,More bits, finer steps.
+Dialogue: 0,0:00:23.17,0:00:25.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 103 910 l 617 910 b 625 910 631 916 631 924 l 631 961 b 631 969 625 975 617 975 l 103 975 b 95 975 89 969 89 961 l 89 924 b 89 916 95 910 103 910{\p0}
+Dialogue: 1,0:00:23.17,0:00:25.00,Cap,,0,0,0,,Fewer bits, coarser steps.

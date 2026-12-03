@@ -1,0 +1,219 @@
+1
+00:00:00,000 --> 00:00:04,752
+Le RGB stocke la luminosité trois fois, une fois dans chaque canal.
+
+2
+00:00:04,752 --> 00:00:07,128
+Pour la vidéo, c'est du gaspillage.
+
+3
+00:00:07,128 --> 00:00:12,276
+Le Y′CbCr est une famille d'espaces de couleur utilisés dans les pipelines vidéo
+
+4
+00:00:12,276 --> 00:00:17,028
+et photo, dans le JPEG, le MPEG, le DVB et le Blu-ray.
+
+5
+00:00:17,028 --> 00:00:19,800
+Il sépare la luminosité de la couleur,
+
+6
+00:00:19,800 --> 00:00:23,760
+en un canal de luminosité et deux canaux de couleur.
+
+7
+00:00:23,760 --> 00:00:28,116
+Une fois séparés, la couleur peut être stockée à moindre coût,
+
+8
+00:00:28,116 --> 00:00:29,700
+et l'image reste fidèle.
+
+9
+00:00:29,700 --> 00:00:34,435
+Ce canal de luminosité s'appelle la luma, et le prime compte.
+
+10
+00:00:34,435 --> 00:00:36,587
+Y prime n'est pas Y.
+
+11
+00:00:36,587 --> 00:00:41,753
+Le Y simple est la luminance, une mesure linéaire de la lumière.
+
+12
+00:00:41,753 --> 00:00:45,196
+Y prime est une luminosité encodée en gamma,
+
+13
+00:00:45,196 --> 00:00:48,640
+calculée à partir d'un RGB corrigé en gamma.
+
+14
+00:00:48,640 --> 00:00:52,083
+Dans le BT.601, c'est une somme pondérée :
+
+15
+00:00:52,083 --> 00:00:55,527
+zéro virgule deux neuf neuf fois le rouge,
+
+16
+00:00:55,527 --> 00:00:59,401
+plus zéro virgule cinq huit sept fois le vert,
+
+17
+00:00:59,401 --> 00:01:03,275
+plus zéro virgule un un quatre fois le bleu.
+
+18
+00:01:03,275 --> 00:01:10,593
+Cb est le signal de différence de bleu, et Cr est le signal de différence de rouge.
+
+19
+00:01:10,593 --> 00:01:12,745
+Le vert n'est jamais stocké.
+
+20
+00:01:12,745 --> 00:01:14,467
+Il revient par soustraction.
+
+21
+00:01:14,467 --> 00:01:16,987
+La conversion n'est donc qu'une matrice.
+
+22
+00:01:16,987 --> 00:01:24,550
+Multipliez le pixel RGB par une matrice trois par trois, et il en sort Y′, Cb et Cr.
+
+23
+00:01:24,550 --> 00:01:30,432
+La première ligne contient ces poids de luma : zéro virgule deux neuf neuf,
+
+24
+00:01:30,432 --> 00:01:34,633
+zéro virgule cinq huit sept, zéro virgule un un quatre.
+
+25
+00:01:34,633 --> 00:01:40,095
+Les autres lignes mélangent les canaux pour former les deux signaux de différence.
+
+26
+00:01:40,095 --> 00:01:42,616
+Le retour utilise la matrice inverse.
+
+27
+00:01:42,616 --> 00:01:47,657
+Mais les coefficients viennent des primaires de la norme, six zéro un,
+
+28
+00:01:47,657 --> 00:01:50,598
+sept zéro neuf ou deux mille vingt.
+
+29
+00:01:50,598 --> 00:01:54,380
+Décodez avec la mauvaise, et chaque couleur se décale.
+
+30
+00:01:54,380 --> 00:01:55,505
+Ensuite, la plage.
+
+31
+00:01:55,505 --> 00:01:58,130
+En plage limitée, aussi appelée plage TV,
+
+32
+00:01:58,130 --> 00:02:03,755
+la luma huit bits n'utilise que les valeurs de code seize à deux cent trente-cinq,
+
+33
+00:02:03,755 --> 00:02:06,756
+et la chroma seize à deux cent quarante.
+
+34
+00:02:06,756 --> 00:02:12,006
+Les valeurs en dessous et au-dessus sont la marge haute et la marge basse,
+
+35
+00:02:12,006 --> 00:02:17,257
+une convention de l'ère de la diffusion qui laissait de la place au dépassement.
+
+36
+00:02:17,257 --> 00:02:21,382
+La plage complète utilise tout, de zéro à deux cent cinquante-cinq.
+
+37
+00:02:21,382 --> 00:02:26,632
+Si un lecteur lit du limité comme du complet, ou l'inverse, l'image semble délavée,
+
+38
+00:02:26,632 --> 00:02:29,258
+ou ses ombres s'écrasent vers le noir.
+
+39
+00:02:29,258 --> 00:02:34,352
+C'est là que se fait la vraie économie : le sous-échantillonnage de la chroma.
+
+40
+00:02:34,352 --> 00:02:39,446
+Vos yeux résolvent les détails de luminosité bien mieux que les détails de couleur,
+
+41
+00:02:39,446 --> 00:02:44,540
+donc la couleur peut être échantillonnée à une résolution plus basse que la luma.
+
+42
+00:02:44,540 --> 00:02:48,906
+La notation compte les échantillons dans un bloc de quatre par deux.
+
+43
+00:02:48,906 --> 00:02:52,181
+Le 4:4:4 garde la couleur complète à chaque pixel.
+
+44
+00:02:52,181 --> 00:02:56,183
+Le 4:2:2 garde la moitié de la résolution horizontale de couleur.
+
+45
+00:02:56,183 --> 00:02:59,822
+Le 4:2:0 ne garde qu'un quart des échantillons de couleur.
+
+46
+00:02:59,822 --> 00:03:03,824
+Les contours restent nets, parce que la luma ne baisse jamais.
+
+47
+00:03:03,824 --> 00:03:05,839
+Enfin, comment c'est stocké.
+
+48
+00:03:05,839 --> 00:03:12,386
+Dans les formats packed, tous les composants sont ensemble dans un seul tableau,
+
+49
+00:03:12,386 --> 00:03:13,897
+pixel après pixel.
+
+50
+00:03:13,897 --> 00:03:19,438
+Dans les formats planar, chaque composant a son propre tableau :
+
+51
+00:03:19,438 --> 00:03:23,467
+toute la luma d'abord, puis toute la chroma.
+
+52
+00:03:23,467 --> 00:03:29,511
+Le YUV420 planar est la disposition vidéo la plus courante de toutes.
+
+53
+00:03:29,511 --> 00:03:33,036
+Strictement, YUV désigne l'ancien encodage analogique PAL.
+
+54
+00:03:33,036 --> 00:03:37,065
+Le Y′CbCr numérique est quand même appelé YUV,
+
+55
+00:03:37,065 --> 00:03:41,598
+et les codes FourCC existent pour tuer cette ambiguïté.

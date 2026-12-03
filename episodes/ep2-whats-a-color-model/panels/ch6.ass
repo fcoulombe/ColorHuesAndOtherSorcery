@@ -1,0 +1,35 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.30,0:00:02.38,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 168 910 l 552 910 b 560 910 566 916 566 924 l 566 961 b 566 969 560 975 552 975 l 168 975 b 160 975 154 969 154 961 l 154 924 b 154 916 160 910 168 910{\p0}
+Dialogue: 1,0:00:00.30,0:00:02.38,Cap,,0,0,0,,And you can see it.
+Dialogue: 0,0:00:02.38,0:00:04.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 111 910 l 609 910 b 617 910 623 916 623 924 l 623 961 b 623 969 617 975 609 975 l 111 975 b 103 975 97 969 97 961 l 97 924 b 97 916 103 910 111 910{\p0}
+Dialogue: 1,0:00:02.38,0:00:04.46,Cap,,0,0,0,,At eight bits per channel,
+Dialogue: 0,0:00:04.46,0:00:08.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 858 l 671 858 b 679 858 685 864 685 872 l 685 961 b 685 969 679 975 671 975 l 49 975 b 41 975 35 969 35 961 l 35 872 b 35 864 41 858 49 858{\p0}
+Dialogue: 1,0:00:04.46,0:00:08.20,Cap,,0,0,0,,a sky gradient has two hundred\Nfifty six steps,
+Dialogue: 0,0:00:08.20,0:00:09.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 157 910 l 563 910 b 570 910 577 916 577 924 l 577 961 b 577 969 570 975 563 975 l 157 975 b 150 975 143 969 143 961 l 143 924 b 143 916 150 910 157 910{\p0}
+Dialogue: 1,0:00:08.20,0:00:09.87,Cap,,0,0,0,,and it looks smooth.
+Dialogue: 0,0:00:09.87,0:00:14.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 858 l 684 858 b 691 858 698 864 698 872 l 698 961 b 698 969 691 975 684 975 l 36 975 b 29 975 22 969 22 961 l 22 872 b 22 864 29 858 36 858{\p0}
+Dialogue: 1,0:00:09.87,0:00:14.44,Cap,,0,0,0,,Drop to seven bits, then six, then\Nfive, then four —
+Dialogue: 0,0:00:14.44,0:00:16.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 158 910 l 562 910 b 570 910 576 916 576 924 l 576 961 b 576 969 570 975 562 975 l 158 975 b 150 975 144 969 144 961 l 144 924 b 144 916 150 910 158 910{\p0}
+Dialogue: 1,0:00:14.44,0:00:16.11,Cap,,0,0,0,,just sixteen steps —
+Dialogue: 0,0:00:16.11,0:00:19.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 95 858 l 625 858 b 632 858 639 864 639 872 l 639 961 b 639 969 632 975 625 975 l 95 975 b 88 975 81 969 81 961 l 81 872 b 81 864 88 858 95 858{\p0}
+Dialogue: 1,0:00:16.11,0:00:19.85,Cap,,0,0,0,,and the smooth sky slowly\Nbreaks into visible bands.
+Dialogue: 0,0:00:19.85,0:00:21.93,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 910 l 687 910 b 695 910 701 916 701 924 l 701 961 b 701 969 695 975 687 975 l 33 975 b 25 975 19 969 19 961 l 19 924 b 19 916 25 910 33 910{\p0}
+Dialogue: 1,0:00:19.85,0:00:21.93,Cap,,0,0,0,,That is banding, or posterization.
+Dialogue: 0,0:00:21.93,0:00:25.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 80 858 l 640 858 b 647 858 654 864 654 872 l 654 961 b 654 969 647 975 640 975 l 80 975 b 73 975 66 969 66 961 l 66 872 b 66 864 73 858 80 858{\p0}
+Dialogue: 1,0:00:21.93,0:00:25.67,Cap,,0,0,0,,So remember: a color model\Nwrites color as numbers.
+Dialogue: 0,0:00:25.67,0:00:27.75,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 106 858 l 614 858 b 621 858 628 864 628 872 l 628 961 b 628 969 621 975 614 975 l 106 975 b 99 975 92 969 92 961 l 92 872 b 92 864 99 858 106 858{\p0}
+Dialogue: 1,0:00:25.67,0:00:27.75,Cap,,0,0,0,,Bit depth quantizes those\Nnumbers.
+Dialogue: 0,0:00:27.75,0:00:28.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 313 910 l 407 910 b 415 910 421 916 421 924 l 421 961 b 421 969 415 975 407 975 l 313 975 b 305 975 299 969 299 961 l 299 924 b 299 916 305 910 313 910{\p0}
+Dialogue: 1,0:00:27.75,0:00:28.17,Cap,,0,0,0,,And
+Dialogue: 0,0:00:28.17,0:00:32.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 858 l 687 858 b 694 858 701 864 701 872 l 701 961 b 701 969 694 975 687 975 l 33 975 b 26 975 19 969 19 961 l 19 872 b 19 864 26 858 33 858{\p0}
+Dialogue: 1,0:00:28.17,0:00:32.74,Cap,,0,0,0,,that quantization is what decides\Nhow smooth your colors can be.

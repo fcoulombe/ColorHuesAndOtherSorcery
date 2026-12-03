@@ -1,0 +1,27 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.55,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 101 858 l 619 858 b 627 858 633 864 633 872 l 633 961 b 633 969 627 975 619 975 l 101 975 b 93 975 87 969 87 961 l 87 872 b 87 864 93 858 101 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:03.55,Cap,,0,0,0,,The unit behind that is the\Ncandela.
+Dialogue: 0,0:00:03.55,0:00:09.13,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 693 858 699 864 699 872 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 872 b 21 864 27 858 35 858{\p0}
+Dialogue: 1,0:00:03.55,0:00:09.13,Cap,,0,0,0,,The candela, symbol cd, is the SI\Nunit of luminous intensity.
+Dialogue: 0,0:00:09.13,0:00:13.18,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 858 l 677 858 b 685 858 691 864 691 872 l 691 961 b 691 969 685 975 677 975 l 43 975 b 35 975 29 969 29 961 l 29 872 b 29 864 35 858 43 858{\p0}
+Dialogue: 1,0:00:09.13,0:00:13.18,Cap,,0,0,0,,It measures luminous power per\Nunit solid angle,
+Dialogue: 0,0:00:13.18,0:00:15.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 45 910 l 675 910 b 683 910 689 916 689 924 l 689 961 b 689 969 683 975 675 975 l 45 975 b 37 975 31 969 31 961 l 31 924 b 31 916 37 910 45 910{\p0}
+Dialogue: 1,0:00:13.18,0:00:15.72,Cap,,0,0,0,,emitted in a particular direction.
+Dialogue: 0,0:00:15.72,0:00:19.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 858 l 684 858 b 692 858 698 864 698 872 l 698 961 b 698 969 692 975 684 975 l 36 975 b 28 975 22 969 22 961 l 22 872 b 22 864 28 858 36 858{\p0}
+Dialogue: 1,0:00:15.72,0:00:19.78,Cap,,0,0,0,,A common wax candle gives you\Nthe scale:
+Dialogue: 0,0:00:19.78,0:00:23.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 858 l 674 858 b 681 858 688 864 688 872 l 688 961 b 688 969 681 975 674 975 l 46 975 b 39 975 32 969 32 961 l 32 872 b 32 864 39 858 46 858{\p0}
+Dialogue: 1,0:00:19.78,0:00:23.33,Cap,,0,0,0,,its luminous intensity is roughly\None candela.
+Dialogue: 0,0:00:23.33,0:00:27.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 47 858 l 673 858 b 680 858 687 864 687 872 l 687 961 b 687 969 680 975 673 975 l 47 975 b 40 975 33 969 33 961 l 33 872 b 33 864 40 858 47 858{\p0}
+Dialogue: 1,0:00:23.33,0:00:27.89,Cap,,0,0,0,,Luminance itself is measured in\Ncandelas per square metre,
+Dialogue: 0,0:00:27.89,0:00:33.47,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 858 l 682 858 b 690 858 696 864 696 872 l 696 961 b 696 969 690 975 682 975 l 38 975 b 30 975 24 969 24 961 l 24 872 b 24 864 30 858 38 858{\p0}
+Dialogue: 1,0:00:27.89,0:00:33.47,Cap,,0,0,0,,also called the nit, from the Latin\Nword nitere, to shine.

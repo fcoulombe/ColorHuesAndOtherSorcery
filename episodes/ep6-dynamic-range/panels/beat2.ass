@@ -1,0 +1,33 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 157 910 l 563 910 b 570 910 577 916 577 924 l 577 961 b 577 969 570 975 563 975 l 157 975 b 150 975 143 969 143 961 l 143 924 b 143 916 150 910 157 910{\p0}
+Dialogue: 1,0:00:00.00,0:00:01.65,Cap,,0,0,0,,Here is the problem.
+Dialogue: 0,0:00:01.65,0:00:06.60,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 44 858 l 676 858 b 683 858 690 864 690 872 l 690 961 b 690 969 683 975 676 975 l 44 975 b 37 975 30 969 30 961 l 30 872 b 30 864 37 858 44 858{\p0}
+Dialogue: 1,0:00:01.65,0:00:06.60,Cap,,0,0,0,,Cameras can capture all of that,\Nand files can keep it —
+Dialogue: 0,0:00:06.60,0:00:09.90,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 47 858 l 673 858 b 681 858 687 864 687 872 l 687 961 b 687 969 681 975 673 975 l 47 975 b 39 975 33 969 33 961 l 33 872 b 33 864 39 858 47 858{\p0}
+Dialogue: 1,0:00:06.60,0:00:09.90,Cap,,0,0,0,,but an SDR screen can't show it\Nall.
+Dialogue: 0,0:00:09.90,0:00:14.03,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 84 858 l 636 858 b 644 858 650 864 650 872 l 650 961 b 650 969 644 975 636 975 l 84 975 b 76 975 70 969 70 961 l 70 872 b 70 864 76 858 84 858{\p0}
+Dialogue: 1,0:00:09.90,0:00:14.03,Cap,,0,0,0,,A good SDR display might\Nmanage eight or nine stops.
+Dialogue: 0,0:00:14.03,0:00:15.68,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 117 910 l 603 910 b 611 910 617 916 617 924 l 617 961 b 617 969 611 975 603 975 l 117 975 b 109 975 103 969 103 961 l 103 924 b 103 916 109 910 117 910{\p0}
+Dialogue: 1,0:00:14.03,0:00:15.68,Cap,,0,0,0,,The scene has fourteen.
+Dialogue: 0,0:00:15.68,0:00:18.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 84 858 l 636 858 b 644 858 650 864 650 872 l 650 961 b 650 969 644 975 636 975 l 84 975 b 76 975 70 969 70 961 l 70 872 b 70 864 76 858 84 858{\p0}
+Dialogue: 1,0:00:15.68,0:00:18.98,Cap,,0,0,0,,So somewhere between the\Nworld and your screen,
+Dialogue: 0,0:00:18.98,0:00:21.05,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 124 910 l 596 910 b 603 910 610 916 610 924 l 610 961 b 610 969 603 975 596 975 l 124 975 b 117 975 110 969 110 961 l 110 924 b 110 916 117 910 124 910{\p0}
+Dialogue: 1,0:00:18.98,0:00:21.05,Cap,,0,0,0,,the range has to shrink.
+Dialogue: 0,0:00:21.05,0:00:23.93,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 687 858 694 864 694 872 l 694 961 b 694 969 687 975 680 975 l 40 975 b 33 975 26 969 26 961 l 26 872 b 26 864 33 858 40 858{\p0}
+Dialogue: 1,0:00:21.05,0:00:23.93,Cap,,0,0,0,,That shrinking is called dynamic\Nrange compression.
+Dialogue: 0,0:00:23.93,0:00:24.76,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 237 910 l 483 910 b 491 910 497 916 497 924 l 497 961 b 497 969 491 975 483 975 l 237 975 b 229 975 223 969 223 961 l 223 924 b 223 916 229 910 237 910{\p0}
+Dialogue: 1,0:00:23.93,0:00:24.76,Cap,,0,0,0,,Done badly,
+Dialogue: 0,0:00:24.76,0:00:28.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 80 858 l 640 858 b 648 858 654 864 654 872 l 654 961 b 654 969 648 975 640 975 l 80 975 b 72 975 66 969 66 961 l 66 872 b 66 864 72 858 80 858{\p0}
+Dialogue: 1,0:00:24.76,0:00:28.89,Cap,,0,0,0,,shadows crush to black and\Nhighlights blow out to white.
+Dialogue: 0,0:00:28.89,0:00:31.77,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 48 858 l 672 858 b 680 858 686 864 686 872 l 686 961 b 686 969 680 975 672 975 l 48 975 b 40 975 34 969 34 961 l 34 872 b 34 864 40 858 48 858{\p0}
+Dialogue: 1,0:00:28.89,0:00:31.77,Cap,,0,0,0,,Done well, everything survives,\Njust closer together.

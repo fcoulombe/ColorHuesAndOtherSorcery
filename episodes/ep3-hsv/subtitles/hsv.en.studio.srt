@@ -1,0 +1,223 @@
+1
+00:00:10,000 --> 00:00:15,151
+Last time, RGB wrote every color as three numbers: how much red,
+
+2
+00:00:15,151 --> 00:00:16,439
+green, and blue.
+
+3
+00:00:16,439 --> 00:00:19,014
+That cube is perfect for machines.
+
+4
+00:00:19,014 --> 00:00:22,019
+But it is not how people talk.
+
+5
+00:00:22,019 --> 00:00:25,453
+Nobody describes a paint as sixty percent red
+
+6
+00:00:25,453 --> 00:00:27,170
+and twenty percent green.
+
+7
+00:00:27,170 --> 00:00:31,891
+We say: it is a deep orange, quite vivid, fairly dark.
+
+8
+00:00:31,891 --> 00:00:37,042
+HSV and HSL are two models that rearrange the exact same colors,
+
+9
+00:00:37,042 --> 00:00:40,476
+in words closer to how we see them.
+
+10
+00:00:40,476 --> 00:00:41,675
+First coordinate: hue.
+
+11
+00:00:41,675 --> 00:00:47,668
+Hue is the part of a color that lets you name it: red, orange, yellow,
+
+12
+00:00:47,668 --> 00:00:48,867
+green, blue, violet.
+
+13
+00:00:48,867 --> 00:00:52,462
+In HSV, hue is an angle around a wheel.
+
+14
+00:00:52,462 --> 00:00:54,460
+Red sits at zero degrees.
+
+15
+00:00:54,460 --> 00:00:58,456
+Turn to one hundred twenty degrees and you reach green.
+
+16
+00:00:58,456 --> 00:01:00,054
+Two hundred forty, blue.
+
+17
+00:01:00,054 --> 00:01:04,849
+Keep turning and you come back to red at three hundred sixty.
+
+18
+00:01:04,849 --> 00:01:10,043
+One full turn of the wheel visits every family of color there is.
+
+19
+00:01:10,043 --> 00:01:11,387
+Second coordinate: saturation.
+
+20
+00:01:11,387 --> 00:01:12,731
+Saturation is purity:
+
+21
+00:01:12,731 --> 00:01:17,212
+how colorful a color looks compared to its own brightness.
+
+22
+00:01:17,212 --> 00:01:22,141
+Or, put the other way, how free it is from whitishness.
+
+23
+00:01:22,141 --> 00:01:27,070
+Full saturation is vivid: a ripe tomato, a clear signal light.
+
+24
+00:01:27,070 --> 00:01:30,207
+Lower the saturation and white creeps in.
+
+25
+00:01:30,207 --> 00:01:33,792
+The color turns pale, washed out, then grey.
+
+26
+00:01:33,792 --> 00:01:37,376
+And a surface keeps roughly the same saturation
+
+27
+00:01:37,376 --> 00:01:41,409
+as the light changes, until the brightness gets extreme.
+
+28
+00:01:41,409 --> 00:01:45,736
+Third coordinate — and here the two models split.
+
+29
+00:01:45,736 --> 00:01:52,947
+HSV calls it value: how bright the color is, from black up to the full,
+
+30
+00:01:52,947 --> 00:01:53,909
+pure hue.
+
+31
+00:01:53,909 --> 00:01:56,313
+HSL calls it lightness instead.
+
+32
+00:01:56,313 --> 00:01:59,197
+Lightness is not the light itself.
+
+33
+00:01:59,197 --> 00:02:01,601
+Luminance is the physical measurement.
+
+34
+00:02:01,601 --> 00:02:04,966
+Lightness is your perception of that luminance,
+
+35
+00:02:04,966 --> 00:02:08,331
+judged against a similarly lit object nearby.
+
+36
+00:02:08,331 --> 00:02:11,216
+Same light, different surroundings, different lightness.
+
+37
+00:02:11,216 --> 00:02:15,543
+That is why HSL often feels closer to perception.
+
+38
+00:02:15,543 --> 00:02:16,678
+Picture the geometry.
+
+39
+00:02:16,678 --> 00:02:20,462
+HSV is often drawn as a cone, or a cylinder:
+
+40
+00:02:20,462 --> 00:02:21,975
+hue around the outside,
+
+41
+00:02:21,975 --> 00:02:24,245
+saturation from the grey center outward,
+
+42
+00:02:24,245 --> 00:02:28,408
+value running from the black point up to the bright rim.
+
+43
+00:02:28,408 --> 00:02:30,678
+HSL stretches that shape so white
+
+44
+00:02:30,678 --> 00:02:32,948
+and black both come to points,
+
+45
+00:02:32,948 --> 00:02:35,597
+with the purest colors around the middle.
+
+46
+00:02:35,597 --> 00:02:37,489
+You have met both already:
+
+47
+00:02:37,489 --> 00:02:40,137
+almost every color picker on your phone
+
+48
+00:02:40,137 --> 00:02:43,543
+or computer is one of these shapes in disguise.
+
+49
+00:02:43,543 --> 00:02:47,686
+So remember: HSV and HSL invent no new colors.
+
+50
+00:02:47,686 --> 00:02:52,289
+They take the RGB cube and give it human coordinates.
+
+51
+00:02:52,289 --> 00:02:55,512
+Hue names the family, as an angle.
+
+52
+00:02:55,512 --> 00:02:59,194
+Saturation measures the purity, the freedom from white.
+
+53
+00:02:59,194 --> 00:03:03,337
+And value, or lightness, says how bright it seems.
+
+54
+00:03:03,337 --> 00:03:04,258
+Same colors.
+
+55
+00:03:04,258 --> 00:03:05,639
+Same numbers underneath.
+
+56
+00:03:05,639 --> 00:03:10,243
+Just arranged the way people actually describe what they see.

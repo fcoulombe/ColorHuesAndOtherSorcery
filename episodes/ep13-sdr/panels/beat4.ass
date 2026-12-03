@@ -1,0 +1,75 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 858 l 682 858 b 689 858 696 864 696 872 l 696 961 b 696 969 689 975 682 975 l 38 975 b 31 975 24 969 24 961 l 24 872 b 24 864 31 858 38 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:03.80,Cap,,0,0,0,,The sRGB curve is usually called\Ngamma two point two,
+Dialogue: 0,0:00:03.80,0:00:06.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 47 910 l 673 910 b 681 910 687 916 687 924 l 687 961 b 687 969 681 975 673 975 l 47 975 b 39 975 33 969 33 961 l 33 924 b 33 916 39 910 47 910{\p0}
+Dialogue: 1,0:00:03.80,0:00:06.17,Cap,,0,0,0,,but it is not a pure power curve,
+Dialogue: 0,0:00:06.17,0:00:09.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 71 858 l 649 858 b 656 858 663 864 663 872 l 663 961 b 663 969 656 975 649 975 l 71 975 b 64 975 57 969 57 961 l 57 872 b 57 864 64 858 71 858{\p0}
+Dialogue: 1,0:00:06.17,0:00:09.61,Cap,,0,0,0,,and it is not plain gamma two\Npoint four either.
+Dialogue: 0,0:00:09.61,0:00:12.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 76 858 l 644 858 b 652 858 658 864 658 872 l 658 961 b 658 969 652 975 644 975 l 76 975 b 68 975 62 969 62 961 l 62 872 b 62 864 68 858 76 858{\p0}
+Dialogue: 1,0:00:09.61,0:00:12.87,Cap,,0,0,0,,It is two functions joined at a\Nsingle point.
+Dialogue: 0,0:00:12.87,0:00:14.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 244 910 l 476 910 b 483 910 490 916 490 924 l 490 961 b 490 969 483 975 476 975 l 244 975 b 237 975 230 969 230 961 l 230 924 b 230 916 237 910 244 910{\p0}
+Dialogue: 1,0:00:12.87,0:00:14.04,Cap,,0,0,0,,To decode:
+Dialogue: 0,0:00:14.04,0:00:19.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 56 858 l 664 858 b 672 858 678 864 678 872 l 678 961 b 678 969 672 975 664 975 l 56 975 b 48 975 42 969 42 961 l 42 872 b 42 864 48 858 56 858{\p0}
+Dialogue: 1,0:00:14.04,0:00:19.33,Cap,,0,0,0,,if an sRGB value is zero point\Nzero four zero four five or less,
+Dialogue: 0,0:00:19.33,0:00:23.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 858 l 691 858 b 699 858 705 864 705 872 l 705 961 b 705 969 699 975 691 975 l 29 975 b 21 975 15 969 15 961 l 15 872 b 15 864 21 858 29 858{\p0}
+Dialogue: 1,0:00:19.33,0:00:23.17,Cap,,0,0,0,,divide by twelve point nine two to\Nget linear light.
+Dialogue: 0,0:00:23.17,0:00:27.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 44 858 l 676 858 b 684 858 690 864 690 872 l 690 961 b 690 969 684 975 676 975 l 44 975 b 36 975 30 969 30 961 l 30 872 b 30 864 36 858 44 858{\p0}
+Dialogue: 1,0:00:23.17,0:00:27.17,Cap,,0,0,0,,Above that point, add zero point\Nzero five five,
+Dialogue: 0,0:00:27.17,0:00:29.93,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 32 910 l 688 910 b 696 910 702 916 702 924 l 702 961 b 702 969 696 975 688 975 l 32 975 b 24 975 18 969 18 961 l 18 924 b 18 916 24 910 32 910{\p0}
+Dialogue: 1,0:00:27.17,0:00:29.93,Cap,,0,0,0,,divide by one point zero five five,
+Dialogue: 0,0:00:29.93,0:00:33.37,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 41 858 l 679 858 b 687 858 693 864 693 872 l 693 961 b 693 969 687 975 679 975 l 41 975 b 33 975 27 969 27 961 l 27 872 b 27 864 33 858 41 858{\p0}
+Dialogue: 1,0:00:29.93,0:00:33.37,Cap,,0,0,0,,and raise the result to the power\Ntwo point four.
+Dialogue: 0,0:00:33.37,0:00:36.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 63 910 l 657 910 b 664 910 671 916 671 924 l 671 961 b 671 969 664 975 657 975 l 63 975 b 56 975 49 969 49 961 l 49 924 b 49 916 56 910 63 910{\p0}
+Dialogue: 1,0:00:33.37,0:00:36.04,Cap,,0,0,0,,Encoding is the exact inverse:
+Dialogue: 0,0:00:36.04,0:00:40.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 41 858 l 679 858 b 686 858 693 864 693 872 l 693 961 b 693 969 686 975 679 975 l 41 975 b 34 975 27 969 27 961 l 27 872 b 27 864 34 858 41 858{\p0}
+Dialogue: 1,0:00:36.04,0:00:40.80,Cap,,0,0,0,,below zero point zero zero three\None three zero eight in linear,
+Dialogue: 0,0:00:40.80,0:00:45.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 689 858 695 864 695 872 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 872 b 25 864 31 858 39 858{\p0}
+Dialogue: 1,0:00:40.80,0:00:45.91,Cap,,0,0,0,,multiply by twelve point nine\Ntwo; above it, the inverse power,
+Dialogue: 0,0:00:45.91,0:00:47.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 232 910 l 488 910 b 496 910 502 916 502 924 l 502 961 b 502 969 496 975 488 975 l 232 975 b 224 975 218 969 218 961 l 218 924 b 218 916 224 910 232 910{\p0}
+Dialogue: 1,0:00:45.91,0:00:47.52,Cap,,0,0,0,,same offset.
+Dialogue: 0,0:00:47.52,0:00:51.37,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 858 l 684 858 b 691 858 698 864 698 872 l 698 961 b 698 969 691 975 684 975 l 36 975 b 29 975 22 969 22 961 l 22 872 b 22 864 29 858 36 858{\p0}
+Dialogue: 1,0:00:47.52,0:00:51.37,Cap,,0,0,0,,The two thresholds are the same\Npoint seen from both sides:
+Dialogue: 0,0:00:51.37,0:00:54.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 60 858 l 660 858 b 668 858 674 864 674 872 l 674 961 b 674 969 668 975 660 975 l 60 975 b 52 975 46 969 46 961 l 46 872 b 46 864 52 858 60 858{\p0}
+Dialogue: 1,0:00:51.37,0:00:54.26,Cap,,0,0,0,,divide the first by twelve point\Nnine two
+Dialogue: 0,0:00:54.26,0:00:56.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 88 858 l 632 858 b 640 858 646 864 646 872 l 646 961 b 646 969 640 975 632 975 l 88 975 b 80 975 74 969 74 961 l 74 872 b 74 864 80 858 88 858{\p0}
+Dialogue: 1,0:00:54.26,0:00:56.78,Cap,,0,0,0,,and you land exactly on the\Nsecond.
+Dialogue: 0,0:00:56.78,0:00:58.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 123 910 l 597 910 b 604 910 611 916 611 924 l 611 961 b 611 969 604 975 597 975 l 123 975 b 116 975 109 969 109 961 l 109 924 b 109 916 116 910 123 910{\p0}
+Dialogue: 1,0:00:56.78,0:00:58.67,Cap,,0,0,0,,Why the straight piece?
+Dialogue: 0,0:00:58.67,0:01:02.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 41 858 l 679 858 b 686 858 693 864 693 872 l 693 961 b 693 969 686 975 679 975 l 41 975 b 34 975 27 969 27 961 l 27 872 b 27 864 34 858 41 858{\p0}
+Dialogue: 1,0:00:58.67,0:01:02.80,Cap,,0,0,0,,A pure power curve's slope\Nclimbs toward infinity near zero,
+Dialogue: 0,0:01:02.80,0:01:06.37,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 54 858 l 666 858 b 673 858 680 864 680 872 l 680 961 b 680 969 673 975 666 975 l 54 975 b 47 975 40 969 40 961 l 40 872 b 40 864 47 858 54 858{\p0}
+Dialogue: 1,0:01:02.80,0:01:06.37,Cap,,0,0,0,,so the tiniest rounding error in\Nthe signal would explode into a
+Dialogue: 0,0:01:06.37,0:01:08.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 175 910 l 545 910 b 553 910 559 916 559 924 l 559 961 b 559 969 553 975 545 975 l 175 975 b 167 975 161 969 161 961 l 161 924 b 161 916 167 910 175 910{\p0}
+Dialogue: 1,0:01:06.37,0:01:08.46,Cap,,0,0,0,,large error in light.
+Dialogue: 0,0:01:08.46,0:01:12.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 58 858 l 662 858 b 670 858 676 864 676 872 l 676 961 b 676 969 670 975 662 975 l 58 975 b 50 975 44 969 44 961 l 44 872 b 44 864 50 858 58 858{\p0}
+Dialogue: 1,0:01:08.46,0:01:12.28,Cap,,0,0,0,,The straight segment replaces\Nthat infinite slope with a fixed,
+Dialogue: 0,0:01:12.28,0:01:16.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 858 l 689 858 b 697 858 703 864 703 872 l 703 961 b 703 969 697 975 689 975 l 31 975 b 23 975 17 969 17 961 l 17 872 b 17 864 23 858 31 858{\p0}
+Dialogue: 1,0:01:12.28,0:01:16.20,Cap,,0,0,0,,gentle one: one over twelve point\Nnine two.
+Dialogue: 0,0:01:16.20,0:01:19.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 59 858 l 661 858 b 668 858 675 864 675 872 l 675 961 b 675 969 668 975 661 975 l 59 975 b 52 975 45 969 45 961 l 45 872 b 45 864 52 858 59 858{\p0}
+Dialogue: 1,0:01:16.20,0:01:19.20,Cap,,0,0,0,,The constants are chosen, not\Narbitrary:
+Dialogue: 0,0:01:19.20,0:01:21.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 64 858 l 656 858 b 664 858 670 864 670 872 l 670 961 b 670 969 664 975 656 975 l 64 975 b 56 975 50 969 50 961 l 50 872 b 50 864 56 858 64 858{\p0}
+Dialogue: 1,0:01:19.20,0:01:21.89,Cap,,0,0,0,,they make the two segments\Nmeet at the threshold with the
+Dialogue: 0,0:01:21.89,0:01:24.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 910 l 677 910 b 684 910 691 916 691 924 l 691 961 b 691 969 684 975 677 975 l 43 975 b 36 975 29 969 29 961 l 29 924 b 29 916 36 910 43 910{\p0}
+Dialogue: 1,0:01:21.89,0:01:24.50,Cap,,0,0,0,,same value and the same slope.
+Dialogue: 0,0:01:24.50,0:01:25.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 273 910 l 447 910 b 455 910 461 916 461 924 l 461 961 b 461 969 455 975 447 975 l 273 975 b 265 975 259 969 259 961 l 259 924 b 259 916 265 910 273 910{\p0}
+Dialogue: 1,0:01:24.50,0:01:25.87,Cap,,0,0,0,,No kink.
+Dialogue: 0,0:01:25.87,0:01:27.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 118 910 l 602 910 b 610 910 616 916 616 924 l 616 961 b 616 969 610 975 602 975 l 118 975 b 110 975 104 969 104 961 l 104 924 b 104 916 110 910 118 910{\p0}
+Dialogue: 1,0:01:25.87,0:01:27.59,Cap,,0,0,0,,Across the whole range,
+Dialogue: 0,0:01:27.59,0:01:30.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 858 l 684 858 b 692 858 698 864 698 872 l 698 961 b 698 969 692 975 684 975 l 36 975 b 28 975 22 969 22 961 l 22 872 b 22 864 28 858 36 858{\p0}
+Dialogue: 1,0:01:27.59,0:01:30.70,Cap,,0,0,0,,the pair still behaves like roughly\Ngamma two point two.
+Dialogue: 0,0:01:30.70,0:01:33.13,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 69 910 l 651 910 b 659 910 665 916 665 924 l 665 961 b 665 969 659 975 651 975 l 69 975 b 61 975 55 969 55 961 l 55 924 b 55 916 61 910 69 910{\p0}
+Dialogue: 1,0:01:30.70,0:01:33.13,Cap,,0,0,0,,And at eight bits per channel,
+Dialogue: 0,0:01:33.13,0:01:36.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 858 l 691 858 b 699 858 705 864 705 872 l 705 961 b 705 969 699 975 691 975 l 29 975 b 21 975 15 969 15 961 l 15 872 b 15 864 21 858 29 858{\p0}
+Dialogue: 1,0:01:33.13,0:01:36.96,Cap,,0,0,0,,that toe keeps the darkest twenty\Ncode values or so usable,
+Dialogue: 0,0:01:36.96,0:01:38.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 70 858 l 650 858 b 658 858 664 864 664 872 l 664 961 b 664 969 658 975 650 975 l 70 975 b 62 975 56 969 56 961 l 56 872 b 56 864 62 858 70 858{\p0}
+Dialogue: 1,0:01:36.96,0:01:38.48,Cap,,0,0,0,,instead of crushing them into\Nnoise.

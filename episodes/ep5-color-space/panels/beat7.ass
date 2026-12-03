@@ -1,0 +1,31 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.31,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 41 858 l 679 858 b 687 858 693 864 693 872 l 693 961 b 693 969 687 975 679 975 l 41 975 b 33 975 27 969 27 961 l 27 872 b 27 864 33 858 41 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:03.31,Cap,,0,0,0,,Finally, a space needs a transfer\Nfunction:
+Dialogue: 0,0:00:03.31,0:00:07.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 858 l 677 858 b 684 858 691 864 691 872 l 691 961 b 691 969 684 975 677 975 l 43 975 b 36 975 29 969 29 961 l 29 872 b 29 864 36 858 43 858{\p0}
+Dialogue: 1,0:00:03.31,0:00:07.09,Cap,,0,0,0,,how light becomes a signal, and\Nback again.
+Dialogue: 0,0:00:07.09,0:00:11.82,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 858 l 689 858 b 697 858 703 864 703 872 l 703 961 b 703 969 697 975 689 975 l 31 975 b 23 975 17 969 17 961 l 17 872 b 17 864 23 858 31 858{\p0}
+Dialogue: 1,0:00:07.09,0:00:11.82,Cap,,0,0,0,,In the camera, the OETF, the opto\Nelectronic transfer function,
+Dialogue: 0,0:00:11.82,0:00:15.12,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 59 858 l 661 858 b 668 858 675 864 675 872 l 675 961 b 675 969 668 975 661 975 l 59 975 b 52 975 45 969 45 961 l 45 872 b 45 864 52 858 59 858{\p0}
+Dialogue: 1,0:00:11.82,0:00:15.12,Cap,,0,0,0,,turns scene light into a picture\Nsignal.
+Dialogue: 0,0:00:15.12,0:00:18.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 858 l 683 858 b 691 858 697 864 697 872 l 697 961 b 697 969 691 975 683 975 l 37 975 b 29 975 23 969 23 961 l 23 872 b 23 864 29 858 37 858{\p0}
+Dialogue: 1,0:00:15.12,0:00:18.91,Cap,,0,0,0,,In the display, the EOTF does the\Nreverse,
+Dialogue: 0,0:00:18.91,0:00:21.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 910 l 684 910 b 692 910 698 916 698 924 l 698 961 b 698 969 692 975 684 975 l 36 975 b 28 975 22 969 22 961 l 22 924 b 22 916 28 910 36 910{\p0}
+Dialogue: 1,0:00:18.91,0:00:21.74,Cap,,0,0,0,,turning the signal back into light.
+Dialogue: 0,0:00:21.74,0:00:26.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 858 l 684 858 b 691 858 698 864 698 872 l 698 961 b 698 969 691 975 684 975 l 36 975 b 29 975 22 969 22 961 l 22 872 b 22 864 29 858 36 858{\p0}
+Dialogue: 1,0:00:21.74,0:00:26.00,Cap,,0,0,0,,Put the two together and you get\Nthe OOTF,
+Dialogue: 0,0:00:26.00,0:00:29.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 114 858 l 606 858 b 614 858 620 864 620 872 l 620 961 b 620 969 614 975 606 975 l 114 975 b 106 975 100 969 100 961 l 100 872 b 100 864 106 858 114 858{\p0}
+Dialogue: 1,0:00:26.00,0:00:29.78,Cap,,0,0,0,,scene light all the way to\Ndisplayed light,
+Dialogue: 0,0:00:29.78,0:00:32.14,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 76 910 l 644 910 b 652 910 658 916 658 924 l 658 961 b 658 969 652 975 644 975 l 76 975 b 68 975 62 969 62 961 l 62 924 b 62 916 68 910 76 910{\p0}
+Dialogue: 1,0:00:29.78,0:00:32.14,Cap,,0,0,0,,usually non linear by design.
+Dialogue: 0,0:00:32.14,0:00:35.92,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 107 858 l 613 858 b 620 858 627 864 627 872 l 627 961 b 627 969 620 975 613 975 l 107 975 b 100 975 93 969 93 961 l 93 872 b 93 864 100 858 107 858{\p0}
+Dialogue: 1,0:00:32.14,0:00:35.92,Cap,,0,0,0,,Next time, we go deep on\Ntransfer functions.

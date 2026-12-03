@@ -1,0 +1,29 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.31,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 147 910 l 573 910 b 581 910 587 916 587 924 l 587 961 b 587 969 581 975 573 975 l 147 975 b 139 975 133 969 133 961 l 133 924 b 133 916 139 910 147 910{\p0}
+Dialogue: 1,0:00:00.00,0:00:01.31,Cap,,0,0,0,,Start with luminance.
+Dialogue: 0,0:00:01.31,0:00:03.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 85 858 l 635 858 b 643 858 649 864 649 872 l 649 961 b 649 969 643 975 635 975 l 85 975 b 77 975 71 969 71 961 l 71 872 b 71 864 77 858 85 858{\p0}
+Dialogue: 1,0:00:01.31,0:00:03.50,Cap,,0,0,0,,Luminance is a photometric\Nmeasure:
+Dialogue: 0,0:00:03.50,0:00:08.76,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 45 858 l 675 858 b 682 858 689 864 689 872 l 689 961 b 689 969 682 975 675 975 l 45 975 b 38 975 31 969 31 961 l 31 872 b 31 864 38 858 45 858{\p0}
+Dialogue: 1,0:00:03.50,0:00:08.76,Cap,,0,0,0,,the luminous intensity per unit\Narea of light travelling in a given
+Dialogue: 0,0:00:08.76,0:00:09.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 260 910 l 460 910 b 468 910 474 916 474 924 l 474 961 b 474 969 468 975 460 975 l 260 975 b 252 975 246 969 246 961 l 246 924 b 246 916 252 910 260 910{\p0}
+Dialogue: 1,0:00:08.76,0:00:09.20,Cap,,0,0,0,,direction.
+Dialogue: 0,0:00:09.20,0:00:13.58,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 688 858 694 864 694 872 l 694 961 b 694 969 688 975 680 975 l 40 975 b 32 975 26 969 26 961 l 26 872 b 26 864 32 858 40 858{\p0}
+Dialogue: 1,0:00:09.20,0:00:13.58,Cap,,0,0,0,,It describes how much light\Npasses through, is emitted from,
+Dialogue: 0,0:00:13.58,0:00:18.84,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 50 858 l 670 858 b 678 858 684 864 684 872 l 684 961 b 684 969 678 975 670 975 l 50 975 b 42 975 36 969 36 961 l 36 872 b 36 864 42 858 50 858{\p0}
+Dialogue: 1,0:00:13.58,0:00:18.84,Cap,,0,0,0,,or is reflected from a particular\Narea, inside a given solid angle.
+Dialogue: 0,0:00:18.84,0:00:21.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 111 910 l 609 910 b 617 910 623 916 623 924 l 623 961 b 623 969 617 975 609 975 l 111 975 b 103 975 97 969 97 961 l 97 924 b 97 916 103 910 111 910{\p0}
+Dialogue: 1,0:00:18.84,0:00:21.91,Cap,,0,0,0,,And it is not a loose idea.
+Dialogue: 0,0:00:21.91,0:00:25.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 697 858 704 864 704 872 l 704 961 b 704 969 697 975 690 975 l 30 975 b 23 975 16 969 16 961 l 16 872 b 16 864 23 858 30 858{\p0}
+Dialogue: 1,0:00:21.91,0:00:25.41,Cap,,0,0,0,,Converting spectral radiance into\Nluminance follows a procedure
+Dialogue: 0,0:00:25.41,0:00:28.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 910 l 683 910 b 690 910 697 916 697 924 l 697 961 b 697 969 690 975 683 975 l 37 975 b 30 975 23 969 23 961 l 23 924 b 23 916 30 910 37 910{\p0}
+Dialogue: 1,0:00:25.41,0:00:28.04,Cap,,0,0,0,,standardized by the CIE and ISO.

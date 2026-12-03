@@ -1,0 +1,403 @@
+1
+00:00:00,000 --> 00:00:04,826
+In the last episode, we took the sRGB transfer function apart:
+
+2
+00:00:04,826 --> 00:00:09,109
+the power curve, the linear toe, the exact constants.
+
+3
+00:00:09,109 --> 00:00:11,652
+So when do you actually use it?
+
+4
+00:00:11,652 --> 00:00:13,174
+The rule is short.
+
+5
+00:00:13,174 --> 00:00:15,674
+When you want to render in linear space,
+
+6
+00:00:15,674 --> 00:00:18,500
+you use sRGB textures on the way in
+
+7
+00:00:18,500 --> 00:00:22,348
+and an sRGB framebuffer on the way out —
+
+8
+00:00:22,348 --> 00:00:24,630
+and you usually need both:
+
+9
+00:00:24,630 --> 00:00:27,239
+the texture view decodes your colors to linear
+
+10
+00:00:27,239 --> 00:00:28,891
+as they are sampled,
+
+11
+00:00:28,891 --> 00:00:33,109
+the framebuffer view encodes the finished image as it is written,
+
+12
+00:00:33,109 --> 00:00:36,348
+and everything in between stays linear.
+
+13
+00:00:36,348 --> 00:00:40,391
+And you want linear space the moment you start doing any 3D
+
+14
+00:00:40,391 --> 00:00:43,217
+shading at all, any lighting,
+
+15
+00:00:43,217 --> 00:00:47,196
+because light does not add up in encoded values.
+
+16
+00:00:47,196 --> 00:00:50,065
+Take a sphere lit by a single light.
+
+17
+00:00:50,065 --> 00:00:53,783
+Shaded in linear light, its brightness falls smoothly,
+
+18
+00:00:53,783 --> 00:00:56,739
+and where the surface has turned halfway away from the
+
+19
+00:00:56,739 --> 00:01:00,000
+light, the shading is exactly half.
+
+20
+00:01:00,000 --> 00:01:03,696
+Do the same math in gamma space, on the encoded values,
+
+21
+00:01:03,696 --> 00:01:08,652
+and at that same halfway point the sphere is not half as bright —
+
+22
+00:01:08,652 --> 00:01:10,630
+it is down near a fifth.
+
+23
+00:01:10,630 --> 00:01:11,804
+The falloff lies.
+
+24
+00:01:12,871 --> 00:01:15,436
+None of this is just theory.
+
+25
+00:01:15,436 --> 00:01:20,110
+A modern GPU implements the sRGB curve in hardware,
+
+26
+00:01:20,110 --> 00:01:26,480
+and every graphics API exposes it through sRGB pixel formats.
+
+27
+00:01:26,480 --> 00:01:31,023
+Those formats exist so you never write the conversion by hand.
+
+28
+00:01:31,023 --> 00:01:32,980
+The alternative is hand-writing
+
+29
+00:01:32,980 --> 00:01:35,697
+that piecewise function in shader code,
+
+30
+00:01:35,697 --> 00:01:40,632
+on every texture fetch and every output: it costs instructions,
+
+31
+00:01:40,632 --> 00:01:44,219
+and hand-rolled conversions usually cheat,
+
+32
+00:01:44,219 --> 00:01:47,893
+swapping the real function for a plain power curve,
+
+33
+00:01:47,893 --> 00:01:50,371
+two point two or two point four.
+
+34
+00:01:50,371 --> 00:01:55,675
+That is not the exact sRGB function, and it drifts near black,
+
+35
+00:01:55,675 --> 00:01:59,458
+exactly where the linear toe does its work.
+
+36
+00:01:59,458 --> 00:02:04,045
+The hardware path does the true conversion, exactly, for free.
+
+37
+00:02:04,045 --> 00:02:06,632
+And in most APIs,
+
+38
+00:02:06,632 --> 00:02:11,414
+sRGB is not really a property of the image itself.
+
+39
+00:02:11,414 --> 00:02:14,230
+The image is created in a plain format,
+
+40
+00:02:14,230 --> 00:02:19,284
+and its bytes are ordinary sRGB encoded values.
+
+41
+00:02:19,284 --> 00:02:24,001
+The conversion lives in the view: sample through an sRGB view,
+
+42
+00:02:24,001 --> 00:02:28,175
+and the hardware decodes each texel to linear light,
+
+43
+00:02:28,175 --> 00:02:31,284
+before the value reaches your shader.
+
+44
+00:02:31,284 --> 00:02:35,110
+That decode is also what makes filtering correct.
+
+45
+00:02:35,110 --> 00:02:36,849
+Bilinear, trilinear,
+
+46
+00:02:36,849 --> 00:02:40,925
+and anisotropic filtering average neighboring texels,
+
+47
+00:02:40,925 --> 00:02:44,632
+and averaging only works in linear light.
+
+48
+00:02:44,632 --> 00:02:47,197
+Filter the encoded values instead,
+
+49
+00:02:47,197 --> 00:02:49,871
+and the averages come out wrong:
+
+50
+00:02:49,871 --> 00:02:53,436
+edges and gradients turn visibly too dark.
+
+51
+00:02:53,436 --> 00:02:58,241
+It is one of the most common color bugs in real-time graphics.
+
+52
+00:02:58,241 --> 00:03:03,001
+So the rule: color textures, albedo, diffuse maps, photos,
+
+53
+00:03:03,001 --> 00:03:08,393
+are authored in sRGB and sampled through an sRGB view,
+
+54
+00:03:08,393 --> 00:03:12,023
+decoded exactly once, on sampling.
+
+55
+00:03:12,023 --> 00:03:13,936
+Data textures are not colors.
+
+56
+00:03:13,936 --> 00:03:17,871
+Normal maps, roughness, metalness, masks:
+
+57
+00:03:17,871 --> 00:03:20,588
+those are sampled through plain views.
+
+58
+00:03:20,588 --> 00:03:22,936
+Run one through an sRGB view,
+
+59
+00:03:22,936 --> 00:03:27,241
+and the hardware will helpfully decode it, and corrupt your data.
+
+60
+00:03:28,112 --> 00:03:31,329
+The same trick waits at the other end of the pipeline:
+
+61
+00:03:31,329 --> 00:03:32,742
+the framebuffer.
+
+62
+00:03:32,742 --> 00:03:35,960
+And here too, the view does the work.
+
+63
+00:03:35,960 --> 00:03:36,982
+Most framebuffer
+
+64
+00:03:36,982 --> 00:03:40,525
+and swapchain images are created in a plain format,
+
+65
+00:03:40,525 --> 00:03:44,221
+in Vulkan, in Metal, in Direct3D alike,
+
+66
+00:03:44,221 --> 00:03:47,264
+and rendered through an sRGB view.
+
+67
+00:03:47,264 --> 00:03:49,590
+Where the image is created mutable,
+
+68
+00:03:49,590 --> 00:03:52,895
+the same bytes can also carry a plain view:
+
+69
+00:03:52,895 --> 00:03:56,482
+choose the sRGB view and the conversion is on,
+
+70
+00:03:56,482 --> 00:03:59,340
+choose the plain view and it is off.
+
+71
+00:03:59,340 --> 00:04:01,395
+Render through the sRGB view,
+
+72
+00:04:01,395 --> 00:04:05,395
+and every shading calculation stays in linear light;
+
+73
+00:04:05,395 --> 00:04:08,960
+the hardware encodes each finished color to sRGB
+
+74
+00:04:08,960 --> 00:04:10,960
+as it writes it out.
+
+75
+00:04:10,960 --> 00:04:13,569
+Blending is where it matters most.
+
+76
+00:04:13,569 --> 00:04:16,525
+When a translucent fragment lands on the target,
+
+77
+00:04:16,525 --> 00:04:20,351
+the GPU decodes the stored pixel back to linear,
+
+78
+00:04:20,351 --> 00:04:21,829
+blends it with the incoming color,
+
+79
+00:04:21,829 --> 00:04:25,416
+and re-encodes the result on store.
+
+80
+00:04:25,416 --> 00:04:28,373
+The blend itself happens in linear space,
+
+81
+00:04:28,373 --> 00:04:32,438
+where adding and averaging light actually means something.
+
+82
+00:04:32,438 --> 00:04:34,438
+Blend in encoded space instead,
+
+83
+00:04:34,438 --> 00:04:37,895
+and translucent overlaps come out too dark,
+
+84
+00:04:37,895 --> 00:04:40,851
+with a visible fringe where they meet.
+
+85
+00:04:40,851 --> 00:04:46,329
+Multisample resolve plays by the same rule: on an sRGB view,
+
+86
+00:04:46,329 --> 00:04:48,351
+it averages in linear too,
+
+87
+00:04:48,351 --> 00:04:51,590
+which is why edges against bright backgrounds stop going
+
+88
+00:04:51,590 --> 00:04:52,851
+dark.
+
+89
+00:04:52,851 --> 00:04:55,742
+Compute is the gap in this system.
+
+90
+00:04:55,742 --> 00:04:58,112
+A compute shader does not write through a view:
+
+91
+00:04:58,112 --> 00:04:59,960
+it writes to a storage image,
+
+92
+00:04:59,960 --> 00:05:04,612
+and storage image writes perform no sRGB conversion.
+
+93
+00:05:04,612 --> 00:05:06,112
+So a compute pass
+
+94
+00:05:06,112 --> 00:05:10,003
+that produces displayable color tends to bypass the hardware
+
+95
+00:05:10,003 --> 00:05:11,742
+conversion entirely.
+
+96
+00:05:11,742 --> 00:05:16,177
+It must either perform the sRGB encode itself, by hand,
+
+97
+00:05:16,177 --> 00:05:19,742
+with the cost and the approximation risk from earlier,
+
+98
+00:05:19,742 --> 00:05:22,721
+or hand its linear result to a later pass
+
+99
+00:05:22,721 --> 00:05:25,916
+that writes through an sRGB view.
+
+100
+00:05:25,916 --> 00:05:28,525
+Everything else is fixed-function hardware.
+
+101
+00:05:28,525 --> 00:05:30,873
+The conversion costs nothing.

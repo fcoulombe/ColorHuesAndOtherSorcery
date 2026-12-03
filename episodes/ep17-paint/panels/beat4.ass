@@ -1,0 +1,25 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.27,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 144 910 l 576 910 b 584 910 590 916 590 924 l 590 961 b 590 969 584 975 576 975 l 144 975 b 136 975 130 969 130 961 l 130 924 b 130 916 136 910 144 910{\p0}
+Dialogue: 1,0:00:00.00,0:00:02.27,Cap,,0,0,0,,Real paint is less tidy.
+Dialogue: 0,0:00:02.27,0:00:06.81,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 63 858 l 657 858 b 665 858 671 864 671 872 l 671 961 b 671 969 665 975 657 975 l 63 975 b 55 975 49 969 49 961 l 49 872 b 49 864 55 858 63 858{\p0}
+Dialogue: 1,0:00:02.27,0:00:06.81,Cap,,0,0,0,,The ideal model cannot, on its\Nown, predict realistic results,
+Dialogue: 0,0:00:06.81,0:00:10.90,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 60 858 l 660 858 b 668 858 674 864 674 872 l 674 961 b 674 969 668 975 660 975 l 60 975 b 52 975 46 969 46 961 l 46 872 b 46 864 52 858 60 858{\p0}
+Dialogue: 1,0:00:06.81,0:00:10.90,Cap,,0,0,0,,like blue and yellow producing\Ngreen instead of gray.
+Dialogue: 0,0:00:10.90,0:00:14.08,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 48 858 l 672 858 b 680 858 686 864 686 872 l 686 961 b 686 969 680 975 672 975 l 48 975 b 40 975 34 969 34 961 l 34 872 b 34 864 40 858 48 858{\p0}
+Dialogue: 1,0:00:10.90,0:00:14.08,Cap,,0,0,0,,Predicting the reflectance of an\Nactual mixture,
+Dialogue: 0,0:00:14.08,0:00:17.71,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 73 858 l 647 858 b 655 858 661 864 661 872 l 661 961 b 661 969 655 975 647 975 l 73 975 b 65 975 59 969 59 961 l 59 872 b 59 864 65 858 73 858{\p0}
+Dialogue: 1,0:00:14.08,0:00:17.71,Cap,,0,0,0,,from its components, takes a\Nmore complex model:
+Dialogue: 0,0:00:17.71,0:00:18.62,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 136 910 l 584 910 b 592 910 598 916 598 924 l 598 961 b 598 969 592 975 584 975 l 136 975 b 128 975 122 969 122 961 l 122 924 b 122 916 128 910 136 910{\p0}
+Dialogue: 1,0:00:17.71,0:00:18.62,Cap,,0,0,0,,Kubelka–Munk theory.
+Dialogue: 0,0:00:18.62,0:00:23.16,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 57 858 l 663 858 b 671 858 677 864 677 872 l 677 961 b 677 969 671 975 663 975 l 57 975 b 49 975 43 969 43 961 l 43 872 b 43 864 49 858 57 858{\p0}
+Dialogue: 1,0:00:18.62,0:00:23.16,Cap,,0,0,0,,Mixing paint, in other words, is\Nnot just multiplying spectra.

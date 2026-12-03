@@ -1,0 +1,255 @@
+1
+00:00:10,000 --> 00:00:14,307
+A color model is a mathematical way to write a color down.
+
+2
+00:00:14,307 --> 00:00:16,461
+Instead of pointing at a color,
+
+3
+00:00:16,461 --> 00:00:20,768
+you describe it with a short list of numbers, called a tuple:
+
+4
+00:00:20,768 --> 00:00:22,563
+three numbers, or sometimes four.
+
+5
+00:00:22,563 --> 00:00:24,717
+That is all a model is.
+
+6
+00:00:24,717 --> 00:00:27,588
+A recipe for turning a color into numbers,
+
+7
+00:00:27,588 --> 00:00:29,742
+and numbers back into a color.
+
+8
+00:00:29,742 --> 00:00:32,254
+And the model alone is not absolute.
+
+9
+00:00:32,254 --> 00:00:36,562
+Those numbers do not name one exact real color until a color
+
+10
+00:00:36,562 --> 00:00:38,357
+space maps them to one.
+
+11
+00:00:38,357 --> 00:00:43,509
+The model behind every screen is RGB: red, green, and blue,
+
+12
+00:00:43,509 --> 00:00:46,319
+the three additive primaries of light.
+
+13
+00:00:46,319 --> 00:00:51,940
+Every color is just a mix: how much red, how much green,
+
+14
+00:00:51,940 --> 00:00:53,345
+how much blue.
+
+15
+00:00:53,345 --> 00:00:55,218
+All zero is black.
+
+16
+00:00:55,218 --> 00:00:57,092
+All maximum is white.
+
+17
+00:00:57,092 --> 00:00:59,902
+Red is the long wavelength primary,
+
+18
+00:00:59,902 --> 00:01:03,649
+green sits in the middle of the spectrum,
+
+19
+00:01:03,649 --> 00:01:06,928
+and blue is the short wavelength end.
+
+20
+00:01:06,928 --> 00:01:09,270
+Three numbers, millions of colors.
+
+21
+00:01:09,270 --> 00:01:12,932
+There are lots of different color models.
+
+22
+00:01:12,932 --> 00:01:15,549
+HSV: hue, saturation, and value.
+
+23
+00:01:15,549 --> 00:01:19,212
+YCbCr splits brightness from color, for video.
+
+24
+00:01:19,212 --> 00:01:23,921
+LMS copies your eyes: one number per cone type.
+
+25
+00:01:23,921 --> 00:01:28,107
+Some are additive: start from black, add light.
+
+26
+00:01:28,107 --> 00:01:29,677
+RGB is one.
+
+27
+00:01:29,677 --> 00:01:35,957
+Others are subtractive: start from white, and each layer of ink, dye,
+
+28
+00:01:35,957 --> 00:01:38,573
+or paint takes light away.
+
+29
+00:01:38,573 --> 00:01:42,759
+That is CMYK: cyan, magenta, yellow, and black,
+
+30
+00:01:42,759 --> 00:01:44,329
+the printer's inks.
+
+31
+00:01:44,329 --> 00:01:47,992
+Real paint is messier than the model,
+
+32
+00:01:47,992 --> 00:01:53,748
+which is why blue and yellow paint make green, not grey.
+
+33
+00:01:53,748 --> 00:01:55,897
+But which numbers are allowed?
+
+34
+00:01:55,897 --> 00:01:57,186
+In a computer,
+
+35
+00:01:57,186 --> 00:02:01,913
+each component is an integer with a limited set of values.
+
+36
+00:02:01,913 --> 00:02:04,492
+That limit is the color depth.
+
+37
+00:02:04,492 --> 00:02:08,790
+One bit per component gives two values: zero or one.
+
+38
+00:02:08,790 --> 00:02:12,228
+Eight bits give two hundred fifty six values,
+
+39
+00:02:12,228 --> 00:02:14,806
+zero to two hundred fifty five.
+
+40
+00:02:14,806 --> 00:02:17,815
+Sixteen bits give over sixty five thousand.
+
+41
+00:02:17,815 --> 00:02:19,534
+Add all three components,
+
+42
+00:02:19,534 --> 00:02:24,261
+and eight bits each is the famous twenty four bit color:
+
+43
+00:02:24,261 --> 00:02:27,270
+about sixteen point seven million possible colors.
+
+44
+00:02:27,270 --> 00:02:30,814
+Limiting the values like this is called quantization.
+
+45
+00:02:30,814 --> 00:02:34,801
+The real world is continuous: a sunset changes smoothly,
+
+46
+00:02:34,801 --> 00:02:36,130
+with no steps.
+
+47
+00:02:36,130 --> 00:02:39,674
+Quantization forces that smooth change onto a staircase.
+
+48
+00:02:39,674 --> 00:02:43,662
+Every in-between color is rounded to the nearest allowed
+
+49
+00:02:43,662 --> 00:02:45,877
+step.
+
+50
+00:02:45,877 --> 00:02:49,421
+Bit depth is the size of that staircase.
+
+51
+00:02:49,421 --> 00:02:51,193
+More bits, finer steps.
+
+52
+00:02:51,193 --> 00:02:52,965
+Fewer bits, coarser steps.
+
+53
+00:02:52,965 --> 00:02:55,055
+And you can see it.
+
+54
+00:02:55,055 --> 00:02:57,146
+At eight bits per channel,
+
+55
+00:02:57,146 --> 00:03:00,908
+a sky gradient has two hundred fifty six steps,
+
+56
+00:03:00,908 --> 00:03:02,580
+and it looks smooth.
+
+57
+00:03:02,580 --> 00:03:07,179
+Drop to seven bits, then six, then five, then four —
+
+58
+00:03:07,179 --> 00:03:08,851
+just sixteen steps —
+
+59
+00:03:08,851 --> 00:03:12,613
+and the smooth sky slowly breaks into visible bands.
+
+60
+00:03:12,613 --> 00:03:14,703
+That is banding, or posterization.
+
+61
+00:03:14,703 --> 00:03:18,466
+So remember: a color model writes color as numbers.
+
+62
+00:03:18,466 --> 00:03:20,556
+Bit depth quantizes those numbers.
+
+63
+00:03:20,556 --> 00:03:21,810
+And
+
+64
+00:03:21,810 --> 00:03:26,409
+that quantization is what decides how smooth your colors can be.

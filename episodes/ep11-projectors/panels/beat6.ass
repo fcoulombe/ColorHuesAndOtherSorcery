@@ -1,0 +1,31 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.31,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 858 l 682 858 b 689 858 696 864 696 872 l 696 961 b 696 969 689 975 682 975 l 38 975 b 31 975 24 969 24 961 l 24 872 b 24 864 31 858 38 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:02.31,Cap,,0,0,0,,Finally, read the brightness spec\Ncarefully.
+Dialogue: 0,0:00:02.31,0:00:04.63,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 75 858 l 645 858 b 653 858 659 864 659 872 l 659 961 b 659 969 653 975 645 975 l 75 975 b 67 975 61 969 61 961 l 61 872 b 61 864 67 858 75 858{\p0}
+Dialogue: 1,0:00:02.31,0:00:04.63,Cap,,0,0,0,,White brightness is not color\Nbrightness.
+Dialogue: 0,0:00:04.63,0:00:06.55,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 65 910 l 655 910 b 663 910 669 916 669 924 l 669 961 b 669 969 663 975 655 975 l 65 975 b 57 975 51 969 51 961 l 51 924 b 51 916 57 910 65 910{\p0}
+Dialogue: 1,0:00:04.63,0:00:06.55,Cap,,0,0,0,,Some designs add a shortcut:
+Dialogue: 0,0:00:06.55,0:00:10.79,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 80 858 l 640 858 b 648 858 654 864 654 872 l 654 961 b 654 969 648 975 640 975 l 80 975 b 72 975 66 969 66 961 l 66 872 b 66 864 72 858 80 858{\p0}
+Dialogue: 1,0:00:06.55,0:00:10.79,Cap,,0,0,0,,a white segment in the color\Nwheel, or a white subpixel,
+Dialogue: 0,0:00:10.79,0:00:13.88,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 69 858 l 651 858 b 658 858 665 864 665 872 l 665 961 b 665 969 658 975 651 975 l 69 975 b 62 975 55 969 55 961 l 55 872 b 55 864 62 858 69 858{\p0}
+Dialogue: 1,0:00:10.79,0:00:13.88,Cap,,0,0,0,,that boosts the white number\Nwithout adding color.
+Dialogue: 0,0:00:13.88,0:00:17.34,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 66 858 l 654 858 b 662 858 668 864 668 872 l 668 961 b 668 969 662 975 654 975 l 66 975 b 58 975 52 969 52 961 l 52 872 b 52 864 58 858 66 858{\p0}
+Dialogue: 1,0:00:13.88,0:00:17.34,Cap,,0,0,0,,So a projector can advertise\Nthree thousand white lumens,
+Dialogue: 0,0:00:17.34,0:00:20.81,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 48 858 l 672 858 b 680 858 686 864 686 872 l 686 961 b 686 969 680 975 672 975 l 48 975 b 40 975 34 969 34 961 l 34 872 b 34 864 40 858 48 858{\p0}
+Dialogue: 1,0:00:17.34,0:00:20.81,Cap,,0,0,0,,while a fully colored image only\Nreaches fifteen hundred.
+Dialogue: 0,0:00:20.81,0:00:25.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 858 l 682 858 b 690 858 696 864 696 872 l 696 961 b 696 969 690 975 682 975 l 38 975 b 30 975 24 969 24 961 l 24 872 b 24 864 30 858 38 858{\p0}
+Dialogue: 1,0:00:20.81,0:00:25.44,Cap,,0,0,0,,The white test pattern looks\Ntwice as bright as the movie will.
+Dialogue: 0,0:00:25.44,0:00:28.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 54 858 l 666 858 b 674 858 680 864 680 872 l 680 961 b 680 969 674 975 666 975 l 54 975 b 46 975 40 969 40 961 l 40 872 b 40 864 46 858 54 858{\p0}
+Dialogue: 1,0:00:25.44,0:00:28.91,Cap,,0,0,0,,When you compare projectors,\Nask for the color number,
+Dialogue: 0,0:00:28.91,0:00:30.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 138 910 l 582 910 b 590 910 596 916 596 924 l 596 961 b 596 969 590 975 582 975 l 138 975 b 130 975 124 969 124 961 l 124 924 b 124 916 130 910 138 910{\p0}
+Dialogue: 1,0:00:28.91,0:00:30.83,Cap,,0,0,0,,not just the white one.

@@ -1,0 +1,859 @@
+# CHAOS — Project Context
+
+*For any agent (local or remote) picking up this project. Last updated Nov 26, 2026.*
+*Owner: François Coulombe (Montréal). He checks accuracy himself and catches errors — verify before asserting.*
+
+## What this is
+
+A video series explaining the complicated concepts of color science for computer
+graphics, built from François's manuscript. Whether it also becomes a book is
+undecided; the videos are the live production track.
+
+- **Show name (final): CHAOS — Color, Hues, And Other Sorcery.** Credit: "by François".
+- **Title presentation (Nov 26, 2026):** the sting/outro show the phrase itself,
+  stacked as an acrostic — Color / Hues / And / Other / Sorcery, each word bold
+  white with its first letter in orange, so the initials spell CHAOS vertically.
+  CHAOS is the acronym, not a wordmark: there is no big "CHAOS" text or one-line
+  subtitle in the sting/outro anymore.
+- **Outro == intro (owner decision Nov 26, 2026):** "the end sequence should be
+  the same as the intro instead of being blank" — the old outro (no credit,
+  2 s fade to black, second half of the music at half volume) read as blank at
+  the end. The four outro assets are now byte-copies of the intro sting assets
+  (audio included), and build_outro_landscape.py / build_outro_portrait.py now
+  mirror the sting builders exactly (credit line + 0.6 s end fade). The old
+  outros are preserved in build-tools/pre-outro-swap-backup/. Joins are
+  unaffected (same filenames/specs); episodes pick the new ending up on their
+  next build.
+- **Outro audio removed (owner decision Nov 27, 2026):** the outro keeps the
+  intro's video but is SILENT — no sting music at the end. The four outro
+  assets were re-muxed with a silent audio track (video stream copied
+  bit-for-bit; same layouts/durations: stereo 48 kHz / 6.014 s for -48k,
+  mono 44.1 kHz / 6.000 s for plain; sizes now 461,690 / 460,940 /
+  549,129 / 548,379 B). The outro builders carry a header note so a rebuild
+  does not re-add the music. Joins unaffected.
+- **Ending: hold + crossfade into the outro (owner decision Nov 27, 2026):**
+  the final beat no longer hard-cuts to the outro screen — "not only should
+  it cross fade but we might need a pause before switching to make it a
+  proper end." Series-wide, in every episode's `join_umbrella.py`
+  (`join_with_outro()`, with-intro-outro cuts only): the plain's last frame
+  freezes for a 1.0 s HOLD with matching silence padded to the audio, then
+  dissolves into the outro over a 0.8 s crossfade (the series' loop-join
+  duration; the freeze is extended by the fade length so the dissolve's
+  outgoing side is still the frozen frame). Net effect: the final grows by
+  exactly the 1.0 s hold — the fade overlaps the join and adds no time.
+  The outro is silent and the hold is silent, so the audio join is silence
+  into silence and the episode body's loudness is unchanged. This join
+  re-encodes (xfade cannot stream-copy); the with-intro join stays a
+  stream-copy concat. WARNING for any re-encode of a plain: the plains'
+  audio carries small timestamp gaps at the old segment joins (Ep1's
+  plain: 188.82 s of samples vs a 189.12 s timestamped duration). A
+  decode -> encode that ignores audio timestamps closes the gaps and the
+  narration drifts up to ~0.3 s ahead of the picture by the last beat —
+  the join's audio inputs therefore go through `aresample=async=1`,
+  which pads the gaps back as silence and preserves the timeline.
+- Manuscript: Google Doc titled **"Color Science for Computer Graphics"** (the Doc
+  keeps this title — it is the manuscript, not the show). Doc ID
+  `[manuscript document ID withheld]`, link-shared as Editor.
+  Tabs: TL;DR, Cover Page, Intro, Color Fundamental, More Color Fundamental,
+  Camera, Displays, SDR, Y'CbCr, DCI-P3, HDR, Paint, [OLD] Color Fundamental,
+  and "Intro — Episode Blueprint" (added by the assistant; the original tabs are
+  François's own writing — do not edit them without being asked).
+
+## Locked decisions
+
+- **Narrator: "Rueful Umbrella"**, voice ID `avocado_v2:vd2_somber_umbrella`
+  (deep Australian male, older storyteller). This is THE narrator for the whole
+  series. Earlier narration used "Helio" (`avocado_v2:MAI_03`) — superseded,
+  being replaced everywhere. Voice auditions (British female etc.) were
+  comparison pieces only; folders `out-british/`, `out-umbrella/` are dead
+  ends. The production narration assets live in each episode's `audio-umbrella/`.
+- **Soundtrack (final):** a code-synthesized dub track — Hook 1D's sting cut
+  repeated twice, 12.63 s, SOFTENED version (bass identical to the approved
+  original; everything else pitched down/softened). Master:
+  `build-tools/dub-final-1d-stingx2.wav`; official copy:
+  `episode/dub-intro-melodica.wav`; generator: `build-tools/dub_hook1d_soft.py`;
+  pre-softening master kept as `dub-final-1d-stingx2-v1.wav`. All music is
+  synthesized in code — no music generator, no real recordings.
+- **Opening structure:** ONE merged intro card (10 s) + episode (+ outro 6 s
+  on the with-intro-outro cuts). The separate title card was retired
+  (Nov 26, 2026): each episode folder holds `intro-card.mp4` /
+  `intro-card-portrait.mp4`, rendered by `build-tools/make_intro_cards.py` —
+  the sting (trimmed at 5.4 s, before its fade-to-black; settled frame held
+  to 10.0 s) with the episode title faded in ON the sting screen from 3.2 s
+  (landscape: "EPISODE N" label + title under the credit; portrait: title
+  only — no room for the label). EPISODE-NUMBER RULE (owner, Nov 26, 2026):
+  the intro card is the ONLY place the episode number may appear — never
+  in beat headers, overlays or any other in-episode graphic. Dub master plays 0–10 s continuously,
+  fade-out over the last 0.8 s. `join_umbrella.py` joins card + plain
+  (+ outro); build_umbrella.py no longer renders title cards.
+- **Clip repetition rule (Nov 26, 2026):** a beat must not loop one ~10 s
+  sequence over and over. Beats get TWO distinct scenes (clip A first half,
+  clip B second half, narration continuous). Episode 1 is fully converted
+  (`clips/beatNb.mp4` second scenes + `build_two_scene()` in its
+  build_umbrella.py). Audit of the rest: Ep3 is EXEMPT (its clips are
+  full-beat-length programmatic renders, 26–32 s, nothing loops); Ep9
+  beat 4 (92.7 s narration) needs its clip length verified; Episodes 2,
+  4–8, 10–17 loop ~10 s clips 2–4.3× per beat and need B-clips. Full
+  per-episode plan with ready generation prompts, batch order (worst
+  first: Ep12, Ep14, Ep16, Ep10+Ep2, …) and wiring notes:
+  `build-tools/bclip-plan.md`. Note Ep5/Ep10/Ep12 already have unused
+  alternate clips on disk that may serve as B-clips for free.
+- **Formats:** every episode ships plain / with-intro / with-intro-outro, each
+  in landscape 1280×720 (YouTube) and portrait 720×1280. Portrait is designed
+  and rendered natively, never reframed/cropped from landscape. 720p is fine
+  (owner decision) — do not upscale.
+- **Portrait content parity (Nov 29, 2026):** portrait pages carry the SAME
+  diagrams and content as their landscape counterparts — laid out natively
+  for the portrait frame, but never re-drawn in a different visual
+  treatment, never with extra diagrams the landscape doesn't have, and
+  never missing ones it does. Ep5's designed portrait frames had grown
+  their own flat dark-outline locus under the card (a different diagram
+  from the filled spectral locus in the landscape clip), showed the Adobe
+  triangle on the remapping beat where the landscape morphs to Rec. 2020,
+  and dropped the transfer-function curves entirely; fixed at the source
+  in ep5's panels.py. In designed-frame portraits, below-card content
+  must also stay clear of the burned-caption zone (MarginV 330 puts the
+  caption box as high as y≈858 of 1280; Ep5's panels now keep all
+  below-card content within y 548–848).
+- **Audio:** stereo, 48 kHz EVERYWHERE. A mono/stereo mismatch at a concat
+  join passes ffmpeg checks but plays silent in QuickTime. Verify channel
+  layout + per-window audio energy, not just durations.
+- **Beat-join tail room (Nov 28, 2026):** every beat segment carries
+  ≥ ~0.6 s of tail silence after its fitted narration before the segment
+  ends. Segment duration defaults to exactly the fitted narration length,
+  so a beat whose raw take ends flush gets its last word's decay clipped
+  at the join — beats measured tight in build-tools/beat-join-audit.md
+  carry a per-beat TAIL_PAD in their build_umbrella.py (pad sized to a
+  ~0.70 s tail, audio padded with apad, visual filled by loop_fc). Joins
+  are measured with silencedetect, never assumed.
+- **Room-tone bed under segment tails (Dec 1, 2026):** segment tails are
+  NEVER left as bare apad digital silence. apad pads with exact digital
+  zeros, but the narration's own pauses sit on a noise floor
+  (−51…−57 dBFS fitted, 0% zero samples), so at every join the "room"
+  switched off and the next beat slammed back in — the owner flagged
+  Ep7's beat 3→4 join as "the sound cuts" three times while the gap
+  length (0.89 s) measured fine: the gap's CONTENT, not its length, was
+  the defect. Standard: build_umbrella.py mixes a room-tone bed (pink
+  noise, low-passed at 9 kHz, gained to each beat's own fitted floor
+  level) under every segment — silent until 0.25 s before the fitted
+  take ends, fading in under the decaying tail, continuing at floor
+  level through the whole pad, so the floor is continuous across the
+  join. Floor probing: at the centres of the take's first substantial
+  pauses (per-frame RMS scan of the fitted chain, median of up to
+  three; head probing only as fallback — many takes fade in over
+  digital zero and carry a breath before the first word, which reads
+  up to ~30 dB hot, and peak-based silencedetect fragments the
+  breathy pauses and can find none at all). Durations and TAIL_PAD values are unchanged by the bed.
+  Verified by measuring every join (exact-zero share of the gap,
+  longest zero run, gap RMS vs the episode's own pause floor). Landed
+  in Ep7 (ep13-sdr) Dec 1, 2026 and ported the same day to the five
+  unreleased apad episodes — Ep9, Ep11, Ep14, Ep15, Ep17. Ep3 carries
+  the same defect but stays exactly as published (owner's call,
+  Dec 1, 2026). New episodes inherit the bed from the start. Ep18
+  (created Dec 1, 2026 from ep13's beats 5–6) initially inherited
+  ep13's head probe instead; its beat-1 take fades in from
+  near-silence (head RMS −96.4 dBFS), which defeated the head probe
+  and left its join bed ~20 dB under the pause floor, so on Dec 2,
+  2026 ep18 was switched to the pause-centre probe like the port
+  (owner-approved). Ep13 keeps the head probe — its takes open with
+  pure floor and it measured fine.
+- **Loudness (Nov 26, 2026):** narration is loudnorm-normalized in
+  build_umbrella.py to −16 LUFS integrated, TP −1.5 dBTP, so every beat
+  and episode sits at the same level. Implemented in the `loudnorm_fc()`
+  helper: measure each narration file, apply loudnorm with the measured
+  values, then trim the residual (measured on a scratch AAC render with
+  the segment encode settings) with a fixed gain. Single-pass loudnorm
+  undershoots ~1.5 LU on this material because the needed ~+10 LU gain
+  hits the true-peak ceiling; even the measured pass lands ~1 LU low,
+  hence the residual trim. Verified on Ep13: all four segments within
+  ±0.7 LU of −16 after the patch (before: −25.2…−29.7 LUFS across
+  Ep1/13/16, a ~4.5 LU spread). Initially patched into all episodes
+  except Ep8/Ep15 (mid-restructure Nov 26); the follow-up passes have
+  since landed for both — Ep8 verified Nov 27, 2026 (all 6 segments
+  −16.01…−15.98 LUFS, durations unchanged: 281.19 s landscape /
+  281.25 s portrait) and Ep15 verified Nov 27, 2026 (all 4 segments
+  −15.98…−16.01 LUFS). The loudness rollout is now complete for all
+  17 episodes.
+- **Compression (Nov 27, 2026):** matched integrated loudness was not
+  enough — the owner still heard the level wander between beats on the
+  published Ep1. The cause is delivery dynamics: the takes differ in
+  how hot their peaks and phrasing run, which integrated LUFS does not
+  capture (Ep1 per-segment 3 s-window speech-RMS medians spread
+  ~0.7 dB, LRA 1.3–3.2 LU, at identical −16 LUFS). Fix: a gentle
+  compressor now runs in the narration chain BEFORE loudnorm, in all
+  17 episodes' `loudnorm_fc()` — `acompressor threshold=-18dB,
+  ratio=2, attack=20 ms, release=250 ms`, no makeup gain (loudnorm
+  after it sets the final level). It is part of the measured chain
+  too (probe, scratch render, delivered fragment, fallback), so we
+  measure what we apply. Verified engaging on the real takes: ~3 dB
+  of peak gain reduction on the hotter beats (Ep1 beat 3 peak
+  −4.4 → −7.5 dBFS pre-loudnorm), ~1 dB on the quietest. Ep13
+  rebuild: all 4 segments −16.00…−15.97 LUFS. Ep1 rebuild: all 7
+  segments −16.00…−16.02 LUFS; the speech-RMS median spread across
+  beats tightened 0.67 → 0.53 dB (medians −16.04…−15.51 dBFS);
+  LRA essentially unchanged (1.1–3.3 LU) — the gentle settings even
+  out the between-beat peaks without flattening within-beat
+  dynamics. The intro sting is NOT compressed (still −14.16 LUFS,
+  untouched by design).
+
+## Visual standards (owner feedback — applies to all episodes)
+
+1. The visual must depict the actual concept (HSV = a real animated
+   cylinder/cone with live H/S/V readouts, not a static color wheel).
+2. NO Ken Burns drifting/panning/zooming of stills. Movement must be the
+   diagram itself animating (parameters changing).
+3. Every sub-topic opens with on-screen text naming the topic (~2.5–3 s).
+4. Lots of programmatic on-screen text with the narration (key terms, labels,
+   values) — rendered in code so it stays localizable. The text must
+   REINFORCE the content (owner, Nov 27, 2026, on the published Ep1):
+   key terms appear on screen at their first spoken mention with a short
+   plain gloss (e.g. sRGB, repeated when the narration returns to it),
+   headers state the beat's subject in plain language, and no
+   blueprint/planning vocabulary ever reaches the screen ("Cold open",
+   "The promise" shipped in Ep1 and had to come out). Chips carry terms
+   and concept lines a viewer can learn from, not echoes of narration
+   jokes, and they stay up long enough to read (Ep1: headers 3.6 s,
+   chips 5.8 s). Sub-section titles (owner, Nov 27, 2026): the on-screen
+   title shown when a sub-section starts is the manuscript's own
+   sub-section name (see series-episode-map.md for each episode's list)
+   — that is the naming source of truth, not an invented title; beats
+   that open/close an episode or continue a sub-section carry a plain
+   content title. Exception (owner ruling, Nov 27, 2026): a manuscript
+   name that reads as meaningless to a viewer does NOT go on screen,
+   however faithful it is — Ep1 beat 3's sub-section "Real World
+   Application" was taken out for exactly this reason, and that beat
+   now opens with no header at all. Manuscript names remain the default
+   source; this is a viewer-meaning check on top of them, not a licence
+   to invent titles. The same names are used as the YouTube chapter titles,
+   with chapter timestamps generated from the build's segment durations
+   ("0:00 Intro" for the intro card, then one chapter per beat).
+5. Portrait: text appears as TITLES (episode title briefly, a title per beat),
+   NOT a persistent panel; the visual fills the frame once the title is gone.
+   AMENDED (owner, Nov 28, 2026 — see the dated note below): in PORTRAIT
+   only, the subsection/beat title itself now PERSISTS for the whole
+   subsection instead of fading after ~3 s. No persistent panel/diagram
+   was added — only the title banner stays. Landscape is unchanged.
+6. Beats over ~25 s get at least two distinct visuals — looping one clip gets
+   annoying. Wikipedia/Wikimedia Commons images (the manuscript links many)
+   are the first source for stills.
+7. NO planning language on screen: never render "Beat N" or similar — headers
+   show the topic title only.
+8. No presenter/people in generated clips (lip-sync fails). Accurate color
+   diagrams are drawn programmatically, never image-generated.
+9. Appeal matters (owner, Nov 26, 2026): lean toward the Episode 1 style —
+   spectacular, cinematic, futuristic generated scenes that embody the color
+   concept (colorist suites, holographic eyes, light laboratories) rather
+   than plain or abstract filler. Balance: never more obscure than the
+   concept needs — the scene must still SHOW the concept, just beautifully.
+10. Programmatic diagram clips render at 30 fps. (The old 15 fps renders,
+    upconverted by frame duplication, made Ep7 beat 1's travelling pulse
+    judder visibly; Ep7 was re-rendered at 30 fps Nov 26, 2026. Episodes
+    3, 5, 8, 9, 13, 14, 16, 17 share the 15 fps pattern in make_clips.py —
+    bump them if those episodes are re-rendered.)
+11. Capitalization (Nov 26, 2026): on-screen text uses sentence case —
+    first word and proper nouns capitalized; canonical technical casing
+    (sRGB, Rec.709) preserved; not all-caps, not all-lowercase.
+    EXEMPTION (user ruling, Nov 27, 2026): text that depicts a real
+    printed document stays faithful to the original — e.g. Ep8 beat 1's
+    ITU document cover masthead ("RECOMMENDATIONS",
+    "RADIOCOMMUNICATION SECTOR") keeps its all-caps.
+12. No progressive reveal (Nov 26, 2026): information-dense pages (spec
+    cards, summaries, diagrams the viewer must read) appear whole from
+    the first frame; a highlight may follow the narration, but content
+    is never withheld. Animation demonstrates the concept or the page
+    is static.
+    Ep14 amendment (owner, Nov 28, 2026): the detached white ring()
+    highlight is RETIRED across all of Ep14 — it jumped on hard-coded
+    schedules inside 10 s clips the build looped against ~35–45 s
+    narrations, so it never followed the sound ("that problem is all
+    across that episode"). Beat 2 is an owner-directed exception to
+    the static-page reading of this standard: an animated derivation
+    replaces the ring page (the BT.601 weighted sum builds under the
+    channel bars, stacks into the Y′ bar at 0.555, and chroma is
+    shown as difference gauges). Beats 3–5 keep complete pages with
+    emphasis ON the narrated element (brighten / thicken / warm),
+    timed to ASR word onsets; beats 2–5 clips therefore render at
+    full padded segment length. Beat 6 is a static final layout —
+    its packed→planar cell-flight loop was cut under the owner's
+    rule "show the image or dont": an animation that loops without
+    adding information gets cut to the still image. Other episodes'
+    ring() uses (ep6, ep9, ep11, ep15, ep16, ep17) are untouched by
+    this pass.
+    Series-wide retirement (owner, Nov 28, 2026): the narration ring
+    is now retired in EVERY episode — "the problem with the white
+    rectangle is when it doesn't match what the narrator is saying.
+    it's sometime ok but more often than not, it's not in sync and
+    makes the whole thing confusing. so maybe just get rid of it."
+    ring() and its call sites were deleted at the source in ep6, ep9,
+    ep11, ep15, ep16 and ep17 (both orientations where present);
+    pages render exactly as before minus the rectangle — no
+    replacement emphasis, no re-timing. Ep14's on-element emphasis
+    (beats 3–5) and animated derivation (beat 2) are NOT the
+    rectangle and are unaffected. Timing windows that also drive
+    real demos (ep6's marker sweeps and bit-depth/gamma states,
+    ep15's transfer-curve marker, ep16's PQ marker and metadata
+    playhead, ep17's blend/merge timing) were kept — only the ring
+    selection and drawing were removed.
+13. Panel masthead (owner ruling, Nov 27, 2026): the small orange
+    masthead at the top of the diagram panels reads the SHOW name —
+    "COLOR, HUES, AND OTHER SORCERY". It previously read "COLOR
+    SCIENCE FOR COMPUTER GRAPHICS", the parked book's title; the book
+    title must not appear on screen. Replaced at the source in the 10
+    episodes whose panels.py draw it (Ep1, 3, 4, 5, 6, 7, 8, 9, 11,
+    17); Ep8's faithful ITU document cover (item 11 exemption) is a
+    different element and is untouched.
+14. No orange text inside episodes (owner ruling, Nov 29, 2026):
+    episode typography is white; orange survives only in the
+    logo/cover artwork and intro/outro cards, and in data-coloured
+    diagram elements/labels. The series orange accent (255, 128, 0)
+    must not be used as a text fill in panels, clips, headers or
+    overlays — mastheads, headings, annotations, footers and readouts
+    are white (255, 255, 255). Orange diagram elements (curves,
+    markers, accent bars/rules, colour bars) are unchanged, and a
+    label whose colour matches the data element it annotates keeps
+    that colour. Applied to Ep1–4 and Ep7–17 on Nov 29, 2026 (ACC_TXT
+    pattern at text call sites); Ep5 and Ep6 follow in a separate
+    pass because other work was editing those episodes at the time.
+15. The spectral locus stands alone (owner ruling, Nov 29, 2026):
+    when the spectral locus is the subject of a beat, NO gamut
+    triangle is drawn inside it — "it has nothing to do with the
+    spectral locus and it's confusing". Triangles belong to gamut
+    discussion (Ep5 beats 2 and 5 keep theirs). A narration sentence
+    may still NAME gamuts as a transition while the locus holds the
+    frame; the ban is on drawing the triangle. Caught on Ep5 beat 3
+    (landscape clip + portrait panel both drew the sRGB triangle
+    over the locus) within minutes of its first launch — the episode
+    was taken down and the triangle removed at the source the same
+    day. Series check at the time: Ep4 beat 3 traces the locus with
+    no triangle, and Ep8 only draws triangles where gamuts are the
+    subject — both clear.
+16. Portrait banner text fits inside safe margins (owner flag,
+    Nov 29, 2026): portrait titles/mastheads must keep their ink
+    within x 72..648 of the 720-wide frame (≥10% side margins),
+    shrunk to fit at the renderer — never drawn edge-to-edge. The
+    files did not overflow the frame; social players scale the
+    720×1280 video to fill taller phone screens and crop ~9% off
+    each side, so ink near the edges reads as clipped (Ep5's beat
+    titles ran to x=694 and its masthead started at x=36). One
+    fit mechanism at the renderer (Ep5: panels.py base() _fit +
+    SAFE_X/SAFE_W), no per-title hacks. Series audit (Nov 29,
+    2026, report only): no other episode's portrait title hard-clips
+    its frame; the centred make_header episodes (Ep10, 12–16) keep
+    ≥70 px margins and the fit-to-620 overlay episodes (Ep1–3) keep
+    ≥50 px — Ep1's three long headers sit at 53–62 px margins and
+    Ep4's "LMS at work — chromatic adaptation" header at 48 px,
+    the closest to the crop zone after Ep5.
+
+## Content rules
+
+- NEVER name the studio or the lookdev head. The approved wording is "the head of
+  lookdev at the VFX studio I was working at".
+- CRT wording, verbatim in substance: "excellent / near-perfect blacks" (not
+  "perfect blacks"), "limited max resolution" (not "low resolution").
+- Verified figures: Adobe RGB (1998) green primary is (0.21, 0.71). Gamut
+  coverage set (CIE 1931): Rec.709 = 35.9%, DCI-P3 = 53.6%, Rec.2020 = 75.8%.
+  (77.6% is Adobe Wide Gamut RGB's share of CIELAB — a different metric; do
+  not mix the two sets.)
+- Stick to what the manuscript supports; do not pad thin sections. Known thin
+  sources are flagged in each episode's manifest.md (Ep13 short by design,
+  Ep15 two sentences, Ep16 ACES truncated, Ep17 subtractive-only, Ep12 IPS/VA
+  headings empty).
+- Open manuscript flags awaiting the owner: Ep2 heading typo "CMKY", Transfer
+  Function covered in both Ep5 and Ep6, LUV named in Ep4's title with no
+  subsection.
+
+## Episodes
+
+Folders under `episodes/`, map in `series-episode-map.md`:
+
+| # | Folder | Topic |
+|---|--------|-------|
+| 1 | ep1-intro | Colors are complicated (Intro) |
+| 2 | ep2-whats-a-color-model | What is a Color Model? RGB and CMYK |
+| 3 | ep3-hsv | HSV / HSL |
+| 4 | ep4-lms-pantone-xyz | LMS, Pantone, LUV, XYZ |
+| 5 | ep5-color-space | What is a Color Space? |
+| 6 | ep6-dynamic-range | Dynamic Range, Transfer Function, Tone Mapping |
+| 7 | ep13-sdr | What is SDR? |
+| 8 | ep18-srgb-hardware | What is an sRGB texture? |
+| 9 | ep14-ycbcr | What is Y'CbCr / YUV? |
+| 10 | ep15-dci-p3 | What is DCI-P3? |
+| 11 | ep16-hdr | What is HDR? |
+| 12 | ep7-light-perception | Light and Perception |
+| 13 | ep8-bt-standards | ITU BT Standards (Rec.601/709/2020/2100…) |
+| 14 | ep9-optics-lenses | Optics and Lenses |
+| 15 | ep10-display-fundamentals | Display Fundamentals |
+| 16 | ep11-projectors | Projectors Technology |
+| 17 | ep12-screens | Screens Technology |
+| 18 | ep17-paint | How does paint work? |
+
+Series reorder (owner, Nov 28, 2026): the old episodes 13–16 (SDR,
+Y'CbCr, DCI-P3, HDR) moved up to positions 7–10, and the old 7–12
+shifted to 11–16; episodes 1–6 and 17 are unmoved. Folder slugs are
+NOT renamed — the number is presentation, not identity. Card hues
+follow the NEW number (golden-angle formula over the new order in
+build-tools/make_intro_cards.py), so the ten moved episodes got new
+intro/outro cards; the Google Doc's "Episode N" tags were renumbered
+to match (collision-safe placeholder pass), and build_all.py,
+gen_dashboard.py and series-episode-map.md encode the new order.
+
+Episode 7 split (owner, Dec 1, 2026): Ep7's six-beat cut ran ~7.8 min
+against the series' ~3-minute format ("These were supposed to be
+3 min videos"), so its beats 5–6 — sRGB texture sampling and sRGB
+framebuffer blending, the graphics-API material — became a NEW
+Episode 8, "What is sRGB Hardware Acceleration?" (renamed
+Dec 2, 2026 to "What is an sRGB texture?"), in the new folder
+ep18-srgb-hardware (the 18th production folder; display number 8).
+The beats moved with their narration, clips, code and translations;
+one framing sentence was recorded and spliced at the head of the new
+episode's beat 1 (it opened mid-thought). Ep7 is back to 4 beats
+(plain 198.738 s). The old Episodes 8–17 renumbered to 9–18 (slugs
+unchanged) and their card hues follow the new numbers — SDR(7)=105.0,
+sRGB HW(8)=242.6, Y'CbCr(9)=20.1, DCI-P3(10)=157.6, HDR(11)=295.1,
+Light(12)=72.6, BT(13)=210.1, Optics(14)=347.6, Display(15)=125.1,
+Projectors(16)=262.6, Screens(17)=40.1, Paint(18)=177.6 — with cards
+regenerated for the new + renumbered episodes. The series is now 18
+episodes. Episodes 1–6 are published and untouched. One spoken
+cross-reference broke and was fixed: ep16-hdr beat 1's "Episode
+Twelve takes that standard apart" (BT Standards) is now "Episode
+Thirteen" — the sentence was re-recorded with Rueful Umbrella and
+spliced into the take. The Google Doc's "Episode N" tags were NOT
+renumbered for this split (the book is parked; the tags are the
+manuscript's own structure, and the new episode's material lives in
+the SDR tab's API section).
+
+Episode 1 specifics: 7 beats; beat 2 (the "Color" section) is split into two
+narration files (beat2a/beat2b) with two visuals (eye, then paint-swatch wall);
+its clip mapping in build.py is {1:1, 2:7, 3:2, 4:3, 5:6, 6:4, 7:6}.
+
+Episode 2 bit-depth section (reworked Nov 28, 2026, owner feedback): ch5's
+generated clip (baked-in errors: "1 bits / 4 levels", garbled sidebar) was
+replaced by a programmatic sampling-curve graph (make_ch5_graph.py — sunset
+band + one value slice magnified; staircase snaps on, rounding samples light
+their tread, 8→4 bits on "Fewer bits, coarser steps"), and ch6's demo rebuilt
+(make_ch6_demo.py) as a real sunset PHOTO + gradient ramp quantized together.
+Lesson for any narration that ENUMERATES values (bit depths, stops, steps):
+time the visual's state changes from ASR word timestamps on the actual
+narration audio (faster-whisper, segment time = raw / ATEMPO), NOT word
+share — word share with a minimum hold pushed ch6's 6/5/4 steps audibly
+late, which is exactly what the owner flagged. Every named value gets its
+own held state, changing on its spoken word; the extreme low end (1–2 bits)
+gets no footage of its own — its narration time is covered by holding the
+descent's end state. Details in ep2's manifest.md (Nov 28, 2026 entry).
+
+Lesson for ENCODING RAMPS (linear vs gamma bars, Ep6 beat 4 — fixed
+Nov 28, 2026): the x-axis is the CODE fraction in both bars, and the pixel
+written must be display-faithful — the pixel whose displayed light
+(pixel^2.2) equals the light that code represents under that encoding.
+Linear: code c represents light c → pixel = quantized_code^(1/2.2), so
+perceptual mid-grey sits at ~18% of the codes. Gamma: code c represents
+light c^2.2 → pixel = quantized_code itself, so perceptual mid-grey sits
+at ~50% of the codes. Never mix axes (light in one bar, code in the
+other) — the old Ep6 drawing did, and the two bars' characters came out
+effectively swapped.
+
+⚠️ overlays.py (Ep2) is mid-rework by the portrait persistent-title rollout:
+as of Nov 28, 2026 ~15:07 UTC, apply_port passes 4-tuples (persistent flag)
+but _apply's input-args loop still unpacks 3 values, so build_umbrella.py
+CRASHES in the portrait overlay stage for every chapter
+("ValueError: too many values to unpack"). The title rollout owns the fix
+(the filter half of _apply already handles the 4th element; the args loop
+needs the same treatment). Do not build Ep2 until that lands.
+
+Episode 2 ch4 (Nov 28, 2026, owner: "Fix ch4 the same way now"): the
+generated clips/ch4.mp4 (1-bit LED panels dominating a 10 s loop, garbled
+mid-section text, duplicated channel panels; backed up as
+clips/ch4-gen.bak.mp4) was replaced by make_ch4_depth.py — Act 1: one
+component's value track (tick comb fades in on "In a computer", a marker
+snapping between integer values under a readout chip) building into the
+values table row by row (1 bit → 2 values · 0 – 1; 8 bits → 256 ·
+0 – 255; 16 bits → 65,536 · 0 – 65,535), each row on its ASR-measured
+spoken number; Act 2: three channel cards (R/G/B, 8 bits · 256 values)
+and the arithmetic built on the spoken words — "8 + 8 + 8 = 24-bit
+color", then "256 × 256 × 256 = 16,777,216" with "≈ 16.7 million
+possible colors". The 1-bit content survives only as one table row. With
+this, all three of Ep2's bit-depth chapters (ch4/ch5/ch6) are
+programmatic. Details in ep2's manifest.md (Nov 28, 2026 entry).
+Observation from that job: the Ep2 overlays.py on disk as of Nov 28,
+2026 15:20 UTC already carries the _apply args-loop fix — apply_port ran
+clean end-to-end in the ch4 test harness (seg + pseg + both overlay
+stages at 33.533 s); the ⚠️ above describes the 15:07 UTC state.
+
+## Pipeline
+
+Per episode folder: `source.md` (manuscript extract), `script.md` (narration),
+`clips/`, `audio/` (legacy Helio), `audio-umbrella/` (production narration),
+`panels.py` (programmatic panels/headers), `build.py` (legacy),
+`build_umbrella.py` (production build), `make_subtitles.py`, `join_umbrella.py`,
+`manifest.md` (state + source-quality notes), `out/`, `subtitles/`.
+
+**Master script (project root): `build_all.py`** — per episode runs
+build_umbrella.py → make_subtitles.py → join_umbrella.py, continues past
+failures, prints a summary.
+
+```
+python3 build_all.py                 # all episodes
+python3 build_all.py ep9 ep16        # selected (number or folder name)
+python3 build_all.py --from ep7      # from an episode onward
+python3 build_all.py --marathon      # + series marathon files (below)
+```
+
+**Marathon files (`--marathon`, added Nov 28, 2026):** after the build
+and collect, the 18 with-intro-outro finals in `out/` are concatenated
+in episode order into `out/series-marathon-landscape.mp4` and
+`out/series-marathon-portrait.mp4` — one file per orientation for a
+full-series review watch (~56 min). Stream copy only. An orientation
+is skipped with a warning unless all 18 of its finals are present, and
+a marathon failure never fails the build. Subtitle note: the finals'
+stream layouts differ (Ep1 embeds 7 mov_text tracks, the rest are
+video+audio only) and the concat demuxer silently drops mismatched
+streams, so the marathon maps video+audio only unless all 18 layouts
+are identical — it is a review cut, not a publishable; the portrait
+finals carry burned captions anyway. Also works as
+`build_all.py --collect-only --marathon` to regenerate the marathons
+from existing finals without rebuilding.
+
+Shared assets in `episode/`: series-intro-sting.mp4 / -portrait,
+series-outro-sting.mp4 / -portrait, their `-48k` variants, and
+dub-intro-melodica.wav. Cover art: `cover-page-image.png` (4096×4096 square,
+concentric colour tiles, orange centre "RGB: 255, 128, 0").
+
+Nov 28, 2026 — the video pipeline does NOT use the master cover art: the
+sting builders (build_sting_* / build_outro_*, incl. the colors-are-hard
+variants) open `cover-art-video.png` instead, a variant of the cover with
+the printed "RGB: 255, 128, 0" label on the centre tile painted out
+(label was at x 1833–2262, y 2459–2528; patched with a texture clone of
+the tile directly above it). Reason: make_intro_cards.py rotates the hue
+of the whole composed card per episode (golden-angle EPISODE_HUES), so
+on every hued episode the centre tile is teal/magenta/etc. while the
+printed numbers still claimed 255, 128, 0 — false on 16 of 17 cards.
+Owner ruling: keep the hues, remove the numbers. The master
+`cover-page-image.png` is unchanged — on the book cover the tile really
+is orange and the label is true there. All sting assets in `episode/`,
+all 34 intro cards and all 34 outro cards were regenerated from the
+variant; verified on Ep1/Ep2/Ep3/Ep7 portrait cards (centre tile orange /
+teal / magenta / green, no label, title block still ends at y=897;
+grabs in episodes/ep1-intro/verify-labelgone/).
+
+Verification for every output: video duration == audio duration, stereo
+48 kHz, no silent windows (check audio energy per ~20 s window), frame-grab
+checks that each segment's visual matches its narration topic, headers
+present, no "Beat N" text anywhere.
+
+### macOS build requirements
+
+- `brew install ffmpeg-full` — the stock Homebrew ffmpeg has NO libass, so
+  the `subtitles` filter doesn't exist and portrait builds fail. Run builds
+  with `PATH=/opt/homebrew/opt/ffmpeg-full/bin:$PATH`.
+- `brew install --cask font-dejavu` (scripts pick DejaVu from
+  ~/Library/Fonts on macOS, /usr/share/fonts on Linux — cross-platform paths
+  are already patched into the scripts).
+- `python3 -m pip install --user Pillow`.
+- Generated clips are ~10 s each; narration is TTS (the `tts` CLI with
+  `--voice avocado_v2:vd2_somber_umbrella`).
+
+## Languages (post-production stage)
+
+English is the default and gets vetted/finalized FIRST. Dubbing is a later
+stage, not parallel work. Final files should carry the other languages as
+extra audio tracks muxed into the same file (English flagged default) — audio
+is a minor share of file size. TTS supports fr/es/it/pt/zh; Punjabi has no
+TTS voice (subtitles only). Every episode already has 7-language subtitle
+tracks in `subtitles/` (en/fr/es/it/pt/zh/pa), sentence-level, timings are
+word-share estimates (~1 s accuracy, not forced alignment). Since Nov 26,
+2026 (user request), `join_umbrella.py` also EMBEDS those 7 tracks into
+both joined outputs as mov_text — shifted by the intro card's duration
+(the SRTs are timed to the plain cut), English first and flagged default,
+ISO language tags on every track; video/audio stream-copied. The sidecar
+SRTs remain the source of truth. Translated
+scripts are `script.<lang>.md` per episode (machine drafts). See
+`i18n/README.md` and `i18n/glossary.md`. The sting is language-neutral; the
+series title and "François" stay Latin-script in all languages.
+Caption system (Nov 27, 2026): the sentence-aware cue splitting piloted
+on Ep1 (panels.split_sentences / panels.cue_chunks — a cue never crosses
+a sentence boundary, long sentences break only at clause boundaries,
+84 chars / 2 lines, 36 chars for zh; burned portrait captions in Inter
+SemiBold on a rounded black box, fontsdir wired to build-tools/fonts/)
+was rolled out to Episodes 2–9 on Nov 27, 2026 (batch A; Episodes 10–17
+are a separate batch). Ep2 keeps the shared system in caption_sys.py
+because its panels.py cannot be imported. All 7-language SRTs for
+Episodes 2–9 were regenerated and structurally verified (cues tile the
+narration, no sentence crossings, caps respected).
+Batch B (Nov 27, 2026): the same system was rolled out to Episodes
+10–17 — the caption block in each episode's panels.py is byte-identical
+to Ep1's, make_subtitles.py splits via panels.split_sentences, and each
+build_umbrella.py wires fontsdir to build-tools/fonts/. All 7-language
+SRTs and burned .ass files were regenerated and structurally verified
+(cues tile the narration, no sentence crossings, caps respected), and
+one portrait segment per episode was test-rendered through the real
+build path confirming Inter SemiBold on the rounded box. One known
+deviation, produced by the reference algorithm itself and left as-is
+for fidelity: Ep13's zh cue 11 runs 42 chars against the 36-char cap
+(a spaceless run longer than the cap followed by a space cuts at the
+first word boundary past the cap instead of character-cutting).
+Caption position — social safe zone (Nov 27, 2026): on the live Facebook
+Reel, Ep1's burned portrait captions sat at the very bottom of the
+720x1280 frame (Cap style: alignment 2, MarginV 54; backing-box bottom
+edge 29 px above the frame bottom), exactly where Reels / TikTok /
+Shorts park their UI (Page name, description, "AI content" label, search
+pill) — the owner: "Can't read subtitles." Ep1 PILOT fix, in
+episodes/ep1-intro/panels.py only: CAP_MARGIN_V 54 → 330 and the Cap
+style's MarginV 54 → 330. The two values must stay EQUAL — write_ass
+derives the backing-box geometry from CAP_MARGIN_V, and the dialogue
+events carry zero margins so the style's MarginV positions the text.
+This .ass feeds only the portrait build, so landscape placement is
+untouched; font, box style and sentence-aware splitting are unchanged —
+position only. Verified on test renders of beats 1–3 through the real
+portrait build path (episodes/ep1-intro/verify-cappos/): caption glyph
+bottoms now sit 333–339 px above the frame bottom, the box bottom at
+~305 px, so the whole box clears the bottom-300 px social UI zone while
+staying in the lower third, just under the clip window. STATUS: Ep1
+pilot — rollout to Episodes 2–17 (byte-identical caption blocks, plus
+Ep2's caption_sys.py) is PENDING OWNER APPROVAL of the Ep1 position.
+Propagation is mechanical: apply the same two-value change per episode
+(the .ass regenerates automatically in the build; clear out/pseg).
+Intro card position — social safe zone (Nov 27, 2026): the portrait
+intro card had the same disease. The title block baked into the
+portrait sting (acrostic glyphs y 784–1057, orange rule 1064–1067,
+credit y 1084–1112) plus the episode-title overlay drawn by
+make_intro_cards.py at y=1170 (glyph bottom 1211) left the credit
+behind the Reels Page-name row and the episode title almost entirely
+behind the description / "AI content" label. Fix at the source:
+build-tools/build_sting_portrait.py now renders the cover art at
+496x496 (was 672) at (112, 30) and tightens the stack — acrostic from
+y=540 at 52 px pitch (was 776 / 57 px), rule at y=807, credit at
+27 px (was 30) drawn at y=820, glyph bottom ~851; the regenerated
+series-intro-sting-portrait.mp4 / -48k.mp4 keep the original audio,
+stream-copied (pre-fix sting files + builder backed up under
+build-tools/pre-safezone-backup/). make_intro_cards.py draws the
+portrait episode title at y=864 (was 1170), glyph bottom ~905.
+STANDARD: on the portrait intro card the ENTIRE title block —
+acrostic, credit and episode title — ends at or above y=920, i.e.
+at least 360 px above the frame bottom, clear of the bottom-350 px
+social UI zone. Verified on Ep1's regenerated card
+(episodes/ep1-intro/verify-introcard/): acrostic 548–801, rule
+806–809, credit 825–851, title 871–905. Cards are STATIC inputs —
+build_all.py never regenerates them; join_umbrella.py just reads
+intro-card*.mp4 — so Episodes 2–17 still hold old-layout portrait
+cards: regenerate each with build-tools/make_intro_cards.py and sync
+it before that episode's next build; the source change alone does
+not update them. The landscape card is unchanged (measured: acrostic
+118–426, credit 456–486, episode title glyph bottom y=619 of 720;
+YouTube has no persistent bottom overlay, so no safe-zone move is
+needed). The portrait OUTRO was measured only, NOT changed: it
+carries the old layout — credit glyph bottom y=1112, inside the
+band; fixing it is a separate decision.
+Intro card TITLE-FIRST layout — Ep1 PILOT (Nov 28, 2026): the owner
+found the episode title under-emphasized ("the episode title isn't
+emphasized enough. maybe it should be moved above the show title").
+The card hierarchy is inverted: the EPISODE TITLE is now the
+first/strongest read — drawn by make_intro_cards.py in a reserved
+zone ABOVE the acrostic at up to 60 px (new fit_wrap() sizing: the
+largest size whose wrap fits two lines; the old fit() shrank titles
+to one line, ~36 px, which was the weakness), full-bright white with
+an orange accent bar — and the acrostic + "by François" credit baked
+into the stings drop below it as smaller secondary branding. Portrait:
+cover art 400x400 at (160, 24); title zone y 452..604 (bar 452, title
+from 468); acrostic 38 px from y=624 at 44 px pitch (glyphs
+632..843), rule 858, credit 24 px at 870 — the whole block still ends
+at y=897 <= 920, safe zone intact. Landscape: title zone at the top
+of the right column (bar 84, EPISODE N label 102, title from 140,
+glyphs to 278); acrostic 42 px from y=308 at 50 px pitch (glyphs
+315..555), rule 572, credit 28 px at 586 (bottom 616). Card timing
+untouched (sting trim 5.4 s, title fade-in 3.2 s, 10.0 s total, dub
+master as before); the four intro sting videos were re-encoded from
+the new frames with each file's original audio stream-copied.
+Pre-change builders + stings + Ep1 cards are backed up under
+build-tools/pre-titlefirst-backup/. STATUS: Ep1 pilot ONLY — only
+ep1-intro's cards were regenerated (verify grabs:
+episodes/ep1-intro/verify-introcard-v2/); Episodes 2–17 still hold
+title-last cards, and the outro assets/builders still carry the
+previous layout (an approved rollout would regenerate all cards and
+mirror the outro builders). Series rollout PENDING OWNER APPROVAL.
+Intro card TITLE-FIRST rollout — COMPLETE (Nov 28, 2026): the owner
+approved the Ep1 pilot ("looks good") and chose to roll out
+title-first everywhere immediately, hues later if approved. All 17
+episodes' intro cards now carry the title-first layout (Episodes
+2–17 regenerated with make_intro_cards.py; verified from the settled
+portrait frames: every episode's title is the topmost/strongest text
+and every portrait block ends at y=897 <= 920 — including Ep6, whose
+two-line title lands at y=897 in the new layout; the y=921 case was
+an artifact of the old layout). HUES NOT APPLIED: the EPISODE_HUES
+demo table sits in make_intro_cards.py awaiting the owner's verdict,
+and the rollout was generated with the table zeroed, so production
+cards remain series orange. The OUTRO is mirrored: the four outro
+assets' video streams are now bit-identical copies of the new intro
+stings with the silent audio tracks re-muxed (stereo 48 kHz / mono
+44.1 kHz, 6.000 s; portrait credit bottom y=1112 -> y=897, landscape
+486 -> 617), and build_outro_portrait.py / build_outro_landscape.py
+geometry now mirrors the new sting builders exactly (verified:
+single-frame renders reproduce the intro stings' text bands
+pixel-for-pixel). Pre-change outro builders + assets are backed up
+in build-tools/pre-titlefirst-backup/. publishing/assets/
+ep1-reel-cover-introcard.png was replaced with the 6.5 s frame of
+the NEW Ep1 title-first portrait card, ready to swap onto the live
+Reel. Cards are static inputs: episodes pick the new cards (and the
+new outro) up on their next build, no cache-clear needed.
+Per-episode HUE system — DEMO (Nov 28, 2026): at the owner's
+request ("how hard is it to make the intro card graphic a different
+hue for each episode?"), make_intro_cards.py now carries an
+EPISODE_HUES table (slug -> degrees) and applies the rotation to the
+COMPOSED card via ffmpeg's hue filter (after the title overlay, so
+sting art, acrostic first letters and accent bar shift together;
+white/grey text is achromatic and unaffected; layout, timing and
+audio untouched). Ep1 = 0° — the series orange stays the home base.
+Demo strawman assignment: even spacing by episode order,
+hue(n) = (n-1) * 360/17 ≈ 21.2° steps. Demo renders (Ep1 portrait
+at +90/+180/+270 beside the orange original, Ep1 landscape at
++180, and a 17-episode contact strip) live in
+episodes/ep1-intro/verify-huedemo/. PRODUCTION CARDS UNCHANGED by
+the demo — every production card stays as-is until the owner rules
+on the system; note the table ships live in the tool, so any future
+make_intro_cards.py run regenerates cards WITH the hues.
+Per-episode HUE system — GOLDEN-ANGLE APPLIED (Nov 28, 2026): the
+owner demoed both spacings and approved the GOLDEN-ANGLE assignment,
+superseding the even-wheel strawman above. EPISODE_HUES in
+build-tools/make_intro_cards.py is now computed in code from
+hue(n) = ((n − 1) × 137.508) % 360 over the explicit episode order
+(rounded to 0.1°): Ep1 0.0, Ep2 137.5, Ep3 275.0, Ep4 52.5, Ep5
+190.0, Ep6 327.5, Ep7 105.0, Ep8 242.6, Ep9 20.1, Ep10 157.6, Ep11
+295.1, Ep12 72.6, Ep13 210.1, Ep14 347.6, Ep15 125.1, Ep16 262.6,
+Ep17 40.1. Ep1 = 0° — the series orange stays the home base, and
+Ep1's two cards are byte-identical to the previous production cards.
+All 34 production intro cards were regenerated through the normal
+tool path (pre-change tool backed up in
+build-tools/pre-golden-backup/). Verified: every card is 10.00 s;
+every portrait block still ends at y=897; every settled portrait
+frame is PIXEL-IDENTICAL to the owner-approved golden-angle demo
+render in episodes/ep1-intro/verify-huedemo-golden/cards/ (so the
+demo note's measured landed hues stand: Ep2 teal 165.9°, Ep3
+magenta-purple 301.5°, Ep14 red-orange 18.2°, etc.).
+make_infographic.py imports EPISODE_HUES and picks the golden
+values up automatically (Ep1 accent unchanged). Cards are static
+inputs feeding only the join: episodes pick the hued cards up on
+their next build_all run, NO cache-clear needed. OUTRO: HUED per episode — DONE (Nov 28, 2026; owner ruled
+option (a), "Hue the outros per episode too"). All 17
+join_umbrella.py (still byte-identical to each other, md5
+2a691e76…) now prefer an EPISODE-LOCAL outro card —
+outro-card-landscape.mp4 / outro-card-portrait.mp4 in the episode
+folder, the same lookup pattern as the intro card — and fall back
+to the shared series outro (episode/series-outro-sting[-portrait]-
+48k.mp4) when no local card exists. The 34 local cards are
+generated by build-tools/make_outro_cards.py, which runs the
+shared outro's video through the same ffmpeg hue=h=<deg> rotation
+with the episode's EPISODE_HUES value (imported from
+make_intro_cards.py) and stream-copies the silent audio; Ep1 (0°)
+is a plain stream copy of the shared outro. Verified: all 34
+cards 6.000 s, audio max −91 dB (silent), settled-frame hues
+within 3.4° of the approved demo's landed hues, portrait credit
+bottom y=897 on every card; a scratch Ep2 join test proved the
+patched join picks the local (teal) outro and, with the local
+card renamed away, falls back to the shared (orange) outro at
+unchanged final duration. Outros feed only the join: episodes
+pick the hued outros up on their next build_all run, NO
+cache-clear needed.
+
+Persistent PORTRAIT subsection titles (owner decision, Nov 28, 2026):
+"All episodes, portrait only — persistent subsection title." In
+portrait, the subsection/beat title now stays on screen for the WHOLE
+subsection (until the next subsection title or the beat ends) instead
+of showing ~2.9–3.6 s and fading — "it's good to remember what this
+is talking about". LANDSCAPE IS UNCHANGED (brief headers stay brief).
+The episode title / intro card is unchanged; support chips are
+unchanged; no durations or audio changed (subtitle timings stay
+valid). Mid-beat subsection titles (from subsection-title-audit.md)
+REPLACE the current persistent title at their timed start and then
+persist until the beat ends or the next mid title starts. Beats that
+deliberately have NO header (Ep1 beat 3, "Real World Application"
+removed by owner ruling) stay bare — no title is invented and the
+previous beat's title does not carry over. Per-episode mechanisms:
+Ep1/Ep2 — overlays.py _apply() gained a persistent item flag (fade-in
+only, no fade-out); apply_port() hands the header (and Ep2 ch3's mid
+titles) segment-long / until-next-title windows. Ep4/6/7/8/9/10/13/14/
+15 — build_umbrella.py portrait header filter lost its fade-out
+(fade-in only; the shared landscape filter keeps its 2.6 s fade-out).
+Ep11/Ep12 — hdr_filters() gained a portrait-only persistent_ends
+mode (each title's end = next title's start or segment end).
+Ep16/Ep17 — panels.title_fc() portrait branch is persistent (titles
+sorted by start, fade-in only, enable window to next start/segment
+end); its landscape branch is unchanged. Ep5 — ALREADY COMPLIANT,
+no change: its portrait is a designed panels.py frame whose title is
+drawn at the top for the whole beat. Ep3 — CONVERTED (see below).
+Banner style/position per episode is exactly as before — only the
+timing changed; in blurred-pad layouts the banner sits at the top of
+the 720x1280 frame, clear of the centred clip (~y437–842) and of the
+caption zone (MarginV 330). Ep8/Ep17 keep their cached-segment skip
+logic, so the owner's rebuild must clean first (see rebuild block in
+the rollout report). Verified per episode from test portrait
+segments + frames in each episode's verify-persistent-titles/.
+Ep3 header conversion (Nov 28, 2026): Ep3's titles ("What is a Hue",
+"What is Saturation?", …) were BAKED INTO the landscape clips by
+make_clips.py (black band, orange left text, ~3.2 s) — the outlier
+that triggered this change; in portrait they shrank mid-frame.
+Fixed at the source: make_clips.py header()/header_at() now return
+None (clips render header-free; _header_img kept for reference), and
+build_umbrella.py gained an overlay header system — landscape brief
+(~3.2 s, recreating the baked band's look), portrait an Ep2-style top
+banner (dark banner y 96–176, orange top rule, white centred text)
+that PERSISTS. Beat 4's mid-beat "What is Lightness?" (word share
+28/77) replaces "Value vs Lightness" at its start in both
+orientations (brief in landscape, persistent in portrait). Title
+list = panels.TITLES. make_portrait.py is flagged as a legacy mirror
+that does NOT apply the banner — build_umbrella.py is the production
+path. NOTE: because the baked headers lived in the clips, Ep3's
+owner rebuild must re-run make_clips.py before build_all (see the
+rebuild block). Same ride-along fix in make_clips.py b4(): the
+orange "vs" between the HSV/HSL profiles is now drawn centred at
+(555, 380) with anchor="mm" — the profiles sit at px 110 and 700
+(300 wide × 380 tall at y=190; spans 110–410 and 700–1000, centre
+between them x=555, vertical centre y=380); the old (470, 330)
+top-left draw landed its visual centre around (494, 350). Verified
+from a rendered beat-4 frame (measurement in
+episodes/ep3-hsv/verify-persistent-titles/).
+
+## State as of Nov 26, 2026
+
+- The full 17-episode series was produced and delivered with the old Helio
+  narration; it is being RE-VOICED with Rueful Umbrella and rebuilt with the
+  CHAOS branding, 4 s music title cards, and the visual standards above.
+- Production has moved to the owner's MacBook (much faster than the build
+  VM's ~1.5 shared CPUs). Ep9 was the pilot: built end-to-end on the Mac.
+  Division of labor: the assistant authors everything on the VM (scripts,
+  narration, fixes); the owner builds locally with build_all.py. Changed
+  production inputs are flushed to the Mac continuously (10-minute job,
+  manifest-based).
+- Narration + build_umbrella.py for Ep12, 14, 16, 17 are DONE and synced;
+  Ep1 has a standard build_umbrella.py too (its one-off audition script is a
+  dead end — ignore it). make_subtitles.py exists for all 18 episodes.
+- TTS caveat: the voice backend occasionally produces a "dragged" take
+  (~60 wpm, long silences) for a passage — Ep14 beat2 came out 3.2× too
+  long. Always duration-check new narration against the original (flag
+  >1.6×); the fix is re-recording in sentence groups and concatenating.
+  Second symptom (Nov 26, 2026): a "false-start" take — a mangled first
+  attempt at a sentence, ~1.5 s of dead silence, then a clean restart,
+  all baked into the MP3 (Ep13 beat4, heard at ~2:02 in the joined cut).
+  Full-file Whisper transcription can MISS this (its language model
+  absorbs one of the two bursts); verify suspected repeats with
+  isolated-window transcription plus a fine-grained energy profile.
+  The fix is the same: re-record the beat (sentence groups if needed).
+- Pronunciation rule (Nov 26, 2026): acronyms pronounced as WORDS are
+  written as words in spoken text — MPEG = "em-peg", JPEG = "jay-peg",
+  ACES = "Aces"; acronyms pronounced as letters stay spaced (D V B,
+  R G B). Deliberate exception: SMPTE stays letter-spelled ("S M P T E")
+  by owner ruling (Nov 26, 2026), despite the industry "simp-tee"
+  habit — do not "fix" it.
+- `dashboard.html` (generator: `build-tools/gen_dashboard.py`) tracks
+  production state; it is refreshed by a scheduled job on the assistant's
+  side while production runs.
+- File sync: finished, verified files are mirrored to the owner's Mac at
+  <local-mirror>/ (this folder). Files over 50 MB are
+  split into .part-aa/.part-ab pairs for transfer. The Mac may be asleep —
+  a failed write means "sync pending", not breakage.
+- Known cosmetic issue: on some beats of Eps 7/12/16/17 the topic header
+  briefly overlaps the diagram's own top title for ~3 s (headers stay
+  legible). Fix = re-render header overlays per episode; owner hasn't ruled.
+- Reproducibility rule (owner): the scripts and files must be able to
+  re-create every episode from scratch. Keep that true — when you change a
+  step, change the script, not just the output.
+
+- EP3 BUILD FIX (Nov 28, 2026): Ep3's build_umbrella.py landscape header chain (from the persistent-title rollout) consumed filter label [lv] but loop_fc() was called without out="lv", so it emitted [v] — unlinked pad + duplicate label, ffmpeg exit 234 on every landscape beat; the owner's full build failed at Ep3 seg1. Fixed at the source (loop_fc(clip, d, out="lv")), verified by running the episode's real build_umbrella.py end-to-end on the VM (plains 179.33/179.35 s, headers verified in frames, grabs in episodes/ep3-hsv/verify-ep3fix/), synced byte-verified. Lesson: rollout test harnesses must execute the shipped build script's literal filter strings, not a parallel replica chain — the replica wired [lv] correctly and masked the bug. Details in episodes/ep3-hsv/manifest.md.

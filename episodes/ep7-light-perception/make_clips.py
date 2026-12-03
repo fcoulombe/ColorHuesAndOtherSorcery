@@ -1,0 +1,299 @@
+#!/usr/bin/env python3
+"""Animated programmatic clips for Episode 7 — Light and Perception.
+Visual standard: the diagram itself animates (pulses travel, curves trace,
+markers move, values update); no Ken Burns. PIL frames 1280x720, 30 fps,
+10 s per beat. Headers are added by build.py, not baked here."""
+import os, subprocess, math
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
+HERE=os.path.dirname(os.path.abspath(__file__))
+CLIPS=os.path.join(HERE,"clips"); FRAMES=os.path.join(HERE,"frames_anim")
+os.makedirs(CLIPS,exist_ok=True); os.makedirs(FRAMES,exist_ok=True)
+W,H=1280,720; BG=(16,16,20); FG=(240,240,235); MUT=(175,175,170); ACC=(255,128,0); ACC_TXT=(255,255,255)
+RED=(255,70,60); GRN=(80,255,120); BLU=(90,140,255); CYAN=(90,200,255); GOLD=(255,210,60)
+FB="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"; FR="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+def F(p,s): return ImageFont.truetype(p,s)
+def ease(u): u=min(1,max(0,u)); return u*u*(3-2*u)
+FPS=30; N=300
+def render(idx,fn):
+    fd=os.path.join(FRAMES,f"beat{idx}"); os.makedirs(fd,exist_ok=True)
+    for k in range(N):
+        fn(k/FPS).save(os.path.join(fd,f"{k:03d}.png"))
+    out=os.path.join(CLIPS,f"beat{idx}.mp4")
+    subprocess.run(["ffmpeg","-y","-v","error","-framerate",str(FPS),"-i",os.path.join(fd,"%03d.png"),"-c:v","libx264","-pix_fmt","yuv420p","-r","30",out],check=True)
+    print("clip",out)
+def base(): return Image.new("RGB",(W,H),BG)
+def wl_rgb(wl):
+    # approximate wavelength->rgb 380-700
+    if wl<440: r,g,b=(440-wl)/60,0,1
+    elif wl<490: r,g,b=0,(wl-440)/50,1
+    elif wl<510: r,g,b=0,1,(510-wl)/20
+    elif wl<580: r,g,b=(wl-510)/70,1,0
+    elif wl<645: r,g,b=1,(645-wl)/65,0
+    else: r,g,b=1,0,0
+    return tuple(int(255*max(0,min(1,c))) for c in (r,g,b))
+# ---- Beat 1: visual system flow ----
+def b1(t):
+    im=base(); dr=ImageDraw.Draw(im)
+    stages=[("LIGHT",(255,230,120)),("CORNEA + LENS",(200,220,255)),("RETINA",(255,150,150)),("OPTIC NERVE",(200,255,200)),("VISUAL CORTEX",(220,180,255))]
+    xs=[70,300,540,770,990]
+    for (lab,c),x in zip(stages,xs):
+        dr.rounded_rectangle([x,270,x+210,380],14,outline=c,width=4)
+        tw=dr.textlength(lab,font=F(FB,19)); dr.text((x+(210-tw)/2,315),lab,font=F(FB,19),fill=FG)
+    dr.text((70,180),"OPTICAL SYSTEM",font=F(FB,26),fill=CYAN); dr.text((70,215),"Gathers + focuses light",font=F(FR,24),fill=MUT)
+    dr.text((770,180),"NEURAL SYSTEM",font=F(FB,26),fill=ACC_TXT); dr.text((770,215),"Detects \u2192 transduces \u2192 interprets",font=F(FR,24),fill=MUT)
+    # travelling pulse
+    u=(t%3.4)/3.4; px=80+u*1120
+    dr.ellipse([px-14,318,px+14,346],fill=GOLD,outline=(255,255,255),width=2)
+    for (lab,c),x in zip(stages,xs):
+        if px>x: dr.line([x,395,x+210,395],fill=c,width=5)
+    dr.text((70,480),"The result: a mental model of the world",font=F(FB,32),fill=FG)
+    phases=["detect","transduce","interpret"]
+    # phase highlight is driven by the ball's stage: over RETINA -> DETECT,
+    # over OPTIC NERVE -> TRANSDUCE, over VISUAL CORTEX -> INTERPRET;
+    # before the retina no phase is highlighted (all muted).
+    if px<xs[2]: pi=-1
+    elif px<xs[3]: pi=0
+    elif px<xs[4]: pi=1
+    else: pi=2
+    for i,p in enumerate(phases):
+        col=ACC_TXT if i==pi else MUT; dr.text((70+i*260,545),p.upper(),font=F(FB,30),fill=col)
+        if i<2: dr.text((70+i*260+170,545),"\u2192",font=F(FB,30),fill=MUT)
+    return im
+render(1,b1)
+# ---- Beats 2-3: shared eye scene (cross-section) ----
+def mix(c1,c2,u):
+    u=min(1,max(0,u)); return tuple(int(c1[i]+(c2[i]-c1[i])*u) for i in range(3))
+def add_glow(im,draw_fn,blur=12):
+    # soft light pass: draw bright shapes on black, blur, screen-blend
+    ov=Image.new("RGB",(W,H),(0,0,0)); d=ImageDraw.Draw(ov); draw_fn(d)
+    ov=ov.resize((W//2,H//2)).filter(ImageFilter.GaussianBlur(blur)).resize((W,H))
+    return ImageChops.screen(im,ov)
+EYE_C=(620,238); EYE_R=172; PUPIL=(486,238); LENS=(528,238); SPOT=(770,238)
+def draw_eye(dr,wall,iris_col,lens_col,retina_col):
+    x,y=EYE_C; r=EYE_R
+    dr.ellipse([x-r,y-r,x+r,y+r],fill=wall,outline=(130,138,155),width=3)
+    # optic nerve stub exiting the back
+    dr.rectangle([x+r-8,y-13,x+r+62,y+13],fill=wall,outline=(130,138,155),width=2)
+    # retina: arc lining the back of the eye
+    m=20; dr.arc([x-r+m,y-r+m,x+r-m,y+r-m],-68,68,fill=retina_col,width=17)
+    # lens
+    dr.ellipse([LENS[0]-24,LENS[1]-62,LENS[0]+24,LENS[1]+62],fill=lens_col,outline=(215,224,238),width=2)
+    # iris + pupil
+    dr.ellipse([PUPIL[0]-21,PUPIL[1]-60,PUPIL[0]+21,PUPIL[1]+60],fill=iris_col)
+    dr.ellipse([PUPIL[0]-9,PUPIL[1]-30,PUPIL[0]+9,PUPIL[1]+30],fill=(5,5,8))
+    # cornea: bulging arc at the front
+    dr.arc([x-r-38,y-96,x-r+74,y+96],122,238,fill=(175,198,228),width=4)
+def beam_poly():
+    # tapered band: source -> pupil -> lens (waist) -> focal spot on retina
+    return [(108,194),(486,212),(528,236),(770,233),(770,243),(528,240),(486,264),(108,282)]
+def cell_wave(t,i,start0,step,rise):
+    a=ease((t-(start0+i*step))/rise)
+    return a*(0.90+0.10*math.sin(t*1.8+i*0.7)) if a>0 else 0.0
+# ---- Beat 2: rods / night ----
+def b2(t):
+    im=Image.new("RGB",(W,H),(9,13,28)); dr=ImageDraw.Draw(im)
+    draw_eye(dr,(26,34,54),(96,116,148),(118,138,172),(96,118,158))
+    # moon (crescent) at the beam's source
+    dr.ellipse([34,208,94,268],fill=(208,220,240))
+    dr.ellipse([52,196,112,256],fill=(9,13,28))
+    beam_a=ease(min(1,t/1.6))*0.9; bcol=(165,198,238)
+    def beam(d):
+        d.polygon(beam_poly(),fill=tuple(int(c*beam_a) for c in bcol))
+        d.ellipse([SPOT[0]-15,SPOT[1]-15,SPOT[0]+15,SPOT[1]+15],fill=tuple(int(c*beam_a) for c in bcol))
+        d.ellipse([30,204,98,272],fill=tuple(int(c*0.35*beam_a) for c in bcol))
+    im=add_glow(im,beam,blur=10); dr=ImageDraw.Draw(im)
+    # crisp inner cone: lens -> focal spot on the retina
+    cc=mix((9,13,28),bcol,0.45*beam_a)
+    dr.line([LENS[0],LENS[1]-34,SPOT[0],SPOT[1]],fill=cc,width=3)
+    dr.line([LENS[0],LENS[1]+34,SPOT[0],SPOT[1]],fill=cc,width=3)
+    dr.ellipse([SPOT[0]-7,SPOT[1]-7,SPOT[0]+7,SPOT[1]+7],fill=mix((9,13,28),bcol,0.85*beam_a))
+    # magnified retina strip: tall slender rods lighting up in a wave
+    ybase=656; dr.line([110,ybase,1170,ybase],fill=(90,100,120),width=3)
+    acts=[]
+    for i in range(26):
+        x=140+i*40; a=cell_wave(t,i,0.9,0.14,0.8); acts.append((x,a))
+        fill=mix((46,54,72),(186,216,248),a)
+        dr.rounded_rectangle([x-9,ybase-104,x+9,ybase],7,fill=fill,outline=(95,105,125),width=1)
+        dr.line([x-9,ybase-70,x+9,ybase-70],fill=(95,105,125),width=1)
+    def flares(d):
+        for x,a in acts:
+            if a>0.02: d.ellipse([x-17,ybase-118,x+17,ybase-84],fill=tuple(int(c*0.75*a) for c in (150,190,235)))
+    im=add_glow(im,flares,blur=12); dr=ImageDraw.Draw(im)
+    dr.text((110,458),"RETINA \u2014 MAGNIFIED",font=F(FR,20),fill=(150,160,180))
+    tw=dr.textlength("RODS",font=F(FB,34)); dr.text((1170-tw,448),"RODS",font=F(FB,34),fill=(190,214,245))
+    dr.text((110,676),"Brightness + motion \u2014 no colour",font=F(FR,20),fill=(140,170,205))
+    return im
+render(2,b2)
+# ---- Beat 3: cones / daylight ----
+def b3(t):
+    im=Image.new("RGB",(W,H),(20,18,15)); dr=ImageDraw.Draw(im)
+    draw_eye(dr,(43,38,33),(96,148,224),(214,224,238),(178,96,74))
+    # sun at the beam's source, with short rays
+    sc=(66,238)
+    for k in range(8):
+        a=k*math.pi/4+0.39
+        dr.line([sc[0]+38*math.cos(a),sc[1]+38*math.sin(a),sc[0]+52*math.cos(a),sc[1]+52*math.sin(a)],fill=GOLD,width=3)
+    dr.ellipse([sc[0]-30,sc[1]-30,sc[0]+30,sc[1]+30],fill=GOLD)
+    beam_a=ease(min(1,t/1.1)); bcol=(255,238,205)
+    def beam(d):
+        d.polygon(beam_poly(),fill=tuple(int(c*0.85*beam_a) for c in bcol))
+        d.ellipse([SPOT[0]-16,SPOT[1]-16,SPOT[0]+16,SPOT[1]+16],fill=tuple(int(c*beam_a) for c in bcol))
+        d.ellipse([sc[0]-34,sc[1]-34,sc[0]+34,sc[1]+34],fill=tuple(int(c*0.4*beam_a) for c in GOLD))
+        # spectrum hint: three coloured rays converging through the lens to the spot
+        for c,dy in [(RED,-30),(GRN,0),(BLU,30)]:
+            d.line([(108,238+dy),(486,238+dy//2),SPOT],fill=tuple(int(v*0.8*beam_a) for v in c),width=5)
+    im=add_glow(im,beam,blur=10); dr=ImageDraw.Draw(im)
+    # crisp inner cone + spectrum rays: lens -> focal spot on the retina
+    cc=mix((20,18,15),bcol,0.45*beam_a)
+    dr.line([LENS[0],LENS[1]-34,SPOT[0],SPOT[1]],fill=cc,width=3)
+    dr.line([LENS[0],LENS[1]+34,SPOT[0],SPOT[1]],fill=cc,width=3)
+    dr.ellipse([SPOT[0]-7,SPOT[1]-7,SPOT[0]+7,SPOT[1]+7],fill=mix((20,18,15),bcol,0.85*beam_a))
+    for c,dy in [(RED,-26),(GRN,0),(BLU,26)]:
+        dr.line([(108,238+dy),(486,238+dy//2),SPOT],fill=mix((20,18,15),c,0.55*beam_a),width=2)
+    # magnified retina strip: tapered cones flaring in L / M / S colours
+    ybase=656; dr.line([110,ybase,1170,ybase],fill=(110,102,92),width=3)
+    cols=[RED,GRN,BLU]; acts=[]
+    for i in range(24):
+        x=150+i*42; c=cols[i%3]; a=cell_wave(t,i,0.8,0.13,0.7); acts.append((x,c,a))
+        unlit=mix((30,28,26),c,0.22); lit=mix(c,(255,255,255),0.35)
+        fill=mix(unlit,lit,a)
+        dr.polygon([(x-11,ybase),(x+11,ybase),(x+4,ybase-94),(x-4,ybase-94)],fill=fill,outline=mix(unlit,lit,0.6))
+        dr.ellipse([x-5,ybase-98,x+5,ybase-88],fill=fill)
+    def flares(d):
+        for x,c,a in acts:
+            if a>0.02: d.ellipse([x-18,ybase-110,x+18,ybase-76],fill=tuple(int(v*0.8*a) for v in c))
+    im=add_glow(im,flares,blur=12); dr=ImageDraw.Draw(im)
+    dr.text((110,458),"RETINA \u2014 MAGNIFIED",font=F(FR,20),fill=MUT)
+    tw=dr.textlength("CONES",font=F(FB,34)); dr.text((1170-tw,448),"CONES",font=F(FB,34),fill=FG)
+    dr.text((110,676),"Three channels \u2014 L \u00b7 M \u00b7 S \u2014 colour + fine detail",font=F(FR,20),fill=MUT)
+    return im
+render(3,b3)
+# ---- Beat 4: LMS -> RGB bars ----
+def b4(t):
+    im=base(); dr=ImageDraw.Draw(im)
+    dr.text((60,110),"ONE COLOR, THREE NUMBERS",font=F(FB,34),fill=FG)
+    sw=(255,170,40); dr.rectangle([60,170,300,330],fill=sw,outline=(230,230,235),width=3)
+    dr.text((60,345),"The light",font=F(FR,24),fill=MUT)
+    vals=[("L",RED,0.92),("M",GRN,0.62),("S",BLU,0.18)]
+    for i,(lab,c,v) in enumerate(vals):
+        y=180+i*120; target=v*ease(t/3)
+        dr.text((400,y+8),lab,font=F(FB,36),fill=c)
+        dr.rectangle([470,y+6,470+target*420,y+44],fill=c)
+        dr.text((910,y+8),f"{target:.2f}",font=F(FB,30),fill=FG)
+    if t>4:
+        dr.text((400,560),"\u2192  maps to  R G B",font=F(FB,34),fill=ACC_TXT)
+        for i,(lab,c,v) in enumerate(vals):
+            x=400+i*240; hgt=v*ease((t-4)/2)*90
+            dr.rectangle([x,690-hgt,x+110,690],fill=c)
+            dr.text((x+38,695-130),lab.replace("L","R").replace("M","G").replace("S","B"),font=F(FB,26),fill=c)
+    dr.text((60,660),"LMS = the visual system's input color space",font=F(FB,26),fill=MUT)
+    return im
+render(4,b4)
+# ---- Beat 5: EM spectrum ----
+def b5(t):
+    im=base(); dr=ImageDraw.Draw(im)
+    dr.text((60,110),"THE ELECTROMAGNETIC SPECTRUM",font=F(FB,34),fill=FG)
+    x0,x1,y=80,1200,300
+    # full bar log scale: radio .. gamma, visible tiny slice at ~62%
+    dr.rectangle([x0,y,x1,y+70],fill=(35,35,45),outline=(120,120,130),width=2)
+    vx0=x0+(x1-x0)*0.60; vx1=x0+(x1-x0)*0.66
+    for j in range(int(vx1-vx0)):
+        dr.line([vx0+j,y,vx0+j,y+70],fill=wl_rgb(400+j/(vx1-vx0)*300))
+    dr.rectangle([vx0,y-8,vx1,y+78],outline=GOLD,width=4)
+    for lab,fx in [("radio",0.03),("infrared",0.47),("VISIBLE",0.63),("ultraviolet",0.76),("X-ray",0.93)]:
+        fnt=F(FB,24) if lab=="VISIBLE" else F(FR,24)
+        dr.text((x0+(x1-x0)*fx-30,y+95),lab,font=fnt,fill=GOLD if lab=="VISIBLE" else MUT)
+    # zoomed visible band
+    zy=490; dr.text((80,440),"VISIBLE BAND \u2014 zoomed",font=F(FB,26),fill=ACC_TXT)
+    for j in range(1120):
+        dr.line([80+j,zy,80+j,zy+70],fill=wl_rgb(400+j/1120*300))
+    u=(t%8)/8; mx=80+u*1120; wl=400+u*300
+    dr.polygon([(mx,zy-26),(mx-11,zy-4),(mx+11,zy-4)],fill=(255,255,255))
+    dr.text((min(mx-40,1080),zy+90),f"{wl:.0f} nm",font=F(FB,36),fill=FG)
+    return im
+render(5,b5)
+# ---- Beat 6: black body ----
+def bb_rgb(K):
+    # Tanner Helland approx
+    t=K/100.0
+    r=255 if t>=66 else 329.698727446*((t-60)**0.1332047592) if t>60 else 255
+    g=99.4708025861*math.log(t)-161.1195681661 if t<=66 else 288.1221695283*((t-60)**-0.0755148492)
+    b=0 if t<19 else (255 if t>=66 else 138.5177312231*math.log(t-10)-305.0447927307)
+    return tuple(int(max(0,min(255,v))) for v in (r,g,b))
+def bb_hot(K):
+    # bb_rgb is well-behaved up to ~6600 K; above that its red channel pins
+    # at 255 and the result goes magenta. Clamp it there and blend toward
+    # blue-white for the 6600-12000 K range instead.
+    if K<=6600: return bb_rgb(K)
+    u=min(1,(K-6600)/5400)
+    return mix(bb_rgb(6600),(186,206,255),u)
+def b6(t):
+    im=base(); dr=ImageDraw.Draw(im)
+    dr.text((60,110),"BLACK BODY \u2014 heating up",font=F(FB,34),fill=FG)
+    # temperature: eased LOG ramp 800 K -> 12000 K over 7.5 s, then hold at
+    # top \u2014 log spacing gives every regime (ember, candle, tungsten,
+    # daylight, blue-white) its share of the clip
+    K=800*(12000/800)**ease(min(1,t/7.5))
+    col=bb_hot(K)
+    # radiated brightness grows steeply with temperature (dull ember -> blaze)
+    bf=max(0.10,min(1,(K-500)/2400))
+    glow=tuple(int(c*bf) for c in col)
+    cx,cy,R=420,300,128
+    # halo + light spilling onto the floor, growing with temperature
+    def halo(d):
+        hr=R+46+72*bf
+        d.ellipse([cx-hr,cy-hr,cx+hr,cy+hr],fill=tuple(int(c*0.55) for c in glow))
+        d.ellipse([cx-155,cy+R-4,cx+155,cy+R+36],fill=tuple(int(c*0.5) for c in glow))
+    im=add_glow(im,halo,blur=26); dr=ImageDraw.Draw(im)
+    dr.line([110,cy+R+16,730,cy+R+16],fill=(70,70,80),width=3)
+    # sphere: radial self-glow shading, dark shell -> glow colour
+    shell=mix((26,24,24),glow,0.25+0.55*bf)
+    for i in range(26,0,-1):
+        f=i/26; dr.ellipse([cx-R*f,cy-R*f,cx+R*f,cy+R*f],fill=mix(glow,shell,f*f))
+    # brighter core, offset up-left
+    core=tuple(min(255,int(c+(255-c)*0.45*bf)) for c in glow)
+    for i in range(10,0,-1):
+        f=i/10*0.55; dr.ellipse([cx-14-R*f,cy-18-R*f,cx-14+R*f,cy-18+R*f],fill=mix(core,glow,f))
+    dr.ellipse([cx-R,cy-R,cx+R,cy+R],outline=(150,150,158),width=2)
+    # live Kelvin readout \u2014 the hero number
+    kx=700
+    dr.text((kx,150),"COLOUR TEMPERATURE",font=F(FR,24),fill=MUT)
+    kdisp=f"{int(round(K/10.0)*10):,} K".replace(","," ")
+    dr.text((kx,192),kdisp,font=F(FB,88),fill=FG)
+    # temperature scale bar, log 1000-12000 K, gradient from bb_hot
+    bx0,bx1,by=700,1200,470; lspan=math.log10(12000)-3
+    def kx_of(Kv): return bx0+(math.log10(max(1000,Kv))-3)/lspan*(bx1-bx0)
+    for j in range(bx1-bx0):
+        Kv=10**(3+lspan*j/(bx1-bx0))
+        dr.line([bx0+j,by,bx0+j,by+26],fill=tuple(int(v*0.85) for v in bb_hot(Kv)))
+    dr.rectangle([bx0,by,bx1,by+26],outline=(130,130,138),width=2)
+    for i,(Kv,name) in enumerate([(1900,"Candle"),(3200,"Tungsten"),(6500,"Daylight"),(10000,"Blue sky")]):
+        x=kx_of(Kv); lab=f"{Kv:,} K".replace(","," ")
+        dr.line([x,by+26,x,by+36],fill=FG,width=2)
+        tw=dr.textlength(lab,font=F(FB,20)); dr.text((x-tw/2,by+42),lab,font=F(FB,20),fill=FG)
+        nw=dr.textlength(name,font=F(FR,20)); dr.text((x-nw/2,by+74 if i%2==0 else by+100),name,font=F(FR,20),fill=MUT)
+    # moving marker at the current temperature
+    mx=min(bx1,max(bx0,kx_of(K)))
+    dr.polygon([(mx,by-16),(mx-9,by-2),(mx+9,by-2)],fill=glow if bf>0.3 else FG)
+    dr.line([mx,by-2,mx,by+28],fill=(255,255,255),width=3)
+    return im
+render(6,b6)
+# ---- Beat 7: contrast / ratios ----
+def b7(t):
+    im=base(); dr=ImageDraw.Draw(im)
+    dr.text((60,110),"SAME RATIOS, DIFFERENT LIGHT",font=F(FB,34),fill=FG)
+    mult=1+ ( (t%6)/6 )*3  # illumination x1 -> x4
+    for side,(lab,base_mult) in enumerate([("Dim room",0.25),("Bright room",0.25*mult)]):
+        x0=80+side*590
+        dr.text((x0,180),lab,font=F(FB,28),fill=FG)
+        # checker of patches with fixed ratios 1 : 0.5 : 0.25 relative
+        for i,ratio in enumerate([1.0,0.55,0.28]):
+            v=int(235*ratio*base_mult); v=max(8,min(250,v))
+            dr.rectangle([x0,240+i*110,x0+480,240+i*110+84],fill=(v,v,v),outline=(100,100,108),width=2)
+            dr.text((x0+495,240+i*110+24),f"\u00d7{ratio:.2f}",font=F(FR,22),fill=MUT)
+        dr.text((x0,600),f"Illumination \u00d7{base_mult/0.25:.1f}",font=F(FB,24),fill=ACC_TXT)
+    dr.text((60,665),"Appearance stays stable \u2014 vision reads relative differences",font=F(FB,26),fill=CYAN)
+    return im
+render(7,b7)
+print("all clips done")

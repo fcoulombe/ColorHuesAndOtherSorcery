@@ -1,0 +1,31 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 858 l 678 858 b 686 858 692 864 692 872 l 692 961 b 692 969 686 975 678 975 l 42 975 b 34 975 28 969 28 961 l 28 872 b 28 864 34 858 42 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:04.33,Cap,,0,0,0,,Third coordinate — and here the\Ntwo models split.
+Dialogue: 0,0:00:04.33,0:00:11.53,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 34 858 l 686 858 b 694 858 700 864 700 872 l 700 961 b 700 969 694 975 686 975 l 34 975 b 26 975 20 969 20 961 l 20 872 b 20 864 26 858 34 858{\p0}
+Dialogue: 1,0:00:04.33,0:00:11.53,Cap,,0,0,0,,HSV calls it value: how bright the\Ncolor is, from black up to the full,
+Dialogue: 0,0:00:11.53,0:00:12.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 260 910 l 460 910 b 468 910 474 916 474 924 l 474 961 b 474 969 468 975 460 975 l 260 975 b 252 975 246 969 246 961 l 246 924 b 246 916 252 910 260 910{\p0}
+Dialogue: 1,0:00:11.53,0:00:12.50,Cap,,0,0,0,,pure hue.
+Dialogue: 0,0:00:12.50,0:00:14.90,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 70 910 l 650 910 b 658 910 664 916 664 924 l 664 961 b 664 969 658 975 650 975 l 70 975 b 62 975 56 969 56 961 l 56 924 b 56 916 62 910 70 910{\p0}
+Dialogue: 1,0:00:12.50,0:00:14.90,Cap,,0,0,0,,HSL calls it lightness instead.
+Dialogue: 0,0:00:14.90,0:00:17.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 58 910 l 662 910 b 670 910 676 916 676 924 l 676 961 b 676 969 670 975 662 975 l 58 975 b 50 975 44 969 44 961 l 44 924 b 44 916 50 910 58 910{\p0}
+Dialogue: 1,0:00:14.90,0:00:17.78,Cap,,0,0,0,,Lightness is not the light itself.
+Dialogue: 0,0:00:17.78,0:00:20.18,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 102 858 l 618 858 b 625 858 632 864 632 872 l 632 961 b 632 969 625 975 618 975 l 102 975 b 95 975 88 969 88 961 l 88 872 b 88 864 95 858 102 858{\p0}
+Dialogue: 1,0:00:17.78,0:00:20.18,Cap,,0,0,0,,Luminance is the physical\Nmeasurement.
+Dialogue: 0,0:00:20.18,0:00:23.55,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 53 858 l 667 858 b 675 858 681 864 681 872 l 681 961 b 681 969 675 975 667 975 l 53 975 b 45 975 39 969 39 961 l 39 872 b 39 864 45 858 53 858{\p0}
+Dialogue: 1,0:00:20.18,0:00:23.55,Cap,,0,0,0,,Lightness is your perception of\Nthat luminance,
+Dialogue: 0,0:00:23.55,0:00:26.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 83 858 l 637 858 b 644 858 651 864 651 872 l 651 961 b 651 969 644 975 637 975 l 83 975 b 76 975 69 969 69 961 l 69 872 b 69 864 76 858 83 858{\p0}
+Dialogue: 1,0:00:23.55,0:00:26.91,Cap,,0,0,0,,judged against a similarly lit\Nobject nearby.
+Dialogue: 0,0:00:26.91,0:00:29.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 698 858 704 864 704 872 l 704 961 b 704 969 698 975 690 975 l 30 975 b 22 975 16 969 16 961 l 16 872 b 16 864 22 858 30 858{\p0}
+Dialogue: 1,0:00:26.91,0:00:29.80,Cap,,0,0,0,,Same light, different\Nsurroundings, different lightness.
+Dialogue: 0,0:00:29.80,0:00:34.12,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 90 858 l 630 858 b 638 858 644 864 644 872 l 644 961 b 644 969 638 975 630 975 l 90 975 b 82 975 76 969 76 961 l 76 872 b 76 864 82 858 90 858{\p0}
+Dialogue: 1,0:00:29.80,0:00:34.12,Cap,,0,0,0,,That is why HSL often feels\Ncloser to perception.

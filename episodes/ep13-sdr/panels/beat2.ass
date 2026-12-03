@@ -1,0 +1,25 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:05.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 858 l 687 858 b 695 858 701 864 701 872 l 701 961 b 701 969 695 975 687 975 l 33 975 b 25 975 19 969 19 961 l 19 872 b 19 864 25 858 33 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:05.17,Cap,,0,0,0,,Like everything in the SDR world,\Nits transfer function is gamma.
+Dialogue: 0,0:00:05.17,0:00:08.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 858 l 671 858 b 678 858 685 864 685 872 l 685 961 b 685 969 678 975 671 975 l 49 975 b 42 975 35 969 35 961 l 35 872 b 35 864 42 858 49 858{\p0}
+Dialogue: 1,0:00:05.17,0:00:08.67,Cap,,0,0,0,,SDR signals are encoded with a\Ngamma curve,
+Dialogue: 0,0:00:08.67,0:00:13.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 94 858 l 626 858 b 634 858 640 864 640 872 l 640 961 b 640 969 634 975 626 975 l 94 975 b 86 975 80 969 80 961 l 80 872 b 80 864 86 858 94 858{\p0}
+Dialogue: 1,0:00:08.67,0:00:13.78,Cap,,0,0,0,,and on the display side the\Nreference is BT.1886,
+Dialogue: 0,0:00:13.78,0:00:16.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 858 l 684 858 b 692 858 698 864 698 872 l 698 961 b 698 969 692 975 684 975 l 36 975 b 28 975 22 969 22 961 l 22 872 b 22 864 28 858 36 858{\p0}
+Dialogue: 1,0:00:13.78,0:00:16.74,Cap,,0,0,0,,the standard that formalized that\Ncurve.
+Dialogue: 0,0:00:16.74,0:00:21.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 858 l 677 858 b 685 858 691 864 691 872 l 691 961 b 691 969 685 975 677 975 l 43 975 b 35 975 29 969 29 961 l 29 872 b 29 864 35 858 43 858{\p0}
+Dialogue: 1,0:00:16.74,0:00:21.04,Cap,,0,0,0,,We already bent signals with\Ngamma in Episodes five and six,
+Dialogue: 0,0:00:21.04,0:00:24.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 51 858 l 669 858 b 677 858 683 864 683 872 l 683 961 b 683 969 677 975 669 975 l 51 975 b 43 975 37 969 37 961 l 37 872 b 37 864 43 858 51 858{\p0}
+Dialogue: 1,0:00:21.04,0:00:24.09,Cap,,0,0,0,,so consider this a pointer, not a\Nrepeat:
+Dialogue: 0,0:00:24.09,0:00:28.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 698 858 704 864 704 872 l 704 961 b 704 969 698 975 690 975 l 30 975 b 22 975 16 969 16 961 l 16 872 b 16 864 22 858 30 858{\p0}
+Dialogue: 1,0:00:24.09,0:00:28.11,Cap,,0,0,0,,gamma is simply how SDR moves\Nbetween light and numbers.

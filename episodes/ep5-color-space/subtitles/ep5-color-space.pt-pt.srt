@@ -1,0 +1,283 @@
+1
+00:00:00,000 --> 00:00:02,776
+Um modelo de cor é apenas uma ideia:
+
+2
+00:00:02,776 --> 00:00:06,594
+uma forma de escrever uma cor como um tuplo de números.
+
+3
+00:00:06,594 --> 00:00:07,982
+Três números para RGB.
+
+4
+00:00:07,982 --> 00:00:12,146
+Mas os números sozinhos não dizem a um ecrã o que mostrar.
+
+5
+00:00:12,146 --> 00:00:14,576
+Um espaço de cor fixa esse modelo.
+
+6
+00:00:14,576 --> 00:00:17,699
+Ele define os primários exatos, e o branco exato,
+
+7
+00:00:17,699 --> 00:00:22,210
+para que os mesmos números signifiquem a mesma cor num dispositivo real,
+
+8
+00:00:22,210 --> 00:00:23,251
+todas as vezes.
+
+9
+00:00:23,251 --> 00:00:26,722
+Alguns espaços são até físicos: um livro de amostras impressas,
+
+10
+00:00:26,722 --> 00:00:31,233
+cada uma com um nome e um número, que se compara a olho.
+
+11
+00:00:31,233 --> 00:00:36,296
+Depois de um espaço ser definido, ele só pode alcançar algumas cores, não todas.
+
+12
+00:00:36,296 --> 00:00:38,827
+Esse conjunto alcançável é o seu gamut.
+
+13
+00:00:38,827 --> 00:00:43,166
+Para um sistema de três primários, desenhamos o gamut como um triângulo.
+
+14
+00:00:43,166 --> 00:00:47,867
+Cada ponto dentro do triângulo é uma cor que o espaço pode reproduzir,
+
+15
+00:00:47,867 --> 00:00:50,398
+misturando os seus três primários em quantidades diferentes.
+
+16
+00:00:50,398 --> 00:00:52,930
+Cada ponto fora está fora de alcance.
+
+17
+00:00:52,930 --> 00:00:56,546
+Duas coordenadas bastam para localizar qualquer cor contida no triângulo:
+
+18
+00:00:56,546 --> 00:00:59,800
+o seu x e o seu y no diagrama.
+
+19
+00:00:59,800 --> 00:01:03,384
+Agora conheça o mapa por baixo de cada gamut.
+
+20
+00:01:03,384 --> 00:01:06,570
+Essa estranha forma de calçadeira chama-se lócus espectral.
+
+21
+00:01:06,570 --> 00:01:10,950
+Ele contém todas as cores que um olho humano pode ver,
+
+22
+00:01:10,950 --> 00:01:12,941
+traçadas num diagrama plano.
+
+23
+00:01:12,941 --> 00:01:18,118
+A borda curva é luz espectral pura, um comprimento de onda por vez.
+
+24
+00:01:18,118 --> 00:01:21,304
+A borda reta fecha a forma com roxos
+
+25
+00:01:21,304 --> 00:01:24,490
+que nenhum comprimento de onda único pode produzir.
+
+26
+00:01:24,490 --> 00:01:27,676
+Cada triângulo de gamut vive dentro dessa calçadeira,
+
+27
+00:01:27,676 --> 00:01:29,667
+e nenhum pode jamais preenchê-la.
+
+28
+00:01:29,667 --> 00:01:33,760
+Os primários são os ingredientes: as três luzes, ou corantes,
+
+29
+00:01:33,760 --> 00:01:37,444
+a partir dos quais tudo o resto é misturado.
+
+30
+00:01:37,444 --> 00:01:41,128
+Mude-se um primário, e o triângulo inteiro muda.
+
+31
+00:01:41,128 --> 00:01:44,813
+sRGB e Adobe RGB usam o mesmo modelo RGB,
+
+32
+00:01:44,813 --> 00:01:47,678
+e partilham os seus primários vermelho e azul.
+
+33
+00:01:47,678 --> 00:01:52,590
+Mas o Adobe RGB escolhe um primário verde mais verde, mais saturado.
+
+34
+00:01:52,590 --> 00:01:56,684
+Esse único canto estica-se para fora, o triângulo cresce,
+
+35
+00:01:56,684 --> 00:02:00,368
+e o espaço pode reproduzir verdes e cianos vivos
+
+36
+00:02:00,368 --> 00:02:03,233
+que o sRGB simplesmente não consegue alcançar.
+
+37
+00:02:03,233 --> 00:02:07,865
+Mover uma cor de um espaço de cor para outro soa abstrato,
+
+38
+00:02:07,865 --> 00:02:09,795
+mas imagine isto como geometria.
+
+39
+00:02:09,795 --> 00:02:15,584
+Uma cor é um ponto num espaço tridimensional, e um gamut é um volume:
+
+40
+00:02:15,584 --> 00:02:19,829
+num diagrama de cromaticidade, a sua sombra é um triângulo.
+
+41
+00:02:19,829 --> 00:02:25,233
+O remapeamento levanta o volume inteiro e transporta-o para o novo espaço: esticado,
+
+42
+00:02:25,233 --> 00:02:26,005
+girado, cisalhado.
+
+43
+00:02:26,005 --> 00:02:31,022
+Entre dois espaços RGB, esse movimento é uma matriz de três por três.
+
+44
+00:02:31,022 --> 00:02:36,040
+Os pontos que caem fora do novo volume não têm casa: são cortados,
+
+45
+00:02:36,040 --> 00:02:38,355
+ou comprimidos de volta para dentro.
+
+46
+00:02:38,355 --> 00:02:42,215
+E há uma armadilha quando o novo gamut é maior.
+
+47
+00:02:42,215 --> 00:02:46,074
+Os seus valores de código são uma grelha: a oito bits,
+
+48
+00:02:46,074 --> 00:02:49,162
+duzentos e cinquenta e seis passos por eixo.
+
+49
+00:02:49,162 --> 00:02:54,179
+Espalhe essa grelha sobre um volume maior, e cada passo cobre mais cor.
+
+50
+00:02:54,179 --> 00:02:58,811
+As cores do espaço menor acabam por usar apenas uma fração dos códigos:
+
+51
+00:02:58,811 --> 00:03:02,284
+efetivamente menos bits por cor, uma quantização mais grosseira,
+
+52
+00:03:02,284 --> 00:03:05,372
+um banding mais perto do que se pensa.
+
+53
+00:03:05,372 --> 00:03:10,390
+É por isso que as conversões para gamut amplo pertencem aos dezesseis bits,
+
+54
+00:03:10,390 --> 00:03:11,933
+ou ao ponto flutuante.
+
+55
+00:03:11,933 --> 00:03:15,171
+O branco parece óbvio, até ser preciso defini-lo.
+
+56
+00:03:15,171 --> 00:03:21,648
+Num espaço de cor, o branco é um ponto escolhido, não um facto da natureza.
+
+57
+00:03:21,648 --> 00:03:28,124
+D65 significa um branco como a luz do dia média, a seis mil e quinhentos kelvin.
+
+58
+00:03:28,124 --> 00:03:31,362
+D50 é mais quente, a cinco mil kelvin.
+
+59
+00:03:31,362 --> 00:03:37,433
+Esses números são temperaturas de cor: a cor de um corpo negro aquecido até brilhar.
+
+60
+00:03:37,433 --> 00:03:40,671
+Escolha a luz do dia como branco,
+
+61
+00:03:40,671 --> 00:03:44,314
+depois corrija uma foto tirada sob luz interior laranja,
+
+62
+00:03:44,314 --> 00:03:47,148
+e a imagem inteira entra em conflito consigo.
+
+63
+00:03:47,148 --> 00:03:48,767
+Branco errado, cores erradas.
+
+64
+00:03:48,767 --> 00:03:55,694
+Por fim, um espaço precisa de uma função de transferência: como a luz se transforma num sinal,
+
+65
+00:03:55,694 --> 00:03:56,992
+e de volta.
+
+66
+00:03:56,992 --> 00:04:00,889
+Na câmara, a OETF, a função de transferência optoeletrónica,
+
+67
+00:04:00,889 --> 00:04:05,218
+transforma a luz da cena num sinal de imagem.
+
+68
+00:04:05,218 --> 00:04:11,279
+No ecrã, a EOTF faz o inverso, transformando o sinal de volta em luz.
+
+69
+00:04:11,279 --> 00:04:18,206
+Juntem-se as duas e obtém-se a OOTF, da luz da cena até à luz exibida,
+
+70
+00:04:18,206 --> 00:04:20,370
+geralmente não linear por projeto.
+
+71
+00:04:20,370 --> 00:04:24,700
+Da próxima vez, vamos aprofundar-nos nas funções de transferência.

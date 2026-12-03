@@ -1,0 +1,33 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.13,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 143 910 l 577 910 b 584 910 591 916 591 924 l 591 961 b 591 969 584 975 577 975 l 143 975 b 136 975 129 969 129 961 l 129 924 b 129 916 136 910 143 910{\p0}
+Dialogue: 1,0:00:00.00,0:00:01.13,Cap,,0,0,0,,Picture the geometry.
+Dialogue: 0,0:00:01.13,0:00:04.92,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 689 858 695 864 695 872 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 872 b 25 864 31 858 39 858{\p0}
+Dialogue: 1,0:00:01.13,0:00:04.92,Cap,,0,0,0,,HSV is often drawn as a cone, or\Na cylinder:
+Dialogue: 0,0:00:04.92,0:00:06.43,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 123 910 l 597 910 b 605 910 611 916 611 924 l 611 961 b 611 969 605 975 597 975 l 123 975 b 115 975 109 969 109 961 l 109 924 b 109 916 115 910 123 910{\p0}
+Dialogue: 1,0:00:04.92,0:00:06.43,Cap,,0,0,0,,hue around the outside,
+Dialogue: 0,0:00:06.43,0:00:08.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 676 858 682 864 682 872 l 682 961 b 682 969 676 975 668 975 l 52 975 b 44 975 38 969 38 961 l 38 872 b 38 864 44 858 52 858{\p0}
+Dialogue: 1,0:00:06.43,0:00:08.70,Cap,,0,0,0,,saturation from the grey center\Noutward,
+Dialogue: 0,0:00:08.70,0:00:12.86,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 76 858 l 644 858 b 652 858 658 864 658 872 l 658 961 b 658 969 652 975 644 975 l 76 975 b 68 975 62 969 62 961 l 62 872 b 62 864 68 858 76 858{\p0}
+Dialogue: 1,0:00:08.70,0:00:12.86,Cap,,0,0,0,,value running from the black\Npoint up to the bright rim.
+Dialogue: 0,0:00:12.86,0:00:15.13,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 82 858 l 638 858 b 646 858 652 864 652 872 l 652 961 b 652 969 646 975 638 975 l 82 975 b 74 975 68 969 68 961 l 68 872 b 68 864 74 858 82 858{\p0}
+Dialogue: 1,0:00:12.86,0:00:15.13,Cap,,0,0,0,,HSL stretches that shape so\Nwhite
+Dialogue: 0,0:00:15.13,0:00:17.40,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 55 910 l 665 910 b 672 910 679 916 679 924 l 679 961 b 679 969 672 975 665 975 l 55 975 b 48 975 41 969 41 961 l 41 924 b 41 916 48 910 55 910{\p0}
+Dialogue: 1,0:00:15.13,0:00:17.40,Cap,,0,0,0,,and black both come to points,
+Dialogue: 0,0:00:17.40,0:00:20.05,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 858 l 687 858 b 695 858 701 864 701 872 l 701 961 b 701 969 695 975 687 975 l 33 975 b 25 975 19 969 19 961 l 19 872 b 19 864 25 858 33 858{\p0}
+Dialogue: 1,0:00:17.40,0:00:20.05,Cap,,0,0,0,,with the purest colors around the\Nmiddle.
+Dialogue: 0,0:00:20.05,0:00:21.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 89 910 l 631 910 b 639 910 645 916 645 924 l 645 961 b 645 969 639 975 631 975 l 89 975 b 81 975 75 969 75 961 l 75 924 b 75 916 81 910 89 910{\p0}
+Dialogue: 1,0:00:20.05,0:00:21.94,Cap,,0,0,0,,You have met both already:
+Dialogue: 0,0:00:21.94,0:00:24.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 698 858 704 864 704 872 l 704 961 b 704 969 698 975 690 975 l 30 975 b 22 975 16 969 16 961 l 16 872 b 16 864 22 858 30 858{\p0}
+Dialogue: 1,0:00:21.94,0:00:24.59,Cap,,0,0,0,,almost every color picker on your\Nphone
+Dialogue: 0,0:00:24.59,0:00:27.99,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 87 858 l 633 858 b 641 858 647 864 647 872 l 647 961 b 647 969 641 975 633 975 l 87 975 b 79 975 73 969 73 961 l 73 872 b 73 864 79 858 87 858{\p0}
+Dialogue: 1,0:00:24.59,0:00:27.99,Cap,,0,0,0,,or computer is one of these\Nshapes in disguise.

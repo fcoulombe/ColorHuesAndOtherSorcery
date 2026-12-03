@@ -1,0 +1,207 @@
+1
+00:00:00,000 --> 00:00:04,675
+La vez pasada, RGB escribía cada color como tres números: cuánto rojo,
+
+2
+00:00:04,675 --> 00:00:06,623
+cuánto verde y cuánto azul.
+
+3
+00:00:06,623 --> 00:00:09,351
+Ese cubo es perfecto para las máquinas.
+
+4
+00:00:09,351 --> 00:00:12,468
+Pero no es así como habla la gente.
+
+5
+00:00:12,468 --> 00:00:17,922
+Nadie describe una pintura como sesenta por ciento roja y veinte por ciento verde.
+
+6
+00:00:17,922 --> 00:00:21,429
+Decimos: es un naranja profundo, bastante vivo, bastante oscuro.
+
+7
+00:00:21,429 --> 00:00:26,883
+HSV y HSL son dos modelos de color que reordenan exactamente los mismos colores,
+
+8
+00:00:26,883 --> 00:00:30,000
+con palabras más cercanas a cómo los vemos.
+
+9
+00:00:30,000 --> 00:00:31,577
+Primera coordenada: el tono.
+
+10
+00:00:31,577 --> 00:00:37,490
+El tono es la parte de un color que te permite nombrarlo: rojo, naranja, amarillo,
+
+11
+00:00:37,490 --> 00:00:38,673
+verde, azul, violeta.
+
+12
+00:00:38,673 --> 00:00:43,009
+En HSV, el tono es un ángulo alrededor de una rueda.
+
+13
+00:00:43,009 --> 00:00:45,375
+El rojo está en cero grados.
+
+14
+00:00:45,375 --> 00:00:48,923
+Gira hasta ciento veinte grados y llegas al verde.
+
+15
+00:00:48,923 --> 00:00:50,500
+Doscientos cuarenta: el azul.
+
+16
+00:00:50,500 --> 00:00:54,048
+Sigue girando y vuelves al rojo en trescientos sesenta.
+
+17
+00:00:54,048 --> 00:00:59,567
+Una vuelta completa de la rueda visita todas las familias de color que existen.
+
+18
+00:00:59,567 --> 00:01:01,075
+Segunda coordenada: la saturación.
+
+19
+00:01:01,075 --> 00:01:02,583
+La saturación es pureza:
+
+20
+00:01:02,583 --> 00:01:07,106
+cuánto color parece tener un color en proporción a su propio brillo.
+
+21
+00:01:07,106 --> 00:01:11,253
+O, dicho de otro modo, qué tan libre está de blancura.
+
+22
+00:01:11,253 --> 00:01:16,154
+La saturación total es viva: un tomate maduro, una luz de señal clara.
+
+23
+00:01:16,154 --> 00:01:19,170
+Baja la saturación y el blanco se cuela.
+
+24
+00:01:19,170 --> 00:01:22,563
+El color se vuelve pálido, lavado, y luego gris.
+
+25
+00:01:22,563 --> 00:01:27,841
+Y una superficie mantiene más o menos la misma saturación cuando cambia la luz,
+
+26
+00:01:27,841 --> 00:01:30,480
+hasta que el brillo se vuelve extremo.
+
+27
+00:01:30,480 --> 00:01:34,181
+Tercera coordenada, y aquí los dos modelos se separan.
+
+28
+00:01:34,181 --> 00:01:38,293
+HSV la llama valor: qué tan brillante es el color,
+
+29
+00:01:38,293 --> 00:01:41,995
+desde el negro hasta el tono puro y completo.
+
+30
+00:01:41,995 --> 00:01:44,873
+HSL la llama luminosidad en su lugar.
+
+31
+00:01:44,873 --> 00:01:48,163
+La luminosidad no es la luz en sí.
+
+32
+00:01:48,163 --> 00:01:50,631
+La luminancia es la medición física.
+
+33
+00:01:50,631 --> 00:01:53,921
+La luminosidad es tu percepción de esa luminancia,
+
+34
+00:01:53,921 --> 00:01:58,033
+juzgada frente a un objeto cercano iluminado de forma similar.
+
+35
+00:01:58,033 --> 00:02:00,501
+Misma luz, entorno distinto, luminosidad distinta.
+
+36
+00:02:00,501 --> 00:02:04,613
+Por eso HSL suele sentirse más cercano a la percepción.
+
+37
+00:02:04,613 --> 00:02:05,718
+Imagina la geometría.
+
+38
+00:02:05,718 --> 00:02:10,139
+HSV suele dibujarse como un cono, o un cilindro: el tono alrededor,
+
+39
+00:02:10,139 --> 00:02:13,087
+la saturación desde el centro gris hacia afuera,
+
+40
+00:02:13,087 --> 00:02:16,771
+el valor desde el punto negro hasta el borde brillante.
+
+41
+00:02:16,771 --> 00:02:22,297
+HSL estira esa forma para que el blanco y el negro terminen ambos en punta,
+
+42
+00:02:22,297 --> 00:02:25,245
+con los colores más puros hacia el medio.
+
+43
+00:02:25,245 --> 00:02:29,666
+Ya conociste a ambos: casi cada selector de color en tu teléfono
+
+44
+00:02:29,666 --> 00:02:32,613
+o computadora es una de estas formas disfrazada.
+
+45
+00:02:32,613 --> 00:02:36,658
+Así que recuerda: HSV y HSL no inventan colores nuevos.
+
+46
+00:02:36,658 --> 00:02:40,299
+Toman el cubo RGB y le dan coordenadas humanas.
+
+47
+00:02:40,299 --> 00:02:43,536
+El tono nombra la familia, como un ángulo.
+
+48
+00:02:43,536 --> 00:02:47,581
+La saturación mide la pureza, la libertad frente al blanco.
+
+49
+00:02:47,581 --> 00:02:52,031
+Y el valor, o la luminosidad, dice qué tan brillante parece.
+
+50
+00:02:52,031 --> 00:02:53,245
+Los mismos colores.
+
+51
+00:02:53,245 --> 00:02:54,863
+Los mismos números debajo.
+
+52
+00:02:54,863 --> 00:02:59,313
+Solo ordenados como la gente describe de verdad lo que ve.

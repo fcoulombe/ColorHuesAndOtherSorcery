@@ -1,0 +1,29 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 126 910 l 594 910 b 602 910 608 916 608 924 l 608 961 b 608 969 602 975 594 975 l 126 975 b 118 975 112 969 112 961 l 112 924 b 112 916 118 910 126 910{\p0}
+Dialogue: 1,0:00:00.00,0:00:02.78,Cap,,0,0,0,,Finally, how it is stored.
+Dialogue: 0,0:00:02.78,0:00:04.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 172 910 l 548 910 b 556 910 562 916 562 924 l 562 961 b 562 969 556 975 548 975 l 172 975 b 164 975 158 969 158 961 l 158 924 b 158 916 164 910 172 910{\p0}
+Dialogue: 1,0:00:02.78,0:00:04.44,Cap,,0,0,0,,In packed formats,
+Dialogue: 0,0:00:04.44,0:00:10.55,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 698 858 704 864 704 872 l 704 961 b 704 969 698 975 690 975 l 30 975 b 22 975 16 969 16 961 l 16 872 b 16 864 22 858 30 858{\p0}
+Dialogue: 1,0:00:04.44,0:00:10.55,Cap,,0,0,0,,all the components sit together in\None array, pixel after pixel.
+Dialogue: 0,0:00:10.55,0:00:15.55,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 59 858 l 661 858 b 669 858 675 864 675 872 l 675 961 b 675 969 669 975 661 975 l 59 975 b 51 975 45 969 45 961 l 45 872 b 45 864 51 858 59 858{\p0}
+Dialogue: 1,0:00:10.55,0:00:15.55,Cap,,0,0,0,,In planar formats, each\Ncomponent gets its own array:
+Dialogue: 0,0:00:15.55,0:00:20.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 80 858 l 640 858 b 648 858 654 864 654 872 l 654 961 b 654 969 648 975 640 975 l 80 975 b 72 975 66 969 66 961 l 66 872 b 66 864 72 858 80 858{\p0}
+Dialogue: 1,0:00:15.55,0:00:20.00,Cap,,0,0,0,,all the luma first, then all the\Nchroma.
+Dialogue: 0,0:00:20.00,0:00:25.55,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 87 858 l 633 858 b 641 858 647 864 647 872 l 647 961 b 647 969 641 975 633 975 l 87 975 b 79 975 73 969 73 961 l 73 872 b 73 864 79 858 87 858{\p0}
+Dialogue: 1,0:00:20.00,0:00:25.55,Cap,,0,0,0,,YUV420 planar is the most\Ncommon video layout of all.
+Dialogue: 0,0:00:25.55,0:00:30.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 88 858 l 632 858 b 640 858 646 864 646 872 l 646 961 b 646 969 640 975 632 975 l 88 975 b 80 975 74 969 74 961 l 74 872 b 74 864 80 858 88 858{\p0}
+Dialogue: 1,0:00:25.55,0:00:30.00,Cap,,0,0,0,,Strictly, YUV means the old\Nanalog PAL encoding.
+Dialogue: 0,0:00:30.00,0:00:33.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 57 858 l 663 858 b 670 858 677 864 677 872 l 677 961 b 677 969 670 975 663 975 l 57 975 b 50 975 43 969 43 961 l 43 872 b 43 864 50 858 57 858{\p0}
+Dialogue: 1,0:00:30.00,0:00:33.33,Cap,,0,0,0,,Digital Y′CbCr gets called YUV\Nanyway,
+Dialogue: 0,0:00:33.33,0:00:37.77,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 66 858 l 654 858 b 661 858 668 864 668 872 l 668 961 b 668 969 661 975 654 975 l 66 975 b 59 975 52 969 52 961 l 52 872 b 52 864 59 858 66 858{\p0}
+Dialogue: 1,0:00:33.33,0:00:37.77,Cap,,0,0,0,,and FourCC codes exist to kill\Nthat ambiguity.

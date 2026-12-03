@@ -1,0 +1,27 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 78 858 l 642 858 b 650 858 656 864 656 872 l 656 961 b 656 969 650 975 642 975 l 78 975 b 70 975 64 969 64 961 l 64 872 b 64 864 70 858 78 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:02.48,Cap,,0,0,0,,Everything you see starts as\Nlight,
+Dialogue: 0,0:00:02.48,0:00:07.43,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 57 858 l 663 858 b 671 858 677 864 677 872 l 677 961 b 677 969 671 975 663 975 l 57 975 b 49 975 43 969 43 961 l 43 872 b 43 864 49 858 57 858{\p0}
+Dialogue: 1,0:00:02.48,0:00:07.43,Cap,,0,0,0,,and your visual system turns it\Ninto a picture of the world.
+Dialogue: 0,0:00:07.43,0:00:09.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 136 910 l 584 910 b 591 910 598 916 598 924 l 598 961 b 598 969 591 975 584 975 l 136 975 b 129 975 122 969 122 961 l 122 924 b 122 916 129 910 136 910{\p0}
+Dialogue: 1,0:00:07.43,0:00:09.50,Cap,,0,0,0,,It works in two halves.
+Dialogue: 0,0:00:09.50,0:00:12.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 47 858 l 673 858 b 680 858 687 864 687 872 l 687 961 b 687 969 680 975 673 975 l 47 975 b 40 975 33 969 33 961 l 33 872 b 33 864 40 858 47 858{\p0}
+Dialogue: 1,0:00:09.50,0:00:12.80,Cap,,0,0,0,,The optical half, the cornea and\Nthe lens,
+Dialogue: 0,0:00:12.80,0:00:16.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 48 858 l 672 858 b 679 858 686 864 686 872 l 686 961 b 686 969 679 975 672 975 l 48 975 b 41 975 34 969 34 961 l 34 872 b 34 864 41 858 48 858{\p0}
+Dialogue: 1,0:00:12.80,0:00:16.11,Cap,,0,0,0,,gathers light and focuses it into\Nthe eye.
+Dialogue: 0,0:00:16.11,0:00:21.07,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 28 858 l 692 858 b 700 858 706 864 706 872 l 706 961 b 706 969 700 975 692 975 l 28 975 b 20 975 14 969 14 961 l 14 872 b 14 864 20 858 28 858{\p0}
+Dialogue: 1,0:00:16.11,0:00:21.07,Cap,,0,0,0,,The neural half, the retina and the\Nvisual cortex, detects that light,
+Dialogue: 0,0:00:21.07,0:00:23.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 87 858 l 633 858 b 641 858 647 864 647 872 l 647 961 b 647 969 641 975 633 975 l 87 975 b 79 975 73 969 73 961 l 73 872 b 73 864 79 858 87 858{\p0}
+Dialogue: 1,0:00:21.07,0:00:23.96,Cap,,0,0,0,,converts it into signals, and\Ninterprets them,
+Dialogue: 0,0:00:23.96,0:00:27.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 97 858 l 623 858 b 631 858 637 864 637 872 l 637 961 b 637 969 631 975 623 975 l 97 975 b 89 975 83 969 83 961 l 83 872 b 83 864 89 858 97 858{\p0}
+Dialogue: 1,0:00:23.96,0:00:27.26,Cap,,0,0,0,,building a mental model of\Neverything around you.

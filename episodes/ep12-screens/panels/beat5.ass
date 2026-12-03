@@ -1,0 +1,35 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 910 l 685 910 b 693 910 699 916 699 924 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 924 b 21 916 27 910 35 910{\p0}
+Dialogue: 1,0:00:00.00,0:00:02.44,Cap,,0,0,0,,OLED throws the backlight away.
+Dialogue: 0,0:00:02.44,0:00:07.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 74 858 l 646 858 b 654 858 660 864 660 872 l 660 961 b 660 969 654 975 646 975 l 74 975 b 66 975 60 969 60 961 l 60 872 b 60 864 66 858 74 858{\p0}
+Dialogue: 1,0:00:02.44,0:00:07.80,Cap,,0,0,0,,Every subpixel is its own tiny\Nlight, switched pixel by pixel.
+Dialogue: 0,0:00:07.80,0:00:13.64,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 34 858 l 686 858 b 694 858 700 864 700 872 l 700 961 b 700 969 694 975 686 975 l 34 975 b 26 975 20 969 20 961 l 20 872 b 20 864 26 858 34 858{\p0}
+Dialogue: 1,0:00:07.80,0:00:13.64,Cap,,0,0,0,,Off means truly off, so blacks are\Nperfect and contrast is infinite,
+Dialogue: 0,0:00:13.64,0:00:15.10,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 138 910 l 582 910 b 590 910 596 916 596 924 l 596 961 b 596 969 590 975 582 975 l 138 975 b 130 975 124 969 124 961 l 124 924 b 124 916 130 910 138 910{\p0}
+Dialogue: 1,0:00:13.64,0:00:15.10,Cap,,0,0,0,,with instant response.
+Dialogue: 0,0:00:15.10,0:00:18.03,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 68 858 l 652 858 b 660 858 666 864 666 872 l 666 961 b 666 969 660 975 652 975 l 68 975 b 60 975 54 969 54 961 l 54 872 b 54 864 60 858 68 858{\p0}
+Dialogue: 1,0:00:15.10,0:00:18.03,Cap,,0,0,0,,The trade-offs are brightness\Nand wear.
+Dialogue: 0,0:00:18.03,0:00:19.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 154 910 l 566 910 b 574 910 580 916 580 924 l 580 961 b 580 969 574 975 566 975 l 154 975 b 146 975 140 969 140 961 l 140 924 b 140 916 146 910 154 910{\p0}
+Dialogue: 1,0:00:18.03,0:00:19.98,Cap,,0,0,0,,A limiter, called ABL,
+Dialogue: 0,0:00:19.98,0:00:24.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 54 858 l 666 858 b 674 858 680 864 680 872 l 680 961 b 680 969 674 975 666 975 l 54 975 b 46 975 40 969 40 961 l 40 872 b 40 864 46 858 54 858{\p0}
+Dialogue: 1,0:00:19.98,0:00:24.85,Cap,,0,0,0,,dims the picture when much of\Nthe screen is bright,
+Dialogue: 0,0:00:24.85,0:00:28.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 688 858 694 864 694 872 l 694 961 b 694 969 688 975 680 975 l 40 975 b 32 975 26 969 26 961 l 26 872 b 26 864 32 858 40 858{\p0}
+Dialogue: 1,0:00:24.85,0:00:28.26,Cap,,0,0,0,,so full-screen white stays below\NMini LED.
+Dialogue: 0,0:00:28.26,0:00:30.21,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 97 910 l 623 910 b 630 910 637 916 637 924 l 637 961 b 637 969 630 975 623 975 l 97 975 b 90 975 83 969 83 961 l 83 924 b 83 916 90 910 97 910{\p0}
+Dialogue: 1,0:00:28.26,0:00:30.21,Cap,,0,0,0,,Static images can burn-in.
+Dialogue: 0,0:00:30.21,0:00:34.60,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 687 858 694 864 694 872 l 694 961 b 694 969 687 975 680 975 l 40 975 b 33 975 26 969 26 961 l 26 872 b 26 864 33 858 40 858{\p0}
+Dialogue: 1,0:00:30.21,0:00:34.60,Cap,,0,0,0,,And in W OLED, a white subpixel\Nboosts brightness
+Dialogue: 0,0:00:34.60,0:00:38.49,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 858 l 678 858 b 686 858 692 864 692 872 l 692 961 b 692 969 686 975 678 975 l 42 975 b 34 975 28 969 28 961 l 28 872 b 28 864 34 858 42 858{\p0}
+Dialogue: 1,0:00:34.60,0:00:38.49,Cap,,0,0,0,,but washes out saturated colors\Nat high brightness,
+Dialogue: 0,0:00:38.49,0:00:42.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 858 l 674 858 b 681 858 688 864 688 872 l 688 961 b 688 969 681 975 674 975 l 46 975 b 39 975 32 969 32 961 l 32 872 b 32 864 39 858 46 858{\p0}
+Dialogue: 1,0:00:38.49,0:00:42.39,Cap,,0,0,0,,which is exactly what Q D OLED\Nfixes.

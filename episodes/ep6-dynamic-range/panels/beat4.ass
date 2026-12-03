@@ -1,0 +1,33 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.42,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 93 910 l 627 910 b 634 910 641 916 641 924 l 641 961 b 641 969 634 975 627 975 l 93 975 b 86 975 79 969 79 961 l 79 924 b 79 916 86 910 93 910{\p0}
+Dialogue: 1,0:00:00.00,0:00:02.42,Cap,,0,0,0,,Why bend the signal at all?
+Dialogue: 0,0:00:02.42,0:00:04.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 32 858 l 688 858 b 696 858 702 864 702 872 l 702 961 b 702 969 696 975 688 975 l 32 975 b 24 975 18 969 18 961 l 18 872 b 18 864 24 858 32 858{\p0}
+Dialogue: 1,0:00:02.42,0:00:04.83,Cap,,0,0,0,,Because your eyes do something\Nsimilar.
+Dialogue: 0,0:00:04.83,0:00:08.06,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 858 l 691 858 b 698 858 705 864 705 872 l 705 961 b 705 969 698 975 691 975 l 29 975 b 22 975 15 969 15 961 l 15 872 b 15 864 22 858 29 858{\p0}
+Dialogue: 1,0:00:04.83,0:00:08.06,Cap,,0,0,0,,Human brightness perception\Nfollows roughly a power function.
+Dialogue: 0,0:00:08.06,0:00:12.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 858 l 689 858 b 697 858 703 864 703 872 l 703 961 b 703 969 697 975 689 975 l 31 975 b 23 975 17 969 17 961 l 17 872 b 17 864 23 858 31 858{\p0}
+Dialogue: 1,0:00:08.06,0:00:12.89,Cap,,0,0,0,,You are far more sensitive to\Nsmall differences in the dark than
+Dialogue: 0,0:00:12.89,0:00:14.10,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 229 910 l 491 910 b 499 910 505 916 505 924 l 505 961 b 505 969 499 975 491 975 l 229 975 b 221 975 215 969 215 961 l 215 924 b 215 916 221 910 229 910{\p0}
+Dialogue: 1,0:00:12.89,0:00:14.10,Cap,,0,0,0,,in the bright.
+Dialogue: 0,0:00:14.10,0:00:16.92,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 910 l 685 910 b 693 910 699 916 699 924 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 924 b 21 916 27 910 35 910{\p0}
+Dialogue: 1,0:00:14.10,0:00:16.92,Cap,,0,0,0,,In shadow, a tiny step is obvious.
+Dialogue: 0,0:00:16.92,0:00:20.14,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 56 858 l 664 858 b 672 858 678 864 678 872 l 678 961 b 678 969 672 975 664 975 l 56 975 b 48 975 42 969 42 961 l 42 872 b 42 864 48 858 56 858{\p0}
+Dialogue: 1,0:00:16.92,0:00:20.14,Cap,,0,0,0,,In bright light, the same step is\Ninvisible.
+Dialogue: 0,0:00:20.14,0:00:24.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 858 l 677 858 b 685 858 691 864 691 872 l 691 961 b 691 969 685 975 677 975 l 43 975 b 35 975 29 969 29 961 l 29 872 b 29 864 35 858 43 858{\p0}
+Dialogue: 1,0:00:20.14,0:00:24.17,Cap,,0,0,0,,So gamma encoding spends the\Nlimited bits where your eyes
+Dialogue: 0,0:00:24.17,0:00:27.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 64 858 l 656 858 b 664 858 670 864 670 872 l 670 961 b 670 969 664 975 656 975 l 64 975 b 56 975 50 969 50 961 l 50 872 b 50 864 56 858 64 858{\p0}
+Dialogue: 1,0:00:24.17,0:00:27.39,Cap,,0,0,0,,notice, and saves them where\Nthey do not.
+Dialogue: 0,0:00:27.39,0:00:30.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 50 858 l 670 858 b 678 858 684 864 684 872 l 684 961 b 684 969 678 975 670 975 l 50 975 b 42 975 36 969 36 961 l 36 872 b 36 864 42 858 50 858{\p0}
+Dialogue: 1,0:00:27.39,0:00:30.61,Cap,,0,0,0,,Without it, highlights hoard bits\Nnobody can see,
+Dialogue: 0,0:00:30.61,0:00:33.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 56 858 l 664 858 b 672 858 678 864 678 872 l 678 961 b 678 969 672 975 664 975 l 56 975 b 48 975 42 969 42 961 l 42 872 b 42 864 48 858 56 858{\p0}
+Dialogue: 1,0:00:30.61,0:00:33.83,Cap,,0,0,0,,and the shadows fall apart into\Nvisible bands.

@@ -1,0 +1,27 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,320,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.31,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 151 920 l 569 920 b 577 920 583 926 583 934 l 583 971 b 583 979 577 985 569 985 l 151 985 b 143 985 137 979 137 971 l 137 934 b 137 926 143 920 151 920{\p0}
+Dialogue: 1,0:00:00.00,0:00:02.31,Cap,,0,0,0,,Why is it this fragile?
+Dialogue: 0,0:00:02.31,0:00:05.08,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 55 920 l 665 920 b 673 920 679 926 679 934 l 679 971 b 679 979 673 985 665 985 l 55 985 b 47 985 41 979 41 971 l 41 934 b 41 926 47 920 55 920{\p0}
+Dialogue: 1,0:00:02.31,0:00:05.08,Cap,,0,0,0,,Because color is not one thing.
+Dialogue: 0,0:00:05.08,0:00:07.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 868 l 683 868 b 691 868 697 874 697 882 l 697 971 b 697 979 691 985 683 985 l 37 985 b 29 985 23 979 23 971 l 23 882 b 23 874 29 868 37 868{\p0}
+Dialogue: 1,0:00:05.08,0:00:07.85,Cap,,0,0,0,,Cameras and sensors interpret it\Ndifferently.
+Dialogue: 0,0:00:07.85,0:00:10.16,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 56 920 l 664 920 b 672 920 678 926 678 934 l 678 971 b 678 979 672 985 664 985 l 56 985 b 48 985 42 979 42 971 l 42 934 b 42 926 48 920 56 920{\p0}
+Dialogue: 1,0:00:07.85,0:00:10.16,Cap,,0,0,0,,File formats store it differently.
+Dialogue: 0,0:00:10.16,0:00:14.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 75 868 l 645 868 b 653 868 659 874 659 882 l 659 971 b 659 979 653 985 645 985 l 75 985 b 67 985 61 979 61 971 l 61 882 b 61 874 67 868 75 868{\p0}
+Dialogue: 1,0:00:10.16,0:00:14.78,Cap,,0,0,0,,APIs, libraries, and hardware\Neach read it their own way.
+Dialogue: 0,0:00:14.78,0:00:17.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 920 l 691 920 b 699 920 705 926 705 934 l 705 971 b 705 979 699 985 691 985 l 29 985 b 21 985 15 979 15 971 l 15 934 b 15 926 21 920 29 920{\p0}
+Dialogue: 1,0:00:14.78,0:00:17.09,Cap,,0,0,0,,And the standards keep evolving.
+Dialogue: 0,0:00:17.09,0:00:21.71,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 44 868 l 676 868 b 684 868 690 874 690 882 l 690 971 b 690 979 684 985 676 985 l 44 985 b 36 985 30 979 30 971 l 30 882 b 30 874 36 868 44 868{\p0}
+Dialogue: 1,0:00:17.09,0:00:21.71,Cap,,0,0,0,,If you don't define color strictly,\Nyour whole pipeline suffers,
+Dialogue: 0,0:00:21.71,0:00:23.56,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 144 920 l 576 920 b 584 920 590 926 590 934 l 590 971 b 590 979 584 985 576 985 l 144 985 b 136 985 130 979 130 971 l 130 934 b 130 926 136 920 144 920{\p0}
+Dialogue: 1,0:00:21.71,0:00:23.56,Cap,,0,0,0,,quietly, at every step.

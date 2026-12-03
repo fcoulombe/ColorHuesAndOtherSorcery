@@ -1,0 +1,31 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.55,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 221 910 l 499 910 b 506 910 513 916 513 924 l 513 961 b 513 969 506 975 499 975 l 221 975 b 214 975 207 969 207 961 l 207 924 b 207 916 214 910 221 910{\p0}
+Dialogue: 1,0:00:00.00,0:00:01.55,Cap,,0,0,0,,What is HDR?
+Dialogue: 0,0:00:01.55,0:00:05.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 858 l 678 858 b 686 858 692 864 692 872 l 692 961 b 692 969 686 975 678 975 l 42 975 b 34 975 28 969 28 961 l 28 872 b 28 864 34 858 42 858{\p0}
+Dialogue: 1,0:00:01.55,0:00:05.70,Cap,,0,0,0,,High dynamic range video is not\None trick.
+Dialogue: 0,0:00:05.70,0:00:07.77,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 207 910 l 513 910 b 521 910 527 916 527 924 l 527 961 b 527 969 521 975 513 975 l 207 975 b 199 975 193 969 193 961 l 193 924 b 193 916 199 910 207 910{\p0}
+Dialogue: 1,0:00:05.70,0:00:07.77,Cap,,0,0,0,,It is a package.
+Dialogue: 0,0:00:07.77,0:00:10.88,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 66 858 l 654 858 b 662 858 668 864 668 872 l 668 961 b 668 969 662 975 654 975 l 66 975 b 58 975 52 969 52 961 l 52 872 b 52 864 58 858 66 858{\p0}
+Dialogue: 1,0:00:07.77,0:00:10.88,Cap,,0,0,0,,New transfer functions, PQ or\NHLG,
+Dialogue: 0,0:00:10.88,0:00:13.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 66 910 l 654 910 b 662 910 668 916 668 924 l 668 961 b 668 969 662 975 654 975 l 66 975 b 58 975 52 969 52 961 l 52 924 b 52 916 58 910 66 910{\p0}
+Dialogue: 1,0:00:10.88,0:00:13.48,Cap,,0,0,0,,replace the old gamma curve.
+Dialogue: 0,0:00:13.48,0:00:18.66,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 50 858 l 670 858 b 677 858 684 864 684 872 l 684 961 b 684 969 677 975 670 975 l 50 975 b 43 975 36 969 36 961 l 36 872 b 36 864 43 858 50 858{\p0}
+Dialogue: 1,0:00:13.48,0:00:18.66,Cap,,0,0,0,,The color gamut widens, all the\Nway up to Rec.2020.
+Dialogue: 0,0:00:18.66,0:00:23.84,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 858 l 684 858 b 692 858 698 864 698 872 l 698 961 b 698 969 692 975 684 975 l 36 975 b 28 975 22 969 22 961 l 22 872 b 22 864 28 858 36 858{\p0}
+Dialogue: 1,0:00:18.66,0:00:23.84,Cap,,0,0,0,,And the bit depth grows to ten or\Ntwelve bits,
+Dialogue: 0,0:00:23.84,0:00:29.03,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 41 858 l 679 858 b 687 858 693 864 693 872 l 693 961 b 693 969 687 975 679 975 l 41 975 b 33 975 27 969 27 961 l 27 872 b 27 864 33 858 41 858{\p0}
+Dialogue: 1,0:00:23.84,0:00:29.03,Cap,,0,0,0,,so the bigger range does not fall\Napart into bands.
+Dialogue: 0,0:00:29.03,0:00:32.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 83 858 l 637 858 b 645 858 651 864 651 872 l 651 961 b 651 969 645 975 637 975 l 83 975 b 75 975 69 969 69 961 l 69 872 b 69 864 75 858 83 858{\p0}
+Dialogue: 1,0:00:29.03,0:00:32.65,Cap,,0,0,0,,That whole package is what\NRec.2100 standardizes,
+Dialogue: 0,0:00:32.65,0:00:36.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 858 l 674 858 b 681 858 688 864 688 872 l 688 961 b 688 969 681 975 674 975 l 46 975 b 39 975 32 969 32 961 l 32 872 b 32 864 39 858 46 858{\p0}
+Dialogue: 1,0:00:32.65,0:00:36.28,Cap,,0,0,0,,and Episode Thirteen takes that\Nstandard apart.

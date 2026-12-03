@@ -1,0 +1,243 @@
+1
+00:00:00,000 --> 00:00:02,309
+sRGB. C'est plutôt simple, non ?
+
+2
+00:00:02,309 --> 00:00:05,774
+C'est la question qui m'a mis dans ce pétrin.
+
+3
+00:00:05,774 --> 00:00:11,162
+Je l'ai posée au chef du lookdev du studio d'effets visuels où je travaillais.
+
+4
+00:00:11,162 --> 00:00:13,472
+Il m'a juste regardé, l'air sonné.
+
+5
+00:00:13,472 --> 00:00:18,091
+On voyait qu'il avait accumulé trop de cicatrices de guerre des couleurs.
+
+6
+00:00:18,091 --> 00:00:20,400
+Et ça a piqué ma curiosité.
+
+7
+00:00:20,400 --> 00:00:23,171
+Alors, c'est quoi, les couleurs, au juste ?
+
+8
+00:00:23,171 --> 00:00:27,327
+Quand on y pense, une couleur n'existe pas vraiment sans observateur —
+
+9
+00:00:27,327 --> 00:00:30,444
+la lumière rebondit sur le monde, atteint votre œil,
+
+10
+00:00:30,444 --> 00:00:33,561
+et votre système visuel l'interprète comme une image colorée.
+
+11
+00:00:33,561 --> 00:00:38,063
+Le rouge n'existe pas vraiment, sauf comme mot pour désigner une certaine teinte.
+
+12
+00:00:38,063 --> 00:00:43,951
+Et vous vous êtes sans doute demandé : votre vert est-il le même que le mien ?
+
+13
+00:00:43,951 --> 00:00:47,761
+On peut facilement s'entendre pour dire que quelque chose est rouge.
+
+14
+00:00:47,761 --> 00:00:50,878
+Mais essayez de communiquer une nuance précise de rouge.
+
+15
+00:00:50,878 --> 00:00:53,649
+Foncé, clair, vibrant — ce n'est pas précis.
+
+16
+00:00:53,649 --> 00:00:56,420
+Essayez de l'expliquer au gars de la quincaillerie.
+
+17
+00:00:56,420 --> 00:00:59,537
+Une photo ne fera pas l'affaire non plus —
+
+18
+00:00:59,537 --> 00:01:03,000
+personne ne sait sous quelle lumière elle a été prise.
+
+19
+00:01:03,000 --> 00:01:06,331
+Cinq ans plus tard, j'essaie encore de comprendre sRGB,
+
+20
+00:01:06,331 --> 00:01:10,403
+et tout ce qui gravite autour de la science des couleurs.
+
+21
+00:01:10,403 --> 00:01:13,364
+Parce que les couleurs sont fondamentales en infographie.
+
+22
+00:01:13,364 --> 00:01:16,695
+Vous décodez la couleur de chaque image qui entre,
+
+23
+00:01:16,695 --> 00:01:19,657
+et vous la réencodez en direction de l'écran.
+
+24
+00:01:19,657 --> 00:01:24,468
+Si vous vous trompez, vous obtenez du bruit, de l'imprécision, de l'écrêtage :
+
+25
+00:01:24,468 --> 00:01:28,540
+une mauvaise qualité visuelle qu'aucun algorithme en aval ne peut réparer.
+
+26
+00:01:28,540 --> 00:01:30,761
+Vous corrigez un problème de couleur,
+
+27
+00:01:30,761 --> 00:01:33,722
+et vous en cassez trois autres cas d'utilisation.
+
+28
+00:01:33,722 --> 00:01:36,313
+C'est ça, l'enfer des couleurs, mon ami.
+
+29
+00:01:36,313 --> 00:01:37,697
+Et voici le paradoxe.
+
+30
+00:01:37,697 --> 00:01:40,466
+La plupart des gens pensent comprendre les couleurs.
+
+31
+00:01:40,466 --> 00:01:42,889
+Au fond, ce n'est pas le cas.
+
+32
+00:01:42,889 --> 00:01:46,696
+Alors tout le sujet est négligé, repoussé, bricolé et rafistolé —
+
+33
+00:01:46,696 --> 00:01:50,157
+jusqu'à la toute fin, quand quelqu'un trouve le cas limite
+
+34
+00:01:50,157 --> 00:01:52,925
+qui transforme les mauvaises couleurs en problème bloquant.
+
+35
+00:01:52,925 --> 00:01:55,002
+Et là, vous ramez à contre-courant,
+
+36
+00:01:55,002 --> 00:01:59,847
+en appliquant des correctifs qui changent les couleurs non pas sur un seul produit,
+
+37
+00:01:59,847 --> 00:02:02,270
+mais sur toute une gamme de produits.
+
+38
+00:02:02,270 --> 00:02:04,082
+Pourquoi est-ce si fragile ?
+
+39
+00:02:04,082 --> 00:02:07,343
+Parce que la couleur n'est pas une seule chose.
+
+40
+00:02:07,343 --> 00:02:09,880
+Les caméras et les capteurs l'interprètent différemment.
+
+41
+00:02:09,880 --> 00:02:12,417
+Les formats de fichiers la stockent différemment.
+
+42
+00:02:12,417 --> 00:02:17,128
+Les API, les bibliothèques et le matériel la lisent chacun à leur façon.
+
+43
+00:02:17,128 --> 00:02:19,303
+Et les normes ne cessent d'évoluer.
+
+44
+00:02:19,303 --> 00:02:22,202
+Si vous ne définissez pas la couleur rigoureusement,
+
+45
+00:02:22,202 --> 00:02:25,826
+tout votre pipeline en souffre — silencieusement, à chaque étape.
+
+46
+00:02:25,826 --> 00:02:30,067
+Et à l'arrivée se trouve la partie la plus étrange du pipeline :
+
+47
+00:02:30,067 --> 00:02:31,046
+votre système visuel.
+
+48
+00:02:31,046 --> 00:02:35,287
+Tout le monde en a un, et celui de chacun est légèrement différent.
+
+49
+00:02:35,287 --> 00:02:39,529
+Vous vous souvenez de la robe sur laquelle personne n'arrivait à s'entendre —
+
+50
+00:02:39,529 --> 00:02:42,139
+bleue et noire, ou blanche et dorée ?
+
+51
+00:02:42,139 --> 00:02:43,117
+La même image.
+
+52
+00:02:43,117 --> 00:02:44,096
+Des couleurs différentes.
+
+53
+00:02:44,096 --> 00:02:46,706
+Parce que votre cerveau est incroyablement flexible :
+
+54
+00:02:46,706 --> 00:02:49,316
+il complète involontairement l'information, en devinant la lumière,
+
+55
+00:02:49,316 --> 00:02:51,600
+avant même que vous voyiez le résultat.
+
+56
+00:02:51,600 --> 00:02:54,626
+Donc : les mêmes nombres, des couleurs différentes.
+
+57
+00:02:54,626 --> 00:02:56,896
+La même image, des cerveaux différents.
+
+58
+00:02:56,896 --> 00:03:01,435
+Si vous voulez apprendre à vous sortir de l'enfer des couleurs —
+
+59
+00:03:01,435 --> 00:03:03,326
+comment la couleur fonctionne vraiment,
+
+60
+00:03:03,326 --> 00:03:07,865
+de la lumière aux nombres jusqu'à votre écran — c'est pour vous.
+
+61
+00:03:07,865 --> 00:03:09,000
+Démêlons tout ça.

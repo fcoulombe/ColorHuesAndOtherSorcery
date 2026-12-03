@@ -1,0 +1,275 @@
+1
+00:00:00,000 --> 00:00:05,135
+O alcance dinâmico é uma razão: o maior valor que um sistema consegue tratar,
+
+2
+00:00:05,135 --> 00:00:06,236
+dividido pelo menor.
+
+3
+00:00:06,236 --> 00:00:08,803
+Para a luz, costumamos contá-lo em stops.
+
+4
+00:00:08,803 --> 00:00:11,371
+Um stop é uma duplicação da luz.
+
+5
+00:00:11,371 --> 00:00:13,205
+Dois stops, quatro vezes mais.
+
+6
+00:00:13,205 --> 00:00:15,773
+Dez stops, cerca de mil vezes mais.
+
+7
+00:00:15,773 --> 00:00:20,541
+Uma cena real ao pôr do sol pode conter catorze stops ou mais,
+
+8
+00:00:20,541 --> 00:00:22,742
+da sombra profunda ao céu brilhante.
+
+9
+00:00:22,742 --> 00:00:26,410
+Essa distância, entre o mais brilhante e o mais escuro,
+
+10
+00:00:26,410 --> 00:00:30,078
+é o intervalo onde tudo o resto tem de caber.
+
+11
+00:00:30,078 --> 00:00:31,556
+Aqui está o problema.
+
+12
+00:00:31,556 --> 00:00:35,989
+As câmaras podem capturar tudo isso, e os ficheiros podem guardá-lo —
+
+13
+00:00:35,989 --> 00:00:39,315
+mas um ecrã SDR não pode mostrar tudo isso.
+
+14
+00:00:39,315 --> 00:00:43,748
+Um bom ecrã SDR chega, no máximo, a oito ou nove stops.
+
+15
+00:00:43,748 --> 00:00:45,226
+A cena tem catorze.
+
+16
+00:00:45,226 --> 00:00:51,138
+Então, em algum ponto entre o mundo e o ecrã, o intervalo tem de encolher.
+
+17
+00:00:51,138 --> 00:00:53,724
+Esse encolhimento chama-se compressão de alcance dinâmico.
+
+18
+00:00:53,724 --> 00:00:59,266
+Mal feita, as sombras esmagam para o preto e os realces estouram para o branco.
+
+19
+00:00:59,266 --> 00:01:01,852
+Bem feita, tudo sobrevive, apenas mais próximo.
+
+20
+00:01:01,852 --> 00:01:05,185
+A ferramenta mais antiga para essa compressão é o gama.
+
+21
+00:01:05,185 --> 00:01:10,185
+O gama é uma lei de potência: V saída igual a A vezes V entrada,
+
+22
+00:01:10,185 --> 00:01:11,519
+elevado à potência gama.
+
+23
+00:01:11,519 --> 00:01:16,852
+Com A igual a um, a entrada e a saída vivem ambas entre zero e um.
+
+24
+00:01:16,852 --> 00:01:21,185
+Aumente a potência e os tons médios e as sombras sobem ou descem,
+
+25
+00:01:21,185 --> 00:01:24,519
+enquanto o preto continua preto e o branco continua branco.
+
+26
+00:01:24,519 --> 00:01:27,519
+O gama não é um defeito dos ecrãs antigos.
+
+27
+00:01:27,519 --> 00:01:29,852
+É uma curvatura deliberada, aplicada de propósito.
+
+28
+00:01:29,852 --> 00:01:32,159
+Porque curvar o sinal, afinal?
+
+29
+00:01:32,159 --> 00:01:34,850
+Porque os nossos olhos fazem algo parecido.
+
+30
+00:01:34,850 --> 00:01:39,080
+A perceção humana do brilho segue aproximadamente uma função de potência.
+
+31
+00:01:39,080 --> 00:01:44,463
+Somos muito mais sensíveis a pequenas diferenças no escuro do que no claro.
+
+32
+00:01:44,463 --> 00:01:47,154
+Na sombra, um passo minúsculo é óbvio.
+
+33
+00:01:47,154 --> 00:01:50,230
+Em luz brilhante, o mesmo passo é invisível.
+
+34
+00:01:50,230 --> 00:01:55,228
+Então a codificação gama gasta os bits limitados onde os nossos olhos reparam,
+
+35
+00:01:55,228 --> 00:01:57,151
+e poupa-os onde não reparam.
+
+36
+00:01:57,151 --> 00:02:00,996
+Sem ela, os realces acumulam bits que ninguém consegue ver,
+
+37
+00:02:00,996 --> 00:02:03,687
+e as sombras desfazem-se em bandas visíveis.
+
+38
+00:02:03,687 --> 00:02:04,756
+No episódio anterior,
+
+39
+00:02:04,756 --> 00:02:09,391
+conhecemos as funções de transferência que transformam luz em números e de volta.
+
+40
+00:02:09,391 --> 00:02:12,955
+O gama é a função de transferência do mundo SDR.
+
+41
+00:02:12,955 --> 00:02:15,451
+O padrão de exibição de referência, BT.1886,
+
+42
+00:02:15,451 --> 00:02:19,372
+define o lado do ecrã como uma lei de potência pura,
+
+43
+00:02:19,372 --> 00:02:21,867
+com um gama de dois vírgula quatro.
+
+44
+00:02:21,867 --> 00:02:23,649
+Esse número não é um acidente:
+
+45
+00:02:23,649 --> 00:02:28,996
+ele aproxima a resposta dos antigos tubos CRT em torno dos quais cada ecrã inicial
+
+46
+00:02:28,996 --> 00:02:29,709
+foi construído.
+
+47
+00:02:29,709 --> 00:02:33,987
+Cada ecrã SDR é calibrado em relação a ele.
+
+48
+00:02:33,987 --> 00:02:37,076
+O mapeamento tonal é a compressão moderna, mais inteligente.
+
+49
+00:02:37,076 --> 00:02:39,822
+Em vez de uma curva fixa para tudo,
+
+50
+00:02:39,822 --> 00:02:44,971
+ele mapeia uma cena de alto alcance dinâmico para o intervalo limitado de um ecrã,
+
+51
+00:02:44,971 --> 00:02:46,001
+cena por cena.
+
+52
+00:02:46,001 --> 00:02:49,090
+O objetivo não é apenas fazer caber os números.
+
+53
+00:02:49,090 --> 00:02:53,896
+É preservar o detalhe e a aparência da cor do original: textura nas nuvens,
+
+54
+00:02:53,896 --> 00:02:54,925
+rostos na sombra.
+
+55
+00:02:54,925 --> 00:02:59,388
+E ele protege a margem dos realces, a parte mais brilhante da cena,
+
+56
+00:02:59,388 --> 00:03:02,820
+ao suavizá-la em vez de a cortar plana para o branco.
+
+57
+00:03:02,820 --> 00:03:07,481
+Essa suavização delicada tem um nome, e a sua gémea de baixo também.
+
+58
+00:03:07,481 --> 00:03:10,708
+As curvas fílmicas tomam a sua anatomia do filme.
+
+59
+00:03:10,708 --> 00:03:17,161
+A extremidade alta da curva é o ombro: em vez de correr reta até ao teto e cortar,
+
+60
+00:03:17,161 --> 00:03:20,387
+ela dobra-se e comprime os realces mais brilhantes.
+
+61
+00:03:20,387 --> 00:03:23,973
+A extremidade baixa é o pé: ele achata-se gradualmente
+
+62
+00:03:23,973 --> 00:03:29,350
+e comprime as sombras mais profundas em vez de as deixar cair de um penhasco.
+
+63
+00:03:29,350 --> 00:03:34,011
+O meio permanece reto, então os tons médios mantêm o seu contraste normal.
+
+64
+00:03:34,011 --> 00:03:36,879
+E é assim que se alcançam mais stops.
+
+65
+00:03:36,879 --> 00:03:41,181
+Os stops além do intervalo do ecrã não são deitados fora —
+
+66
+00:03:41,181 --> 00:03:44,408
+são comprimidos para dentro do pé e do ombro,
+
+67
+00:03:44,408 --> 00:03:46,917
+vários stops de realce dobrados na suavização.
+
+68
+00:03:46,917 --> 00:03:50,861
+Eles carregam menos separação do que os tons médios, mas sobrevivem.
+
+69
+00:03:50,861 --> 00:03:52,654
+O suave vence o perdido.

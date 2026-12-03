@@ -1,0 +1,262 @@
+#!/usr/bin/env python3
+"""Rebuild Episode 12 — Screens Technology from the assets in this folder.
+
+Outputs (out/):
+  ep12-screens-episode-landscape.mp4 / -with-intro.mp4 / -with-intro-outro.mp4
+  ep12-screens-episode-portrait-native.mp4 / -with-intro.mp4 / -with-intro-outro.mp4
+
+Method (Episodes 5/6 pattern): per beat, loop the beat's clip to the
+narration length (narration slowed atempo 0.92, clip audio replaced,
+everything stereo 48 kHz). Each beat opens with a programmatic topic-header
+overlay (~2.9 s, inside the beat's duration; headers are the Doc's
+subheads). Portrait (owner correction, Nov 25, 2026): NO persistent panel —
+the beat's portrait-native visual (clips/portrait/) fills the 720x1280
+frame, header overlaid at the start, burned-in captions timed by word
+share from panels.py.
+"""
+import json
+import os
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import panels  # noqa: E402
+
+OUT = os.path.join(HERE, "out")
+SEG = os.path.join(OUT, "seg")
+PSEG = os.path.join(OUT, "pseg")
+for d in (OUT, SEG, PSEG):
+    os.makedirs(d, exist_ok=True)
+SHARED = os.path.abspath(os.path.join(HERE, "..", "..", "episode"))
+ATEMPO = 0.92
+NBEATS = 6
+SLUG = "ep12-screens"
+
+
+def run(cmd):
+    subprocess.run(cmd, check=True, capture_output=True)
+
+
+def dur(path):
+    out = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+         "-of", "json", path], capture_output=True, text=True)
+    return float(json.loads(out.stdout)["format"]["duration"])
+
+
+# ---------- topic headers (programmatic, both orientations) ----------
+from PIL import Image as _Image, ImageDraw as _ImageDraw, ImageFont as _ImageFont  # noqa: E402
+
+HEADERS = ["Screens Technology", "LCD", "Mini LED", "QLED", "OLED",
+           "MicroLED"]
+HDR_DIR = os.path.join(HERE, "headers")
+os.makedirs(HDR_DIR, exist_ok=True)
+_FB = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+
+
+def make_header(W, H, text, out):
+    im = _Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    dr = _ImageDraw.Draw(im)
+    fs = 40 if W > H else 34
+    f = _ImageFont.truetype(_FB, fs)
+    tw = dr.textlength(text, font=f)
+    bw = min(tw + 110, W - 70)
+    bh = 104 if W > H else 100
+    x0 = (W - bw) / 2
+    y0 = 26 if W > H else 64
+    dr.rounded_rectangle([x0, y0, x0 + bw, y0 + bh], 16, fill=(10, 10, 14, 195))
+    dr.text(((W - tw) / 2, y0 + 16), text, font=f, fill=(245, 245, 245, 255))
+    dr.rectangle([W / 2 - 46, y0 + bh - 22, W / 2 + 46, y0 + bh - 17],
+                 fill=(255, 128, 0, 255))
+    im.save(out)
+
+
+for i, htxt in enumerate(HEADERS, 1):
+    make_header(1280, 720, htxt, os.path.join(HDR_DIR, f"header-landscape-beat{i}.png"))
+    make_header(720, 1280, htxt, os.path.join(HDR_DIR, f"header-portrait-beat{i}.png"))
+print("headers done")
+
+SEG_HDR_FILTER = ("[2:v]format=rgba,fade=t=in:st=0:d=0.3:alpha=1,"
+                  "fade=t=out:st=2.6:d=0.3:alpha=1[hdr];[0:v][hdr]overlay=0:0[v]")
+
+seg_durs = {}
+for beat in range(1, NBEATS + 1):
+    clip = os.path.join(HERE, "clips", f"beat{beat}.mp4")
+    audio = os.path.join(HERE, "audio", f"beat{beat}.mp3")
+    hdr = os.path.join(HDR_DIR, f"header-landscape-beat{beat}.png")
+    d = dur(audio) / ATEMPO
+    seg_durs[beat] = d
+    if beat == 6:
+        run(["ffmpeg", "-y", "-stream_loop", "-1", "-i", clip, "-i", audio,
+             "-loop", "1", "-framerate", "30", "-i", hdr,
+             "-filter_complex", f"[1:a]atempo={ATEMPO}[a];" + SEG_HDR_FILTER,
+             "-map", "[v]", "-map", "[a]", "-t", f"{d:.3f}",
+             "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", "30",
+             "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2",
+             os.path.join(SEG, f"seg{beat}.mp4")])
+    panels.write_ass(beat - 1, d)
+print("landscape segments done")
+
+with open(os.path.join(OUT, "concat.txt"), "w") as f:
+    for beat in range(1, NBEATS + 1):
+        f.write(f"file '{SEG}/seg{beat}.mp4'\n")
+land = os.path.join(OUT, f"{SLUG}-episode-landscape.mp4")
+run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i",
+     os.path.join(OUT, "concat.txt"), "-c", "copy", land])
+print("landscape done", dur(land))
+
+# Portrait: portrait-native clip fills the frame; header + captions on top.
+for beat in ():
+    pclip = os.path.join(HERE, "clips", "portrait", f"beat{beat}.mp4")
+    ass = os.path.join(HERE, "panels", f"beat{beat}.ass").replace(":", "\\:")
+    hdr = os.path.join(HDR_DIR, f"header-portrait-beat{beat}.png")
+    run(["ffmpeg", "-y", "-stream_loop", "-1", "-i", pclip,
+         "-i", os.path.join(SEG, f"seg{beat}.mp4"),
+         "-loop", "1", "-framerate", "30", "-i", hdr,
+         "-filter_complex",
+         "[2:v]format=rgba,fade=t=in:st=0:d=0.3:alpha=1,"
+         "fade=t=out:st=2.6:d=0.3:alpha=1[hdr];"
+         f"[0:v][hdr]overlay=0:0[v1];[v1]subtitles='{ass}'[v]",
+         "-map", "[v]", "-map", "1:a", "-t", f"{seg_durs[beat]:.3f}",
+         "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", "30",
+         "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2",
+         os.path.join(PSEG, f"pseg{beat}.mp4")])
+print("portrait segments done")
+
+with open(os.path.join(OUT, "pconcat.txt"), "w") as f:
+    for beat in range(1, NBEATS + 1):
+        f.write(f"file '{PSEG}/pseg{beat}.mp4'\n")
+port = os.path.join(OUT, f"{SLUG}-episode-portrait-native.mp4")
+run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i",
+     os.path.join(OUT, "pconcat.txt"), "-c", "copy", port])
+print("portrait done", dur(port))
+
+
+# ---------- episode title card (2.5s, silent, stereo 48k) ----------
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance  # noqa: E402
+EP_LABEL = "EPISODE 12"
+EP_TITLE = "Screens Technology"
+COVER = os.path.join(HERE, "..", "..", "cover-page-image.png")
+FB_T = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+FR_T = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+
+
+def _fit(draw, text, size, maxw):
+    while size > 30:
+        f = ImageFont.truetype(FB_T, size)
+        if draw.textlength(text, font=f) <= maxw:
+            return f
+        size -= 4
+    return ImageFont.truetype(FB_T, size)
+
+
+def _title_base(W, H):
+    cov = Image.open(COVER).convert("RGB")
+    sc = max(W / cov.width, H / cov.height)
+    cov = cov.resize((round(cov.width * sc), round(cov.height * sc)))
+    x = (cov.width - W) // 2
+    y = (cov.height - H) // 2
+    cov = cov.crop((x, y, x + W, y + H)).filter(ImageFilter.GaussianBlur(7))
+    cov = ImageEnhance.Brightness(cov).enhance(0.38)
+    return cov
+
+
+def _title_frame(W, H, k, n):
+    im = _title_base(W, H)
+    dr = ImageDraw.Draw(im)
+    cx = W // 2
+    f_series = ImageFont.truetype(FB_T, 25 if W > 800 else 19)
+    f_ep = ImageFont.truetype(FR_T, 23 if W > 800 else 18)
+    series = "CHAOS"
+    tw = dr.textlength(series, font=f_series)
+    dr.text((cx - tw / 2, H * 0.36), series, font=f_series, fill=(255, 128, 0))
+    tw = dr.textlength(EP_LABEL, font=f_ep)
+    dr.text((cx - tw / 2, H * 0.36 + 60), EP_LABEL, font=f_ep, fill=(190, 190, 200))
+    maxw = W - 110
+    words = EP_TITLE.split()
+    lines, cur = [], ""
+    f_title = _fit(dr, EP_TITLE, 84 if W > 800 else 58, maxw)
+    if dr.textlength(EP_TITLE, font=f_title) > maxw:
+        for w_ in words:
+            t = (cur + " " + w_).strip()
+            if dr.textlength(t, font=f_title) <= maxw:
+                cur = t
+            else:
+                lines.append(cur)
+                cur = w_
+        lines.append(cur)
+    else:
+        lines = [EP_TITLE]
+    y = H * 0.36 + 116
+    for ln in lines:
+        tw = dr.textlength(ln, font=f_title)
+        dr.text((cx - tw / 2, y), ln, font=f_title, fill=(245, 245, 245))
+        y += f_title.size + 12
+    dr.rectangle([cx - 60, y + 8, cx + 60, y + 12], fill=(255, 128, 0))
+    fade = min(1.0, k / 15, (n - 1 - k) / 15)
+    return ImageEnhance.Brightness(im).enhance(max(0.0, fade))
+
+
+def make_title(W, H, out):
+    n = 75
+    fd = os.path.join(HERE, "title_frames_" + ("landscape" if W > H else "portrait"))
+    os.makedirs(fd, exist_ok=True)
+    for k in range(n):
+        _title_frame(W, H, k, n).save(os.path.join(fd, f"{k:03d}.png"))
+    run(["ffmpeg", "-y", "-v", "error", "-framerate", "30", "-i",
+         os.path.join(fd, "%03d.png"),
+         "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", "2.5",
+         "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", "30",
+         "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2", "-shortest", out])
+    print("title done", out, f"{dur(out):.2f}s")
+
+
+print("title cards reused")
+print("title cards reused")
+
+
+def ensure48(p):
+    p48 = p.replace(".mp4", "-48k.mp4")
+    if not os.path.exists(p48):
+        run(["ffmpeg", "-y", "-i", p, "-c:v", "copy", "-c:a", "aac",
+             "-b:a", "160k", "-ar", "48000", p48])
+    return p48
+
+
+def with_sting(src, sting, dst, tag):
+    sting48 = ensure48(sting)
+    title = os.path.join(HERE, "title-portrait.mp4" if "portrait" in sting
+                         else "title-landscape.mp4")
+    lst = os.path.join(OUT, f"wi-{tag}.txt")
+    with open(lst, "w") as f:
+        f.write(f"file '{sting48}'\nfile '{title}'\nfile '{src}'\n")
+    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lst,
+         "-c", "copy", dst])
+    print("with-intro done", dst, dur(dst))
+
+
+def with_sting_outro(src, sting, outro, dst, tag):
+    sting48 = ensure48(sting)
+    outro48 = ensure48(outro)
+    title = os.path.join(HERE, "title-portrait.mp4" if "portrait" in sting
+                         else "title-landscape.mp4")
+    lst = os.path.join(OUT, f"wio-{tag}.txt")
+    with open(lst, "w") as f:
+        f.write(f"file '{sting48}'\nfile '{title}'\nfile '{src}'\nfile '{outro48}'\n")
+    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lst,
+         "-c", "copy", dst])
+    print("with-intro-outro done", dst, dur(dst))
+
+
+with_sting(land, os.path.join(SHARED, "series-intro-sting.mp4"),
+           os.path.join(OUT, f"{SLUG}-episode-landscape-with-intro.mp4"), "l")
+with_sting(port, os.path.join(SHARED, "series-intro-sting-portrait.mp4"),
+           os.path.join(OUT, f"{SLUG}-episode-portrait-native-with-intro.mp4"), "p")
+with_sting_outro(land, os.path.join(SHARED, "series-intro-sting.mp4"),
+                 os.path.join(SHARED, "series-outro-sting.mp4"),
+                 os.path.join(OUT, f"{SLUG}-episode-landscape-with-intro-outro.mp4"), "l")
+with_sting_outro(port, os.path.join(SHARED, "series-intro-sting-portrait.mp4"),
+                 os.path.join(SHARED, "series-outro-sting-portrait.mp4"),
+                 os.path.join(OUT, f"{SLUG}-episode-portrait-native-with-intro-outro.mp4"), "p")
+print("ALL DONE")

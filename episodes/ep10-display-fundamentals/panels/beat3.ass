@@ -1,0 +1,31 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 62 858 l 658 858 b 666 858 672 864 672 872 l 672 961 b 672 969 666 975 658 975 l 62 975 b 54 975 48 969 48 961 l 48 872 b 48 864 54 858 62 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:02.59,Cap,,0,0,0,,A projector takes the opposite\Napproach:
+Dialogue: 0,0:00:02.59,0:00:06.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 98 858 l 622 858 b 630 858 636 864 636 872 l 636 961 b 636 969 630 975 622 975 l 98 975 b 90 975 84 969 84 961 l 84 872 b 84 864 90 858 98 858{\p0}
+Dialogue: 1,0:00:02.59,0:00:06.91,Cap,,0,0,0,,it throws light onto a blank\Nscreen across the room.
+Dialogue: 0,0:00:06.91,0:00:11.23,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 697 858 704 864 704 872 l 704 961 b 704 969 697 975 690 975 l 30 975 b 23 975 16 969 16 961 l 16 872 b 16 864 23 858 30 858{\p0}
+Dialogue: 1,0:00:06.91,0:00:11.23,Cap,,0,0,0,,A source, a lamp, LEDs, or lasers,\Nmakes raw light.
+Dialogue: 0,0:00:11.23,0:00:16.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 69 858 l 651 858 b 658 858 665 864 665 872 l 665 961 b 665 969 658 975 651 975 l 69 975 b 62 975 55 969 55 961 l 55 872 b 55 864 62 858 69 858{\p0}
+Dialogue: 1,0:00:11.23,0:00:16.41,Cap,,0,0,0,,The light hits an imaging chip\Nthat gates it pixel by pixel:
+Dialogue: 0,0:00:16.41,0:00:22.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 858 l 683 858 b 690 858 697 864 697 872 l 697 961 b 697 969 690 975 683 975 l 37 975 b 30 975 23 969 23 961 l 23 872 b 23 864 30 858 37 858{\p0}
+Dialogue: 1,0:00:16.41,0:00:22.02,Cap,,0,0,0,,millions of tiny mirrors, each\Ntilting to pass its light or dump it.
+Dialogue: 0,0:00:22.02,0:00:25.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 54 858 l 666 858 b 674 858 680 864 680 872 l 680 961 b 680 969 674 975 666 975 l 54 975 b 46 975 40 969 40 961 l 40 872 b 40 864 46 858 54 858{\p0}
+Dialogue: 1,0:00:22.02,0:00:25.91,Cap,,0,0,0,,A lens throws that shaped light\Nonto the screen.
+Dialogue: 0,0:00:25.91,0:00:28.93,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 55 858 l 665 858 b 672 858 679 864 679 872 l 679 961 b 679 969 672 975 665 975 l 55 975 b 48 975 41 969 41 961 l 41 872 b 41 864 48 858 55 858{\p0}
+Dialogue: 1,0:00:25.91,0:00:28.93,Cap,,0,0,0,,Which chip, and which source,\Nchanges everything:
+Dialogue: 0,0:00:28.93,0:00:32.82,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 858 l 678 858 b 685 858 692 864 692 872 l 692 961 b 692 969 685 975 678 975 l 42 975 b 35 975 28 969 28 961 l 28 872 b 28 864 35 858 42 858{\p0}
+Dialogue: 1,0:00:28.93,0:00:32.82,Cap,,0,0,0,,the contrast, the brightness, the\Ncolour, and the price.
+Dialogue: 0,0:00:32.82,0:00:36.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 910 l 674 910 b 681 910 688 916 688 924 l 688 961 b 688 969 681 975 674 975 l 46 975 b 39 975 32 969 32 961 l 32 924 b 32 916 39 910 46 910{\p0}
+Dialogue: 1,0:00:32.82,0:00:36.28,Cap,,0,0,0,,That is a whole story of its own,
+Dialogue: 0,0:00:36.28,0:00:39.73,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 57 858 l 663 858 b 671 858 677 864 677 872 l 677 961 b 677 969 671 975 663 975 l 57 975 b 49 975 43 969 43 961 l 43 872 b 43 864 49 858 57 858{\p0}
+Dialogue: 1,0:00:36.28,0:00:39.73,Cap,,0,0,0,,so the next episode goes deep\Non projectors.

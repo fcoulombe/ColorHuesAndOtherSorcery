@@ -1,0 +1,231 @@
+1
+00:00:00,000 --> 00:00:03,713
+Un modèle de couleur est une façon mathématique d'écrire une couleur.
+
+2
+00:00:03,713 --> 00:00:06,414
+Au lieu de montrer une couleur du doigt,
+
+3
+00:00:06,414 --> 00:00:11,478
+vous la décrivez avec une courte liste de nombres, appelée un tuple : trois nombres,
+
+4
+00:00:11,478 --> 00:00:12,490
+ou parfois quatre.
+
+5
+00:00:12,490 --> 00:00:14,516
+C'est tout ce qu'est un modèle.
+
+6
+00:00:14,516 --> 00:00:19,242
+Une recette pour transformer une couleur en nombres, et des nombres en une couleur.
+
+7
+00:00:19,242 --> 00:00:21,605
+Et le modèle seul n'est pas absolu.
+
+8
+00:00:21,605 --> 00:00:26,331
+Ces nombres ne désignent pas une couleur réelle exacte tant qu'un espace de couleur
+
+9
+00:00:26,331 --> 00:00:28,357
+ne les associe pas à une.
+
+10
+00:00:28,357 --> 00:00:33,112
+Le modèle derrière chaque écran est RGB : rouge, vert et bleu,
+
+11
+00:00:33,112 --> 00:00:36,283
+les trois couleurs primaires additives de la lumière.
+
+12
+00:00:36,283 --> 00:00:41,435
+Chaque couleur est juste un mélange : combien de rouge, combien de vert,
+
+13
+00:00:41,435 --> 00:00:42,624
+combien de bleu.
+
+14
+00:00:42,624 --> 00:00:44,606
+Tout à zéro, c'est noir.
+
+15
+00:00:44,606 --> 00:00:46,587
+Tout au maximum, c'est blanc.
+
+16
+00:00:46,587 --> 00:00:50,154
+Le rouge est la primaire de grande longueur d'onde,
+
+17
+00:00:50,154 --> 00:00:53,325
+le vert se situe au milieu du spectre,
+
+18
+00:00:53,325 --> 00:00:56,892
+et le bleu est l'extrémité de courte longueur d'onde.
+
+19
+00:00:56,892 --> 00:00:59,270
+Trois nombres, des millions de couleurs.
+
+20
+00:00:59,270 --> 00:01:02,504
+Il existe plein de modèles de couleur différents.
+
+21
+00:01:02,504 --> 00:01:04,930
+HSV : teinte, saturation et valeur.
+
+22
+00:01:04,930 --> 00:01:08,974
+YCbCr sépare la luminosité de la couleur, pour la vidéo.
+
+23
+00:01:08,974 --> 00:01:13,422
+LMS copie vos yeux : un nombre par type de cône.
+
+24
+00:01:13,422 --> 00:01:18,678
+Certains sont additifs : on part du noir, on ajoute de la lumière.
+
+25
+00:01:18,678 --> 00:01:20,296
+RGB en est un.
+
+26
+00:01:20,296 --> 00:01:25,148
+D'autres sont soustractifs : on part du blanc, et chaque couche d'encre,
+
+27
+00:01:25,148 --> 00:01:28,787
+de teinture ou de peinture retire de la lumière.
+
+28
+00:01:28,787 --> 00:01:34,043
+C'est le CMYK : cyan, magenta, jaune et noir, les encres de l'imprimeur.
+
+29
+00:01:34,043 --> 00:01:37,683
+La vraie peinture est plus désordonnée que le modèle,
+
+30
+00:01:37,683 --> 00:01:43,748
+c'est pourquoi la peinture bleue et la peinture jaune donnent du vert, pas du gris.
+
+31
+00:01:43,748 --> 00:01:46,201
+Mais quels nombres sont permis ?
+
+32
+00:01:46,201 --> 00:01:47,427
+Dans un ordinateur,
+
+33
+00:01:47,427 --> 00:01:51,924
+chaque composante est un entier avec un ensemble limité de valeurs.
+
+34
+00:01:51,924 --> 00:01:54,785
+Cette limite, c'est la profondeur de couleur.
+
+35
+00:01:54,785 --> 00:01:59,282
+Un bit par composante donne deux valeurs : zéro ou un.
+
+36
+00:01:59,282 --> 00:02:02,144
+Huit bits donnent deux cent cinquante-six valeurs,
+
+37
+00:02:02,144 --> 00:02:04,597
+de zéro à deux cent cinquante-cinq.
+
+38
+00:02:04,597 --> 00:02:07,867
+Seize bits en donnent plus de soixante-cinq mille.
+
+39
+00:02:07,867 --> 00:02:09,502
+Additionnez les trois composantes,
+
+40
+00:02:09,502 --> 00:02:13,999
+et huit bits chacune donnent la fameuse couleur vingt-quatre bits :
+
+41
+00:02:13,999 --> 00:02:17,270
+environ seize virgule sept millions de couleurs possibles.
+
+42
+00:02:17,270 --> 00:02:20,670
+Limiter les valeurs de cette façon s'appelle la quantification.
+
+43
+00:02:20,670 --> 00:02:26,339
+Le monde réel est continu : un coucher de soleil change en douceur, sans paliers.
+
+44
+00:02:26,339 --> 00:02:29,740
+La quantification force ce changement doux sur un escalier.
+
+45
+00:02:29,740 --> 00:02:33,896
+Chaque couleur intermédiaire est arrondie au palier permis le plus proche.
+
+46
+00:02:33,896 --> 00:02:37,675
+La profondeur de couleur est la taille de cet escalier.
+
+47
+00:02:37,675 --> 00:02:40,320
+Plus de bits, des marches plus fines.
+
+48
+00:02:40,320 --> 00:02:42,965
+Moins de bits, des marches plus grossières.
+
+49
+00:02:42,965 --> 00:02:44,521
+Et ça se voit.
+
+50
+00:02:44,521 --> 00:02:49,965
+À huit bits par canal, un dégradé de ciel compte deux cent cinquante-six marches,
+
+51
+00:02:49,965 --> 00:02:51,521
+et il semble lisse.
+
+52
+00:02:51,521 --> 00:02:57,354
+Descendez à sept bits, puis six, puis cinq, puis quatre — seulement seize marches —
+
+53
+00:02:57,354 --> 00:03:01,242
+et le ciel lisse se brise lentement en bandes visibles.
+
+54
+00:03:01,242 --> 00:03:03,187
+C'est le banding, ou postérisation.
+
+55
+00:03:03,187 --> 00:03:08,242
+Alors retenez ceci : un modèle de couleur écrit la couleur en nombres.
+
+56
+00:03:08,242 --> 00:03:10,964
+La profondeur de couleur quantifie ces nombres.
+
+57
+00:03:10,964 --> 00:03:12,520
+Et c'est cette quantification
+
+58
+00:03:12,520 --> 00:03:16,409
+qui décide à quel point vos couleurs peuvent être lisses.

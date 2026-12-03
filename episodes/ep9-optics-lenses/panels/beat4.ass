@@ -1,0 +1,27 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.62,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 858 l 671 858 b 679 858 685 864 685 872 l 685 961 b 685 969 679 975 671 975 l 49 975 b 41 975 35 969 35 961 l 35 872 b 35 864 41 858 49 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:04.62,Cap,,0,0,0,,Exposure is what actually lands\Non the film or the sensor:
+Dialogue: 0,0:00:04.62,0:00:09.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 44 858 l 676 858 b 684 858 690 864 690 872 l 690 961 b 690 969 684 975 676 975 l 44 975 b 36 975 30 969 30 961 l 30 872 b 30 864 36 858 44 858{\p0}
+Dialogue: 1,0:00:04.62,0:00:09.65,Cap,,0,0,0,,the amount of light per unit area\Nreaching a frame of film,
+Dialogue: 0,0:00:09.65,0:00:13.01,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 62 858 l 658 858 b 666 858 672 864 672 872 l 672 961 b 672 969 666 975 658 975 l 62 975 b 54 975 48 969 48 961 l 48 872 b 48 864 54 858 62 858{\p0}
+Dialogue: 1,0:00:09.65,0:00:13.01,Cap,,0,0,0,,or the surface of an electronic\Nimage sensor.
+Dialogue: 0,0:00:13.01,0:00:16.37,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 57 858 l 663 858 b 671 858 677 864 677 872 l 677 961 b 677 969 671 975 663 975 l 57 975 b 49 975 43 969 43 961 l 43 872 b 43 864 49 858 57 858{\p0}
+Dialogue: 1,0:00:13.01,0:00:16.37,Cap,,0,0,0,,Three things determine it: how\Nlong you expose,
+Dialogue: 0,0:00:16.37,0:00:20.14,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 97 858 l 623 858 b 631 858 637 864 637 872 l 637 961 b 637 969 631 975 623 975 l 97 975 b 89 975 83 969 83 961 l 83 872 b 83 864 89 858 97 858{\p0}
+Dialogue: 1,0:00:16.37,0:00:20.14,Cap,,0,0,0,,the lens f-number, and the\Nluminance of the scene.
+Dialogue: 0,0:00:20.14,0:00:22.66,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 66 910 l 654 910 b 662 910 668 916 668 924 l 668 961 b 668 969 662 975 654 975 l 66 975 b 58 975 52 969 52 961 l 52 924 b 52 916 58 910 66 910{\p0}
+Dialogue: 1,0:00:20.14,0:00:22.66,Cap,,0,0,0,,It is measured in lux seconds,
+Dialogue: 0,0:00:22.66,0:00:26.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 93 858 l 627 858 b 635 858 641 864 641 872 l 641 961 b 641 969 635 975 627 975 l 93 975 b 85 975 79 969 79 961 l 79 872 b 79 864 85 858 93 858{\p0}
+Dialogue: 1,0:00:22.66,0:00:26.02,Cap,,0,0,0,,and can be computed from\Nexposure value, EV,
+Dialogue: 0,0:00:26.02,0:00:28.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 32 858 l 688 858 b 696 858 702 864 702 872 l 702 961 b 702 969 696 975 688 975 l 32 975 b 24 975 18 969 18 961 l 18 872 b 18 864 24 858 32 858{\p0}
+Dialogue: 1,0:00:26.02,0:00:28.96,Cap,,0,0,0,,and scene luminance in a chosen\Nregion.

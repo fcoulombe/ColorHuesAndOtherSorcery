@@ -1,0 +1,57 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 53 858 l 667 858 b 675 858 681 864 681 872 l 681 961 b 681 969 675 975 667 975 l 53 975 b 45 975 39 969 39 961 l 39 872 b 39 864 45 858 53 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:04.83,Cap,,0,0,0,,In the last episode, we took the\NsRGB transfer function apart:
+Dialogue: 0,0:00:04.83,0:00:09.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 51 858 l 669 858 b 677 858 683 864 683 872 l 683 961 b 683 969 677 975 669 975 l 51 975 b 43 975 37 969 37 961 l 37 872 b 37 864 43 858 51 858{\p0}
+Dialogue: 1,0:00:04.83,0:00:09.11,Cap,,0,0,0,,the power curve, the linear toe,\Nthe exact constants.
+Dialogue: 0,0:00:09.11,0:00:11.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 48 910 l 672 910 b 679 910 686 916 686 924 l 686 961 b 686 969 679 975 672 975 l 48 975 b 41 975 34 969 34 961 l 34 924 b 34 916 41 910 48 910{\p0}
+Dialogue: 1,0:00:09.11,0:00:11.65,Cap,,0,0,0,,So when do you actually use it?
+Dialogue: 0,0:00:11.65,0:00:13.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 189 910 l 531 910 b 539 910 545 916 545 924 l 545 961 b 545 969 539 975 531 975 l 189 975 b 181 975 175 969 175 961 l 175 924 b 175 916 181 910 189 910{\p0}
+Dialogue: 1,0:00:11.65,0:00:13.17,Cap,,0,0,0,,The rule is short.
+Dialogue: 0,0:00:13.17,0:00:15.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 86 858 l 634 858 b 641 858 648 864 648 872 l 648 961 b 648 969 641 975 634 975 l 86 975 b 79 975 72 969 72 961 l 72 872 b 72 864 79 858 86 858{\p0}
+Dialogue: 1,0:00:13.17,0:00:15.67,Cap,,0,0,0,,When you want to render in\Nlinear space,
+Dialogue: 0,0:00:15.67,0:00:18.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 69 858 l 651 858 b 659 858 665 864 665 872 l 665 961 b 665 969 659 975 651 975 l 69 975 b 61 975 55 969 55 961 l 55 872 b 55 864 61 858 69 858{\p0}
+Dialogue: 1,0:00:15.67,0:00:18.50,Cap,,0,0,0,,you use sRGB textures on the\Nway in
+Dialogue: 0,0:00:18.50,0:00:22.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 858 l 677 858 b 684 858 691 864 691 872 l 691 961 b 691 969 684 975 677 975 l 43 975 b 36 975 29 969 29 961 l 29 872 b 29 864 36 858 43 858{\p0}
+Dialogue: 1,0:00:18.50,0:00:22.35,Cap,,0,0,0,,and an sRGB framebuffer on the\Nway out —
+Dialogue: 0,0:00:22.35,0:00:24.63,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 92 910 l 628 910 b 636 910 642 916 642 924 l 642 961 b 642 969 636 975 628 975 l 92 975 b 84 975 78 969 78 961 l 78 924 b 78 916 84 910 92 910{\p0}
+Dialogue: 1,0:00:22.35,0:00:24.63,Cap,,0,0,0,,and you usually need both:
+Dialogue: 0,0:00:24.63,0:00:27.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 60 858 l 660 858 b 668 858 674 864 674 872 l 674 961 b 674 969 668 975 660 975 l 60 975 b 52 975 46 969 46 961 l 46 872 b 46 864 52 858 60 858{\p0}
+Dialogue: 1,0:00:24.63,0:00:27.24,Cap,,0,0,0,,the texture view decodes your\Ncolors to linear
+Dialogue: 0,0:00:27.24,0:00:28.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 152 910 l 568 910 b 576 910 582 916 582 924 l 582 961 b 582 969 576 975 568 975 l 152 975 b 144 975 138 969 138 961 l 138 924 b 138 916 144 910 152 910{\p0}
+Dialogue: 1,0:00:27.24,0:00:28.89,Cap,,0,0,0,,as they are sampled,
+Dialogue: 0,0:00:28.89,0:00:33.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 28 858 l 692 858 b 699 858 706 864 706 872 l 706 961 b 706 969 699 975 692 975 l 28 975 b 21 975 14 969 14 961 l 14 872 b 14 864 21 858 28 858{\p0}
+Dialogue: 1,0:00:28.89,0:00:33.11,Cap,,0,0,0,,the framebuffer view encodes\Nthe finished image as it is written,
+Dialogue: 0,0:00:33.11,0:00:36.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 858 l 682 858 b 690 858 696 864 696 872 l 696 961 b 696 969 690 975 682 975 l 38 975 b 30 975 24 969 24 961 l 24 872 b 24 864 30 858 38 858{\p0}
+Dialogue: 1,0:00:33.11,0:00:36.35,Cap,,0,0,0,,and everything in between stays\Nlinear.
+Dialogue: 0,0:00:36.35,0:00:40.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 50 858 l 670 858 b 678 858 684 864 684 872 l 684 961 b 684 969 678 975 670 975 l 50 975 b 42 975 36 969 36 961 l 36 872 b 36 864 42 858 50 858{\p0}
+Dialogue: 1,0:00:36.35,0:00:40.39,Cap,,0,0,0,,And you want linear space the\Nmoment you start doing any 3D
+Dialogue: 0,0:00:40.39,0:00:43.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 94 910 l 626 910 b 633 910 640 916 640 924 l 640 961 b 640 969 633 975 626 975 l 94 975 b 87 975 80 969 80 961 l 80 924 b 80 916 87 910 94 910{\p0}
+Dialogue: 1,0:00:40.39,0:00:43.22,Cap,,0,0,0,,shading at all, any lighting,
+Dialogue: 0,0:00:43.22,0:00:47.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 689 858 695 864 695 872 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 872 b 25 864 31 858 39 858{\p0}
+Dialogue: 1,0:00:43.22,0:00:47.20,Cap,,0,0,0,,because light does not add up in\Nencoded values.
+Dialogue: 0,0:00:47.20,0:00:50.06,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 910 l 687 910 b 695 910 701 916 701 924 l 701 961 b 701 969 695 975 687 975 l 33 975 b 25 975 19 969 19 961 l 19 924 b 19 916 25 910 33 910{\p0}
+Dialogue: 1,0:00:47.20,0:00:50.06,Cap,,0,0,0,,Take a sphere lit by a single light.
+Dialogue: 0,0:00:50.06,0:00:53.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 102 858 l 618 858 b 625 858 632 864 632 872 l 632 961 b 632 969 625 975 618 975 l 102 975 b 95 975 88 969 88 961 l 88 872 b 88 864 95 858 102 858{\p0}
+Dialogue: 1,0:00:50.06,0:00:53.78,Cap,,0,0,0,,Shaded in linear light, its\Nbrightness falls smoothly,
+Dialogue: 0,0:00:53.78,0:00:56.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 63 858 l 657 858 b 664 858 671 864 671 872 l 671 961 b 671 969 664 975 657 975 l 63 975 b 56 975 49 969 49 961 l 49 872 b 49 864 56 858 63 858{\p0}
+Dialogue: 1,0:00:53.78,0:00:56.74,Cap,,0,0,0,,and where the surface has\Nturned halfway away from the
+Dialogue: 0,0:00:56.74,0:01:00.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 910 l 678 910 b 686 910 692 916 692 924 l 692 961 b 692 969 686 975 678 975 l 42 975 b 34 975 28 969 28 961 l 28 924 b 28 916 34 910 42 910{\p0}
+Dialogue: 1,0:00:56.74,0:01:00.00,Cap,,0,0,0,,light, the shading is exactly half.
+Dialogue: 0,0:01:00.00,0:01:03.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 57 858 l 663 858 b 670 858 677 864 677 872 l 677 961 b 677 969 670 975 663 975 l 57 975 b 50 975 43 969 43 961 l 43 872 b 43 864 50 858 57 858{\p0}
+Dialogue: 1,0:01:00.00,0:01:03.70,Cap,,0,0,0,,Do the same math in gamma\Nspace, on the encoded values,
+Dialogue: 0,0:01:03.70,0:01:08.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 34 858 l 686 858 b 694 858 700 864 700 872 l 700 961 b 700 969 694 975 686 975 l 34 975 b 26 975 20 969 20 961 l 20 872 b 20 864 26 858 34 858{\p0}
+Dialogue: 1,0:01:03.70,0:01:08.65,Cap,,0,0,0,,and at that same halfway point\Nthe sphere is not half as bright —
+Dialogue: 0,0:01:08.65,0:01:10.63,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 144 910 l 576 910 b 584 910 590 916 590 924 l 590 961 b 590 969 584 975 576 975 l 144 975 b 136 975 130 969 130 961 l 130 924 b 130 916 136 910 144 910{\p0}
+Dialogue: 1,0:01:08.65,0:01:10.63,Cap,,0,0,0,,it is down near a fifth.
+Dialogue: 0,0:01:10.63,0:01:11.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 209 910 l 511 910 b 519 910 525 916 525 924 l 525 961 b 525 969 519 975 511 975 l 209 975 b 201 975 195 969 195 961 l 195 924 b 195 916 201 910 209 910{\p0}
+Dialogue: 1,0:01:10.63,0:01:11.80,Cap,,0,0,0,,The falloff lies.

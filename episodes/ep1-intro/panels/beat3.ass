@@ -1,0 +1,29 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:05.16,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 858 l 682 858 b 690 858 696 864 696 872 l 696 961 b 696 969 690 975 682 975 l 38 975 b 30 975 24 969 24 961 l 24 872 b 24 864 30 858 38 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:05.16,Cap,,0,0,0,,Fast forward five years, and I am\Nstill trying to figure out sRGB,
+Dialogue: 0,0:00:05.16,0:00:08.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 62 858 l 658 858 b 666 858 672 864 672 872 l 672 961 b 672 969 666 975 658 975 l 62 975 b 54 975 48 969 48 961 l 48 872 b 48 864 54 858 62 858{\p0}
+Dialogue: 1,0:00:05.16,0:00:08.33,Cap,,0,0,0,,and everything else that spins\Naround color science.
+Dialogue: 0,0:00:08.33,0:00:11.10,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 687 858 694 864 694 872 l 694 961 b 694 969 687 975 680 975 l 40 975 b 33 975 26 969 26 961 l 26 872 b 26 864 33 858 40 858{\p0}
+Dialogue: 1,0:00:08.33,0:00:11.10,Cap,,0,0,0,,Because colors are fundamental\Nto computer graphics.
+Dialogue: 0,0:00:11.10,0:00:14.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 73 858 l 647 858 b 654 858 661 864 661 872 l 661 961 b 661 969 654 975 647 975 l 73 975 b 66 975 59 969 59 961 l 59 872 b 59 864 66 858 73 858{\p0}
+Dialogue: 1,0:00:11.10,0:00:14.67,Cap,,0,0,0,,You decode color from every\Nimage that comes in,
+Dialogue: 0,0:00:14.67,0:00:19.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 57 858 l 663 858 b 671 858 677 864 677 872 l 677 961 b 677 969 671 975 663 975 l 57 975 b 49 975 43 969 43 961 l 43 872 b 43 864 49 858 57 858{\p0}
+Dialogue: 1,0:00:14.67,0:00:19.04,Cap,,0,0,0,,and you encode it again on the\Nway to the display.
+Dialogue: 0,0:00:19.04,0:00:22.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 676 858 682 864 682 872 l 682 961 b 682 969 676 975 668 975 l 52 975 b 44 975 38 969 38 961 l 38 872 b 38 864 44 858 52 858{\p0}
+Dialogue: 1,0:00:19.04,0:00:22.61,Cap,,0,0,0,,Get it wrong and you get noise,\Nimprecision, clipping:
+Dialogue: 0,0:00:22.61,0:00:26.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 858 l 687 858 b 695 858 701 864 701 872 l 701 961 b 701 969 695 975 687 975 l 33 975 b 25 975 19 969 19 961 l 19 872 b 19 864 25 858 33 858{\p0}
+Dialogue: 1,0:00:22.61,0:00:26.17,Cap,,0,0,0,,bad visual quality that no\Nalgorithm downstream can undo.
+Dialogue: 0,0:00:26.17,0:00:30.93,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 56 858 l 664 858 b 672 858 678 864 678 872 l 678 961 b 678 969 672 975 664 975 l 56 975 b 48 975 42 969 42 961 l 42 872 b 42 864 48 858 56 858{\p0}
+Dialogue: 1,0:00:26.17,0:00:30.93,Cap,,0,0,0,,You land one color fix, and you\Nbreak three other use cases.
+Dialogue: 0,0:00:30.93,0:00:33.31,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 83 910 l 637 910 b 644 910 651 916 651 924 l 651 961 b 651 969 644 975 637 975 l 83 975 b 76 975 69 969 69 961 l 69 924 b 69 916 76 910 83 910{\p0}
+Dialogue: 1,0:00:30.93,0:00:33.31,Cap,,0,0,0,,That is color hell, my friend.

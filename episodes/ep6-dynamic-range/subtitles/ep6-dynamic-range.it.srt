@@ -1,0 +1,287 @@
+1
+00:00:00,000 --> 00:00:05,502
+La gamma dinamica è un rapporto: il valore più grande che un sistema può gestire,
+
+2
+00:00:05,502 --> 00:00:07,336
+diviso per il più piccolo.
+
+3
+00:00:07,336 --> 00:00:10,637
+Per la luce, di solito la contiamo in stop.
+
+4
+00:00:10,637 --> 00:00:13,205
+Uno stop è un raddoppio della luce.
+
+5
+00:00:13,205 --> 00:00:15,039
+Due stop, quattro volte tanto.
+
+6
+00:00:15,039 --> 00:00:17,240
+Dieci stop, circa mille volte tanto.
+
+7
+00:00:17,240 --> 00:00:21,275
+Una scena reale al tramonto può contenere quattordici stop o più,
+
+8
+00:00:21,275 --> 00:00:23,109
+dall'ombra profonda al cielo luminoso.
+
+9
+00:00:23,109 --> 00:00:26,777
+Quel divario, tra il più luminoso e il più scuro,
+
+10
+00:00:26,777 --> 00:00:30,078
+è l'intervallo in cui tutto il resto deve entrare.
+
+11
+00:00:30,078 --> 00:00:31,213
+Ecco il problema.
+
+12
+00:00:31,213 --> 00:00:35,752
+Le fotocamere possono catturare tutto questo, e i file possono conservarlo —
+
+13
+00:00:35,752 --> 00:00:38,778
+ma uno schermo SDR non può mostrarlo tutto.
+
+14
+00:00:38,778 --> 00:00:43,317
+Un buon schermo SDR arriva a malapena a otto o nove stop.
+
+15
+00:00:43,317 --> 00:00:45,208
+La scena ne ha quattordici.
+
+16
+00:00:45,208 --> 00:00:49,369
+Quindi, da qualche parte tra il mondo e il tuo schermo,
+
+17
+00:00:49,369 --> 00:00:50,504
+l'intervallo deve restringersi.
+
+18
+00:00:50,504 --> 00:00:53,530
+Quel restringimento si chiama compressione della gamma dinamica.
+
+19
+00:00:53,530 --> 00:00:59,204
+Fatta male, le ombre si schiacciano sul nero e le alte luci bruciano sul bianco.
+
+20
+00:00:59,204 --> 00:01:01,852
+Fatta bene, tutto sopravvive, solo più ravvicinato.
+
+21
+00:01:01,852 --> 00:01:05,309
+Lo strumento più antico per quella compressione è il gamma.
+
+22
+00:01:05,309 --> 00:01:10,148
+Il gamma è una legge di potenza: V uscita uguale A per V ingresso,
+
+23
+00:01:10,148 --> 00:01:11,531
+elevato alla potenza gamma.
+
+24
+00:01:11,531 --> 00:01:16,371
+Con A uguale a uno, ingresso e uscita vivono entrambi tra zero e uno.
+
+25
+00:01:16,371 --> 00:01:20,864
+Alza la potenza e i toni medi e le ombre salgono o scendono,
+
+26
+00:01:20,864 --> 00:01:24,321
+mentre il nero resta nero e il bianco resta bianco.
+
+27
+00:01:24,321 --> 00:01:27,432
+Il gamma non è un difetto dei vecchi schermi.
+
+28
+00:01:27,432 --> 00:01:29,852
+È una curvatura deliberata, applicata di proposito.
+
+29
+00:01:29,852 --> 00:01:31,945
+Perché curvare il segnale, in fondo?
+
+30
+00:01:31,945 --> 00:01:34,735
+Perché i tuoi occhi fanno qualcosa di simile.
+
+31
+00:01:34,735 --> 00:01:38,224
+La percezione umana della luminosità segue approssimativamente una funzione di
+
+32
+00:01:38,224 --> 00:01:41,014
+potenza.
+
+33
+00:01:41,014 --> 00:01:45,200
+Sei molto più sensibile alle piccole differenze nel buio che nella luce.
+
+34
+00:01:45,200 --> 00:01:47,293
+Nell'ombra, un passo minuscolo è evidente.
+
+35
+00:01:47,293 --> 00:01:50,083
+In piena luce, lo stesso passo è invisibile.
+
+36
+00:01:50,083 --> 00:01:54,618
+Quindi la codifica gamma spende i bit limitati dove i tuoi occhi notano,
+
+37
+00:01:54,618 --> 00:01:56,711
+e li risparmia dove non notano.
+
+38
+00:01:56,711 --> 00:02:00,896
+Senza di essa, le alte luci accaparrano bit che nessuno può vedere,
+
+39
+00:02:00,896 --> 00:02:03,687
+e le ombre si sfaldano in bande visibili.
+
+40
+00:02:03,687 --> 00:02:06,411
+Nell'episodio scorso abbiamo incontrato le funzioni di trasferimento
+
+41
+00:02:06,411 --> 00:02:09,134
+che trasformano la luce in numeri e viceversa.
+
+42
+00:02:09,134 --> 00:02:12,539
+Il gamma è la funzione di trasferimento del mondo SDR.
+
+43
+00:02:12,539 --> 00:02:15,262
+Lo standard di riferimento per gli schermi, BT.1886,
+
+44
+00:02:15,262 --> 00:02:18,667
+definisce il lato schermo come una pura legge di potenza,
+
+45
+00:02:18,667 --> 00:02:21,050
+con un gamma di due virgola quattro.
+
+46
+00:02:21,050 --> 00:02:23,093
+Quel numero non è un caso:
+
+47
+00:02:23,093 --> 00:02:27,859
+approssima la risposta dei vecchi tubi CRT attorno ai quali fu costruito ogni primo
+
+48
+00:02:27,859 --> 00:02:30,583
+schermo.
+
+49
+00:02:30,583 --> 00:02:33,987
+Ogni schermo SDR che possiedi è calibrato su di esso.
+
+50
+00:02:33,987 --> 00:02:37,401
+La mappatura tonale è la compressione moderna, più intelligente.
+
+51
+00:02:37,401 --> 00:02:40,057
+Invece di una curva fissa per tutto,
+
+52
+00:02:40,057 --> 00:02:44,610
+mappa una scena ad alta gamma dinamica nell'intervallo limitato di uno schermo,
+
+53
+00:02:44,610 --> 00:02:45,748
+scena per scena.
+
+54
+00:02:45,748 --> 00:02:48,783
+L'obiettivo non è solo far entrare i numeri.
+
+55
+00:02:48,783 --> 00:02:52,198
+È preservare il dettaglio e l'aspetto dei colori dell'originale:
+
+56
+00:02:52,198 --> 00:02:54,853
+la texture nelle nuvole, i volti nell'ombra.
+
+57
+00:02:54,853 --> 00:02:59,785
+E protegge il margine delle alte luci, la parte più luminosa della scena,
+
+58
+00:02:59,785 --> 00:03:02,820
+attenuandola dolcemente invece di tagliarla piatta sul bianco.
+
+59
+00:03:02,820 --> 00:03:07,566
+Quell'attenuazione dolce ha un nome, e anche la sua gemella in basso.
+
+60
+00:03:07,566 --> 00:03:11,126
+Le curve filmiche prendono la loro anatomia dalla pellicola.
+
+61
+00:03:11,126 --> 00:03:13,894
+L'estremità alta della curva è la spalla:
+
+62
+00:03:13,894 --> 00:03:17,454
+invece di correre dritta verso il soffitto e tagliare,
+
+63
+00:03:17,454 --> 00:03:21,013
+si piega e comprime le alte luci più luminose.
+
+64
+00:03:21,013 --> 00:03:24,177
+L'estremità bassa è il piede: si appiattisce gradualmente
+
+65
+00:03:24,177 --> 00:03:29,319
+e comprime le ombre più profonde invece di farle cadere da una scogliera.
+
+66
+00:03:29,319 --> 00:03:34,461
+Il centro resta dritto, così i toni medi mantengono il loro contrasto normale.
+
+67
+00:03:34,461 --> 00:03:37,625
+Ed è così che si raggiungono più stop.
+
+68
+00:03:37,625 --> 00:03:41,975
+Gli stop oltre l'intervallo dello schermo non vengono buttati via —
+
+69
+00:03:41,975 --> 00:03:44,744
+vengono compressi nel piede e nella spalla,
+
+70
+00:03:44,744 --> 00:03:47,512
+diversi stop di alte luci piegati nell'attenuazione.
+
+71
+00:03:47,512 --> 00:03:50,676
+Portano meno separazione dei toni medi, ma sopravvivono.
+
+72
+00:03:50,676 --> 00:03:52,654
+La dolcezza batte la scomparsa.

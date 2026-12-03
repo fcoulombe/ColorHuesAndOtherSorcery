@@ -1,0 +1,381 @@
+1
+00:00:00,000 --> 00:00:04,826
+En el episodio anterior, desarmamos
+la función de transferencia sRGB:
+
+2
+00:00:04,826 --> 00:00:09,109
+la curva de potencia, el pie lineal,
+las constantes exactas.
+
+3
+00:00:09,109 --> 00:00:11,652
+Entonces, ¿cuándo se usa en realidad?
+
+4
+00:00:11,652 --> 00:00:13,174
+La regla es corta.
+
+5
+00:00:13,174 --> 00:00:15,674
+Cuando quieres renderizar
+en espacio lineal,
+
+6
+00:00:15,674 --> 00:00:18,500
+usas texturas sRGB a la entrada
+
+7
+00:00:18,500 --> 00:00:22,348
+y un framebuffer sRGB a la salida —
+
+8
+00:00:22,348 --> 00:00:24,630
+y normalmente necesitas los dos:
+
+9
+00:00:24,630 --> 00:00:27,239
+la vista de textura decodifica
+tus colores a lineal
+
+10
+00:00:27,239 --> 00:00:28,891
+al muestrearlos,
+
+11
+00:00:28,891 --> 00:00:33,109
+la vista del framebuffer codifica
+la imagen terminada al escribirla,
+
+12
+00:00:33,109 --> 00:00:36,348
+y todo lo que hay en medio
+se queda en lineal.
+
+13
+00:00:36,348 --> 00:00:40,391
+Y quieres el espacio lineal en el momento
+en que empiezas a hacer sombreado 3D
+
+14
+00:00:40,391 --> 00:00:43,217
+de cualquier tipo,
+cualquier iluminación,
+
+15
+00:00:43,217 --> 00:00:47,196
+porque la luz no se suma
+en valores codificados.
+
+16
+00:00:47,196 --> 00:00:50,065
+Toma una esfera iluminada
+por una sola luz.
+
+17
+00:00:50,065 --> 00:00:53,783
+Sombreada en luz lineal, su brillo
+cae suavemente,
+
+18
+00:00:53,783 --> 00:00:56,739
+y donde la superficie se ha girado
+a la mitad, alejándose de la luz,
+
+19
+00:00:56,739 --> 00:01:00,000
+el sombreado es exactamente la mitad.
+
+20
+00:01:00,000 --> 00:01:03,696
+Haz la misma cuenta en espacio gamma,
+sobre los valores codificados,
+
+21
+00:01:03,696 --> 00:01:08,652
+y en ese mismo punto medio la esfera
+no está ni la mitad de brillante —
+
+22
+00:01:08,652 --> 00:01:10,630
+está cerca de una quinta parte.
+
+23
+00:01:10,630 --> 00:01:11,804
+La caída de brillo miente.
+
+24
+00:01:12,871 --> 00:01:15,436
+Nada de esto es solo teoría.
+
+25
+00:01:15,436 --> 00:01:19,954
+Las GPU modernas implementan la curva sRGB en hardware,
+
+26
+00:01:19,954 --> 00:01:26,480
+y cada API gráfica la expone a través de formatos de píxel sRGB.
+
+27
+00:01:26,480 --> 00:01:31,023
+Esos formatos existen para que nunca tengas que escribir la conversión a mano.
+
+28
+00:01:31,023 --> 00:01:36,604
+La alternativa es escribir a mano esa función por tramos en el código del shader,
+
+29
+00:01:36,604 --> 00:01:40,697
+en cada lectura de textura y en cada salida: cuesta instrucciones,
+
+30
+00:01:40,697 --> 00:01:44,046
+y las conversiones hechas a mano suelen hacer trampa,
+
+31
+00:01:44,046 --> 00:01:47,767
+cambiando la función real por una simple curva de potencia,
+
+32
+00:01:47,767 --> 00:01:50,371
+dos coma dos o dos coma cuatro.
+
+33
+00:01:50,371 --> 00:01:55,997
+Esa no es la función sRGB exacta, y se desvía cerca del negro,
+
+34
+00:01:55,997 --> 00:01:59,458
+exactamente donde el pie lineal hace su trabajo.
+
+35
+00:01:59,458 --> 00:02:04,045
+La vía del hardware hace la conversión verdadera, exactamente, y gratis.
+
+36
+00:02:04,045 --> 00:02:11,414
+Y en la mayoría de las API, sRGB no es realmente una propiedad de la propia imagen.
+
+37
+00:02:11,414 --> 00:02:15,349
+La imagen se crea en un formato simple,
+
+38
+00:02:15,349 --> 00:02:19,284
+y sus bytes son valores sRGB codificados ordinarios.
+
+39
+00:02:19,284 --> 00:02:24,317
+La conversión vive en la vista: muestrea a través de una vista sRGB,
+
+40
+00:02:24,317 --> 00:02:27,800
+y el hardware decodifica cada texel a luz lineal,
+
+41
+00:02:27,800 --> 00:02:31,284
+antes de que el valor llegue a tu shader.
+
+42
+00:02:31,284 --> 00:02:35,110
+Esa decodificación es también lo que hace correcto el filtrado.
+
+43
+00:02:35,110 --> 00:02:40,711
+El filtrado bilineal, trilineal y anisotrópico promedia los texeles vecinos,
+
+44
+00:02:40,711 --> 00:02:44,632
+y promediar solo funciona en luz lineal.
+
+45
+00:02:44,632 --> 00:02:49,244
+Filtra en cambio los valores codificados, y los promedios salen mal:
+
+46
+00:02:49,244 --> 00:02:53,436
+los bordes y los degradados se vuelven visiblemente demasiado oscuros.
+
+47
+00:02:53,436 --> 00:02:58,241
+Es uno de los errores de color más comunes en gráficos en tiempo real.
+
+48
+00:02:58,241 --> 00:03:03,576
+Así que la regla: las texturas de color, albedo, mapas difusos, fotos,
+
+49
+00:03:03,576 --> 00:03:09,356
+se crean en sRGB y se muestrean a través de una vista sRGB,
+
+50
+00:03:09,356 --> 00:03:12,023
+decodificadas exactamente una vez, al muestrear.
+
+51
+00:03:12,023 --> 00:03:13,936
+Las texturas de datos no son colores.
+
+52
+00:03:13,936 --> 00:03:16,787
+Mapas de normales, rugosidad, metalicidad, máscaras:
+
+53
+00:03:16,787 --> 00:03:20,588
+esos se muestrean a través de vistas simples.
+
+54
+00:03:20,588 --> 00:03:25,763
+Pasa uno a través de una vista sRGB, y el hardware lo decodificará servicialmente,
+
+55
+00:03:25,763 --> 00:03:27,241
+y corromperá tus datos.
+
+56
+00:03:28,112 --> 00:03:32,742
+El mismo truco espera al otro extremo del pipeline: el framebuffer.
+
+57
+00:03:32,742 --> 00:03:35,960
+Y aquí también, la vista hace el trabajo.
+
+58
+00:03:35,960 --> 00:03:41,259
+La mayoría de las imágenes de framebuffer y swapchain se crean en un formato simple,
+
+59
+00:03:41,259 --> 00:03:44,085
+en Vulkan, en Metal, en Direct3D por igual,
+
+60
+00:03:44,085 --> 00:03:47,264
+y se renderizan a través de una vista sRGB.
+
+61
+00:03:47,264 --> 00:03:49,601
+Donde la imagen se crea mutable,
+
+62
+00:03:49,601 --> 00:03:53,107
+los mismos bytes también pueden llevar una vista simple:
+
+63
+00:03:53,107 --> 00:03:56,613
+elige la vista sRGB y la conversión está activa,
+
+64
+00:03:56,613 --> 00:03:59,340
+elige la vista simple y está desactivada.
+
+65
+00:03:59,340 --> 00:04:02,353
+Renderiza a través de la vista sRGB,
+
+66
+00:04:02,353 --> 00:04:06,656
+y cada cálculo de sombreado se queda en luz lineal;
+
+67
+00:04:06,656 --> 00:04:10,960
+el hardware codifica cada color terminado a sRGB al escribirlo.
+
+68
+00:04:10,960 --> 00:04:13,569
+La mezcla es donde más importa.
+
+69
+00:04:13,569 --> 00:04:16,954
+Cuando un fragmento translúcido cae sobre el destino,
+
+70
+00:04:16,954 --> 00:04:22,878
+la GPU decodifica el píxel guardado a lineal, lo mezcla con el color entrante,
+
+71
+00:04:22,878 --> 00:04:25,416
+y recodifica el resultado al guardar.
+
+72
+00:04:25,416 --> 00:04:29,134
+La mezcla en sí ocurre en el espacio lineal,
+
+73
+00:04:29,134 --> 00:04:32,438
+donde sumar y promediar luz realmente significa algo.
+
+74
+00:04:32,438 --> 00:04:35,243
+Mezcla en cambio en el espacio codificado,
+
+75
+00:04:35,243 --> 00:04:38,047
+y los solapamientos translúcidos salen demasiado oscuros,
+
+76
+00:04:38,047 --> 00:04:40,851
+con una franja visible donde se encuentran.
+
+77
+00:04:40,851 --> 00:04:44,082
+La resolución multisample sigue la misma regla:
+
+78
+00:04:44,082 --> 00:04:47,774
+en una vista sRGB también promedia en lineal,
+
+79
+00:04:47,774 --> 00:04:52,851
+y por eso los bordes contra fondos brillantes dejan de oscurecerse.
+
+80
+00:04:52,851 --> 00:04:55,742
+El cómputo es el hueco en este sistema.
+
+81
+00:04:55,742 --> 00:04:59,107
+Un shader de cómputo no escribe a través de una vista:
+
+82
+00:04:59,107 --> 00:05:00,942
+escribe en una imagen de almacenamiento,
+
+83
+00:05:00,942 --> 00:05:04,612
+y las escrituras en imágenes de almacenamiento no hacen ninguna conversión sRGB.
+
+84
+00:05:04,612 --> 00:05:06,864
+Así que un pase de cómputo
+
+85
+00:05:06,864 --> 00:05:11,367
+que produce color mostrable tiende a saltarse por completo la conversión del
+
+86
+00:05:11,367 --> 00:05:11,742
+hardware.
+
+87
+00:05:11,742 --> 00:05:15,740
+Debe o bien hacer la codificación sRGB él mismo, a mano,
+
+88
+00:05:15,740 --> 00:05:19,374
+con el coste y el riesgo de aproximación de antes,
+
+89
+00:05:19,374 --> 00:05:23,009
+o bien entregar su resultado lineal a un pase posterior
+
+90
+00:05:23,009 --> 00:05:25,916
+que escriba a través de una vista sRGB.
+
+91
+00:05:25,916 --> 00:05:28,525
+Todo lo demás es hardware de función fija.
+
+92
+00:05:28,525 --> 00:05:30,873
+La conversión no cuesta nada.

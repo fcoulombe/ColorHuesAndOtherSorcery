@@ -1,0 +1,215 @@
+1
+00:00:00,000 --> 00:00:03,478
+SDR significa gamma dinamica standard.
+
+2
+00:00:03,478 --> 00:00:09,109
+È il mondo video ereditato dal vecchio tubo a raggi catodici, il CRT.
+
+3
+00:00:09,109 --> 00:00:11,565
+I suoi limiti sono i limiti del tubo.
+
+4
+00:00:11,565 --> 00:00:16,043
+La luminosità di picco si aggira intorno a cento candele per metro quadrato.
+
+5
+00:00:16,043 --> 00:00:18,565
+Il nero si aggira intorno a zero virgola uno.
+
+6
+00:00:18,565 --> 00:00:24,761
+Dividi l'uno per l'altro e ottieni circa mille a uno: è tutta la gamma.
+
+7
+00:00:24,761 --> 00:00:30,158
+E il colore è altrettanto limitato, ristretto al gamut Rec.709, sRGB,
+
+8
+00:00:30,158 --> 00:00:31,630
+incontrato in precedenza.
+
+9
+00:00:32,459 --> 00:00:37,633
+Come tutto nel mondo SDR, la sua funzione di trasferimento è il gamma.
+
+10
+00:00:37,633 --> 00:00:41,970
+I segnali SDR sono codificati con una curva gamma,
+
+11
+00:00:41,970 --> 00:00:45,825
+e sul lato display il riferimento è BT.1886,
+
+12
+00:00:45,825 --> 00:00:49,198
+lo standard che ha formalizzato quella curva.
+
+13
+00:00:49,198 --> 00:00:53,333
+Abbiamo già curvato segnali con il gamma negli episodi cinque e sei,
+
+14
+00:00:53,333 --> 00:00:55,744
+quindi consideralo un puntatore, non una ripetizione:
+
+15
+00:00:55,744 --> 00:01:00,568
+il gamma è semplicemente il modo in cui SDR passa dalla luce ai numeri.
+
+16
+00:01:01,395 --> 00:01:08,656
+Ora lo spazio colore al cuore di SDR: sRGB, l'RGB standard.
+
+17
+00:01:08,656 --> 00:01:14,167
+È stato creato da HP e Microsoft nel millenovecentonovantasei,
+
+18
+00:01:14,167 --> 00:01:19,678
+e poi standardizzato dalla IEC, la Commissione Elettrotecnica Internazionale.
+
+19
+00:01:19,678 --> 00:01:24,025
+È stato costruito intorno alle tipiche condizioni di visione HDTV.
+
+20
+00:01:24,025 --> 00:01:26,917
+Oggi è lo spazio colore del web.
+
+21
+00:01:26,917 --> 00:01:30,214
+Quando un'immagine non contiene alcun profilo colore,
+
+22
+00:01:30,214 --> 00:01:32,569
+il web assume semplicemente sRGB.
+
+23
+00:01:32,569 --> 00:01:38,243
+Essenzialmente, ogni immagine online senza etichetta viene trattata come sRGB.
+
+24
+00:01:39,269 --> 00:01:42,913
+La curva sRGB viene di solito chiamata gamma due virgola due,
+
+25
+00:01:42,913 --> 00:01:45,564
+ma non è una pura curva di potenza,
+
+26
+00:01:45,564 --> 00:01:48,878
+e non è nemmeno un semplice gamma due virgola quattro.
+
+27
+00:01:48,878 --> 00:01:52,139
+Sono due funzioni unite in un unico punto.
+
+28
+00:01:52,139 --> 00:01:52,931
+Per decodificare:
+
+29
+00:01:52,931 --> 00:01:58,480
+se un valore sRGB è zero virgola zero quattro zero quattro cinque o meno,
+
+30
+00:01:58,480 --> 00:02:02,443
+dividi per dodici virgola novantadue per ottenere la luce lineare.
+
+31
+00:02:02,443 --> 00:02:06,113
+Sopra quel punto, aggiungi zero virgola zero cinque cinque,
+
+32
+00:02:06,113 --> 00:02:08,968
+dividi per uno virgola zero cinque cinque,
+
+33
+00:02:08,968 --> 00:02:12,639
+ed eleva il risultato alla potenza due virgola quattro.
+
+34
+00:02:12,639 --> 00:02:15,166
+La codifica è l'inverso esatto:
+
+35
+00:02:15,166 --> 00:02:21,231
+sotto zero virgola zero zero tre uno tre zero otto in lineare,
+
+36
+00:02:21,231 --> 00:02:25,780
+moltiplica per dodici virgola novantadue; sopra, la potenza inversa,
+
+37
+00:02:25,780 --> 00:02:26,791
+stesso scostamento.
+
+38
+00:02:26,791 --> 00:02:31,220
+Le due soglie sono lo stesso punto visto dai due lati:
+
+39
+00:02:31,220 --> 00:02:36,052
+dividi la prima per dodici virgola novantadue e arrivi esattamente sulla seconda.
+
+40
+00:02:36,052 --> 00:02:37,943
+Perché il tratto retto?
+
+41
+00:02:37,943 --> 00:02:42,508
+La pendenza di una pura curva di potenza sale verso l'infinito vicino allo zero,
+
+42
+00:02:42,508 --> 00:02:46,747
+così il più piccolo errore di arrotondamento nel segnale esploderebbe in un grande
+
+43
+00:02:46,747 --> 00:02:47,726
+errore nella luce.
+
+44
+00:02:47,726 --> 00:02:53,189
+Il segmento retto sostituisce quella pendenza infinita con una fissa e dolce:
+
+45
+00:02:53,189 --> 00:02:55,465
+uno su dodici virgola novantadue.
+
+46
+00:02:55,465 --> 00:02:57,729
+Le costanti sono scelte, non arbitrarie:
+
+47
+00:02:57,729 --> 00:03:00,749
+fanno incontrare i due segmenti esattamente alla soglia,
+
+48
+00:03:00,749 --> 00:03:03,769
+con lo stesso valore e la stessa pendenza.
+
+49
+00:03:03,769 --> 00:03:05,139
+Nessun gomito.
+
+50
+00:03:05,139 --> 00:03:06,044
+Su tutto l'intervallo,
+
+51
+00:03:06,044 --> 00:03:09,965
+la coppia si comporta ancora come un gamma di circa due virgola due.
+
+52
+00:03:09,965 --> 00:03:11,995
+E a otto bit per canale,
+
+53
+00:03:11,995 --> 00:03:16,055
+quel piede mantiene utilizzabili i circa venti valori di codice più scuri,
+
+54
+00:03:16,055 --> 00:03:17,747
+invece di schiacciarli nel rumore.

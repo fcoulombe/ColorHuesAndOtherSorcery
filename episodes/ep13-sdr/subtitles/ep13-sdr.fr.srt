@@ -1,0 +1,215 @@
+1
+00:00:00,000 --> 00:00:03,478
+SDR signifie plage dynamique standard.
+
+2
+00:00:03,478 --> 00:00:09,109
+C'est le monde vidéo hérité de l'ancien tube cathodique, le CRT.
+
+3
+00:00:09,109 --> 00:00:11,565
+Ses limites sont celles du tube.
+
+4
+00:00:11,565 --> 00:00:16,043
+La luminosité maximale se situe autour de cent candelas par mètre carré.
+
+5
+00:00:16,043 --> 00:00:18,565
+Le noir se situe autour de zéro virgule un.
+
+6
+00:00:18,565 --> 00:00:23,212
+Divisez l'un par l'autre et vous obtenez environ mille pour un :
+
+7
+00:00:23,212 --> 00:00:24,761
+c'est toute la plage.
+
+8
+00:00:24,761 --> 00:00:30,256
+Et la couleur est tout aussi limitée, restreinte au gamut Rec.709, sRGB,
+
+9
+00:00:30,256 --> 00:00:31,630
+rencontré plus tôt.
+
+10
+00:00:32,459 --> 00:00:37,633
+Comme tout dans le monde SDR, sa fonction de transfert est le gamma.
+
+11
+00:00:37,633 --> 00:00:43,667
+Les signaux SDR sont encodés avec une courbe gamma, et côté écran,
+
+12
+00:00:43,667 --> 00:00:49,198
+la référence est BT.1886, la norme qui a formalisé cette courbe.
+
+13
+00:00:49,198 --> 00:00:53,462
+Nous avons déjà courbé des signaux avec le gamma dans les épisodes cinq et six,
+
+14
+00:00:53,462 --> 00:00:56,304
+alors considérez ceci comme un pointeur, pas une répétition :
+
+15
+00:00:56,304 --> 00:01:00,568
+le gamma est simplement la façon dont le SDR passe de la lumière aux nombres.
+
+16
+00:01:01,395 --> 00:01:08,656
+Voici maintenant l'espace de couleur au cœur du SDR : sRGB, le RGB standard.
+
+17
+00:01:08,656 --> 00:01:15,169
+Il a été créé par HP et Microsoft en mille neuf cent quatre-vingt-seize,
+
+18
+00:01:15,169 --> 00:01:19,678
+puis normalisé par la CEI, la Commission électrotechnique internationale.
+
+19
+00:01:19,678 --> 00:01:24,025
+Il a été construit autour des conditions de visionnage typiques de la TVHD.
+
+20
+00:01:24,025 --> 00:01:26,917
+Aujourd'hui, c'est l'espace de couleur du web.
+
+21
+00:01:26,917 --> 00:01:32,569
+Quand une image ne contient aucun profil de couleur, le web suppose simplement sRGB.
+
+22
+00:01:32,569 --> 00:01:38,243
+Essentiellement, toute image en ligne sans étiquette est traitée comme du sRGB.
+
+23
+00:01:39,269 --> 00:01:42,368
+La courbe sRGB est habituellement appelée gamma deux virgule deux,
+
+24
+00:01:42,368 --> 00:01:45,158
+mais ce n'est pas une courbe de puissance pure,
+
+25
+00:01:45,158 --> 00:01:48,878
+et ce n'est pas non plus un simple gamma deux virgule quatre.
+
+26
+00:01:48,878 --> 00:01:52,139
+Ce sont deux fonctions jointes en un seul point.
+
+27
+00:01:52,139 --> 00:01:53,243
+Pour décoder :
+
+28
+00:01:53,243 --> 00:01:58,763
+si une valeur sRGB est de zéro virgule zéro quatre zéro quatre cinq ou moins,
+
+29
+00:01:58,763 --> 00:02:02,443
+divisez par douze virgule quatre-vingt-douze pour obtenir la lumière linéaire.
+
+30
+00:02:02,443 --> 00:02:06,219
+Au-dessus de ce point, ajoutez zéro virgule zéro cinq cinq,
+
+31
+00:02:06,219 --> 00:02:08,862
+divisez par un virgule zéro cinq cinq,
+
+32
+00:02:08,862 --> 00:02:12,639
+et élevez le résultat à la puissance deux virgule quatre.
+
+33
+00:02:12,639 --> 00:02:15,079
+L'encodage est l'inverse exact :
+
+34
+00:02:15,079 --> 00:02:20,935
+sous zéro virgule zéro zéro trois un trois zéro huit en linéaire,
+
+35
+00:02:20,935 --> 00:02:25,815
+multipliez par douze virgule quatre-vingt-douze ; au-dessus, la puissance inverse,
+
+36
+00:02:25,815 --> 00:02:26,791
+même décalage.
+
+37
+00:02:26,791 --> 00:02:31,065
+Les deux seuils sont le même point vu des deux côtés :
+
+38
+00:02:31,065 --> 00:02:33,558
+divisez le premier par douze virgule quatre-vingt-douze
+
+39
+00:02:33,558 --> 00:02:36,052
+et vous tombez exactement sur le second.
+
+40
+00:02:36,052 --> 00:02:37,943
+Pourquoi le segment droit ?
+
+41
+00:02:37,943 --> 00:02:42,485
+La pente d'une courbe de puissance pure grimpe vers l'infini près de zéro,
+
+42
+00:02:42,485 --> 00:02:47,376
+alors la moindre erreur d'arrondi dans le signal exploserait en une grande erreur de
+
+43
+00:02:47,376 --> 00:02:47,726
+lumière.
+
+44
+00:02:47,726 --> 00:02:53,428
+Le segment droit remplace cette pente infinie par une pente fixe et douce :
+
+45
+00:02:53,428 --> 00:02:55,465
+un sur douze virgule quatre-vingt-douze.
+
+46
+00:02:55,465 --> 00:02:57,790
+Les constantes sont choisies, pas arbitraires :
+
+47
+00:02:57,790 --> 00:03:01,111
+elles font se rejoindre les deux segments exactement au seuil,
+
+48
+00:03:01,111 --> 00:03:03,769
+avec la même valeur et la même pente.
+
+49
+00:03:03,769 --> 00:03:05,139
+Aucun coude.
+
+50
+00:03:05,139 --> 00:03:06,345
+Sur toute la plage,
+
+51
+00:03:06,345 --> 00:03:09,965
+la paire se comporte encore comme un gamma d'environ deux virgule deux.
+
+52
+00:03:09,965 --> 00:03:11,694
+Et à huit bits par canal,
+
+53
+00:03:11,694 --> 00:03:15,441
+ce pied garde la vingtaine de valeurs de code les plus sombres utilisables,
+
+54
+00:03:15,441 --> 00:03:17,747
+au lieu de les écraser dans le bruit.

@@ -1,0 +1,54 @@
+# Color, Hues, And Other Sorcery — production tree policy.
+# Code, scripts, subtitles and docs are tracked. Everything a build
+# renders or records is not: it is regenerable from this source, and the
+# finished episodes live on YouTube/Facebook, not in git.
+
+# --- Rendered media -------------------------------------------------
+**/out/
+out/
+episode/
+**/clips/
+**/seg/
+**/pseg/
+**/frames*/
+**/title_frames*/
+**/verify*/
+**/panels/
+**/headers/
+*.mp4
+*.mp3
+*.wav
+*.m4a
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.png
+# …except the three source images that are build INPUTS (not renders):
+!cover-art-video.png
+!cover-page-image.png
+!episodes/ep5-color-space/stills/photo-market.png
+
+# --- Recorded audio: narration takes and dub renders ----------------
+**/audio/
+**/audio-*/
+**/dub-*/raw/
+**/dub-*/assemble-tmp/
+
+# --- Build intermediates, caches, backups ---------------------------
+__pycache__/
+*.pyc
+*.log
+*.bak
+*.bak-*
+*.part-aa
+*.part-ab
+*.part-ac
+*.part-00
+*.part-01
+*.tar.gz
+concat.txt
+dashboard.html
+
+# --- Book manuscript material (kept out of this repo by policy) -----
+doc-review/

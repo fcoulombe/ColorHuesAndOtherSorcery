@@ -1,0 +1,27 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 69 858 l 651 858 b 658 858 665 864 665 872 l 665 961 b 665 969 658 975 651 975 l 69 975 b 62 975 55 969 55 961 l 55 872 b 55 864 62 858 69 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:04.24,Cap,,0,0,0,,RGB stores brightness three\Ntimes, once in every channel.
+Dialogue: 0,0:00:04.24,0:00:06.60,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 98 910 l 622 910 b 630 910 636 916 636 924 l 636 961 b 636 969 630 975 622 975 l 98 975 b 90 975 84 969 84 961 l 84 924 b 84 916 90 910 98 910{\p0}
+Dialogue: 1,0:00:04.24,0:00:06.60,Cap,,0,0,0,,For video, that is wasteful.
+Dialogue: 0,0:00:06.60,0:00:11.31,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 101 858 l 619 858 b 626 858 633 864 633 872 l 633 961 b 633 969 626 975 619 975 l 101 975 b 94 975 87 969 87 961 l 87 872 b 87 864 94 858 101 858{\p0}
+Dialogue: 1,0:00:06.60,0:00:11.31,Cap,,0,0,0,,Y′CbCr is a family of color\Nspaces used across video
+Dialogue: 0,0:00:11.31,0:00:15.55,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 71 858 l 649 858 b 657 858 663 864 663 872 l 663 961 b 663 969 657 975 649 975 l 71 975 b 63 975 57 969 57 961 l 57 872 b 57 864 63 858 71 858{\p0}
+Dialogue: 1,0:00:11.31,0:00:15.55,Cap,,0,0,0,,and photo pipelines, in JPEG,\NMPEG, DVB, and Blu-ray.
+Dialogue: 0,0:00:15.55,0:00:17.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 79 858 l 641 858 b 649 858 655 864 655 872 l 655 961 b 655 969 649 975 641 975 l 79 975 b 71 975 65 969 65 961 l 65 872 b 65 864 71 858 79 858{\p0}
+Dialogue: 1,0:00:15.55,0:00:17.91,Cap,,0,0,0,,It separates brightness from\Ncolor,
+Dialogue: 0,0:00:17.91,0:00:21.68,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 858 l 678 858 b 685 858 692 864 692 872 l 692 961 b 692 969 685 975 678 975 l 42 975 b 35 975 28 969 28 961 l 28 872 b 28 864 35 858 42 858{\p0}
+Dialogue: 1,0:00:17.91,0:00:21.68,Cap,,0,0,0,,into one brightness channel and\Ntwo color channels.
+Dialogue: 0,0:00:21.68,0:00:26.86,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 858 l 689 858 b 697 858 703 864 703 872 l 703 961 b 703 969 697 975 689 975 l 31 975 b 23 975 17 969 17 961 l 17 872 b 17 864 23 858 31 858{\p0}
+Dialogue: 1,0:00:21.68,0:00:26.86,Cap,,0,0,0,,Once they are separate, the color\Ncan be stored more cheaply,
+Dialogue: 0,0:00:26.86,0:00:29.69,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 54 910 l 666 910 b 674 910 680 916 680 924 l 680 961 b 680 969 674 975 666 975 l 54 975 b 46 975 40 969 40 961 l 40 924 b 40 916 46 910 54 910{\p0}
+Dialogue: 1,0:00:26.86,0:00:29.69,Cap,,0,0,0,,and the picture still looks right.

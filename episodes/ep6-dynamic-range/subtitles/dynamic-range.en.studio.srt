@@ -1,0 +1,311 @@
+1
+00:00:10,000 --> 00:00:11,953
+Dynamic range is a ratio:
+
+2
+00:00:11,953 --> 00:00:16,250
+the largest value a system can handle, divided by the smallest.
+
+3
+00:00:16,250 --> 00:00:19,375
+For light, we usually count it in stops.
+
+4
+00:00:19,375 --> 00:00:22,109
+One stop is a doubling of light.
+
+5
+00:00:22,109 --> 00:00:24,453
+Two stops, four times as much.
+
+6
+00:00:24,453 --> 00:00:26,797
+Ten stops, about a thousand times.
+
+7
+00:00:26,797 --> 00:00:31,094
+A real scene at sunset can hold fourteen stops or more,
+
+8
+00:00:31,094 --> 00:00:33,828
+from deep shadow to the bright sky.
+
+9
+00:00:33,828 --> 00:00:36,953
+That gap, between the brightest and the darkest,
+
+10
+00:00:36,953 --> 00:00:40,078
+is the range everything else has to fit.
+
+11
+00:00:40,078 --> 00:00:41,729
+Here is the problem.
+
+12
+00:00:41,729 --> 00:00:46,680
+Cameras can capture all of that, and files can keep it —
+
+13
+00:00:46,680 --> 00:00:49,982
+but an SDR screen can't show it all.
+
+14
+00:00:49,982 --> 00:00:54,108
+A good SDR display might manage eight or nine stops.
+
+15
+00:00:54,108 --> 00:00:55,759
+The scene has fourteen.
+
+16
+00:00:55,759 --> 00:00:59,060
+So somewhere between the world and your screen,
+
+17
+00:00:59,060 --> 00:01:01,123
+the range has to shrink.
+
+18
+00:01:01,123 --> 00:01:04,012
+That shrinking is called dynamic range compression.
+
+19
+00:01:04,012 --> 00:01:04,837
+Done badly,
+
+20
+00:01:04,837 --> 00:01:08,963
+shadows crush to black and highlights blow out to white.
+
+21
+00:01:08,963 --> 00:01:11,852
+Done well, everything survives, just closer together.
+
+22
+00:01:11,852 --> 00:01:14,879
+The oldest tool for that squeeze is gamma.
+
+23
+00:01:14,879 --> 00:01:19,420
+Gamma is a power law: V out equals A times V in,
+
+24
+00:01:19,420 --> 00:01:21,311
+raised to the power gamma.
+
+25
+00:01:21,311 --> 00:01:23,203
+With A equal to one,
+
+26
+00:01:23,203 --> 00:01:26,609
+input and output both live between zero and one.
+
+27
+00:01:26,609 --> 00:01:27,744
+Raise the power,
+
+28
+00:01:27,744 --> 00:01:30,771
+and the midtones and shadows lift or sink,
+
+29
+00:01:30,771 --> 00:01:33,798
+while black stays black and white stays white.
+
+30
+00:01:33,798 --> 00:01:36,825
+Gamma is not a flaw in old screens.
+
+31
+00:01:36,825 --> 00:01:39,852
+It is a deliberate bend, applied on purpose.
+
+32
+00:01:39,852 --> 00:01:42,269
+Why bend the signal at all?
+
+33
+00:01:42,269 --> 00:01:44,686
+Because your eyes do something similar.
+
+34
+00:01:44,686 --> 00:01:47,908
+Human brightness perception follows roughly a power function.
+
+35
+00:01:47,908 --> 00:01:52,742
+You are far more sensitive to small differences in the dark than
+
+36
+00:01:52,742 --> 00:01:53,950
+in the bright.
+
+37
+00:01:53,950 --> 00:01:56,770
+In shadow, a tiny step is obvious.
+
+38
+00:01:56,770 --> 00:01:59,992
+In bright light, the same step is invisible.
+
+39
+00:01:59,992 --> 00:02:04,020
+So gamma encoding spends the limited bits where your eyes
+
+40
+00:02:04,020 --> 00:02:07,242
+notice, and saves them where they do not.
+
+41
+00:02:07,242 --> 00:02:10,465
+Without it, highlights hoard bits nobody can see,
+
+42
+00:02:10,465 --> 00:02:13,687
+and the shadows fall apart into visible bands.
+
+43
+00:02:13,687 --> 00:02:16,592
+Last episode we met the transfer functions
+
+44
+00:02:16,592 --> 00:02:19,498
+that move light into numbers and back.
+
+45
+00:02:19,498 --> 00:02:23,234
+Gamma is the transfer function of the SDR world.
+
+46
+00:02:23,234 --> 00:02:26,969
+The reference display standard, BT.1886, defines the display side
+
+47
+00:02:26,969 --> 00:02:31,950
+as a pure power law with a gamma of two point four.
+
+48
+00:02:31,950 --> 00:02:34,025
+That number is no accident:
+
+49
+00:02:34,025 --> 00:02:38,591
+it approximates the response of the old CRT tubes every early
+
+50
+00:02:38,591 --> 00:02:40,251
+display was built around.
+
+51
+00:02:40,251 --> 00:02:43,987
+Every SDR screen you own is graded against it.
+
+52
+00:02:43,987 --> 00:02:46,390
+Tone mapping is the modern, smarter squeeze.
+
+53
+00:02:46,390 --> 00:02:48,793
+Instead of one fixed curve for everything,
+
+54
+00:02:48,793 --> 00:02:53,255
+it maps a high dynamic range scene into the limited range of a
+
+55
+00:02:53,255 --> 00:02:54,628
+display, scene by scene.
+
+56
+00:02:54,628 --> 00:02:57,717
+The goal is not just to fit the numbers.
+
+57
+00:02:57,717 --> 00:03:02,179
+It is to preserve the detail and the color appearance of the original:
+
+58
+00:03:02,179 --> 00:03:04,925
+texture in the clouds, faces in the shade.
+
+59
+00:03:04,925 --> 00:03:06,985
+And it protects the highlight headroom,
+
+60
+00:03:06,985 --> 00:03:09,045
+the brightest part of the scene,
+
+61
+00:03:09,045 --> 00:03:12,820
+rolling it off gently instead of clipping it flat to white.
+
+62
+00:03:12,820 --> 00:03:15,251
+That gentle roll-off has a name,
+
+63
+00:03:15,251 --> 00:03:18,492
+and so does its twin at the bottom.
+
+64
+00:03:18,492 --> 00:03:21,328
+Filmic curves borrow their anatomy from film.
+
+65
+00:03:21,328 --> 00:03:24,975
+The high end of the curve is the shoulder:
+
+66
+00:03:24,975 --> 00:03:29,431
+instead of running straight into the ceiling and clipping, it bends,
+
+67
+00:03:29,431 --> 00:03:31,052
+compressing the brightest highlights.
+
+68
+00:03:31,052 --> 00:03:34,698
+The low end is the toe: it flattens gradually,
+
+69
+00:03:34,698 --> 00:03:37,534
+compressing the deepest shadows instead of dropping
+
+70
+00:03:37,534 --> 00:03:39,155
+them off a cliff.
+
+71
+00:03:39,155 --> 00:03:40,776
+The middle stays straight,
+
+72
+00:03:40,776 --> 00:03:43,207
+so mid-tones keep their normal contrast.
+
+73
+00:03:43,207 --> 00:03:46,448
+And this is how you reach more stops.
+
+74
+00:03:46,448 --> 00:03:50,904
+The stops beyond the display's range are not thrown away —
+
+75
+00:03:50,904 --> 00:03:54,551
+they are squeezed into the toe and the shoulder,
+
+76
+00:03:54,551 --> 00:03:57,792
+several stops of highlight folded into the roll-off.
+
+77
+00:03:57,792 --> 00:04:01,438
+They carry less separation than mid-tones, but they survive.
+
+78
+00:04:01,438 --> 00:04:02,654
+Gentle beats gone.

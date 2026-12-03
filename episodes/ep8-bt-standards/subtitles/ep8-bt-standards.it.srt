@@ -1,0 +1,259 @@
+1
+00:00:00,000 --> 00:00:05,880
+Questi standard hanno un autore, e vale la pena conoscerlo per primo.
+
+2
+00:00:05,880 --> 00:00:08,820
+L'ITU è l'Unione Internazionale delle Telecomunicazioni,
+
+3
+00:00:08,820 --> 00:00:13,229
+l'agenzia delle Nazioni Unite per le tecnologie della comunicazione.
+
+4
+00:00:13,229 --> 00:00:17,639
+Il suo settore delle radiocomunicazioni, l'ITU-R, pubblica le Raccomandazioni:
+
+5
+00:00:17,639 --> 00:00:22,049
+documenti formali, ciascuno con una serie e un numero,
+
+6
+00:00:22,049 --> 00:00:25,479
+che definiscono come la radiodiffusione dovrebbe funzionare.
+
+7
+00:00:25,479 --> 00:00:29,398
+La serie BT è la serie della televisione.
+
+8
+00:00:29,398 --> 00:00:31,358
+Rec.709, la Raccomandazione BT.709,
+
+9
+00:00:31,358 --> 00:00:35,768
+è il documento che ha fissato i colori dell'HDTV.
+
+10
+00:00:35,768 --> 00:00:40,178
+Rec.2020 è il suo successore per l'ultra alta definizione,
+
+11
+00:00:40,178 --> 00:00:43,118
+con una gamma molto più ampia.
+
+12
+00:00:43,118 --> 00:00:48,997
+Quindi un numero BT non è uno spazio colore di per sé:
+
+13
+00:00:48,997 --> 00:00:52,917
+è l'indirizzo del documento che ne definisce uno.
+
+14
+00:00:52,917 --> 00:00:56,347
+E questi documenti non sono suggerimenti vaghi:
+
+15
+00:00:56,347 --> 00:01:00,267
+fissano i numeri su cui tutti devono concordare,
+
+16
+00:01:00,267 --> 00:01:05,167
+così che un programma realizzato ovunque si riproduca correttamente ovunque.
+
+17
+00:01:05,167 --> 00:01:08,796
+Ogni standard qui può essere disegnato come un'unica immagine.
+
+18
+00:01:08,796 --> 00:01:13,635
+Prendi la mappa di tutti i colori visibili: il diagramma di cromaticità.
+
+19
+00:01:13,635 --> 00:01:18,474
+Uno standard sceglie tre primari, un rosso, un verde e un blu,
+
+20
+00:01:18,474 --> 00:01:20,894
+e li unisce in un triangolo.
+
+21
+00:01:20,894 --> 00:01:22,910
+Quel triangolo è la gamma:
+
+22
+00:01:22,910 --> 00:01:27,749
+tutti i colori che il sistema può riprodurre vivono al suo interno.
+
+23
+00:01:27,749 --> 00:01:34,201
+E una cosa non cambia mai: il punto bianco, D65, il bianco della luce del giorno,
+
+24
+00:01:34,201 --> 00:01:35,411
+seduto nel mezzo.
+
+25
+00:01:35,411 --> 00:01:38,637
+Gli standard differiscono perché i loro triangoli differiscono.
+
+26
+00:01:38,637 --> 00:01:45,052
+Ma uno standard è più del suo triangolo: ogni documento è un pacchetto completo.
+
+27
+00:01:45,052 --> 00:01:50,550
+Fissa i primari e il punto di bianco, e anche la risoluzione,
+
+28
+00:01:50,550 --> 00:01:53,299
+le frequenze dei fotogrammi, la scansione,
+
+29
+00:01:53,299 --> 00:01:59,256
+la profondità di bit e il modo in cui i colori diventano numeri.
+
+30
+00:01:59,256 --> 00:02:04,296
+Rec.601, del 1982, ha trasformato la televisione analogica in video digitale:
+
+31
+00:02:04,296 --> 00:02:08,420
+720 campioni per riga, 486 o 576 righe, interlacciato,
+
+32
+00:02:08,420 --> 00:02:12,544
+25 fotogrammi al secondo o poco meno di 30.
+
+33
+00:02:12,544 --> 00:02:17,126
+Rec.709, negli anni Novanta, lo ha ricostruito per l'alta definizione:
+
+34
+00:02:17,126 --> 00:02:23,083
+1920 per 1080, in 16:9, progressivo, frequenze dei fotogrammi da 24 a 60.
+
+35
+00:02:23,083 --> 00:02:26,748
+Il suo triangolo cresce leggermente, sullo stesso D65.
+
+36
+00:02:26,748 --> 00:02:33,621
+E la svolta: sRGB usa esattamente gli stessi primari e lo stesso punto di bianco,
+
+37
+00:02:33,621 --> 00:02:38,203
+quindi i colori HD sono anche i colori del web.
+
+38
+00:02:38,203 --> 00:02:43,852
+Rec.2020, del 2012, porta il pacchetto all'ultra alta definizione: immagini 4K e 8K,
+
+39
+00:02:43,852 --> 00:02:49,934
+solo progressivo, 10 o 12 bit di profondità, frequenze dei fotogrammi fino a 120.
+
+40
+00:02:49,934 --> 00:02:52,541
+E il triangolo fa un balzo:
+
+41
+00:02:52,541 --> 00:02:57,321
+i suoi tre primari siedono sul bordo stesso della mappa visibile,
+
+42
+00:02:57,321 --> 00:02:59,927
+singole lunghezze d'onda di colore puro.
+
+43
+00:02:59,927 --> 00:03:04,707
+Rec.2100, del 2016, mantiene quella gamma ampia e quell'intervallo di frequenze,
+
+44
+00:03:04,707 --> 00:03:10,355
+e cambia l'unica cosa rimasta: il modo in cui la luminosità viene codificata.
+
+45
+00:03:10,355 --> 00:03:14,265
+Fuori la vecchia curva gamma; dentro PQ e HLG,
+
+46
+00:03:14,265 --> 00:03:18,176
+due funzioni di trasferimento costruite per l'alta gamma dinamica.
+
+47
+00:03:18,176 --> 00:03:22,955
+Questa è la televisione HDR, e lo schema è il punto:
+
+48
+00:03:22,955 --> 00:03:28,603
+ogni generazione mantiene la forma del pacchetto e allarga ogni numero che contiene.
+
+49
+00:03:28,603 --> 00:03:31,652
+Un pezzo che Rec.709 aveva lasciato aperto:
+
+50
+00:03:31,652 --> 00:03:35,135
+cosa fa il display stesso con il segnale.
+
+51
+00:03:35,135 --> 00:03:38,184
+BT.1886, del 2011, ha colmato quel vuoto:
+
+52
+00:03:38,184 --> 00:03:43,409
+è la curva di visualizzazione di riferimento per la gamma dinamica standard.
+
+53
+00:03:43,409 --> 00:03:48,199
+All'incirca un gamma di 2,4, con un piccolo scostamento sul nero:
+
+54
+00:03:48,199 --> 00:03:51,683
+la risposta dei vecchi monitor da studio CRT,
+
+55
+00:03:51,683 --> 00:03:56,038
+messa per iscritto perché ogni schermo punti allo stesso obiettivo.
+
+56
+00:03:56,038 --> 00:03:58,215
+Non dice nulla sul colore:
+
+57
+00:03:58,215 --> 00:04:02,570
+puramente come la luminosità in entrata diventa luminosità in uscita.
+
+58
+00:04:02,570 --> 00:04:07,533
+L'ultimo documento non è un modo per creare immagini:
+
+59
+00:04:07,533 --> 00:04:10,290
+è il dizionario per etichettarle.
+
+60
+00:04:10,290 --> 00:04:18,010
+H.273, noto come CICP, assegna un numero a ogni scelta di colore: quali primari,
+
+61
+00:04:18,010 --> 00:04:20,216
+quale trasferimento, quale matrice.
+
+62
+00:04:20,216 --> 00:04:26,833
+Quei tre numeri viaggiano dentro il flusso e il file, in H.264,
+
+63
+00:04:26,833 --> 00:04:31,244
+in H.265 e nei codec che sono seguiti.
+
+64
+00:04:31,244 --> 00:04:37,861
+Così un lettore sa se i numeri significano 601, 709 o 2020,
+
+65
+00:04:37,861 --> 00:04:41,170
+e mostra l'immagine come doveva apparire.

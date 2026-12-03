@@ -1,0 +1,231 @@
+1
+00:00:00,000 --> 00:00:03,256
+Tudo o que você vê começa como luz,
+
+2
+00:00:03,256 --> 00:00:07,732
+e o seu sistema visual a transforma numa imagem do mundo.
+
+3
+00:00:07,732 --> 00:00:09,767
+Ele funciona em duas metades.
+
+4
+00:00:09,767 --> 00:00:16,685
+A metade ótica, a córnea e o cristalino, recolhe a luz e a focaliza dentro do olho.
+
+5
+00:00:16,685 --> 00:00:21,569
+A metade neural, a retina e o córtex visual, detecta essa luz,
+
+6
+00:00:21,569 --> 00:00:23,603
+converte-a em sinais e interpreta-os,
+
+7
+00:00:23,603 --> 00:00:27,266
+construindo um modelo mental de tudo à sua volta.
+
+8
+00:00:27,266 --> 00:00:30,462
+Dentro da retina existem dois tipos de fotorreceptores.
+
+9
+00:00:30,462 --> 00:00:32,459
+O primeiro é o bastonete.
+
+10
+00:00:32,459 --> 00:00:37,652
+Os bastonetes tratam da visão escotópica: ver com pouca luz e à noite.
+
+11
+00:00:37,652 --> 00:00:38,851
+São extremamente sensíveis,
+
+12
+00:00:38,851 --> 00:00:42,446
+captam o movimento e cobrem a sua consciência periférica,
+
+13
+00:00:42,446 --> 00:00:45,242
+o movimento na borda da sua visão.
+
+14
+00:00:45,242 --> 00:00:48,039
+Mas os bastonetes só reportam o brilho.
+
+15
+00:00:48,039 --> 00:00:53,232
+À noite o mundo ainda tem forma e movimento, mas não tem cor.
+
+16
+00:00:53,232 --> 00:00:57,455
+Os cones são o segundo fotorreceptor, e fazem o trabalho oposto.
+
+17
+00:00:57,455 --> 00:01:00,527
+Tratam da visão fotópica: ver em luz brilhante,
+
+18
+00:01:00,527 --> 00:01:03,215
+com alta acuidade espacial e detalhe nítido.
+
+19
+00:01:03,215 --> 00:01:07,438
+Os cones existem em três tipos, divididos por comprimento de onda.
+
+20
+00:01:07,438 --> 00:01:12,046
+Os cones L respondem a comprimentos de onda longos, a extremidade vermelha.
+
+21
+00:01:12,046 --> 00:01:15,885
+Os cones M a comprimentos de onda médios, os verdes.
+
+22
+00:01:15,885 --> 00:01:19,725
+Os cones S a comprimentos de onda curtos, os azuis.
+
+23
+00:01:19,725 --> 00:01:24,332
+Três canais sobrepostos: isso é a tricromacia, a base da cor humana.
+
+24
+00:01:24,332 --> 00:01:27,563
+Junte as três respostas dos cones e você obtém um espaço de cor: LMS.
+
+25
+00:01:27,563 --> 00:01:29,872
+Cada cor que você já viu chegou como três números,
+
+26
+00:01:29,872 --> 00:01:32,872
+com que força cada um dos seus cones L, M e S respondeu.
+
+27
+00:01:32,872 --> 00:01:35,873
+Mas não imagine um tipo de cone por canal RGB: não funciona assim.
+
+28
+00:01:35,873 --> 00:01:37,719
+Os cones L e M se sobrepõem amplamente,
+
+29
+00:01:37,719 --> 00:01:40,027
+e nenhum primário fala com um único tipo de cone.
+
+30
+00:01:40,027 --> 00:01:41,874
+O que o RGB te dá é controle:
+
+31
+00:01:41,874 --> 00:01:44,644
+misture os três primários e você pode ajustar quase qualquer resposta LMS
+
+32
+00:01:44,644 --> 00:01:45,105
+que quiser.
+
+33
+00:01:45,105 --> 00:01:48,106
+Cada etapa de um pipeline gráfico fala o seu próprio espaço de cor.
+
+34
+00:01:48,106 --> 00:01:51,799
+Para o sistema visual no fim desse pipeline, LMS é o espaço de cor de entrada.
+
+35
+00:01:51,799 --> 00:01:54,853
+Então, o que é a luz em si?
+
+36
+00:01:54,853 --> 00:01:59,433
+A luz visível é radiação eletromagnética que o seu olho consegue perceber,
+
+37
+00:01:59,433 --> 00:02:00,197
+nada mais.
+
+38
+00:02:00,197 --> 00:02:02,869
+É uma fatia fina do espectro eletromagnético,
+
+39
+00:02:02,869 --> 00:02:06,686
+comprimentos de onda de cerca de quatrocentos a setecentos nanômetros.
+
+40
+00:02:06,686 --> 00:02:10,885
+De um lado está o infravermelho, comprimentos de onda mais longos,
+
+41
+00:02:10,885 --> 00:02:12,031
+frequências mais baixas.
+
+42
+00:02:12,031 --> 00:02:15,466
+Do outro, o ultravioleta, mais curtos e mais altas.
+
+43
+00:02:15,466 --> 00:02:19,665
+Tudo o que você já viu vive dentro dessa banda estreita.
+
+44
+00:02:19,665 --> 00:02:24,243
+Uma luz tem uma cor, e a temperatura de cor dá-lhe nome.
+
+45
+00:02:24,243 --> 00:02:28,439
+Imagine um corpo negro ideal, opaco e não refletor, e aqueça-o.
+
+46
+00:02:28,439 --> 00:02:33,017
+Ele brilha, e a cor do brilho depende apenas da sua temperatura.
+
+47
+00:02:33,017 --> 00:02:38,358
+Combine uma luz com o corpo negro cujo brilho parece igual, e essa temperatura,
+
+48
+00:02:38,358 --> 00:02:41,410
+em kelvin, é a sua temperatura de cor.
+
+49
+00:02:41,410 --> 00:02:45,606
+Aqueça-o mais e o brilho muda, do vermelho, passando pelo branco,
+
+50
+00:02:45,606 --> 00:02:47,132
+em direção ao azul.
+
+51
+00:02:47,132 --> 00:02:51,490
+Por fim, o contraste: a diferença de luminância, ou de cor,
+
+52
+00:02:51,490 --> 00:02:54,660
+que permite a um objeto destacar-se do fundo.
+
+53
+00:02:54,660 --> 00:02:56,641
+E aqui está o fato-chave.
+
+54
+00:02:56,641 --> 00:03:00,999
+A sua visão é muito mais sensível a diferenças relativas do
+
+55
+00:03:00,999 --> 00:03:02,583
+que à luminância absoluta.
+
+56
+00:03:02,583 --> 00:03:06,942
+Duplique a luz numa sala, e a cena parece quase inalterada.
+
+57
+00:03:06,942 --> 00:03:10,903
+A aparência mantém-se estável através de enormes mudanças de iluminação,
+
+58
+00:03:10,903 --> 00:03:14,865
+porque o seu sistema visual lê razões, não quantidades brutas.

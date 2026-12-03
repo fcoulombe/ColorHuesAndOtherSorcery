@@ -1,0 +1,29 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:05.40,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 28 858 l 692 858 b 700 858 706 864 706 872 l 706 961 b 706 969 700 975 692 975 l 28 975 b 20 975 14 969 14 961 l 14 872 b 14 864 20 858 28 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:05.40,Cap,,0,0,0,,XYZ has a beautiful property: mix\Ntwo colors in any proportion,
+Dialogue: 0,0:00:05.40,0:00:10.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 688 858 694 864 694 872 l 694 961 b 694 969 688 975 680 975 l 40 975 b 32 975 26 969 26 961 l 26 872 b 26 864 32 858 40 858{\p0}
+Dialogue: 1,0:00:05.40,0:00:10.80,Cap,,0,0,0,,and the result lies exactly on the\Nstraight line between them.
+Dialogue: 0,0:00:10.80,0:00:12.27,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 89 910 l 631 910 b 639 910 645 916 645 924 l 645 961 b 645 969 639 975 631 975 l 89 975 b 81 975 75 969 75 961 l 75 924 b 75 916 81 910 89 910{\p0}
+Dialogue: 1,0:00:10.80,0:00:12.27,Cap,,0,0,0,,Mixing becomes geometry.
+Dialogue: 0,0:00:12.27,0:00:14.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 195 910 l 525 910 b 533 910 539 916 539 924 l 539 961 b 539 969 533 975 525 975 l 195 975 b 187 975 181 969 181 961 l 181 924 b 181 916 187 910 195 910{\p0}
+Dialogue: 1,0:00:12.27,0:00:14.72,Cap,,0,0,0,,But it has a flaw.
+Dialogue: 0,0:00:14.72,0:00:17.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 858 l 674 858 b 682 858 688 864 688 872 l 688 961 b 688 969 682 975 674 975 l 46 975 b 38 975 32 969 32 961 l 32 872 b 32 864 38 858 46 858{\p0}
+Dialogue: 1,0:00:14.72,0:00:17.67,Cap,,0,0,0,,XYZ is not perceptually uniform\N—
+Dialogue: 0,0:00:17.67,0:00:24.05,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 47 858 l 673 858 b 681 858 687 864 687 872 l 687 961 b 687 969 681 975 673 975 l 47 975 b 39 975 33 969 33 961 l 33 872 b 33 864 39 858 47 858{\p0}
+Dialogue: 1,0:00:17.67,0:00:24.05,Cap,,0,0,0,,equal steps in the numbers do\Nnot look like equal steps to your
+Dialogue: 0,0:00:24.05,0:00:24.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 311 910 l 409 910 b 417 910 423 916 423 924 l 423 961 b 423 969 417 975 409 975 l 311 975 b 303 975 297 969 297 961 l 297 924 b 297 916 303 910 311 910{\p0}
+Dialogue: 1,0:00:24.05,0:00:24.54,Cap,,0,0,0,,eye.
+Dialogue: 0,0:00:24.54,0:00:30.43,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 698 858 704 864 704 872 l 704 961 b 704 969 698 975 690 975 l 30 975 b 22 975 16 969 16 961 l 16 872 b 16 864 22 858 30 858{\p0}
+Dialogue: 1,0:00:24.54,0:00:30.43,Cap,,0,0,0,,So later models, CIELUV and\NCIELAB, were built on top of XYZ,
+Dialogue: 0,0:00:30.43,0:00:33.86,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 675 858 682 864 682 872 l 682 961 b 682 969 675 975 668 975 l 52 975 b 45 975 38 969 38 961 l 38 872 b 38 864 45 858 52 858{\p0}
+Dialogue: 1,0:00:30.43,0:00:33.86,Cap,,0,0,0,,stretching the space until\Ndistances matched perception.

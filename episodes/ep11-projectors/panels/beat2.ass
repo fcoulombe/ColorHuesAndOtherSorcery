@@ -1,0 +1,31 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.81,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 94 858 l 626 858 b 634 858 640 864 640 872 l 640 961 b 640 969 634 975 626 975 l 94 975 b 86 975 80 969 80 961 l 80 872 b 80 864 86 858 94 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:02.81,Cap,,0,0,0,,DLP builds the picture with\Nmirrors.
+Dialogue: 0,0:00:02.81,0:00:07.03,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 698 858 704 864 704 872 l 704 961 b 704 969 698 975 690 975 l 30 975 b 22 975 16 969 16 961 l 16 872 b 16 864 22 858 30 858{\p0}
+Dialogue: 1,0:00:02.81,0:00:07.03,Cap,,0,0,0,,Its chip, the DMD, carries millions\Nof tiny mirrors,
+Dialogue: 0,0:00:07.03,0:00:09.38,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 152 910 l 568 910 b 576 910 582 916 582 924 l 582 961 b 582 969 576 975 568 975 l 152 975 b 144 975 138 969 138 961 l 138 924 b 138 916 144 910 152 910{\p0}
+Dialogue: 1,0:00:07.03,0:00:09.38,Cap,,0,0,0,,and each one tilts on
+Dialogue: 0,0:00:09.38,0:00:15.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 56 858 l 664 858 b 672 858 678 864 678 872 l 678 961 b 678 969 672 975 664 975 l 56 975 b 48 975 42 969 42 961 l 42 872 b 42 864 48 858 56 858{\p0}
+Dialogue: 1,0:00:09.38,0:00:15.00,Cap,,0,0,0,,or off thousands of times a\Nsecond to shape a single pixel.
+Dialogue: 0,0:00:15.00,0:00:20.63,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 698 858 704 864 704 872 l 704 961 b 704 969 698 975 690 975 l 30 975 b 22 975 16 969 16 961 l 16 872 b 16 864 22 858 30 858{\p0}
+Dialogue: 1,0:00:15.00,0:00:20.63,Cap,,0,0,0,,A home projector usually has one\Nchip, plus a spinning color wheel.
+Dialogue: 0,0:00:20.63,0:00:24.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 55 858 l 665 858 b 672 858 679 864 679 872 l 679 961 b 679 969 672 975 665 975 l 55 975 b 48 975 41 969 41 961 l 41 872 b 41 864 48 858 55 858{\p0}
+Dialogue: 1,0:00:20.63,0:00:24.85,Cap,,0,0,0,,Color arrives in sequence: red,\Nthen green, then blue.
+Dialogue: 0,0:00:24.85,0:00:26.73,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 118 910 l 602 910 b 609 910 616 916 616 924 l 616 961 b 616 969 609 975 602 975 l 118 975 b 111 975 104 969 104 961 l 104 924 b 104 916 111 910 118 910{\p0}
+Dialogue: 1,0:00:24.85,0:00:26.73,Cap,,0,0,0,,Move your eyes quickly,
+Dialogue: 0,0:00:26.73,0:00:30.95,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 858 l 678 858 b 685 858 692 864 692 872 l 692 961 b 692 969 685 975 678 975 l 42 975 b 35 975 28 969 28 961 l 28 872 b 28 864 35 858 42 858{\p0}
+Dialogue: 1,0:00:26.73,0:00:30.95,Cap,,0,0,0,,and the colors can separate into\Nbrief rainbow fringes.
+Dialogue: 0,0:00:30.95,0:00:35.64,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 55 858 l 665 858 b 672 858 679 864 679 872 l 679 961 b 679 969 672 975 665 975 l 55 975 b 48 975 41 969 41 961 l 41 872 b 41 864 48 858 55 858{\p0}
+Dialogue: 1,0:00:30.95,0:00:35.64,Cap,,0,0,0,,Cinema projectors use three\Nchips, one per color: no wheel,
+Dialogue: 0,0:00:35.64,0:00:36.57,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 227 910 l 493 910 b 500 910 507 916 507 924 l 507 961 b 507 969 500 975 493 975 l 227 975 b 220 975 213 969 213 961 l 213 924 b 213 916 220 910 227 910{\p0}
+Dialogue: 1,0:00:35.64,0:00:36.57,Cap,,0,0,0,,no rainbows.

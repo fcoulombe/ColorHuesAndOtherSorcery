@@ -1,0 +1,219 @@
+1
+00:00:00,000 --> 00:00:04,286
+La dernière fois, RGB écrivait chaque couleur sous forme de trois nombres :
+
+2
+00:00:04,286 --> 00:00:07,253
+la quantité de rouge, de vert et de bleu.
+
+3
+00:00:07,253 --> 00:00:09,560
+Ce cube est parfait pour les machines.
+
+4
+00:00:09,560 --> 00:00:12,527
+Mais ce n'est pas ainsi que les gens parlent.
+
+5
+00:00:12,527 --> 00:00:16,154
+Personne ne décrit une peinture comme soixante pour cent de rouge
+
+6
+00:00:16,154 --> 00:00:18,132
+et vingt pour cent de vert.
+
+7
+00:00:18,132 --> 00:00:21,758
+Nous disons : c'est un orange profond, assez vif, plutôt sombre.
+
+8
+00:00:21,758 --> 00:00:24,396
+HSV et HSL sont deux modèles de couleur
+
+9
+00:00:24,396 --> 00:00:26,374
+qui réarrangent exactement les mêmes couleurs,
+
+10
+00:00:26,374 --> 00:00:30,000
+avec des mots plus proches de notre façon de les voir.
+
+11
+00:00:30,000 --> 00:00:31,803
+Première coordonnée : la teinte.
+
+12
+00:00:31,803 --> 00:00:37,211
+La teinte est la partie d'une couleur qui permet de la nommer : rouge, orange,
+
+13
+00:00:37,211 --> 00:00:38,654
+jaune, vert, bleu, violet.
+
+14
+00:00:38,654 --> 00:00:42,259
+Dans HSV, la teinte est un angle sur un cercle.
+
+15
+00:00:42,259 --> 00:00:44,783
+Le rouge se trouve à zéro degré.
+
+16
+00:00:44,783 --> 00:00:48,389
+Tournez jusqu'à cent vingt degrés et vous atteignez le vert.
+
+17
+00:00:48,389 --> 00:00:50,552
+Deux cent quarante : le bleu.
+
+18
+00:00:50,552 --> 00:00:54,879
+Continuez de tourner et vous revenez au rouge à trois cent soixante.
+
+19
+00:00:54,879 --> 00:00:59,567
+Un tour complet du cercle visite toutes les familles de couleurs qui existent.
+
+20
+00:00:59,567 --> 00:01:01,407
+Deuxième coordonnée : la saturation.
+
+21
+00:01:01,407 --> 00:01:03,615
+La saturation, c'est la pureté :
+
+22
+00:01:03,615 --> 00:01:08,399
+à quel point une couleur semble colorée par rapport à sa propre luminosité.
+
+23
+00:01:08,399 --> 00:01:12,447
+Ou, dit autrement, à quel point elle est libre de blancheur.
+
+24
+00:01:12,447 --> 00:01:17,599
+Une saturation totale est vive : une tomate mûre, un feu de signalisation net.
+
+25
+00:01:17,599 --> 00:01:20,175
+Réduisez la saturation et le blanc s'infiltre.
+
+26
+00:01:20,175 --> 00:01:22,751
+La couleur devient pâle, délavée, puis grise.
+
+27
+00:01:22,751 --> 00:01:27,904
+Et une surface garde à peu près la même saturation quand la lumière change,
+
+28
+00:01:27,904 --> 00:01:30,480
+jusqu'à ce que la luminosité devienne extrême.
+
+29
+00:01:30,480 --> 00:01:35,242
+Troisième coordonnée — et c'est ici que les deux modèles se séparent.
+
+30
+00:01:35,242 --> 00:01:40,005
+HSV l'appelle la valeur : à quel point la couleur est lumineuse,
+
+31
+00:01:40,005 --> 00:01:43,180
+du noir jusqu'à la teinte pure et complète.
+
+32
+00:01:43,180 --> 00:01:45,165
+HSL l'appelle plutôt la luminosité.
+
+33
+00:01:45,165 --> 00:01:47,943
+La luminosité n'est pas la lumière elle-même.
+
+34
+00:01:47,943 --> 00:01:50,325
+La luminance est la mesure physique.
+
+35
+00:01:50,325 --> 00:01:53,500
+La luminosité est votre perception de cette luminance,
+
+36
+00:01:53,500 --> 00:01:58,263
+jugée par rapport à un objet éclairé de façon semblable, tout près.
+
+37
+00:01:58,263 --> 00:02:00,644
+Même lumière, environnement différent, luminosité différente.
+
+38
+00:02:00,644 --> 00:02:04,613
+C'est pourquoi HSL semble souvent plus proche de la perception.
+
+39
+00:02:04,613 --> 00:02:05,625
+Imaginez la géométrie.
+
+40
+00:02:05,625 --> 00:02:10,685
+HSV est souvent dessiné comme un cône, ou un cylindre : la teinte tout autour,
+
+41
+00:02:10,685 --> 00:02:13,047
+la saturation du centre gris vers l'extérieur,
+
+42
+00:02:13,047 --> 00:02:15,746
+la valeur du point noir jusqu'au bord lumineux.
+
+43
+00:02:15,746 --> 00:02:21,480
+HSL étire cette forme pour que le blanc et le noir se terminent tous deux en pointe,
+
+44
+00:02:21,480 --> 00:02:24,517
+avec les couleurs les plus pures vers le milieu.
+
+45
+00:02:24,517 --> 00:02:26,878
+Vous avez déjà rencontré les deux :
+
+46
+00:02:26,878 --> 00:02:29,577
+presque chaque sélecteur de couleur sur votre téléphone
+
+47
+00:02:29,577 --> 00:02:32,613
+ou votre ordinateur est l'une de ces formes déguisée.
+
+48
+00:02:32,613 --> 00:02:36,870
+Alors retenez ceci : HSV et HSL n'inventent aucune couleur nouvelle.
+
+49
+00:02:36,870 --> 00:02:41,126
+Ils prennent le cube RGB et lui donnent des coordonnées humaines.
+
+50
+00:02:41,126 --> 00:02:44,222
+La teinte nomme la famille, sous forme d'angle.
+
+51
+00:02:44,222 --> 00:02:47,317
+La saturation mesure la pureté, l'absence de blanc.
+
+52
+00:02:47,317 --> 00:02:52,348
+Et la valeur, ou la luminosité, dit à quel point elle semble lumineuse.
+
+53
+00:02:52,348 --> 00:02:53,509
+Les mêmes couleurs.
+
+54
+00:02:53,509 --> 00:02:55,443
+Les mêmes nombres en dessous.
+
+55
+00:02:55,443 --> 00:02:59,313
+Simplement arrangés comme les gens décrivent vraiment ce qu'ils voient.

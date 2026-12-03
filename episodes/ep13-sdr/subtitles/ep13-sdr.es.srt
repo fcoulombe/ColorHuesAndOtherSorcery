@@ -1,0 +1,203 @@
+1
+00:00:00,000 --> 00:00:03,478
+SDR significa rango dinámico estándar.
+
+2
+00:00:03,478 --> 00:00:09,109
+Es el mundo del vídeo heredado del viejo tubo de rayos catódicos, el CRT.
+
+3
+00:00:09,109 --> 00:00:11,565
+Sus límites son los límites del tubo.
+
+4
+00:00:11,565 --> 00:00:16,043
+El brillo máximo se sitúa en torno a cien candelas por metro cuadrado.
+
+5
+00:00:16,043 --> 00:00:18,565
+El negro se sitúa en torno a cero coma uno.
+
+6
+00:00:18,565 --> 00:00:24,761
+Divide uno entre el otro y obtienes aproximadamente mil a uno: ese es todo el rango.
+
+7
+00:00:24,761 --> 00:00:30,342
+Y el color está igual de limitado, restringido a la gama Rec.709, sRGB,
+
+8
+00:00:30,342 --> 00:00:31,630
+que vimos antes.
+
+9
+00:00:32,459 --> 00:00:37,633
+Como todo en el mundo SDR, su función de transferencia es el gamma.
+
+10
+00:00:37,633 --> 00:00:41,636
+Las señales SDR se codifican con una curva gamma,
+
+11
+00:00:41,636 --> 00:00:46,529
+y en el lado de la pantalla la referencia es BT.1886,
+
+12
+00:00:46,529 --> 00:00:49,198
+el estándar que formalizó esa curva.
+
+13
+00:00:49,198 --> 00:00:52,877
+Ya curvamos señales con gamma en los episodios cinco y seis,
+
+14
+00:00:52,877 --> 00:00:55,886
+así que tómalo como un puntero, no una repetición:
+
+15
+00:00:55,886 --> 00:01:00,568
+el gamma es simplemente cómo el SDR pasa de la luz a los números.
+
+16
+00:01:01,395 --> 00:01:08,656
+Ahora, el espacio de color en el corazón del SDR: sRGB, el RGB estándar.
+
+17
+00:01:08,656 --> 00:01:14,668
+Fue creado por HP y Microsoft en mil novecientos noventa y seis,
+
+18
+00:01:14,668 --> 00:01:19,678
+y luego estandarizado por la CEI, la Comisión Electrotécnica Internacional.
+
+19
+00:01:19,678 --> 00:01:24,025
+Se construyó en torno a las condiciones típicas de visualización de la HDTV.
+
+20
+00:01:24,025 --> 00:01:26,917
+Hoy es el espacio de color de la web.
+
+21
+00:01:26,917 --> 00:01:32,569
+Cuando una imagen no lleva ningún perfil de color, la web simplemente asume sRGB.
+
+22
+00:01:32,569 --> 00:01:38,243
+Esencialmente, toda imagen en línea sin etiquetar se trata como sRGB.
+
+23
+00:01:39,269 --> 00:01:42,595
+La curva sRGB suele llamarse gamma dos coma dos,
+
+24
+00:01:42,595 --> 00:01:48,878
+pero no es una curva de potencia pura, y tampoco es un simple gamma dos coma cuatro.
+
+25
+00:01:48,878 --> 00:01:52,139
+Son dos funciones unidas en un solo punto.
+
+26
+00:01:52,139 --> 00:01:52,875
+Para decodificar:
+
+27
+00:01:52,875 --> 00:01:58,027
+si un valor sRGB es cero coma cero cuatro cero cuatro cinco o menos,
+
+28
+00:01:58,027 --> 00:02:02,443
+divide entre doce coma noventa y dos para obtener la luz lineal.
+
+29
+00:02:02,443 --> 00:02:06,448
+Por encima de ese punto, suma cero coma cero cinco cinco,
+
+30
+00:02:06,448 --> 00:02:08,997
+divide entre uno coma cero cinco cinco,
+
+31
+00:02:08,997 --> 00:02:12,639
+y eleva el resultado a la potencia dos coma cuatro.
+
+32
+00:02:12,639 --> 00:02:15,136
+La codificación es la inversa exacta:
+
+33
+00:02:15,136 --> 00:02:20,963
+por debajo de cero coma cero cero tres uno tres cero ocho en lineal,
+
+34
+00:02:20,963 --> 00:02:25,958
+multiplica por doce coma noventa y dos; por encima, la potencia inversa,
+
+35
+00:02:25,958 --> 00:02:26,791
+mismo desplazamiento.
+
+36
+00:02:26,791 --> 00:02:30,709
+Los dos umbrales son el mismo punto visto desde ambos lados:
+
+37
+00:02:30,709 --> 00:02:36,052
+divide el primero entre doce coma noventa y dos y caes exactamente en el segundo.
+
+38
+00:02:36,052 --> 00:02:37,943
+¿Por qué el tramo recto?
+
+39
+00:02:37,943 --> 00:02:42,686
+La pendiente de una curva de potencia pura sube hacia el infinito cerca de cero, así
+
+40
+00:02:42,686 --> 00:02:47,726
+que el menor error de redondeo en la señal explotaría en un gran error en la luz.
+
+41
+00:02:47,726 --> 00:02:52,613
+El segmento recto reemplaza esa pendiente infinita por una fija y suave:
+
+42
+00:02:52,613 --> 00:02:55,465
+uno sobre doce coma noventa y dos.
+
+43
+00:02:55,465 --> 00:02:57,700
+Las constantes están elegidas, no son arbitrarias:
+
+44
+00:02:57,700 --> 00:03:01,214
+hacen que los dos segmentos se unan exactamente en el umbral,
+
+45
+00:03:01,214 --> 00:03:03,769
+con el mismo valor y la misma pendiente.
+
+46
+00:03:03,769 --> 00:03:05,139
+Sin quiebre.
+
+47
+00:03:05,139 --> 00:03:06,345
+En todo el rango,
+
+48
+00:03:06,345 --> 00:03:09,965
+la pareja sigue comportándose como un gamma de aproximadamente dos coma dos.
+
+49
+00:03:09,965 --> 00:03:11,832
+Y a ocho bits por canal,
+
+50
+00:03:11,832 --> 00:03:15,256
+ese pie mantiene utilizables los aproximadamente veinte valores de código más
+
+51
+00:03:15,256 --> 00:03:17,747
+oscuros, en lugar de aplastarlos en el ruido.

@@ -1,0 +1,25 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.45,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 76 858 l 644 858 b 652 858 658 864 658 872 l 658 961 b 658 969 652 975 644 975 l 76 975 b 68 975 62 969 62 961 l 62 872 b 62 864 68 858 76 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:02.45,Cap,,0,0,0,,Mixing paint means stacking\Nthose filters.
+Dialogue: 0,0:00:02.45,0:00:05.71,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 85 858 l 635 858 b 643 858 649 864 649 872 l 649 961 b 649 969 643 975 635 975 l 85 975 b 77 975 71 969 71 961 l 71 872 b 71 864 77 858 85 858{\p0}
+Dialogue: 1,0:00:02.45,0:00:05.71,Cap,,0,0,0,,Add a second layer, and the\Nabsorptions multiply:
+Dialogue: 0,0:00:05.71,0:00:08.97,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 51 858 l 669 858 b 676 858 683 864 683 872 l 683 961 b 683 969 676 975 669 975 l 51 975 b 44 975 37 969 37 961 l 37 872 b 37 864 44 858 51 858{\p0}
+Dialogue: 1,0:00:05.71,0:00:08.97,Cap,,0,0,0,,each layer removes its share of\Nwhatever remains.
+Dialogue: 0,0:00:08.97,0:00:13.05,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 61 858 l 659 858 b 667 858 673 864 673 872 l 673 961 b 673 969 667 975 659 975 l 61 975 b 53 975 47 969 47 961 l 47 872 b 47 864 53 858 61 858{\p0}
+Dialogue: 1,0:00:08.97,0:00:13.05,Cap,,0,0,0,,In the ideal block-dye model,\Nblue plus yellow makes green.
+Dialogue: 0,0:00:13.05,0:00:16.73,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 41 858 l 679 858 b 687 858 693 864 693 872 l 693 961 b 693 969 687 975 679 975 l 41 975 b 33 975 27 969 27 961 l 27 872 b 27 864 33 858 41 858{\p0}
+Dialogue: 1,0:00:13.05,0:00:16.73,Cap,,0,0,0,,The blue layer removes one part\Nof the spectrum.
+Dialogue: 0,0:00:16.73,0:00:18.77,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 106 858 l 614 858 b 621 858 628 864 628 872 l 628 961 b 628 969 621 975 614 975 l 106 975 b 99 975 92 969 92 961 l 92 872 b 92 864 99 858 106 858{\p0}
+Dialogue: 1,0:00:16.73,0:00:18.77,Cap,,0,0,0,,The yellow layer removes\Nanother.
+Dialogue: 0,0:00:18.77,0:00:23.66,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 32 858 l 688 858 b 696 858 702 864 702 872 l 702 961 b 702 969 696 975 688 975 l 32 975 b 24 975 18 969 18 961 l 18 872 b 18 864 24 858 32 858{\p0}
+Dialogue: 1,0:00:18.77,0:00:23.66,Cap,,0,0,0,,The band both layers let through,\Nthe band they share, is green.

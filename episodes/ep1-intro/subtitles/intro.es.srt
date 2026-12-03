@@ -1,0 +1,231 @@
+1
+00:00:00,000 --> 00:00:02,309
+sRGB. Eso es bastante sencillo, ¿no?
+
+2
+00:00:02,309 --> 00:00:06,158
+Esa es la pregunta que me metió en este lío.
+
+3
+00:00:06,158 --> 00:00:11,547
+Se la hice al jefe de lookdev del estudio de efectos visuales donde trabajaba.
+
+4
+00:00:11,547 --> 00:00:14,626
+Solo me miró fijamente, con cara de aturdido.
+
+5
+00:00:14,626 --> 00:00:18,475
+Se notaba que tenía demasiadas cicatrices de batalla del color.
+
+6
+00:00:18,475 --> 00:00:20,400
+Y eso despertó mi interés.
+
+7
+00:00:20,400 --> 00:00:23,213
+Entonces, ¿qué son los colores, en realidad?
+
+8
+00:00:23,213 --> 00:00:27,634
+Si lo piensas, un color no existe realmente sin un observador:
+
+9
+00:00:27,634 --> 00:00:30,045
+la luz rebota en el mundo,
+
+10
+00:00:30,045 --> 00:00:35,672
+llega a tu ojo y tu sistema visual la interpreta como una imagen colorida.
+
+11
+00:00:35,672 --> 00:00:40,494
+El rojo no existe realmente, excepto como palabra para un cierto tono.
+
+12
+00:00:40,494 --> 00:00:45,719
+Y probablemente te has preguntado: ¿tu verde es el mismo que mi verde?
+
+13
+00:00:45,719 --> 00:00:49,738
+Podemos ponernos de acuerdo fácilmente en que algo es rojo.
+
+14
+00:00:49,738 --> 00:00:52,953
+Pero intenta comunicar un tono específico de rojo.
+
+15
+00:00:52,953 --> 00:00:55,766
+Oscuro, claro, vibrante: eso no es preciso.
+
+16
+00:00:55,766 --> 00:00:58,579
+Intenta explicárselo al dependiente de la ferretería.
+
+17
+00:00:58,579 --> 00:01:03,000
+Una foto tampoco servirá: nadie sabe con qué luz se tomó.
+
+18
+00:01:03,000 --> 00:01:04,190
+Cinco años después,
+
+19
+00:01:04,190 --> 00:01:10,932
+sigo tratando de entender sRGB y todo lo que gira en torno a la ciencia del color.
+
+20
+00:01:10,932 --> 00:01:14,898
+Porque los colores son fundamentales en los gráficos por computadora.
+
+21
+00:01:14,898 --> 00:01:18,070
+Decodificas el color de cada imagen que entra
+
+22
+00:01:18,070 --> 00:01:21,639
+y lo vuelves a codificar camino a la pantalla.
+
+23
+00:01:21,639 --> 00:01:24,812
+Si lo haces mal, obtienes ruido, imprecisión, recorte:
+
+24
+00:01:24,812 --> 00:01:28,381
+mala calidad visual que ningún algoritmo posterior puede deshacer.
+
+25
+00:01:28,381 --> 00:01:33,140
+Corriges un problema de color y rompes otros tres casos de uso.
+
+26
+00:01:33,140 --> 00:01:36,313
+Eso es el infierno del color, amigo mío.
+
+27
+00:01:36,313 --> 00:01:38,021
+Y aquí está la paradoja.
+
+28
+00:01:38,021 --> 00:01:41,436
+La mayoría de la gente cree que entiende los colores.
+
+29
+00:01:41,436 --> 00:01:43,485
+En el fondo, no los entiende.
+
+30
+00:01:43,485 --> 00:01:48,267
+Así que todo el tema se descuida, se pospone, se parchea y se remienda,
+
+31
+00:01:48,267 --> 00:01:51,341
+hasta el final, cuando alguien encuentra el caso límite
+
+32
+00:01:51,341 --> 00:01:54,414
+que convierte los colores malos en un problema bloqueante.
+
+33
+00:01:54,414 --> 00:01:56,122
+Entonces toca remar a contracorriente,
+
+34
+00:01:56,122 --> 00:01:59,879
+aplicando correcciones que cambian los colores no solo en un producto,
+
+35
+00:01:59,879 --> 00:02:02,270
+sino en toda una línea de productos.
+
+36
+00:02:02,270 --> 00:02:04,082
+¿Por qué es tan frágil?
+
+37
+00:02:04,082 --> 00:02:06,981
+Porque el color no es una sola cosa.
+
+38
+00:02:06,981 --> 00:02:10,605
+Las cámaras y los sensores lo interpretan de manera diferente.
+
+39
+00:02:10,605 --> 00:02:13,867
+Los formatos de archivo lo almacenan de manera diferente.
+
+40
+00:02:13,867 --> 00:02:18,940
+Las API, las bibliotecas y el hardware lo leen cada uno a su manera.
+
+41
+00:02:18,940 --> 00:02:20,752
+Y los estándares siguen evolucionando.
+
+42
+00:02:20,752 --> 00:02:24,739
+Si no defines el color estrictamente, todo tu pipeline sufre, silenciosamente,
+
+43
+00:02:24,739 --> 00:02:25,826
+en cada paso.
+
+44
+00:02:25,826 --> 00:02:31,596
+Y en el extremo receptor está la parte más extraña del pipeline: tu sistema visual.
+
+45
+00:02:31,596 --> 00:02:35,828
+Todos tienen uno, y el de cada persona es ligeramente diferente.
+
+46
+00:02:35,828 --> 00:02:41,213
+¿Recuerdas el vestido en el que nadie se ponía de acuerdo: azul y negro,
+
+47
+00:02:41,213 --> 00:02:42,752
+o blanco y dorado?
+
+48
+00:02:42,752 --> 00:02:43,906
+La misma imagen.
+
+49
+00:02:43,906 --> 00:02:44,676
+Colores diferentes.
+
+50
+00:02:44,676 --> 00:02:46,984
+Porque tu cerebro es increíblemente flexible:
+
+51
+00:02:46,984 --> 00:02:49,292
+completa información involuntariamente, adivinando la luz,
+
+52
+00:02:49,292 --> 00:02:51,600
+antes de que veas el resultado.
+
+53
+00:02:51,600 --> 00:02:54,086
+Entonces: los mismos números, colores diferentes.
+
+54
+00:02:54,086 --> 00:02:56,157
+La misma imagen, cerebros diferentes.
+
+55
+00:02:56,157 --> 00:02:59,886
+Si quieres aprender a salir del infierno del color,
+
+56
+00:02:59,886 --> 00:03:04,857
+cómo funciona realmente el color, desde la luz, pasando por los números,
+
+57
+00:03:04,857 --> 00:03:07,757
+hasta tu pantalla, esto es para ti.
+
+58
+00:03:07,757 --> 00:03:09,000
+Vamos a desenredarlo.

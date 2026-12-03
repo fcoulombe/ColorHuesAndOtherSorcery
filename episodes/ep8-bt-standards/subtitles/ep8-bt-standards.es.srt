@@ -1,0 +1,251 @@
+1
+00:00:00,000 --> 00:00:03,760
+Estos estándares tienen un autor, y conviene conocerlo primero.
+
+2
+00:00:03,760 --> 00:00:07,101
+La ITU es la Unión Internacional de Telecomunicaciones,
+
+3
+00:00:07,101 --> 00:00:12,114
+la agencia de las Naciones Unidas para la tecnología de la comunicación.
+
+4
+00:00:12,114 --> 00:00:15,874
+Su sector de radiocomunicaciones, el ITU-R, publica las Recomendaciones:
+
+5
+00:00:15,874 --> 00:00:20,051
+documentos formales, cada uno con una serie y un número,
+
+6
+00:00:20,051 --> 00:00:24,229
+que definen cómo se supone que debe funcionar la radiodifusión.
+
+7
+00:00:24,229 --> 00:00:27,988
+La serie BT es la serie de la televisión.
+
+8
+00:00:27,988 --> 00:00:33,837
+Rec.709, la Recomendación BT.709, es el documento que fijó los colores de la HDTV.
+
+9
+00:00:33,837 --> 00:00:40,103
+Rec.2020 es su sucesor para la ultra alta definición, con una gama mucho más amplia.
+
+10
+00:00:40,103 --> 00:00:45,951
+Así que un número BT no es un espacio de color por sí mismo:
+
+11
+00:00:45,951 --> 00:00:49,293
+es la dirección del documento que define uno.
+
+12
+00:00:49,293 --> 00:00:52,217
+Y estos documentos no son sugerencias vagas:
+
+13
+00:00:52,217 --> 00:00:57,230
+fijan los números en los que todos deben ponerse de acuerdo, para
+
+14
+00:00:57,230 --> 00:01:02,243
+que un programa hecho en cualquier lugar se reproduzca correctamente en todas
+
+15
+00:01:02,243 --> 00:01:05,167
+partes.
+
+16
+00:01:05,167 --> 00:01:08,796
+Cada estándar aquí puede dibujarse como una sola imagen.
+
+17
+00:01:08,796 --> 00:01:13,635
+Toma el mapa de todos los colores visibles: el diagrama de cromaticidad.
+
+18
+00:01:13,635 --> 00:01:18,474
+Un estándar elige tres primarios, un rojo, un verde y un azul,
+
+19
+00:01:18,474 --> 00:01:20,894
+y los une en un triángulo.
+
+20
+00:01:20,894 --> 00:01:22,910
+Ese triángulo es la gama:
+
+21
+00:01:22,910 --> 00:01:27,749
+todos los colores que el sistema puede reproducir viven dentro de él.
+
+22
+00:01:27,749 --> 00:01:34,201
+Y una cosa nunca cambia: el punto blanco, D65, el blanco de la luz del día,
+
+23
+00:01:34,201 --> 00:01:35,814
+situado en el centro.
+
+24
+00:01:35,814 --> 00:01:38,637
+Los estándares difieren porque sus triángulos difieren.
+
+25
+00:01:38,637 --> 00:01:45,101
+Pero un estándar es más que su triángulo: cada documento es un paquete completo.
+
+26
+00:01:45,101 --> 00:01:50,181
+Fija los primarios y el punto blanco, y también la resolución,
+
+27
+00:01:50,181 --> 00:01:52,951
+las frecuencias de imagen, el barrido,
+
+28
+00:01:52,951 --> 00:01:58,492
+la profundidad de bits y cómo los colores se convierten en números.
+
+29
+00:01:58,492 --> 00:02:03,110
+Rec.601, de 1982, convirtió la televisión analógica en vídeo digital:
+
+30
+00:02:03,110 --> 00:02:07,266
+720 muestras por línea, 486 o 576 líneas, entrelazado,
+
+31
+00:02:07,266 --> 00:02:11,421
+25 fotogramas por segundo o algo menos de 30.
+
+32
+00:02:11,421 --> 00:02:17,886
+Rec.709, en los años noventa, lo reconstruyó para la alta definición: 1920 por 1080,
+
+33
+00:02:17,886 --> 00:02:22,504
+en 16:9, progresivo, frecuencias de imagen de 24 a 60.
+
+34
+00:02:22,504 --> 00:02:26,198
+Su triángulo crece ligeramente, sobre el mismo D65.
+
+35
+00:02:26,198 --> 00:02:32,662
+Y el giro: sRGB usa exactamente los mismos primarios y el mismo punto blanco,
+
+36
+00:02:32,662 --> 00:02:38,203
+así que los colores HD son también los colores de la web.
+
+37
+00:02:38,203 --> 00:02:44,503
+Rec.2020, de 2012, lleva el paquete a la ultra alta definición: imágenes 4K y 8K,
+
+38
+00:02:44,503 --> 00:02:50,383
+solo progresivo, 10 o 12 bits de profundidad, frecuencias de imagen de hasta 120.
+
+39
+00:02:50,383 --> 00:02:52,903
+Y el triángulo da un salto:
+
+40
+00:02:52,903 --> 00:02:57,943
+sus tres primarios se sientan en el borde mismo del mapa visible,
+
+41
+00:02:57,943 --> 00:03:00,883
+longitudes de onda únicas de color puro.
+
+42
+00:03:00,883 --> 00:03:05,923
+Rec.2100, de 2016, mantiene esa gama amplia y ese rango de frecuencias,
+
+43
+00:03:05,923 --> 00:03:10,543
+y cambia lo único que quedaba: cómo se codifica el brillo.
+
+44
+00:03:10,543 --> 00:03:14,323
+Fuera la vieja curva gamma; entran PQ y HLG,
+
+45
+00:03:14,323 --> 00:03:18,523
+dos funciones de transferencia creadas para el alto rango dinámico.
+
+46
+00:03:18,523 --> 00:03:23,143
+Eso es la televisión HDR, y el patrón es el punto:
+
+47
+00:03:23,143 --> 00:03:28,603
+cada generación mantiene la forma del paquete y ensancha cada número que contiene.
+
+48
+00:03:28,603 --> 00:03:34,474
+Una pieza que Rec.709 dejó abierta: qué hace la pantalla misma con la señal.
+
+49
+00:03:34,474 --> 00:03:36,990
+BT.1886, de 2011, llenó ese hueco:
+
+50
+00:03:36,990 --> 00:03:42,022
+es la curva de pantalla de referencia para el rango dinámico estándar.
+
+51
+00:03:42,022 --> 00:03:47,054
+Aproximadamente un gamma de 2,4, con un pequeño desplazamiento en el negro:
+
+52
+00:03:47,054 --> 00:03:50,828
+la respuesta de los viejos monitores de estudio CRT,
+
+53
+00:03:50,828 --> 00:03:54,603
+escrita para que cada pantalla apunte al mismo objetivo.
+
+54
+00:03:54,603 --> 00:03:57,119
+No dice nada sobre el color:
+
+55
+00:03:57,119 --> 00:04:02,570
+puramente cómo el brillo que entra se convierte en el brillo que sale.
+
+56
+00:04:02,570 --> 00:04:07,931
+El último documento no es una forma de hacer imágenes:
+
+57
+00:04:07,931 --> 00:04:10,612
+es el diccionario para etiquetarlas.
+
+58
+00:04:10,612 --> 00:04:18,117
+H.273, conocido como CICP, da un número a cada elección de color: qué primarios,
+
+59
+00:04:18,117 --> 00:04:20,262
+qué transferencia, qué matriz.
+
+60
+00:04:20,262 --> 00:04:26,695
+Esos tres números viajan dentro del flujo y del archivo, en H.264,
+
+61
+00:04:26,695 --> 00:04:30,984
+en H.265 y en los códecs que siguieron.
+
+62
+00:04:30,984 --> 00:04:37,417
+Así, un reproductor sabe si los números significan 601, 709 o 2020,
+
+63
+00:04:37,417 --> 00:04:41,170
+y muestra la imagen como debía verse.

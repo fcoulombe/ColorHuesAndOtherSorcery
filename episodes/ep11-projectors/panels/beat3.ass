@@ -1,0 +1,29 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.92,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 54 910 l 666 910 b 673 910 680 916 680 924 l 680 961 b 680 969 673 975 666 975 l 54 975 b 47 975 40 969 40 961 l 40 924 b 40 916 47 910 54 910{\p0}
+Dialogue: 1,0:00:00.00,0:00:01.92,Cap,,0,0,0,,3LCD takes the opposite route.
+Dialogue: 0,0:00:01.92,0:00:05.38,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 858 l 691 858 b 699 858 705 864 705 872 l 705 961 b 705 969 699 975 691 975 l 29 975 b 21 975 15 969 15 961 l 15 872 b 15 864 21 858 29 858{\p0}
+Dialogue: 1,0:00:01.92,0:00:05.38,Cap,,0,0,0,,White light is split into red, green,\Nand blue,
+Dialogue: 0,0:00:05.38,0:00:09.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 54 858 l 666 858 b 674 858 680 864 680 872 l 680 961 b 680 969 674 975 666 975 l 54 975 b 46 975 40 969 40 961 l 40 872 b 40 864 46 858 54 858{\p0}
+Dialogue: 1,0:00:05.38,0:00:09.22,Cap,,0,0,0,,and each color passes through\Nits own small LCD panel.
+Dialogue: 0,0:00:09.22,0:00:12.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 67 858 l 653 858 b 661 858 667 864 667 872 l 667 961 b 667 969 661 975 653 975 l 67 975 b 59 975 53 969 53 961 l 53 872 b 53 864 59 858 67 858{\p0}
+Dialogue: 1,0:00:09.22,0:00:12.67,Cap,,0,0,0,,A prism recombines the three\Ninto one full-color picture.
+Dialogue: 0,0:00:12.67,0:00:16.51,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 85 858 l 635 858 b 643 858 649 864 649 872 l 649 961 b 649 969 643 975 635 975 l 85 975 b 77 975 71 969 71 961 l 71 872 b 71 864 77 858 85 858{\p0}
+Dialogue: 1,0:00:12.67,0:00:16.51,Cap,,0,0,0,,Because all three colors are\Nmade at the same time,
+Dialogue: 0,0:00:16.51,0:00:18.43,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 100 910 l 620 910 b 628 910 634 916 634 924 l 634 961 b 634 969 628 975 620 975 l 100 975 b 92 975 86 969 86 961 l 86 924 b 86 916 92 910 100 910{\p0}
+Dialogue: 1,0:00:16.51,0:00:18.43,Cap,,0,0,0,,there is no rainbow effect,
+Dialogue: 0,0:00:18.43,0:00:20.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 84 858 l 636 858 b 644 858 650 864 650 872 l 650 961 b 650 969 644 975 636 975 l 84 975 b 76 975 70 969 70 961 l 70 872 b 70 864 76 858 84 858{\p0}
+Dialogue: 1,0:00:18.43,0:00:20.74,Cap,,0,0,0,,and color brightness equals\Nwhite brightness.
+Dialogue: 0,0:00:20.74,0:00:23.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 50 858 l 670 858 b 677 858 684 864 684 872 l 684 961 b 684 969 677 975 670 975 l 50 975 b 43 975 36 969 36 961 l 36 872 b 36 864 43 858 50 858{\p0}
+Dialogue: 1,0:00:20.74,0:00:23.04,Cap,,0,0,0,,The trade-offs are softer native\Nblacks,
+Dialogue: 0,0:00:23.04,0:00:27.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 692 858 699 864 699 872 l 699 961 b 699 969 692 975 685 975 l 35 975 b 28 975 21 969 21 961 l 21 872 b 21 864 28 858 35 858{\p0}
+Dialogue: 1,0:00:23.04,0:00:27.65,Cap,,0,0,0,,and a faint pixel grid you can see\Nif you sit close.

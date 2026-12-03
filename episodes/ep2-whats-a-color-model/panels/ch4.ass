@@ -1,0 +1,33 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.30,0:00:02.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 910 l 681 910 b 689 910 695 916 695 924 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 924 b 25 916 31 910 39 910{\p0}
+Dialogue: 1,0:00:00.30,0:00:02.39,Cap,,0,0,0,,But which numbers are allowed?
+Dialogue: 0,0:00:02.39,0:00:03.64,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 214 910 l 506 910 b 513 910 520 916 520 924 l 520 961 b 520 969 513 975 506 975 l 214 975 b 207 975 200 969 200 961 l 200 924 b 200 916 207 910 214 910{\p0}
+Dialogue: 1,0:00:02.39,0:00:03.64,Cap,,0,0,0,,In a computer,
+Dialogue: 0,0:00:03.64,0:00:08.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 66 858 l 654 858 b 662 858 668 864 668 872 l 668 961 b 668 969 662 975 654 975 l 66 975 b 58 975 52 969 52 961 l 52 872 b 52 864 58 858 66 858{\p0}
+Dialogue: 1,0:00:03.64,0:00:08.22,Cap,,0,0,0,,each component is an integer\Nwith a limited set of values.
+Dialogue: 0,0:00:08.22,0:00:10.73,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 83 910 l 637 910 b 645 910 651 916 651 924 l 651 961 b 651 969 645 975 637 975 l 83 975 b 75 975 69 969 69 961 l 69 924 b 69 916 75 910 83 910{\p0}
+Dialogue: 1,0:00:08.22,0:00:10.73,Cap,,0,0,0,,That limit is the color depth.
+Dialogue: 0,0:00:10.73,0:00:14.90,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 32 858 l 688 858 b 695 858 702 864 702 872 l 702 961 b 702 969 695 975 688 975 l 32 975 b 25 975 18 969 18 961 l 18 872 b 18 864 25 858 32 858{\p0}
+Dialogue: 1,0:00:10.73,0:00:14.90,Cap,,0,0,0,,One bit per component gives two\Nvalues: zero or one.
+Dialogue: 0,0:00:14.90,0:00:18.23,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 45 858 l 675 858 b 683 858 689 864 689 872 l 689 961 b 689 969 683 975 675 975 l 45 975 b 37 975 31 969 31 961 l 31 872 b 31 864 37 858 45 858{\p0}
+Dialogue: 1,0:00:14.90,0:00:18.23,Cap,,0,0,0,,Eight bits give two hundred fifty\Nsix values,
+Dialogue: 0,0:00:18.23,0:00:20.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 66 910 l 654 910 b 662 910 668 916 668 924 l 668 961 b 668 969 662 975 654 975 l 66 975 b 58 975 52 969 52 961 l 52 924 b 52 916 58 910 66 910{\p0}
+Dialogue: 1,0:00:18.23,0:00:20.74,Cap,,0,0,0,,zero to two hundred fifty five.
+Dialogue: 0,0:00:20.74,0:00:23.66,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 51 858 l 669 858 b 677 858 683 864 683 872 l 683 961 b 683 969 677 975 669 975 l 51 975 b 43 975 37 969 37 961 l 37 872 b 37 864 43 858 51 858{\p0}
+Dialogue: 1,0:00:20.74,0:00:23.66,Cap,,0,0,0,,Sixteen bits give over sixty five\Nthousand.
+Dialogue: 0,0:00:23.66,0:00:25.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 98 910 l 622 910 b 630 910 636 916 636 924 l 636 961 b 636 969 630 975 622 975 l 98 975 b 90 975 84 969 84 961 l 84 924 b 84 916 90 910 98 910{\p0}
+Dialogue: 1,0:00:23.66,0:00:25.33,Cap,,0,0,0,,Add all three components,
+Dialogue: 0,0:00:25.33,0:00:29.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 34 858 l 686 858 b 694 858 700 864 700 872 l 700 961 b 700 969 694 975 686 975 l 34 975 b 26 975 20 969 20 961 l 20 872 b 20 864 26 858 34 858{\p0}
+Dialogue: 1,0:00:25.33,0:00:29.91,Cap,,0,0,0,,and eight bits each is the famous\Ntwenty four bit color:
+Dialogue: 0,0:00:29.91,0:00:32.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 692 858 699 864 699 872 l 699 961 b 699 969 692 975 685 975 l 35 975 b 28 975 21 969 21 961 l 21 872 b 21 864 28 858 35 858{\p0}
+Dialogue: 1,0:00:29.91,0:00:32.83,Cap,,0,0,0,,about sixteen point seven million\Npossible colors.

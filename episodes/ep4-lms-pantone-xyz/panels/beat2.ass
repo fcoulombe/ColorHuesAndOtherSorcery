@@ -1,0 +1,35 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 78 910 l 642 910 b 649 910 656 916 656 924 l 656 961 b 656 969 649 975 642 975 l 78 975 b 71 975 64 969 64 961 l 64 924 b 64 916 71 910 78 910{\p0}
+Dialogue: 1,0:00:00.00,0:00:02.20,Cap,,0,0,0,,Why model the eye directly?
+Dialogue: 0,0:00:02.20,0:00:06.60,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 59 858 l 661 858 b 669 858 675 864 675 872 l 675 961 b 675 969 669 975 661 975 l 59 975 b 51 975 45 969 45 961 l 45 872 b 45 864 51 858 59 858{\p0}
+Dialogue: 1,0:00:02.20,0:00:06.60,Cap,,0,0,0,,Because it predicts things that\Nnumbers on a screen cannot.
+Dialogue: 0,0:00:06.60,0:00:07.92,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 86 910 l 634 910 b 642 910 648 916 648 924 l 648 961 b 648 969 642 975 634 975 l 86 975 b 78 975 72 969 72 961 l 72 924 b 72 916 78 910 86 910{\p0}
+Dialogue: 1,0:00:06.60,0:00:07.92,Cap,,0,0,0,,First: chromatic adaptation.
+Dialogue: 0,0:00:07.92,0:00:10.56,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 93 910 l 627 910 b 635 910 641 916 641 924 l 641 961 b 641 969 635 975 627 975 l 93 975 b 85 975 79 969 79 961 l 79 924 b 79 916 85 910 93 910{\p0}
+Dialogue: 1,0:00:07.92,0:00:10.56,Cap,,0,0,0,,Change the light in a room,
+Dialogue: 0,0:00:10.56,0:00:14.08,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 858 l 677 858 b 685 858 691 864 691 872 l 691 961 b 691 969 685 975 677 975 l 43 975 b 35 975 29 969 29 961 l 29 872 b 29 864 35 858 43 858{\p0}
+Dialogue: 1,0:00:10.56,0:00:14.08,Cap,,0,0,0,,and your visual system rescales\Nthose cone signals,
+Dialogue: 0,0:00:14.08,0:00:18.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 70 858 l 650 858 b 658 858 664 864 664 872 l 664 961 b 664 969 658 975 650 975 l 70 975 b 62 975 56 969 56 961 l 56 872 b 56 864 62 858 70 858{\p0}
+Dialogue: 1,0:00:14.08,0:00:18.04,Cap,,0,0,0,,so a white sheet of paper still\Nlooks white.
+Dialogue: 0,0:00:18.04,0:00:19.36,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 194 910 l 526 910 b 534 910 540 916 540 924 l 540 961 b 540 969 534 975 526 975 l 194 975 b 186 975 180 969 180 961 l 180 924 b 180 916 186 910 194 910{\p0}
+Dialogue: 1,0:00:18.04,0:00:19.36,Cap,,0,0,0,,Working in LMS,
+Dialogue: 0,0:00:19.36,0:00:24.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 50 858 l 670 858 b 678 858 684 864 684 872 l 684 961 b 684 969 678 975 670 975 l 50 975 b 42 975 36 969 36 961 l 36 872 b 36 864 42 858 50 858{\p0}
+Dialogue: 1,0:00:19.36,0:00:24.20,Cap,,0,0,0,,you can estimate how a sample\Nwill appear under a completely
+Dialogue: 0,0:00:24.20,0:00:25.08,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 216 910 l 504 910 b 512 910 518 916 518 924 l 518 961 b 518 969 512 975 504 975 l 216 975 b 208 975 202 969 202 961 l 202 924 b 202 916 208 910 216 910{\p0}
+Dialogue: 1,0:00:24.20,0:00:25.08,Cap,,0,0,0,,different light.
+Dialogue: 0,0:00:25.08,0:00:26.40,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 113 910 l 607 910 b 615 910 621 916 621 924 l 621 961 b 621 969 615 975 607 975 l 113 975 b 105 975 99 969 99 961 l 99 924 b 99 916 105 910 113 910{\p0}
+Dialogue: 1,0:00:25.08,0:00:26.40,Cap,,0,0,0,,Second: color blindness.
+Dialogue: 0,0:00:26.40,0:00:29.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 910 l 691 910 b 699 910 705 916 705 924 l 705 961 b 705 969 699 975 691 975 l 29 975 b 21 975 15 969 15 961 l 15 924 b 15 916 21 910 29 910{\p0}
+Dialogue: 1,0:00:26.40,0:00:29.04,Cap,,0,0,0,,When one cone type is defective,
+Dialogue: 0,0:00:29.04,0:00:32.56,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 50 858 l 670 858 b 678 858 684 864 684 872 l 684 961 b 684 969 678 975 670 975 l 50 975 b 42 975 36 969 36 961 l 36 872 b 36 864 42 858 50 858{\p0}
+Dialogue: 1,0:00:29.04,0:00:32.56,Cap,,0,0,0,,the model shows exactly which\Ncolor distinctions collapse.

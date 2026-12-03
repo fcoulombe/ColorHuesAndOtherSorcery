@@ -1,0 +1,31 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.03,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 858 l 674 858 b 682 858 688 864 688 872 l 688 961 b 688 969 682 975 674 975 l 46 975 b 38 975 32 969 32 961 l 32 872 b 32 864 38 858 46 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:03.03,Cap,,0,0,0,,The oldest tool for that squeeze\Nis gamma.
+Dialogue: 0,0:00:03.03,0:00:07.57,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 74 858 l 646 858 b 654 858 660 864 660 872 l 660 961 b 660 969 654 975 646 975 l 74 975 b 66 975 60 969 60 961 l 60 872 b 60 864 66 858 74 858{\p0}
+Dialogue: 1,0:00:03.03,0:00:07.57,Cap,,0,0,0,,Gamma is a power law: V out\Nequals A times V in,
+Dialogue: 0,0:00:07.57,0:00:09.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 83 910 l 637 910 b 644 910 651 916 651 924 l 651 961 b 651 969 644 975 637 975 l 83 975 b 76 975 69 969 69 961 l 69 924 b 69 916 76 910 83 910{\p0}
+Dialogue: 1,0:00:07.57,0:00:09.46,Cap,,0,0,0,,raised to the power gamma.
+Dialogue: 0,0:00:09.46,0:00:11.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 157 910 l 563 910 b 570 910 577 916 577 924 l 577 961 b 577 969 570 975 563 975 l 157 975 b 150 975 143 969 143 961 l 143 924 b 143 916 150 910 157 910{\p0}
+Dialogue: 1,0:00:09.46,0:00:11.35,Cap,,0,0,0,,With A equal to one,
+Dialogue: 0,0:00:11.35,0:00:14.75,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 105 858 l 615 858 b 622 858 629 864 629 872 l 629 961 b 629 969 622 975 615 975 l 105 975 b 98 975 91 969 91 961 l 91 872 b 91 864 98 858 105 858{\p0}
+Dialogue: 1,0:00:11.35,0:00:14.75,Cap,,0,0,0,,input and output both live\Nbetween zero and one.
+Dialogue: 0,0:00:14.75,0:00:15.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 193 910 l 527 910 b 535 910 541 916 541 924 l 541 961 b 541 969 535 975 527 975 l 193 975 b 185 975 179 969 179 961 l 179 924 b 179 916 185 910 193 910{\p0}
+Dialogue: 1,0:00:14.75,0:00:15.89,Cap,,0,0,0,,Raise the power,
+Dialogue: 0,0:00:15.89,0:00:18.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 51 858 l 669 858 b 676 858 683 864 683 872 l 683 961 b 683 969 676 975 669 975 l 51 975 b 44 975 37 969 37 961 l 37 872 b 37 864 44 858 51 858{\p0}
+Dialogue: 1,0:00:15.89,0:00:18.91,Cap,,0,0,0,,and the midtones and shadows\Nlift or sink,
+Dialogue: 0,0:00:18.91,0:00:21.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 698 858 704 864 704 872 l 704 961 b 704 969 698 975 690 975 l 30 975 b 22 975 16 969 16 961 l 16 872 b 16 864 22 858 30 858{\p0}
+Dialogue: 1,0:00:18.91,0:00:21.94,Cap,,0,0,0,,while black stays black and white\Nstays white.
+Dialogue: 0,0:00:21.94,0:00:24.97,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 100 858 l 620 858 b 628 858 634 864 634 872 l 634 961 b 634 969 628 975 620 975 l 100 975 b 92 975 86 969 86 961 l 86 872 b 86 864 92 858 100 858{\p0}
+Dialogue: 1,0:00:21.94,0:00:24.97,Cap,,0,0,0,,Gamma is not a flaw in old\Nscreens.
+Dialogue: 0,0:00:24.97,0:00:27.99,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 858 l 687 858 b 694 858 701 864 701 872 l 701 961 b 701 969 694 975 687 975 l 33 975 b 26 975 19 969 19 961 l 19 872 b 19 864 26 858 33 858{\p0}
+Dialogue: 1,0:00:24.97,0:00:27.99,Cap,,0,0,0,,It is a deliberate bend, applied on\Npurpose.

@@ -1,0 +1,31 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 858 l 689 858 b 696 858 703 864 703 872 l 703 961 b 703 969 696 975 689 975 l 31 975 b 24 975 17 969 17 961 l 17 872 b 17 864 24 858 31 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:04.20,Cap,,0,0,0,,Primaries are the ingredients: the\Nthree lights, or colorants,
+Dialogue: 0,0:00:04.20,0:00:06.99,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 75 858 l 645 858 b 653 858 659 864 659 872 l 659 961 b 659 969 653 975 645 975 l 75 975 b 67 975 61 969 61 961 l 61 872 b 61 864 67 858 75 858{\p0}
+Dialogue: 1,0:00:04.20,0:00:06.99,Cap,,0,0,0,,that everything else is mixed\Nfrom.
+Dialogue: 0,0:00:06.99,0:00:11.19,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 93 858 l 627 858 b 635 858 641 864 641 872 l 641 961 b 641 969 635 975 627 975 l 93 975 b 85 975 79 969 79 961 l 79 872 b 79 864 85 858 93 858{\p0}
+Dialogue: 1,0:00:06.99,0:00:11.19,Cap,,0,0,0,,Change a primary, and you\Nchange the whole triangle.
+Dialogue: 0,0:00:11.19,0:00:15.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 68 858 l 652 858 b 660 858 666 864 666 872 l 666 961 b 666 969 660 975 652 975 l 68 975 b 60 975 54 969 54 961 l 54 872 b 54 864 60 858 68 858{\p0}
+Dialogue: 1,0:00:11.19,0:00:15.39,Cap,,0,0,0,,sRGB and Adobe RGB use the\Nsame RGB model,
+Dialogue: 0,0:00:15.39,0:00:18.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 82 858 l 638 858 b 645 858 652 864 652 872 l 652 961 b 652 969 645 975 638 975 l 82 975 b 75 975 68 969 68 961 l 68 872 b 68 864 75 858 82 858{\p0}
+Dialogue: 1,0:00:15.39,0:00:18.65,Cap,,0,0,0,,and share their red and blue\Nprimaries.
+Dialogue: 0,0:00:18.65,0:00:21.45,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 101 858 l 619 858 b 626 858 633 864 633 872 l 633 961 b 633 969 626 975 619 975 l 101 975 b 94 975 87 969 87 961 l 87 872 b 87 864 94 858 101 858{\p0}
+Dialogue: 1,0:00:18.65,0:00:21.45,Cap,,0,0,0,,But Adobe RGB chooses a\Ngreener,
+Dialogue: 0,0:00:21.45,0:00:23.32,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 58 910 l 662 910 b 669 910 676 916 676 924 l 676 961 b 676 969 669 975 662 975 l 58 975 b 51 975 44 969 44 961 l 44 924 b 44 916 51 910 58 910{\p0}
+Dialogue: 1,0:00:21.45,0:00:23.32,Cap,,0,0,0,,more saturated green primary.
+Dialogue: 0,0:00:23.32,0:00:27.05,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 55 858 l 665 858 b 673 858 679 864 679 872 l 679 961 b 679 969 673 975 665 975 l 55 975 b 47 975 41 969 41 961 l 41 872 b 41 864 47 858 55 858{\p0}
+Dialogue: 1,0:00:23.32,0:00:27.05,Cap,,0,0,0,,That one corner pulls outward,\Nthe triangle grows,
+Dialogue: 0,0:00:27.05,0:00:31.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 71 858 l 649 858 b 657 858 663 864 663 872 l 663 961 b 663 969 657 975 649 975 l 71 975 b 63 975 57 969 57 961 l 57 872 b 57 864 63 858 71 858{\p0}
+Dialogue: 1,0:00:27.05,0:00:31.24,Cap,,0,0,0,,and the space can reproduce\Nvivid greens and cyans
+Dialogue: 0,0:00:31.24,0:00:33.57,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 50 910 l 670 910 b 678 910 684 916 684 924 l 684 961 b 684 969 678 975 670 975 l 50 975 b 42 975 36 969 36 961 l 36 924 b 36 916 42 910 50 910{\p0}
+Dialogue: 1,0:00:31.24,0:00:33.57,Cap,,0,0,0,,that sRGB simply cannot reach.

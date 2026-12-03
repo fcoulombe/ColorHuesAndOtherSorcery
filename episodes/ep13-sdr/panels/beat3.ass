@@ -1,0 +1,29 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:07.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 858 l 682 858 b 690 858 696 864 696 872 l 696 961 b 696 969 690 975 682 975 l 38 975 b 30 975 24 969 24 961 l 24 872 b 24 864 30 858 38 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:07.26,Cap,,0,0,0,,Now the color space at the heart\Nof SDR: sRGB, standard RGB.
+Dialogue: 0,0:00:07.26,0:00:10.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 688 858 694 864 694 872 l 694 961 b 694 969 688 975 680 975 l 40 975 b 32 975 26 969 26 961 l 26 872 b 26 864 32 858 40 858{\p0}
+Dialogue: 1,0:00:07.26,0:00:10.96,Cap,,0,0,0,,It was created by HP and\NMicrosoft in nineteen ninety-six,
+Dialogue: 0,0:00:10.96,0:00:14.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 71 858 l 649 858 b 657 858 663 864 663 872 l 663 961 b 663 969 657 975 649 975 l 71 975 b 63 975 57 969 57 961 l 57 872 b 57 864 63 858 71 858{\p0}
+Dialogue: 1,0:00:10.96,0:00:14.85,Cap,,0,0,0,,and later standardized by the\NIEC,
+Dialogue: 0,0:00:14.85,0:00:18.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 858 l 687 858 b 695 858 701 864 701 872 l 701 961 b 701 969 695 975 687 975 l 33 975 b 25 975 19 969 19 961 l 19 872 b 19 864 25 858 33 858{\p0}
+Dialogue: 1,0:00:14.85,0:00:18.28,Cap,,0,0,0,,the International Electrotechnical\NCommission.
+Dialogue: 0,0:00:18.28,0:00:22.63,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 858 l 678 858 b 686 858 692 864 692 872 l 692 961 b 692 969 686 975 678 975 l 42 975 b 34 975 28 969 28 961 l 28 872 b 28 864 34 858 42 858{\p0}
+Dialogue: 1,0:00:18.28,0:00:22.63,Cap,,0,0,0,,It was built around typical HDTV\Nviewing conditions.
+Dialogue: 0,0:00:22.63,0:00:25.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 689 858 695 864 695 872 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 872 b 25 864 31 858 39 858{\p0}
+Dialogue: 1,0:00:22.63,0:00:25.52,Cap,,0,0,0,,Today it is the color space of the\Nweb.
+Dialogue: 0,0:00:25.52,0:00:28.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 858 l 674 858 b 682 858 688 864 688 872 l 688 961 b 688 969 682 975 674 975 l 46 975 b 38 975 32 969 32 961 l 32 872 b 32 864 38 858 46 858{\p0}
+Dialogue: 1,0:00:25.52,0:00:28.22,Cap,,0,0,0,,When an image carries no color\Nprofile at all,
+Dialogue: 0,0:00:28.22,0:00:31.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 51 910 l 669 910 b 677 910 683 916 683 924 l 683 961 b 683 969 677 975 669 975 l 51 975 b 43 975 37 969 37 961 l 37 924 b 37 916 43 910 51 910{\p0}
+Dialogue: 1,0:00:28.22,0:00:31.17,Cap,,0,0,0,,the web simply assumes sRGB.
+Dialogue: 0,0:00:31.17,0:00:36.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 858 l 678 858 b 685 858 692 864 692 872 l 692 961 b 692 969 685 975 678 975 l 42 975 b 35 975 28 969 28 961 l 28 872 b 28 864 35 858 42 858{\p0}
+Dialogue: 1,0:00:31.17,0:00:36.85,Cap,,0,0,0,,Essentially every untagged\Nimage online is treated as sRGB.

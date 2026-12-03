@@ -1,0 +1,215 @@
+1
+00:00:00,000 --> 00:00:04,051
+Um modelo de cor é uma maneira matemática de escrever uma cor.
+
+2
+00:00:04,051 --> 00:00:09,452
+Em vez de apontar para uma cor, você a descreve com uma lista curta de números,
+
+3
+00:00:09,452 --> 00:00:12,153
+chamada tupla: três números, ou às vezes quatro.
+
+4
+00:00:12,153 --> 00:00:14,853
+Isso é tudo o que um modelo é.
+
+5
+00:00:14,853 --> 00:00:19,917
+Uma receita para transformar uma cor em números, e números de volta em uma cor.
+
+6
+00:00:19,917 --> 00:00:22,280
+E o modelo sozinho não é absoluto.
+
+7
+00:00:22,280 --> 00:00:25,318
+Esses números não nomeiam uma cor real exata até
+
+8
+00:00:25,318 --> 00:00:28,357
+que um espaço de cor os mapeie para uma.
+
+9
+00:00:28,357 --> 00:00:33,905
+O modelo por trás de cada tela é o RGB: vermelho, verde e azul,
+
+10
+00:00:33,905 --> 00:00:36,679
+as três cores primárias aditivas da luz.
+
+11
+00:00:36,679 --> 00:00:42,624
+Cada cor é apenas uma mistura: quanto de vermelho, quanto de verde, quanto de azul.
+
+12
+00:00:42,624 --> 00:00:44,209
+Tudo zero é preto.
+
+13
+00:00:44,209 --> 00:00:46,191
+Tudo no máximo é branco.
+
+14
+00:00:46,191 --> 00:00:50,154
+O vermelho é a primária de comprimento de onda longo,
+
+15
+00:00:50,154 --> 00:00:52,928
+o verde fica no meio do espectro
+
+16
+00:00:52,928 --> 00:00:57,288
+e o azul é a extremidade de comprimento de onda curto.
+
+17
+00:00:57,288 --> 00:00:59,270
+Três números, milhões de cores.
+
+18
+00:00:59,270 --> 00:01:02,049
+Existem muitos modelos de cor diferentes.
+
+19
+00:01:02,049 --> 00:01:04,366
+HSV: matiz, saturação e valor.
+
+20
+00:01:04,366 --> 00:01:08,073
+YCbCr separa o brilho da cor, para vídeo.
+
+21
+00:01:08,073 --> 00:01:13,632
+LMS copia os seus olhos: um número para cada tipo de cone.
+
+22
+00:01:13,632 --> 00:01:17,339
+Alguns são aditivos: comece do preto, adicione luz.
+
+23
+00:01:17,339 --> 00:01:19,655
+O RGB é um deles.
+
+24
+00:01:19,655 --> 00:01:24,752
+Outros são subtrativos: começam do branco, e cada camada de tinta,
+
+25
+00:01:24,752 --> 00:01:27,068
+corante ou pintura retira luz.
+
+26
+00:01:27,068 --> 00:01:32,628
+Isso é CMYK: ciano, magenta, amarelo e preto, as tintas da gráfica.
+
+27
+00:01:32,628 --> 00:01:37,261
+A tinta real é mais bagunçada do que o modelo,
+
+28
+00:01:37,261 --> 00:01:43,748
+e é por isso que tinta azul e tinta amarela produzem verde, não cinza.
+
+29
+00:01:43,748 --> 00:01:45,610
+Mas quais números são permitidos?
+
+30
+00:01:45,610 --> 00:01:46,728
+Em um computador,
+
+31
+00:01:46,728 --> 00:01:51,197
+cada componente é um número inteiro com um conjunto limitado de valores.
+
+32
+00:01:51,197 --> 00:01:53,804
+Esse limite é a profundidade de cor.
+
+33
+00:01:53,804 --> 00:01:57,529
+Um bit por componente dá dois valores: zero ou um.
+
+34
+00:01:57,529 --> 00:02:00,881
+Oito bits dão duzentos e cinquenta e seis valores,
+
+35
+00:02:00,881 --> 00:02:03,861
+de zero a duzentos e cinquenta e cinco.
+
+36
+00:02:03,861 --> 00:02:07,213
+Dezesseis bits dão mais de sessenta e cinco mil.
+
+37
+00:02:07,213 --> 00:02:13,917
+Some os três componentes, e oito bits cada um é a famosa cor de vinte e quatro bits:
+
+38
+00:02:13,917 --> 00:02:17,270
+cerca de dezesseis vírgula sete milhões de cores possíveis.
+
+39
+00:02:17,270 --> 00:02:20,696
+Limitar os valores dessa forma se chama quantização.
+
+40
+00:02:20,696 --> 00:02:26,263
+O mundo real é contínuo: um pôr do sol muda suavemente, sem degraus.
+
+41
+00:02:26,263 --> 00:02:30,117
+A quantização força essa mudança suave para uma escada.
+
+42
+00:02:30,117 --> 00:02:34,828
+Cada cor intermediária é arredondada para o degrau permitido mais próximo.
+
+43
+00:02:34,828 --> 00:02:38,683
+A profundidade de cor é o tamanho dessa escada.
+
+44
+00:02:38,683 --> 00:02:40,824
+Mais bits, degraus mais finos.
+
+45
+00:02:40,824 --> 00:02:42,965
+Menos bits, degraus mais grosseiros.
+
+46
+00:02:42,965 --> 00:02:44,558
+E dá para ver.
+
+47
+00:02:44,558 --> 00:02:46,548
+Com oito bits por canal,
+
+48
+00:02:46,548 --> 00:02:52,122
+um gradiente de céu tem duzentos e cinquenta e seis degraus e parece suave.
+
+49
+00:02:52,122 --> 00:02:56,502
+Desça para sete bits, depois seis, depois cinco, depois quatro —
+
+50
+00:02:56,502 --> 00:03:02,076
+apenas dezesseis degraus — e o céu suave se parte lentamente em faixas visíveis.
+
+51
+00:03:02,076 --> 00:03:04,066
+Isso é banding, ou posterização.
+
+52
+00:03:04,066 --> 00:03:08,446
+Então lembre-se: um modelo de cor escreve a cor como números.
+
+53
+00:03:08,446 --> 00:03:11,233
+A profundidade de cor quantiza esses números.
+
+54
+00:03:11,233 --> 00:03:16,409
+E é essa quantização que decide o quão suaves suas cores podem ser.

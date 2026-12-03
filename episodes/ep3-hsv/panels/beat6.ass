@@ -1,0 +1,27 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.14,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 83 858 l 637 858 b 645 858 651 864 651 872 l 651 961 b 651 969 645 975 637 975 l 83 975 b 75 975 69 969 69 961 l 69 872 b 69 864 75 858 83 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:04.14,Cap,,0,0,0,,So remember: HSV and HSL\Ninvent no new colors.
+Dialogue: 0,0:00:04.14,0:00:08.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 34 858 l 686 858 b 694 858 700 864 700 872 l 700 961 b 700 969 694 975 686 975 l 34 975 b 26 975 20 969 20 961 l 20 872 b 20 864 26 858 34 858{\p0}
+Dialogue: 1,0:00:04.14,0:00:08.74,Cap,,0,0,0,,They take the RGB cube and give\Nit human coordinates.
+Dialogue: 0,0:00:08.74,0:00:11.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 81 858 l 639 858 b 646 858 653 864 653 872 l 653 961 b 653 969 646 975 639 975 l 81 975 b 74 975 67 969 67 961 l 67 872 b 67 864 74 858 81 858{\p0}
+Dialogue: 1,0:00:08.74,0:00:11.96,Cap,,0,0,0,,Hue names the family, as an\Nangle.
+Dialogue: 0,0:00:11.96,0:00:15.64,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 48 858 l 672 858 b 680 858 686 864 686 872 l 686 961 b 686 969 680 975 672 975 l 48 975 b 40 975 34 969 34 961 l 34 872 b 34 864 40 858 48 858{\p0}
+Dialogue: 1,0:00:11.96,0:00:15.64,Cap,,0,0,0,,Saturation measures the purity,\Nthe freedom from white.
+Dialogue: 0,0:00:15.64,0:00:19.79,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 858 l 691 858 b 699 858 705 864 705 872 l 705 961 b 705 969 699 975 691 975 l 29 975 b 21 975 15 969 15 961 l 15 872 b 15 864 21 858 29 858{\p0}
+Dialogue: 1,0:00:15.64,0:00:19.79,Cap,,0,0,0,,And value, or lightness, says how\Nbright it seems.
+Dialogue: 0,0:00:19.79,0:00:20.71,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 226 910 l 494 910 b 502 910 508 916 508 924 l 508 961 b 508 969 502 975 494 975 l 226 975 b 218 975 212 969 212 961 l 212 924 b 212 916 218 910 226 910{\p0}
+Dialogue: 1,0:00:19.79,0:00:20.71,Cap,,0,0,0,,Same colors.
+Dialogue: 0,0:00:20.71,0:00:22.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 83 910 l 637 910 b 644 910 651 916 651 924 l 651 961 b 651 969 644 975 637 975 l 83 975 b 76 975 69 969 69 961 l 69 924 b 69 916 76 910 83 910{\p0}
+Dialogue: 1,0:00:20.71,0:00:22.09,Cap,,0,0,0,,Same numbers underneath.
+Dialogue: 0,0:00:22.09,0:00:26.69,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 688 858 694 864 694 872 l 694 961 b 694 969 688 975 680 975 l 40 975 b 32 975 26 969 26 961 l 26 872 b 26 864 32 858 40 858{\p0}
+Dialogue: 1,0:00:22.09,0:00:26.69,Cap,,0,0,0,,Just arranged the way people\Nactually describe what they see.

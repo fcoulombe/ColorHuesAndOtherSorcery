@@ -1,0 +1,29 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:05.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 28 858 l 692 858 b 699 858 706 864 706 872 l 706 961 b 706 969 699 975 692 975 l 28 975 b 21 975 14 969 14 961 l 14 872 b 14 864 21 858 28 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:05.15,Cap,,0,0,0,,Last time, RGB wrote every color\Nas three numbers: how much red,
+Dialogue: 0,0:00:05.15,0:00:06.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 196 910 l 524 910 b 532 910 538 916 538 924 l 538 961 b 538 969 532 975 524 975 l 196 975 b 188 975 182 969 182 961 l 182 924 b 182 916 188 910 196 910{\p0}
+Dialogue: 1,0:00:05.15,0:00:06.44,Cap,,0,0,0,,green, and blue.
+Dialogue: 0,0:00:06.44,0:00:09.01,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 126 858 l 594 858 b 602 858 608 864 608 872 l 608 961 b 608 969 602 975 594 975 l 126 975 b 118 975 112 969 112 961 l 112 872 b 112 864 118 858 126 858{\p0}
+Dialogue: 1,0:00:06.44,0:00:09.01,Cap,,0,0,0,,That cube is perfect for\Nmachines.
+Dialogue: 0,0:00:09.01,0:00:12.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 81 910 l 639 910 b 647 910 653 916 653 924 l 653 961 b 653 969 647 975 639 975 l 81 975 b 73 975 67 969 67 961 l 67 924 b 67 916 73 910 81 910{\p0}
+Dialogue: 1,0:00:09.01,0:00:12.02,Cap,,0,0,0,,But it is not how people talk.
+Dialogue: 0,0:00:12.02,0:00:15.45,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 77 858 l 643 858 b 651 858 657 864 657 872 l 657 961 b 657 969 651 975 643 975 l 77 975 b 69 975 63 969 63 961 l 63 872 b 63 864 69 858 77 858{\p0}
+Dialogue: 1,0:00:12.02,0:00:15.45,Cap,,0,0,0,,Nobody describes a paint as\Nsixty percent red
+Dialogue: 0,0:00:15.45,0:00:17.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 97 910 l 623 910 b 631 910 637 916 637 924 l 637 961 b 637 969 631 975 623 975 l 97 975 b 89 975 83 969 83 961 l 83 924 b 83 916 89 910 97 910{\p0}
+Dialogue: 1,0:00:15.45,0:00:17.17,Cap,,0,0,0,,and twenty percent green.
+Dialogue: 0,0:00:17.17,0:00:21.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 34 858 l 686 858 b 694 858 700 864 700 872 l 700 961 b 700 969 694 975 686 975 l 34 975 b 26 975 20 969 20 961 l 20 872 b 20 864 26 858 34 858{\p0}
+Dialogue: 1,0:00:17.17,0:00:21.89,Cap,,0,0,0,,We say: it is a deep orange, quite\Nvivid, fairly dark.
+Dialogue: 0,0:00:21.89,0:00:27.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 28 858 l 692 858 b 699 858 706 864 706 872 l 706 961 b 706 969 699 975 692 975 l 28 975 b 21 975 14 969 14 961 l 14 872 b 14 864 21 858 28 858{\p0}
+Dialogue: 1,0:00:21.89,0:00:27.04,Cap,,0,0,0,,HSV and HSL are two models that\Nrearrange the exact same colors,
+Dialogue: 0,0:00:27.04,0:00:30.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 62 858 l 658 858 b 666 858 672 864 672 872 l 672 961 b 672 969 666 975 658 975 l 62 975 b 54 975 48 969 48 961 l 48 872 b 48 864 54 858 62 858{\p0}
+Dialogue: 1,0:00:27.04,0:00:30.48,Cap,,0,0,0,,in words closer to how we see\Nthem.

@@ -1,0 +1,33 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.03,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 98 910 l 622 910 b 629 910 636 916 636 924 l 636 961 b 636 969 629 975 622 975 l 98 975 b 91 975 84 969 84 961 l 84 924 b 84 916 91 910 98 910{\p0}
+Dialogue: 1,0:00:00.00,0:00:02.03,Cap,,0,0,0,,Now the transfer function.
+Dialogue: 0,0:00:02.03,0:00:06.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 61 858 l 659 858 b 667 858 673 864 673 872 l 673 961 b 673 969 667 975 659 975 l 61 975 b 53 975 47 969 47 961 l 47 872 b 47 864 53 858 61 858{\p0}
+Dialogue: 1,0:00:02.03,0:00:06.59,Cap,,0,0,0,,PQ, the Perceptual Quantizer,\Npublished as SMPTE ST 2084,
+Dialogue: 0,0:00:06.59,0:00:08.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 75 910 l 645 910 b 653 910 659 916 659 924 l 659 961 b 659 969 653 975 645 975 l 75 975 b 67 975 61 969 61 961 l 61 924 b 61 916 67 910 75 910{\p0}
+Dialogue: 1,0:00:06.59,0:00:08.11,Cap,,0,0,0,,replaces gamma completely.
+Dialogue: 0,0:00:08.11,0:00:11.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 84 910 l 636 910 b 644 910 650 916 650 924 l 650 961 b 650 969 644 975 636 975 l 84 975 b 76 975 70 969 70 961 l 70 924 b 70 916 76 910 84 910{\p0}
+Dialogue: 1,0:00:08.11,0:00:11.15,Cap,,0,0,0,,Its values, from zero to one,
+Dialogue: 0,0:00:11.15,0:00:16.21,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 58 858 l 662 858 b 670 858 676 864 676 872 l 676 961 b 676 969 670 975 662 975 l 58 975 b 50 975 44 969 44 961 l 44 872 b 44 864 50 858 58 858{\p0}
+Dialogue: 1,0:00:11.15,0:00:16.21,Cap,,0,0,0,,map onto zero to ten thousand\Ncandelas per square meter:
+Dialogue: 0,0:00:16.21,0:00:17.73,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 178 910 l 542 910 b 549 910 556 916 556 924 l 556 961 b 556 969 549 975 542 975 l 178 975 b 171 975 164 969 164 961 l 164 924 b 164 916 171 910 178 910{\p0}
+Dialogue: 1,0:00:16.21,0:00:17.73,Cap,,0,0,0,,ten thousand nits.
+Dialogue: 0,0:00:17.73,0:00:22.29,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 858 l 684 858 b 691 858 698 864 698 872 l 698 961 b 698 969 691 975 684 975 l 36 975 b 29 975 22 969 22 961 l 22 872 b 22 864 29 858 36 858{\p0}
+Dialogue: 1,0:00:17.73,0:00:22.29,Cap,,0,0,0,,It is built around how we actually\Nperceive banding.
+Dialogue: 0,0:00:22.29,0:00:27.36,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 698 858 704 864 704 872 l 704 961 b 704 969 698 975 690 975 l 30 975 b 22 975 16 969 16 961 l 16 872 b 16 864 22 858 30 858{\p0}
+Dialogue: 1,0:00:22.29,0:00:27.36,Cap,,0,0,0,,Twelve bits of PQ show no visible\Nbanding at all,
+Dialogue: 0,0:00:27.36,0:00:32.43,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 80 858 l 640 858 b 647 858 654 864 654 872 l 654 961 b 654 969 647 975 640 975 l 80 975 b 73 975 66 969 66 961 l 66 872 b 66 864 73 858 80 858{\p0}
+Dialogue: 1,0:00:27.36,0:00:32.43,Cap,,0,0,0,,where a simple power curve\Nstretched to the same range
+Dialogue: 0,0:00:32.43,0:00:34.45,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 125 910 l 595 910 b 603 910 609 916 609 924 l 609 961 b 609 969 603 975 595 975 l 125 975 b 117 975 111 969 111 961 l 111 924 b 111 916 117 910 125 910{\p0}
+Dialogue: 1,0:00:32.43,0:00:34.45,Cap,,0,0,0,,would need fifteen bits.
+Dialogue: 0,0:00:34.45,0:00:39.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 57 858 l 663 858 b 670 858 677 864 677 872 l 677 961 b 677 969 670 975 663 975 l 57 975 b 50 975 43 969 43 961 l 43 872 b 43 864 50 858 57 858{\p0}
+Dialogue: 1,0:00:34.45,0:00:39.52,Cap,,0,0,0,,PQ is the engine inside HDR10,\NHDR10+, and Dolby Vision.

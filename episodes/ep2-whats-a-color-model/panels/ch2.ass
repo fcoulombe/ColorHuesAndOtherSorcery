@@ -1,0 +1,31 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.30,0:00:05.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 48 858 l 672 858 b 680 858 686 864 686 872 l 686 961 b 686 969 680 975 672 975 l 48 975 b 40 975 34 969 34 961 l 34 872 b 34 864 40 858 48 858{\p0}
+Dialogue: 1,0:00:00.30,0:00:05.28,Cap,,0,0,0,,The model behind every screen\Nis RGB: red, green, and blue,
+Dialogue: 0,0:00:05.28,0:00:08.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 61 858 l 659 858 b 666 858 673 864 673 872 l 673 961 b 673 969 666 975 659 975 l 61 975 b 54 975 47 969 47 961 l 47 872 b 47 864 54 858 61 858{\p0}
+Dialogue: 1,0:00:05.28,0:00:08.00,Cap,,0,0,0,,the three additive primaries of\Nlight.
+Dialogue: 0,0:00:08.00,0:00:13.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 72 858 l 648 858 b 656 858 662 864 662 872 l 662 961 b 662 969 656 975 648 975 l 72 975 b 64 975 58 969 58 961 l 58 872 b 58 864 64 858 72 858{\p0}
+Dialogue: 1,0:00:08.00,0:00:13.44,Cap,,0,0,0,,Every color is just a mix: how\Nmuch red, how much green,
+Dialogue: 0,0:00:13.44,0:00:14.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 199 910 l 521 910 b 529 910 535 916 535 924 l 535 961 b 535 969 529 975 521 975 l 199 975 b 191 975 185 969 185 961 l 185 924 b 185 916 191 910 199 910{\p0}
+Dialogue: 1,0:00:13.44,0:00:14.80,Cap,,0,0,0,,how much blue.
+Dialogue: 0,0:00:14.80,0:00:16.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 195 910 l 525 910 b 533 910 539 916 539 924 l 539 961 b 539 969 533 975 525 975 l 195 975 b 187 975 181 969 181 961 l 181 924 b 181 916 187 910 195 910{\p0}
+Dialogue: 1,0:00:14.80,0:00:16.61,Cap,,0,0,0,,All zero is black.
+Dialogue: 0,0:00:16.61,0:00:18.42,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 142 910 l 578 910 b 586 910 592 916 592 924 l 592 961 b 592 969 586 975 578 975 l 142 975 b 134 975 128 969 128 961 l 128 924 b 128 916 134 910 142 910{\p0}
+Dialogue: 1,0:00:16.61,0:00:18.42,Cap,,0,0,0,,All maximum is white.
+Dialogue: 0,0:00:18.42,0:00:21.14,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 93 858 l 627 858 b 635 858 641 864 641 872 l 641 961 b 641 969 635 975 627 975 l 93 975 b 85 975 79 969 79 961 l 79 872 b 79 864 85 858 93 858{\p0}
+Dialogue: 1,0:00:18.42,0:00:21.14,Cap,,0,0,0,,Red is the long wavelength\Nprimary,
+Dialogue: 0,0:00:21.14,0:00:24.76,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 67 858 l 653 858 b 661 858 667 864 667 872 l 667 961 b 667 969 661 975 653 975 l 67 975 b 59 975 53 969 53 961 l 53 872 b 53 864 59 858 67 858{\p0}
+Dialogue: 1,0:00:21.14,0:00:24.76,Cap,,0,0,0,,green sits in the middle of the\Nspectrum,
+Dialogue: 0,0:00:24.76,0:00:27.93,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 858 l 682 858 b 689 858 696 864 696 872 l 696 961 b 696 969 689 975 682 975 l 38 975 b 31 975 24 969 24 961 l 24 872 b 24 864 31 858 38 858{\p0}
+Dialogue: 1,0:00:24.76,0:00:27.93,Cap,,0,0,0,,and blue is the short wavelength\Nend.
+Dialogue: 0,0:00:27.93,0:00:30.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 94 858 l 626 858 b 633 858 640 864 640 872 l 640 961 b 640 969 633 975 626 975 l 94 975 b 87 975 80 969 80 961 l 80 872 b 80 864 87 858 94 858{\p0}
+Dialogue: 1,0:00:27.93,0:00:30.20,Cap,,0,0,0,,Three numbers, millions of\Ncolors.

@@ -1,0 +1,15 @@
+# Episode 13 — What is SDR? (Italiano)
+
+> Machine-drafted translation (Nov 25, 2026) — native-speaker review recommended before publishing.
+
+## Beat 1 — Standard Dynamic Range
+"SDR significa gamma dinamica standard. È il mondo video ereditato dal vecchio tubo a raggi catodici, il CRT. I suoi limiti sono i limiti del tubo. La luminosità di picco si aggira intorno a cento candele per metro quadrato. Il nero si aggira intorno a zero virgola uno. Dividi l'uno per l'altro e ottieni circa mille a uno: è tutta la gamma. E il colore è altrettanto limitato, ristretto al gamut Rec.709, sRGB, incontrato in precedenza."
+
+## Beat 2 — Gamma
+"Come tutto nel mondo SDR, la sua funzione di trasferimento è il gamma. I segnali SDR sono codificati con una curva gamma, e sul lato display il riferimento è BT.1886, lo standard che ha formalizzato quella curva. Abbiamo già curvato segnali con il gamma negli episodi cinque e sei, quindi consideralo un puntatore, non una ripetizione: il gamma è semplicemente il modo in cui SDR passa dalla luce ai numeri."
+
+## Beat 3 — sRGB
+"Ora lo spazio colore al cuore di SDR: sRGB, l'RGB standard. È stato creato da HP e Microsoft nel millenovecentonovantasei, e poi standardizzato dalla IEC, la Commissione Elettrotecnica Internazionale. È stato costruito intorno alle tipiche condizioni di visione HDTV. Oggi è lo spazio colore del web. Quando un'immagine non contiene alcun profilo colore, il web assume semplicemente sRGB. Essenzialmente, ogni immagine online senza etichetta viene trattata come sRGB."
+
+## Beat 4 — sRGB Transfer Function
+"La curva sRGB viene di solito chiamata gamma due virgola due, ma non è una pura curva di potenza, e non è nemmeno un semplice gamma due virgola quattro. Sono due funzioni unite in un unico punto. Per decodificare: se un valore sRGB è zero virgola zero quattro zero quattro cinque o meno, dividi per dodici virgola novantadue per ottenere la luce lineare. Sopra quel punto, aggiungi zero virgola zero cinque cinque, dividi per uno virgola zero cinque cinque, ed eleva il risultato alla potenza due virgola quattro. La codifica è l'inverso esatto: sotto zero virgola zero zero tre uno tre zero otto in lineare, moltiplica per dodici virgola novantadue; sopra, la potenza inversa, stesso scostamento. Le due soglie sono lo stesso punto visto dai due lati: dividi la prima per dodici virgola novantadue e arrivi esattamente sulla seconda. Perché il tratto retto? La pendenza di una pura curva di potenza sale verso l'infinito vicino allo zero, così il più piccolo errore di arrotondamento nel segnale esploderebbe in un grande errore nella luce. Il segmento retto sostituisce quella pendenza infinita con una fissa e dolce: uno su dodici virgola novantadue. Le costanti sono scelte, non arbitrarie: fanno incontrare i due segmenti esattamente alla soglia, con lo stesso valore e la stessa pendenza. Nessun gomito. Su tutto l'intervallo, la coppia si comporta ancora come un gamma di circa due virgola due. E a otto bit per canale, quel piede mantiene utilizzabili i circa venti valori di codice più scuri, invece di schiacciarli nel rumore."

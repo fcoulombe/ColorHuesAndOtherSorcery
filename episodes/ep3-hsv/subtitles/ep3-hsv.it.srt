@@ -1,0 +1,207 @@
+1
+00:00:00,000 --> 00:00:04,342
+L'ultima volta, RGB descriveva ogni colore con tre numeri: quanto rosso,
+
+2
+00:00:04,342 --> 00:00:06,316
+quanto verde e quanto blu.
+
+3
+00:00:06,316 --> 00:00:09,079
+Quel cubo è perfetto per le macchine.
+
+4
+00:00:09,079 --> 00:00:12,237
+Ma non è così che parla la gente.
+
+5
+00:00:12,237 --> 00:00:17,763
+Nessuno descrive una vernice come sessanta per cento rossa e venti per cento verde.
+
+6
+00:00:17,763 --> 00:00:21,316
+Diciamo: è un arancione profondo, piuttosto vivido, abbastanza scuro.
+
+7
+00:00:21,316 --> 00:00:26,842
+HSV e HSL sono due modelli di colore che riordinano esattamente gli stessi colori,
+
+8
+00:00:26,842 --> 00:00:30,000
+con parole più vicine a come li vediamo.
+
+9
+00:00:30,000 --> 00:00:31,556
+Prima coordinata: la tonalità.
+
+10
+00:00:31,556 --> 00:00:37,781
+La tonalità è la parte di un colore che ti permette di dargli un nome: rosso,
+
+11
+00:00:37,781 --> 00:00:39,726
+arancione, giallo, verde, blu, viola.
+
+12
+00:00:39,726 --> 00:00:44,005
+In HSV, la tonalità è un angolo intorno a una ruota.
+
+13
+00:00:44,005 --> 00:00:46,729
+Il rosso si trova a zero gradi.
+
+14
+00:00:46,729 --> 00:00:50,230
+Gira fino a centoventi gradi e arrivi al verde.
+
+15
+00:00:50,230 --> 00:00:51,397
+Duecentoquaranta: il blu.
+
+16
+00:00:51,397 --> 00:00:54,898
+Continua a girare e torni al rosso a trecentosessanta.
+
+17
+00:00:54,898 --> 00:00:59,567
+Un giro completo della ruota visita ogni famiglia di colore che esista.
+
+18
+00:00:59,567 --> 00:01:01,238
+Seconda coordinata: la saturazione.
+
+19
+00:01:01,238 --> 00:01:02,909
+La saturazione è purezza:
+
+20
+00:01:02,909 --> 00:01:07,086
+quanto un colore sembra colorato in proporzione alla sua luminosità.
+
+21
+00:01:07,086 --> 00:01:10,428
+O, detto altrimenti, quanto è libero dalla bianchezza.
+
+22
+00:01:10,428 --> 00:01:15,859
+La saturazione piena è vivida: un pomodoro maturo, una luce di segnalazione netta.
+
+23
+00:01:15,859 --> 00:01:19,201
+Abbassa la saturazione e il bianco si insinua.
+
+24
+00:01:19,201 --> 00:01:22,125
+Il colore diventa pallido, slavato, poi grigio.
+
+25
+00:01:22,125 --> 00:01:27,973
+E una superficie mantiene più o meno la stessa saturazione al cambiare della luce,
+
+26
+00:01:27,973 --> 00:01:30,480
+finché la luminosità non diventa estrema.
+
+27
+00:01:30,480 --> 00:01:35,536
+Terza coordinata — ed è qui che i due modelli si dividono.
+
+28
+00:01:35,536 --> 00:01:39,329
+HSV la chiama valore: quanto è luminoso il colore,
+
+29
+00:01:39,329 --> 00:01:42,700
+dal nero fino alla tonalità pura e piena.
+
+30
+00:01:42,700 --> 00:01:44,807
+HSL la chiama invece luminosità.
+
+31
+00:01:44,807 --> 00:01:47,757
+La luminosità non è la luce stessa.
+
+32
+00:01:47,757 --> 00:01:50,285
+La luminanza è la misura fisica.
+
+33
+00:01:50,285 --> 00:01:54,078
+La luminosità è la tua percezione di quella luminanza,
+
+34
+00:01:54,078 --> 00:01:58,292
+giudicata rispetto a un oggetto vicino illuminato in modo simile.
+
+35
+00:01:58,292 --> 00:02:00,820
+Stessa luce, dintorni diversi, luminosità diversa.
+
+36
+00:02:00,820 --> 00:02:04,613
+Ecco perché HSL spesso sembra più vicino alla percezione.
+
+37
+00:02:04,613 --> 00:02:05,690
+Immagina la geometria.
+
+38
+00:02:05,690 --> 00:02:10,716
+HSV è spesso disegnato come un cono, o un cilindro: la tonalità tutto intorno,
+
+39
+00:02:10,716 --> 00:02:13,228
+la saturazione dal centro grigio verso l'esterno,
+
+40
+00:02:13,228 --> 00:02:16,459
+il valore dal punto nero fino al bordo luminoso.
+
+41
+00:02:16,459 --> 00:02:22,203
+HSL allunga quella forma in modo che il bianco e il nero finiscano entrambi a punta,
+
+42
+00:02:22,203 --> 00:02:25,075
+con i colori più puri verso il centro.
+
+43
+00:02:25,075 --> 00:02:29,741
+Li hai già incontrati entrambi: quasi ogni selettore di colore sul tuo telefono
+
+44
+00:02:29,741 --> 00:02:32,613
+o computer è una di queste forme travestita.
+
+45
+00:02:32,613 --> 00:02:36,851
+Quindi ricorda: HSV e HSL non inventano nessun colore nuovo.
+
+46
+00:02:36,851 --> 00:02:40,665
+Prendono il cubo RGB e gli danno coordinate umane.
+
+47
+00:02:40,665 --> 00:02:44,056
+La tonalità nomina la famiglia, come un angolo.
+
+48
+00:02:44,056 --> 00:02:47,870
+La saturazione misura la purezza, la libertà dal bianco.
+
+49
+00:02:47,870 --> 00:02:52,108
+E il valore, o la luminosità, dice quanto sembra luminoso.
+
+50
+00:02:52,108 --> 00:02:53,380
+Gli stessi colori.
+
+51
+00:02:53,380 --> 00:02:55,075
+Gli stessi numeri sotto.
+
+52
+00:02:55,075 --> 00:02:59,313
+Solo disposti come le persone descrivono davvero ciò che vedono.

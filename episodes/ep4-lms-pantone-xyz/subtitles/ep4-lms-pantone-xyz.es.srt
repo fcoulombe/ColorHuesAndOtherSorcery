@@ -1,0 +1,215 @@
+1
+00:00:00,000 --> 00:00:01,721
+Empecemos por el ojo mismo.
+
+2
+00:00:01,721 --> 00:00:06,540
+El modelo de color LMS describe el color tal como lo detecta tu retina.
+
+3
+00:00:06,540 --> 00:00:09,638
+Dentro del ojo hay tres tipos de células cono,
+
+4
+00:00:09,638 --> 00:00:14,113
+y cada tipo responde con más fuerza a una parte distinta del espectro.
+
+5
+00:00:14,113 --> 00:00:17,211
+Uno alcanza su pico en longitudes de onda largas,
+
+6
+00:00:17,211 --> 00:00:21,686
+otro en las medias y otro en las cortas: L, M y S.
+
+7
+00:00:21,686 --> 00:00:25,473
+Así que en este modelo, cualquier color son solo tres números:
+
+8
+00:00:25,473 --> 00:00:29,948
+con qué intensidad se activa cada uno de tus tres tipos de conos.
+
+9
+00:00:29,948 --> 00:00:32,273
+¿Por qué modelar el ojo directamente?
+
+10
+00:00:32,273 --> 00:00:36,924
+Porque predice cosas que los números en una pantalla no pueden predecir.
+
+11
+00:00:36,924 --> 00:00:38,475
+Primero: la adaptación cromática.
+
+12
+00:00:38,475 --> 00:00:40,800
+Cambia la luz de una habitación
+
+13
+00:00:40,800 --> 00:00:44,676
+y tu sistema visual reescala esas señales de los conos,
+
+14
+00:00:44,676 --> 00:00:48,939
+de modo que una hoja de papel blanca sigue viéndose blanca.
+
+15
+00:00:48,939 --> 00:00:50,102
+Trabajando en LMS,
+
+16
+00:00:50,102 --> 00:00:54,753
+puedes estimar cómo se verá una muestra bajo una luz completamente diferente.
+
+17
+00:00:54,753 --> 00:00:55,916
+Segundo: el daltonismo.
+
+18
+00:00:55,916 --> 00:00:58,629
+Cuando un tipo de cono es defectuoso,
+
+19
+00:00:58,629 --> 00:01:02,504
+el modelo muestra exactamente qué distinciones de color se pierden.
+
+20
+00:01:02,504 --> 00:01:08,455
+En 1931, la CIE —la Comisión Internacional de Iluminación— fue un paso más allá.
+
+21
+00:01:08,455 --> 00:01:13,555
+En lugar de tu ojo o el mío, definió un observador estándar:
+
+22
+00:01:13,555 --> 00:01:17,380
+un promedio idealizado de la visión humana del color,
+
+23
+00:01:17,380 --> 00:01:20,355
+construido a partir de experimentos de igualación.
+
+24
+00:01:20,355 --> 00:01:23,755
+El resultado es el espacio de color XYZ.
+
+25
+00:01:23,755 --> 00:01:28,855
+Todo color que una persona puede ver se convierte en tres números.
+
+26
+00:01:28,855 --> 00:01:33,105
+Y lleva el brillo; X y Z llevan el color.
+
+27
+00:01:33,105 --> 00:01:37,355
+Por primera vez, el color tenía una definición matemática universal,
+
+28
+00:01:37,355 --> 00:01:40,330
+independiente de los ojos de cualquier persona.
+
+29
+00:01:40,330 --> 00:01:45,504
+XYZ tiene una propiedad hermosa: mezcla dos colores en cualquier proporción
+
+30
+00:01:45,504 --> 00:01:50,677
+y el resultado queda exactamente sobre la línea recta entre ambos.
+
+31
+00:01:50,677 --> 00:01:53,028
+Mezclar se convierte en geometría.
+
+32
+00:01:53,028 --> 00:01:54,909
+Pero tiene un defecto.
+
+33
+00:01:54,909 --> 00:01:57,261
+XYZ no es perceptualmente uniforme:
+
+34
+00:01:57,261 --> 00:02:03,845
+pasos iguales en los números no se ven como pasos iguales para el ojo.
+
+35
+00:02:03,845 --> 00:02:09,018
+Por eso, modelos posteriores, CIELUV y CIELAB, se construyeron sobre XYZ,
+
+36
+00:02:09,018 --> 00:02:14,191
+estirando el espacio hasta que las distancias coincidieran con la percepción.
+
+37
+00:02:14,191 --> 00:02:17,558
+Pantone adopta el enfoque opuesto: nada de matemáticas.
+
+38
+00:02:17,558 --> 00:02:22,188
+El Pantone Matching System es una biblioteca física: libros de muestras,
+
+39
+00:02:22,188 --> 00:02:25,555
+cada una con una fórmula de tinta estandarizada.
+
+40
+00:02:25,555 --> 00:02:28,922
+Actualmente cuenta con dos mil trescientos noventa colores.
+
+41
+00:02:28,922 --> 00:02:32,289
+Un diseñador en un país elige una muestra;
+
+42
+00:02:32,289 --> 00:02:36,497
+un fabricante en otro continente imprime con la misma fórmula.
+
+43
+00:02:36,497 --> 00:02:41,127
+Nunca se conocen, nunca comparten una pantalla, y los colores coinciden,
+
+44
+00:02:41,127 --> 00:02:44,073
+porque el estándar no es un número.
+
+45
+00:02:44,073 --> 00:02:45,757
+Es la tinta misma.
+
+46
+00:02:45,757 --> 00:02:49,272
+Así que: tres filosofías de los modelos de color.
+
+47
+00:02:49,272 --> 00:02:52,397
+LMS modela el ojo: el color como biología.
+
+48
+00:02:52,397 --> 00:02:55,913
+XYZ modela al observador promedio: el color como matemáticas,
+
+49
+00:02:55,913 --> 00:03:00,991
+y la base sobre la que se ha construido casi todo desde entonces.
+
+50
+00:03:00,991 --> 00:03:02,944
+Y Pantone modela la tinta:
+
+51
+00:03:02,944 --> 00:03:07,632
+el color como un estándar físico que puedes sostener en la mano.
+
+52
+00:03:07,632 --> 00:03:10,366
+Tres respuestas distintas a la misma pregunta:
+
+53
+00:03:10,366 --> 00:03:13,100
+¿cómo fijar un color con tanta precisión
+
+54
+00:03:13,100 --> 00:03:15,835
+que otra persona obtenga exactamente el mismo?

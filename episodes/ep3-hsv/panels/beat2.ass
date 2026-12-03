@@ -1,0 +1,29 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 146 910 l 574 910 b 582 910 588 916 588 924 l 588 961 b 588 969 582 975 574 975 l 146 975 b 138 975 132 969 132 961 l 132 924 b 132 916 138 910 146 910{\p0}
+Dialogue: 1,0:00:00.00,0:00:01.20,Cap,,0,0,0,,First coordinate: hue.
+Dialogue: 0,0:00:01.20,0:00:07.19,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 32 858 l 688 858 b 695 858 702 864 702 872 l 702 961 b 702 969 695 975 688 975 l 32 975 b 25 975 18 969 18 961 l 18 872 b 18 864 25 858 32 858{\p0}
+Dialogue: 1,0:00:01.20,0:00:07.19,Cap,,0,0,0,,Hue is the part of a color that lets\Nyou name it: red, orange, yellow,
+Dialogue: 0,0:00:07.19,0:00:08.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 173 910 l 547 910 b 555 910 561 916 561 924 l 561 961 b 561 969 555 975 547 975 l 173 975 b 165 975 159 969 159 961 l 159 924 b 159 916 165 910 173 910{\p0}
+Dialogue: 1,0:00:07.19,0:00:08.39,Cap,,0,0,0,,green, blue, violet.
+Dialogue: 0,0:00:08.39,0:00:11.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 858 l 677 858 b 684 858 691 864 691 872 l 691 961 b 691 969 684 975 677 975 l 43 975 b 36 975 29 969 29 961 l 29 872 b 29 864 36 858 43 858{\p0}
+Dialogue: 1,0:00:08.39,0:00:11.98,Cap,,0,0,0,,In HSV, hue is an angle around a\Nwheel.
+Dialogue: 0,0:00:11.98,0:00:13.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 114 910 l 606 910 b 613 910 620 916 620 924 l 620 961 b 620 969 613 975 606 975 l 114 975 b 107 975 100 969 100 961 l 100 924 b 100 916 107 910 114 910{\p0}
+Dialogue: 1,0:00:11.98,0:00:13.98,Cap,,0,0,0,,Red sits at zero degrees.
+Dialogue: 0,0:00:13.98,0:00:17.97,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 64 858 l 656 858 b 664 858 670 864 670 872 l 670 961 b 670 969 664 975 656 975 l 64 975 b 56 975 50 969 50 961 l 50 872 b 50 864 56 858 64 858{\p0}
+Dialogue: 1,0:00:13.98,0:00:17.97,Cap,,0,0,0,,Turn to one hundred twenty\Ndegrees and you reach green.
+Dialogue: 0,0:00:17.97,0:00:19.57,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 115 910 l 605 910 b 613 910 619 916 619 924 l 619 961 b 619 969 613 975 605 975 l 115 975 b 107 975 101 969 101 961 l 101 924 b 101 916 107 910 115 910{\p0}
+Dialogue: 1,0:00:17.97,0:00:19.57,Cap,,0,0,0,,Two hundred forty, blue.
+Dialogue: 0,0:00:19.57,0:00:24.36,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 693 858 699 864 699 872 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 872 b 21 864 27 858 35 858{\p0}
+Dialogue: 1,0:00:19.57,0:00:24.36,Cap,,0,0,0,,Keep turning and you come back\Nto red at three hundred sixty.
+Dialogue: 0,0:00:24.36,0:00:29.56,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 676 858 682 864 682 872 l 682 961 b 682 969 676 975 668 975 l 52 975 b 44 975 38 969 38 961 l 38 872 b 38 864 44 858 52 858{\p0}
+Dialogue: 1,0:00:24.36,0:00:29.56,Cap,,0,0,0,,One full turn of the wheel visits\Nevery family of color there is.

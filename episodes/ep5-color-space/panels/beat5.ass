@@ -1,0 +1,51 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.21,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 63 858 l 657 858 b 664 858 671 864 671 872 l 671 961 b 671 969 664 975 657 975 l 63 975 b 56 975 49 969 49 961 l 49 872 b 49 864 56 858 63 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:04.21,Cap,,0,0,0,,Moving a color from one color\Nspace to another sounds
+Dialogue: 0,0:00:04.21,0:00:06.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 111 858 l 609 858 b 616 858 623 864 623 872 l 623 961 b 623 969 616 975 609 975 l 111 975 b 104 975 97 969 97 961 l 97 872 b 97 864 104 858 111 858{\p0}
+Dialogue: 1,0:00:04.21,0:00:06.74,Cap,,0,0,0,,abstract, but picture it as\Ngeometry.
+Dialogue: 0,0:00:06.74,0:00:10.53,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 105 858 l 615 858 b 623 858 629 864 629 872 l 629 961 b 629 969 623 975 615 975 l 105 975 b 97 975 91 969 91 961 l 91 872 b 91 864 97 858 105 858{\p0}
+Dialogue: 1,0:00:06.74,0:00:10.53,Cap,,0,0,0,,A color is a point in a\Nthree-dimensional space,
+Dialogue: 0,0:00:10.53,0:00:15.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 48 858 l 672 858 b 680 858 686 864 686 872 l 686 961 b 686 969 680 975 672 975 l 48 975 b 40 975 34 969 34 961 l 34 872 b 34 864 40 858 48 858{\p0}
+Dialogue: 1,0:00:10.53,0:00:15.17,Cap,,0,0,0,,and a gamut is a volume — on a\Nchromaticity diagram,
+Dialogue: 0,0:00:15.17,0:00:17.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 125 910 l 595 910 b 603 910 609 916 609 924 l 609 961 b 609 969 603 975 595 975 l 125 975 b 117 975 111 969 111 961 l 111 924 b 111 916 117 910 125 910{\p0}
+Dialogue: 1,0:00:15.17,0:00:17.28,Cap,,0,0,0,,its shadow is a triangle.
+Dialogue: 0,0:00:17.28,0:00:19.81,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 57 858 l 663 858 b 671 858 677 864 677 872 l 677 961 b 677 969 671 975 663 975 l 57 975 b 49 975 43 969 43 961 l 43 872 b 43 864 49 858 57 858{\p0}
+Dialogue: 1,0:00:17.28,0:00:19.81,Cap,,0,0,0,,Remapping picks up the whole\Nvolume
+Dialogue: 0,0:00:19.81,0:00:24.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 32 858 l 688 858 b 695 858 702 864 702 872 l 702 961 b 702 969 695 975 688 975 l 32 975 b 25 975 18 969 18 961 l 18 872 b 18 864 25 858 32 858{\p0}
+Dialogue: 1,0:00:19.81,0:00:24.02,Cap,,0,0,0,,and carries it into the new space:\Nstretched, rotated, sheared.
+Dialogue: 0,0:00:24.02,0:00:29.08,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 48 858 l 672 858 b 679 858 686 864 686 872 l 686 961 b 686 969 679 975 672 975 l 48 975 b 41 975 34 969 34 961 l 34 872 b 34 864 41 858 48 858{\p0}
+Dialogue: 1,0:00:24.02,0:00:29.08,Cap,,0,0,0,,Between two RGB spaces, that\Nmove is a three by three matrix.
+Dialogue: 0,0:00:29.08,0:00:33.29,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 44 858 l 676 858 b 684 858 690 864 690 872 l 690 961 b 690 969 684 975 676 975 l 44 975 b 36 975 30 969 30 961 l 30 872 b 30 864 36 858 44 858{\p0}
+Dialogue: 1,0:00:29.08,0:00:33.29,Cap,,0,0,0,,Points that land outside the new\Nvolume have no home:
+Dialogue: 0,0:00:33.29,0:00:36.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 687 858 694 864 694 872 l 694 961 b 694 969 687 975 680 975 l 40 975 b 33 975 26 969 26 961 l 26 872 b 26 864 33 858 40 858{\p0}
+Dialogue: 1,0:00:33.29,0:00:36.24,Cap,,0,0,0,,they get clipped, or compressed\Nback in.
+Dialogue: 0,0:00:36.24,0:00:40.88,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 66 858 l 654 858 b 662 858 668 864 668 872 l 668 961 b 668 969 662 975 654 975 l 66 975 b 58 975 52 969 52 961 l 52 872 b 52 864 58 858 66 858{\p0}
+Dialogue: 1,0:00:36.24,0:00:40.88,Cap,,0,0,0,,And there is a catch when the\Nnew gamut is bigger.
+Dialogue: 0,0:00:40.88,0:00:44.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 60 858 l 660 858 b 668 858 674 864 674 872 l 674 961 b 674 969 668 975 660 975 l 60 975 b 52 975 46 969 46 961 l 46 872 b 46 864 52 858 60 858{\p0}
+Dialogue: 1,0:00:40.88,0:00:44.67,Cap,,0,0,0,,Your code values are a grid: at\Neight bits,
+Dialogue: 0,0:00:44.67,0:00:47.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 54 858 l 666 858 b 674 858 680 864 680 872 l 680 961 b 680 969 674 975 666 975 l 54 975 b 46 975 40 969 40 961 l 40 872 b 40 864 46 858 54 858{\p0}
+Dialogue: 1,0:00:44.67,0:00:47.20,Cap,,0,0,0,,two hundred fifty-six steps per\Naxis.
+Dialogue: 0,0:00:47.20,0:00:50.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 65 858 l 655 858 b 663 858 669 864 669 872 l 669 961 b 669 969 663 975 655 975 l 65 975 b 57 975 51 969 51 961 l 51 872 b 51 864 57 858 65 858{\p0}
+Dialogue: 1,0:00:47.20,0:00:50.15,Cap,,0,0,0,,Spread that grid over a bigger\Nvolume,
+Dialogue: 0,0:00:50.15,0:00:52.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 32 910 l 688 910 b 696 910 702 916 702 924 l 702 961 b 702 969 696 975 688 975 l 32 975 b 24 975 18 969 18 961 l 18 924 b 18 916 24 910 32 910{\p0}
+Dialogue: 1,0:00:50.15,0:00:52.67,Cap,,0,0,0,,and each step covers more color.
+Dialogue: 0,0:00:52.67,0:00:57.73,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 51 858 l 669 858 b 676 858 683 864 683 872 l 683 961 b 683 969 676 975 669 975 l 51 975 b 44 975 37 969 37 961 l 37 872 b 37 864 44 858 51 858{\p0}
+Dialogue: 1,0:00:52.67,0:00:57.73,Cap,,0,0,0,,The smaller space's colors end\Nup using only a fraction of the
+Dialogue: 0,0:00:57.73,0:01:01.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 50 858 l 670 858 b 678 858 684 864 684 872 l 684 961 b 684 969 678 975 670 975 l 50 975 b 42 975 36 969 36 961 l 36 872 b 36 864 42 858 50 858{\p0}
+Dialogue: 1,0:00:57.73,0:01:01.52,Cap,,0,0,0,,codes — effectively fewer bits\Nper color, coarser quantization,
+Dialogue: 0,0:01:01.52,0:01:03.63,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 60 910 l 660 910 b 668 910 674 916 674 924 l 674 961 b 674 969 668 975 660 975 l 60 975 b 52 975 46 969 46 961 l 46 924 b 46 916 52 910 60 910{\p0}
+Dialogue: 1,0:01:01.52,0:01:03.63,Cap,,0,0,0,,banding closer than you think.
+Dialogue: 0,0:01:03.63,0:01:07.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 64 858 l 656 858 b 664 858 670 864 670 872 l 670 961 b 670 969 664 975 656 975 l 64 975 b 56 975 50 969 50 961 l 50 872 b 50 864 56 858 64 858{\p0}
+Dialogue: 1,0:01:03.63,0:01:07.00,Cap,,0,0,0,,That is why wide-gamut\Nconversions belong in sixteen
+Dialogue: 0,0:01:07.00,0:01:08.69,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 157 910 l 563 910 b 571 910 577 916 577 924 l 577 961 b 577 969 571 975 563 975 l 157 975 b 149 975 143 969 143 961 l 143 924 b 143 916 149 910 157 910{\p0}
+Dialogue: 1,0:01:07.00,0:01:08.69,Cap,,0,0,0,,bit, or floating point.

@@ -1,0 +1,27 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.51,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 169 910 l 551 910 b 559 910 565 916 565 924 l 565 961 b 565 969 559 975 551 975 l 169 975 b 161 975 155 969 155 961 l 155 924 b 155 916 161 910 169 910{\p0}
+Dialogue: 1,0:00:00.00,0:00:01.51,Cap,,0,0,0,,Take a single layer.
+Dialogue: 0,0:00:01.51,0:00:03.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 102 858 l 618 858 b 626 858 632 864 632 872 l 632 961 b 632 969 626 975 618 975 l 102 975 b 94 975 88 969 88 961 l 88 872 b 88 864 94 858 102 858{\p0}
+Dialogue: 1,0:00:01.51,0:00:03.39,Cap,,0,0,0,,Its pigment absorbs some\Nwavelengths,
+Dialogue: 0,0:00:03.39,0:00:04.90,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 152 910 l 568 910 b 576 910 582 916 582 924 l 582 961 b 582 969 576 975 568 975 l 152 975 b 144 975 138 969 138 961 l 138 924 b 138 916 144 910 152 910{\p0}
+Dialogue: 1,0:00:03.39,0:00:04.90,Cap,,0,0,0,,and reflects the rest.
+Dialogue: 0,0:00:04.90,0:00:07.53,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 117 910 l 603 910 b 611 910 617 916 617 924 l 617 961 b 617 969 611 975 603 975 l 117 975 b 109 975 103 969 103 961 l 103 924 b 103 916 109 910 117 910{\p0}
+Dialogue: 1,0:00:04.90,0:00:07.53,Cap,,0,0,0,,A paint we call red is red
+Dialogue: 0,0:00:07.53,0:00:10.55,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 54 858 l 666 858 b 674 858 680 864 680 872 l 680 961 b 680 969 674 975 666 975 l 54 975 b 46 975 40 969 40 961 l 40 872 b 40 864 46 858 54 858{\p0}
+Dialogue: 1,0:00:07.53,0:00:10.55,Cap,,0,0,0,,because it absorbs most of the\Nnon-red spectrum,
+Dialogue: 0,0:00:10.55,0:00:13.56,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 34 858 l 686 858 b 694 858 700 864 700 872 l 700 961 b 700 969 694 975 686 975 l 34 975 b 26 975 20 969 20 961 l 20 872 b 20 864 26 858 34 858{\p0}
+Dialogue: 1,0:00:10.55,0:00:13.56,Cap,,0,0,0,,and reflects the red band back to\Nyou.
+Dialogue: 0,0:00:13.56,0:00:17.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 101 858 l 619 858 b 627 858 633 864 633 872 l 633 961 b 633 969 627 975 619 975 l 101 975 b 93 975 87 969 87 961 l 87 872 b 87 864 93 858 101 858{\p0}
+Dialogue: 1,0:00:13.56,0:00:17.33,Cap,,0,0,0,,The color you see is not\Nsomething the paint adds.
+Dialogue: 0,0:00:17.33,0:00:22.23,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 858 l 689 858 b 696 858 703 864 703 872 l 703 961 b 703 969 696 975 689 975 l 31 975 b 24 975 17 969 17 961 l 17 872 b 17 864 24 858 31 858{\p0}
+Dialogue: 1,0:00:17.33,0:00:22.23,Cap,,0,0,0,,It is what the paint spares: the\Nwavelengths it did not take away.

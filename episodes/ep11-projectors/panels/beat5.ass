@@ -1,0 +1,29 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 166 910 l 554 910 b 561 910 568 916 568 924 l 568 961 b 568 969 561 975 554 975 l 166 975 b 159 975 152 969 152 961 l 152 924 b 152 916 159 910 166 910{\p0}
+Dialogue: 1,0:00:00.00,0:00:01.78,Cap,,0,0,0,,Now the light itself.
+Dialogue: 0,0:00:01.78,0:00:05.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 55 858 l 665 858 b 673 858 679 864 679 872 l 679 961 b 679 969 673 975 665 975 l 55 975 b 47 975 41 969 41 961 l 41 872 b 41 864 47 858 55 858{\p0}
+Dialogue: 1,0:00:01.78,0:00:05.33,Cap,,0,0,0,,The old UHP lamp is bright and\Ncheap,
+Dialogue: 0,0:00:05.33,0:00:11.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 44 858 l 676 858 b 684 858 690 864 690 872 l 690 961 b 690 969 684 975 676 975 l 44 975 b 36 975 30 969 30 961 l 30 872 b 30 864 36 858 44 858{\p0}
+Dialogue: 1,0:00:05.33,0:00:11.54,Cap,,0,0,0,,but it dims and its color drifts as\Nit ages, until it needs replacing.
+Dialogue: 0,0:00:11.54,0:00:15.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 45 858 l 675 858 b 683 858 689 864 689 872 l 689 961 b 689 969 683 975 675 975 l 45 975 b 37 975 31 969 31 961 l 31 872 b 31 864 37 858 45 858{\p0}
+Dialogue: 1,0:00:11.54,0:00:15.98,Cap,,0,0,0,,LED light is rock stable and long\Nlived, but dimmer,
+Dialogue: 0,0:00:15.98,0:00:18.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 109 910 l 611 910 b 619 910 625 916 625 924 l 625 961 b 625 969 619 975 611 975 l 109 975 b 101 975 95 969 95 961 l 95 924 b 95 916 101 910 109 910{\p0}
+Dialogue: 1,0:00:15.98,0:00:18.20,Cap,,0,0,0,,so it suits portables best.
+Dialogue: 0,0:00:18.20,0:00:21.31,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 103 858 l 617 858 b 625 858 631 864 631 872 l 631 961 b 631 969 625 975 617 975 l 103 975 b 95 975 89 969 89 961 l 89 872 b 89 864 95 858 103 858{\p0}
+Dialogue: 1,0:00:18.20,0:00:21.31,Cap,,0,0,0,,Laser phosphor is the\Nmainstream today: bright,
+Dialogue: 0,0:00:21.31,0:00:25.31,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 858 l 683 858 b 690 858 697 864 697 872 l 697 961 b 697 969 690 975 683 975 l 37 975 b 30 975 23 969 23 961 l 23 872 b 23 864 30 858 37 858{\p0}
+Dialogue: 1,0:00:21.31,0:00:25.31,Cap,,0,0,0,,long lived, but its gamut tops out\Naround DCI-P3.
+Dialogue: 0,0:00:25.31,0:00:29.30,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 32 858 l 688 858 b 696 858 702 864 702 872 l 702 961 b 702 969 696 975 688 975 l 32 975 b 24 975 18 969 18 961 l 18 872 b 18 864 24 858 32 858{\p0}
+Dialogue: 1,0:00:25.31,0:00:29.30,Cap,,0,0,0,,Pure RGB laser goes further, past\NP3 toward Rec.2020,
+Dialogue: 0,0:00:29.30,0:00:34.19,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 45 858 l 675 858 b 683 858 689 864 689 872 l 689 961 b 689 969 683 975 675 975 l 45 975 b 37 975 31 969 31 961 l 31 872 b 31 864 37 858 45 858{\p0}
+Dialogue: 1,0:00:29.30,0:00:34.19,Cap,,0,0,0,,at a flagship price, with a grainy\Nflaw called laser speckle.

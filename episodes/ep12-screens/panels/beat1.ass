@@ -1,0 +1,31 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:05.86,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 688 858 694 864 694 872 l 694 961 b 694 969 688 975 680 975 l 40 975 b 32 975 26 969 26 961 l 26 872 b 26 864 32 858 40 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:05.86,Cap,,0,0,0,,Every modern screen is a grid of\Npixels, each one split into red,
+Dialogue: 0,0:00:05.86,0:00:07.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 98 910 l 622 910 b 630 910 636 916 636 924 l 636 961 b 636 969 630 975 622 975 l 98 975 b 90 975 84 969 84 961 l 84 924 b 84 916 90 910 98 910{\p0}
+Dialogue: 1,0:00:05.86,0:00:07.67,Cap,,0,0,0,,green, and blue subpixels.
+Dialogue: 0,0:00:07.67,0:00:11.73,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 85 858 l 635 858 b 643 858 649 864 649 872 l 649 961 b 649 969 643 975 635 975 l 85 975 b 77 975 71 969 71 961 l 71 872 b 71 864 77 858 85 858{\p0}
+Dialogue: 1,0:00:07.67,0:00:11.73,Cap,,0,0,0,,But the label on the box can\Nmislead you.
+Dialogue: 0,0:00:11.73,0:00:14.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 910 l 689 910 b 697 910 703 916 703 924 l 703 961 b 703 969 697 975 689 975 l 31 975 b 23 975 17 969 17 961 l 17 924 b 17 916 23 910 31 910{\p0}
+Dialogue: 1,0:00:11.73,0:00:14.89,Cap,,0,0,0,,An LED TV is not one technology.
+Dialogue: 0,0:00:14.89,0:00:17.14,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 172 910 l 548 910 b 556 910 562 916 562 924 l 562 961 b 562 969 556 975 548 975 l 172 975 b 164 975 158 969 158 961 l 158 924 b 158 916 164 910 172 910{\p0}
+Dialogue: 1,0:00:14.89,0:00:17.14,Cap,,0,0,0,,It is a family name,
+Dialogue: 0,0:00:17.14,0:00:21.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 858 l 682 858 b 690 858 696 864 696 872 l 696 961 b 696 969 690 975 682 975 l 38 975 b 30 975 24 969 24 961 l 24 872 b 24 864 30 858 38 858{\p0}
+Dialogue: 1,0:00:17.14,0:00:21.20,Cap,,0,0,0,,covering screens that make light\Nin very different ways.
+Dialogue: 0,0:00:21.20,0:00:22.55,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 231 910 l 489 910 b 497 910 503 916 503 924 l 503 961 b 503 969 497 975 489 975 l 231 975 b 223 975 217 969 217 961 l 217 924 b 217 916 223 910 231 910{\p0}
+Dialogue: 1,0:00:21.20,0:00:22.55,Cap,,0,0,0,,On one side,
+Dialogue: 0,0:00:22.55,0:00:26.16,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 68 858 l 652 858 b 660 858 666 864 666 872 l 666 961 b 666 969 660 975 652 975 l 68 975 b 60 975 54 969 54 961 l 54 872 b 54 864 60 858 68 858{\p0}
+Dialogue: 1,0:00:22.55,0:00:26.16,Cap,,0,0,0,,liquid crystal displays shine a\Nbacklight through shutters.
+Dialogue: 0,0:00:26.16,0:00:30.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 698 858 704 864 704 872 l 704 961 b 704 969 698 975 690 975 l 30 975 b 22 975 16 969 16 961 l 16 872 b 16 864 22 858 30 858{\p0}
+Dialogue: 1,0:00:26.16,0:00:30.22,Cap,,0,0,0,,On the other, self-emissive pixels\Nmake their own light.
+Dialogue: 0,0:00:30.22,0:00:32.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 106 858 l 614 858 b 621 858 628 864 628 872 l 628 961 b 628 969 621 975 614 975 l 106 975 b 99 975 92 969 92 961 l 92 872 b 92 864 99 858 106 858{\p0}
+Dialogue: 1,0:00:30.22,0:00:32.48,Cap,,0,0,0,,That split explains almost\Neverything.

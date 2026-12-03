@@ -1,0 +1,29 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.34,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 54 910 l 666 910 b 673 910 680 916 680 924 l 680 961 b 680 969 673 975 666 975 l 54 975 b 47 975 40 969 40 961 l 40 924 b 40 916 47 910 54 910{\p0}
+Dialogue: 1,0:00:00.00,0:00:01.34,Cap,,0,0,0,,Second coordinate: saturation.
+Dialogue: 0,0:00:01.34,0:00:02.69,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 162 910 l 558 910 b 566 910 572 916 572 924 l 572 961 b 572 969 566 975 558 975 l 162 975 b 154 975 148 969 148 961 l 148 924 b 148 916 154 910 162 910{\p0}
+Dialogue: 1,0:00:01.34,0:00:02.69,Cap,,0,0,0,,Saturation is purity:
+Dialogue: 0,0:00:02.69,0:00:07.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 41 858 l 679 858 b 687 858 693 864 693 872 l 693 961 b 693 969 687 975 679 975 l 41 975 b 33 975 27 969 27 961 l 27 872 b 27 864 33 858 41 858{\p0}
+Dialogue: 1,0:00:02.69,0:00:07.17,Cap,,0,0,0,,how colorful a color looks\Ncompared to its own brightness.
+Dialogue: 0,0:00:07.17,0:00:12.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 858 l 683 858 b 690 858 697 864 697 872 l 697 961 b 697 969 690 975 683 975 l 37 975 b 30 975 23 969 23 961 l 23 872 b 23 864 30 858 37 858{\p0}
+Dialogue: 1,0:00:07.17,0:00:12.09,Cap,,0,0,0,,Or, put the other way, how free it\Nis from whitishness.
+Dialogue: 0,0:00:12.09,0:00:17.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 77 858 l 643 858 b 651 858 657 864 657 872 l 657 961 b 657 969 651 975 643 975 l 77 975 b 69 975 63 969 63 961 l 63 872 b 63 864 69 858 77 858{\p0}
+Dialogue: 1,0:00:12.09,0:00:17.02,Cap,,0,0,0,,Full saturation is vivid: a ripe\Ntomato, a clear signal light.
+Dialogue: 0,0:00:17.02,0:00:20.16,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 54 858 l 666 858 b 673 858 680 864 680 872 l 680 961 b 680 969 673 975 666 975 l 54 975 b 47 975 40 969 40 961 l 40 872 b 40 864 47 858 54 858{\p0}
+Dialogue: 1,0:00:17.02,0:00:20.16,Cap,,0,0,0,,Lower the saturation and white\Ncreeps in.
+Dialogue: 0,0:00:20.16,0:00:23.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 858 l 691 858 b 699 858 705 864 705 872 l 705 961 b 705 969 699 975 691 975 l 29 975 b 21 975 15 969 15 961 l 15 872 b 15 864 21 858 29 858{\p0}
+Dialogue: 1,0:00:20.16,0:00:23.74,Cap,,0,0,0,,The color turns pale, washed out,\Nthen grey.
+Dialogue: 0,0:00:23.74,0:00:27.32,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 689 858 695 864 695 872 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 872 b 25 864 31 858 39 858{\p0}
+Dialogue: 1,0:00:23.74,0:00:27.32,Cap,,0,0,0,,And a surface keeps roughly the\Nsame saturation
+Dialogue: 0,0:00:27.32,0:00:31.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 69 858 l 651 858 b 659 858 665 864 665 872 l 665 961 b 665 969 659 975 651 975 l 69 975 b 61 975 55 969 55 961 l 55 872 b 55 864 61 858 69 858{\p0}
+Dialogue: 1,0:00:27.32,0:00:31.35,Cap,,0,0,0,,as the light changes, until the\Nbrightness gets extreme.

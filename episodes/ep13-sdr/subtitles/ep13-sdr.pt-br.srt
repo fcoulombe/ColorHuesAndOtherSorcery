@@ -1,0 +1,195 @@
+1
+00:00:00,000 --> 00:00:03,478
+SDR significa faixa dinâmica padrão.
+
+2
+00:00:03,478 --> 00:00:09,109
+É o mundo do vídeo herdado do antigo tubo de raios catódicos, o CRT.
+
+3
+00:00:09,109 --> 00:00:11,565
+Seus limites são os limites do tubo.
+
+4
+00:00:11,565 --> 00:00:16,043
+O brilho máximo se situa em torno de cem candelas por metro quadrado.
+
+5
+00:00:16,043 --> 00:00:18,565
+O preto se situa em torno de zero vírgula um.
+
+6
+00:00:18,565 --> 00:00:24,761
+Divida um pelo outro e você obtém aproximadamente mil para um: é toda a faixa.
+
+7
+00:00:24,761 --> 00:00:31,630
+E a cor é igualmente limitada, restrita à gama Rec.709, sRGB, que vimos antes.
+
+8
+00:00:32,459 --> 00:00:37,633
+Como tudo no mundo SDR, sua função de transferência é o gama.
+
+9
+00:00:37,633 --> 00:00:41,970
+Os sinais SDR são codificados com uma curva gama,
+
+10
+00:00:41,970 --> 00:00:49,198
+e no lado da tela a referência é BT.1886, a norma que formalizou essa curva.
+
+11
+00:00:49,198 --> 00:00:52,644
+Já curvamos sinais com gama nos episódios cinco e seis,
+
+12
+00:00:52,644 --> 00:00:55,744
+por isso considere isso um ponteiro, não uma repetição:
+
+13
+00:00:55,744 --> 00:01:00,568
+o gama é simplesmente a forma como o SDR passa da luz aos números.
+
+14
+00:01:01,395 --> 00:01:08,656
+Agora, o espaço de cor no coração do SDR: sRGB, o RGB padrão.
+
+15
+00:01:08,656 --> 00:01:15,365
+Foi criado pela HP e pela Microsoft em mil novecentos e noventa e seis,
+
+16
+00:01:15,365 --> 00:01:19,678
+e depois padronizado pela IEC, a Comissão Eletrotécnica Internacional.
+
+17
+00:01:19,678 --> 00:01:24,025
+Foi construído em torno das condições típicas de visualização HDTV.
+
+18
+00:01:24,025 --> 00:01:26,917
+Hoje é o espaço de cor da web.
+
+19
+00:01:26,917 --> 00:01:32,569
+Quando uma imagem não contém nenhum perfil de cor, a web simplesmente assume sRGB.
+
+20
+00:01:32,569 --> 00:01:38,243
+Essencialmente, toda imagem online sem etiqueta é tratada como sRGB.
+
+21
+00:01:39,269 --> 00:01:42,913
+A curva sRGB é geralmente chamada de gama dois vírgula dois,
+
+22
+00:01:42,913 --> 00:01:45,564
+mas não é uma curva de potência pura,
+
+23
+00:01:45,564 --> 00:01:48,878
+e também não é um simples gama dois vírgula quatro.
+
+24
+00:01:48,878 --> 00:01:52,139
+São duas funções unidas em um único ponto.
+
+25
+00:01:52,139 --> 00:01:52,875
+Para decodificar:
+
+26
+00:01:52,875 --> 00:01:58,027
+se um valor sRGB for zero vírgula zero quatro zero quatro cinco ou menos,
+
+27
+00:01:58,027 --> 00:02:02,443
+divida por doze vírgula noventa e dois para obter a luz linear.
+
+28
+00:02:02,443 --> 00:02:06,113
+Acima desse ponto, some zero vírgula zero cinco cinco,
+
+29
+00:02:06,113 --> 00:02:08,968
+divida por um vírgula zero cinco cinco,
+
+30
+00:02:08,968 --> 00:02:12,639
+e eleve o resultado à potência dois vírgula quatro.
+
+31
+00:02:12,639 --> 00:02:15,292
+A codificação é o inverso exato:
+
+32
+00:02:15,292 --> 00:02:21,041
+abaixo de zero vírgula zero zero três um três zero oito em linear,
+
+33
+00:02:21,041 --> 00:02:25,906
+multiplique por doze vírgula noventa e dois; acima, a potência inversa,
+
+34
+00:02:25,906 --> 00:02:26,791
+mesmo desvio.
+
+35
+00:02:26,791 --> 00:02:30,866
+Os dois limiares são o mesmo ponto visto dos dois lados:
+
+36
+00:02:30,866 --> 00:02:36,052
+divida o primeiro por doze vírgula noventa e dois e ele cai exatamente no segundo.
+
+37
+00:02:36,052 --> 00:02:37,943
+Por que o trecho reto?
+
+38
+00:02:37,943 --> 00:02:42,834
+A inclinação de uma curva de potência pura sobe para o infinito perto de zero,
+
+39
+00:02:42,834 --> 00:02:47,726
+por isso o menor erro de arredondamento no sinal explodiria em um grande erro na luz.
+
+40
+00:02:47,726 --> 00:02:52,613
+O segmento reto substitui essa inclinação infinita por uma fixa e suave:
+
+41
+00:02:52,613 --> 00:02:55,465
+um sobre doze vírgula noventa e dois.
+
+42
+00:02:55,465 --> 00:02:57,729
+As constantes são escolhidas, não arbitrárias:
+
+43
+00:02:57,729 --> 00:03:00,749
+fazem os dois segmentos se encontrarem exatamente no limiar,
+
+44
+00:03:00,749 --> 00:03:03,769
+com o mesmo valor e a mesma inclinação.
+
+45
+00:03:03,769 --> 00:03:05,139
+Sem quebra.
+
+46
+00:03:05,139 --> 00:03:09,965
+Em toda a faixa, o par ainda se comporta como um gama de cerca de dois vírgula dois.
+
+47
+00:03:09,965 --> 00:03:11,761
+E a oito bits por canal,
+
+48
+00:03:11,761 --> 00:03:15,652
+esse pé mantém utilizáveis os cerca de vinte valores de código mais escuros,
+
+49
+00:03:15,652 --> 00:03:17,747
+em vez de esmagá-los no ruído.

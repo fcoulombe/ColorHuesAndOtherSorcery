@@ -1,0 +1,20 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,31,&H00FFFFFF,&H00FFFFFF,&HAA000000,&H64000000,0,0,0,0,100,100,0,0,1,2,0,2,40,40,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.30,0:00:02.43,Default,,0,0,0,,And you can see it.
+Dialogue: 0,0:00:02.43,0:00:07.96,Default,,0,0,0,,At eight bits, a sky gradient has two hundred fifty six steps and
+Dialogue: 0,0:00:07.96,0:00:08.81,Default,,0,0,0,,looks smooth.
+Dialogue: 0,0:00:08.81,0:00:14.35,Default,,0,0,0,,At four bits, sixteen steps, the sky breaks into visible bands: that is
+Dialogue: 0,0:00:14.35,0:00:15.63,Default,,0,0,0,,banding, or posterization.
+Dialogue: 0,0:00:15.63,0:00:20.74,Default,,0,0,0,,At one bit per channel, an image collapses to just eight colors.
+Dialogue: 0,0:00:20.74,0:00:24.57,Default,,0,0,0,,So remember: a color model writes color as numbers.
+Dialogue: 0,0:00:24.57,0:00:26.70,Default,,0,0,0,,Bit depth quantizes those numbers.
+Dialogue: 0,0:00:26.70,0:00:31.80,Default,,0,0,0,,And that quantization is what decides how smooth your colors can be.

@@ -1,0 +1,235 @@
+1
+00:00:10,000 --> 00:00:13,478
+SDR stands for standard dynamic range.
+
+2
+00:00:13,478 --> 00:00:17,565
+It is the video world we inherited from the old cathode ray tube,
+
+3
+00:00:17,565 --> 00:00:19,109
+the CRT.
+
+4
+00:00:19,109 --> 00:00:21,565
+Its limits are the tube's limits.
+
+5
+00:00:21,565 --> 00:00:24,804
+Peak brightness sits around one hundred candelas per square
+
+6
+00:00:24,804 --> 00:00:26,043
+meter.
+
+7
+00:00:26,043 --> 00:00:28,565
+Black sits around zero point one.
+
+8
+00:00:28,565 --> 00:00:32,804
+Divide one by the other and you get roughly a thousand to one:
+
+9
+00:00:32,804 --> 00:00:34,761
+that is the whole range.
+
+10
+00:00:34,761 --> 00:00:39,152
+And color is just as bounded, limited to the Rec.709,
+
+11
+00:00:39,152 --> 00:00:41,630
+sRGB gamut we met earlier.
+
+12
+00:00:42,459 --> 00:00:47,633
+Like everything in the SDR world, its transfer function is gamma.
+
+13
+00:00:47,633 --> 00:00:51,133
+SDR signals are encoded with a gamma curve,
+
+14
+00:00:51,133 --> 00:00:56,242
+and on the display side the reference is BT.1886,
+
+15
+00:00:56,242 --> 00:00:59,198
+the standard that formalized that curve.
+
+16
+00:00:59,198 --> 00:01:03,502
+We already bent signals with gamma in Episodes five and six,
+
+17
+00:01:03,502 --> 00:01:06,546
+so consider this a pointer, not a repeat:
+
+18
+00:01:06,546 --> 00:01:10,568
+gamma is simply how SDR moves between light and numbers.
+
+19
+00:01:11,395 --> 00:01:18,656
+Now the color space at the heart of SDR: sRGB, standard RGB.
+
+20
+00:01:18,656 --> 00:01:22,352
+It was created by HP and Microsoft in nineteen ninety-six,
+
+21
+00:01:22,352 --> 00:01:26,243
+and later standardized by the IEC,
+
+22
+00:01:26,243 --> 00:01:29,678
+the International Electrotechnical Commission.
+
+23
+00:01:29,678 --> 00:01:34,025
+It was built around typical HDTV viewing conditions.
+
+24
+00:01:34,025 --> 00:01:36,917
+Today it is the color space of the web.
+
+25
+00:01:36,917 --> 00:01:39,612
+When an image carries no color profile at all,
+
+26
+00:01:39,612 --> 00:01:42,569
+the web simply assumes sRGB.
+
+27
+00:01:42,569 --> 00:01:48,243
+Essentially every untagged image online is treated as sRGB.
+
+28
+00:01:49,269 --> 00:01:53,073
+The sRGB curve is usually called gamma two point two,
+
+29
+00:01:53,073 --> 00:01:55,443
+but it is not a pure power curve,
+
+30
+00:01:55,443 --> 00:01:58,878
+and it is not plain gamma two point four either.
+
+31
+00:01:58,878 --> 00:02:02,139
+It is two functions joined at a single point.
+
+32
+00:02:02,139 --> 00:02:03,312
+To decode:
+
+33
+00:02:03,312 --> 00:02:08,595
+if an sRGB value is zero point zero four zero four five or less,
+
+34
+00:02:08,595 --> 00:02:12,443
+divide by twelve point nine two to get linear light.
+
+35
+00:02:12,443 --> 00:02:16,443
+Above that point, add zero point zero five five,
+
+36
+00:02:16,443 --> 00:02:19,204
+divide by one point zero five five,
+
+37
+00:02:19,204 --> 00:02:22,639
+and raise the result to the power two point four.
+
+38
+00:02:22,639 --> 00:02:25,312
+Encoding is the exact inverse:
+
+39
+00:02:25,312 --> 00:02:30,073
+below zero point zero zero three one three zero eight in linear,
+
+40
+00:02:30,073 --> 00:02:35,182
+multiply by twelve point nine two; above it, the inverse power,
+
+41
+00:02:35,182 --> 00:02:36,791
+same offset.
+
+42
+00:02:36,791 --> 00:02:40,639
+The two thresholds are the same point seen from both sides:
+
+43
+00:02:40,639 --> 00:02:43,530
+divide the first by twelve point nine two
+
+44
+00:02:43,530 --> 00:02:46,052
+and you land exactly on the second.
+
+45
+00:02:46,052 --> 00:02:47,943
+Why the straight piece?
+
+46
+00:02:47,943 --> 00:02:52,073
+A pure power curve's slope climbs toward infinity near zero,
+
+47
+00:02:52,073 --> 00:02:55,639
+so the tiniest rounding error in the signal would explode into a
+
+48
+00:02:55,639 --> 00:02:57,726
+large error in light.
+
+49
+00:02:57,726 --> 00:03:01,552
+The straight segment replaces that infinite slope with a fixed,
+
+50
+00:03:01,552 --> 00:03:05,465
+gentle one: one over twelve point nine two.
+
+51
+00:03:05,465 --> 00:03:08,465
+The constants are chosen, not arbitrary:
+
+52
+00:03:08,465 --> 00:03:11,160
+they make the two segments meet at the threshold with the
+
+53
+00:03:11,160 --> 00:03:13,769
+same value and the same slope.
+
+54
+00:03:13,769 --> 00:03:15,139
+No kink.
+
+55
+00:03:15,139 --> 00:03:16,856
+Across the whole range,
+
+56
+00:03:16,856 --> 00:03:19,965
+the pair still behaves like roughly gamma two point two.
+
+57
+00:03:19,965 --> 00:03:22,399
+And at eight bits per channel,
+
+58
+00:03:22,399 --> 00:03:26,226
+that toe keeps the darkest twenty code values or so usable,
+
+59
+00:03:26,226 --> 00:03:27,747
+instead of crushing them into noise.

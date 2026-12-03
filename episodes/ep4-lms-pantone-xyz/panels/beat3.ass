@@ -1,0 +1,37 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.36,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 182 910 l 538 910 b 546 910 552 916 552 924 l 552 961 b 552 969 546 975 538 975 l 182 975 b 174 975 168 969 168 961 l 168 924 b 168 916 174 910 182 910{\p0}
+Dialogue: 1,0:00:00.00,0:00:02.36,Cap,,0,0,0,,In 1931, the CIE —
+Dialogue: 0,0:00:02.36,0:00:05.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 688 858 694 864 694 872 l 694 961 b 694 969 688 975 680 975 l 40 975 b 32 975 26 969 26 961 l 26 872 b 26 864 32 858 40 858{\p0}
+Dialogue: 1,0:00:02.36,0:00:05.20,Cap,,0,0,0,,the International Commission on\NIllumination —
+Dialogue: 0,0:00:05.20,0:00:07.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 138 910 l 582 910 b 589 910 596 916 596 924 l 596 961 b 596 969 589 975 582 975 l 138 975 b 131 975 124 969 124 961 l 124 924 b 124 916 131 910 138 910{\p0}
+Dialogue: 1,0:00:05.20,0:00:07.09,Cap,,0,0,0,,went one step further.
+Dialogue: 0,0:00:07.09,0:00:10.40,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 61 910 l 659 910 b 667 910 673 916 673 924 l 673 961 b 673 969 667 975 659 975 l 61 975 b 53 975 47 969 47 961 l 47 924 b 47 916 53 910 61 910{\p0}
+Dialogue: 1,0:00:07.09,0:00:10.40,Cap,,0,0,0,,Instead of your eye or my eye,
+Dialogue: 0,0:00:10.40,0:00:12.77,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 123 858 l 597 858 b 605 858 611 864 611 872 l 611 961 b 611 969 605 975 597 975 l 123 975 b 115 975 109 969 109 961 l 109 872 b 109 864 115 858 123 858{\p0}
+Dialogue: 1,0:00:10.40,0:00:12.77,Cap,,0,0,0,,they defined a standard\Nobserver:
+Dialogue: 0,0:00:12.77,0:00:16.08,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 57 858 l 663 858 b 671 858 677 864 677 872 l 677 961 b 677 969 671 975 663 975 l 57 975 b 49 975 43 969 43 961 l 43 872 b 43 864 49 858 57 858{\p0}
+Dialogue: 1,0:00:12.77,0:00:16.08,Cap,,0,0,0,,an idealized average of human\Ncolor vision,
+Dialogue: 0,0:00:16.08,0:00:17.97,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 32 910 l 688 910 b 696 910 702 916 702 924 l 702 961 b 702 969 696 975 688 975 l 32 975 b 24 975 18 969 18 961 l 18 924 b 18 916 24 910 32 910{\p0}
+Dialogue: 1,0:00:16.08,0:00:17.97,Cap,,0,0,0,,built from matching experiments.
+Dialogue: 0,0:00:17.97,0:00:21.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 96 858 l 624 858 b 632 858 638 864 638 872 l 638 961 b 638 969 632 975 624 975 l 96 975 b 88 975 82 969 82 961 l 82 872 b 82 864 88 858 96 858{\p0}
+Dialogue: 1,0:00:17.97,0:00:21.28,Cap,,0,0,0,,The result is the XYZ color\Nspace.
+Dialogue: 0,0:00:21.28,0:00:25.53,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 73 858 l 647 858 b 655 858 661 864 661 872 l 661 961 b 661 969 655 975 647 975 l 73 975 b 65 975 59 969 59 961 l 59 872 b 59 864 65 858 73 858{\p0}
+Dialogue: 1,0:00:21.28,0:00:25.53,Cap,,0,0,0,,Every color a person can see\Nbecomes three numbers.
+Dialogue: 0,0:00:25.53,0:00:30.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 693 858 699 864 699 872 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 872 b 21 864 27 858 35 858{\p0}
+Dialogue: 1,0:00:25.53,0:00:30.26,Cap,,0,0,0,,Y carries the brightness; X and Z\Ncarry the color.
+Dialogue: 0,0:00:30.26,0:00:32.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 187 910 l 533 910 b 541 910 547 916 547 924 l 547 961 b 547 969 541 975 533 975 l 187 975 b 179 975 173 969 173 961 l 173 924 b 173 916 179 910 187 910{\p0}
+Dialogue: 1,0:00:30.26,0:00:32.15,Cap,,0,0,0,,For the first time,
+Dialogue: 0,0:00:32.15,0:00:34.99,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 118 858 l 602 858 b 610 858 616 864 616 872 l 616 961 b 616 969 610 975 602 975 l 118 975 b 110 975 104 969 104 961 l 104 872 b 104 864 110 858 118 858{\p0}
+Dialogue: 1,0:00:32.15,0:00:34.99,Cap,,0,0,0,,color had a universal\Nmathematical definition,
+Dialogue: 0,0:00:34.99,0:00:37.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 34 858 l 686 858 b 694 858 700 864 700 872 l 700 961 b 700 969 694 975 686 975 l 34 975 b 26 975 20 969 20 961 l 20 872 b 20 864 26 858 34 858{\p0}
+Dialogue: 1,0:00:34.99,0:00:37.83,Cap,,0,0,0,,independent of any one person's\Neyes.

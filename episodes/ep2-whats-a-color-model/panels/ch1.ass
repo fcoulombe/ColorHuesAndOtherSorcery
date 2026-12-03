@@ -1,0 +1,31 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.30,0:00:04.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 45 858 l 675 858 b 683 858 689 864 689 872 l 689 961 b 689 969 683 975 675 975 l 45 975 b 37 975 31 969 31 961 l 31 872 b 31 864 37 858 45 858{\p0}
+Dialogue: 1,0:00:00.30,0:00:04.46,Cap,,0,0,0,,A color model is a mathematical\Nway to write a color down.
+Dialogue: 0,0:00:04.46,0:00:06.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 72 910 l 648 910 b 656 910 662 916 662 924 l 662 961 b 662 969 656 975 648 975 l 72 975 b 64 975 58 969 58 961 l 58 924 b 58 916 64 910 72 910{\p0}
+Dialogue: 1,0:00:04.46,0:00:06.54,Cap,,0,0,0,,Instead of pointing at a color,
+Dialogue: 0,0:00:06.54,0:00:10.69,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 32 858 l 688 858 b 696 858 702 864 702 872 l 702 961 b 702 969 696 975 688 975 l 32 975 b 24 975 18 969 18 961 l 18 872 b 18 864 24 858 32 858{\p0}
+Dialogue: 1,0:00:06.54,0:00:10.69,Cap,,0,0,0,,you describe it with a short list of\Nnumbers, called a tuple:
+Dialogue: 0,0:00:10.69,0:00:12.42,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 68 858 l 652 858 b 659 858 666 864 666 872 l 666 961 b 666 969 659 975 652 975 l 68 975 b 61 975 54 969 54 961 l 54 872 b 54 864 61 858 68 858{\p0}
+Dialogue: 1,0:00:10.69,0:00:12.42,Cap,,0,0,0,,three numbers, or sometimes\Nfour.
+Dialogue: 0,0:00:12.42,0:00:14.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 151 910 l 569 910 b 577 910 583 916 583 924 l 583 961 b 583 969 577 975 569 975 l 151 975 b 143 975 137 969 137 961 l 137 924 b 137 916 143 910 151 910{\p0}
+Dialogue: 1,0:00:12.42,0:00:14.50,Cap,,0,0,0,,That is all a model is.
+Dialogue: 0,0:00:14.50,0:00:17.27,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 675 858 682 864 682 872 l 682 961 b 682 969 675 975 668 975 l 52 975 b 45 975 38 969 38 961 l 38 872 b 38 864 45 858 52 858{\p0}
+Dialogue: 1,0:00:14.50,0:00:17.27,Cap,,0,0,0,,A recipe for turning a color into\Nnumbers,
+Dialogue: 0,0:00:17.27,0:00:19.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 55 910 l 665 910 b 672 910 679 916 679 924 l 679 961 b 679 969 672 975 665 975 l 55 975 b 48 975 41 969 41 961 l 41 924 b 41 916 48 910 55 910{\p0}
+Dialogue: 1,0:00:17.27,0:00:19.35,Cap,,0,0,0,,and numbers back into a color.
+Dialogue: 0,0:00:19.35,0:00:21.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 96 858 l 624 858 b 632 858 638 864 638 872 l 638 961 b 638 969 632 975 624 975 l 96 975 b 88 975 82 969 82 961 l 82 872 b 82 864 88 858 96 858{\p0}
+Dialogue: 1,0:00:19.35,0:00:21.78,Cap,,0,0,0,,And the model alone is not\Nabsolute.
+Dialogue: 0,0:00:21.78,0:00:25.93,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 693 858 699 864 699 872 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 872 b 21 864 27 858 35 858{\p0}
+Dialogue: 1,0:00:21.78,0:00:25.93,Cap,,0,0,0,,Those numbers do not name one\Nexact real color until a color
+Dialogue: 0,0:00:25.93,0:00:27.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 109 910 l 611 910 b 618 910 625 916 625 924 l 625 961 b 625 969 618 975 611 975 l 109 975 b 102 975 95 969 95 961 l 95 924 b 95 916 102 910 109 910{\p0}
+Dialogue: 1,0:00:25.93,0:00:27.67,Cap,,0,0,0,,space maps them to one.

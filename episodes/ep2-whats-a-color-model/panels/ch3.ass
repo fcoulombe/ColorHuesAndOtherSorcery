@@ -1,0 +1,35 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.30,0:00:03.88,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 53 858 l 667 858 b 675 858 681 864 681 872 l 681 961 b 681 969 675 975 667 975 l 53 975 b 45 975 39 969 39 961 l 39 872 b 39 864 45 858 53 858{\p0}
+Dialogue: 1,0:00:00.30,0:00:03.88,Cap,,0,0,0,,There are lots of different color\Nmodels.
+Dialogue: 0,0:00:03.88,0:00:06.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 910 l 677 910 b 684 910 691 916 691 924 l 691 961 b 691 969 684 975 677 975 l 43 975 b 36 975 29 969 29 961 l 29 924 b 29 916 36 910 43 910{\p0}
+Dialogue: 1,0:00:03.88,0:00:06.44,Cap,,0,0,0,,HSV: hue, saturation, and value.
+Dialogue: 0,0:00:06.44,0:00:10.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 73 858 l 647 858 b 655 858 661 864 661 872 l 661 961 b 661 969 655 975 647 975 l 73 975 b 65 975 59 969 59 961 l 59 872 b 59 864 65 858 73 858{\p0}
+Dialogue: 1,0:00:06.44,0:00:10.02,Cap,,0,0,0,,YCbCr splits brightness from\Ncolor, for video.
+Dialogue: 0,0:00:10.02,0:00:14.63,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 93 858 l 627 858 b 635 858 641 864 641 872 l 641 961 b 641 969 635 975 627 975 l 93 975 b 85 975 79 969 79 961 l 79 872 b 79 864 85 858 93 858{\p0}
+Dialogue: 1,0:00:10.02,0:00:14.63,Cap,,0,0,0,,LMS copies your eyes: one\Nnumber per cone type.
+Dialogue: 0,0:00:14.63,0:00:18.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 72 858 l 648 858 b 656 858 662 864 662 872 l 662 961 b 662 969 656 975 648 975 l 72 975 b 64 975 58 969 58 961 l 58 872 b 58 864 64 858 72 858{\p0}
+Dialogue: 1,0:00:14.63,0:00:18.72,Cap,,0,0,0,,Some are additive: start from\Nblack, add light.
+Dialogue: 0,0:00:18.72,0:00:20.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 242 910 l 478 910 b 486 910 492 916 492 924 l 492 961 b 492 969 486 975 478 975 l 242 975 b 234 975 228 969 228 961 l 228 924 b 228 916 234 910 242 910{\p0}
+Dialogue: 1,0:00:18.72,0:00:20.26,Cap,,0,0,0,,RGB is one.
+Dialogue: 0,0:00:20.26,0:00:26.40,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 698 858 704 864 704 872 l 704 961 b 704 969 698 975 690 975 l 30 975 b 22 975 16 969 16 961 l 16 872 b 16 864 22 858 30 858{\p0}
+Dialogue: 1,0:00:20.26,0:00:26.40,Cap,,0,0,0,,Others are subtractive: start from\Nwhite, and each layer of ink, dye,
+Dialogue: 0,0:00:26.40,0:00:28.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 112 910 l 608 910 b 616 910 622 916 622 924 l 622 961 b 622 969 616 975 608 975 l 112 975 b 104 975 98 969 98 961 l 98 924 b 98 916 104 910 112 910{\p0}
+Dialogue: 1,0:00:26.40,0:00:28.96,Cap,,0,0,0,,or paint takes light away.
+Dialogue: 0,0:00:28.96,0:00:33.05,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 60 858 l 660 858 b 668 858 674 864 674 872 l 674 961 b 674 969 668 975 660 975 l 60 975 b 52 975 46 969 46 961 l 46 872 b 46 864 52 858 60 858{\p0}
+Dialogue: 1,0:00:28.96,0:00:33.05,Cap,,0,0,0,,That is CMYK: cyan, magenta,\Nyellow, and black,
+Dialogue: 0,0:00:33.05,0:00:34.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 182 910 l 538 910 b 545 910 552 916 552 924 l 552 961 b 552 969 545 975 538 975 l 182 975 b 175 975 168 969 168 961 l 168 924 b 168 916 175 910 182 910{\p0}
+Dialogue: 1,0:00:33.05,0:00:34.59,Cap,,0,0,0,,the printer's inks.
+Dialogue: 0,0:00:34.59,0:00:38.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 69 858 l 651 858 b 658 858 665 864 665 872 l 665 961 b 665 969 658 975 651 975 l 69 975 b 62 975 55 969 55 961 l 55 872 b 55 864 62 858 69 858{\p0}
+Dialogue: 1,0:00:34.59,0:00:38.17,Cap,,0,0,0,,Real paint is messier than the\Nmodel,
+Dialogue: 0,0:00:38.17,0:00:43.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 72 858 l 648 858 b 656 858 662 864 662 872 l 662 961 b 662 969 656 975 648 975 l 72 975 b 64 975 58 969 58 961 l 58 872 b 58 864 64 858 72 858{\p0}
+Dialogue: 1,0:00:38.17,0:00:43.80,Cap,,0,0,0,,which is why blue and yellow\Npaint make green, not grey.
