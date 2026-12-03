@@ -1,0 +1,57 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 77 858 l 643 858 b 651 858 657 864 657 872 l 657 961 b 657 969 651 975 643 975 l 77 975 b 69 975 63 969 63 961 l 63 872 b 63 864 69 858 77 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:04.00,Cap,,0,0,0,,One more catch, and it is the\Nannoying one.
+Dialogue: 0,0:00:04.00,0:00:07.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 697 858 704 864 704 872 l 704 961 b 704 969 697 975 690 975 l 30 975 b 23 975 16 969 16 961 l 16 872 b 16 864 23 858 30 858{\p0}
+Dialogue: 1,0:00:04.00,0:00:07.74,Cap,,0,0,0,,The conversion stops at encoded\NRGB.
+Dialogue: 0,0:00:07.74,0:00:12.76,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 65 858 l 655 858 b 663 858 669 864 669 872 l 669 961 b 669 969 663 975 655 975 l 65 975 b 57 975 51 969 51 961 l 51 872 b 51 864 57 858 65 858{\p0}
+Dialogue: 1,0:00:07.74,0:00:12.76,Cap,,0,0,0,,There are no sRGB variants of\Nthese multi-planar formats,
+Dialogue: 0,0:00:12.76,0:00:17.57,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 858 l 677 858 b 684 858 691 864 691 872 l 691 961 b 691 969 684 975 677 975 l 43 975 b 36 975 29 969 29 961 l 29 872 b 29 864 36 858 43 858{\p0}
+Dialogue: 1,0:00:12.76,0:00:17.57,Cap,,0,0,0,,and the conversion object holds\Nno transfer decode:
+Dialogue: 0,0:00:17.57,0:00:21.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 75 858 l 645 858 b 653 858 659 864 659 872 l 659 961 b 659 969 653 975 645 975 l 75 975 b 67 975 61 969 61 961 l 61 872 b 61 864 67 858 75 858{\p0}
+Dialogue: 1,0:00:17.57,0:00:21.61,Cap,,0,0,0,,what your shader receives is\Nnonlinear RGB,
+Dialogue: 0,0:00:21.61,0:00:24.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 55 910 l 665 910 b 673 910 679 916 679 924 l 679 961 b 679 969 673 975 665 975 l 55 975 b 47 975 41 969 41 961 l 41 924 b 41 916 47 910 55 910{\p0}
+Dialogue: 1,0:00:21.61,0:00:24.28,Cap,,0,0,0,,still carrying its transfer curve.
+Dialogue: 0,0:00:24.28,0:00:27.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 910 l 682 910 b 690 910 696 916 696 924 l 696 961 b 696 969 690 975 682 975 l 38 975 b 30 975 24 969 24 961 l 24 924 b 24 916 30 910 38 910{\p0}
+Dialogue: 1,0:00:24.28,0:00:27.02,Cap,,0,0,0,,If the frame is only being shown,
+Dialogue: 0,0:00:27.02,0:00:29.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 70 858 l 650 858 b 658 858 664 864 664 872 l 664 961 b 664 969 658 975 650 975 l 70 975 b 62 975 56 969 56 961 l 56 872 b 56 864 62 858 70 858{\p0}
+Dialogue: 1,0:00:27.02,0:00:29.22,Cap,,0,0,0,,that may be exactly what you\Nwant.
+Dialogue: 0,0:00:29.22,0:00:34.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 858 l 682 858 b 689 858 696 864 696 872 l 696 961 b 696 969 689 975 682 975 l 38 975 b 31 975 24 969 24 961 l 24 872 b 24 864 31 858 38 858{\p0}
+Dialogue: 1,0:00:29.22,0:00:34.70,Cap,,0,0,0,,But plug it into a linear rendering\Npipeline — light it, blend it,
+Dialogue: 0,0:00:34.70,0:00:38.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 688 858 694 864 694 872 l 694 961 b 694 969 688 975 680 975 l 40 975 b 32 975 26 969 26 961 l 26 872 b 26 864 32 858 40 858{\p0}
+Dialogue: 1,0:00:34.70,0:00:38.41,Cap,,0,0,0,,composite it — and you owe one\Nmore step:
+Dialogue: 0,0:00:38.41,0:00:43.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 858 l 677 858 b 684 858 691 864 691 872 l 691 961 b 691 969 684 975 677 975 l 43 975 b 36 975 29 969 29 961 l 29 872 b 29 864 36 858 43 858{\p0}
+Dialogue: 1,0:00:38.41,0:00:43.50,Cap,,0,0,0,,decode the transfer function\Nyourself, in the shader, by hand.
+Dialogue: 0,0:00:43.50,0:00:47.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 689 858 695 864 695 872 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 872 b 25 864 31 858 39 858{\p0}
+Dialogue: 1,0:00:43.50,0:00:47.91,Cap,,0,0,0,,The very thing the sRGB formats\Nexist to spare you,
+Dialogue: 0,0:00:47.91,0:00:50.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 167 910 l 553 910 b 561 910 567 916 567 924 l 567 961 b 567 969 561 975 553 975 l 167 975 b 159 975 153 969 153 961 l 153 924 b 153 916 159 910 167 910{\p0}
+Dialogue: 1,0:00:47.91,0:00:50.09,Cap,,0,0,0,,back on your plate.
+Dialogue: 0,0:00:50.09,0:00:54.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 70 858 l 650 858 b 658 858 664 864 664 872 l 664 961 b 664 969 658 975 650 975 l 70 975 b 62 975 56 969 56 961 l 56 872 b 56 864 62 858 70 858{\p0}
+Dialogue: 1,0:00:50.09,0:00:54.09,Cap,,0,0,0,,And notice: Vulkan is the one\Nwith the object at all.
+Dialogue: 0,0:00:54.09,0:00:56.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 116 910 l 604 910 b 612 910 618 916 618 924 l 618 961 b 618 969 612 975 604 975 l 116 975 b 108 975 102 969 102 961 l 102 924 b 102 916 108 910 116 910{\p0}
+Dialogue: 1,0:00:54.09,0:00:56.50,Cap,,0,0,0,,Metal has no equivalent:
+Dialogue: 0,0:00:56.50,0:00:58.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 86 858 l 634 858 b 641 858 648 864 648 872 l 648 961 b 648 969 641 975 634 975 l 86 975 b 79 975 72 969 72 961 l 72 872 b 72 864 79 858 86 858{\p0}
+Dialogue: 1,0:00:56.50,0:00:58.89,Cap,,0,0,0,,two plane textures from the\Ncamera frame,
+Dialogue: 0,0:00:58.89,0:01:04.13,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 28 858 l 692 858 b 700 858 706 864 706 872 l 706 961 b 706 969 700 975 692 975 l 28 975 b 20 975 14 969 14 961 l 14 872 b 14 864 20 858 28 858{\p0}
+Dialogue: 1,0:00:58.89,0:01:04.13,Cap,,0,0,0,,and the conversion matrix written\Nby hand in the fragment shader.
+Dialogue: 0,0:01:04.13,0:01:07.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 858 l 671 858 b 678 858 685 864 685 872 l 685 961 b 685 969 678 975 671 975 l 49 975 b 42 975 35 969 35 961 l 35 872 b 35 864 42 858 49 858{\p0}
+Dialogue: 1,0:01:04.13,0:01:07.65,Cap,,0,0,0,,Direct3D has no sampler object\Neither:
+Dialogue: 0,0:01:07.65,0:01:10.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 69 858 l 651 858 b 659 858 665 864 665 872 l 665 961 b 665 969 659 975 651 975 l 69 975 b 61 975 55 969 55 961 l 55 872 b 55 864 61 858 69 858{\p0}
+Dialogue: 1,0:01:07.65,0:01:10.85,Cap,,0,0,0,,separate views per plane and\Nshader conversion,
+Dialogue: 0,0:01:10.85,0:01:13.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 64 858 l 656 858 b 664 858 670 864 670 872 l 670 961 b 670 969 664 975 656 975 l 64 975 b 56 975 50 969 50 961 l 50 872 b 50 864 56 858 64 858{\p0}
+Dialogue: 1,0:01:10.85,0:01:13.74,Cap,,0,0,0,,or a separate video processor\Npass
+Dialogue: 0,0:01:13.74,0:01:17.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 693 858 699 864 699 872 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 872 b 21 864 27 858 35 858{\p0}
+Dialogue: 1,0:01:13.74,0:01:17.83,Cap,,0,0,0,,that converts the whole frame as\Nits own operation.
+Dialogue: 0,0:01:17.83,0:01:20.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 910 l 687 910 b 695 910 701 916 701 924 l 701 961 b 701 969 695 975 687 975 l 33 975 b 25 975 19 969 19 961 l 19 924 b 19 916 25 910 33 910{\p0}
+Dialogue: 1,0:01:17.83,0:01:20.91,Cap,,0,0,0,,Vulkan's way is the intricate one.
+Dialogue: 0,0:01:20.91,0:01:25.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 47 858 l 673 858 b 680 858 687 864 687 872 l 687 961 b 687 969 680 975 673 975 l 47 975 b 40 975 33 969 33 961 l 33 872 b 33 864 40 858 47 858{\p0}
+Dialogue: 1,0:01:20.91,0:01:25.20,Cap,,0,0,0,,It is also the only one where the\Nconversion is simply sampling.

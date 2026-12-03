@@ -1,0 +1,291 @@
+1
+00:00:00,000 --> 00:00:04,181
+No episódio anterior, desmontámos o YCbCr: luma e diferença de cor,
+
+2
+00:00:04,181 --> 00:00:08,362
+a matriz de conversão, a gama completa e a gama estreita,
+
+3
+00:00:08,362 --> 00:00:11,783
+a subamostragem de croma e a disposição em planos.
+
+4
+00:00:11,783 --> 00:00:13,870
+Agora, a pergunta prática.
+
+5
+00:00:13,870 --> 00:00:18,076
+Um descodificador de vídeo, ou uma câmara, entrega-lhe um fotograma,
+
+6
+00:00:18,076 --> 00:00:22,283
+e ele não chega como uma única textura RGB arrumada.
+
+7
+00:00:22,283 --> 00:00:26,200
+Chega como planos: um plano de luma em resolução total,
+
+8
+00:00:26,200 --> 00:00:31,293
+com planos de croma mais pequenos ao lado, talvez numa memória totalmente separada.
+
+9
+00:00:31,293 --> 00:00:35,565
+O seu shader quer uma única textura que possa amostrar e obter cor.
+
+10
+00:00:35,565 --> 00:00:37,736
+Algo tem de reunir os planos,
+
+11
+00:00:37,736 --> 00:00:42,441
+reconstruir as amostras de croma em falta e aplicar a matriz de conversão,
+
+12
+00:00:42,441 --> 00:00:46,783
+em cada amostra, antes de o seu shader ver um único valor.
+
+13
+00:00:46,783 --> 00:00:51,533
+Podia escrever tudo isso você mesmo, em cada shader que toca em vídeo.
+
+14
+00:00:51,533 --> 00:00:56,435
+Ou o hardware pode fazê-lo, da forma como faz com o sRGB.
+
+15
+00:00:56,435 --> 00:00:59,543
+É isso que é uma textura YCbCr.
+
+16
+00:01:00,450 --> 00:01:06,972
+O Vulkan responde com um objeto dedicado: uma conversão YCbCr de sampler.
+
+17
+00:01:06,972 --> 00:01:11,776
+Cria-o uma vez, e ele transporta cada escolha de que a conversão precisa.
+
+18
+00:01:11,776 --> 00:01:15,689
+O formato vem primeiro: um formato multiplanar.
+
+19
+00:01:15,689 --> 00:01:20,259
+Dois planos para o familiar esquema 4:2:0 — um plano de luma,
+
+20
+00:01:20,259 --> 00:01:24,829
+um plano com os dois canais de croma — ou três planos,
+
+21
+00:01:24,829 --> 00:01:26,733
+cada componente no seu próprio.
+
+22
+00:01:26,733 --> 00:01:35,255
+Depois o modelo: que matriz de conversão aplicar — 601, 709 ou 2020 —
+
+23
+00:01:35,255 --> 00:01:41,950
+ou nenhuma matriz, para dados já em RGB, ou já separados.
+
+24
+00:01:41,950 --> 00:01:46,656
+Depois a gama: completa, ou a gama estreita de estúdio,
+
+25
+00:01:46,656 --> 00:01:49,950
+para o hardware expandir os valores corretamente.
+
+26
+00:01:49,950 --> 00:01:54,559
+Um mapeamento de componentes, caso os canais estejam guardados numa ordem diferente.
+
+27
+00:01:54,559 --> 00:02:00,773
+Onde as amostras de croma ficam em relação ao luma — centradas na amostra do canto,
+
+28
+00:02:00,773 --> 00:02:06,211
+ou a meio caminho — e como reconstruí-las, por vizinho mais próximo ou linear.
+
+29
+00:02:06,211 --> 00:02:09,933
+E um interruptor para o caso raro em que quer
+
+30
+00:02:09,933 --> 00:02:14,771
+que a reconstrução seja indicada explicitamente em vez de confiar no caminho interno
+
+31
+00:02:14,771 --> 00:02:15,515
+do sampler.
+
+32
+00:02:15,515 --> 00:02:18,602
+Um único objeto, todos os modos de descodificação.
+
+33
+00:02:18,602 --> 00:02:23,341
+Ajuste os parâmetros, e o sampler entrega ao seu shader RGB acabado.
+
+34
+00:02:24,385 --> 00:02:26,537
+É aqui que a coisa se torna intricada.
+
+35
+00:02:26,537 --> 00:02:30,102
+O objeto de conversão não faz nada sozinho.
+
+36
+00:02:30,102 --> 00:02:34,494
+Tem de ser encadeado noutros dois objetos antes de funcionar.
+
+37
+00:02:34,494 --> 00:02:36,472
+Entra na criação do sampler,
+
+38
+00:02:36,472 --> 00:02:40,428
+para o sampler saber como converter aquilo que vai buscar.
+
+39
+00:02:40,428 --> 00:02:43,511
+E entra na criação da vista da imagem,
+
+40
+00:02:43,511 --> 00:02:48,907
+para a vista saber que a imagem é multiplanar, e qual plano é qual.
+
+41
+00:02:48,907 --> 00:02:52,689
+Esqueça um dos dois, e a configuração é inválida.
+
+42
+00:02:52,689 --> 00:02:54,331
+E há uma regra mais forte.
+
+43
+00:02:54,331 --> 00:02:59,091
+Um sampler com uma conversão não pode ser um sampler comum,
+
+44
+00:02:59,091 --> 00:03:01,255
+associado em tempo de execução.
+
+45
+00:03:01,255 --> 00:03:06,970
+Tem de estar embutido no layout de descritores como um sampler imutável:
+
+46
+00:03:06,970 --> 00:03:11,733
+fixo quando o layout é criado, impossível de alterar depois.
+
+47
+00:03:11,733 --> 00:03:15,059
+Portanto a conversão não é uma escolha em tempo de execução.
+
+48
+00:03:15,059 --> 00:03:17,994
+Faz parte da forma do seu pipeline.
+
+49
+00:03:17,994 --> 00:03:23,026
+Um layout, um sampler imutável, um modo de descodificação.
+
+50
+00:03:23,026 --> 00:03:26,602
+Quer uma matriz diferente, ou uma gama diferente?
+
+51
+00:03:26,602 --> 00:03:30,189
+Isso é outro sampler, noutro layout.
+
+52
+00:03:30,189 --> 00:03:32,168
+Tudo é decidido antecipadamente.
+
+53
+00:03:33,283 --> 00:03:37,283
+Mais um detalhe, e é o irritante.
+
+54
+00:03:37,283 --> 00:03:41,022
+A conversão para no RGB codificado.
+
+55
+00:03:41,022 --> 00:03:44,330
+Não há variantes sRGB destes formatos multiplanares,
+
+56
+00:03:44,330 --> 00:03:49,530
+e o objeto de conversão não contém nenhuma descodificação de transferência:
+
+57
+00:03:49,530 --> 00:03:54,257
+aquilo que o seu shader recebe é RGB não linear,
+
+58
+00:03:54,257 --> 00:03:57,566
+ainda com a sua curva de transferência.
+
+59
+00:03:57,566 --> 00:04:02,500
+Se o fotograma for apenas para ser mostrado, pode ser exatamente aquilo que quer.
+
+60
+00:04:02,500 --> 00:04:07,568
+Mas ligue-o a um pipeline de renderização linear — ilumine-o, misture-o,
+
+61
+00:04:07,568 --> 00:04:11,714
+componha-o — e fica a dever um passo extra:
+
+62
+00:04:11,714 --> 00:04:16,783
+descodificar a função de transferência você mesmo, no shader, à mão.
+
+63
+00:04:16,783 --> 00:04:21,174
+Precisamente aquilo que os formatos sRGB existem para lhe poupar,
+
+64
+00:04:21,174 --> 00:04:23,370
+de volta ao seu prato.
+
+65
+00:04:23,370 --> 00:04:27,370
+E repare: o Vulkan é o único que tem o objeto, para começar.
+
+66
+00:04:27,370 --> 00:04:33,164
+O Metal não tem equivalente: duas texturas de plano a partir do fotograma da câmara,
+
+67
+00:04:33,164 --> 00:04:37,413
+e a matriz de conversão escrita à mão no fragment shader.
+
+68
+00:04:37,413 --> 00:04:40,635
+O Direct3D também não tem um objeto sampler:
+
+69
+00:04:40,635 --> 00:04:43,858
+vistas separadas por plano e conversão no shader,
+
+70
+00:04:43,858 --> 00:04:49,094
+ou uma passagem de processador de vídeo separada que converte o fotograma inteiro
+
+71
+00:04:49,094 --> 00:04:51,109
+como a sua própria operação.
+
+72
+00:04:51,109 --> 00:04:54,196
+O caminho do Vulkan é o intricado.
+
+73
+00:04:54,196 --> 00:04:58,479
+É também o único em que a conversão é simplesmente amostragem.

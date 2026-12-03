@@ -1,0 +1,347 @@
+1
+00:00:10,000 --> 00:00:13,739
+In the last episode, we took YCbCr apart:
+
+2
+00:00:13,739 --> 00:00:16,891
+luma and colour difference, the conversion matrix,
+
+3
+00:00:16,891 --> 00:00:19,913
+full and narrow range, chroma subsampling,
+
+4
+00:00:19,913 --> 00:00:21,783
+and the plane layout.
+
+5
+00:00:21,783 --> 00:00:23,870
+Now the practical question.
+
+6
+00:00:23,870 --> 00:00:27,413
+A video decoder, or a camera, hands you a frame,
+
+7
+00:00:27,413 --> 00:00:32,283
+and it does not arrive as one tidy RGB texture.
+
+8
+00:00:32,283 --> 00:00:35,913
+It arrives as planes: a full-resolution luma plane,
+
+9
+00:00:35,913 --> 00:00:38,652
+with smaller chroma planes beside it,
+
+10
+00:00:38,652 --> 00:00:41,293
+maybe in separate memory entirely.
+
+11
+00:00:41,293 --> 00:00:45,565
+Your shader wants one texture it can sample and get colour.
+
+12
+00:00:45,565 --> 00:00:47,913
+Something has to gather the planes,
+
+13
+00:00:47,913 --> 00:00:49,717
+rebuild the missing chroma samples,
+
+14
+00:00:49,717 --> 00:00:53,413
+and run the conversion matrix, on every sample,
+
+15
+00:00:53,413 --> 00:00:56,783
+before your shader sees a single value.
+
+16
+00:00:56,783 --> 00:00:58,543
+You could write all of that yourself,
+
+17
+00:00:58,543 --> 00:01:01,533
+in every shader that touches video.
+
+18
+00:01:01,533 --> 00:01:06,435
+Or the hardware can do it, the way it does for sRGB.
+
+19
+00:01:06,435 --> 00:01:09,543
+That is what a YCbCr texture is.
+
+20
+00:01:10,450 --> 00:01:13,341
+Vulkan answers with a dedicated object:
+
+21
+00:01:13,341 --> 00:01:16,972
+a sampler YCbCr conversion.
+
+22
+00:01:16,972 --> 00:01:17,863
+You create it once,
+
+23
+00:01:17,863 --> 00:01:21,776
+and it carries every choice the conversion needs.
+
+24
+00:01:21,776 --> 00:01:25,689
+The format comes first: a multi-planar format.
+
+25
+00:01:25,689 --> 00:01:30,754
+Two planes for the familiar 4:2:0 layout — one luma plane,
+
+26
+00:01:30,754 --> 00:01:34,776
+one plane holding both chroma channels — or three planes,
+
+27
+00:01:34,776 --> 00:01:36,733
+each component on its own.
+
+28
+00:01:36,733 --> 00:01:40,298
+Then the model: which conversion matrix to apply —
+
+29
+00:01:40,298 --> 00:01:49,080
+601, 709, or 2020 — or no matrix at all, for data already in RGB,
+
+30
+00:01:49,080 --> 00:01:51,950
+or already separated.
+
+31
+00:01:51,950 --> 00:01:56,407
+Then the range: full, or the narrow studio range,
+
+32
+00:01:56,407 --> 00:01:59,950
+so the hardware expands the values correctly.
+
+33
+00:01:59,950 --> 00:02:01,341
+A component mapping,
+
+34
+00:02:01,341 --> 00:02:04,559
+in case the channels are stored in a different order.
+
+35
+00:02:04,559 --> 00:02:08,189
+Where the chroma samples sit relative to the luma —
+
+36
+00:02:08,189 --> 00:02:11,472
+centred on the corner sample, or halfway between —
+
+37
+00:02:11,472 --> 00:02:16,211
+and how to rebuild them, nearest or linear.
+
+38
+00:02:16,211 --> 00:02:19,428
+And one switch for the rare case where you want the
+
+39
+00:02:19,428 --> 00:02:23,667
+reconstruction spelled out explicitly instead of trusting the
+
+40
+00:02:23,667 --> 00:02:25,515
+sampler's own path.
+
+41
+00:02:25,515 --> 00:02:28,602
+One object, every decoding mode.
+
+42
+00:02:28,602 --> 00:02:29,472
+Set the parameters,
+
+43
+00:02:29,472 --> 00:02:33,341
+and the sampler hands your shader finished RGB.
+
+44
+00:02:34,385 --> 00:02:36,537
+Here is where it gets intricate.
+
+45
+00:02:36,537 --> 00:02:40,102
+The conversion object does nothing on its own.
+
+46
+00:02:40,102 --> 00:02:44,494
+It has to be chained into two other objects before it works.
+
+47
+00:02:44,494 --> 00:02:46,363
+It goes into the sampler creation,
+
+48
+00:02:46,363 --> 00:02:50,428
+so the sampler knows how to convert what it fetches.
+
+49
+00:02:50,428 --> 00:02:52,863
+And it goes into the image view creation,
+
+50
+00:02:52,863 --> 00:02:56,537
+so the view knows the image is multi-planar,
+
+51
+00:02:56,537 --> 00:02:58,907
+and which plane is which.
+
+52
+00:02:58,907 --> 00:03:02,689
+Miss either one, and the setup is invalid.
+
+53
+00:03:02,689 --> 00:03:04,331
+And there is a stronger rule.
+
+54
+00:03:04,331 --> 00:03:09,276
+A sampler carrying a conversion cannot be an ordinary sampler,
+
+55
+00:03:09,276 --> 00:03:11,255
+bound on the fly.
+
+56
+00:03:11,255 --> 00:03:14,602
+It has to be baked into the descriptor set layout
+
+57
+00:03:14,602 --> 00:03:19,124
+as an immutable sampler: fixed when the layout is created,
+
+58
+00:03:19,124 --> 00:03:21,733
+unchangeable afterwards.
+
+59
+00:03:21,733 --> 00:03:25,059
+So the conversion is not a runtime choice.
+
+60
+00:03:25,059 --> 00:03:27,994
+It is part of the shape of your pipeline.
+
+61
+00:03:27,994 --> 00:03:33,026
+One layout, one immutable sampler, one decoding mode.
+
+62
+00:03:33,026 --> 00:03:36,602
+Want a different matrix, or a different range?
+
+63
+00:03:36,602 --> 00:03:40,189
+That is a different sampler, in a different layout.
+
+64
+00:03:40,189 --> 00:03:42,168
+Everything is decided up front.
+
+65
+00:03:43,283 --> 00:03:47,283
+One more catch, and it is the annoying one.
+
+66
+00:03:47,283 --> 00:03:51,022
+The conversion stops at encoded RGB.
+
+67
+00:03:51,022 --> 00:03:56,044
+There are no sRGB variants of these multi-planar formats,
+
+68
+00:03:56,044 --> 00:04:00,848
+and the conversion object holds no transfer decode:
+
+69
+00:04:00,848 --> 00:04:04,892
+what your shader receives is nonlinear RGB,
+
+70
+00:04:04,892 --> 00:04:07,566
+still carrying its transfer curve.
+
+71
+00:04:07,566 --> 00:04:10,305
+If the frame is only being shown,
+
+72
+00:04:10,305 --> 00:04:12,500
+that may be exactly what you want.
+
+73
+00:04:12,500 --> 00:04:17,979
+But plug it into a linear rendering pipeline — light it, blend it,
+
+74
+00:04:17,979 --> 00:04:21,696
+composite it — and you owe one more step:
+
+75
+00:04:21,696 --> 00:04:26,783
+decode the transfer function yourself, in the shader, by hand.
+
+76
+00:04:26,783 --> 00:04:31,196
+The very thing the sRGB formats exist to spare you,
+
+77
+00:04:31,196 --> 00:04:33,370
+back on your plate.
+
+78
+00:04:33,370 --> 00:04:37,370
+And notice: Vulkan is the one with the object at all.
+
+79
+00:04:37,370 --> 00:04:39,783
+Metal has no equivalent:
+
+80
+00:04:39,783 --> 00:04:42,174
+two plane textures from the camera frame,
+
+81
+00:04:42,174 --> 00:04:47,413
+and the conversion matrix written by hand in the fragment shader.
+
+82
+00:04:47,413 --> 00:04:50,935
+Direct3D has no sampler object either:
+
+83
+00:04:50,935 --> 00:04:54,131
+separate views per plane and shader conversion,
+
+84
+00:04:54,131 --> 00:04:57,022
+or a separate video processor pass
+
+85
+00:04:57,022 --> 00:05:01,109
+that converts the whole frame as its own operation.
+
+86
+00:05:01,109 --> 00:05:04,196
+Vulkan's way is the intricate one.
+
+87
+00:05:04,196 --> 00:05:08,479
+It is also the only one where the conversion is simply sampling.

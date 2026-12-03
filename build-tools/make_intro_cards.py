@@ -55,7 +55,7 @@ GREY = (190, 190, 200)
 # regenerates cards WITH these hues.
 # SERIES REORDER (owner, Nov 28, 2026): the old episodes 13-16 (SDR,
 # Y'CbCr, DCI-P3, HDR) moved up to positions 7-10; the old 7-12
-# (Light and Perception, BT Standards, Optics, Display Fundamentals,
+# (What is Light and Perception?, BT Standards, Optics, Display Fundamentals,
 # Projectors, Screens) shifted to 11-16. Folder slugs are NOT renamed
 # -- the number is presentation, not identity -- so the list below is
 # the canonical ORDER, and each slug's hue follows its NEW position:
@@ -89,13 +89,25 @@ GREY = (190, 190, 200)
 # BT(14)=347.6, Optics(15)=125.1, Display(16)=262.6,
 # Projectors(17)=40.1, Screens(18)=177.6, Paint(19)=315.1.
 # Episodes 1-9 keep their hues.
+# BT STANDARDS MOVE (owner, Dec 3, 2026): "What is ITU
+# Recommendations BT Standards?" moves to immediately after the
+# sRGB texture episode: BT Standards becomes Episode 9, YCbCr
+# becomes Episode 10, and the YCbCr texture episode becomes
+# Episode 11; DCI-P3..Paint shift to 12-19 and their hues follow
+# the new positions: BT(9)=20.1, YCbCr(10)=157.6, YCbCr
+# texture(11)=295.1, DCI-P3(12)=72.6, HDR(13)=210.1,
+# Light(14)=347.6, Optics(15)=125.1, Display(16)=262.6,
+# Projectors(17)=40.1, Screens(18)=177.6, Paint(19)=315.1.
+# Folder renames ride along in the single rename pass; the slugs
+# below are the current folder names in the NEW order.
 _EPISODE_ORDER = [
     "ep1-intro", "ep2-whats-a-color-model", "ep3-hsv",
     "ep4-lms-pantone-xyz", "ep5-color-space", "ep6-dynamic-range",
-    "ep7-sdr", "ep8-srgb-texture", "ep9-ycbcr", "ep10-ycbcr-texture",
-    "ep11-dci-p3", "ep12-hdr", "ep13-light-perception",
-    "ep14-bt-standards", "ep15-optics-lenses", "ep16-display-fundamentals",
-    "ep17-projectors", "ep18-screens", "ep19-paint",
+    "ep7-sdr", "ep8-srgb-texture", "ep14-bt-standards", "ep9-ycbcr",
+    "ep10-ycbcr-texture", "ep11-dci-p3", "ep12-hdr",
+    "ep13-light-perception", "ep15-optics-lenses",
+    "ep16-display-fundamentals", "ep17-projectors", "ep18-screens",
+    "ep19-paint",
 ]
 EPISODE_HUES = {
     slug: round((n * 137.508) % 360.0, 1)

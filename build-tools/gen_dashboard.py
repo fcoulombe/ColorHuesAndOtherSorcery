@@ -44,12 +44,17 @@ TITLES = {
 # the position here is the episode's public number, so the
 # dashboard's Ep column and row order come from this map, NOT from
 # the slug prefix.
+# Dec 3, 2026 (owner): BT Standards moves to Episode 9 (right after
+# the sRGB texture episode); YCbCr becomes Episode 10 and the
+# YCbCr texture episode becomes Episode 11. Folder renames ride
+# the single rename pass; the ORDER below already reflects the
+# new public numbers.
 ORDER = [
     "ep1-intro", "ep2-whats-a-color-model", "ep3-hsv",
     "ep4-lms-pantone-xyz", "ep5-color-space", "ep6-dynamic-range",
-    "ep7-sdr", "ep8-srgb-texture", "ep9-ycbcr", "ep10-ycbcr-texture",
-    "ep11-dci-p3",
-    "ep12-hdr", "ep13-light-perception", "ep14-bt-standards",
+    "ep7-sdr", "ep8-srgb-texture", "ep14-bt-standards", "ep9-ycbcr",
+    "ep10-ycbcr-texture", "ep11-dci-p3",
+    "ep12-hdr", "ep13-light-perception",
     "ep15-optics-lenses", "ep16-display-fundamentals",
     "ep17-projectors", "ep18-screens", "ep19-paint",
 ]

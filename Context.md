@@ -53,7 +53,7 @@ undecided; the videos are the live production track.
   which pads the gaps back as silence and preserves the timeline.
 - Manuscript: Google Doc titled **"Color Science for Computer Graphics"** (the Doc
   keeps this title — it is the manuscript, not the show). Doc ID
-  `[manuscript document ID withheld]`, link-shared as Editor.
+  `14c_pg_VjXG2m1f9EDaAUTxIvJsKMNd8dPUQZLdh2FUM`, link-shared as Editor.
   Tabs: TL;DR, Cover Page, Intro, Color Fundamental, More Color Fundamental,
   Camera, Displays, SDR, Y'CbCr, DCI-P3, HDR, Paint, [OLD] Color Fundamental,
   and "Intro — Episode Blueprint" (added by the assistant; the original tabs are
@@ -346,7 +346,7 @@ undecided; the videos are the live production track.
 
 ## Content rules
 
-- NEVER name the studio or the lookdev head. The approved wording is "the head of
+- NEVER name Framestore or Maxime Masse. The approved wording is "the head of
   lookdev at the VFX studio I was working at".
 - CRT wording, verbatim in substance: "excellent / near-perfect blacks" (not
   "perfect blacks"), "limited max resolution" (not "low resolution").
@@ -373,14 +373,14 @@ Folders under `episodes/`, map in `series-episode-map.md`:
 | 3 | ep3-hsv | HSV / HSL |
 | 4 | ep4-lms-pantone-xyz | LMS, Pantone, LUV, XYZ |
 | 5 | ep5-color-space | What is a Color Space? |
-| 6 | ep6-dynamic-range | Dynamic Range, Transfer Function, Tone Mapping |
+| 6 | ep6-dynamic-range | What is dynamic range? |
 | 7 | ep7-sdr | What is SDR? |
 | 8 | ep8-srgb-texture | What is an sRGB texture? |
 | 9 | ep9-ycbcr | What is Y'CbCr / YUV? |
-| 10 | ep10-ycbcr-texture | What is a YCbCr texture? (planned — not yet produced; no folder yet) |
+| 10 | ep10-ycbcr-texture | What is a YCbCr texture? (PRODUCED Dec 3, 2026 — public number is Episode 11 after the owner's Dec 3 renumbering: BT Standards → Ep 9, YCbCr → Ep 10; folder rename to ep11-ycbcr-texture rides the rename pass) |
 | 11 | ep11-dci-p3 | What is DCI-P3? |
 | 12 | ep12-hdr | What is HDR? |
-| 13 | ep13-light-perception | Light and Perception |
+| 13 | ep13-light-perception | What is Light and Perception? |
 | 14 | ep14-bt-standards | ITU BT Standards (Rec.601/709/2020/2100…) |
 | 15 | ep15-optics-lenses | Optics and Lenses |
 | 16 | ep16-display-fundamentals | Display Fundamentals |
@@ -436,10 +436,12 @@ was rewritten to match (subtitle filenames included; generated media
 in out/ keeps its old names until the next build regenerates it under
 the new slug). A NEW Episode 10, "What is a YCbCr texture?" (sampler
 YCbCr conversion in graphics APIs — VK_KHR_sampler_ycbcr_conversion
-and its Metal/Direct3D counterparts), was decided the same day; it is
-planned, not yet produced, and has no folder yet (ep10-ycbcr-texture
-is reserved in the canonical lists so the numbering and the card hues
-are already correct). Ep9's content is unchanged — the owner ruled it
+and its Metal/Direct3D counterparts), was decided the same day; it was
+PRODUCED the same day (Dec 3, 2026, built + VM-verified; see the
+episode manifest) in folder ep10-ycbcr-texture. A later owner decision
+the same day moved BT Standards to Episode 9, making YCbCr Episode 10
+and this episode Episode 11 (card hue 295.1°); its folder rename to
+ep11-ycbcr-texture rides the single rename pass. Ep9's content is unchanged — the owner ruled it
 fine as-is; the new episode is new material, not a split of Ep9. The
 series is now 19 episodes; DCI-P3..Paint shifted to 11–19 and their
 card hues follow the new numbers. Earlier dated entries in this file
@@ -593,6 +595,30 @@ SRTs remain the source of truth. Translated
 scripts are `script.<lang>.md` per episode (machine drafts). See
 `i18n/README.md` and `i18n/glossary.md`. The sting is language-neutral; the
 series title and "François" stay Latin-script in all languages.
+
+Portuguese split (Dec 2, 2026, owner decision): Portuguese is TWO separate
+tracks everywhere — Brazilian (pt-BR) and European (pt-PT) — applied
+retroactively to Episodes 1–8. File scheme: `script.pt-br.md` /
+`script.pt-pt.md` and `subtitles/<stem>.pt-br.srt` / `<stem>.pt-pt.srt`;
+`make_subtitles.py` carries PT_BR + PT_PT sentence lists (Ep4's reads the
+script files), and `join_umbrella.py` embeds 8 mov_text streams for those
+episodes (en/es/fr/it/pa/pt-br/pt-pt/zh; Ep6 also has hi). Register audit
+of the pre-split tracks: Ep1, 2, 3, 5, 6 were Brazilian; Ep7 and Ep8 were
+European (despite earlier records saying Brazilian); Ep4 was MIXED
+(European-leaning) and was replaced by two clean variants. The missing
+variant in each episode was produced by register adaptation (você ↔
+impersonal/tu, gerund ↔ estar a + infinitive, tela ↔ ecrã, arquivo ↔
+ficheiro, clitic placement), preserving sentence segmentation and SRT cue
+timestamps exactly. Episodes 9–18 still carry the single `pt` track until
+they get the same treatment. Dubs: the split was extended to audio later
+on Dec 2, 2026 (owner decision) — European Portuguese dubs for Ep1–Ep6
+were recorded from the pt-PT scripts with Adoring Flower through new
+per-episode `dub-pt-pt/` folders (all tempo fits in the 0.85–1.15 band;
+assembled tracks match the published finals exactly) and staged in
+~/workspace/translation-rollout/pt-pt-studio/ for the Studio upload; the
+published Portuguese dub remains the Brazilian text (Ep4's dub used the
+old mixed text) until that upload lands. Ep7/Ep8 have no dubs yet in any
+language.
 Caption system (Nov 27, 2026): the sentence-aware cue splitting piloted
 on Ep1 (panels.split_sentences / panels.cue_chunks — a cue never crosses
 a sentence boundary, long sentences break only at clause boundaries,
@@ -870,7 +896,7 @@ episodes/ep3-hsv/verify-persistent-titles/).
   production state; it is refreshed by a scheduled job on the assistant's
   side while production runs.
 - File sync: finished, verified files are mirrored to the owner's Mac at
-  <local-mirror>/ (this folder). Files over 50 MB are
+  /Users/fcoulombe/src/ColorScienceBook/ (this folder). Files over 50 MB are
   split into .part-aa/.part-ab pairs for transfer. The Mac may be asleep —
   a failed write means "sync pending", not breakage.
 - Known cosmetic issue: on some beats of Eps 7/12/16/17 the topic header

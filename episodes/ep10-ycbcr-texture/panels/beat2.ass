@@ -1,0 +1,59 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 858 l 687 858 b 694 858 701 864 701 872 l 701 961 b 701 969 694 975 687 975 l 33 975 b 26 975 19 969 19 961 l 19 872 b 19 864 26 858 33 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:02.89,Cap,,0,0,0,,Vulkan answers with a dedicated\Nobject:
+Dialogue: 0,0:00:02.89,0:00:06.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 70 910 l 650 910 b 658 910 664 916 664 924 l 664 961 b 664 969 658 975 650 975 l 70 975 b 62 975 56 969 56 961 l 56 924 b 56 916 62 910 70 910{\p0}
+Dialogue: 1,0:00:02.89,0:00:06.52,Cap,,0,0,0,,a sampler YCbCr conversion.
+Dialogue: 0,0:00:06.52,0:00:07.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 172 910 l 548 910 b 555 910 562 916 562 924 l 562 961 b 562 969 555 975 548 975 l 172 975 b 165 975 158 969 158 961 l 158 924 b 158 916 165 910 172 910{\p0}
+Dialogue: 1,0:00:06.52,0:00:07.41,Cap,,0,0,0,,You create it once,
+Dialogue: 0,0:00:07.41,0:00:11.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 60 858 l 660 858 b 668 858 674 864 674 872 l 674 961 b 674 969 668 975 660 975 l 60 975 b 52 975 46 969 46 961 l 46 872 b 46 864 52 858 60 858{\p0}
+Dialogue: 1,0:00:07.41,0:00:11.33,Cap,,0,0,0,,and it carries every choice the\Nconversion needs.
+Dialogue: 0,0:00:11.33,0:00:15.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 109 858 l 611 858 b 619 858 625 864 625 872 l 625 961 b 625 969 619 975 611 975 l 109 975 b 101 975 95 969 95 961 l 95 872 b 95 864 101 858 109 858{\p0}
+Dialogue: 1,0:00:11.33,0:00:15.24,Cap,,0,0,0,,The format comes first: a\Nmulti-planar format.
+Dialogue: 0,0:00:15.24,0:00:20.30,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 688 858 694 864 694 872 l 694 961 b 694 969 688 975 680 975 l 40 975 b 32 975 26 969 26 961 l 26 872 b 26 864 32 858 40 858{\p0}
+Dialogue: 1,0:00:15.24,0:00:20.30,Cap,,0,0,0,,Two planes for the familiar 4:2:0\Nlayout — one luma plane,
+Dialogue: 0,0:00:20.30,0:00:24.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 53 858 l 667 858 b 675 858 681 864 681 872 l 681 961 b 681 969 675 975 667 975 l 53 975 b 45 975 39 969 39 961 l 39 872 b 39 864 45 858 53 858{\p0}
+Dialogue: 1,0:00:20.30,0:00:24.33,Cap,,0,0,0,,one plane holding both chroma\Nchannels — or three planes,
+Dialogue: 0,0:00:24.33,0:00:26.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 80 910 l 640 910 b 648 910 654 916 654 924 l 654 961 b 654 969 648 975 640 975 l 80 975 b 72 975 66 969 66 961 l 66 924 b 66 916 72 910 80 910{\p0}
+Dialogue: 1,0:00:24.33,0:00:26.28,Cap,,0,0,0,,each component on its own.
+Dialogue: 0,0:00:26.28,0:00:29.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 70 858 l 650 858 b 657 858 664 864 664 872 l 664 961 b 664 969 657 975 650 975 l 70 975 b 63 975 56 969 56 961 l 56 872 b 56 864 63 858 70 858{\p0}
+Dialogue: 1,0:00:26.28,0:00:29.85,Cap,,0,0,0,,Then the model: which\Nconversion matrix to apply —
+Dialogue: 0,0:00:29.85,0:00:38.63,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 858 l 684 858 b 691 858 698 864 698 872 l 698 961 b 698 969 691 975 684 975 l 36 975 b 29 975 22 969 22 961 l 22 872 b 22 864 29 858 36 858{\p0}
+Dialogue: 1,0:00:29.85,0:00:38.63,Cap,,0,0,0,,601, 709, or 2020 — or no matrix\Nat all, for data already in RGB,
+Dialogue: 0,0:00:38.63,0:00:41.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 146 910 l 574 910 b 582 910 588 916 588 924 l 588 961 b 588 969 582 975 574 975 l 146 975 b 138 975 132 969 132 961 l 132 924 b 132 916 138 910 146 910{\p0}
+Dialogue: 1,0:00:38.63,0:00:41.50,Cap,,0,0,0,,or already separated.
+Dialogue: 0,0:00:41.50,0:00:45.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 96 858 l 624 858 b 632 858 638 864 638 872 l 638 961 b 638 969 632 975 624 975 l 96 975 b 88 975 82 969 82 961 l 82 872 b 82 864 88 858 96 858{\p0}
+Dialogue: 1,0:00:41.50,0:00:45.96,Cap,,0,0,0,,Then the range: full, or the\Nnarrow studio range,
+Dialogue: 0,0:00:45.96,0:00:49.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 72 858 l 648 858 b 655 858 662 864 662 872 l 662 961 b 662 969 655 975 648 975 l 72 975 b 65 975 58 969 58 961 l 58 872 b 58 864 65 858 72 858{\p0}
+Dialogue: 1,0:00:45.96,0:00:49.50,Cap,,0,0,0,,so the hardware expands the\Nvalues correctly.
+Dialogue: 0,0:00:49.50,0:00:50.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 127 910 l 593 910 b 601 910 607 916 607 924 l 607 961 b 607 969 601 975 593 975 l 127 975 b 119 975 113 969 113 961 l 113 924 b 113 916 119 910 127 910{\p0}
+Dialogue: 1,0:00:49.50,0:00:50.89,Cap,,0,0,0,,A component mapping,
+Dialogue: 0,0:00:50.89,0:00:54.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 858 l 691 858 b 699 858 705 864 705 872 l 705 961 b 705 969 699 975 691 975 l 29 975 b 21 975 15 969 15 961 l 15 872 b 15 864 21 858 29 858{\p0}
+Dialogue: 1,0:00:50.89,0:00:54.11,Cap,,0,0,0,,in case the channels are stored in\Na different order.
+Dialogue: 0,0:00:54.11,0:00:57.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 60 858 l 660 858 b 668 858 674 864 674 872 l 674 961 b 674 969 668 975 660 975 l 60 975 b 52 975 46 969 46 961 l 46 872 b 46 864 52 858 60 858{\p0}
+Dialogue: 1,0:00:54.11,0:00:57.74,Cap,,0,0,0,,Where the chroma samples sit\Nrelative to the luma —
+Dialogue: 0,0:00:57.74,0:01:01.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 858 l 683 858 b 691 858 697 864 697 872 l 697 961 b 697 969 691 975 683 975 l 37 975 b 29 975 23 969 23 961 l 23 872 b 23 864 29 858 37 858{\p0}
+Dialogue: 1,0:00:57.74,0:01:01.02,Cap,,0,0,0,,centred on the corner sample, or\Nhalfway between —
+Dialogue: 0,0:01:01.02,0:01:05.76,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 692 858 699 864 699 872 l 699 961 b 699 969 692 975 685 975 l 35 975 b 28 975 21 969 21 961 l 21 872 b 21 864 28 858 35 858{\p0}
+Dialogue: 1,0:01:01.02,0:01:05.76,Cap,,0,0,0,,and how to rebuild them, nearest\Nor linear.
+Dialogue: 0,0:01:05.76,0:01:08.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 689 858 695 864 695 872 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 872 b 25 864 31 858 39 858{\p0}
+Dialogue: 1,0:01:05.76,0:01:08.98,Cap,,0,0,0,,And one switch for the rare case\Nwhere you want the
+Dialogue: 0,0:01:08.98,0:01:13.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 47 858 l 673 858 b 680 858 687 864 687 872 l 687 961 b 687 969 680 975 673 975 l 47 975 b 40 975 33 969 33 961 l 33 872 b 33 864 40 858 47 858{\p0}
+Dialogue: 1,0:01:08.98,0:01:13.22,Cap,,0,0,0,,reconstruction spelled out\Nexplicitly instead of trusting the
+Dialogue: 0,0:01:13.22,0:01:15.06,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 156 910 l 564 910 b 572 910 578 916 578 924 l 578 961 b 578 969 572 975 564 975 l 156 975 b 148 975 142 969 142 961 l 142 924 b 142 916 148 910 156 910{\p0}
+Dialogue: 1,0:01:13.22,0:01:15.06,Cap,,0,0,0,,sampler's own path.
+Dialogue: 0,0:01:15.06,0:01:18.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 86 858 l 634 858 b 642 858 648 864 648 872 l 648 961 b 648 969 642 975 634 975 l 86 975 b 78 975 72 969 72 961 l 72 872 b 72 864 78 858 86 858{\p0}
+Dialogue: 1,0:01:15.06,0:01:18.15,Cap,,0,0,0,,One object, every decoding\Nmode.
+Dialogue: 0,0:01:18.15,0:01:19.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 162 910 l 558 910 b 566 910 572 916 572 924 l 572 961 b 572 969 566 975 558 975 l 162 975 b 154 975 148 969 148 961 l 148 924 b 148 916 154 910 162 910{\p0}
+Dialogue: 1,0:01:18.15,0:01:19.02,Cap,,0,0,0,,Set the parameters,
+Dialogue: 0,0:01:19.02,0:01:22.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 83 858 l 637 858 b 644 858 651 864 651 872 l 651 961 b 651 969 644 975 637 975 l 83 975 b 76 975 69 969 69 961 l 69 872 b 69 864 76 858 83 858{\p0}
+Dialogue: 1,0:01:19.02,0:01:22.89,Cap,,0,0,0,,and the sampler hands your\Nshader finished RGB.
