@@ -1,0 +1,17 @@
+# Episode 11 — What is DCI-P3? — script (Français)
+
+Machine draft — native review recommended before publishing.
+
+Sentence-aligned 1:1 with script.md (English). Core technical terms follow files/i18n/glossary.md.
+
+## Beat 1 — DCI-P3
+"DCI-P3 est un gamut de couleurs né au cinéma. Il a été introduit en 2005 par Digital Cinema Initiatives, dans le cadre de la spécification DCDM qui définit comment les films sont conditionnés pour la distribution en salles. Sur le diagramme de chromaticité, son triangle s'étend bien au-delà de sRGB."
+
+## Beat 2 — Display P3
+"Display P3 reprend ces mêmes primaires et les reconditionne en un espace d'affichage RGB ordinaire. Le point blanc passe à D65, le blanc standard des écrans du quotidien, et la courbe de transfert est la familière courbe sRGB. Apple l'a introduit en 2015, sur l'iMac et l'iPhone, et il est décrit dans le document SMPTE EG 432-1. Quand un téléphone ou un moniteur se vante de P3 aujourd'hui, c'est de ce P3-là qu'il s'agit."
+
+## Beat 3 — Same triangle, different white
+"Tracez les deux espaces, et les deux triangles se superposent exactement — mêmes primaires, même contour. Les vraies différences se cachent dans les détails. D'abord, le point blanc. DCI-P3 vise un blanc de salle spécial, nettement plus vert que la lumière du jour, tandis que Display P3 utilise le simple D65. Ensuite, le transfert. La version cinéma est un gamma pur de 2,6, masterisée pour une salle obscure à 48 candelas par mètre carré, et les films voyagent dans un DCP en X′Y′Z′ 12 bits. Display P3 fonctionne à la luminosité normale d'un écran, avec la courbe sRGB. Confondez les deux — étalonnez dans l'un, affichez-le comme l'autre — et les blancs dérivent, et les tons moyens changent de contraste. C'est le même P3, et ce n'est pas la même image."
+
+## Beat 4 — The wide-gamut yardstick
+"Et vous avez déjà rencontré P3 dans cette série, comme étalon du large gamut. Les projecteurs laser-phosphore plafonnent autour de lui. Les écrans QLED l'atteignent facilement. Les écrans de mastering Dolby Vision doivent couvrir au moins 99 pour cent de celui-ci. Quand un appareil se vante de couleurs larges, P3 est la barre."

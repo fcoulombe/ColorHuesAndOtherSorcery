@@ -1,0 +1,15 @@
+# Episode 7 — What is SDR? (Español)
+
+> Machine-drafted translation (Nov 25, 2026) — native-speaker review recommended before publishing.
+
+## Beat 1 — Standard Dynamic Range
+"SDR significa rango dinámico estándar. Es el mundo del vídeo heredado del viejo tubo de rayos catódicos, el CRT. Sus límites son los límites del tubo. El brillo máximo se sitúa en torno a cien candelas por metro cuadrado. El negro se sitúa en torno a cero coma uno. Divide uno entre el otro y obtienes aproximadamente mil a uno: ese es todo el rango. Y el color está igual de limitado, restringido a la gama Rec.709, sRGB, que vimos antes."
+
+## Beat 2 — Gamma
+"Como todo en el mundo SDR, su función de transferencia es el gamma. Las señales SDR se codifican con una curva gamma, y en el lado de la pantalla la referencia es BT.1886, el estándar que formalizó esa curva. Ya curvamos señales con gamma en los episodios cinco y seis, así que tómalo como un puntero, no una repetición: el gamma es simplemente cómo el SDR pasa de la luz a los números."
+
+## Beat 3 — sRGB
+"Ahora, el espacio de color en el corazón del SDR: sRGB, el RGB estándar. Fue creado por HP y Microsoft en mil novecientos noventa y seis, y luego estandarizado por la CEI, la Comisión Electrotécnica Internacional. Se construyó en torno a las condiciones típicas de visualización de la HDTV. Hoy es el espacio de color de la web. Cuando una imagen no lleva ningún perfil de color, la web simplemente asume sRGB. Esencialmente, toda imagen en línea sin etiquetar se trata como sRGB."
+
+## Beat 4 — sRGB Transfer Function
+"La curva sRGB suele llamarse gamma dos coma dos, pero no es una curva de potencia pura, y tampoco es un simple gamma dos coma cuatro. Son dos funciones unidas en un solo punto. Para decodificar: si un valor sRGB es cero coma cero cuatro cero cuatro cinco o menos, divide entre doce coma noventa y dos para obtener la luz lineal. Por encima de ese punto, suma cero coma cero cinco cinco, divide entre uno coma cero cinco cinco, y eleva el resultado a la potencia dos coma cuatro. La codificación es la inversa exacta: por debajo de cero coma cero cero tres uno tres cero ocho en lineal, multiplica por doce coma noventa y dos; por encima, la potencia inversa, mismo desplazamiento. Los dos umbrales son el mismo punto visto desde ambos lados: divide el primero entre doce coma noventa y dos y caes exactamente en el segundo. ¿Por qué el tramo recto? La pendiente de una curva de potencia pura sube hacia el infinito cerca de cero, así que el menor error de redondeo en la señal explotaría en un gran error en la luz. El segmento recto reemplaza esa pendiente infinita por una fija y suave: uno sobre doce coma noventa y dos. Las constantes están elegidas, no son arbitrarias: hacen que los dos segmentos se unan exactamente en el umbral, con el mismo valor y la misma pendiente. Sin quiebre. En todo el rango, la pareja sigue comportándose como un gamma de aproximadamente dos coma dos. Y a ocho bits por canal, ese pie mantiene utilizables los aproximadamente veinte valores de código más oscuros, en lugar de aplastarlos en el ruido."

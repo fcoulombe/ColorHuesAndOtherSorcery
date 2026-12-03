@@ -1,0 +1,261 @@
+# Episode 11 — What is DCI-P3? — build manifest
+
+Goal: this episode must be re-creatable from scratch from this folder.
+Run `python3 make_clips.py && python3 make_portrait_clips.py` then
+`python3 build.py` here to rebuild every output into `out/`.
+(See "Build history" below for the resume scripts used in this session.)
+
+## Inputs
+- `source.md` — the Doc's "DCI-P3" tab, verbatim: TWO sentences.
+- `script.md` — narration per beat (142 words, 3 beats), the source of
+  truth for words. Spaced spellings for TTS ("D C I P three");
+  `panels.py` DISPLAY restores written spellings for captions.
+- `clips/beatN.mp4` + `clips/portrait/beatN.mp4` — ALL PROGRAMMATIC
+  (PIL animation → ffmpeg, `make_clips.py` / `make_portrait_clips.py`),
+  1280x720 / 720x1280, 10 s each. No generated video. Beat assignments:
+  1 → chromaticity diagram (sRGB triangle draws, then the larger P3
+  triangle draws around it, vertices labelled with coordinates);
+  2 → cinema-screen → phone/laptop lineage, the same P3 triangle
+  carried over; 3 → yardstick coverage bars vs the P3 = 100% line
+  (laser-phosphor ≈ P3 cap, QLED = P3 reached, Dolby Vision ≥ 99% P3).
+- `audio/beatN.mp3` — TTS narration, voice avocado_v2:MAI_03, via
+  `tts speak --voice avocado_v2:MAI_03 --output … --text …`.
+  Raw durations 17.76 / 15.89 / 17.71 s; at atempo 0.92 the beats run
+  19.33 / 17.30 / 19.27 s.
+- Series assets (shared, `../../episode/`): sting/outro MP4s (48 kHz
+  versions via stream-copy concat), cover `../../cover-page-image.png`.
+- Topic headers (in build.py, ~2.9 s at each beat start, inside the beat
+  durations, both orientations): "DCI-P3", "Display P3",
+  "The wide-gamut yardstick".
+- Portrait (owner pattern): NO persistent panel — the portrait-native
+  visual fills the 720x1280 frame, header briefly at beat start,
+  burned-in .ass captions timed by word share (panels.py).
+
+## Outputs (out/)
+- `ep15-dci-p3-episode-landscape.mp4` — 55.92 s (plain)
+- `ep15-dci-p3-episode-landscape-with-intro.mp4` — 64.46 s
+- `ep15-dci-p3-episode-landscape-with-intro-outro.mp4` — 70.46 s
+- `ep15-dci-p3-episode-portrait-native.mp4` — 55.92 s
+- `ep15-dci-p3-episode-portrait-native-with-intro.mp4` — 64.46 s
+- `ep15-dci-p3-episode-portrait-native-with-intro-outro.mp4` — 70.46 s
+All: stereo, 48 kHz, video duration == audio duration (±0.02 s).
+
+## SOURCE QUALITY (honest-short-episode note)
+- The manuscript source for this episode is EXTREMELY THIN: the entire
+  "DCI-P3" tab is two sentences (DCI-P3 introduced 2005 by Digital
+  Cinema Initiatives as part of the DCDM theatrical-distribution
+  specification; Display P3 is Apple's variant for wide-gamut Apple
+  displays). Per the owner's instruction the episode is SHORT by design
+  (~56 s, 142 words) — the material was NOT padded.
+- Beat 3 is grounded ONLY in cross-references inside the same
+  manuscript: laser-phosphor projectors "typically tops out around
+  DCI-P3" (episodes/ep11-projectors/source.md), QLED "can hit DCI-P3
+  easily" (episodes/ep12-screens/source.md), Dolby Vision mastering
+  displays require "Color gamut: at least 99% of P3"
+  (episodes/ep16-hdr/source.md).
+- DIAGRAM DATA ONLY: the chromaticity coordinates come from the
+  Wikipedia article the source tab itself links
+  (https://en.wikipedia.org/wiki/DCI-P3, fetched Nov 25, 2026):
+  DCI-P3 primaries R (0.680, 0.320), G (0.265, 0.690), B (0.150, 0.060);
+  Display P3 uses the D65 white point (0.3127, 0.3290). On screen the
+  coordinates are labelled rounded to 2 dp: R (0.68, 0.32),
+  G (0.27, 0.69), B (0.15, 0.06). No other external facts are used
+  anywhere in the narration or visuals.
+
+## Subtitles
+`make_subtitles.py` — sentence-aligned 1:1 translations (machine draft,
+header in each file; glossary terms per files/i18n/glossary.md).
+11 cues in EVERY language; last cue ends 00:00:55,900 = plain runtime.
+- `subtitles/ep15-dci-p3.{en,fr,es,it,pt,zh,pa}.srt` (7 files, verified
+  parse + counts + last-cue in this session)
+- `script.{fr,es,it,pt,zh,pa}.md` alongside script.md.
+
+## Verification (this session)
+- ffprobe on all 6 outputs: correct dimensions (1280x720 / 720x1280),
+  audio 2 ch / 48000 Hz, video ≈ audio duration on every file.
+- silencedetect (-50 dB, ≥0.8 s) on both with-intro-outro files: the
+  ONLY silent span is 5.98–8.72 s — the sting fade tail + the 2.5 s
+  silent title card, which is the series' by-design title (same in
+  Episodes 1/6). No silence in narration or outro. volumedetect:
+  mean −22.7 dB, max −4.0 dB (both orientations).
+- Frame grabs VIEWED (verify/): landscape + portrait, beats 1–3,
+  including two grabs ~5 s apart in the triangle beat (4 s: sRGB only,
+  P3 starting; 9 s: full P3 triangle with coordinate labels) and the
+  title card ("EPISODE 15 — What is DCI-P3?").
+
+## Known issues / imperfections
+- Portrait beat 1: at ~9 s the bottom caption line briefly overlaps the
+  on-screen line "same idea — much more color". Readable, not fixed.
+- Portrait beat 1: the R (0.68, 0.32) label's closing parenthesis is
+  grazed by the sRGB vertex dot. Readable.
+- Landscape beat 3: the bar notes ("tops out ≈ P3" etc.) sit tight
+  under each bar, just above the next row's label. Readable.
+- Burned-in portrait captions mirror the spoken wording for numbers
+  ("two thousand five") while acronyms are restored (DCI-P3, D65,
+  99 percent) — same convention as Episodes 1/6. The sidecar SRTs use
+  the written forms (2005, 99 percent / localized equivalents).
+- On-screen diagram text is English (series convention: text lives in
+  script/captions for localization; diagram labels are data values).
+
+## Build history (this session)
+Heavy multi-episode CPU contention on the VM made encodes very slow.
+`build.py` was SIGTERM-killed after the plain landscape + portrait
+outputs completed; the remaining stages were finished with
+`finish_build.py` (title cards + joins; build.py also got an
+output-identical title-base cache patch). Frame review then found two
+defects — the .ass Style in panels.py was missing its Alignment field
+(captions rendered at the TOP of the portrait frame) and the landscape
+beat-2 "white point D65" label ran off the right edge — fixed in
+panels.py / make_clips.py / make_portrait_clips.py and rebuilt via
+`rebuild2.py`; a service restart killed that run after pseg1 (leaving
+it corrupt, no moov atom), so `rebuild2b.py` / `rebuild2c.py` resumed
+the remaining stages. All resume scripts are kept in this folder;
+`python3 build.py` alone remains the clean from-scratch path.
+
+## EXPANSION — Nov 26–27, 2026 (DCI-P3 vs Display P3)
+Owner request (Nov 26, 2026): "give more info about DCI-P3 vs Display P3."
+The episode is now FOUR beats; sections above describe the pre-expansion
+3-beat build where they differ.
+- Beat 2 (Display P3) rewritten/expanded: same primaries repackaged as an
+  ordinary RGB display space, D65 white, sRGB transfer curve; Apple 2015
+  (iMac/iPhone); SMPTE EG 432-1; "the P3 spec sheets mean".
+- NEW Beat 3 — "Same triangle, different white": identical gamut triangle
+  (same primaries), differences = white point (DCI theater white
+  (0.314, 0.351), greener, vs D65), transfer (gamma 2.6, dark theater,
+  48 cd/m², 12-bit X′Y′Z′ in a DCP vs sRGB curve at screen brightness),
+  and the mix-up consequence (whites shift, midtone contrast changes).
+  No coordinate decimals in the narration (owner's Ep8 ruling) — the
+  numbers are on screen in the diagram/spec chips.
+- Old beat 3 (yardstick) is now beat 4, narration and clip unchanged.
+- Narration: beats 2–3 recorded fresh with Rueful Umbrella
+  (avocado_v2:vd2_somber_umbrella); raw 30.77 s / 51.07 s, no silences
+  ≥1.0 s at −45 dB, pace ~179 / ~150 wpm (no dragged takes). Segments
+  21.67 / 33.43 / 55.50 / 22.10 s; plains 132.72 s landscape /
+  132.73 s portrait (was 62.45 s); with-intro 142.7 s; with-intro-outro
+  148.7 s. All stereo 48 kHz, video ≈ audio duration.
+- Clips: beats 2–3 re-rendered PROGRAMMATIC at native 30 fps for the
+  FULL segment length (no looping) — beat 2 keeps the cinema → phone/
+  laptop story and adds the sRGB curve sketch, the SMPTE EG 432-1 chip
+  and "The P3 on the spec sheet"; beat 3 is new (one triangle drawn
+  twice on the same outline, both white points plotted + magnified
+  inset, spec table White point / Transfer / Lives in). Beats 1 and 4
+  keep their original 10 s renders. On-screen text follows the
+  sentence-case standard (Context.md #11).
+- Subtitles regenerated: 21 cues in EVERY language (was 11), last cue
+  ends 00:02:12,700 = plain runtime; no coordinate decimals in any SRT.
+  Joined outputs embed the 7 mov_text tracks as before.
+- Backups at the episode root: beat2.bak.mp3 (old beat-2 narration),
+  beat3-yardstick.bak.mp3, beat2.bak.mp4 / beat2-portrait.bak.mp4,
+  beat3-yardstick.bak.mp4 / beat3-yardstick-portrait.bak.mp4.
+- Build note: the VM suffered repeated runtime restarts during the
+  clip renders; frames were resumed from checkpoints (one zero-byte
+  frame — landscape beat3 #1383 — was caught by duration check and
+  re-rendered). Final clip durations verified: 10.0 / 34.03 / 56.10 /
+  10.0 s in both orientations.
+- Silence scan of the landscape with-intro-outro (−50 dB, ≥0.8 s):
+  three ~1 s pauses, all natural inter-sentence gaps inside the
+  UNCHANGED beats 1 and 4; none in the new beats, sting or outro.
+
+## Mac sync
+- SYNCED Nov 25, 2026 (device fc4c2e60…, Mac was online): 66 files to
+  <local-mirror>/episodes/ep15-dci-p3/ — scripts
+  (en + fr/es/it/pt/zh/pa), subtitles, audio, clips + portrait clips,
+  headers, panels (.ass), titles, stills, all 6 outputs, verify grabs,
+  build/resume scripts and this manifest. Every files.write returned a
+  byte count matching the VM file. Skipped as intermediates: frames_anim/,
+  frames_anim_portrait/, title_frames_*/, out/seg/, out/pseg/, concat
+  lists, logs, __pycache__. (One transient failure — script.fr.md —
+  succeeded on the single permitted retry.)
+
+- Capitalization pass (Nov 26, 2026, visual standard 11): sentence case applied to 18 on-screen strings (make_clips.py + make_portrait_clips.py); clips re-rendered. Sources fixed only; plain cuts/joins rebuild via the local build_all.
+- EXPANSION SYNC Nov 27, 2026 (device fc4c2e60…, Mac online): 60 files
+  written for the 4-beat expansion — script.md + 6 translated scripts,
+  panels.py, build_umbrella.py, make_clips.py, make_portrait_clips.py,
+  make_subtitles.py, this manifest, audio-umbrella beats 2–4, all 8
+  clips, panels/*.ass ×4, headers ×8, subtitles ×7, all 6 outputs,
+  the 6 .bak backups and 5 v3 verify grabs. Every files.write returned
+  a byte count matching the VM file. The Mac's local build can now
+  reproduce the expanded episode from these inputs (plus the shared
+  project assets and intro cards).
+
+- Loudness normalization (Nov 27, 2026): build_umbrella.py patched with
+  the series `loudnorm_fc()` helper (measured loudnorm + residual trim,
+  −16 LUFS integrated / TP −1.5 dBTP) — the follow-up pass owed after
+  the expansion. Verified on a VM rebuild: all 4 landscape segments at
+  −15.98…−16.01 LUFS (portrait segments identical, audio reused),
+  durations unchanged (132.73s landscape / 132.74s portrait format
+  duration). Patched build_umbrella.py (15,055 B) synced to the Mac
+  byte-verified. With this, the loudness rollout covers all 17 episodes.
+
+- No progressive reveal (Nov 27, 2026, visual standard 12 — the Ep16
+  treatment, approved series-wide by the owner): make_clips.py and
+  make_portrait_clips.py rewritten so every page is COMPLETE from
+  frame 1; the only emphasis motion is a highlight ring following the
+  narration sentence by sentence (word-share windows from panels.NARR,
+  the caption timing basis). Per-beat audit (both orientations):
+  * Beat 1 — withheld → fixed: "sRGB" label (was t>1.0 s), P3
+    coordinate labels + "DCI-P3" + Introduced/DCDM/Theatrical lines
+    (t>6.4 s), closing line (t>8.2 s). Kept as demonstration: both
+    triangle draw-ons. The clip is now a full-segment-length native
+    30 fps render (was a 10 s / 15 fps loop unit), so the ring can
+    follow the narration: heading → info lines → diagram.
+  * Beat 2 — withheld → fixed: phone+laptop pop-in (t>6.8 s),
+    "Display P3" + Apple/D65 labels (t>8.6 s), the sRGB curve sketch
+    drawn progressively 11–16 s (now complete from frame 1, with a
+    marker sweeping it during the transfer sentence — the Ep16 PQ
+    pattern), "Spec — SMPTE EG 432-1" (t>19 s), portrait's combined
+    transfer/spec line (t>0.55T), closing line (t>0.82T). Kept as
+    demonstration: cinema triangle draw-on and the triangle travelling
+    cinema → devices. Ring: devices → curve → labels → closing.
+  * Beat 3 — withheld → fixed: space names (t>0.16T), white-point
+    dots (t>0.22T), magnified inset + coordinate lines (t>0.26T),
+    portrait white-point text block (t>0.36T), spec table rows /
+    portrait chips appearing one by one (0.48/0.62/0.76T), closing
+    line (t>0.90T). Kept as demonstration: both triangle draw-ons
+    (the second outline landing exactly on the first IS the point).
+    Ring: diagram → table → inset → Transfer row → Lives-in row →
+    closing. Portrait draw order adjusted so the inset paints over
+    the diagram ring's corner instead of the ring clipping its labels.
+  * Beat 4 — withheld → fixed: bars grew staggered and each note
+    appeared only when its bar finished (now bars at final value and
+    notes present from frame 1 — the Ep16 beat-2 precedent), closing
+    line (t>8.6 s). Now a full-length 30 fps render (was 10 s / 15 fps
+    looped). Ring: title → row 0 → row 1 → row 2 → closing.
+  Narration, script and subtitles UNCHANGED; build_umbrella.py and
+  its loudnorm chain untouched. Plains rebuilt on the VM to verify:
+  132.730664 s landscape / 132.743685 s portrait — identical to the
+  pre-fix durations. All 8 clips are now full-length 30 fps
+  (22.23 / 34.03 / 56.10 / 22.67 s). Frame grabs from the BUILT plains
+  (start/mid/end × 4 beats × 2 orientations) in verify/noreveal/.
+  Pre-fix clips backed up at the episode root as
+  beatN.pre-noreveal.bak.mp4 / beatN-portrait.pre-noreveal.bak.mp4.
+  Known pre-existing cosmetic (unchanged, out of scope): in portrait
+  beat 3 a two-line burned caption can touch the third chip line —
+  same layout as the expansion build.
+
+## 2026-11-28 — format package rollout (caption position + intro card)
+- Caption position: panels.py CAP_MARGIN_V and the .ass Cap style MarginV 54 → 330 (social safe zone, Ep1/Ep2 standard); panels/*.ass regenerated with write_ass — caption box bottom now y=975 (305 px above the frame bottom, clears the bottom-300px Reels/TikTok/Shorts UI zone). Verified by a beat-1 portrait test render through the build's own chain (verify-cappos/). Splitting algorithm, font and box style untouched.
+- Portrait intro card regenerated with the fixed make_intro_cards.py (title block ends at or above y=920; measured on the settled 7 s frame, see verify-introcard/). Landscape card byte-identical, unchanged.
+- Mac rebuild needs the seg/pseg cache-clear first (see build notes); the intro card needs no clear (feeds only the join).
+
+- Nov 28, 2026 (title-first intro card rollout — owner approved the Ep1 pilot): intro cards (landscape + portrait) regenerated with build-tools/make_intro_cards.py. Hues NOT applied — the EPISODE_HUES demo table was zeroed for production, so the cards stay series orange pending the owner's hue verdict. Portrait settled frame (verify-introcard-v2/settled-7s.png) verified by bright-band scan: episode title is the topmost/strongest text (title glyphs y 478-524, above the acrostic at 631-843), and the whole block (title + acrostic + credit) ends at y=897 of 1280 — at/above the y=920 social-safe-zone standard. Cards are static inputs feeding only the join — no cache-clear needed; the episode picks the new card up on its next build. The series outro was mirrored to the new layout at the same time (see Context.md).
+
+- Nov 28, 2026 (per-episode hue — GOLDEN-ANGLE system, owner-approved and applied): intro cards (landscape + portrait) regenerated with build-tools/make_intro_cards.py; this episode's hue rotation is 125.1° (accent lands at ~152.7° per the approved demo measurement). Verified on the VM: cards 10.00 s, portrait block ends at y=897, settled portrait frame PIXEL-IDENTICAL to the approved golden-angle demo render (episodes/ep1-intro/verify-huedemo-golden/cards/). Cards feed only the join — no cache-clear needed; the episode picks the hued card up on its next build. The series outro remains shared series orange (all joins hard-reference the shared outro asset; per-episode outros not wired — see Context.md).
+
+- Nov 28, 2026 (per-episode HUED OUTRO — owner ruled "Hue the outros per episode too"): outro-card-landscape.mp4 + outro-card-portrait.mp4 generated in this folder by build-tools/make_outro_cards.py — the shared series outro video hue-rotated by this episode's golden-angle rotation (125.1°), silent audio stream-copied. Verified: 6.000 s, max volume −91 dB, settled-frame hue matches the approved demo's landed hue, portrait credit bottom y=897. join_umbrella.py uniformly patched (all 17 still byte-identical) to prefer the episode-local outro card and fall back to the shared outro when absent. Outros feed only the join — no cache-clear needed; the episode picks the hued outro up on its next build.
+
+## Nov 28, 2026 — beat-join tail fix (series audit)
+Series beat-join audit (build-tools/beat-join-audit.md) found two tight joins: beat 1 → 2 (tail 0.14 s, air 0.24 s) and beat 2 → 3 (tail 0.30 s, air 0.30 s). Fix at the source: TAIL_PAD {1: 0.559, 2: 0.403} in build_umbrella.py (segment = fitted narration + pad, apad in the audio chain, loop_fc fills the visual). Verified on a VM test build: tails 0.14 → 0.68 s and 0.30 → 0.70 s; join air 0.24 → 0.78 s and 0.30 → 0.70 s; no tight joins remain. Subtitles probe the built segments for offsets. Owner rebuild: clean_all + build_all ep15-dci-p3.
+
+## Nov 28, 2026 — white rectangle (ring) retired series-wide
+Owner ruling (Nov 28, 2026), following the Ep14 fix: "the problem with the white rectangle is when it doesn't match what the narrator is saying. it's sometime ok but more often than not, it's not in sync and makes the whole thing confusing. so maybe just get rid of it." ring() is deleted at the source in this episode's clip scripts (make_clips.py + make_portrait_clips.py) — call sites, the ring-only box tables and the ring() definition. Pages render exactly as before minus the rectangle: no replacement emphasis, no re-timing. Landscape keeps its sentence windows — beat 2's transfer-curve marker sweep reads them; the portrait windows existed only for the ring and were removed with it. Clips regenerated on the VM and verified against pre-change baseline frames sampled at 5 timestamps per beat: 40 frames compared (4 beats x 2 orientations), max 2.21% (land beat 4); no pixel-identical frames because every page animates, but all diffs are at ring scale. Owner rebuild: clean_all + build_all (clip change — clean is mandatory).
+
+## Nov 28, 2026 — series reorder: this episode is now Episode 9 (was 15)
+Owner reorder (Nov 28, 2026): the old episodes 13–16 (SDR, Y'CbCr, DCI-P3, HDR) moved up to positions 7–10; the old 7–12 shifted to 11–16. Folder slug unchanged — the number is presentation, not identity. Card hue follows the NEW number (golden-angle formula in build-tools/make_intro_cards.py): this episode's rotation is now 20.1°. Intro cards (landscape + portrait) and outro cards (landscape + portrait) regenerated on the VM; verified 10.00 s / 6.000 s where sampled, portrait block ends at y=897, and the centre-tile hue lands on the same value the owner-approved golden-angle demo produced for this rotation. The Google Doc's tag for this episode now reads "Episode 9" (renumbered via a collision-safe placeholder pass, verified by re-reading the Doc: numbers 1–17 each used exactly once, no placeholders left). build_all.py, gen_dashboard.py, series-episode-map.md and Context.md encode the new order. Cards feed only the join — no cache-clear needed for the card change itself.
+
+## Dec 1, 2026 — room-tone bed ported from Ep7 (apad dead-air joins fixed)
+Port of Ep7's room-tone join fix (owner decision Dec 1, 2026: fix the unreleased apad episodes only; Ep3 shares the defect and stays exactly as published). build_umbrella.py now mixes a room-tone bed under every segment tail -- pink noise, low-passed at 9 kHz, gained to each beat's own fitted floor level, silent until 0.25 s before the fitted take ends, fading in under the decaying tail and continuing at floor level through the whole pad -- so a padded join no longer drops into apad's exact digital zeros while the narration's own pauses sit on a noise floor. The floor is probed through the beat's own fitted chain at the centres of its first substantial pauses (per-frame RMS scan, median of up to three; head probe only as fallback -- these takes fade in over ~20 ms of digital zero and most carry a breath before the first word, and peak-based silencedetect fragments the breathy pauses). Durations, TAIL_PAD values, captions, timings, narration and visuals unchanged. Verified on full VM builds through the production chain (landscape plain; same measurement as Ep7: exact-zero share of each join gap, longest zero run, gap RMS). Owner rebuild: clean_all + build_all (clean mandatory -- segments are cached; this build skips duration-matched segments).
+Before (Nov 27 local plain): padded joins beat 1 -> 2: 59.1% exact zeros, longest zero run 0.491 s, gap RMS -55.6 dBFS; beat 2 -> 3: 38.6% zeros, 0.320 s run, -57.9 dBFS. The unpadded join was 0% zeros.
+After: every join 0.0% zeros, longest run 0.000 s; gap RMS -53.1 dBFS (beat 1 -> 2) and -53.6 dBFS (beat 2 -> 3), in line with the episode's own pause floor (unpadded join -54.1 dBFS).
+
+Dec 1, 2026 — owner Mac rebuild verified: finals fresh 19:36 EST, 7 subtitle streams in both finals, plain duration 133.691 s (unchanged vs pre-fix baseline); landscape-final join beat 1 -> 2 measured 5.5% exact-zero share (scattered AAC samples, no dead-air stretch), longest zero run 0.011 s (was 0.491 s), gap RMS -54.4 dBFS.
