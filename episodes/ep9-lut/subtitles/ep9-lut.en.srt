@@ -1,0 +1,343 @@
+1
+00:00:00,000 --> 00:00:03,935
+Every colour transform you have met so far is math.
+
+2
+00:00:03,935 --> 00:00:08,130
+A matrix multiplies the colour; a curve bends each channel —
+
+3
+00:00:08,130 --> 00:00:11,870
+and a renderer does that arithmetic for every pixel,
+
+4
+00:00:11,870 --> 00:00:13,565
+every frame.
+
+5
+00:00:13,565 --> 00:00:17,783
+A lookup table — a LUT — asks a different question:
+
+6
+00:00:17,783 --> 00:00:21,065
+why compute the same answers forever?
+
+7
+00:00:21,065 --> 00:00:24,152
+Compute the transform once, ahead of time,
+
+8
+00:00:24,152 --> 00:00:28,435
+for a spread of input colours, and write the answers down.
+
+9
+00:00:28,435 --> 00:00:30,848
+After that, a pixel is not calculated.
+
+10
+00:00:30,848 --> 00:00:33,196
+It is looked up.
+
+11
+00:00:33,196 --> 00:00:35,152
+The idea comes from film.
+
+12
+00:00:35,152 --> 00:00:38,630
+In the digital intermediate chain — film scanned,
+
+13
+00:00:38,630 --> 00:00:41,739
+graded on a computer, printed back to film —
+
+14
+00:00:41,739 --> 00:00:44,478
+the LUT was how the grade travelled:
+
+15
+00:00:44,478 --> 00:00:48,804
+one table telling every machine in the chain what the colourist's
+
+16
+00:00:48,804 --> 00:00:51,087
+choices did to the picture.
+
+17
+00:00:51,087 --> 00:00:55,783
+The trade is as old as computing itself: memory, spent once,
+
+18
+00:00:55,783 --> 00:00:59,848
+buys back arithmetic spent on every pixel, forever.
+
+19
+00:01:00,577 --> 00:01:02,403
+Start with one dimension.
+
+20
+00:01:02,403 --> 00:01:05,816
+A 1D LUT is a curve stored as a table:
+
+21
+00:01:05,816 --> 00:01:08,751
+one list of output values per channel.
+
+22
+00:01:08,751 --> 00:01:12,273
+The transfer functions from Episode Seven — gamma,
+
+23
+00:01:12,273 --> 00:01:16,316
+the sRGB curve — fit in one exactly,
+
+24
+00:01:16,316 --> 00:01:19,229
+because each channel minds its own business.
+
+25
+00:01:19,229 --> 00:01:21,903
+But the moment channels talk to each other —
+
+26
+00:01:21,903 --> 00:01:26,751
+a matrix mixes them — one list per channel is not enough.
+
+27
+00:01:26,751 --> 00:01:30,490
+So the table grows: a 3D LUT is a lattice,
+
+28
+00:01:30,490 --> 00:01:35,099
+a cube of stored colours spread over the whole RGB cube.
+
+29
+00:01:35,099 --> 00:01:38,099
+Your pixel's colour is a point inside it,
+
+30
+00:01:38,099 --> 00:01:42,360
+and the answer is read from the lattice around that point.
+
+31
+00:01:42,360 --> 00:01:45,425
+Real cubes run seventeen, thirty-three,
+
+32
+00:01:45,425 --> 00:01:47,773
+or sixty-five points per side —
+
+33
+00:01:47,773 --> 00:01:50,273
+thirty-three is the working standard —
+
+34
+00:01:50,273 --> 00:01:54,294
+and your colour almost never lands exactly on a point,
+
+35
+00:01:54,294 --> 00:01:56,534
+so the reader interpolates.
+
+36
+00:01:56,534 --> 00:01:59,990
+Most tools blend the eight corners of the little cell your
+
+37
+00:01:59,990 --> 00:02:03,816
+colour fell into — trilinear interpolation;
+
+38
+00:02:03,816 --> 00:02:07,838
+some grading tools prefer a tetrahedral blend of four.
+
+39
+00:02:07,838 --> 00:02:11,881
+Classic practice feeds the table a log encoded image,
+
+40
+00:02:11,881 --> 00:02:13,577
+ten bits per channel,
+
+41
+00:02:13,577 --> 00:02:16,403
+and writes the result straight into the display buffer.
+
+42
+00:02:17,138 --> 00:02:20,855
+So why not LUT everything — or nothing?
+
+43
+00:02:20,855 --> 00:02:25,573
+Do the math, and the transform is exact: no interpolation,
+
+44
+00:02:25,573 --> 00:02:28,008
+no rounding between stored points,
+
+45
+00:02:28,008 --> 00:02:30,551
+no banding from a coarse lattice.
+
+46
+00:02:30,551 --> 00:02:33,899
+Do the math, and the transform stays alive:
+
+47
+00:02:33,899 --> 00:02:36,964
+change one number — the exposure, the gamma —
+
+48
+00:02:36,964 --> 00:02:40,551
+and the curve updates everywhere, instantly.
+
+49
+00:02:40,551 --> 00:02:43,790
+And a formula costs no memory at all.
+
+50
+00:02:43,790 --> 00:02:48,029
+The table's answer is speed, and it is not close.
+
+51
+00:02:48,029 --> 00:02:52,703
+A whole chain of transforms — a matrix, two curves, a tone map —
+
+52
+00:02:52,703 --> 00:02:57,855
+is a pile of arithmetic per pixel; baked into a LUT,
+
+53
+00:02:57,855 --> 00:03:00,203
+the chain is a single read.
+
+54
+00:03:00,203 --> 00:03:02,638
+Better still, the table is a texture,
+
+55
+00:03:02,638 --> 00:03:07,703
+and the hardware that samples textures interpolates it for free:
+
+56
+00:03:07,703 --> 00:03:13,008
+a modern GPU grades full HD frames through a 3D LUT at sixty
+
+57
+00:03:13,008 --> 00:03:15,290
+frames a second and beyond;
+
+58
+00:03:15,290 --> 00:03:17,747
+display controllers carry LUTs of their own.
+
+59
+00:03:17,747 --> 00:03:21,355
+And the table holds what math cannot:
+
+60
+00:03:21,355 --> 00:03:25,790
+a transform nobody has a formula for — measured data,
+
+61
+00:03:25,790 --> 00:03:27,790
+the response of a film stock,
+
+62
+00:03:27,790 --> 00:03:30,247
+a colourist's afternoon of decisions —
+
+63
+00:03:30,247 --> 00:03:34,247
+because the table does not care where its numbers came from.
+
+64
+00:03:34,979 --> 00:03:37,783
+Which is why a LUT is not only plumbing.
+
+65
+00:03:37,783 --> 00:03:42,479
+A colourist's grade, exported as a cube file, is the look itself —
+
+66
+00:03:42,479 --> 00:03:45,218
+in a file you can email.
+
+67
+00:03:45,218 --> 00:03:50,457
+Film stock emulation is a LUT; a show's signature grade is one.
+
+68
+00:03:50,457 --> 00:03:55,370
+On set, the camera shoots flat — log encoded, nothing baked in —
+
+69
+00:03:55,370 --> 00:03:58,196
+while the monitor applies the show LUT:
+
+70
+00:03:58,196 --> 00:04:00,783
+the director sees the intended final look,
+
+71
+00:04:00,783 --> 00:04:03,675
+and the negative stays flexible.
+
+72
+00:04:03,675 --> 00:04:06,631
+Game studios art-direct whole scenes with one:
+
+73
+00:04:06,631 --> 00:04:10,805
+the mood of a level, carried in a single texture.
+
+74
+00:04:10,805 --> 00:04:14,088
+Photographers call the same file a preset.
+
+75
+00:04:14,088 --> 00:04:16,609
+But know what a LUT is not.
+
+76
+00:04:16,609 --> 00:04:20,718
+It is a snapshot, not the transform: change the grade,
+
+77
+00:04:20,718 --> 00:04:22,936
+and you bake a new one.
+
+78
+00:04:22,936 --> 00:04:24,718
+It cannot look at the picture —
+
+79
+00:04:24,718 --> 00:04:29,022
+nothing in it knows where a pixel sits, or what surrounds it.
+
+80
+00:04:29,022 --> 00:04:30,392
+Make the lattice coarse,
+
+81
+00:04:30,392 --> 00:04:34,283
+and the gaps between its points show up as banding.
+
+82
+00:04:34,283 --> 00:04:38,783
+And a colour outside the cube's range simply has no answer
+
+83
+00:04:38,783 --> 00:04:40,044
+waiting.
+
+84
+00:04:40,044 --> 00:04:41,914
+A LUT freezes a transform
+
+85
+00:04:41,914 --> 00:04:46,370
+so the world can use it at the speed of a memory read —
+
+86
+00:04:46,370 --> 00:04:50,001
+engineering and art, in the same small file.

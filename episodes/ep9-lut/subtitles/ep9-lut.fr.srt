@@ -1,0 +1,319 @@
+1
+00:00:00,000 --> 00:00:03,935
+Toute transformation de couleur que vous avez rencontrée jusqu'ici est mathématique.
+
+2
+00:00:03,935 --> 00:00:08,380
+Une matrice multiplie la couleur ; une courbe plie chaque canal —
+
+3
+00:00:08,380 --> 00:00:13,565
+et un moteur de rendu effectue ce calcul pour chaque pixel, à chaque image.
+
+4
+00:00:13,565 --> 00:00:18,440
+Une table de correspondance — une LUT — pose une autre question :
+
+5
+00:00:18,440 --> 00:00:21,065
+pourquoi calculer éternellement les mêmes réponses ?
+
+6
+00:00:21,065 --> 00:00:24,341
+Calculez la transformation une seule fois, à l'avance,
+
+7
+00:00:24,341 --> 00:00:28,435
+pour une palette de couleurs d'entrée, et consignez les réponses.
+
+8
+00:00:28,435 --> 00:00:30,848
+Après cela, un pixel n'est plus calculé.
+
+9
+00:00:30,848 --> 00:00:33,196
+Il est recherché.
+
+10
+00:00:33,196 --> 00:00:35,152
+L'idée vient du cinéma.
+
+11
+00:00:35,152 --> 00:00:38,411
+Dans la chaîne de l'intermédiaire numérique — film numérisé,
+
+12
+00:00:38,411 --> 00:00:40,947
+étalonné sur ordinateur, réimprimé sur film —
+
+13
+00:00:40,947 --> 00:00:44,206
+la LUT était la façon dont l'étalonnage voyageait :
+
+14
+00:00:44,206 --> 00:00:48,190
+une seule table indiquant à chaque machine de la chaîne ce
+
+15
+00:00:48,190 --> 00:00:51,087
+que les choix de l'étalonneur faisaient à l'image.
+
+16
+00:00:51,087 --> 00:00:55,277
+L'échange est aussi vieux que l'informatique elle-même : de la mémoire,
+
+17
+00:00:55,277 --> 00:00:59,848
+dépensée une fois, rachète des calculs dépensés sur chaque pixel, pour toujours.
+
+18
+00:01:00,577 --> 00:01:02,403
+Commencez par une seule dimension.
+
+19
+00:01:02,403 --> 00:01:06,212
+Une LUT 1D est une courbe stockée sous forme de table :
+
+20
+00:01:06,212 --> 00:01:08,751
+une liste de valeurs de sortie par canal.
+
+21
+00:01:08,751 --> 00:01:14,619
+Les fonctions de transfert de l'épisode sept — le gamma, la courbe sRGB —
+
+22
+00:01:14,619 --> 00:01:19,229
+y tiennent exactement, car chaque canal s'occupe de ses propres affaires.
+
+23
+00:01:19,229 --> 00:01:24,358
+Mais dès que les canaux se parlent entre eux — une matrice les mélange —
+
+24
+00:01:24,358 --> 00:01:26,751
+une liste par canal ne suffit plus.
+
+25
+00:01:26,751 --> 00:01:30,925
+La table grandit alors : une LUT 3D est un treillis,
+
+26
+00:01:30,925 --> 00:01:35,099
+un cube de couleurs stockées réparties sur l'ensemble du cube RGB.
+
+27
+00:01:35,099 --> 00:01:38,400
+La couleur de votre pixel est un point à l'intérieur,
+
+28
+00:01:38,400 --> 00:01:42,360
+et la réponse est lue dans le treillis autour de ce point.
+
+29
+00:01:42,360 --> 00:01:47,515
+Les cubes réels comptent dix-sept, trente-trois ou soixante-cinq points par côté —
+
+30
+00:01:47,515 --> 00:01:50,521
+trente-trois est la norme de travail —
+
+31
+00:01:50,521 --> 00:01:54,816
+et votre couleur tombe presque jamais exactement sur un point,
+
+32
+00:01:54,816 --> 00:01:56,534
+donc le lecteur interpole.
+
+33
+00:01:56,534 --> 00:02:02,186
+La plupart des outils mélangent les huit coins de la petite cellule où votre couleur
+
+34
+00:02:02,186 --> 00:02:04,447
+est tombée — interpolation trilinéaire ;
+
+35
+00:02:04,447 --> 00:02:07,838
+certains outils d'étalonnage préfèrent un mélange tétraédrique de quatre.
+
+36
+00:02:07,838 --> 00:02:11,950
+La pratique classique alimente la table avec une image encodée en log,
+
+37
+00:02:11,950 --> 00:02:16,403
+dix bits par canal, et écrit le résultat directement dans le tampon d'affichage.
+
+38
+00:02:17,138 --> 00:02:20,855
+Alors pourquoi ne pas tout convertir en LUT — ou rien ?
+
+39
+00:02:20,855 --> 00:02:24,957
+Faites le calcul, et la transformation est exacte : aucune interpolation,
+
+40
+00:02:24,957 --> 00:02:27,195
+aucun arrondi entre les points stockés,
+
+41
+00:02:27,195 --> 00:02:30,551
+aucun effet de bandes dû à un treillis grossier.
+
+42
+00:02:30,551 --> 00:02:35,736
+Faites le calcul, et la transformation reste vivante : changez un seul nombre —
+
+43
+00:02:35,736 --> 00:02:40,551
+l'exposition, le gamma — et la courbe se met à jour partout, instantanément.
+
+44
+00:02:40,551 --> 00:02:43,790
+Et une formule ne coûte aucune mémoire du tout.
+
+45
+00:02:43,790 --> 00:02:48,029
+La réponse de la table est la vitesse, et ce n'est pas serré.
+
+46
+00:02:48,029 --> 00:02:51,833
+Une chaîne entière de transformations — une matrice, deux courbes,
+
+47
+00:02:51,833 --> 00:02:57,920
+un mappage tonal — est une pile de calculs par pixel ; figée dans une LUT,
+
+48
+00:02:57,920 --> 00:03:00,203
+la chaîne devient une seule lecture.
+
+49
+00:03:00,203 --> 00:03:02,873
+Mieux encore, la table est une texture,
+
+50
+00:03:02,873 --> 00:03:06,686
+et le matériel qui échantillonne les textures l'interpole gratuitement :
+
+51
+00:03:06,686 --> 00:03:12,789
+un GPU moderne étalonne des images en pleine HD à travers une LUT 3D à soixante
+
+52
+00:03:12,789 --> 00:03:15,077
+images par seconde et au-delà ;
+
+53
+00:03:15,077 --> 00:03:17,747
+les contrôleurs d'affichage embarquent leurs propres LUT.
+
+54
+00:03:17,747 --> 00:03:22,247
+Et la table contient ce que les mathématiques ne peuvent pas :
+
+55
+00:03:22,247 --> 00:03:26,372
+une transformation dont personne n'a la formule — des données mesurées,
+
+56
+00:03:26,372 --> 00:03:30,497
+la réponse d'une pellicule, un après-midi de décisions d'un étalonneur —
+
+57
+00:03:30,497 --> 00:03:34,247
+car la table se moque de l'origine de ses chiffres.
+
+58
+00:03:34,979 --> 00:03:37,783
+C'est pourquoi une LUT n'est pas qu'une simple tuyauterie.
+
+59
+00:03:37,783 --> 00:03:40,692
+L'étalonnage d'un étalonneur, exporté sous forme de fichier cube,
+
+60
+00:03:40,692 --> 00:03:45,218
+est le look lui-même — dans un fichier que vous pouvez envoyer par courriel.
+
+61
+00:03:45,218 --> 00:03:47,838
+L'émulation d'une pellicule est une LUT ;
+
+62
+00:03:47,838 --> 00:03:50,457
+l'étalonnage signature d'une production en est une.
+
+63
+00:03:50,457 --> 00:03:55,880
+Sur le plateau, la caméra filme à plat — encodée en log, rien de figé —
+
+64
+00:03:55,880 --> 00:03:59,608
+tandis que le moniteur applique la LUT de la production :
+
+65
+00:03:59,608 --> 00:04:03,675
+le réalisateur voit le look final visé, et le négatif reste flexible.
+
+66
+00:04:03,675 --> 00:04:07,537
+Les studios de jeux assurent la direction artistique de scènes entières avec une
+
+67
+00:04:07,537 --> 00:04:10,805
+seule LUT : l'ambiance d'un niveau, portée par une seule texture.
+
+68
+00:04:10,805 --> 00:04:14,088
+Les photographes appellent le même fichier un préréglage.
+
+69
+00:04:14,088 --> 00:04:16,609
+Mais sachez ce qu'une LUT n'est pas.
+
+70
+00:04:16,609 --> 00:04:20,405
+C'est un instantané, pas la transformation : changez l'étalonnage,
+
+71
+00:04:20,405 --> 00:04:22,936
+et vous en figez une nouvelle.
+
+72
+00:04:22,936 --> 00:04:27,863
+Elle ne peut pas regarder l'image — rien en elle ne sait où se trouve un pixel,
+
+73
+00:04:27,863 --> 00:04:29,022
+ni ce qui l'entoure.
+
+74
+00:04:29,022 --> 00:04:30,260
+Rendez le treillis grossier,
+
+75
+00:04:30,260 --> 00:04:34,283
+et les écarts entre ses points se manifestent par un effet de bandes.
+
+76
+00:04:34,283 --> 00:04:39,324
+Et une couleur hors de la plage du cube n'a tout simplement aucune réponse
+
+77
+00:04:39,324 --> 00:04:40,044
+qui l'attend.
+
+78
+00:04:40,044 --> 00:04:42,257
+Une LUT fige une transformation pour
+
+79
+00:04:42,257 --> 00:04:47,051
+que le monde puisse l'utiliser à la vitesse d'une lecture en mémoire —
+
+80
+00:04:47,051 --> 00:04:50,001
+ingénierie et art, dans le même petit fichier.

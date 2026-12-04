@@ -1,0 +1,47 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 858 l 682 858 b 690 858 696 864 696 872 l 696 961 b 696 969 690 975 682 975 l 38 975 b 30 975 24 969 24 961 l 24 872 b 24 864 30 858 38 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:03.94,Cap,,0,0,0,,Every colour transform you have\Nmet so far is math.
+Dialogue: 0,0:00:03.94,0:00:08.13,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 858 l 674 858 b 681 858 688 864 688 872 l 688 961 b 688 969 681 975 674 975 l 46 975 b 39 975 32 969 32 961 l 32 872 b 32 864 39 858 46 858{\p0}
+Dialogue: 1,0:00:03.94,0:00:08.13,Cap,,0,0,0,,A matrix multiplies the colour; a\Ncurve bends each channel —
+Dialogue: 0,0:00:08.13,0:00:11.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 105 858 l 615 858 b 623 858 629 864 629 872 l 629 961 b 629 969 623 975 615 975 l 105 975 b 97 975 91 969 91 961 l 91 872 b 91 864 97 858 105 858{\p0}
+Dialogue: 1,0:00:08.13,0:00:11.87,Cap,,0,0,0,,and a renderer does that\Narithmetic for every pixel,
+Dialogue: 0,0:00:11.87,0:00:13.56,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 229 910 l 491 910 b 499 910 505 916 505 924 l 505 961 b 505 969 499 975 491 975 l 229 975 b 221 975 215 969 215 961 l 215 924 b 215 916 221 910 229 910{\p0}
+Dialogue: 1,0:00:11.87,0:00:13.56,Cap,,0,0,0,,every frame.
+Dialogue: 0,0:00:13.56,0:00:17.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 858 l 684 858 b 692 858 698 864 698 872 l 698 961 b 698 969 692 975 684 975 l 36 975 b 28 975 22 969 22 961 l 22 872 b 22 864 28 858 36 858{\p0}
+Dialogue: 1,0:00:13.56,0:00:17.78,Cap,,0,0,0,,A lookup table — a LUT — asks a\Ndifferent question:
+Dialogue: 0,0:00:17.78,0:00:21.07,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 41 858 l 679 858 b 687 858 693 864 693 872 l 693 961 b 693 969 687 975 679 975 l 41 975 b 33 975 27 969 27 961 l 27 872 b 27 864 33 858 41 858{\p0}
+Dialogue: 1,0:00:17.78,0:00:21.07,Cap,,0,0,0,,why compute the same answers\Nforever?
+Dialogue: 0,0:00:21.07,0:00:24.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 68 858 l 652 858 b 660 858 666 864 666 872 l 666 961 b 666 969 660 975 652 975 l 68 975 b 60 975 54 969 54 961 l 54 872 b 54 864 60 858 68 858{\p0}
+Dialogue: 1,0:00:21.07,0:00:24.15,Cap,,0,0,0,,Compute the transform once,\Nahead of time,
+Dialogue: 0,0:00:24.15,0:00:28.43,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 32 858 l 688 858 b 696 858 702 864 702 872 l 702 961 b 702 969 696 975 688 975 l 32 975 b 24 975 18 969 18 961 l 18 872 b 18 864 24 858 32 858{\p0}
+Dialogue: 1,0:00:24.15,0:00:28.43,Cap,,0,0,0,,for a spread of input colours, and\Nwrite the answers down.
+Dialogue: 0,0:00:28.43,0:00:30.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 130 858 l 590 858 b 598 858 604 864 604 872 l 604 961 b 604 969 598 975 590 975 l 130 975 b 122 975 116 969 116 961 l 116 872 b 116 864 122 858 130 858{\p0}
+Dialogue: 1,0:00:28.43,0:00:30.85,Cap,,0,0,0,,After that, a pixel is not\Ncalculated.
+Dialogue: 0,0:00:30.85,0:00:33.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 212 910 l 508 910 b 516 910 522 916 522 924 l 522 961 b 522 969 516 975 508 975 l 212 975 b 204 975 198 969 198 961 l 198 924 b 198 916 204 910 212 910{\p0}
+Dialogue: 1,0:00:30.85,0:00:33.20,Cap,,0,0,0,,It is looked up.
+Dialogue: 0,0:00:33.20,0:00:35.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 100 910 l 620 910 b 627 910 634 916 634 924 l 634 961 b 634 969 627 975 620 975 l 100 975 b 93 975 86 969 86 961 l 86 924 b 86 916 93 910 100 910{\p0}
+Dialogue: 1,0:00:33.20,0:00:35.15,Cap,,0,0,0,,The idea comes from film.
+Dialogue: 0,0:00:35.15,0:00:38.63,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 858 l 671 858 b 679 858 685 864 685 872 l 685 961 b 685 969 679 975 671 975 l 49 975 b 41 975 35 969 35 961 l 35 872 b 35 864 41 858 49 858{\p0}
+Dialogue: 1,0:00:35.15,0:00:38.63,Cap,,0,0,0,,In the digital intermediate chain\N— film scanned,
+Dialogue: 0,0:00:38.63,0:00:41.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 60 858 l 660 858 b 668 858 674 864 674 872 l 674 961 b 674 969 668 975 660 975 l 60 975 b 52 975 46 969 46 961 l 46 872 b 46 864 52 858 60 858{\p0}
+Dialogue: 1,0:00:38.63,0:00:41.74,Cap,,0,0,0,,graded on a computer, printed\Nback to film —
+Dialogue: 0,0:00:41.74,0:00:44.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 89 858 l 631 858 b 639 858 645 864 645 872 l 645 961 b 645 969 639 975 631 975 l 89 975 b 81 975 75 969 75 961 l 75 872 b 75 864 81 858 89 858{\p0}
+Dialogue: 1,0:00:41.74,0:00:44.48,Cap,,0,0,0,,the LUT was how the grade\Ntravelled:
+Dialogue: 0,0:00:44.48,0:00:48.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 28 858 l 692 858 b 699 858 706 864 706 872 l 706 961 b 706 969 699 975 692 975 l 28 975 b 21 975 14 969 14 961 l 14 872 b 14 864 21 858 28 858{\p0}
+Dialogue: 1,0:00:44.48,0:00:48.80,Cap,,0,0,0,,one table telling every machine in\Nthe chain what the colourist's
+Dialogue: 0,0:00:48.80,0:00:51.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 101 910 l 619 910 b 626 910 633 916 633 924 l 633 961 b 633 969 626 975 619 975 l 101 975 b 94 975 87 969 87 961 l 87 924 b 87 916 94 910 101 910{\p0}
+Dialogue: 1,0:00:48.80,0:00:51.09,Cap,,0,0,0,,choices did to the picture.
+Dialogue: 0,0:00:51.09,0:00:55.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 689 858 695 864 695 872 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 872 b 25 864 31 858 39 858{\p0}
+Dialogue: 1,0:00:51.09,0:00:55.78,Cap,,0,0,0,,The trade is as old as computing\Nitself: memory, spent once,
+Dialogue: 0,0:00:55.78,0:00:59.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 60 858 l 660 858 b 668 858 674 864 674 872 l 674 961 b 674 969 668 975 660 975 l 60 975 b 52 975 46 969 46 961 l 46 872 b 46 864 52 858 60 858{\p0}
+Dialogue: 1,0:00:55.78,0:00:59.85,Cap,,0,0,0,,buys back arithmetic spent on\Nevery pixel, forever.

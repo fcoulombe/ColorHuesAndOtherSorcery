@@ -376,7 +376,7 @@ Folders under `episodes/`, map in `series-episode-map.md`:
 | 6 | ep6-dynamic-range | What is dynamic range? |
 | 7 | ep7-sdr | What is SDR? |
 | 8 | ep8-srgb-texture | What is an sRGB texture? |
-| 9 | ep9-lut | What is a LUT? (SCRIPT DRAFT Dec 3, 2026 — not yet produced, no folder yet; book-section draft for the SDR tab rides with it — the manuscript has no LUT coverage) |
+| 9 | ep9-lut | What is a LUT? (PRODUCED Dec 3, 2026 — finals 307.37 s landscape / 307.43 s portrait, 8 subtitle streams, −15.93/−15.95 LUFS; joins bed-carried — landscape zero-clean, portrait one residual 4.12 ms run at join 3; book-section draft for the SDR tab still unapproved — the manuscript has no LUT coverage and was NOT touched) |
 | 10 | ep10-bt-standards | What is ITU Recommendations BT Standards? (Rec.601/709/2020/2100…) (Dec 3, 2026: beat 1 re-opened naming Rec.709/Rec.2020/ST 2084 up front + re-recorded, subtitles ported to ASR timing, beat 6 moved out to Ep27 — now 5 beats, 250.9 s plain) |
 | 11 | ep11-ycbcr | What is Y'CbCr / YUV? (REWORKED Dec 3, 2026, owner review: beat 3 gained the primaries→weights→BT.709-matrix derivation animation, beat 5 is now a live subsampling demonstration, whole-episode portrait layout audit fixed banner/caption collisions in beats 1/2/4/5/6, beat 6 chips are flat channel colours, and the beat 4→5 'robotic' join was fixed at the source — plains now assemble by decode+concat-filter instead of stream-copy, and the room-tone bed is in the rebuilt segments; finals 240.13 s, −15.9 LUFS) |
 | 12 | ep12-ycbcr-texture | What is a YCbCr texture? (PRODUCED Dec 3, 2026) |

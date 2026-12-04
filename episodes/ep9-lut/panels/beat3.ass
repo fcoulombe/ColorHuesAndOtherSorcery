@@ -1,0 +1,55 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 41 858 l 679 858 b 687 858 693 864 693 872 l 693 961 b 693 969 687 975 679 975 l 41 975 b 33 975 27 969 27 961 l 27 872 b 27 864 33 858 41 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:03.72,Cap,,0,0,0,,So why not LUT everything — or\Nnothing?
+Dialogue: 0,0:00:03.72,0:00:08.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 697 858 704 864 704 872 l 704 961 b 704 969 697 975 690 975 l 30 975 b 23 975 16 969 16 961 l 16 872 b 16 864 23 858 30 858{\p0}
+Dialogue: 1,0:00:03.72,0:00:08.44,Cap,,0,0,0,,Do the math, and the transform is\Nexact: no interpolation,
+Dialogue: 0,0:00:08.44,0:00:10.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 80 858 l 640 858 b 648 858 654 864 654 872 l 654 961 b 654 969 648 975 640 975 l 80 975 b 72 975 66 969 66 961 l 66 872 b 66 864 72 858 80 858{\p0}
+Dialogue: 1,0:00:08.44,0:00:10.87,Cap,,0,0,0,,no rounding between stored\Npoints,
+Dialogue: 0,0:00:10.87,0:00:13.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 910 l 685 910 b 693 910 699 916 699 924 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 924 b 21 916 27 910 35 910{\p0}
+Dialogue: 1,0:00:10.87,0:00:13.41,Cap,,0,0,0,,no banding from a coarse lattice.
+Dialogue: 0,0:00:13.41,0:00:16.76,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 676 858 682 864 682 872 l 682 961 b 682 969 676 975 668 975 l 52 975 b 44 975 38 969 38 961 l 38 872 b 38 864 44 858 52 858{\p0}
+Dialogue: 1,0:00:13.41,0:00:16.76,Cap,,0,0,0,,Do the math, and the transform\Nstays alive:
+Dialogue: 0,0:00:16.76,0:00:19.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 98 858 l 622 858 b 630 858 636 864 636 872 l 636 961 b 636 969 630 975 622 975 l 98 975 b 90 975 84 969 84 961 l 84 872 b 84 864 90 858 98 858{\p0}
+Dialogue: 1,0:00:16.76,0:00:19.83,Cap,,0,0,0,,change one number — the\Nexposure, the gamma —
+Dialogue: 0,0:00:19.83,0:00:23.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 136 858 l 584 858 b 592 858 598 864 598 872 l 598 961 b 598 969 592 975 584 975 l 136 975 b 128 975 122 969 122 961 l 122 872 b 122 864 128 858 136 858{\p0}
+Dialogue: 1,0:00:19.83,0:00:23.41,Cap,,0,0,0,,and the curve updates\Neverywhere, instantly.
+Dialogue: 0,0:00:23.41,0:00:26.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 44 858 l 676 858 b 683 858 690 864 690 872 l 690 961 b 690 969 683 975 676 975 l 44 975 b 37 975 30 969 30 961 l 30 872 b 30 864 37 858 44 858{\p0}
+Dialogue: 1,0:00:23.41,0:00:26.65,Cap,,0,0,0,,And a formula costs no memory\Nat all.
+Dialogue: 0,0:00:26.65,0:00:30.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 692 858 699 864 699 872 l 699 961 b 699 969 692 975 685 975 l 35 975 b 28 975 21 969 21 961 l 21 872 b 21 864 28 858 35 858{\p0}
+Dialogue: 1,0:00:26.65,0:00:30.89,Cap,,0,0,0,,The table's answer is speed, and\Nit is not close.
+Dialogue: 0,0:00:30.89,0:00:35.56,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 698 858 704 864 704 872 l 704 961 b 704 969 698 975 690 975 l 30 975 b 22 975 16 969 16 961 l 16 872 b 16 864 22 858 30 858{\p0}
+Dialogue: 1,0:00:30.89,0:00:35.56,Cap,,0,0,0,,A whole chain of transforms — a\Nmatrix, two curves, a tone map —
+Dialogue: 0,0:00:35.56,0:00:40.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 57 858 l 663 858 b 671 858 677 864 677 872 l 677 961 b 677 969 671 975 663 975 l 57 975 b 49 975 43 969 43 961 l 43 872 b 43 864 49 858 57 858{\p0}
+Dialogue: 1,0:00:35.56,0:00:40.72,Cap,,0,0,0,,is a pile of arithmetic per pixel;\Nbaked into a LUT,
+Dialogue: 0,0:00:40.72,0:00:43.06,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 107 910 l 613 910 b 621 910 627 916 627 924 l 627 961 b 627 969 621 975 613 975 l 107 975 b 99 975 93 969 93 961 l 93 924 b 93 916 99 910 107 910{\p0}
+Dialogue: 1,0:00:40.72,0:00:43.06,Cap,,0,0,0,,the chain is a single read.
+Dialogue: 0,0:00:43.06,0:00:45.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 910 l 678 910 b 686 910 692 916 692 924 l 692 961 b 692 969 686 975 678 975 l 42 975 b 34 975 28 969 28 961 l 28 924 b 28 916 34 910 42 910{\p0}
+Dialogue: 1,0:00:43.06,0:00:45.50,Cap,,0,0,0,,Better still, the table is a texture,
+Dialogue: 0,0:00:45.50,0:00:50.56,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 676 858 682 864 682 872 l 682 961 b 682 969 676 975 668 975 l 52 975 b 44 975 38 969 38 961 l 38 872 b 38 864 44 858 52 858{\p0}
+Dialogue: 1,0:00:45.50,0:00:50.56,Cap,,0,0,0,,and the hardware that samples\Ntextures interpolates it for free:
+Dialogue: 0,0:00:50.56,0:00:55.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 34 858 l 686 858 b 693 858 700 864 700 872 l 700 961 b 700 969 693 975 686 975 l 34 975 b 27 975 20 969 20 961 l 20 872 b 20 864 27 858 34 858{\p0}
+Dialogue: 1,0:00:50.56,0:00:55.87,Cap,,0,0,0,,a modern GPU grades full HD\Nframes through a 3D LUT at sixty
+Dialogue: 0,0:00:55.87,0:00:58.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 66 910 l 654 910 b 662 910 668 916 668 924 l 668 961 b 668 969 662 975 654 975 l 66 975 b 58 975 52 969 52 961 l 52 924 b 52 916 58 910 66 910{\p0}
+Dialogue: 1,0:00:55.87,0:00:58.15,Cap,,0,0,0,,frames a second and beyond;
+Dialogue: 0,0:00:58.15,0:01:00.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 858 l 682 858 b 689 858 696 864 696 872 l 696 961 b 696 969 689 975 682 975 l 38 975 b 31 975 24 969 24 961 l 24 872 b 24 864 31 858 38 858{\p0}
+Dialogue: 1,0:00:58.15,0:01:00.61,Cap,,0,0,0,,display controllers carry LUTs of\Ntheir own.
+Dialogue: 0,0:01:00.61,0:01:04.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 59 858 l 661 858 b 669 858 675 864 675 872 l 675 961 b 675 969 669 975 661 975 l 59 975 b 51 975 45 969 45 961 l 45 872 b 45 864 51 858 59 858{\p0}
+Dialogue: 1,0:01:00.61,0:01:04.22,Cap,,0,0,0,,And the table holds what math\Ncannot:
+Dialogue: 0,0:01:04.22,0:01:08.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 64 858 l 656 858 b 663 858 670 864 670 872 l 670 961 b 670 969 663 975 656 975 l 64 975 b 57 975 50 969 50 961 l 50 872 b 50 864 57 858 64 858{\p0}
+Dialogue: 1,0:01:04.22,0:01:08.65,Cap,,0,0,0,,a transform nobody has a\Nformula for — measured data,
+Dialogue: 0,0:01:08.65,0:01:10.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 78 910 l 642 910 b 649 910 656 916 656 924 l 656 961 b 656 969 649 975 642 975 l 78 975 b 71 975 64 969 64 961 l 64 924 b 64 916 71 910 78 910{\p0}
+Dialogue: 1,0:01:08.65,0:01:10.65,Cap,,0,0,0,,the response of a film stock,
+Dialogue: 0,0:01:10.65,0:01:13.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 109 858 l 611 858 b 619 858 625 864 625 872 l 625 961 b 625 969 619 975 611 975 l 109 975 b 101 975 95 969 95 961 l 95 872 b 95 864 101 858 109 858{\p0}
+Dialogue: 1,0:01:10.65,0:01:13.11,Cap,,0,0,0,,a colourist's afternoon of\Ndecisions —
+Dialogue: 0,0:01:13.11,0:01:17.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 858 l 677 858 b 685 858 691 864 691 872 l 691 961 b 691 969 685 975 677 975 l 43 975 b 35 975 29 969 29 961 l 29 872 b 29 864 35 858 43 858{\p0}
+Dialogue: 1,0:01:13.11,0:01:17.11,Cap,,0,0,0,,because the table does not care\Nwhere its numbers came from.

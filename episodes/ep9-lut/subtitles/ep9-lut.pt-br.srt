@@ -1,0 +1,291 @@
+1
+00:00:00,000 --> 00:00:03,935
+Toda transformação de cor que você conheceu até agora é matemática.
+
+2
+00:00:03,935 --> 00:00:08,541
+Uma matriz multiplica a cor; uma curva dobra cada canal —
+
+3
+00:00:08,541 --> 00:00:13,565
+e um renderizador faz essa aritmética para cada pixel, a cada quadro.
+
+4
+00:00:13,565 --> 00:00:18,065
+Uma tabela de consulta — uma LUT — faz uma pergunta diferente:
+
+5
+00:00:18,065 --> 00:00:21,065
+por que calcular as mesmas respostas para sempre?
+
+6
+00:00:21,065 --> 00:00:23,931
+Calcule a transformação uma vez, com antecedência,
+
+7
+00:00:23,931 --> 00:00:28,435
+para uma variedade de cores de entrada, e anote as respostas.
+
+8
+00:00:28,435 --> 00:00:30,848
+Depois disso, um pixel não é calculado.
+
+9
+00:00:30,848 --> 00:00:33,196
+Ele é consultado.
+
+10
+00:00:33,196 --> 00:00:35,152
+A ideia vem do filme.
+
+11
+00:00:35,152 --> 00:00:39,599
+Na cadeia do intermediário digital — filme escaneado, corrigido em um computador,
+
+12
+00:00:39,599 --> 00:00:44,417
+impresso de volta em filme — a LUT era como a correção viajava:
+
+13
+00:00:44,417 --> 00:00:47,752
+uma tabela dizendo a cada máquina da cadeia o
+
+14
+00:00:47,752 --> 00:00:51,087
+que as escolhas do colorista faziam com a imagem.
+
+15
+00:00:51,087 --> 00:00:55,833
+A troca é tão antiga quanto a própria computação: memória, gasta uma vez,
+
+16
+00:00:55,833 --> 00:00:59,848
+compra de volta a aritmética gasta em cada pixel, para sempre.
+
+17
+00:01:00,577 --> 00:01:02,403
+Comece com uma dimensão.
+
+18
+00:01:02,403 --> 00:01:05,930
+Uma LUT 1D é uma curva armazenada como uma tabela:
+
+19
+00:01:05,930 --> 00:01:08,751
+uma lista de valores de saída por canal.
+
+20
+00:01:08,751 --> 00:01:14,427
+As funções de transferência do episódio sete — gama, a curva sRGB —
+
+21
+00:01:14,427 --> 00:01:19,229
+cabem exatamente em uma, porque cada canal cuida da própria vida.
+
+22
+00:01:19,229 --> 00:01:24,462
+Mas no momento em que os canais conversam entre si — uma matriz os mistura —
+
+23
+00:01:24,462 --> 00:01:26,751
+uma lista por canal não é suficiente.
+
+24
+00:01:26,751 --> 00:01:30,727
+Então a tabela cresce: uma LUT 3D é uma grade,
+
+25
+00:01:30,727 --> 00:01:35,099
+um cubo de cores armazenadas espalhadas por todo o cubo RGB.
+
+26
+00:01:35,099 --> 00:01:38,256
+A cor do seu pixel é um ponto dentro dele,
+
+27
+00:01:38,256 --> 00:01:42,360
+e a resposta é lida a partir da grade ao redor desse ponto.
+
+28
+00:01:42,360 --> 00:01:47,812
+Cubos reais têm dezessete, trinta e três ou sessenta e cinco pontos por lado —
+
+29
+00:01:47,812 --> 00:01:51,083
+trinta e três é o padrão de trabalho —
+
+30
+00:01:51,083 --> 00:01:56,534
+e a sua cor quase nunca cai exatamente em um ponto, então o leitor interpola.
+
+31
+00:01:56,534 --> 00:02:01,056
+A maioria das ferramentas mistura os oito cantos da pequena célula em
+
+32
+00:02:01,056 --> 00:02:04,070
+que a sua cor caiu — interpolação trilinear;
+
+33
+00:02:04,070 --> 00:02:07,838
+algumas ferramentas de gradação preferem uma mistura tetraédrica de quatro.
+
+34
+00:02:07,838 --> 00:02:11,950
+A prática clássica alimenta a tabela com uma imagem codificada em log,
+
+35
+00:02:11,950 --> 00:02:16,403
+dez bits por canal, e escreve o resultado direto no buffer de exibição.
+
+36
+00:02:17,138 --> 00:02:20,855
+Então por que não usar LUT para tudo — ou para nada?
+
+37
+00:02:20,855 --> 00:02:25,472
+Faça a matemática, e a transformação é exata: sem interpolação,
+
+38
+00:02:25,472 --> 00:02:30,551
+sem arredondamento entre pontos armazenados, sem banding de uma grade grosseira.
+
+39
+00:02:30,551 --> 00:02:35,736
+Faça a matemática, e a transformação continua viva: mude um número — a exposição,
+
+40
+00:02:35,736 --> 00:02:40,551
+o gama — e a curva se atualiza em todos os lugares, instantaneamente.
+
+41
+00:02:40,551 --> 00:02:43,790
+E uma fórmula não custa memória nenhuma.
+
+42
+00:02:43,790 --> 00:02:48,029
+A resposta da tabela é a velocidade, e nem chega a ser uma disputa.
+
+43
+00:02:48,029 --> 00:02:51,833
+Uma cadeia inteira de transformações — uma matriz, duas curvas,
+
+44
+00:02:51,833 --> 00:02:57,920
+um mapeamento de tons — é uma pilha de aritmética por pixel; embutida em uma LUT,
+
+45
+00:02:57,920 --> 00:03:00,203
+a cadeia é uma única leitura.
+
+46
+00:03:00,203 --> 00:03:02,761
+Melhor ainda, a tabela é uma textura,
+
+47
+00:03:02,761 --> 00:03:06,416
+e o hardware que amostra texturas a interpola de graça:
+
+48
+00:03:06,416 --> 00:03:12,630
+uma GPU moderna faz a gradação de quadros completos em HD através de uma LUT 3D a
+
+49
+00:03:12,630 --> 00:03:14,823
+sessenta quadros por segundo e além;
+
+50
+00:03:14,823 --> 00:03:17,747
+os controladores de exibição trazem suas próprias LUTs.
+
+51
+00:03:17,747 --> 00:03:21,114
+E a tabela guarda o que a matemática não consegue:
+
+52
+00:03:21,114 --> 00:03:25,155
+uma transformação para a qual ninguém tem uma fórmula — dados medidos,
+
+53
+00:03:25,155 --> 00:03:30,206
+a resposta de uma película de filme, uma tarde de decisões de um colorista —
+
+54
+00:03:30,206 --> 00:03:34,247
+porque a tabela não se importa de onde vieram os seus números.
+
+55
+00:03:34,979 --> 00:03:37,783
+É por isso que uma LUT não é apenas encanamento.
+
+56
+00:03:37,783 --> 00:03:42,430
+A correção de um colorista, exportada como um arquivo cube, é o próprio visual —
+
+57
+00:03:42,430 --> 00:03:45,218
+em um arquivo que você pode enviar por e-mail.
+
+58
+00:03:45,218 --> 00:03:50,457
+A emulação de uma película é uma LUT; a correção característica de uma série é uma.
+
+59
+00:03:50,457 --> 00:03:55,900
+No set, a câmera grava sem contraste — codificada em log, nada incorporado —
+
+60
+00:03:55,900 --> 00:04:01,731
+enquanto o monitor aplica a LUT da série: o diretor vê o visual final pretendido,
+
+61
+00:04:01,731 --> 00:04:03,675
+e o negativo continua flexível.
+
+62
+00:04:03,675 --> 00:04:07,705
+Estúdios de jogos fazem a direção de arte de cenas inteiras com uma:
+
+63
+00:04:07,705 --> 00:04:10,805
+o clima de uma fase, carregado em uma única textura.
+
+64
+00:04:10,805 --> 00:04:14,088
+Fotógrafos chamam o mesmo arquivo de preset.
+
+65
+00:04:14,088 --> 00:04:16,609
+Mas saiba o que uma LUT não é.
+
+66
+00:04:16,609 --> 00:04:22,936
+Ela é um instantâneo, não a transformação: mude a correção, e você grava uma nova.
+
+67
+00:04:22,936 --> 00:04:27,501
+Ela não consegue olhar para a imagem — nada nela sabe onde um pixel está,
+
+68
+00:04:27,501 --> 00:04:29,022
+ou o que o cerca.
+
+69
+00:04:29,022 --> 00:04:34,283
+Torne a grade grosseira, e os espaços entre os seus pontos aparecem como banding.
+
+70
+00:04:34,283 --> 00:04:40,044
+E uma cor fora do alcance do cubo simplesmente não tem nenhuma resposta esperando.
+
+71
+00:04:40,044 --> 00:04:42,342
+Uma LUT congela uma transformação para
+
+72
+00:04:42,342 --> 00:04:47,320
+que o mundo possa usá-la na velocidade de uma leitura de memória —
+
+73
+00:04:47,320 --> 00:04:50,001
+engenharia e arte, no mesmo arquivo pequeno.

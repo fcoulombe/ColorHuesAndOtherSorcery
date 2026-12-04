@@ -23,7 +23,7 @@ Series order (folder names match the episode numbers —
 6. `ep6-dynamic-range/` — What is dynamic range?
 7. `ep7-sdr/` — What is SDR? (Standard Dynamic Range)
 8. `ep8-srgb-texture/` — What is an sRGB texture?
-9. `ep9-lut/` — What is a LUT? (script draft only — folder does not exist yet)
+9. `ep9-lut/` — What is a LUT? (produced Dec 3, 2026 — finals 307.37 s landscape / 307.43 s portrait, 8 subtitle streams)
 10. `ep10-bt-standards/` — What is ITU Recommendations BT Standards?
 11. `ep11-ycbcr/` — What is Y'CbCr / YUV?
 12. `ep12-ycbcr-texture/` — What is a YCbCr texture?
