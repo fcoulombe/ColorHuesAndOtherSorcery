@@ -1,0 +1,47 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 92 858 l 628 858 b 636 858 642 864 642 872 l 642 961 b 642 969 636 975 628 975 l 92 975 b 84 975 78 969 78 961 l 78 872 b 78 864 84 858 92 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:04.52,Cap,,0,0,0,,HLG is scene-referred, and\Nrelative — like gamma,
+Dialogue: 0,0:00:04.52,0:00:06.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 214 910 l 506 910 b 514 910 520 916 520 924 l 520 961 b 520 969 514 975 506 975 l 214 975 b 206 975 200 969 200 961 l 200 924 b 200 916 206 910 214 910{\p0}
+Dialogue: 1,0:00:04.52,0:00:06.83,Cap,,0,0,0,,and unlike PQ.
+Dialogue: 0,0:00:06.83,0:00:10.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 84 858 l 636 858 b 643 858 650 864 650 872 l 650 961 b 650 969 643 975 636 975 l 84 975 b 77 975 70 969 70 961 l 70 872 b 70 864 77 858 84 858{\p0}
+Dialogue: 1,0:00:06.83,0:00:10.98,Cap,,0,0,0,,A code value in HLG is not a\Nnumber of nits.
+Dialogue: 0,0:00:10.98,0:00:14.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 858 l 687 858 b 694 858 701 864 701 872 l 701 961 b 701 969 694 975 687 975 l 33 975 b 26 975 19 969 19 961 l 19 872 b 19 864 26 858 33 858{\p0}
+Dialogue: 1,0:00:10.98,0:00:14.26,Cap,,0,0,0,,It is a position in the scene's own\Nrange,
+Dialogue: 0,0:00:14.26,0:00:16.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 85 858 l 635 858 b 643 858 649 864 649 872 l 649 961 b 649 969 643 975 635 975 l 85 975 b 77 975 71 969 71 961 l 71 872 b 71 864 77 858 85 858{\p0}
+Dialogue: 1,0:00:14.26,0:00:16.67,Cap,,0,0,0,,produced against a nominal\Nreference,
+Dialogue: 0,0:00:16.67,0:00:19.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 68 858 l 652 858 b 660 858 666 864 666 872 l 666 961 b 666 969 660 975 652 975 l 68 975 b 60 975 54 969 54 961 l 54 872 b 54 864 60 858 68 858{\p0}
+Dialogue: 1,0:00:16.67,0:00:19.70,Cap,,0,0,0,,and the display stretches it to\Nwhatever peak
+Dialogue: 0,0:00:19.70,0:00:22.13,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 112 910 l 608 910 b 616 910 622 916 622 924 l 622 961 b 622 969 616 975 608 975 l 112 975 b 104 975 98 969 98 961 l 98 924 b 98 916 104 910 112 910{\p0}
+Dialogue: 1,0:00:19.70,0:00:22.13,Cap,,0,0,0,,that display actually has.
+Dialogue: 0,0:00:22.13,0:00:24.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 65 858 l 655 858 b 663 858 669 864 669 872 l 669 961 b 669 969 663 975 655 975 l 65 975 b 57 975 51 969 51 961 l 51 872 b 51 864 57 858 65 858{\p0}
+Dialogue: 1,0:00:22.13,0:00:24.35,Cap,,0,0,0,,The display does the last step\Nitself,
+Dialogue: 0,0:00:24.35,0:00:29.30,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 693 858 699 864 699 872 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 872 b 21 864 27 858 35 858{\p0}
+Dialogue: 1,0:00:24.35,0:00:29.30,Cap,,0,0,0,,through the opto-optical transfer\Nfunction — the OOTF —
+Dialogue: 0,0:00:29.30,0:00:32.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 71 858 l 649 858 b 656 858 663 864 663 872 l 663 961 b 663 969 656 975 649 975 l 71 975 b 64 975 57 969 57 961 l 57 872 b 57 864 64 858 71 858{\p0}
+Dialogue: 1,0:00:29.30,0:00:32.91,Cap,,0,0,0,,whose system gamma grows\Nwith the display's peak
+Dialogue: 0,0:00:32.91,0:00:34.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 242 910 l 478 910 b 486 910 492 916 492 924 l 492 961 b 492 969 486 975 478 975 l 242 975 b 234 975 228 969 228 961 l 228 924 b 228 916 234 910 242 910{\p0}
+Dialogue: 1,0:00:32.91,0:00:34.02,Cap,,0,0,0,,brightness,
+Dialogue: 0,0:00:34.02,0:00:38.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 858 l 677 858 b 685 858 691 864 691 872 l 691 961 b 691 969 685 975 677 975 l 43 975 b 35 975 29 969 29 961 l 29 872 b 29 864 35 858 43 858{\p0}
+Dialogue: 1,0:00:34.02,0:00:38.78,Cap,,0,0,0,,so a brighter screen renders the\Nsame signal with more contrast.
+Dialogue: 0,0:00:38.78,0:00:41.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 104 910 l 616 910 b 624 910 630 916 630 924 l 630 961 b 630 969 624 975 616 975 l 104 975 b 96 975 90 969 90 961 l 90 924 b 90 916 96 910 104 910{\p0}
+Dialogue: 1,0:00:38.78,0:00:41.02,Cap,,0,0,0,,And there is no metadata.
+Dialogue: 0,0:00:41.02,0:00:44.37,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 87 858 l 633 858 b 641 858 647 864 647 872 l 647 961 b 647 969 641 975 633 975 l 87 975 b 79 975 73 969 73 961 l 73 872 b 73 864 79 858 87 858{\p0}
+Dialogue: 1,0:00:41.02,0:00:44.37,Cap,,0,0,0,,Not per-scene, not static —\Nnone.
+Dialogue: 0,0:00:44.37,0:00:48.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 47 858 l 673 858 b 680 858 687 864 687 872 l 687 961 b 687 969 680 975 673 975 l 47 975 b 40 975 33 969 33 961 l 33 872 b 33 864 40 858 47 858{\p0}
+Dialogue: 1,0:00:44.37,0:00:48.65,Cap,,0,0,0,,One production, every receiver,\Nno negotiation.
+Dialogue: 0,0:00:48.65,0:00:53.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 48 858 l 672 858 b 680 858 686 864 686 872 l 686 961 b 686 969 680 975 672 975 l 48 975 b 40 975 34 969 34 961 l 34 872 b 34 864 40 858 48 858{\p0}
+Dialogue: 1,0:00:48.65,0:00:53.39,Cap,,0,0,0,,PQ formats lean on metadata to\Nnegotiate with the display.
+Dialogue: 0,0:00:53.39,0:00:58.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 51 858 l 669 858 b 677 858 683 864 683 872 l 683 961 b 683 969 677 975 669 975 l 51 975 b 43 975 37 969 37 961 l 37 872 b 37 864 43 858 51 858{\p0}
+Dialogue: 1,0:00:53.39,0:00:58.87,Cap,,0,0,0,,HLG cannot: a live signal has to\Nstand entirely on its own,
+Dialogue: 0,0:00:58.87,0:01:01.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 693 858 699 864 699 872 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 872 b 21 864 27 858 35 858{\p0}
+Dialogue: 1,0:00:58.87,0:01:01.67,Cap,,0,0,0,,so the format carries nothing but\Nthe picture.
