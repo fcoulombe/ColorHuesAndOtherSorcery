@@ -268,7 +268,7 @@ print("portrait done", dur(port))
 # ---------- episode title card (2.5s, silent, stereo 48k) ----------
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance  # noqa: E402
 EP_LABEL = ""  # no episode numbering in the episode itself (owner, Nov 26, 2026)
-EP_TITLE = "Dynamic Range, Transfer Function and Tone Mapping"
+EP_TITLE = "What is Dynamic Range?"
 COVER = os.path.join(HERE, "..", "..", "cover-page-image.png")
 FB_T = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 FR_T = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"

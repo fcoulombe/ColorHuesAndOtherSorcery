@@ -36,7 +36,7 @@ Episode 2 — What is a Color Model? — https://www.facebook.com/reel/253933525
 Episode 3 — What is a Color Model? HSV — https://www.facebook.com/reel/2173790600012348
 Episode 4 — What is a Color Model? LMS, Pantones, LUV, XYZ — https://www.facebook.com/reel/4565483517095917
 Episode 5 — What is a Color Space? — https://www.facebook.com/reel/1647516082981184
-Episode 6 — What is dynamic range? — https://www.facebook.com/reel/2564070840728503
+Episode 6 — What is Dynamic Range? — https://www.facebook.com/reel/2564070840728503
 Episode 7 — What is SDR? — https://www.facebook.com/reel/4770764346486503
 Episode 8 — What is an sRGB Texture? — coming soon
 Episode 9 — What is a LUT? — coming soon
@@ -413,12 +413,12 @@ Episode 4 — What is a Color Model? LMS, Pantones, LUV, XYZ — previous episod
 
 ---
 
-## Episode 6: What is dynamic range?
+## Episode 6: What is Dynamic Range?
 
-**Episode:** 6 · **Slug:** ep6-dynamic-range · **Status:** **LAUNCHED Nov 30, 2026; currently PUBLIC.** YouTube: https://youtu.be/4c-PfuIss3o (Public; playlist PLWO5bX6m1JgA; custom thumbnail applied at upload; EN Studio subtitles published; AI disclosure Yes; description/chapters as packaged, with the Previous link to Ep5). Facebook Reel: https://www.facebook.com/reel/2564070840728503 (Public, AI-content label ON, rose intro-card cover; the Page now holds 6 Reels). Chain updates done and verified at launch: Ep5's Reel caption gained the final line "Episode 6 — What is dynamic range? — is out now: https://www.facebook.com/reel/2564070840728503"; Ep5's YouTube description gained "▶ Next episode: What is dynamic range? — https://youtu.be/4c-PfuIss3o"; the series TOC post's Ep6 entry now carries the Reel link (Ep7–Ep17 remain "coming soon"). The owner held the launch earlier on Nov 30, 2026 ("Hold Ep6 — I'll say when") and lifted the hold the same day after reviewing the portrait cut. Finals verified on the Mac (landscape and portrait both 249.700 s, 7 subtitle streams) and in the VM build, whose segment durations reproduce the Mac final. Content of the cut: the SDR-qualified beat 2 ("Cameras can capture all of that, and files can keep it — but an SDR screen can't show it all. A good SDR display might manage eight or nine stops. The scene has fourteen.") and the beat-7 tone-mapping photo demo (crushed shadows/highlights recovering through the toe and shoulder bends), both verified in the built finals Nov 30, 2026. Remaining circuit: profile share, Shorts, TikTok (deferred), Instagram/Threads, LinkedIn (hold) — see CORE below.
+**Episode:** 6 · **Slug:** ep6-dynamic-range · **Status:** **LAUNCHED Nov 30, 2026; currently PUBLIC.** YouTube: https://youtu.be/4c-PfuIss3o (Public; playlist PLWO5bX6m1JgA; custom thumbnail applied at upload; EN Studio subtitles published; AI disclosure Yes; description/chapters as packaged, with the Previous link to Ep5). Facebook Reel: https://www.facebook.com/reel/2564070840728503 (Public, AI-content label ON, rose intro-card cover; the Page now holds 6 Reels). Chain updates done and verified at launch: Ep5's Reel caption gained the final line "Episode 6 — What is Dynamic Range? — is out now: https://www.facebook.com/reel/2564070840728503"; Ep5's YouTube description gained "▶ Next episode: What is Dynamic Range? — https://youtu.be/4c-PfuIss3o"; the series TOC post's Ep6 entry now carries the Reel link (Ep7–Ep17 remain "coming soon"). The owner held the launch earlier on Nov 30, 2026 ("Hold Ep6 — I'll say when") and lifted the hold the same day after reviewing the portrait cut. Finals verified on the Mac (landscape and portrait both 249.700 s, 7 subtitle streams) and in the VM build, whose segment durations reproduce the Mac final. Content of the cut: the SDR-qualified beat 2 ("Cameras can capture all of that, and files can keep it — but an SDR screen can't show it all. A good SDR display might manage eight or nine stops. The scene has fourteen.") and the beat-7 tone-mapping photo demo (crushed shadows/highlights recovering through the toe and shoulder bends), both verified in the built finals Nov 30, 2026. Remaining circuit: profile share, Shorts, TikTok (deferred), Instagram/Threads, LinkedIn (hold) — see CORE below.
 
 ### Release details
-- **Title:** What is dynamic range?
+- **Title:** What is Dynamic Range?
 - **Description:**
 ```
 Episode 6 of Color, Hues, And Other Sorcery, a series explaining the complicated science of color.
@@ -439,7 +439,7 @@ Episode 6 of Color, Hues, And Other Sorcery, a series explaining the complicated
   (Chapter list also lives in `episodes/ep6-dynamic-range/chapters.md`; timestamps = 10 s intro card + cumulative segment durations probed from the build's seg files (30.078 / 31.774 / 28.000 / 33.835 / 30.300 / 28.833 / 49.833 s), cross-checked against the build's EN SRT — the first cue of each beat lands exactly on its cumulative boundary in the Studio SRT. Whole seconds floored, the Ep3/Ep4 convention. All gaps ≥ 28 s. Chapter titles are the build's HEADERS list, the Ep4/Ep5 convention; NOTE, different from Ep5's flag: `panels.py` TITLES diverge from HEADERS on beats 1–5 ("Dynamic range: count in stops", "The squeeze", "Gamma: a deliberate bend", "Why gamma works: your eyes", "BT.1886: gamma as transfer function"), but per `files/subsection-title-audit.md` those panel titles are not composited — build_umbrella.py's HEADERS render for both orientations, so the chapter titles are what both formats show.)
 - **Facebook caption (use verbatim, with the YouTube URL filled in):**
 ```
-What is dynamic range? — Episode 6 of Color, Hues, And Other Sorcery is live.
+What is Dynamic Range? — Episode 6 of Color, Hues, And Other Sorcery is live.
 A real scene can hold fourteen stops of light and an SDR screen only eight or nine — this episode counts the stops, bends the range with gamma, and ends on the toe and shoulder that squeeze one into the other without crushing either end.
 Watch it on YouTube: <YouTube URL>
 By François Coulombe.
@@ -454,7 +454,7 @@ Episode 5 — What is a Color Space? — previous episode: https://www.facebook.
 - **Hindi:** Subtitle track published Nov 30, 2026 (manual track, staged in `~/workspace/translation-rollout/`; script.hi.md newly created for Ep6, sentence counts 7/8/6/8/5/5/9). Hindi dub NOT recorded — casting done Nov 30, 2026 (6 auditions, all fits 1.49–1.56, outside the 0.85–1.15 comfort band); the dub decision (pilot one voice on a beat vs leave Hindi subtitles-only) is pending the owner.
 - **Hashtags / tags:** YouTube metadata standard applied Dec 4, 2026: core tag set + Ep6-specific tags `dynamic range, tone mapping, hdr, exposure, stops`; hashtags `#ColorScience #ComputerGraphics #ColorTheory` as the description's last line; category Science & Technology; title/description language English; end screen points to Ep7.
 - **AI disclosure:** Yes — synthetic narration voice (set on every upload that offers the setting)
-- **Thumbnail / title-card check:** ☑ verified on the extracted portrait intro-card frame — title-first card reads "What is dynamic range?" in Ep6's rose hue (327.5°), label-free centre tile; cover asset: `publishing/assets/ep6-reel-cover-introcard.png` (settled 6.5 s frame of `episodes/ep6-dynamic-range/intro-card-portrait.mp4`)
+- **Thumbnail / title-card check:** ☑ verified on the extracted portrait intro-card frame — title-first card reads "What is Dynamic Range?" in Ep6's rose hue (327.5°), label-free centre tile; cover asset: `publishing/assets/ep6-reel-cover-introcard.png` (settled 6.5 s frame of `episodes/ep6-dynamic-range/intro-card-portrait.mp4`)
 - **Custom YouTube thumbnail:** prepared — `publishing/assets/ep6-youtube-thumbnail.png` (settled 6.5 s landscape intro-card frame, rose); apply at upload (custom thumbnails unlocked Nov 28, 2026).
 
 ### CORE
@@ -463,7 +463,7 @@ Episode 5 — What is a Color Space? — previous episode: https://www.facebook.
 
 - ☑ **YouTube (landscape)** — uploaded as UNLISTED, flipped to Public after the Reel verified (Nov 30, 2026). Title/description/chapters exact as above; playlist PLWO5bX6m1JgA; audience Not made for kids; AI disclosure Yes; EN Studio subtitles published from `dynamic-range.en.studio.srt`; custom thumbnail `publishing/assets/ep6-youtube-thumbnail.png` applied at upload. URL: https://youtu.be/4c-PfuIss3o
 - ☑ **Facebook — Page post (portrait — Reels / native video)** — NEW Reel via the Reel creator, as the Page, public, AI-content label ON, caption verbatim as above with the YouTube URL filled in, cover = `publishing/assets/ep6-reel-cover-introcard.png` (rose intro-card frame) verified on the Page's Reels grid — Page now holds 6 Reels. URL: https://www.facebook.com/reel/2564070840728503
-- ☑ **Cross-link chain (STANDING)** — done and verified at launch: Ep5's Reel caption gained the final line "Episode 6 — What is dynamic range? — is out now: https://www.facebook.com/reel/2564070840728503"; Ep5's YouTube description gained "▶ Next episode: What is dynamic range? — https://youtu.be/4c-PfuIss3o". (Ep6's own caption and description already carry their Previous lines, above.)
+- ☑ **Cross-link chain (STANDING)** — done and verified at launch: Ep5's Reel caption gained the final line "Episode 6 — What is Dynamic Range? — is out now: https://www.facebook.com/reel/2564070840728503"; Ep5's YouTube description gained "▶ Next episode: What is Dynamic Range? — https://youtu.be/4c-PfuIss3o". (Ep6's own caption and description already carry their Previous lines, above.)
 - ☑ **Series TOC post — patch the link (STANDING)** — done at launch: the Page's intro post (https://www.facebook.com/share/p/1NJmG2RgFc/) Ep6 entry now carries the Reel link https://www.facebook.com/reel/2564070840728503 in place of "coming soon" (Ep7–Ep17 remain "coming soon").
 - ☐ **Facebook — profile share** — François shares the Page post to his personal profile with a short personal note. URL: 
 - ☐ **YouTube Shorts (portrait)** — same portrait file. URL: 
@@ -498,7 +498,7 @@ Episode 7 of Color, Hues, And Other Sorcery, a series explaining the complicated
 1:11 sRGB
 1:49 sRGB Transfer Function
 
-▶ Previous episode: What is dynamic range? — https://youtu.be/4c-PfuIss3o
+▶ Previous episode: What is Dynamic Range? — https://youtu.be/4c-PfuIss3o
 
 © 2026 François Coulombe — all rights reserved.
 ```
@@ -509,7 +509,7 @@ What is SDR? — Episode 7 of Color, Hues, And Other Sorcery is live.
 SDR is the video world we inherited from the CRT — a thousand-to-one range, the Rec.709 gamut, and the sRGB curve whose short straight toe near black keeps the darkest steps usable.
 Watch it on YouTube: https://youtu.be/Vji9DSTaQbc
 By François Coulombe.
-Episode 6 — What is dynamic range? — previous episode: https://www.facebook.com/reel/2564070840728503
+Episode 6 — What is Dynamic Range? — previous episode: https://www.facebook.com/reel/2564070840728503
 ```
 - **Captions / subtitles status:** EN ☑ · FR ☑ · ES ☑ · IT ☑ · PT ☑ · ZH ☑ · PA ☑ · HI ☑ — all 8 manual subtitle tracks PUBLISHED in YouTube Studio Dec 2, 2026 (~17:38 EST, verified in Studio): English (Studio SRT, `episodes/ep7-sdr/subtitles/sdr.en.studio.srt`, 59 cues, +10 s intro-card shift, last cue ends 207.747 s) + French, Spanish, Italian, Portuguese (European text — recorded as (BR) in error; true pt-BR + pt-PT Studio files are now staged, see the Ep7 manifest's Dec 2, 2026 Portuguese-split note), Chinese (Simplified), Punjabi, Hindi — all on the intro-offset Studio timing. The Hindi track was newly created for Ep7 (`episodes/ep7-sdr/script.hi.md` + `episodes/ep7-sdr/subtitles/ep7-sdr.hi.srt` in the ep7-sdr folder). Automatic tracks were left untouched.
 - **Dubs:** NOT recorded for Ep7 — studio dubs in 5 languages (fr/es/it/pt/zh) remain the open translation item for Ep7, to follow the Ep1–Ep6 pattern. Hindi dub also not recorded (series-wide Hindi dub decision still pending the owner).

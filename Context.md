@@ -373,7 +373,7 @@ Folders under `episodes/`, map in `series-episode-map.md`:
 | 3 | ep3-hsv | HSV / HSL |
 | 4 | ep4-lms-pantone-xyz | LMS, Pantone, LUV, XYZ |
 | 5 | ep5-color-space | What is a Color Space? |
-| 6 | ep6-dynamic-range | What is dynamic range? |
+| 6 | ep6-dynamic-range | What is Dynamic Range? |
 | 7 | ep7-sdr | What is SDR? |
 | 8 | ep8-srgb-texture | What is an sRGB Texture? |
 | 9 | ep9-lut | What is a LUT? (PRODUCED Dec 3, 2026 — finals 307.37 s landscape / 307.43 s portrait, 8 subtitle streams, −15.93/−15.95 LUFS; joins bed-carried — landscape zero-clean, portrait one residual 4.12 ms run at join 3; book-section draft for the SDR tab still unapproved — the manuscript has no LUT coverage and was NOT touched) |

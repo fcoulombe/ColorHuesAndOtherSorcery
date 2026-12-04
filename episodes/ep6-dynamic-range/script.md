@@ -1,4 +1,4 @@
-# Episode 6 — Dynamic Range, Transfer Function and Tone Mapping
+# Episode 6 — What is Dynamic Range?
 
 Color Fundamental arc, Episode 6. Source: source.md in this folder (the Doc's
 "Color Fundamental" tab, Dynamic Range / Gamma–BT.1886 / Tone mapping

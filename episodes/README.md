@@ -20,7 +20,7 @@ Series order (folder names match the episode numbers —
 3. `ep3-hsv/` — What is a Color Model? HSV
 4. `ep4-lms-pantone-xyz/` — What is a Color Model? LMS, Pantones, LUV, XYZ
 5. `ep5-color-space/` — What is a Color Space?
-6. `ep6-dynamic-range/` — What is dynamic range?
+6. `ep6-dynamic-range/` — What is Dynamic Range?
 7. `ep7-sdr/` — What is SDR? (Standard Dynamic Range)
 8. `ep8-srgb-texture/` — What is an sRGB texture?
 9. `ep9-lut/` — What is a LUT? (produced Dec 3, 2026 — finals 307.37 s landscape / 307.43 s portrait, 8 subtitle streams)

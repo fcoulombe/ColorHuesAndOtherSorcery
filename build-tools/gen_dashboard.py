@@ -20,7 +20,7 @@ TITLES = {
     "ep3-hsv": "Color Models: HSV",
     "ep4-lms-pantone-xyz": "LMS, Pantones, LUV, XYZ",
     "ep5-color-space": "What is a Color Space?",
-    "ep6-dynamic-range": "What is dynamic range?",
+    "ep6-dynamic-range": "What is Dynamic Range?",
     "ep7-sdr": "SDR",
     "ep8-srgb-texture": "What is an sRGB texture?",
     "ep9-lut": "What is a LUT?",

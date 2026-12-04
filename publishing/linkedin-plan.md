@@ -138,7 +138,7 @@ Episode 5: https://youtu.be/r8xCzuLqNQs
 Facebook: https://www.facebook.com/reel/1647516082981184
 YouTube channel: https://www.youtube.com/channel/UCFpOE1dInU0ZuboeaW1r-zQ
 
-### Ep6 — Dynamic Range, Transfer Function and Tone Mapping
+### Ep6 — What is Dynamic Range?
 Cameras can capture the full range of real-world light, and files can
 keep it — but an SDR screen can't show it all. Tone mapping is the compression
 that bridges that gap, and gamma is not "brightness": it's the encoding

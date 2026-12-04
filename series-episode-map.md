@@ -74,7 +74,7 @@ this either.
    Pantone · CIE 1931 XYZ · LMS (LUV named in title, no subsection yet)
 5. **What is a Color Space?** (Color Fundamental) — TEXT
    Color Gamut · Spectral Locus · Primary Colors · White Points · Transfer Function
-6. **What is dynamic range?** (Color Fundamental) — TEXT
+6. **What is Dynamic Range?** (Color Fundamental) — TEXT
    Gamma Correction · Tone mapping (unheaded)
 7. **What is SDR? (Standard Dynamic Range)** (SDR tab) — TEXT, moderately thin — **was 13**
    SDR (CRT-based, ~100 cd/m², Rec.709/sRGB, gamma EOTF) · sRGB · sRGB transfer function (gamma ~2.2 + linear toe)

@@ -1,4 +1,4 @@
-# Episode 6 — Dynamic Range, Transfer Function and Tone Mapping — build manifest
+# Episode 6 — What is Dynamic Range? — build manifest
 
 Goal: this episode must be re-creatable from scratch from this folder.
 Run `python3 build.py` here to rebuild every output into `out/`;
