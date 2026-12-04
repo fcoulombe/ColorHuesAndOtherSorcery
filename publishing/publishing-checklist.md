@@ -37,25 +37,27 @@ Episode 5 — What is a Color Space? — https://www.facebook.com/reel/164751608
 Episode 6 — What is dynamic range? — https://www.facebook.com/reel/2564070840728503
 Episode 7 — What is SDR? — https://www.facebook.com/reel/4770764346486503
 Episode 8 — What is an sRGB texture? — coming soon
-Episode 9 — What is ITU Recommendations BT Standards? — coming soon
-Episode 10 — What is Y'CbCr / YUV? — coming soon
-Episode 11 — What is a YCbCr texture? — coming soon
-Episode 12 — What is DCI-P3? — coming soon
-Episode 13 — What is HDR? — coming soon
-Episode 14 — What is VK_EXT_swapchain_colorspace? — coming soon
-Episode 15 — What is PQ? — coming soon
-Episode 16 — What is HLOG? — coming soon
-Episode 17 — What is Dolby Vision? — coming soon
-Episode 18 — What is RGBM? — coming soon
-Episode 19 — What is BC6H? — coming soon
-Episode 20 — What is Light and Perception? — coming soon
-Episode 21 — What is Optic and Lenses? — coming soon
-Episode 22 — Display Fundamentals — coming soon
-Episode 23 — Projectors Technology — coming soon
-Episode 24 — Screens Technology — coming soon
-Episode 25 — How does paint work? — coming soon
+Episode 9 — What is a LUT? — coming soon
+Episode 10 — What is ITU Recommendations BT Standards? — coming soon
+Episode 11 — What is Y'CbCr / YUV? — coming soon
+Episode 12 — What is a YCbCr texture? — coming soon
+Episode 13 — What is DCI-P3? — coming soon
+Episode 14 — What is HDR? — coming soon
+Episode 15 — What is VK_EXT_swapchain_colorspace? — coming soon
+Episode 16 — What is PQ? — coming soon
+Episode 17 — What is HLOG? — coming soon
+Episode 18 — What is Dolby Vision? — coming soon
+Episode 19 — What is RGBM? — coming soon
+Episode 20 — What is BC6H? — coming soon
+Episode 21 — What is Light and Perception? — coming soon
+Episode 22 — What is Optic and Lenses? — coming soon
+Episode 23 — Display Fundamentals — coming soon
+Episode 24 — Projectors Technology — coming soon
+Episode 25 — Screens Technology — coming soon
+Episode 26 — How does paint work? — coming soon
+Episode 27 — H.273 / CICP — coming soon
 
-(Episode list updated Dec 3, 2026 to the FINAL 25-episode order in the rename pass: BT Standards moved to Episode 9, and the six new HDR-arc episodes — VK_EXT_swapchain_colorspace, PQ, HLOG, Dolby Vision, RGBM, BC6H — were inserted as Episodes 14–19. The live Facebook TOC post still shows the older list — patch it at the next launch.)
+(Episode list updated Dec 3, 2026 to the 27-episode order: a NEW Episode 9, "What is a LUT?", was inserted after the sRGB texture episode and everything from the old Episode 9 on renumbered +1; H.273/CICP closes the series at Episode 27. PENDING: the live Facebook TOC post still shows the 25-episode list — its Ep9+ lines get renumbered to this 27-episode list at the TOC's next pass, which rides with Ep8's launch. Do not patch the post separately.)
 ```
 
 ---

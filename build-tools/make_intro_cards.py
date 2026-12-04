@@ -106,16 +106,28 @@ GREY = (190, 190, 200)
 # BC6H(19)=315.1, Light(20)=92.7, Optics(21)=230.2,
 # Display(22)=7.7, Projectors(23)=145.2, Screens(24)=282.7,
 # Paint(25)=60.2.
+# LUT INSERTION + RENAME PASS (owner, Dec 3, 2026): a NEW Episode 9,
+# "What is a LUT?" (ep9-lut, script draft only, no folder yet), was
+# inserted right after the sRGB texture episode; everything from the
+# old Episode 9 on shifted +1 and the produced folders were renamed
+# to match. The series is now 27 episodes, and the renumbered
+# episodes' hues follow the new positions:
+# LUT(9)=20.1, BT(10)=157.6, YCbCr(11)=295.1, YCbCr texture(12)=72.6,
+# DCI-P3(13)=210.1, HDR(14)=347.6, swapchain(15)=125.1, PQ(16)=262.6,
+# HLOG(17)=40.1, Dolby Vision(18)=177.6, RGBM(19)=315.1,
+# BC6H(20)=92.7, Light(21)=230.2, Optics(22)=7.7, Display(23)=145.2,
+# Projectors(24)=282.7, Screens(25)=60.2, Paint(26)=197.7,
+# H.273(27)=335.2.
 _EPISODE_ORDER = [
     "ep1-intro", "ep2-whats-a-color-model", "ep3-hsv",
     "ep4-lms-pantone-xyz", "ep5-color-space", "ep6-dynamic-range",
-    "ep7-sdr", "ep8-srgb-texture", "ep9-bt-standards", "ep10-ycbcr",
-    "ep11-ycbcr-texture", "ep12-dci-p3", "ep13-hdr",
-    "ep14-swapchain-colorspace", "ep15-pq", "ep16-hlog",
-    "ep17-dolby-vision", "ep18-rgbm", "ep19-bc6h",
-    "ep20-light-perception", "ep21-optics-lenses",
-    "ep22-display-fundamentals", "ep23-projectors", "ep24-screens",
-    "ep25-paint", "ep26-h273-cicp",
+    "ep7-sdr", "ep8-srgb-texture", "ep9-lut", "ep10-bt-standards",
+    "ep11-ycbcr", "ep12-ycbcr-texture", "ep13-dci-p3", "ep14-hdr",
+    "ep15-swapchain-colorspace", "ep16-pq", "ep17-hlog",
+    "ep18-dolby-vision", "ep19-rgbm", "ep20-bc6h",
+    "ep21-light-perception", "ep22-optics-lenses",
+    "ep23-display-fundamentals", "ep24-projectors", "ep25-screens",
+    "ep26-paint", "ep27-h273-cicp",
 ]
 EPISODE_HUES = {
     slug: round((n * 137.508) % 360.0, 1)

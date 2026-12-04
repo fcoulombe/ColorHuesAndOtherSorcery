@@ -376,24 +376,25 @@ Folders under `episodes/`, map in `series-episode-map.md`:
 | 6 | ep6-dynamic-range | What is dynamic range? |
 | 7 | ep7-sdr | What is SDR? |
 | 8 | ep8-srgb-texture | What is an sRGB texture? |
-| 9 | ep9-bt-standards | What is ITU Recommendations BT Standards? (Rec.601/709/2020/2100…) (Dec 3, 2026: beat 1 re-opened naming Rec.709/Rec.2020/ST 2084 up front + re-recorded, subtitles ported to ASR timing, beat 6 moved out to Ep26 — now 5 beats, 250.9 s plain) |
-| 10 | ep10-ycbcr | What is Y'CbCr / YUV? (REWORKED Dec 3, 2026, owner review: beat 3 gained the primaries→weights→BT.709-matrix derivation animation, beat 5 is now a live subsampling demonstration, whole-episode portrait layout audit fixed banner/caption collisions in beats 1/2/4/5/6, beat 6 chips are flat channel colours, and the beat 4→5 'robotic' join was fixed at the source — plains now assemble by decode+concat-filter instead of stream-copy, and the room-tone bed is in the rebuilt segments; finals 240.13 s, −15.9 LUFS) |
-| 11 | ep11-ycbcr-texture | What is a YCbCr texture? (PRODUCED Dec 3, 2026) |
-| 12 | ep12-dci-p3 | What is DCI-P3? |
-| 13 | ep13-hdr | What is HDR? |
-| 14 | ep14-swapchain-colorspace | What is VK_EXT_swapchain_colorspace? (SCRIPT DRAFT Dec 3, 2026 — not yet produced, no folder yet) |
-| 15 | ep15-pq | What is PQ? (SCRIPT DRAFT Dec 3, 2026 — not yet produced, no folder yet) |
-| 16 | ep16-hlog | What is HLOG? (SCRIPT DRAFT Dec 3, 2026 — not yet produced, no folder yet) |
-| 17 | ep17-dolby-vision | What is Dolby Vision? (SCRIPT DRAFT Dec 3, 2026 — not yet produced, no folder yet) |
-| 18 | ep18-rgbm | What is RGBM? (SCRIPT DRAFT Dec 3, 2026 — not yet produced, no folder yet) |
-| 19 | ep19-bc6h | What is BC6H? (SCRIPT DRAFT Dec 3, 2026 — not yet produced, no folder yet) |
-| 20 | ep20-light-perception | What is Light and Perception? |
-| 21 | ep21-optics-lenses | What is Optic and Lenses? |
-| 22 | ep22-display-fundamentals | Display Fundamentals |
-| 23 | ep23-projectors | Projectors Technology |
-| 24 | ep24-screens | Screens Technology |
-| 25 | ep25-paint | How does paint work? |
-| 26 | ep26-h273-cicp | H.273 / CICP (PLANNED Dec 3, 2026 — Ep9's former beat 6, not yet produced, no folder yet) |
+| 9 | ep9-lut | What is a LUT? (SCRIPT DRAFT Dec 3, 2026 — not yet produced, no folder yet; book-section draft for the SDR tab rides with it — the manuscript has no LUT coverage) |
+| 10 | ep10-bt-standards | What is ITU Recommendations BT Standards? (Rec.601/709/2020/2100…) (Dec 3, 2026: beat 1 re-opened naming Rec.709/Rec.2020/ST 2084 up front + re-recorded, subtitles ported to ASR timing, beat 6 moved out to Ep27 — now 5 beats, 250.9 s plain) |
+| 11 | ep11-ycbcr | What is Y'CbCr / YUV? (REWORKED Dec 3, 2026, owner review: beat 3 gained the primaries→weights→BT.709-matrix derivation animation, beat 5 is now a live subsampling demonstration, whole-episode portrait layout audit fixed banner/caption collisions in beats 1/2/4/5/6, beat 6 chips are flat channel colours, and the beat 4→5 'robotic' join was fixed at the source — plains now assemble by decode+concat-filter instead of stream-copy, and the room-tone bed is in the rebuilt segments; finals 240.13 s, −15.9 LUFS) |
+| 12 | ep12-ycbcr-texture | What is a YCbCr texture? (PRODUCED Dec 3, 2026) |
+| 13 | ep13-dci-p3 | What is DCI-P3? |
+| 14 | ep14-hdr | What is HDR? |
+| 15 | ep15-swapchain-colorspace | What is VK_EXT_swapchain_colorspace? (SCRIPT DRAFT Dec 3, 2026 — not yet produced, no folder yet) |
+| 16 | ep16-pq | What is PQ? (SCRIPT DRAFT Dec 3, 2026 — not yet produced, no folder yet) |
+| 17 | ep17-hlog | What is HLOG? (SCRIPT DRAFT Dec 3, 2026 — not yet produced, no folder yet) |
+| 18 | ep18-dolby-vision | What is Dolby Vision? (SCRIPT DRAFT Dec 3, 2026 — not yet produced, no folder yet) |
+| 19 | ep19-rgbm | What is RGBM? (SCRIPT DRAFT Dec 3, 2026 — not yet produced, no folder yet) |
+| 20 | ep20-bc6h | What is BC6H? (SCRIPT DRAFT Dec 3, 2026 — not yet produced, no folder yet) |
+| 21 | ep21-light-perception | What is Light and Perception? |
+| 22 | ep22-optics-lenses | What is Optic and Lenses? |
+| 23 | ep23-display-fundamentals | Display Fundamentals |
+| 24 | ep24-projectors | Projectors Technology |
+| 25 | ep25-screens | Screens Technology |
+| 26 | ep26-paint | How does paint work? |
+| 27 | ep27-h273-cicp | H.273 / CICP (PLANNED Dec 3, 2026 — Ep10's former beat 6, not yet produced, no folder yet) |
 
 Series reorder (owner, Nov 28, 2026): the old episodes 13–16 (SDR,
 Y'CbCr, DCI-P3, HDR) moved up to positions 7–10, and the old 7–12
@@ -484,6 +485,49 @@ fixed in this pass: ep13-hdr beat 1's "Episode Thirteen takes that
 standard apart" (BT Standards) is now "Episode Nine" — re-recorded
 with Rueful Umbrella, with the same cue updated in every translated
 script and subtitle track.
+
+LUT insertion + rename pass to 27 episodes (owner decision, Dec 3,
+2026, later the same day; pass executed the same day): a NEW
+Episode 9, "What is a LUT?", was inserted immediately after "What is
+an sRGB texture?" — the owner flagged LUTs as a missing episode, and
+the manuscript has NO LUT coverage at all, so a book-section draft
+for the SDR tab was drafted alongside the episode script draft
+(both in doc-review/: ep9-lut-script-draft-2026-12-03.md and
+ep9-lut-book-section-draft-2026-12-03.md — drafts only, awaiting the
+owner's approval; the Google Doc is untouched). Everything from the
+old Episode 9 on shifted +1, and the rename pass renamed the
+produced folders in all three trees (VM, GitHub staging, Mac —
+renamed in place after the owner's ep10-ycbcr Mac build finished):
+ep9-bt-standards → ep10-bt-standards, ep10-ycbcr → ep11-ycbcr,
+ep11-ycbcr-texture → ep12-ycbcr-texture, ep12-dci-p3 → ep13-dci-p3,
+ep13-hdr → ep14-hdr, ep20-light-perception → ep21-light-perception,
+ep21-optics-lenses → ep22-optics-lenses, ep22-display-fundamentals →
+ep23-display-fundamentals, ep23-projectors → ep24-projectors,
+ep24-screens → ep25-screens, ep25-paint → ep26-paint. Subtitle
+filenames followed their folders (78 files); generated media in
+out/ keeps its old names until the next build. The doc-review
+drafts were renamed with the shift (swapchain → ep15, PQ → ep16,
+HLOG → ep17, Dolby Vision → ep18, the YCbCr-texture script/book
+drafts → ep12) and their internal episode references renumbered;
+the RGBM/BC6H drafts are now Episodes 19/20, and the H.273/CICP
+episode (Ep10's former beat 6, material held in
+episodes/ep10-bt-standards/held-beat6-h273.md) is now Episode 27.
+Card hues follow the new numbers (golden angle): LUT(9)=20.1°,
+BT(10)=157.6°, YCbCr(11)=295.1°, YCbCr texture(12)=72.6°,
+DCI-P3(13)=210.1°, HDR(14)=347.6°, Light(21)=230.2°,
+Optics(22)=7.7°, Display(23)=145.2°, Projectors(24)=282.7°,
+Screens(25)=60.2°, Paint(26)=197.7°, H.273(27)=335.2°; intro and
+outro cards for the renumbered episodes were regenerated in this
+pass, and the finals pick them up at the next build. One spoken
+reference broke and was fixed in this pass: ep14-hdr beat 1's
+"Episode Nine takes that standard apart" (BT Standards) is now
+"Episode Ten" — re-recorded with Rueful Umbrella, with the same cue
+updated in every translated script and subtitle track. A
+spoken-reference audit of every produced script found no other
+episode-number references in narration. The Facebook TOC post's
+Ep9+ lines still show the 25-episode list; they are renumbered to
+the 27-episode list at the TOC's next pass, which rides with Ep8's
+launch (recorded as pending in publishing-checklist.md).
 
 Episode 1 specifics: 7 beats; beat 2 (the "Color" section) is split into two
 narration files (beat2a/beat2b) with two visuals (eye, then paint-swatch wall);

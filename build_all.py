@@ -67,22 +67,23 @@ def collect(slug):
     return len(names)
 
 
-# Canonical series order -- FINAL 25-episode order (owner, Dec 3,
-# 2026; the single rename pass moved the folders to match): BT
-# Standards sits at Episode 9, right after the sRGB texture episode;
-# six new HDR-arc episodes (swapchain colour space, PQ, HLOG, Dolby
-# Vision, RGBM, BC6H) are Episodes 14-19. Episodes 14-19 are
-# script drafts only -- they have no folders yet, and all_slugs()
-# filters CANONICAL by os.path.isdir, so they join the build
-# automatically once produced.
+# Canonical series order -- 27-episode order (owner, Dec 3, 2026):
+# a NEW Episode 9, "What is a LUT?" (ep9-lut, script draft only --
+# no folder yet), was inserted right after the sRGB texture episode,
+# and everything from the old Episode 9 on shifted +1 (BT Standards
+# is now Episode 10; the six HDR-arc drafts are Episodes 15-20;
+# H.273/CICP closes the series at Episode 27). The rename pass moved
+# the produced folders to match. Draft-only episodes have no folders
+# yet, and all_slugs() filters CANONICAL by os.path.isdir, so they
+# join the build automatically once produced.
 CANONICAL = [
     "ep1-intro", "ep2-whats-a-color-model", "ep3-hsv", "ep4-lms-pantone-xyz",
     "ep5-color-space", "ep6-dynamic-range", "ep7-sdr", "ep8-srgb-texture",
-    "ep9-bt-standards", "ep10-ycbcr", "ep11-ycbcr-texture", "ep12-dci-p3",
-    "ep13-hdr", "ep14-swapchain-colorspace", "ep15-pq", "ep16-hlog",
-    "ep17-dolby-vision", "ep18-rgbm", "ep19-bc6h",
-    "ep20-light-perception", "ep21-optics-lenses", "ep22-display-fundamentals",
-    "ep23-projectors", "ep24-screens", "ep25-paint", "ep26-h273-cicp",
+    "ep9-lut", "ep10-bt-standards", "ep11-ycbcr", "ep12-ycbcr-texture",
+    "ep13-dci-p3", "ep14-hdr", "ep15-swapchain-colorspace", "ep16-pq",
+    "ep17-hlog", "ep18-dolby-vision", "ep19-rgbm", "ep20-bc6h",
+    "ep21-light-perception", "ep22-optics-lenses", "ep23-display-fundamentals",
+    "ep24-projectors", "ep25-screens", "ep26-paint", "ep27-h273-cicp",
 ]
 
 

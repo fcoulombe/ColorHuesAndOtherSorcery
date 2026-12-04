@@ -41,11 +41,11 @@ EPS = os.path.join(ROOT, "episodes")
 CANONICAL = [
     "ep1-intro", "ep2-whats-a-color-model", "ep3-hsv", "ep4-lms-pantone-xyz",
     "ep5-color-space", "ep6-dynamic-range", "ep7-sdr", "ep8-srgb-texture",
-    "ep9-bt-standards", "ep10-ycbcr", "ep11-ycbcr-texture", "ep12-dci-p3",
-    "ep13-hdr", "ep14-swapchain-colorspace", "ep15-pq", "ep16-hlog",
-    "ep17-dolby-vision", "ep18-rgbm", "ep19-bc6h",
-    "ep20-light-perception", "ep21-optics-lenses", "ep22-display-fundamentals",
-    "ep23-projectors", "ep24-screens", "ep25-paint", "ep26-h273-cicp",
+    "ep9-lut", "ep10-bt-standards", "ep11-ycbcr", "ep12-ycbcr-texture",
+    "ep13-dci-p3", "ep14-hdr", "ep15-swapchain-colorspace", "ep16-pq",
+    "ep17-hlog", "ep18-dolby-vision", "ep19-rgbm", "ep20-bc6h",
+    "ep21-light-perception", "ep22-optics-lenses", "ep23-display-fundamentals",
+    "ep24-projectors", "ep25-screens", "ep26-paint", "ep27-h273-cicp",
 ]
 
 

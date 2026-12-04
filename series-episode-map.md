@@ -40,6 +40,17 @@ the single rename pass renamed the folders to the final order below
 episodes. The Google Doc's tags were NOT renumbered for this (the
 book is parked).
 
+**LUT insertion + rename pass to 27 episodes (Dec 3, 2026, owner
+decision, later the same day):** a NEW Episode 9, "What is a LUT?",
+was inserted immediately after the sRGB texture episode, and
+everything from the old Episode 9 on shifted +1; the rename pass
+renamed the produced folders to the order below (full old → new
+mapping in Context.md). The manuscript has NO LUT coverage at all,
+so a book-section draft for the SDR tab was drafted alongside the
+episode script draft (both in doc-review/, awaiting the owner's
+approval; the Doc is untouched). The series is now 27 episodes.
+The Google Doc's tags were NOT renumbered for this either.
+
 1. **Colors are complicated** (Intro tab) — BUILT (7-beat version Nov 25)
    Color · Real World Application · The Dress: Perception
 2. **What is a Color Model? RGB and CMKY** [sic] (Color Fundamental) — BUILT as "What is a Color Model?"
@@ -56,46 +67,48 @@ book is parked).
    SDR (CRT-based, ~100 cd/m², Rec.709/sRGB, gamma EOTF) · sRGB · sRGB transfer function (gamma ~2.2 + linear toe)
 8. **What is an sRGB texture?** (split from Ep 7, Dec 1, 2026; renamed Dec 2, 2026) — BUILT as ep8-srgb-texture (folder renamed Dec 3, 2026)
    when to use sRGB textures and framebuffers (the linear-rendering rule, lit-sphere proof; beat added Dec 2, 2026) · sRGB texture sampling (views, linear filtering) · sRGB framebuffer/swapchain blending (linear blending, MSAA resolve, compute bypass)
-9. **What is ITU Recommendations BT Standards?** (Color Fundamental) — TEXT — **was 8** (moved here Dec 3, 2026, right after the sRGB texture episode)
+9. **What is a LUT?** — SCRIPT DRAFT Dec 3, 2026 (doc-review/ep9-lut-script-draft-2026-12-03.md) — not yet produced; no manuscript coverage exists (a book-section draft for the SDR tab rides with the script draft)
+   Lookup tables for colour: precompute a transform once, then each pixel is a table read · 1D LUTs per channel (transfer functions) · 3D LUTs as a lattice over RGB, with interpolation · the math-vs-table trade-offs · LUTs as creative artifacts (grades, film emulation, show LUTs, game looks) · the limits (frozen snapshot, lattice precision)
+10. **What is ITU Recommendations BT Standards?** (Color Fundamental) — TEXT — **was 8** (moved to 9 on Dec 3, 2026, right after the sRGB texture episode; shifted to 10 by the LUT insertion later the same day)
     Rec.601 · Rec.709 · Rec.2020 · Rec.2100 · BT.1886/Gamma · H.273/CICP
-10. **What is Y'CbCr / YUV?** (Y'CbCr tab) — TEXT, mixed quality — **was 14**
+11. **What is Y'CbCr / YUV?** (Y'CbCr tab) — TEXT, mixed quality — **was 14**
    Y'CbCr family + luma vs luminance · Conversion sRGB→Y'CbCr (author note only, no body) · Range Full vs TV (author note only, no body) · Chroma subsampling · Plane layout and bit depth
-11. **What is a YCbCr texture?** — PRODUCED Dec 3, 2026 (folder ep11-ycbcr-texture)
-   Sampler YCbCr conversion in graphics APIs: VK_KHR_sampler_ycbcr_conversion (the conversion object, multi-planar formats) and the Metal/Direct3D counterparts · builds on Ep 10's theory (subsampling, plane layout, range)
-12. **What is DCI-P3?** (DCI-P3 tab) — TEXT, EXTREMELY thin (two sentences) — **was 15**
+12. **What is a YCbCr texture?** — PRODUCED Dec 3, 2026 (folder ep12-ycbcr-texture)
+   Sampler YCbCr conversion in graphics APIs: VK_KHR_sampler_ycbcr_conversion (the conversion object, multi-planar formats) and the Metal/Direct3D counterparts · builds on Ep 11's theory (subsampling, plane layout, range)
+13. **What is DCI-P3?** (DCI-P3 tab) — TEXT, EXTREMELY thin (two sentences) — **was 15**
    DCI-P3 (2005, Digital Cinema Initiatives, DCDM) · Display P3 (Apple variant)
-13. **What is HDR? (Hight Dynamic Range)** [sic] (HDR tab) — TEXT — **was 16**
+14. **What is HDR? (Hight Dynamic Range)** [sic] (HDR tab) — TEXT — **was 16**
     Wide Color Gamut · ACES · Transfer: PQ/HLG · HDR (Rec.2100) · HDR10 · HDR10+ · Dolby Vision · Hybrid Log (HLG format) · Metadata (static/dynamic, dual-layer)
-14. **What is VK_EXT_swapchain_colorspace?** — SCRIPT DRAFT Dec 3, 2026 (doc-review/ep14-swapchain-colorspace-script-draft-2026-12-03.md) — not yet produced
+15. **What is VK_EXT_swapchain_colorspace?** — SCRIPT DRAFT Dec 3, 2026 (doc-review/ep15-swapchain-colorspace-script-draft-2026-12-03.md) — not yet produced
     The swapchain colour space as signalling, not conversion: VkColorSpaceKHR paired with the surface format · the menu of meanings · the HDR signals (PQ, HLG) · negotiating with the surface
-15. **What is PQ?** — SCRIPT DRAFT Dec 3, 2026 (doc-review/ep15-pq-script-draft-2026-12-03.md) — not yet produced
+16. **What is PQ?** — SCRIPT DRAFT Dec 3, 2026 (doc-review/ep16-pq-script-draft-2026-12-03.md) — not yet produced
     ST 2084 taken apart: the absolute, display-referred curve · the Barten-model shape · mastering peaks · the encode is hand-coded (no hardware conversion)
-16. **What is HLOG?** — SCRIPT DRAFT Dec 3, 2026 (doc-review/ep16-hlog-script-draft-2026-12-03.md) — not yet produced
+17. **What is HLOG?** — SCRIPT DRAFT Dec 3, 2026 (doc-review/ep17-hlog-script-draft-2026-12-03.md) — not yet produced
     Hybrid Log-Gamma: gamma in the shadows, log in the highlights · scene-referred and relative · no metadata · broadcast's one-signal answer
-17. **What is Dolby Vision?** — SCRIPT DRAFT Dec 3, 2026 (doc-review/ep17-dolby-vision-script-draft-2026-12-03.md) — not yet produced
+18. **What is Dolby Vision?** — SCRIPT DRAFT Dec 3, 2026 (doc-review/ep18-dolby-vision-script-draft-2026-12-03.md) — not yet produced
     PQ base + dynamic per-scene metadata and colourist trims · HDR10+ as the open rival · the licensed, certified ecosystem
-18. **What is RGBM?** — SCRIPT DRAFT Dec 3, 2026 (doc-review/ep-rgbm-script-draft-2026-12-03.md) — not yet produced
+19. **What is RGBM?** — SCRIPT DRAFT Dec 3, 2026 (doc-review/ep-rgbm-script-draft-2026-12-03.md) — not yet produced
     HDR in an eight-bit texture: divide by a shared multiplier, park it in alpha · filtering the encoded values · lightmaps, probes, mobile HDR
-19. **What is BC6H?** — SCRIPT DRAFT Dec 3, 2026 (doc-review/ep-bc6h-script-draft-2026-12-03.md) — not yet produced
+20. **What is BC6H?** — SCRIPT DRAFT Dec 3, 2026 (doc-review/ep-bc6h-script-draft-2026-12-03.md) — not yet produced
     The block-compression format built for HDR: linear half-float-range values in 4×4 blocks · environment maps and HDR lightmaps · no alpha (that is BC7)
-20. **What is Light and Perception?** (Color Fundamental) — TEXT — **was 7**
+21. **What is Light and Perception?** (Color Fundamental) — TEXT — **was 7**
     The Human Visual System · Light · Color Temperature · Contrast
-21. **What is Optic and Lenses?** (Camera tab) — TEXT — **was 9**
+22. **What is Optic and Lenses?** (Camera tab) — TEXT — **was 9**
     Luminance · Candela · Exposure · F-Number · Exposure Range (link only) · White Balance
-22. **Display Fundamentals** (Displays tab) — TEXT — **was 10**
+23. **Display Fundamentals** (Displays tab) — TEXT — **was 10**
     Contrast Ratio · TV/CRT tube · Projectors (chip + light source) · Screens (IPS/VA bare)
-23. **Projectors Technology** (Displays tab) — TEXT — **was 11**
+24. **Projectors Technology** (Displays tab) — TEXT — **was 11**
     By imaging chip: DLP · 3LCD/LCD · LCoS — By light source: UHP lamp · LED · Laser-phosphor · RGB laser · RGBW / white-vs-colour brightness note
-24. **Screens Technology** (Displays tab) — TEXT — **was 12**
+25. **Screens Technology** (Displays tab) — TEXT — **was 12**
     LCD/LED-LCD · Mini-LED · QLED · OLED · MicroLED · Plasma (historic) · IPS/VA (bare headings, no text)
-25. **How does paint work?** (Paint tab) — TEXT, source-quality problem
-26. **H.273 / CICP** (Color Fundamental) — PLANNED (added Dec 3, 2026): the former Episode 9 beat 6, moved out of Ep9 to shorten it; working slug ep26-h273-cicp; source material held in episodes/ep9-bt-standards/held-beat6-h273.md; title to follow the "What is ...?" convention; not yet produced, no folder yet
-    No paint-specific research in the tab; the paint-relevant material is the subtractive cluster: Subtractive Color (dyes/pigments/painting, Kubelka–Munk) · CMYK · Cyan · Magenta · Yellow · Black. The rest of the tab duplicates the general survey from Episodes 1–24.
+26. **How does paint work?** (Paint tab) — TEXT, source-quality problem
+27. **H.273 / CICP** (Color Fundamental) — PLANNED (added Dec 3, 2026): the former Episode 9 beat 6, moved out of Ep9 to shorten it; working slug ep27-h273-cicp; source material held in episodes/ep10-bt-standards/held-beat6-h273.md; title to follow the "What is ...?" convention; not yet produced, no folder yet
+    No paint-specific research in the tab; the paint-relevant material is the subtractive cluster: Subtractive Color (dyes/pigments/painting, Kubelka–Munk) · CMYK · Cyan · Magenta · Yellow · Black. The rest of the tab duplicates the general survey from Episodes 1–26.
 
 Open structural notes (author's call, not yet raised as tasks):
 - Transfer Function sits in both Ep 5 (subheading) and Ep 6 (title) — overlap.
 - Episodes 2–4 share the "What is a Color Model?" title stem — a 3-part arc.
 - More Color Fundamental tab (Colorfulness/Chroma/Lightness/Brightness…) has no Episode tag yet.
-- Episodes 23 and 24 (was 11 and 12) split out material that Episode 22's section (was 10) also covers (Projectors, Screens) — Ep 22 stays as mapped (fundamentals + overview); 23/24 go deep.
-- Ep 12's tab (was 15) is two sentences; Ep 25's tab has no paint-specific research. Both will be built short, at the length the material supports, with source-quality notes in their manifests (owner's instruction, Nov 25, 2026: paraphrase, don't pad, don't invent).
-- Ep 13's title typo "Hight" corrected to "High" on the title card, same treatment as Ep 2's "CMKY".
+- Episodes 24 and 25 (was 11 and 12) split out material that Episode 23's section (was 10) also covers (Projectors, Screens) — Ep 23 stays as mapped (fundamentals + overview); 24/25 go deep.
+- Ep 13's tab (was 15) is two sentences; Ep 26's tab has no paint-specific research. Both will be built short, at the length the material supports, with source-quality notes in their manifests (owner's instruction, Nov 25, 2026: paraphrase, don't pad, don't invent).
+- Ep 14's title typo "Hight" corrected to "High" on the title card, same treatment as Ep 2's "CMKY".
