@@ -27,185 +27,213 @@ Una vez separados, el color puede almacenarse más barato,
 y la imagen sigue viéndose bien.
 
 8
-00:00:29,700 --> 00:00:34,916
+00:00:29,700 --> 00:00:34,997
 Ese canal de brillo se llama luma, y el símbolo prima importa.
 
 9
-00:00:34,916 --> 00:00:37,089
+00:00:34,997 --> 00:00:37,204
 Y prima no es Y.
 
 10
-00:00:37,089 --> 00:00:42,304
+00:00:37,204 --> 00:00:42,501
 La Y simple es la luminancia, una medida lineal de la luz.
 
 11
-00:00:42,304 --> 00:00:45,781
+00:00:42,501 --> 00:00:46,033
 Y prima es un brillo codificado en gamma,
 
 12
-00:00:45,781 --> 00:00:49,693
+00:00:46,033 --> 00:00:50,006
 calculado a partir de un RGB corregido en gamma.
 
 13
-00:00:49,693 --> 00:00:55,778
+00:00:50,006 --> 00:00:56,185
 En BT.601, es una suma ponderada: cero punto dos nueve nueve por el rojo,
 
 14
-00:00:55,778 --> 00:00:59,689
+00:00:56,185 --> 00:01:00,158
 más cero punto cinco ocho siete por el verde,
 
 15
-00:00:59,689 --> 00:01:03,601
+00:01:00,158 --> 00:01:04,131
 más cero punto uno uno cuatro por el azul.
 
 16
-00:01:03,601 --> 00:01:10,990
+00:01:04,131 --> 00:01:11,635
 Cb es la señal de diferencia de azul, y Cr es la señal de diferencia de rojo.
 
 17
-00:01:10,990 --> 00:01:13,163
+00:01:11,635 --> 00:01:13,842
 El verde nunca se almacena.
 
 18
-00:01:13,163 --> 00:01:14,467
+00:01:13,842 --> 00:01:15,167
 Vuelve por resta.
 
 19
-00:01:14,467 --> 00:01:17,793
+00:01:15,167 --> 00:01:18,493
 Así que la conversión es solo una matriz.
 
 20
-00:01:17,793 --> 00:01:24,861
+00:01:18,493 --> 00:01:25,561
 Multiplica el píxel RGB por una matriz de tres por tres, y salen Y′, Cb y Cr.
 
 21
-00:01:24,861 --> 00:01:30,266
+00:01:25,561 --> 00:01:30,966
 La primera fila son esos pesos de luma: cero punto dos nueve nueve,
 
 22
-00:01:30,266 --> 00:01:34,423
+00:01:30,966 --> 00:01:35,123
 cero punto cinco ocho siete, cero punto uno uno cuatro.
 
 23
-00:01:34,423 --> 00:01:39,412
+00:01:35,123 --> 00:01:40,112
 Las demás filas mezclan los canales en las dos señales de diferencia.
 
 24
-00:01:39,412 --> 00:01:42,738
+00:01:40,112 --> 00:01:43,438
 El camino de vuelta usa la matriz inversa.
 
 25
-00:01:42,738 --> 00:01:47,728
+00:01:43,438 --> 00:01:48,428
 Pero los coeficientes vienen de los primarios del estándar, seis cero uno,
 
 26
-00:01:47,728 --> 00:01:50,638
+00:01:48,428 --> 00:01:51,338
 siete cero nueve o dos mil veinte.
 
 27
-00:01:50,638 --> 00:01:54,380
+00:01:51,338 --> 00:01:55,080
 Decodifica con el equivocado, y cada color se desplaza.
 
 28
-00:01:54,380 --> 00:01:55,470
+00:01:55,080 --> 00:01:56,184
 Siguiente, el rango.
 
 29
-00:01:55,470 --> 00:01:58,376
+00:01:56,184 --> 00:01:59,130
 En rango limitado, también llamado rango de TV,
 
 30
-00:01:58,376 --> 00:02:03,826
+00:01:59,130 --> 00:02:04,652
 la luma de ocho bits usa solo los valores de código dieciséis a doscientos treinta
 
 31
-00:02:03,826 --> 00:02:07,096
+00:02:04,652 --> 00:02:07,966
 y cinco, y la croma dieciséis a doscientos cuarenta.
 
 32
-00:02:07,096 --> 00:02:11,455
+00:02:07,966 --> 00:02:12,384
 Los valores por debajo y por encima son margen superior e inferior,
 
 33
-00:02:11,455 --> 00:02:16,542
+00:02:12,384 --> 00:02:17,538
 una convención de la era de la difusión que dejaba espacio para el sobreimpulso.
 
 34
-00:02:16,542 --> 00:02:21,265
+00:02:17,538 --> 00:02:22,324
 El rango completo lo usa todo, de cero a doscientos cincuenta y cinco.
 
 35
-00:02:21,265 --> 00:02:26,714
+00:02:22,324 --> 00:02:27,847
 Si un reproductor lee limitado como completo, o al revés, la imagen se ve lavada,
 
 36
-00:02:26,714 --> 00:02:29,258
+00:02:27,847 --> 00:02:30,424
 o sus sombras se aplastan al negro.
 
 37
-00:02:29,258 --> 00:02:32,753
+00:02:30,424 --> 00:02:33,777
 Aquí ocurre el ahorro real: el submuestreo de croma.
 
 38
-00:02:32,753 --> 00:02:38,191
+00:02:33,777 --> 00:02:38,994
 Tus ojos resuelven el detalle de brillo mucho mejor que el detalle de color,
 
 39
-00:02:38,191 --> 00:02:43,240
+00:02:38,994 --> 00:02:43,838
 así que el color puede muestrearse a una resolución menor que la luma.
 
 40
-00:02:43,240 --> 00:02:47,512
+00:02:43,838 --> 00:02:47,937
 La notación cuenta muestras en un bloque de cuatro por dos.
 
 41
-00:02:47,512 --> 00:02:51,007
+00:02:47,937 --> 00:02:51,291
 El 4:4:4 mantiene el color completo en cada píxel.
 
 42
-00:02:51,007 --> 00:02:55,280
+00:02:51,291 --> 00:02:55,390
 El 4:2:2 mantiene la mitad de la resolución horizontal de color.
 
 43
-00:02:55,280 --> 00:02:59,940
+00:02:55,390 --> 00:02:59,862
 El 4:2:0 mantiene solo una cuarta parte de las muestras de color.
 
 44
-00:02:59,940 --> 00:03:03,824
-Los bordes se mantienen nítidos, porque la luma nunca baja.
+00:02:59,862 --> 00:03:03,961
+Pero la proporción no dice dónde se sitúa la muestra conservada.
 
 45
-00:03:03,824 --> 00:03:06,246
-Por último, cómo se almacena.
+00:03:03,961 --> 00:03:09,178
+En vídeo, se sitúa en el borde izquierdo de su bloque, a media altura.
 
 46
-00:03:06,246 --> 00:03:12,541
-En los formatos packed, todos los componentes están juntos en una sola matriz,
+00:03:09,178 --> 00:03:13,277
+En una imagen fija JPEG, se sitúa justo en el centro.
 
 47
-00:03:12,541 --> 00:03:13,994
-píxel tras píxel.
+00:03:13,277 --> 00:03:14,767
+Media muestra de diferencia.
 
 48
-00:03:13,994 --> 00:03:18,837
-En los formatos planar, cada componente tiene su propia matriz:
+00:03:14,767 --> 00:03:17,376
+Reconstruye la imagen con la posición equivocada,
 
 49
-00:03:18,837 --> 00:03:22,711
-toda la luma primero, luego toda la croma.
+00:03:17,376 --> 00:03:21,847
+y el color se desplaza de los bordes a los que pertenece.
 
 50
-00:03:22,711 --> 00:03:28,523
-El YUV420 planar es la disposición de vídeo más común de todas.
+00:03:21,847 --> 00:03:23,710
+Eso es el fringing cromático.
 
 51
-00:03:28,523 --> 00:03:32,397
-Estrictamente, YUV significa la antigua codificación analógica PAL.
+00:03:23,710 --> 00:03:27,437
+Los bordes se mantienen nítidos, porque la luma nunca baja.
 
 52
-00:03:32,397 --> 00:03:37,240
-Al Y′CbCr digital se le llama YUV de todos modos,
+00:03:27,437 --> 00:03:29,858
+Por último, cómo se almacena.
 
 53
-00:03:37,240 --> 00:03:41,598
+00:03:29,858 --> 00:03:36,154
+En los formatos packed, todos los componentes están juntos en una sola matriz,
+
+54
+00:03:36,154 --> 00:03:37,607
+píxel tras píxel.
+
+55
+00:03:37,607 --> 00:03:42,449
+En los formatos planar, cada componente tiene su propia matriz:
+
+56
+00:03:42,449 --> 00:03:46,324
+toda la luma primero, luego toda la croma.
+
+57
+00:03:46,324 --> 00:03:52,135
+El YUV420 planar es la disposición de vídeo más común de todas.
+
+58
+00:03:52,135 --> 00:03:56,009
+Estrictamente, YUV significa la antigua codificación analógica PAL.
+
+59
+00:03:56,009 --> 00:04:00,852
+Al Y′CbCr digital se le llama YUV de todos modos,
+
+60
+00:04:00,852 --> 00:04:05,211
 y los códigos FourCC existen para matar esa ambigüedad.

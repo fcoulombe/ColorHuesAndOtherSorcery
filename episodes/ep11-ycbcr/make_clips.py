@@ -886,11 +886,21 @@ def b4(dr, im, t, W, H):
 # (brightness flattened) and a magnified patch carrying the sample
 # grid. The viewer watches colour detail being thrown away while
 # brightness detail survives. Timed to the ASR onsets (segment
-# time): 17.52 "4:4:4" · 21.89 "4:2:2" · 26.52 "4:2:0" · 30.35 "The
+# time): 17.76 "4:4:4" · 21.26 "4:2:2" · 25.37 "4:2:0" · 52.52 "The
 # edges stay sharp"; the 8.2 s notation phase is a word-share
 # estimate. The J:a:b labels and the sample counts stay, subordinate
 # to the demonstration. Portrait keeps every view inside the clear
 # band (main 214..538, side views end 826).
+#
+# Chroma-offset passage (owner-approved addition, Dec 4, 2026): the
+# ratio never said WHERE the kept sample sits, so after 4:2:0 lands
+# the side panel becomes a siting schematic — one 2x2 block, the
+# kept sample over the left column halfway down for video (34.17),
+# dead centre for a JPEG still (38.89), the two half a sample apart
+# (42.35) — then the main view rebuilds with the wrong position
+# (44.39): the stored chroma slides half a sample sideways and the
+# colour fringes off its edges until the closer restores the
+# correct reconstruction (52.52). Onsets in _B5_T below.
 
 def _b5_chart():
     """The 384x216 test chart: gradient sky + sun, saturated blocks
@@ -964,34 +974,157 @@ def _b5_sampled(mode, r, c):
     return mode == 0 or (c % 2 == 0 and (mode == 1 or r % 2 == 0))
 
 
+# Beat-5 phase onsets (fitted/segment seconds, faster-whisper small
+# on the Dec 4, 2026 take): 17.76 "Four four four" - 21.26 "Four two
+# two" - 25.37 "Four two zero" - 29.20 "But the ratio does not say"
+# - 34.17 "In video, it sits" - 38.89 "In a jay-peg still" - 42.35
+# "Half a sample apart" - 44.39 "Rebuild the picture" - 50.33 "That
+# is color fringing" - 52.52 "The edges stay sharp".
+_B5_T = dict(m422=21.26, m420=25.37, off=29.20, video=34.17,
+             jpeg=38.89, half=42.35, fringe=44.39, name=50.33,
+             close=52.52)
+
+
+def _b5_shift(plane, delta):
+    """One stored chroma plane read back as if its samples sat
+    `delta` luma samples to the right of where they do - linear
+    interpolation between neighbouring samples."""
+    if delta <= 0:
+        return plane
+    out = (1.0 - delta) * plane + delta * np.roll(plane, 1, axis=1)
+    out[:, 0] = plane[:, 0]
+    return out
+
+
+_B5_FRINGE_IMG = Image.fromarray(
+    (_b5_recon(_b5_shift(_B5_CB[2], 0.5), _b5_shift(_B5_CR[2], 0.5))
+     * 255).astype(np.uint8))
+
+
+def _b5_marker(dr, cx, cy, r, a):
+    """One kept chroma sample: a disc split Cb blue / Cr red (the
+    episode's flat chip colours), white outline, faded by a."""
+    if a <= 0.01:
+        return
+    dr.pieslice([cx - r, cy - r, cx + r, cy + r], 90, 270,
+                fill=_mix(BLU, BG, 1 - a))
+    dr.pieslice([cx - r, cy - r, cx + r, cy + r], 270, 450,
+                fill=_mix(RED, BG, 1 - a))
+    dr.ellipse([cx - r, cy - r, cx + r, cy + r],
+               outline=_mix(WHITE, BG, 1 - a), width=2)
+
+
+def _b5_siting(dr, t, xy, sz, W, port, a):
+    """The chroma-offset schematic, drawn in the side panel: one
+    2x2 luma block (a white dot at each pixel centre) and the kept
+    chroma sample placed two ways - video siting (over the left
+    column, halfway down) as its sentence lands, JPEG siting (dead
+    centre) as its sentence lands, the first marker dimming as the
+    second arrives - with the half-sample gap between them
+    dimensioned under the markers. White text only."""
+    T = _B5_T
+    gx, gy = xy
+    pw, ph = sz
+    if port:
+        S = 116
+        fs_n, fs_d = F(FB, 15), F(FR, 13)
+        r = 9
+    else:
+        S = 148
+        fs_n, fs_d = F(FB, 18), F(FR, 15)
+        r = 12
+    bx, by = gx + (8 if port else 14), gy + (ph - S) // 2
+    lx = bx + S + (12 if port else 16)
+    cell = (52, 52, 60)
+    dr.rectangle([bx, by, bx + S, by + S], fill=_mix(cell, BG, 1 - a),
+                 outline=_mix(LINE, BG, 1 - a), width=1)
+    dr.line([bx + S / 2, by, bx + S / 2, by + S],
+            fill=_mix(LINE, BG, 1 - a))
+    dr.line([bx, by + S / 2, bx + S, by + S / 2],
+            fill=_mix(LINE, BG, 1 - a))
+    rd = max(3.0, S * 0.035)
+    for cxr in (0.25, 0.75):
+        for cyr in (0.25, 0.75):
+            cx, cy = bx + S * cxr, by + S * cyr
+            dr.ellipse([cx - rd, cy - rd, cx + rd, cy + rd],
+                       fill=_mix(WHITE, BG, 1 - a))
+    vx, vy = bx + S * 0.25, by + S * 0.5
+    jx = bx + S * 0.5
+    a_vid = _hl(t, T["video"], fade=0.4) * \
+        (1 - 0.55 * _hl(t, T["jpeg"], fade=0.4))
+    a_jpg = _hl(t, T["jpeg"], fade=0.4)
+    a_dim = _hl(t, T["half"], fade=0.4)
+    _b5_marker(dr, vx, vy, r, a * a_vid)
+    _b5_marker(dr, jx, vy, r, a * a_jpg)
+    if a_dim > 0.01:
+        ly = vy + r + 7
+        dc = _mix(WHITE, BG, 1 - a * a_dim)
+        dr.line([vx, vy + r + 2, vx, ly], fill=dc)
+        dr.line([jx, vy + r + 2, jx, ly], fill=dc)
+        dr.line([vx, ly, jx, ly], fill=dc, width=2)
+        for x0, sgn in ((vx, 1), (jx, -1)):
+            dr.line([x0, ly, x0 + sgn * 6, ly - 3], fill=dc, width=2)
+            dr.line([x0, ly, x0 + sgn * 6, ly + 3], fill=dc, width=2)
+    if port:
+        rows = [(12, "video", fs_n, a_vid), (31, "left edge,", fs_d, a_vid),
+                (48, "halfway down", fs_d, a_vid),
+                (72, "JPEG", fs_n, a_jpg), (91, "dead centre", fs_d, a_jpg),
+                (114, "½ sample apart", F(FB, 13), a_dim)]
+    else:
+        rows = [(34, "video", fs_n, a_vid),
+                (60, "left edge, halfway down", fs_d, a_vid),
+                (98, "JPEG", fs_n, a_jpg),
+                (124, "dead centre", fs_d, a_jpg),
+                (156, "½ sample apart", F(FB, 16), a_dim)]
+    for dy, txt, fnt, al in rows:
+        if al > 0.01:
+            dr.text((lx, gy + dy), txt, font=fnt,
+                    fill=_mix(FG, BG, 1 - a * al))
+
+
 def b5(dr, im, t, W, H):
     port = H > W
-    if t < 21.89:
+    T = _B5_T
+    if t < T["m422"]:
         ma, mb, u = 0, 0, 0.0
-    elif t < 22.79:
-        ma, mb, u = 0, 1, ease((t - 21.89) / 0.9)
-    elif t < 26.52:
+    elif t < T["m422"] + 0.9:
+        ma, mb, u = 0, 1, ease((t - T["m422"]) / 0.9)
+    elif t < T["m420"]:
         ma, mb, u = 1, 1, 0.0
-    elif t < 27.42:
-        ma, mb, u = 1, 2, ease((t - 26.52) / 0.9)
+    elif t < T["m420"] + 0.9:
+        ma, mb, u = 1, 2, ease((t - T["m420"]) / 0.9)
     else:
         ma, mb, u = 2, 2, 0.0
     cur = mb if u >= 0.5 else ma
     # ---- the reconstruction itself
-    if u > 0:
-        cb = _B5_CB[ma] * (1 - u) + _B5_CB[mb] * u
-        cr = _B5_CR[ma] * (1 - u) + _B5_CR[mb] * u
-        main = Image.fromarray((_b5_recon(cb, cr) * 255)
-                               .astype(np.uint8))
-    elif t >= 30.35:
-        # the closer: the luma edge map pulses over the 4:2:0
-        # reconstruction — the edges stayed sharp because they were
-        # never in the chroma to begin with
+    if t >= T["close"]:
+        # the closer: the luma edge map pulses over the CORRECT
+        # 4:2:0 reconstruction - the edges stayed sharp because they
+        # were never in the chroma to begin with
         arr = _b5_recon(_B5_CB[2], _B5_CR[2]).copy()
-        pulse = 0.55 + 0.45 * math.sin((t - 30.35) * 2 * math.pi / 2.4)
+        pulse = 0.55 + 0.45 * math.sin((t - T["close"]) * 2 * math.pi / 2.4)
         arr[_B5_EDGE] = arr[_B5_EDGE] + \
             (1 - arr[_B5_EDGE]) * 0.8 * pulse
         main = Image.fromarray((np.clip(arr, 0, 1) * 255)
+                               .astype(np.uint8))
+    elif t >= T["fringe"]:
+        # the wrong-position rebuild: the stored 4:2:0 chroma slides
+        # half a luma sample sideways over 0.9 s, then holds - the
+        # colour sits off the edges it belongs to (fringing)
+        du = ease((t - T["fringe"]) / 0.9)
+        if du >= 1.0:
+            main = _B5_FRINGE_IMG
+        elif du <= 0.0:
+            main = _B5_REC_IMG[2]
+        else:
+            main = Image.fromarray(
+                (_b5_recon(_b5_shift(_B5_CB[2], 0.5 * du),
+                           _b5_shift(_B5_CR[2], 0.5 * du)) * 255)
+                .astype(np.uint8))
+    elif u > 0:
+        cb = _B5_CB[ma] * (1 - u) + _B5_CB[mb] * u
+        cr = _B5_CR[ma] * (1 - u) + _B5_CR[mb] * u
+        main = Image.fromarray((_b5_recon(cb, cr) * 255)
                                .astype(np.uint8))
     else:
         main = _B5_REC_IMG[cur]
@@ -1029,56 +1162,73 @@ def b5(dr, im, t, W, H):
         dr.rectangle([chr_xy, (chr_xy[0] + chr_sz[0],
                                chr_xy[1] + chr_sz[1])],
                      outline=_mix(LINE, BG, 1 - a_chr))
-    # ---- the magnified patch with the sample grid (in at ~5.5 s)
+    # ---- the side panel (in at ~5.5 s): the magnified sample
+    # patch, then the siting schematic for the offset passage, then
+    # the patch again for the wrong-position rebuild
     a_grd = _hl(t, 5.5, fade=0.6)
     if a_grd > 0:
-        dr.text(lab_grd, "One patch, magnified — the samples",
-                font=fs_lab, fill=_mix(MUT, BG, 1 - a_grd))
-        zoom = main.crop((224, 156, 240, 164)).resize(grd_sz,
-                                                       Image.NEAREST)
-        im.paste(Image.blend(Image.new("RGB", grd_sz, BG), zoom,
-                             a_grd), grd_xy)
-        dr.rectangle([grd_xy, (grd_xy[0] + grd_sz[0],
-                               grd_xy[1] + grd_sz[1])],
-                     outline=_mix(LINE, BG, 1 - a_grd))
-        cw_, ch_ = grd_sz[0] / 16, grd_sz[1] / 8
-        r_max = cw_ * 0.17
-        for r in range(8):
-            for c in range(16):
-                cx = grd_xy[0] + (c + 0.5) * cw_
-                cy = grd_xy[1] + (r + 0.5) * ch_
-                lx, ly = cx - cw_ * 0.20, cy - ch_ * 0.20
-                lr = cw_ * 0.10
-                dr.ellipse([lx - lr, ly - lr, lx + lr, ly + lr],
-                           fill=_mix((245, 245, 245), BG, 1 - a_grd))
-                in_a, in_b = _b5_sampled(ma, r, c), _b5_sampled(mb, r, c)
-                rad = r_max if (in_a and in_b) else \
-                    r_max * u if in_b else r_max * (1 - u) if in_a else 0
-                if rad > 0.6:
-                    ox_, oy_ = cx + cw_ * 0.16, cy + ch_ * 0.16
-                    dr.ellipse([ox_ - rad, oy_ - rad, ox_ + rad,
-                                oy_ + rad],
-                               fill=_mix(ACC, BG, 1 - a_grd),
-                               outline=(0, 0, 0), width=1)
-        # the notation phase: the 4x2 block the J:a:b counts
-        a_blk = _hl(t, 8.2, 17.52, fade=0.5)
-        if a_blk > 0:
-            pulse = 0.65 + 0.35 * math.sin(t * 2 * math.pi / 1.6)
-            bc = _mix(ACC, BG, 1 - a_blk * pulse)
-            dr.rectangle([grd_xy[0], grd_xy[1], grd_xy[0] + 4 * cw_,
-                          grd_xy[1] + 2 * ch_], outline=bc, width=3)
-            dr.text(block_cap_xy, "the 4 × 2 block the notation counts",
-                    font=F(FR, W * (0.018 if port else 0.012)),
-                    fill=_mix(MUT, BG, 1 - a_blk))
+        if T["off"] <= t < T["fringe"]:
+            dr.text(lab_grd, "Where the kept sample sits",
+                    font=fs_lab, fill=_mix(MUT, BG, 1 - a_grd))
+            dr.rectangle([grd_xy, (grd_xy[0] + grd_sz[0],
+                                   grd_xy[1] + grd_sz[1])],
+                         outline=_mix(LINE, BG, 1 - a_grd))
+            _b5_siting(dr, t, grd_xy, grd_sz, W, port, a_grd)
+        else:
+            dr.text(lab_grd, "One patch, magnified — the samples",
+                    font=fs_lab, fill=_mix(MUT, BG, 1 - a_grd))
+            zoom = main.crop((224, 156, 240, 164)).resize(grd_sz,
+                                                           Image.NEAREST)
+            im.paste(Image.blend(Image.new("RGB", grd_sz, BG), zoom,
+                                 a_grd), grd_xy)
+            dr.rectangle([grd_xy, (grd_xy[0] + grd_sz[0],
+                                   grd_xy[1] + grd_sz[1])],
+                         outline=_mix(LINE, BG, 1 - a_grd))
+            cw_, ch_ = grd_sz[0] / 16, grd_sz[1] / 8
+            r_max = cw_ * 0.17
+            for r in range(8):
+                for c in range(16):
+                    cx = grd_xy[0] + (c + 0.5) * cw_
+                    cy = grd_xy[1] + (r + 0.5) * ch_
+                    lx, ly = cx - cw_ * 0.20, cy - ch_ * 0.20
+                    lr = cw_ * 0.10
+                    dr.ellipse([lx - lr, ly - lr, lx + lr, ly + lr],
+                               fill=_mix((245, 245, 245), BG, 1 - a_grd))
+                    in_a, in_b = _b5_sampled(ma, r, c), _b5_sampled(mb, r, c)
+                    rad = r_max if (in_a and in_b) else \
+                        r_max * u if in_b else r_max * (1 - u) if in_a else 0
+                    if rad > 0.6:
+                        ox_, oy_ = cx + cw_ * 0.16, cy + ch_ * 0.16
+                        dr.ellipse([ox_ - rad, oy_ - rad, ox_ + rad,
+                                    oy_ + rad],
+                                   fill=_mix(ACC, BG, 1 - a_grd),
+                                   outline=(0, 0, 0), width=1)
+            # the notation phase: the 4x2 block the J:a:b counts
+            if t < T["off"]:
+                a_blk = _hl(t, 8.2, 17.76, fade=0.5)
+                if a_blk > 0:
+                    pulse = 0.65 + 0.35 * math.sin(t * 2 * math.pi / 1.6)
+                    bc = _mix(ACC, BG, 1 - a_blk * pulse)
+                    dr.rectangle([grd_xy[0], grd_xy[1], grd_xy[0] + 4 * cw_,
+                                  grd_xy[1] + 2 * ch_], outline=bc, width=3)
+                    dr.text(block_cap_xy, "the 4 × 2 block the notation counts",
+                            font=F(FR, W * (0.018 if port else 0.012)),
+                            fill=_mix(MUT, BG, 1 - a_blk))
     # ---- the mode line: J:a:b + what it means + the sample count
     lab, desc, cnt = _B5_MODES[cur]
-    if t >= 30.35:
-        desc = "the edges stay sharp — they live in the luma"
+    if t >= T["close"]:
+        dtxt = "the edges stay sharp — they live in the luma"
+        dcol = MUT
+    elif t >= T["name"]:
+        dtxt = "colour fringing — colour off the edges it belongs to"
+        dcol = FG
+    else:
+        dtxt = "%s · %d chroma samples per 32 pixels" % (desc, cnt)
+        dcol = MUT
     dr.text(mode_xy, lab, font=F(FB, W * (0.050 if port else 0.034)),
             fill=ACC_TXT)
-    dr.text(desc_xy, "%s · %d chroma samples per 32 pixels"
-            % (desc, cnt) if t < 30.35 else desc,
-            font=F(FR, W * (0.020 if port else 0.015)), fill=MUT)
+    dr.text(desc_xy, dtxt,
+            font=F(FR, W * (0.020 if port else 0.015)), fill=dcol)
     # ---- the thesis line, present from the setup on
     a_eye = _hl(t, 1.2, fade=0.6)
     if a_eye > 0:
