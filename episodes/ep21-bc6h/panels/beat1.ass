@@ -1,0 +1,49 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 858 l 677 858 b 685 858 691 864 691 872 l 691 961 b 691 969 685 975 677 975 l 43 975 b 35 975 29 969 29 961 l 29 872 b 29 864 35 858 43 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:03.24,Cap,,0,0,0,,When HDR data deserves better\Nthan a trick,
+Dialogue: 0,0:00:03.24,0:00:06.07,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 101 910 l 619 910 b 626 910 633 916 633 924 l 633 961 b 633 969 626 975 619 975 l 101 975 b 94 975 87 969 87 961 l 87 924 b 87 916 94 910 101 910{\p0}
+Dialogue: 1,0:00:03.24,0:00:06.07,Cap,,0,0,0,,it gets a format of its own.
+Dialogue: 0,0:00:06.07,0:00:09.90,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 689 858 695 864 695 872 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 872 b 25 864 31 858 39 858{\p0}
+Dialogue: 1,0:00:06.07,0:00:09.90,Cap,,0,0,0,,BC6H is block compression built\Nfor HDR,
+Dialogue: 0,0:00:09.90,0:00:14.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 63 858 l 657 858 b 665 858 671 864 671 872 l 671 961 b 671 969 665 975 657 975 l 63 975 b 55 975 49 969 49 961 l 49 872 b 49 864 55 858 63 858{\p0}
+Dialogue: 1,0:00:09.90,0:00:14.26,Cap,,0,0,0,,from the same BPTC family as\NBC7.
+Dialogue: 0,0:00:14.26,0:00:19.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 50 858 l 670 858 b 678 858 684 864 684 872 l 684 961 b 684 969 678 975 670 975 l 50 975 b 42 975 36 969 36 961 l 36 872 b 36 864 42 858 50 858{\p0}
+Dialogue: 1,0:00:14.26,0:00:19.11,Cap,,0,0,0,,Like every block format, it does\Nnot store pixels one by one.
+Dialogue: 0,0:00:19.11,0:00:21.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 141 858 l 579 858 b 586 858 593 864 593 872 l 593 961 b 593 969 586 975 579 975 l 141 975 b 134 975 127 969 127 961 l 127 872 b 127 864 134 858 141 858{\p0}
+Dialogue: 1,0:00:19.11,0:00:21.98,Cap,,0,0,0,,It stores the texture in\Nfour-by-four blocks,
+Dialogue: 0,0:00:21.98,0:00:26.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 45 858 l 675 858 b 683 858 689 864 689 872 l 689 961 b 689 969 683 975 675 975 l 45 975 b 37 975 31 969 31 961 l 31 872 b 31 864 37 858 45 858{\p0}
+Dialogue: 1,0:00:21.98,0:00:26.00,Cap,,0,0,0,,and each block costs a hundred\Nand twenty-eight bits —
+Dialogue: 0,0:00:26.00,0:00:27.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 168 910 l 552 910 b 560 910 566 916 566 924 l 566 961 b 566 969 560 975 552 975 l 168 975 b 160 975 154 969 154 961 l 154 924 b 154 916 160 910 168 910{\p0}
+Dialogue: 1,0:00:26.00,0:00:27.48,Cap,,0,0,0,,eight bits per pixel,
+Dialogue: 0,0:00:27.48,0:00:31.55,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 114 858 l 606 858 b 613 858 620 864 620 872 l 620 961 b 620 969 613 975 606 975 l 114 975 b 107 975 100 969 100 961 l 100 872 b 100 864 107 858 114 858{\p0}
+Dialogue: 1,0:00:27.48,0:00:31.55,Cap,,0,0,0,,exactly what an ordinary\Neight-bit texture costs.
+Dialogue: 0,0:00:31.55,0:00:34.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 858 l 683 858 b 691 858 697 864 697 872 l 697 961 b 697 969 691 975 683 975 l 37 975 b 29 975 23 969 23 961 l 23 872 b 23 864 29 858 37 858{\p0}
+Dialogue: 1,0:00:31.55,0:00:34.70,Cap,,0,0,0,,The difference is what those bits\Nmean.
+Dialogue: 0,0:00:34.70,0:00:40.13,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 34 858 l 686 858 b 694 858 700 864 700 872 l 700 961 b 700 969 694 975 686 975 l 34 975 b 26 975 20 969 20 961 l 20 872 b 20 864 26 858 34 858{\p0}
+Dialogue: 1,0:00:34.70,0:00:40.13,Cap,,0,0,0,,BC6H stores linear values across\Nthe half-float range: real light,
+Dialogue: 0,0:00:40.13,0:00:44.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 66 858 l 654 858 b 662 858 668 864 668 872 l 668 961 b 668 969 662 975 654 975 l 66 975 b 58 975 52 969 52 961 l 52 872 b 52 864 58 858 66 858{\p0}
+Dialogue: 1,0:00:40.13,0:00:44.85,Cap,,0,0,0,,from zero up to the top of half\Nfloat, no transfer curve,
+Dialogue: 0,0:00:44.85,0:00:46.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 177 910 l 543 910 b 550 910 557 916 557 924 l 557 961 b 557 969 550 975 543 975 l 177 975 b 170 975 163 969 163 961 l 163 924 b 163 916 170 910 177 910{\p0}
+Dialogue: 1,0:00:44.85,0:00:46.61,Cap,,0,0,0,,no encoding trick.
+Dialogue: 0,0:00:46.61,0:00:48.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 129 910 l 591 910 b 599 910 605 916 605 924 l 605 961 b 605 969 599 975 591 975 l 129 975 b 121 975 115 969 115 961 l 115 924 b 115 916 121 910 129 910{\p0}
+Dialogue: 1,0:00:46.61,0:00:48.22,Cap,,0,0,0,,It comes in two modes.
+Dialogue: 0,0:00:48.22,0:00:50.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 92 858 l 628 858 b 636 858 642 864 642 872 l 642 961 b 642 969 636 975 628 975 l 92 975 b 84 975 78 969 78 961 l 78 872 b 78 864 84 858 92 858{\p0}
+Dialogue: 1,0:00:48.22,0:00:50.89,Cap,,0,0,0,,Unsigned half, for light and\Ncolour,
+Dialogue: 0,0:00:50.89,0:00:53.10,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 87 910 l 633 910 b 641 910 647 916 647 924 l 647 961 b 647 969 641 975 633 975 l 87 975 b 79 975 73 969 73 961 l 73 924 b 73 916 79 910 87 910{\p0}
+Dialogue: 1,0:00:50.89,0:00:53.10,Cap,,0,0,0,,which never go below zero.
+Dialogue: 0,0:00:53.10,0:00:56.30,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 73 858 l 647 858 b 655 858 661 864 661 872 l 661 961 b 661 969 655 975 647 975 l 73 975 b 65 975 59 969 59 961 l 59 872 b 59 864 65 858 73 858{\p0}
+Dialogue: 1,0:00:53.10,0:00:56.30,Cap,,0,0,0,,And signed half, for data that\Ncan.
+Dialogue: 0,0:00:56.30,0:00:59.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 62 858 l 658 858 b 666 858 672 864 672 872 l 672 961 b 672 969 666 975 658 975 l 62 975 b 54 975 48 969 48 961 l 48 872 b 48 864 54 858 62 858{\p0}
+Dialogue: 1,0:00:56.30,0:00:59.65,Cap,,0,0,0,,Either way, what comes out of\Nthe sampler is light,
+Dialogue: 0,0:00:59.65,0:01:01.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 140 910 l 580 910 b 588 910 594 916 594 924 l 594 961 b 594 969 588 975 580 975 l 140 975 b 132 975 126 969 126 961 l 126 924 b 126 916 132 910 140 910{\p0}
+Dialogue: 1,0:00:59.65,0:01:01.15,Cap,,0,0,0,,ready for the pipeline.

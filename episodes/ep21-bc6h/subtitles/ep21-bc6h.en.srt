@@ -1,0 +1,327 @@
+1
+00:00:00,000 --> 00:00:03,239
+When HDR data deserves better than a trick,
+
+2
+00:00:03,239 --> 00:00:06,065
+it gets a format of its own.
+
+3
+00:00:06,065 --> 00:00:09,902
+BC6H is block compression built for HDR,
+
+4
+00:00:09,902 --> 00:00:14,261
+from the same BPTC family as BC7.
+
+5
+00:00:14,261 --> 00:00:19,109
+Like every block format, it does not store pixels one by one.
+
+6
+00:00:19,109 --> 00:00:21,978
+It stores the texture in four-by-four blocks,
+
+7
+00:00:21,978 --> 00:00:26,000
+and each block costs a hundred and twenty-eight bits —
+
+8
+00:00:26,000 --> 00:00:27,478
+eight bits per pixel,
+
+9
+00:00:27,478 --> 00:00:31,554
+exactly what an ordinary eight-bit texture costs.
+
+10
+00:00:31,554 --> 00:00:34,696
+The difference is what those bits mean.
+
+11
+00:00:34,696 --> 00:00:40,130
+BC6H stores linear values across the half-float range: real light,
+
+12
+00:00:40,130 --> 00:00:44,848
+from zero up to the top of half float, no transfer curve,
+
+13
+00:00:44,848 --> 00:00:46,609
+no encoding trick.
+
+14
+00:00:46,609 --> 00:00:48,217
+It comes in two modes.
+
+15
+00:00:48,217 --> 00:00:50,891
+Unsigned half, for light and colour,
+
+16
+00:00:50,891 --> 00:00:53,098
+which never go below zero.
+
+17
+00:00:53,098 --> 00:00:56,304
+And signed half, for data that can.
+
+18
+00:00:56,304 --> 00:00:59,652
+Either way, what comes out of the sampler is light,
+
+19
+00:00:59,652 --> 00:01:01,152
+ready for the pipeline.
+
+20
+00:01:01,882 --> 00:01:04,839
+How do you fit sixteen HDR pixels into a hundred
+
+21
+00:01:04,839 --> 00:01:07,447
+and twenty-eight bits?
+
+22
+00:01:07,447 --> 00:01:09,795
+The block does not store the pixels.
+
+23
+00:01:09,795 --> 00:01:12,882
+It stores a recipe for rebuilding them.
+
+24
+00:01:12,882 --> 00:01:14,991
+Each block carries endpoints —
+
+25
+00:01:14,991 --> 00:01:19,121
+a pair of half-float colours that anchor a little gradient —
+
+26
+00:01:19,121 --> 00:01:20,773
+and for every pixel,
+
+27
+00:01:20,773 --> 00:01:25,360
+a small index saying where along that gradient it sits.
+
+28
+00:01:25,360 --> 00:01:26,056
+Read a pixel,
+
+29
+00:01:26,056 --> 00:01:30,773
+and the hardware blends the endpoints by that pixel's weight.
+
+30
+00:01:30,773 --> 00:01:33,186
+One gradient is not always enough,
+
+31
+00:01:33,186 --> 00:01:36,425
+so blocks can split into partitions:
+
+32
+00:01:36,425 --> 00:01:38,730
+two regions inside the same block,
+
+33
+00:01:38,730 --> 00:01:40,882
+each with its own endpoints,
+
+34
+00:01:40,882 --> 00:01:44,665
+so a hard edge running through the block stays hard instead of
+
+35
+00:01:44,665 --> 00:01:47,099
+smearing into the gradient.
+
+36
+00:01:47,099 --> 00:01:48,512
+It is lossy —
+
+37
+00:01:48,512 --> 00:01:52,904
+sixteen arbitrary pixels will not survive the trip exactly —
+
+38
+00:01:52,904 --> 00:01:58,730
+but the endpoints are half floats, so the recipe is a precise one,
+
+39
+00:01:58,730 --> 00:02:01,447
+and in practice the quality is high.
+
+40
+00:02:01,447 --> 00:02:06,143
+And the decode costs you nothing: like every block format,
+
+41
+00:02:06,143 --> 00:02:10,578
+it happens in the texture unit, at sampling, for free.
+
+42
+00:02:10,578 --> 00:02:13,795
+What the filter averages afterwards is decoded,
+
+43
+00:02:13,795 --> 00:02:17,230
+linear light — so filtering is right, too.
+
+44
+00:02:17,958 --> 00:02:22,306
+This is the standard compressed home for HDR data on desktop
+
+45
+00:02:22,306 --> 00:02:23,828
+and console.
+
+46
+00:02:23,828 --> 00:02:26,545
+Environment maps are the headline use:
+
+47
+00:02:26,545 --> 00:02:29,632
+a captured sky or a rendered surrounding,
+
+48
+00:02:29,632 --> 00:02:31,371
+all highlights and sun discs,
+
+49
+00:02:31,371 --> 00:02:36,349
+stored at a byte per pixel instead of the eight bytes per pixel an
+
+50
+00:02:36,349 --> 00:02:38,828
+uncompressed half-float texture would cost —
+
+51
+00:02:38,828 --> 00:02:43,328
+and sampled constantly, from every reflective surface,
+
+52
+00:02:43,328 --> 00:02:46,828
+so the bandwidth saving matters as much as the memory.
+
+53
+00:02:46,828 --> 00:02:52,415
+HDR lightmaps live here too, and HDR source textures generally:
+
+54
+00:02:52,415 --> 00:02:56,545
+anything authored in linear light that has to ship in a game
+
+55
+00:02:56,545 --> 00:02:58,154
+or an application.
+
+56
+00:02:58,154 --> 00:03:02,328
+One absence to know: there is no alpha channel.
+
+57
+00:03:02,328 --> 00:03:05,175
+BC6H is colour only.
+
+58
+00:03:05,175 --> 00:03:09,610
+Alpha belongs to BC7, the family's LDR member,
+
+59
+00:03:09,610 --> 00:03:14,349
+and HDR data that truly needs an alpha channel goes elsewhere —
+
+60
+00:03:14,349 --> 00:03:17,067
+usually plain half float.
+
+61
+00:03:17,067 --> 00:03:18,219
+Within its job, though,
+
+62
+00:03:18,219 --> 00:03:22,741
+nothing about BC6H is a compromise you manage.
+
+63
+00:03:22,741 --> 00:03:25,328
+You compress, you sample, you get light.
+
+64
+00:03:26,057 --> 00:03:29,796
+Which brings the comparison this pair of episodes is really
+
+65
+00:03:29,796 --> 00:03:31,144
+about.
+
+66
+00:03:31,144 --> 00:03:36,992
+BC6H and RGBM solve the same problem — HDR data,
+
+67
+00:03:36,992 --> 00:03:40,253
+limited bits — from opposite ends.
+
+68
+00:03:40,253 --> 00:03:44,666
+BC6H is a real format: the hardware knows it,
+
+69
+00:03:44,666 --> 00:03:46,644
+decompresses it at sampling,
+
+70
+00:03:46,644 --> 00:03:48,861
+filters the decoded light correctly,
+
+71
+00:03:48,861 --> 00:03:51,992
+and asks nothing of your shader.
+
+72
+00:03:51,992 --> 00:03:54,557
+Its values are linear light from the start;
+
+73
+00:03:54,557 --> 00:03:59,883
+there is no dial to tune and no decode to write.
+
+74
+00:03:59,883 --> 00:04:03,948
+RGBM is what you reach for when none of that is on offer —
+
+75
+00:04:03,948 --> 00:04:07,253
+when the hardware gives you an ordinary eight-bit texture
+
+76
+00:04:07,253 --> 00:04:10,253
+and an alpha channel and wishes you luck.
+
+77
+00:04:10,253 --> 00:04:11,927
+One is compression.
+
+78
+00:04:11,927 --> 00:04:14,035
+The other is a trick.
+
+79
+00:04:14,035 --> 00:04:19,514
+If your platform has BC6H, and on desktop and console it does,
+
+80
+00:04:19,514 --> 00:04:21,427
+the trick retires:
+
+81
+00:04:21,427 --> 00:04:24,644
+your HDR textures live in a format that treats them
+
+82
+00:04:24,644 --> 00:04:26,448
+as light all the way through.
