@@ -40,7 +40,13 @@ ATEMPO = 0.92
 EN = [panels.split_sentences(t) for t in panels.DISPLAY]
 
 FR = [
-    ["La conversion n'est donc qu'une matrice.",
+    ["Commencez par la première ligne, car c'est celle que votre œil a écrite.",
+     "Les poids sont zéro virgule deux neuf neuf pour le rouge, zéro virgule cinq huit sept pour le vert et zéro virgule un un quatre pour le bleu.",
+     "Ils ne sont pas arbitraires : ils suivent la sensibilité de l'œil.",
+     "Le vert domine parce que la vision humaine est la plus sensible au vert.",
+     "Le bleu se remarque à peine, donc il reçoit la plus petite part.",
+     "Additionnez les canaux pondérés, et vous obtenez la luma.",
+     "La conversion n'est donc qu'une matrice.",
      "Multipliez le pixel RGB par une matrice trois par trois, et il en sort Y′, Cb et Cr.",
      "La première ligne contient ces poids de luma : zéro virgule deux neuf neuf, zéro virgule cinq huit sept, zéro virgule un un quatre.",
      "Les autres lignes mélangent les canaux pour former les deux signaux de différence.",
@@ -74,7 +80,13 @@ FR = [
 ]
 
 ES = [
-    ["Así que la conversión es solo una matriz.",
+    ["Empieza por la fila superior, porque es la que escribió tu ojo.",
+     "Los pesos son cero punto dos nueve nueve para el rojo, cero punto cinco ocho siete para el verde y cero punto uno uno cuatro para el azul.",
+     "No son arbitrarios: siguen la sensibilidad del ojo.",
+     "El verde domina porque la visión humana es más sensible al verde.",
+     "El azul apenas se registra, así que recibe la parte más pequeña.",
+     "Suma los canales ponderados, y obtienes la luma.",
+     "Así que la conversión es solo una matriz.",
      "Multiplica el píxel RGB por una matriz de tres por tres, y salen Y′, Cb y Cr.",
      "La primera fila son esos pesos de luma: cero punto dos nueve nueve, cero punto cinco ocho siete, cero punto uno uno cuatro.",
      "Las demás filas mezclan los canales en las dos señales de diferencia.",
@@ -108,7 +120,13 @@ ES = [
 ]
 
 IT = [
-    ["Quindi la conversione è solo una matrice.",
+    ["Parti dalla prima riga, perché è quella che ha scritto il tuo occhio.",
+     "I pesi sono zero virgola due nove nove per il rosso, zero virgola cinque otto sette per il verde e zero virgola uno uno quattro per il blu.",
+     "Non sono arbitrari: seguono la sensibilità dell'occhio.",
+     "Il verde domina perché la visione umana è più sensibile al verde.",
+     "Il blu si registra appena, quindi riceve la parte più piccola.",
+     "Somma i canali pesati, e ottieni la luma.",
+     "Quindi la conversione è solo una matrice.",
      "Moltiplica il pixel RGB per una matrice tre per tre, e ne escono Y′, Cb e Cr.",
      "La prima riga contiene quei pesi di luma: zero virgola due nove nove, zero virgola cinque otto sette, zero virgola uno uno quattro.",
      "Le altre righe mescolano i canali nei due segnali di differenza.",
@@ -142,7 +160,13 @@ IT = [
 ]
 
 PT = [
-    ["Portanto, a conversão é apenas uma matriz.",
+    ["Comece pela linha de cima, porque foi o seu olho que a escreveu.",
+     "Os pesos são zero vírgula dois nove nove para o vermelho, zero vírgula cinco oito sete para o verde e zero vírgula um um quatro para o azul.",
+     "Não são arbitrários: seguem a sensibilidade do olho.",
+     "O verde domina porque a visão humana é mais sensível ao verde.",
+     "O azul mal se regista, por isso fica com a parte mais pequena.",
+     "Some os canais ponderados, e obtém a luma.",
+     "Portanto, a conversão é apenas uma matriz.",
      "Multiplique o pixel RGB por uma matriz de três por três, e saem Y′, Cb e Cr.",
      "A primeira linha são esses pesos de luma: zero vírgula dois nove nove, zero vírgula cinco oito sete, zero vírgula um um quatro.",
      "As outras linhas misturam os canais nos dois sinais de diferença.",
@@ -176,7 +200,13 @@ PT = [
 ]
 
 ZH = [
-    ["所以转换只是一个矩阵。",
+    ["先看第一行，因为那是你的眼睛写下的一行。",
+     "权重是：红色零点二九九，绿色零点五八七，蓝色零点一一四。",
+     "它们不是任意定的：它们遵循眼睛的敏感度。",
+     "绿色占主导，因为人眼对绿色最敏感。",
+     "蓝色几乎不被察觉，所以它分到的份额最小。",
+     "把加权后的通道相加，你就得到了 luma。",
+     "所以转换只是一个矩阵。",
      "把 RGB 像素乘以一个三乘三矩阵，就得到 Y′、Cb 和 Cr。",
      "第一行就是那些 luma 权重：零点二九九、零点五八七、零点一一四。",
      "其他行把各个通道混合成两个差信号。",
@@ -210,7 +240,13 @@ ZH = [
 ]
 
 PA = [
-    ["ਇਸ ਲਈ ਪਰਿਵਰਤਨ ਸਿਰਫ਼ ਇੱਕ ਮੈਟ੍ਰਿਕਸ ਹੈ।",
+    ["ਉੱਪਰ ਵਾਲੀ ਕਤਾਰ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ, ਕਿਉਂਕਿ ਇਹ ਉਹੀ ਹੈ ਜੋ ਤੁਹਾਡੀ ਅੱਖ ਨੇ ਲਿਖੀ ਹੈ।",
+     "ਭਾਰ ਹਨ: ਲਾਲ ਲਈ ਜ਼ੀਰੋ ਪੁਆਇੰਟ ਦੋ ਨੌਂ ਨੌਂ, ਹਰੇ ਲਈ ਜ਼ੀਰੋ ਪੁਆਇੰਟ ਪੰਜ ਅੱਠ ਸੱਤ, ਅਤੇ ਨੀਲੇ ਲਈ ਜ਼ੀਰੋ ਪੁਆਇੰਟ ਇੱਕ ਇੱਕ ਚਾਰ।",
+     "ਇਹ ਮਨਮਰਜ਼ੀ ਦੇ ਨਹੀਂ ਹਨ: ਇਹ ਅੱਖ ਦੀ ਸੰਵੇਦਨਸ਼ੀਲਤਾ ਦਾ ਪਾਲਣ ਕਰਦੇ ਹਨ।",
+     "ਹਰਾ ਹਾਵੀ ਹੈ ਕਿਉਂਕਿ ਮਨੁੱਖੀ ਨਜ਼ਰ ਹਰੇ ਪ੍ਰਤੀ ਸਭ ਤੋਂ ਵੱਧ ਸੰਵੇਦਨਸ਼ੀਲ ਹੈ।",
+     "ਨੀਲਾ ਮੁਸ਼ਕਿਲ ਨਾਲ ਦਰਜ ਹੁੰਦਾ ਹੈ, ਇਸ ਲਈ ਉਸ ਨੂੰ ਸਭ ਤੋਂ ਛੋਟਾ ਹਿੱਸਾ ਮਿਲਦਾ ਹੈ।",
+     "ਭਾਰਤ ਚੈਨਲਾਂ ਨੂੰ ਜੋੜੋ, ਅਤੇ ਤੁਹਾਨੂੰ ਲੂਮਾ ਮਿਲਦਾ ਹੈ।",
+     "ਇਸ ਲਈ ਪਰਿਵਰਤਨ ਸਿਰਫ਼ ਇੱਕ ਮੈਟ੍ਰਿਕਸ ਹੈ।",
      "RGB ਪਿਕਸਲ ਨੂੰ ਇੱਕ ਤਿੰਨ ਬਾਈ ਤਿੰਨ ਮੈਟ੍ਰਿਕਸ ਨਾਲ ਗੁਣਾ ਕਰੋ, ਅਤੇ Y′, Cb ਅਤੇ Cr ਬਾਹਰ ਆਉਂਦੇ ਹਨ।",
      "ਪਹਿਲੀ ਕਤਾਰ ਉਹੀ ਲੂਮਾ ਭਾਰ ਹਨ: ਜ਼ੀਰੋ ਪੁਆਇੰਟ ਦੋ ਨੌਂ ਨੌਂ, ਜ਼ੀਰੋ ਪੁਆਇੰਟ ਪੰਜ ਅੱਠ ਸੱਤ, ਜ਼ੀਰੋ ਪੁਆਇੰਟ ਇੱਕ ਇੱਕ ਚਾਰ।",
      "ਦੂਜੀਆਂ ਕਤਾਰਾਂ ਚੈਨਲਾਂ ਨੂੰ ਦੋ ਫ਼ਰਕ ਸਿਗਨਲਾਂ ਵਿੱਚ ਮਿਲਾਉਂਦੀਆਂ ਹਨ।",

@@ -83,45 +83,61 @@ Cuando el vídeo se hizo digital, esa misma división se digitalizó.
 Eso es Y′CbCr.
 
 22
-00:01:22,200 --> 00:01:27,497
-Ese canal de brillo se llama luma, y el símbolo prima importa.
+00:01:22,200 --> 00:01:24,962
+¿Y por qué ahorra algo esta transformación?
 
 23
-00:01:27,497 --> 00:01:29,704
-Y prima no es Y.
+00:01:24,962 --> 00:01:28,119
+En RGB, los tres canales están fuertemente correlacionados:
 
 24
-00:01:29,704 --> 00:01:35,001
-La Y simple es la luminancia, una medida lineal de la luz.
+00:01:28,119 --> 00:01:34,432
+casi todo lo que dice el verde, el rojo y el azul ya lo están diciendo.
 
 25
-00:01:35,001 --> 00:01:38,533
-Y prima es un brillo codificado en gamma,
+00:01:34,432 --> 00:01:39,168
+El brillo se almacena tres veces, y esa repetición es la redundancia.
 
 26
-00:01:38,533 --> 00:01:42,506
-calculado a partir de un RGB corregido en gamma.
+00:01:39,168 --> 00:01:42,324
+La transformación gasta los bits de forma desigual.
 
 27
-00:01:42,506 --> 00:01:48,685
-En BT.601, es una suma ponderada: cero punto dos nueve nueve por el rojo,
+00:01:42,324 --> 00:01:47,849
+El brillo se concentra en la Y prima, una sola vez, con precisión completa,
 
 28
-00:01:48,685 --> 00:01:52,658
-más cero punto cinco ocho siete por el verde,
+00:01:47,849 --> 00:01:52,978
+y Cb y Cr llevan solo lo que queda: las diferencias de color.
 
 29
-00:01:52,658 --> 00:01:56,631
-más cero punto uno uno cuatro por el azul.
+00:01:52,978 --> 00:01:56,924
+El detalle de color es donde se esconde el ahorro.
 
 30
-00:01:56,631 --> 00:02:04,135
-Cb es la señal de diferencia de azul, y Cr es la señal de diferencia de rojo.
+00:01:56,924 --> 00:02:00,870
+El ojo no puede separar el detalle fino de color,
 
 31
-00:02:04,135 --> 00:02:06,342
-El verde nunca se almacena.
+00:02:00,870 --> 00:02:05,211
+ni las esquinas extremas saturadas en las que RGB gastaba códigos.
 
 32
-00:02:06,342 --> 00:02:07,667
-Vuelve por resta.
+00:02:05,211 --> 00:02:07,184
+Convierte de vuelta a RGB,
+
+33
+00:02:07,184 --> 00:02:12,708
+y el viaje de ida y vuelta muestra su coste en un solo lugar:
+
+34
+00:02:12,708 --> 00:02:14,286
+los bordes entre colores.
+
+35
+00:02:14,286 --> 00:02:17,838
+Veinticuatro bits por píxel se convierten en unos doce.
+
+36
+00:02:17,838 --> 00:02:20,600
+La próxima vez, desarmaremos la conversión misma.

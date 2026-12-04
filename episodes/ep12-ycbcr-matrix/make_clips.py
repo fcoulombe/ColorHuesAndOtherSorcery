@@ -149,6 +149,13 @@ def _gray(v):
     return (g, g, g)
 
 
+# Uniform Y′ cell grey (owner, Dec 4, 2026): every Y′ chip in the
+# plane-layout diagram (b6) uses this ONE grey — the median of the
+# luma values the cells used to be tinted by (the 18 packed + plane
+# values ran 74..253, median 168). Dark Y′ labels stay readable on it.
+Y_GREY = (168, 168, 168)
+
+
 # Beat 6 sample data: real pixels swept along the toucan's bill (row 270 of
 # the photo). STRIP = the six followed pixels (rgb, Y′, Cb, Cr each);
 # PLAN_* = twelve more samples from the same row for the planes' full width.
@@ -481,7 +488,122 @@ def _locus_img(pw, ph):
     return out
 
 
+# Beat 1 opening (owner fold, Dec 4, 2026): the weighted-sum "why"
+# that used to be Ep11's standalone beat now opens this beat — the Y
+# row builds term by term (b2's approach: contributions grow under
+# each channel bar as its coefficient is spoken, then slide together
+# into the Y′ bar), carrying WHY the weights are 0.299/0.587/0.114 —
+# they follow the eye's sensitivity, green dominating. Then the
+# matrix page (the old beat 1, timings unchanged, shifted by
+# B3O["open_end"]) completes the matrix and computes the sample
+# pixel. B3O onsets are segment seconds: word-share estimates over
+# the re-recorded take, with open_end set from the measured pause
+# before "So the conversion is just a matrix."
+B3O = dict(o2=5.32, o3=15.13, o4=18.80, o5=22.89, o6=26.58,
+           open_end=30.24)
+
+
+def _b3_open(dr, im, t, W, H):
+    """The Y row builds term by term, with the why (see B3O note)."""
+    T = B3O
+    port = H > W
+    x0 = int(W * 0.06)
+    bx = x0 + int(W * 0.065)
+    bw = int(W * 0.50)
+    top = int(H * 0.165)
+    rh = int(H * 0.080)
+    pitch = int(H * 0.165)
+    sub_h = int(rh * 0.44)
+    lx = bx + bw + 14
+    yprime_y = int(H * 0.685)
+    wts_y = int(H * 0.648)
+    if port:
+        top, pitch, rh = 189, 168, 96
+        sub_h = int(rh * 0.44)
+        yprime_y, wts_y = 736, 700
+    # coefficient onsets: staggered thirds of the weights sentence
+    co = [T["o2"] + i * (T["o3"] - T["o2"]) / 3.0 for i in range(3)]
+    su = min(1.0, max(0.0, (t - T["o6"]) / 1.2))
+    slide = ease(min(su / 0.65, 1.0))
+    grey = ease((su - 0.5) / 0.5)
+    cum = 0.0
+    for i, (lab, val, wgt, col) in enumerate(B2_ROWS):
+        y = top + i * pitch
+        o = co[i]
+        contrib = val * wgt
+        dim = 1.0
+        if i == 2:  # blue barely registers (S5): the row recedes
+            dim = 1.0 - 0.45 * _hl(t, T["o5"], fade=0.6)
+        barcol = _mix(BG, col, dim) if dim < 1.0 else col
+        dr.text((x0, y + rh * 0.16), lab, font=F(FB, W * 0.028),
+                fill=barcol)
+        dr.rectangle([bx, y, bx + bw, y + rh], outline=(90, 90, 96),
+                     width=2)
+        dr.rectangle([bx, y, bx + int(bw * val), y + rh], fill=barcol)
+        dr.text((lx, y + rh * 0.14), f"{val:.2f}", font=F(FB, W * 0.024),
+                fill=FG)
+        a = _hl(t, o, fade=0.35)
+        if a > 0:
+            cur = (t < T["o6"] and (i == 2 or t < co[i + 1]))
+            ccol = (255, 255, 255) if cur else FG
+            dr.text((lx + int(W * 0.066), y + rh * 0.14),
+                    f"× {wgt:.3f}", font=F(FB, W * 0.024),
+                    fill=_mix(BG, ccol, a))
+        g = ease((t - o) / 1.1)
+        if g > 0:
+            sy = y + rh + int(H * 0.018)
+            sx = bx
+            sw_ = int(bw * contrib * g)
+            if slide > 0:
+                tx = bx + int(bw * cum)
+                sx = sx + (tx - sx) * slide
+                sy = sy + (yprime_y - sy) * slide
+                sw_ = int(bw * (cum + contrib)) - int(bw * cum)
+            hh = sub_h + (rh - sub_h) * slide
+            cbase = tuple(int(c * 0.85) for c in col)
+            dr.rectangle([sx, sy, sx + sw_, sy + hh],
+                         fill=_mix(cbase, (142, 142, 142), grey))
+            la = _hl(t, o + 0.8, fade=0.4) * (1 - slide)
+            if la > 0:
+                dr.text((lx, sy + sub_h * 0.1), f"= {contrib:.4f}",
+                        font=F(FB, W * 0.019), fill=_mix(BG, MUT, la))
+        cum += contrib
+    # ---- why these weights (spoken at "They are not arbitrary")
+    a = _hl(t, T["o3"], fade=0.6)
+    if a > 0:
+        dr.text((x0, wts_y),
+                "The weights follow the eye's sensitivity: "
+                "green counts most, blue least",
+                font=F(FR, W * 0.019), fill=_mix(BG, MUT, a))
+    # ---- the Y′ row the contributions land in
+    dr.text((x0, yprime_y + 6), "Y′  =", font=F(FB, W * 0.028),
+            fill=ACC_TXT)
+    dr.rectangle([bx, yprime_y, bx + bw, yprime_y + rh],
+                 outline=(90, 90, 96), width=2)
+    if grey > 0:
+        dr.text((lx, yprime_y + rh * 0.14), f"{B2_YV:.3f}",
+                font=F(FB, W * 0.024), fill=_mix(BG, FG, grey))
+
+
 def b3(dr, im, t, W, H):
+    """Beat 1: the folded weighted-sum opening, then the matrix page
+    and derivation page exactly as before, shifted by the opening's
+    length (the old beat's internal timings are relative to its own
+    start, so the shift is a pure offset)."""
+    oe = B3O["open_end"]
+    if t < oe - 0.25:
+        _b3_open(dr, im, t, W, H)
+        return
+    if t < oe + 0.25:
+        _b3_open(dr, im, t, W, H)
+        k = (t - (oe - 0.25)) / 0.5
+        im.paste(Image.blend(im, Image.new("RGB", (W, H), BG), k),
+                 (0, 0))
+        return
+    _b3_main(dr, im, t - oe, W, H)
+
+
+def _b3_main(dr, im, t, W, H):
     # Page change at the last sentence (owner, Dec 3, 2026): the
     # matrix page fades through the background into the derivation
     # page (primaries -> weights -> the 709 matrix -> the cost of
@@ -1257,8 +1379,11 @@ def b6(dr, im, t, W, H):
     beat. No flights, no waves, no time dependence at all.
     Chip colours (owner, Dec 3, 2026 — replaces the same day's legend
     idea): component chips carry FIXED channel colours — Cb flat
-    blue, Cr flat red, Y′ greys (brightness = the luma value, which
-    reads naturally). The old per-sample false-colour tints
+    blue, Cr flat red, Y′ one uniform grey (owner, Dec 4, 2026: the
+    Y′ cells were tinted by each pixel's luma value — "we don't
+    need to represent different shades of y — make them all the
+    same grey"; Y_GREY is the median of the values they showed).
+    The old per-sample false-colour tints
     (_cb_vis/_cr_vis) made a Cb chip read as yellow, grey or olive
     with no on-screen explanation, so they are gone from the chips;
     the Y′/Cb/Cr text labels stay."""
@@ -1309,9 +1434,9 @@ def b6(dr, im, t, W, H):
     PACK = []
     for j in range(3):
         a, b = STRIP[2 * j], STRIP[2 * j + 1]
-        PACK += [("Y′", _gray(a[1])),
+        PACK += [("Y′", Y_GREY),
                  ("Cb", BLU),
-                 ("Y′", _gray(b[1])),
+                 ("Y′", Y_GREY),
                  ("Cr", RED)]
     dr.text((x0, pack_lab_y), "Packed — one array, components interleaved",
             font=F(FB, W * 0.023), fill=FG)
@@ -1321,7 +1446,7 @@ def b6(dr, im, t, W, H):
     # ---- planar: one array per component (complete)
     dr.text((x0, plan_lab_y), "Planar — one array per component",
             font=F(FB, W * 0.023), fill=FG)
-    rows = [("Y′ plane", [_gray(v) for v in PLAN_Y], "Y′"),
+    rows = [("Y′ plane", [Y_GREY] * len(PLAN_Y), "Y′"),
             ("Cb plane", [BLU] * len(PLAN_CB), "Cb"),
             ("Cr plane", [RED] * len(PLAN_CR), "Cr")]
     for j, (lab, cols, cell_lab) in enumerate(rows):

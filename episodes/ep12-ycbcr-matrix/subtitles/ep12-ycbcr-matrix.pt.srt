@@ -1,167 +1,195 @@
 1
-00:00:00,000 --> 00:00:02,972
-Portanto, a conversão é apenas uma matriz.
+00:00:00,000 --> 00:00:05,104
+Comece pela linha de cima, porque foi o seu olho que a escreveu.
 
 2
-00:00:02,972 --> 00:00:10,191
-Multiplique o pixel RGB por uma matriz de três por três, e saem Y′, Cb e Cr.
+00:00:05,104 --> 00:00:09,423
+Os pesos são zero vírgula dois nove nove para o vermelho,
 
 3
-00:00:10,191 --> 00:00:15,710
-A primeira linha são esses pesos de luma: zero vírgula dois nove nove,
+00:00:09,423 --> 00:00:16,097
+zero vírgula cinco oito sete para o verde e zero vírgula um um quatro para o azul.
 
 4
-00:00:15,710 --> 00:00:19,956
-zero vírgula cinco oito sete, zero vírgula um um quatro.
+00:00:16,097 --> 00:00:19,238
+Não são arbitrários: seguem a sensibilidade do olho.
 
 5
-00:00:19,956 --> 00:00:24,627
-As outras linhas misturam os canais nos dois sinais de diferença.
+00:00:19,238 --> 00:00:23,949
+O verde domina porque a visão humana é mais sensível ao verde.
 
 6
-00:00:24,627 --> 00:00:28,024
-O caminho de volta usa a matriz inversa.
+00:00:23,949 --> 00:00:29,053
+O azul mal se regista, por isso fica com a parte mais pequena.
 
 7
-00:00:28,024 --> 00:00:32,695
-Mas os coeficientes vêm dos primários do padrão, seis zero um,
+00:00:29,053 --> 00:00:32,194
+Some os canais ponderados, e obtém a luma.
 
 8
-00:00:32,695 --> 00:00:36,092
-sete zero nove ou dois mil e vinte.
+00:00:32,194 --> 00:00:34,943
+Portanto, a conversão é apenas uma matriz.
 
 9
-00:00:36,092 --> 00:00:39,913
-Descodifique com o errado, e cada cor se desloca.
+00:00:34,943 --> 00:00:41,617
+Multiplique o pixel RGB por uma matriz de três por três, e saem Y′, Cb e Cr.
 
 10
-00:00:39,913 --> 00:00:41,386
-A seguir, o intervalo.
+00:00:41,617 --> 00:00:46,721
+A primeira linha são esses pesos de luma: zero vírgula dois nove nove,
 
 11
-00:00:41,386 --> 00:00:44,331
-No intervalo limitado, também chamado intervalo de TV,
+00:00:46,721 --> 00:00:50,647
+zero vírgula cinco oito sete, zero vírgula um um quatro.
 
 12
-00:00:44,331 --> 00:00:50,222
-a luma de oito bits usa apenas os valores de código dezasseis a duzentos e trinta
+00:00:50,647 --> 00:00:54,966
+As outras linhas misturam os canais nos dois sinais de diferença.
 
 13
-00:00:50,222 --> 00:00:53,903
-e cinco, e a croma dezasseis a duzentos e quarenta.
+00:00:54,966 --> 00:00:58,107
+O caminho de volta usa a matriz inversa.
 
 14
-00:00:53,903 --> 00:00:57,953
-Os valores abaixo e acima são a margem superior e inferior,
+00:00:58,107 --> 00:01:02,426
+Mas os coeficientes vêm dos primários do padrão, seis zero um,
 
 15
-00:00:57,953 --> 00:01:02,371
-uma convenção da era da difusão que deixava espaço para o excesso.
+00:01:02,426 --> 00:01:05,566
+sete zero nove ou dois mil e vinte.
 
 16
-00:01:02,371 --> 00:01:07,157
-O intervalo completo usa tudo, de zero a duzentos e cinquenta e cinco.
+00:01:05,566 --> 00:01:09,100
+Descodifique com o errado, e cada cor se desloca.
 
 17
-00:01:07,157 --> 00:01:12,312
-Se um leitor ler limitado como completo, ou o inverso, a imagem parece deslavada,
+00:01:09,100 --> 00:01:10,573
+A seguir, o intervalo.
 
 18
-00:01:12,312 --> 00:01:15,257
-ou as suas sombras esmagam para o preto.
+00:01:10,573 --> 00:01:13,518
+No intervalo limitado, também chamado intervalo de TV,
 
 19
-00:01:15,257 --> 00:01:19,553
-É aqui que acontece a verdadeira poupança: a subamostragem de croma.
+00:01:13,518 --> 00:01:19,409
+a luma de oito bits usa apenas os valores de código dezasseis a duzentos e trinta
 
 20
-00:01:19,553 --> 00:01:25,801
-Os seus olhos resolvem o detalhe de brilho muito melhor do que o detalhe de cor,
+00:01:19,409 --> 00:01:23,090
+e cinco, e a croma dezasseis a duzentos e quarenta.
 
 21
-00:01:25,801 --> 00:01:32,049
-por isso a cor pode ser amostrada a uma resolução mais baixa do que a luma.
+00:01:23,090 --> 00:01:27,140
+Os valores abaixo e acima são a margem superior e inferior,
 
 22
-00:01:32,049 --> 00:01:35,954
-A notação conta amostras num bloco de quatro por dois.
+00:01:27,140 --> 00:01:31,558
+uma convenção da era da difusão que deixava espaço para o excesso.
 
 23
-00:01:35,954 --> 00:01:39,468
-O 4:4:4 mantém a cor completa em cada pixel.
+00:01:31,558 --> 00:01:36,344
+O intervalo completo usa tudo, de zero a duzentos e cinquenta e cinco.
 
 24
-00:01:39,468 --> 00:01:42,983
-O 4:2:2 mantém metade da resolução horizontal de cor.
+00:01:36,344 --> 00:01:41,499
+Se um leitor ler limitado como completo, ou o inverso, a imagem parece deslavada,
 
 25
-00:01:42,983 --> 00:01:46,888
-O 4:2:0 mantém apenas um quarto das amostras de cor.
+00:01:41,499 --> 00:01:44,444
+ou as suas sombras esmagam para o preto.
 
 26
-00:01:46,888 --> 00:01:51,183
-Mas o rácio não diz onde se situa a amostra conservada.
+00:01:44,444 --> 00:01:48,739
+É aqui que acontece a verdadeira poupança: a subamostragem de croma.
 
 27
-00:01:51,183 --> 00:01:55,869
-Em vídeo, situa-se no bordo esquerdo do seu bloco, a meia altura.
+00:01:48,739 --> 00:01:54,988
+Os seus olhos resolvem o detalhe de brilho muito melhor do que o detalhe de cor,
 
 28
-00:01:55,869 --> 00:01:58,993
-Numa imagem fixa JPEG, situa-se bem no centro.
+00:01:54,988 --> 00:02:01,236
+por isso a cor pode ser amostrada a uma resolução mais baixa do que a luma.
 
 29
-00:01:58,993 --> 00:02:00,555
-Meia amostra de diferença.
+00:02:01,236 --> 00:02:05,140
+A notação conta amostras num bloco de quatro por dois.
 
 30
-00:02:00,555 --> 00:02:03,289
-Reconstrua a imagem com a posição errada,
+00:02:05,140 --> 00:02:08,655
+O 4:4:4 mantém a cor completa em cada pixel.
 
 31
-00:02:03,289 --> 00:02:06,803
-e a cor desloca-se dos contornos a que pertence.
+00:02:08,655 --> 00:02:12,170
+O 4:2:2 mantém metade da resolução horizontal de cor.
 
 32
-00:02:06,803 --> 00:02:08,756
-São as franjas de cor.
+00:02:12,170 --> 00:02:16,074
+O 4:2:0 mantém apenas um quarto das amostras de cor.
 
 33
-00:02:08,756 --> 00:02:12,270
-Os contornos mantêm-se nítidos, porque a luma nunca desce.
+00:02:16,074 --> 00:02:20,370
+Mas o rácio não diz onde se situa a amostra conservada.
 
 34
-00:02:12,270 --> 00:02:14,822
-Por fim, como é guardado.
+00:02:20,370 --> 00:02:25,056
+Em vídeo, situa-se no bordo esquerdo do seu bloco, a meia altura.
 
 35
-00:02:14,822 --> 00:02:20,437
-Nos formatos packed, todos os componentes ficam juntos num único array,
+00:02:25,056 --> 00:02:28,180
+Numa imagem fixa JPEG, situa-se bem no centro.
 
 36
-00:02:20,437 --> 00:02:21,969
-pixel após pixel.
+00:02:28,180 --> 00:02:29,742
+Meia amostra de diferença.
 
 37
-00:02:21,969 --> 00:02:29,115
-Nos formatos planar, cada componente tem o seu próprio array: toda a luma primeiro,
+00:02:29,742 --> 00:02:32,476
+Reconstrua a imagem com a posição errada,
 
 38
-00:02:29,115 --> 00:02:31,157
-depois toda a croma.
+00:02:32,476 --> 00:02:35,990
+e a cor desloca-se dos contornos a que pertence.
 
 39
-00:02:31,157 --> 00:02:37,283
-O YUV420 planar é o layout de vídeo mais comum de todos.
+00:02:35,990 --> 00:02:37,942
+São as franjas de cor.
 
 40
-00:02:37,283 --> 00:02:41,366
-Estritamente, YUV significa a antiga codificação analógica PAL.
+00:02:37,942 --> 00:02:41,457
+Os contornos mantêm-se nítidos, porque a luma nunca desce.
 
 41
-00:02:41,366 --> 00:02:45,450
-O Y′CbCr digital é chamado YUV na mesma,
+00:02:41,457 --> 00:02:44,009
+Por fim, como é guardado.
 
 42
-00:02:45,450 --> 00:02:50,044
+00:02:44,009 --> 00:02:49,624
+Nos formatos packed, todos os componentes ficam juntos num único array,
+
+43
+00:02:49,624 --> 00:02:51,156
+pixel após pixel.
+
+44
+00:02:51,156 --> 00:02:58,302
+Nos formatos planar, cada componente tem o seu próprio array: toda a luma primeiro,
+
+45
+00:02:58,302 --> 00:03:00,344
+depois toda a croma.
+
+46
+00:03:00,344 --> 00:03:06,470
+O YUV420 planar é o layout de vídeo mais comum de todos.
+
+47
+00:03:06,470 --> 00:03:10,553
+Estritamente, YUV significa a antiga codificação analógica PAL.
+
+48
+00:03:10,553 --> 00:03:14,637
+O Y′CbCr digital é chamado YUV na mesma,
+
+49
+00:03:14,637 --> 00:03:19,231
 e os códigos FourCC existem para matar essa ambiguidade.

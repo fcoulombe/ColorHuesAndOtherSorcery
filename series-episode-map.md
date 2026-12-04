@@ -53,9 +53,9 @@ The Google Doc's tags were NOT renumbered for this either.
 
 **Ep11 split + rename pass 3 to 29 episodes (Dec 4, 2026, owner
 decisions):** the combined "What is Y'CbCr / YUV?" episode split in
-two — Episode 11, "What is YCbCr?" (the model: old beats 1–2 plus a
+two — Episode 11, "What is Y′CbCr?" (the model: old beats 1–2 plus a
 NEW origins beat on the analog-TV roots, recorded for the split),
-and Episode 12, "What is YCbCr matrix?" (the old beats 3–6:
+and Episode 12, "What is Y′CbCr matrix?" (the old beats 3–6:
 conversion matrix, range, chroma subsampling, plane layout). The
 YCbCr texture episode became Episode 13 and everything after it
 shifted +1 (the HDR-arc drafts are now Episodes 16–21, H.273/CICP
@@ -84,11 +84,11 @@ this either.
    Lookup tables for colour: precompute a transform once, then each pixel is a table read · 1D LUTs per channel (transfer functions) · 3D LUTs as a lattice over RGB, with interpolation · the math-vs-table trade-offs · LUTs as creative artifacts (grades, film emulation, show LUTs, game looks) · the limits (frozen snapshot, lattice precision)
 10. **What is ITU Recommendations BT Standards?** (Color Fundamental) — TEXT — **was 8** (moved to 9 on Dec 3, 2026, right after the sRGB texture episode; shifted to 10 by the LUT insertion later the same day)
     Rec.601 · Rec.709 · Rec.2020 · Rec.2100 · BT.1886/Gamma · H.273/CICP
-11. **What is YCbCr?** (Y'CbCr tab) — PRODUCED (split Dec 4, 2026; folder ep11-ycbcr) — **was 14** (as the combined episode)
+11. **What is Y′CbCr?** (Y'CbCr tab) — PRODUCED (split Dec 4, 2026; folder ep11-ycbcr; restructured Dec 4, 2026 — weighted-sum beat folded into Ep12's opening, new closing beat "The remap is the saving"; finals 157.63 s) — **was 14** (as the combined episode)
    Y'CbCr family · Television roots (NEW beat, written for the split: black-and-white compatibility + bandwidth forced the luminance/chrominance split; PAL's YUV, NTSC's YIQ; digital Y'CbCr is that split digitised) · Luma vs luminance
-12. **What is YCbCr matrix?** — PRODUCED (split Dec 4, 2026; folder ep12-ycbcr-matrix — the combined episode's beats 3–6)
+12. **What is Y′CbCr matrix?** — PRODUCED (split Dec 4, 2026; folder ep12-ycbcr-matrix — the combined episode's beats 3–6; beat 1 extended Dec 4, 2026 with the folded weighted-sum opening, plane-layout Y′ cells flattened to one uniform grey; finals 216.23 s)
    Conversion sRGB→Y'CbCr · Range Full vs TV · Chroma subsampling (incl. chroma sample offset) · Plane layout and bit depth
-13. **What is a YCbCr texture?** — PRODUCED Dec 3, 2026 (folder ep13-ycbcr-texture)
+13. **What is Y′CbCr texture?** — PRODUCED Dec 3, 2026 (folder ep13-ycbcr-texture)
    Sampler YCbCr conversion in graphics APIs: VK_KHR_sampler_ycbcr_conversion (the conversion object, multi-planar formats) and the Metal/Direct3D counterparts · builds on Ep 11–12's theory (subsampling, plane layout, range)
 14. **What is DCI-P3?** (DCI-P3 tab) — TEXT, EXTREMELY thin (two sentences) — **was 15**
    DCI-P3 (2005, Digital Cinema Initiatives, DCDM) · Display P3 (Apple variant)

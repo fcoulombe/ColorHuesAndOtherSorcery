@@ -83,45 +83,57 @@ Quando o vídeo se tornou digital, essa mesma divisão foi digitalizada.
 Isso é o Y′CbCr.
 
 22
-00:01:22,200 --> 00:01:27,103
-Esse canal de brilho chama-se luma, e o símbolo prima importa.
+00:01:22,200 --> 00:01:25,336
+Então, porque é que esta remapeação poupa tanto?
 
 23
-00:01:27,103 --> 00:01:29,332
-Y prima não é Y.
+00:01:25,336 --> 00:01:28,471
+Em RGB, os três canais estão fortemente correlacionados:
 
 24
-00:01:29,332 --> 00:01:34,235
-O Y simples é a luminância, uma medida linear da luz.
+00:01:28,471 --> 00:01:35,134
+quase tudo o que o verde diz, o vermelho e o azul já o estão a dizer.
 
 25
-00:01:34,235 --> 00:01:37,801
-Y prima é um brilho codificado em gama,
+00:01:35,134 --> 00:01:39,838
+O brilho é guardado três vezes, e essa repetição é a redundância.
 
 26
-00:01:37,801 --> 00:01:41,813
-calculado a partir de um RGB corrigido em gama.
+00:01:39,838 --> 00:01:42,973
+A remapeação gasta os bits de forma desigual.
 
 27
-00:01:41,813 --> 00:01:48,054
-No BT.601, é uma soma ponderada: zero vírgula dois nove nove vezes o vermelho,
+00:01:42,973 --> 00:01:48,068
+O brilho é concentrado no Y prima, uma só vez, com precisão total,
 
 28
-00:01:48,054 --> 00:01:52,065
-mais zero vírgula cinco oito sete vezes o verde,
+00:01:48,068 --> 00:01:53,164
+e Cb e Cr transportam apenas o que resta: as diferenças de cor.
 
 29
-00:01:52,065 --> 00:01:56,077
-mais zero vírgula um um quatro vezes o azul.
+00:01:53,164 --> 00:01:57,083
+É no detalhe da cor que se esconde a poupança.
 
 30
-00:01:56,077 --> 00:02:03,655
-Cb é o sinal de diferença do azul, e Cr é o sinal de diferença do vermelho.
+00:01:57,083 --> 00:02:01,003
+O olho não consegue separar o detalhe fino da cor,
 
 31
-00:02:03,655 --> 00:02:05,884
-O verde nunca é guardado.
+00:02:01,003 --> 00:02:04,922
+nem os cantos extremos saturados onde o RGB gastava códigos.
 
 32
-00:02:05,884 --> 00:02:07,667
-Ele volta por subtração.
+00:02:04,922 --> 00:02:11,585
+Converta de volta para RGB, e a ida e volta mostra o seu custo num só lugar:
+
+33
+00:02:11,585 --> 00:02:13,545
+as fronteiras entre as cores.
+
+34
+00:02:13,545 --> 00:02:17,464
+Vinte e quatro bits por pixel tornam-se cerca de doze.
+
+35
+00:02:17,464 --> 00:02:20,600
+Da próxima vez, vamos desmontar a própria conversão.

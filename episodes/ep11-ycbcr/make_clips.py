@@ -5,6 +5,11 @@
 Episode 12, ep12-ycbcr-matrix; this folder keeps beat 1, a NEW origins
 beat 2 (b_orig — the analog-TV roots, a staged broadcast diagram
 phased to the narration), and the old beat 2 as beat 3.)
+Restructure (Dec 4, 2026): the old beat 2 (weighted sum) LEFT this
+episode — its "why the weights" folded into Episode 12's matrix beat
+opening — and beat 3 is now b_save, the NEW remap-saving close. The
+old b2/b3–b6 functions remain below as dead code from the combined
+episode; BEATS wires only b1, b_orig, b_save.
 
 Visual standard (owner, Nov 25, 2026): the diagram itself animates — planes
 slide apart, matrix cells fill and a sample pixel computes live, the range
@@ -403,6 +408,212 @@ def b2(dr, im, t, W, H):
         dr.text((x0, int(H * (0.925 if not port else 0.965))),
                 "Cb = blue-difference · Cr = red-difference · green by subtraction",
                 font=F(FR, W * 0.020), fill=_mix(BG, FG, a))
+
+
+# ------------------------------------------------- remap-beat assets
+# Beat 3, "the remap is the saving" (NEW, Dec 4, 2026): the photo's
+# three channels as three near-identical brightness pictures (the
+# redundancy), the remap into full-detail Y′ + coarse Cb/Cr, an honest
+# round trip (chroma subsampled 2x2, then inverted back to RGB) whose
+# amplified difference lives on the colour edges, and the bit tally.
+CH_R = Image.fromarray((_pa[:, :, 0] * 255).astype(np.uint8)).convert("RGB")
+CH_G = Image.fromarray((_pa[:, :, 1] * 255).astype(np.uint8)).convert("RGB")
+CH_B = Image.fromarray((_pa[:, :, 2] * 255).astype(np.uint8)).convert("RGB")
+_MATF = np.array([[0.299, 0.587, 0.114],
+                  [-0.1687, -0.3313, 0.5],
+                  [0.5, -0.4187, -0.0813]])
+_MINV = np.linalg.inv(_MATF)
+
+
+def _sub2(a):
+    h, w = a.shape
+    a = a[:h // 2 * 2, :w // 2 * 2]
+    return a.reshape(h // 2, 2, w // 2, 2).mean((1, 3)) \
+             .repeat(2, axis=0).repeat(2, axis=1)
+
+
+_cb_s, _cr_s = _sub2(_cbn), _sub2(_crn)
+_hh, _ww = _cb_s.shape
+_vec = np.stack([_yp[:_hh, :_ww], _cb_s - 0.5, _cr_s - 0.5], -1) \
+         .reshape(-1, 3)
+_rt = np.clip((_MINV @ _vec.T).T.reshape(_hh, _ww, 3), 0, 1)
+RT_IMG = Image.fromarray((_rt * 255).astype(np.uint8))
+DIFF_IMG = Image.fromarray(
+    (np.clip(np.abs(_pa[:_hh, :_ww] - _rt) * 4, 0, 1) * 255)
+    .astype(np.uint8))
+
+# Sentence onsets for beat 3 (segment seconds, word-share over the
+# recorded take — this folder's timing method): S1 question, S2 the
+# correlated channels, S3 the redundancy, S4 the uneven spend, S5
+# brightness concentrated, S6 where the savings hide, S7 what the eye
+# cannot separate, S8 the round trip, S9 the tally, S10 the handoff.
+SAVE_T = dict(s2=3.06, s3=12.24, s4=17.05, s5=19.67, s6=30.60,
+              s7=33.66, s8=41.96, s9=51.14)
+
+
+def _coarse(img, block, size):
+    if block <= 1:
+        return img.resize(size)
+    sm = img.resize((max(1, size[0] // block), max(1, size[1] // block)),
+                    Image.NEAREST)
+    return sm.resize(size, Image.NEAREST)
+
+
+def _paste_fade(im, tile, x, y, a):
+    if a <= 0:
+        return
+    if a >= 1:
+        im.paste(tile, (x, y))
+    else:
+        im.paste(Image.blend(Image.new("RGB", tile.size, BG), tile, a),
+                 (x, y))
+
+
+def _save_p1(dr, im, t, W, H):
+    """Three channels, three near-identical brightness pictures."""
+    port = H > W
+    S = SAVE_T
+    if port:
+        # Portrait content starts below the persistent header banner
+        # (~160 px): first label at y=186, last tile ends at 930,
+        # clear of the MarginV 330 caption zone.
+        tw, th = 280, 200
+        xs = [(W - tw) // 2] * 3
+        ys = [220, 475, 730]
+        lab_dy, line_y = -34, 975
+    else:
+        tw, th = 352, 264
+        xs = [64, 464, 864]
+        ys = [200] * 3
+        lab_dy, line_y = -40, 545
+    for i, (tile, lab, col) in enumerate(
+            [(CH_R, "R′", RED), (CH_G, "G′", GRN), (CH_B, "B′", BLU)]):
+        a = _hl(t, S["s2"] + i * 1.2, fade=0.7)
+        if a <= 0:
+            continue
+        y = ys[i] + int((1 - ease(min(1.0, a))) * 26)
+        _paste_fade(im, tile.resize((tw, th)), xs[i], y, a)
+        dr.text((xs[i] + 4, y + lab_dy), lab, font=F(FB, W * 0.026),
+                fill=_mix(BG, col, a))
+        dr.text((xs[i] + 52 if not port else xs[i] + 44, y + lab_dy + 4),
+                "brightness", font=F(FR, W * 0.019),
+                fill=_mix(BG, MUT, a))
+    a = _hl(t, S["s3"], fade=0.6)
+    if a > 0:
+        txt = "the same brightness, stored three times — the redundancy"
+        fnt = F(FB, W * (0.020 if port else 0.023))
+        twd = dr.textlength(txt, font=fnt)
+        dr.text(((W - twd) / 2, line_y), txt, font=fnt,
+                fill=_mix(BG, FG, a))
+
+
+def _save_p2(dr, im, t, W, H):
+    """The remap: Y′ full-detail, Cb/Cr coarse; then where losses hide."""
+    port = H > W
+    S = SAVE_T
+    block = 1 + int(9 * ease((t - S["s5"]) / 6.0))
+    if port:
+        # Label at y=178: below the persistent header banner (~160 px).
+        yw, yh, yx, yy = 400, 300, (720 - 400) // 2, 215
+        cw2, ch2 = 240, 180
+        cxs, cy = [70, 410], 590
+        lab_y, line1_y, line2_y = 178, 820, 878
+    else:
+        yw, yh, yx, yy = 440, 330, 64, 185
+        cw2, ch2 = 272, 204
+        cxs, cy = [640, 640], [150, 400]
+        lab_y, line1_y, line2_y = 148, 560, 618
+    a = _hl(t, S["s4"], fade=0.5)
+    _paste_fade(im, PHOTO_Y.resize((yw, yh)), yx, yy, a)
+    dr.text((yx + 4, lab_y), "Y′ — full precision", font=F(FB, W * 0.023),
+            fill=_mix(BG, FG, a))
+    for i, (src, lab) in enumerate([(PHOTO_CB, "Cb"), (PHOTO_CR, "Cr")]):
+        cx = cxs[i]
+        cyy = cy if port else cy[i]
+        _paste_fade(im, _coarse(src, block, (cw2, ch2)), cx, cyy, a)
+        dr.text((cx + 4, cyy - 34), lab + " — colour difference only",
+                font=F(FB, W * 0.019), fill=_mix(BG, FG, a))
+    a1 = _hl(t, S["s6"], fade=0.6)
+    if a1 > 0:
+        txt = "brightness once — the colour channels carry only differences"
+        fnt = F(FR, W * (0.019 if port else 0.021))
+        twd = dr.textlength(txt, font=fnt)
+        dr.text(((W - twd) / 2, line1_y), txt, font=fnt,
+                fill=_mix(BG, MUT, a1))
+    a2 = _hl(t, S["s7"], fade=0.6)
+    if a2 > 0:
+        txt = "the losses hide in fine colour detail — and the saturated corners"
+        fnt = F(FB, W * (0.019 if port else 0.021))
+        twd = dr.textlength(txt, font=fnt)
+        dr.text(((W - twd) / 2, line2_y), txt, font=fnt,
+                fill=_mix(BG, ACC_TXT, a2))
+
+
+def _save_p3(dr, im, t, W, H):
+    """Round trip: original vs rebuilt, and the amplified difference."""
+    port = H > W
+    if port:
+        tw, th = 320, 240
+        pos = [(20, 200), (380, 200), ((720 - tw) // 2, 520)]
+        line_y = 830
+    else:
+        tw, th = 352, 264
+        pos = [(64, 200), (464, 200), (864, 200)]
+        line_y = 545
+    for (tile, lab), (x, y) in zip(
+            [(PHOTO, "the photo"), (RT_IMG, "back to RGB"),
+             (DIFF_IMG, "the difference ×4")], pos):
+        im.paste(tile.resize((tw, th)), (x, y))
+        dr.text((x + 4, y - 38), lab, font=F(FB, W * 0.021), fill=FG)
+    txt = "the difference lives only on the colour edges"
+    fnt = F(FB, W * (0.020 if port else 0.023))
+    twd = dr.textlength(txt, font=fnt)
+    dr.text(((W - twd) / 2, line_y), txt, font=fnt, fill=FG)
+
+
+def _save_p4(dr, im, t, W, H):
+    """The tally: two bit-budget bars, 24 → about 12."""
+    port = H > W
+    S = SAVE_T
+    x0 = 60 if port else 140
+    bw = W - 2 * x0
+    bh = 56 if port else 64
+    y1 = 300 if port else 235
+    y2 = 480 if port else 405
+    u = ease((t - S["s9"]) / 1.4)
+    dr.text((x0, y1 - 52), "RGB — 24 bits per pixel",
+            font=F(FB, W * 0.023), fill=FG)
+    dr.rectangle([x0, y1, x0 + bw, y1 + bh], fill=(90, 90, 100))
+    dr.text((x0, y2 - 52), "Y′CbCr — about 12 bits per pixel",
+            font=F(FB, W * 0.023), fill=FG)
+    w2 = int(bw * (1.0 - 0.5 * u))
+    dr.rectangle([x0, y2, x0 + w2, y2 + bh], fill=ACC)
+    if u > 0.85:
+        dr.text((x0 + w2 + 18, y2 + bh * 0.22), "≈ 12",
+                font=F(FB, W * 0.026), fill=ACC_TXT)
+
+
+def b_save(dr, im, t, W, H):
+    """Beat 3 (NEW, Dec 4, 2026): why the remap saves. Four pages
+    cross-fading through the background at the sentence boundaries
+    (the folder's page-change idiom): the three channels as three
+    brightness pictures -> the remap (Y′ full, chroma coarse) -> the
+    round trip and its difference -> the bit tally. No Ken Burns;
+    every stage is the diagram itself changing."""
+    S = SAVE_T
+    for (t0, before, after) in ((S["s4"], _save_p1, _save_p2),
+                                (S["s8"], _save_p2, _save_p3),
+                                (S["s9"], _save_p3, _save_p4)):
+        if t < t0 - 0.25:
+            before(dr, im, t, W, H)
+            return
+        if t < t0 + 0.25:
+            before(dr, im, t, W, H)
+            k = (t - (t0 - 0.25)) / 0.5
+            im.paste(Image.blend(im, Image.new("RGB", (W, H), BG), k),
+                     (0, 0))
+            return
+    _save_p4(dr, im, t, W, H)
 
 
 # ---------------------------------------------------------------- beat 3
@@ -1529,7 +1740,7 @@ def b_orig(dr, im, t, W, H):
                 fill=_mix(BG, FG, u))
 
 
-BEATS = [b1, b_orig, b2]
+BEATS = [b1, b_orig, b_save]
 ATEMPO = 0.92  # must match build_umbrella.py
 
 

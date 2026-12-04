@@ -9,25 +9,41 @@ Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0
 Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:03.07,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 100 858 l 620 858 b 628 858 634 864 634 872 l 634 961 b 634 969 628 975 620 975 l 100 975 b 92 975 86 969 86 961 l 86 872 b 86 864 92 858 100 858{\p0}
-Dialogue: 1,0:00:00.00,0:00:03.07,Cap,,0,0,0,,So the conversion is just a\Nmatrix.
-Dialogue: 0,0:00:03.07,0:00:09.21,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 689 858 695 864 695 872 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 872 b 25 864 31 858 39 858{\p0}
-Dialogue: 1,0:00:03.07,0:00:09.21,Cap,,0,0,0,,Multiply the RGB pixel by a three\Nby three matrix, and out come Y,
-Dialogue: 0,0:00:09.21,0:00:10.53,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 245 910 l 475 910 b 483 910 489 916 489 924 l 489 961 b 489 969 483 975 475 975 l 245 975 b 237 975 231 969 231 961 l 231 924 b 231 916 237 910 245 910{\p0}
-Dialogue: 1,0:00:09.21,0:00:10.53,Cap,,0,0,0,,Cb, and Cr.
-Dialogue: 0,0:00:10.53,0:00:13.60,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 97 858 l 623 858 b 631 858 637 864 637 872 l 637 961 b 637 969 631 975 623 975 l 97 975 b 89 975 83 969 83 961 l 83 872 b 83 864 89 858 97 858{\p0}
-Dialogue: 1,0:00:10.53,0:00:13.60,Cap,,0,0,0,,The first row is those luma\Nweights:
-Dialogue: 0,0:00:13.60,0:00:17.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 68 858 l 652 858 b 660 858 666 864 666 872 l 666 961 b 666 969 660 975 652 975 l 68 975 b 60 975 54 969 54 961 l 54 872 b 54 864 60 858 68 858{\p0}
-Dialogue: 1,0:00:13.60,0:00:17.98,Cap,,0,0,0,,zero point two nine nine, zero\Npoint five eight seven,
-Dialogue: 0,0:00:17.98,0:00:20.18,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 123 910 l 597 910 b 605 910 611 916 611 924 l 611 961 b 611 969 605 975 597 975 l 123 975 b 115 975 109 969 109 961 l 109 924 b 109 916 115 910 123 910{\p0}
-Dialogue: 1,0:00:17.98,0:00:20.18,Cap,,0,0,0,,zero point one one four.
-Dialogue: 0,0:00:20.18,0:00:25.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 858 l 683 858 b 690 858 697 864 697 872 l 697 961 b 697 969 690 975 683 975 l 37 975 b 30 975 23 969 23 961 l 23 872 b 23 864 30 858 37 858{\p0}
-Dialogue: 1,0:00:20.18,0:00:25.00,Cap,,0,0,0,,The other rows mix the channels\Ninto the two difference signals.
-Dialogue: 0,0:00:25.00,0:00:27.63,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 79 858 l 641 858 b 649 858 655 864 655 872 l 655 961 b 655 969 649 975 641 975 l 79 975 b 71 975 65 969 65 961 l 65 872 b 65 864 71 858 79 858{\p0}
-Dialogue: 1,0:00:25.00,0:00:27.63,Cap,,0,0,0,,Going back uses the inverse\Nmatrix.
-Dialogue: 0,0:00:27.63,0:00:32.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 54 858 l 666 858 b 673 858 680 864 680 872 l 680 961 b 680 969 673 975 666 975 l 54 975 b 47 975 40 969 40 961 l 40 872 b 40 864 47 858 54 858{\p0}
-Dialogue: 1,0:00:27.63,0:00:32.02,Cap,,0,0,0,,But the coefficients come from\Nthe primaries of the standard,
-Dialogue: 0,0:00:32.02,0:00:35.97,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 78 858 l 642 858 b 650 858 656 864 656 872 l 656 961 b 656 969 650 975 642 975 l 78 975 b 70 975 64 969 64 961 l 64 872 b 64 864 70 858 78 858{\p0}
-Dialogue: 1,0:00:32.02,0:00:35.97,Cap,,0,0,0,,six oh one, seven oh nine, or\Ntwenty twenty.
-Dialogue: 0,0:00:35.97,0:00:39.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 688 858 694 864 694 872 l 694 961 b 694 969 688 975 680 975 l 40 975 b 32 975 26 969 26 961 l 26 872 b 26 864 32 858 40 858{\p0}
-Dialogue: 1,0:00:35.97,0:00:39.91,Cap,,0,0,0,,Decode with the wrong one, and\Nevery color shifts.
+Dialogue: 0,0:00:00.00,0:00:05.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 693 858 699 864 699 872 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 872 b 21 864 27 858 35 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:05.44,Cap,,0,0,0,,Start with the top row, because it\Nis the one your eye wrote.
+Dialogue: 0,0:00:05.44,0:00:09.63,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 55 858 l 665 858 b 673 858 679 864 679 872 l 679 961 b 679 969 673 975 665 975 l 55 975 b 47 975 41 969 41 961 l 41 872 b 41 864 47 858 55 858{\p0}
+Dialogue: 1,0:00:05.44,0:00:09.63,Cap,,0,0,0,,The weights are zero point two\Nnine nine for red,
+Dialogue: 0,0:00:09.63,0:00:12.56,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 65 858 l 655 858 b 663 858 669 864 669 872 l 669 961 b 669 969 663 975 655 975 l 65 975 b 57 975 51 969 51 961 l 51 872 b 51 864 57 858 65 858{\p0}
+Dialogue: 1,0:00:09.63,0:00:12.56,Cap,,0,0,0,,zero point five eight seven for\Ngreen,
+Dialogue: 0,0:00:12.56,0:00:15.49,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 910 l 678 910 b 685 910 692 916 692 924 l 692 961 b 692 969 685 975 678 975 l 42 975 b 35 975 28 969 28 961 l 28 924 b 28 916 35 910 42 910{\p0}
+Dialogue: 1,0:00:12.56,0:00:15.49,Cap,,0,0,0,,zero point one one four for blue.
+Dialogue: 0,0:00:15.49,0:00:19.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 88 858 l 632 858 b 640 858 646 864 646 872 l 646 961 b 646 969 640 975 632 975 l 88 975 b 80 975 74 969 74 961 l 74 872 b 74 864 80 858 88 858{\p0}
+Dialogue: 1,0:00:15.49,0:00:19.26,Cap,,0,0,0,,They are not arbitrary: they\Nfollow the eye's sensitivity.
+Dialogue: 0,0:00:19.26,0:00:23.45,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 28 858 l 692 858 b 699 858 706 864 706 872 l 706 961 b 706 969 699 975 692 975 l 28 975 b 21 975 14 969 14 961 l 14 872 b 14 864 21 858 28 858{\p0}
+Dialogue: 1,0:00:19.26,0:00:23.45,Cap,,0,0,0,,Green dominates because human\Nvision is most sensitive to green.
+Dialogue: 0,0:00:23.45,0:00:27.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 54 858 l 666 858 b 673 858 680 864 680 872 l 680 961 b 680 969 673 975 666 975 l 54 975 b 47 975 40 969 40 961 l 40 872 b 40 864 47 858 54 858{\p0}
+Dialogue: 1,0:00:23.45,0:00:27.22,Cap,,0,0,0,,Blue barely registers, so it gets\Nthe smallest share.
+Dialogue: 0,0:00:27.22,0:00:30.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 88 858 l 632 858 b 640 858 646 864 646 872 l 646 961 b 646 969 640 975 632 975 l 88 975 b 80 975 74 969 74 961 l 74 872 b 74 864 80 858 88 858{\p0}
+Dialogue: 1,0:00:27.22,0:00:30.98,Cap,,0,0,0,,Add the weighted channels\Ntogether, and you get luma.
+Dialogue: 0,0:00:30.98,0:00:33.92,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 100 858 l 620 858 b 628 858 634 864 634 872 l 634 961 b 634 969 628 975 620 975 l 100 975 b 92 975 86 969 86 961 l 86 872 b 86 864 92 858 100 858{\p0}
+Dialogue: 1,0:00:30.98,0:00:33.92,Cap,,0,0,0,,So the conversion is just a\Nmatrix.
+Dialogue: 0,0:00:33.92,0:00:39.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 689 858 695 864 695 872 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 872 b 25 864 31 858 39 858{\p0}
+Dialogue: 1,0:00:33.92,0:00:39.78,Cap,,0,0,0,,Multiply the RGB pixel by a three\Nby three matrix, and out come Y,
+Dialogue: 0,0:00:39.78,0:00:41.03,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 245 910 l 475 910 b 483 910 489 916 489 924 l 489 961 b 489 969 483 975 475 975 l 245 975 b 237 975 231 969 231 961 l 231 924 b 231 916 237 910 245 910{\p0}
+Dialogue: 1,0:00:39.78,0:00:41.03,Cap,,0,0,0,,Cb, and Cr.
+Dialogue: 0,0:00:41.03,0:00:43.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 97 858 l 623 858 b 631 858 637 864 637 872 l 637 961 b 637 969 631 975 623 975 l 97 975 b 89 975 83 969 83 961 l 83 872 b 83 864 89 858 97 858{\p0}
+Dialogue: 1,0:00:41.03,0:00:43.96,Cap,,0,0,0,,The first row is those luma\Nweights:
+Dialogue: 0,0:00:43.96,0:00:48.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 68 858 l 652 858 b 660 858 666 864 666 872 l 666 961 b 666 969 660 975 652 975 l 68 975 b 60 975 54 969 54 961 l 54 872 b 54 864 60 858 68 858{\p0}
+Dialogue: 1,0:00:43.96,0:00:48.15,Cap,,0,0,0,,zero point two nine nine, zero\Npoint five eight seven,
+Dialogue: 0,0:00:48.15,0:00:50.25,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 123 910 l 597 910 b 605 910 611 916 611 924 l 611 961 b 611 969 605 975 597 975 l 123 975 b 115 975 109 969 109 961 l 109 924 b 109 916 115 910 123 910{\p0}
+Dialogue: 1,0:00:48.15,0:00:50.25,Cap,,0,0,0,,zero point one one four.
+Dialogue: 0,0:00:50.25,0:00:54.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 858 l 683 858 b 690 858 697 864 697 872 l 697 961 b 697 969 690 975 683 975 l 37 975 b 30 975 23 969 23 961 l 23 872 b 23 864 30 858 37 858{\p0}
+Dialogue: 1,0:00:50.25,0:00:54.85,Cap,,0,0,0,,The other rows mix the channels\Ninto the two difference signals.
+Dialogue: 0,0:00:54.85,0:00:57.36,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 79 858 l 641 858 b 649 858 655 864 655 872 l 655 961 b 655 969 649 975 641 975 l 79 975 b 71 975 65 969 65 961 l 65 872 b 65 864 71 858 79 858{\p0}
+Dialogue: 1,0:00:54.85,0:00:57.36,Cap,,0,0,0,,Going back uses the inverse\Nmatrix.
+Dialogue: 0,0:00:57.36,0:01:01.55,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 54 858 l 666 858 b 673 858 680 864 680 872 l 680 961 b 680 969 673 975 666 975 l 54 975 b 47 975 40 969 40 961 l 40 872 b 40 864 47 858 54 858{\p0}
+Dialogue: 1,0:00:57.36,0:01:01.55,Cap,,0,0,0,,But the coefficients come from\Nthe primaries of the standard,
+Dialogue: 0,0:01:01.55,0:01:05.32,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 78 858 l 642 858 b 650 858 656 864 656 872 l 656 961 b 656 969 650 975 642 975 l 78 975 b 70 975 64 969 64 961 l 64 872 b 64 864 70 858 78 858{\p0}
+Dialogue: 1,0:01:01.55,0:01:05.32,Cap,,0,0,0,,six oh one, seven oh nine, or\Ntwenty twenty.
+Dialogue: 0,0:01:05.32,0:01:09.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 688 858 694 864 694 872 l 694 961 b 694 969 688 975 680 975 l 40 975 b 32 975 26 969 26 961 l 26 872 b 26 864 32 858 40 858{\p0}
+Dialogue: 1,0:01:05.32,0:01:09.09,Cap,,0,0,0,,Decode with the wrong one, and\Nevery color shifts.

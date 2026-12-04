@@ -41,9 +41,9 @@ Episode 7 — What is SDR? — https://www.facebook.com/reel/4770764346486503
 Episode 8 — What is an sRGB texture? — coming soon
 Episode 9 — What is a LUT? — coming soon
 Episode 10 — What is ITU Recommendations BT Standards? — coming soon
-Episode 11 — What is YCbCr? — coming soon
-Episode 12 — What is YCbCr matrix? — coming soon
-Episode 13 — What is a YCbCr texture? — coming soon
+Episode 11 — What is Y′CbCr? — coming soon
+Episode 12 — What is Y′CbCr matrix? — coming soon
+Episode 13 — What is Y′CbCr texture? — coming soon
 Episode 14 — What is DCI-P3? — coming soon
 Episode 15 — What is HDR? — coming soon
 Episode 16 — What is VK_EXT_swapchain_colorspace? — coming soon
@@ -61,7 +61,7 @@ Episode 27 — How does paint work? — coming soon
 Episode 28 — H.273 / CICP — coming soon
 Episode 29 — What is a rainbow? — coming soon
 
-(Episode list updated Dec 4, 2026 to the 29-episode order: the combined Y'CbCr episode split into Episode 11 "What is YCbCr?" and Episode 12 "What is YCbCr matrix?", the texture episode became Episode 13, everything after shifted +1, H.273/CICP is Episode 28, and a new finale, Episode 29 "What is a rainbow?", closes the series. PENDING: the live Facebook TOC post still shows the 25-episode list — it gets rewritten to this 29-episode list (with durations added beside each entry, per the owner's Dec 4, 2026 request) at the TOC's next pass, which rides with Ep8's launch on Dec 9, 2026. Do not patch the post separately.)
+(Episode list updated Dec 4, 2026 to the 29-episode order: the combined Y'CbCr episode split into Episode 11 "What is Y′CbCr?" and Episode 12 "What is Y′CbCr matrix?", the texture episode became Episode 13, everything after shifted +1, H.273/CICP is Episode 28, and a new finale, Episode 29 "What is a rainbow?", closes the series. PENDING: the live Facebook TOC post still shows the 25-episode list — it gets rewritten to this 29-episode list (with durations added beside each entry, per the owner's Dec 4, 2026 request) at the TOC's next pass, which rides with Ep8's launch on Dec 9, 2026. Do not patch the post separately.)
 ```
 
 ---

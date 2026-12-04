@@ -1,4 +1,4 @@
-# Episode 11 — What is a YCbCr texture? — build manifest
+# Episode 11 — What is Y′CbCr texture? — build manifest
 
 Goal: this episode must be re-creatable from scratch from this folder.
 Run `python3 make_clips.py`, then `python3 build_umbrella.py`, then

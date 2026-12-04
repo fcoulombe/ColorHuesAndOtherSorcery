@@ -87,49 +87,57 @@ Quand la vidéo est devenue numérique, cette même division a été numérisée
 C'est le Y′CbCr.
 
 23
-00:01:22,200 --> 00:01:27,009
-Ce canal de luminosité s'appelle la luma, et le prime compte.
+00:01:22,200 --> 00:01:25,776
+Alors, pourquoi cette transformation permet-elle une telle économie ?
 
 24
-00:01:27,009 --> 00:01:29,195
-Y prime n'est pas Y.
+00:01:25,776 --> 00:01:29,351
+En RGB, les trois canaux sont fortement corrélés :
 
 25
-00:01:29,195 --> 00:01:34,441
-Le Y simple est la luminance, une mesure linéaire de la lumière.
+00:01:29,351 --> 00:01:35,310
+l'essentiel de ce que dit le vert, le rouge et le bleu le disent déjà.
 
 26
-00:01:34,441 --> 00:01:37,938
-Y prime est une luminosité encodée en gamma,
+00:01:35,310 --> 00:01:40,078
+La luminosité est stockée trois fois, et cette répétition, c'est la redondance.
 
 27
-00:01:37,938 --> 00:01:41,436
-calculée à partir d'un RGB corrigé en gamma.
+00:01:40,078 --> 00:01:43,256
+La transformation dépense les bits de façon inégale.
 
 28
-00:01:41,436 --> 00:01:44,933
-Dans le BT.601, c'est une somme pondérée :
+00:01:43,256 --> 00:01:48,420
+La luminosité est concentrée dans Y prime, une seule fois, à pleine précision,
 
 29
-00:01:44,933 --> 00:01:48,431
-zéro virgule deux neuf neuf fois le rouge,
+00:01:48,420 --> 00:01:54,380
+et Cb et Cr ne portent que ce qui reste : les différences de couleur.
 
 30
-00:01:48,431 --> 00:01:52,365
-plus zéro virgule cinq huit sept fois le vert,
+00:01:54,380 --> 00:01:58,352
+C'est dans le détail des couleurs que se cache l'économie.
 
 31
-00:01:52,365 --> 00:01:56,300
-plus zéro virgule un un quatre fois le bleu.
+00:01:58,352 --> 00:02:02,325
+L'œil ne peut pas séparer le détail fin des couleurs,
 
 32
-00:01:56,300 --> 00:02:03,732
-Cb est le signal de différence de bleu, et Cr est le signal de différence de rouge.
+00:02:02,325 --> 00:02:07,093
+ni les coins extrêmes saturés sur lesquels le RGB dépensait ses codes.
 
 33
-00:02:03,732 --> 00:02:05,918
-Le vert n'est jamais stocké.
+00:02:07,093 --> 00:02:12,654
+Reconvertissez en RGB, et l'aller-retour ne montre son coût qu'à un seul endroit :
 
 34
-00:02:05,918 --> 00:02:07,667
-Il revient par soustraction.
+00:02:12,654 --> 00:02:14,641
+les bords entre les couleurs.
+
+35
+00:02:14,641 --> 00:02:17,422
+Vingt-quatre bits par pixel deviennent environ douze.
+
+36
+00:02:17,422 --> 00:02:20,600
+La prochaine fois, nous démonterons la conversion elle-même.

@@ -87,41 +87,61 @@ Quando il video è diventato digitale, quella stessa divisione è stata digitali
 Quello è Y′CbCr.
 
 23
-00:01:22,200 --> 00:01:26,793
-Quel canale di luminosità si chiama luma, e l'apice conta.
+00:01:22,200 --> 00:01:25,400
+Allora, perché questa rimappatura permette un simile risparmio?
 
 24
-00:01:26,793 --> 00:01:29,089
-Y primo non è Y.
+00:01:25,400 --> 00:01:31,400
+In RGB, i tre canali sono fortemente correlati: quasi tutto ciò che dice il verde,
 
 25
-00:01:29,089 --> 00:01:34,141
-La Y semplice è la luminanza, una misura lineare della luce.
+00:01:31,400 --> 00:01:35,000
+il rosso e il blu lo stanno già dicendo.
 
 26
-00:01:34,141 --> 00:01:41,030
-Y primo è una luminosità codificata in gamma, calcolata da un RGB corretto in gamma.
+00:01:35,000 --> 00:01:39,800
+La luminosità viene memorizzata tre volte, e quella ripetizione è la ridondanza.
 
 27
-00:01:41,030 --> 00:01:47,459
-Nel BT.601, è una somma pesata: zero virgola due nove nove per il rosso,
+00:01:39,800 --> 00:01:43,000
+La rimappatura spende i bit in modo diseguale.
 
 28
-00:01:47,459 --> 00:01:51,593
-più zero virgola cinque otto sette per il verde,
+00:01:43,000 --> 00:01:48,200
+La luminosità viene concentrata nella Y primo, una sola volta, a piena precisione,
 
 29
-00:01:51,593 --> 00:01:55,726
-più zero virgola uno uno quattro per il blu.
+00:01:48,200 --> 00:01:53,400
+e Cb e Cr portano solo ciò che resta: le differenze di colore.
 
 30
-00:01:55,726 --> 00:02:03,533
-Cb è il segnale di differenza del blu, e Cr è il segnale di differenza del rosso.
+00:01:53,400 --> 00:01:57,400
+È nel dettaglio del colore che si nasconde il risparmio.
 
 31
-00:02:03,533 --> 00:02:06,289
-Il verde non viene mai memorizzato.
+00:01:57,400 --> 00:02:01,000
+L'occhio non può separare il dettaglio fine del colore,
 
 32
-00:02:06,289 --> 00:02:07,667
-Torna per sottrazione.
+00:02:01,000 --> 00:02:05,800
+né gli angoli estremi saturi su cui l'RGB spendeva i suoi codici.
+
+33
+00:02:05,800 --> 00:02:07,000
+Riconverti in RGB,
+
+34
+00:02:07,000 --> 00:02:13,000
+e il viaggio di andata e ritorno mostra il suo costo in un solo punto:
+
+35
+00:02:13,000 --> 00:02:15,000
+i bordi tra i colori.
+
+36
+00:02:15,000 --> 00:02:17,800
+Ventiquattro bit per pixel diventano circa dodici.
+
+37
+00:02:17,800 --> 00:02:20,600
+La prossima volta, smonteremo la conversione stessa.

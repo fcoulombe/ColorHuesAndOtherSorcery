@@ -1,4 +1,40 @@
-# Episode 11 — What is YCbCr? — Manifest
+# Episode 11 — What is Y′CbCr? — Manifest
+
+## RESTRUCTURE — Dec 4, 2026 (owner decision, later pass)
+The weighted-sum beat (the combined episode's beat 2, this folder's
+beat 3 since the split) LEFT this episode: the owner ruled it
+duplicates the Y row of Episode 12's conversion matrix, so its
+"why the weights" folded into Episode 12's matrix-beat opening
+instead of moving as a standalone beat. Its take and clips are
+preserved here, not deleted: audio-umbrella/beat3-weighted-sum.bak.mp3,
+clips/beat3-weighted-sum.bak.mp4, clips/portrait/beat3-weighted-sum.bak.mp4.
+Beat 3 is now the NEW closing beat, "The remap is the saving"
+(approved scope, Dec 4, 2026): in sRGB the three channels repeat the
+same brightness (the redundancy); the remap concentrates brightness
+into Y′ once at full precision while Cb/Cr carry only the colour
+differences, so the losses hide in fine colour detail and saturated
+corners; an honest round trip (chroma subsampled 2×2, inverted)
+shows the difference only on colour edges; tally 24 → ~12 bits per
+pixel. 132 words, Rueful Umbrella, plain "YCbCr" spoken (display
+Y′CbCr), no episode numbers — it closes pointing forward ("Next
+time, we take the conversion itself apart"). Animation `b_save` in
+make_clips.py: four staged pages (channel brightness pictures → the
+remap → round trip + amplified difference → bit-budget bars),
+~30 fps, word-share sentence onsets; subtitles regenerated in all
+7 languages (EN 39 cues). Portrait layout keeps every label below
+the persistent header banner and clear of the MarginV 330 caption
+zone (fixed after a first build showed the Y′ label behind the
+banner; re-rendered and rebuilt, duration unchanged).
+Continuity audit: origins beat ends "That is YCbCr." → the remap
+beat opens "So why does the remap save anything?" — reads clean;
+no other spoken references to the weighted-sum beat as a separate
+beat exist in this episode.
+VM build verification (Dec 4, 2026): plains 140.63 s (segments
+29.70 / 52.50 / 58.43), with-intro-outro finals 157.63 s,
+7 subtitle tracks per final. Frame grabs verified: intro card
+"What is Y′CbCr?" (prime, hue 295.1°), new-beat stages in both
+orientations. The Mac deliverable is the owner's rebuild from the
+synced inputs (clean step required — the segment set changed).
 
 ## SPLIT — Dec 4, 2026 (owner decision)
 This episode is part 1 of the former combined "What is Y'CbCr / YUV?"
@@ -11,7 +47,7 @@ is that split digitised; staged broadcast-diagram animation in
 make_clips.py `b_orig`, phased to the sentence onsets; subtitle cues
 translated in all 7 of this folder's subtitle languages), and (3)
 the combined episode's beat 2. The combined episode's beats 3–6
-became Episode 12, "What is YCbCr matrix?" (ep12-ycbcr-matrix);
+became Episode 12, "What is Y′CbCr matrix?" (ep12-ycbcr-matrix);
 their pre-split takes/clips are preserved here as
 beat{3,4,5,6}-pre-split.bak.* and the combined finals in
 out/stale-pre-split-2026-12-04/.

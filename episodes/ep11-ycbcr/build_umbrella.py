@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild Episode 11 — What is YCbCr? from the assets here.
+"""Rebuild Episode 11 — What is Y′CbCr? from the assets here.
 
 Outputs (out/):
   ep11-ycbcr-episode-landscape.mp4 / -with-intro.mp4 / -with-intro-outro.mp4
@@ -273,7 +273,7 @@ def loop_fc(clip, target, slowed=1.0, out="v"):
 # Rendered programmatically here, so headers re-render per language.
 from PIL import Image as _Image, ImageDraw as _ImageDraw, ImageFont as _ImageFont  # noqa: E402
 
-HEADERS = ["Y'CbCr family", "Television roots", "Luma vs luminance"]
+HEADERS = ["Y'CbCr family", "Television roots", "The remap is the saving"]
 HDR_DIR = os.path.join(HERE, "headers")
 os.makedirs(HDR_DIR, exist_ok=True)
 _FB = ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if os.path.exists("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf") else os.path.expanduser("~/Library/Fonts/DejaVuSans-Bold.ttf"))
@@ -422,7 +422,7 @@ print("portrait done", dur(port))
 # ---------- episode title card (2.5s, silent, stereo 48k) ----------
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance  # noqa: E402
 EP_LABEL = ""  # no episode numbering in the episode itself (owner, Nov 26, 2026)
-EP_TITLE = "What is YCbCr?"
+EP_TITLE = "What is Y′CbCr?"
 COVER = os.path.join(HERE, "..", "..", "cover-page-image.png")
 FB_T = ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if os.path.exists("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf") else os.path.expanduser("~/Library/Fonts/DejaVuSans-Bold.ttf"))
 FR_T = ("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf" if os.path.exists("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf") else os.path.expanduser("~/Library/Fonts/DejaVuSans.ttf"))

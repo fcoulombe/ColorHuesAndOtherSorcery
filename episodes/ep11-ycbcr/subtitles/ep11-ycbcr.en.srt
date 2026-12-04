@@ -91,53 +91,65 @@ When video went digital, that same split was digitised.
 That is Y′CbCr.
 
 24
-00:01:22,200 --> 00:01:27,142
-That brightness channel is called luma, and the prime matters.
+00:01:22,200 --> 00:01:25,524
+So why does the remap save anything?
 
 25
-00:01:27,142 --> 00:01:34,061
-The Y in Y′CbCr is a Y′, and a Y′ is not plain Y.
+00:01:25,524 --> 00:01:29,322
+In RGB, the three channels are strongly correlated:
 
 26
-00:01:34,061 --> 00:01:38,509
-Plain Y is luminance, a linear measure of light.
+00:01:29,322 --> 00:01:34,545
+most of what green says, red and blue are already saying.
 
 27
-00:01:38,509 --> 00:01:40,980
-The Y′ is gamma-encoded brightness,
+00:01:34,545 --> 00:01:36,919
+Brightness is stored three times,
 
 28
-00:01:40,980 --> 00:01:42,957
-computed from gamma-corrected RGB.
+00:01:36,919 --> 00:01:39,767
+and that repetition is the redundancy.
 
 29
-00:01:42,957 --> 00:01:46,416
-In BT.601, it is a weighted sum:
+00:01:39,767 --> 00:01:42,616
+The remap spends the bits unevenly.
 
 30
-00:01:46,416 --> 00:01:49,875
-zero point two nine nine times red,
+00:01:42,616 --> 00:01:47,364
+Brightness is concentrated into the Y′ once, at full precision,
 
 31
-00:01:49,875 --> 00:01:53,829
-plus zero point five eight seven times green,
+00:01:47,364 --> 00:01:53,062
+and Cb and Cr carry only what is left: the colour differences.
 
 32
-00:01:53,829 --> 00:01:57,783
-plus zero point one one four times blue.
+00:01:53,062 --> 00:01:56,385
+Colour detail is where the savings hide.
 
 33
-00:01:57,783 --> 00:02:00,254
-Cb is the blue-difference signal,
+00:01:56,385 --> 00:01:59,709
+The eye cannot separate fine colour detail,
 
 34
-00:02:00,254 --> 00:02:03,219
-and Cr is the red-difference signal.
+00:01:59,709 --> 00:02:04,457
+or the extreme saturated corners RGB was spending codes on.
 
 35
-00:02:03,219 --> 00:02:05,196
-Green is never stored.
+00:02:04,457 --> 00:02:06,356
+Convert back to RGB,
 
 36
-00:02:05,196 --> 00:02:07,667
-It comes back by subtraction.
+00:02:06,356 --> 00:02:11,579
+and the round trip shows its cost in one place only:
+
+37
+00:02:11,579 --> 00:02:13,478
+the edges between colours.
+
+38
+00:02:13,478 --> 00:02:16,802
+Twenty-four bits per pixel become about twelve.
+
+39
+00:02:16,802 --> 00:02:20,600
+Next time, we take the conversion itself apart.
