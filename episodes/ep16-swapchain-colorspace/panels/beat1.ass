@@ -1,0 +1,53 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:06.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 53 858 l 667 858 b 675 858 681 864 681 872 l 681 961 b 681 969 675 975 667 975 l 53 975 b 45 975 39 969 39 961 l 39 872 b 39 864 45 858 53 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:06.39,Cap,,0,0,0,,Last episode took HDR apart —\NPQ, HLG, the 2020 gamut —
+Dialogue: 0,0:00:06.39,0:00:08.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 59 910 l 661 910 b 669 910 675 916 675 924 l 675 961 b 675 969 669 975 661 975 l 59 975 b 51 975 45 969 45 961 l 45 924 b 45 916 51 910 59 910{\p0}
+Dialogue: 1,0:00:06.39,0:00:08.91,Cap,,0,0,0,,and left one question hanging.
+Dialogue: 0,0:00:08.91,0:00:13.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 676 858 682 864 682 872 l 682 961 b 682 969 676 975 668 975 l 52 975 b 44 975 38 969 38 961 l 38 872 b 38 864 44 858 52 858{\p0}
+Dialogue: 1,0:00:08.91,0:00:13.61,Cap,,0,0,0,,Your pipeline now finishes with\Npixels encoded for HDR —
+Dialogue: 0,0:00:13.61,0:00:17.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 48 858 l 672 858 b 680 858 686 864 686 872 l 686 961 b 686 969 680 975 672 975 l 48 975 b 40 975 34 969 34 961 l 34 872 b 34 864 40 858 48 858{\p0}
+Dialogue: 1,0:00:13.61,0:00:17.22,Cap,,0,0,0,,how does the display know that\Nis what they are?
+Dialogue: 0,0:00:17.22,0:00:18.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 121 910 l 599 910 b 606 910 613 916 613 924 l 613 961 b 613 969 606 975 599 975 l 121 975 b 114 975 107 969 107 961 l 107 924 b 107 916 114 910 121 910{\p0}
+Dialogue: 1,0:00:17.22,0:00:18.91,Cap,,0,0,0,,Pixels are just numbers.
+Dialogue: 0,0:00:18.91,0:00:25.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 858 l 687 858 b 695 858 701 864 701 872 l 701 961 b 701 969 695 975 687 975 l 33 975 b 25 975 19 969 19 961 l 19 872 b 19 864 25 858 33 858{\p0}
+Dialogue: 1,0:00:18.91,0:00:25.35,Cap,,0,0,0,,Nothing in an eight bit value says\NsRGB, PQ, or linear light.
+Dialogue: 0,0:00:25.35,0:00:29.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 56 858 l 664 858 b 671 858 678 864 678 872 l 678 961 b 678 969 671 975 664 975 l 56 975 b 49 975 42 969 42 961 l 42 872 b 42 864 49 858 56 858{\p0}
+Dialogue: 1,0:00:25.35,0:00:29.22,Cap,,0,0,0,,The meaning has to travel with\Nthe image — in Vulkan,
+Dialogue: 0,0:00:29.22,0:00:30.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 193 910 l 527 910 b 535 910 541 916 541 924 l 541 961 b 541 969 535 975 527 975 l 193 975 b 185 975 179 969 179 961 l 179 924 b 179 916 185 910 193 910{\p0}
+Dialogue: 1,0:00:29.22,0:00:30.70,Cap,,0,0,0,,as a declaration.
+Dialogue: 0,0:00:30.70,0:00:34.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 96 858 l 624 858 b 631 858 638 864 638 872 l 638 961 b 638 969 631 975 624 975 l 96 975 b 89 975 82 969 82 961 l 82 872 b 82 864 89 858 96 858{\p0}
+Dialogue: 1,0:00:30.70,0:00:34.33,Cap,,0,0,0,,Creating a swapchain, you\Nchoose a surface format:
+Dialogue: 0,0:00:34.33,0:00:38.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 64 858 l 656 858 b 664 858 670 864 670 872 l 670 961 b 670 969 664 975 656 975 l 64 975 b 56 975 50 969 50 961 l 50 872 b 50 864 56 858 64 858{\p0}
+Dialogue: 1,0:00:34.33,0:00:38.59,Cap,,0,0,0,,a pixel format, and beside it, a\Ncolor space.
+Dialogue: 0,0:00:38.59,0:00:41.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 858 l 683 858 b 691 858 697 864 697 872 l 697 961 b 697 969 691 975 683 975 l 37 975 b 29 975 23 969 23 961 l 23 872 b 23 864 29 858 37 858{\p0}
+Dialogue: 1,0:00:38.59,0:00:41.33,Cap,,0,0,0,,The format says how the bits are\Nstored.
+Dialogue: 0,0:00:41.33,0:00:45.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 57 858 l 663 858 b 670 858 677 864 677 872 l 677 961 b 677 969 670 975 663 975 l 57 975 b 50 975 43 969 43 961 l 43 872 b 43 864 50 858 57 858{\p0}
+Dialogue: 1,0:00:41.33,0:00:45.54,Cap,,0,0,0,,The color space says what the\Nvalues mean: which primaries,
+Dialogue: 0,0:00:45.54,0:00:46.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 175 910 l 545 910 b 553 910 559 916 559 924 l 559 961 b 559 969 553 975 545 975 l 175 975 b 167 975 161 969 161 961 l 161 924 b 161 916 167 910 175 910{\p0}
+Dialogue: 1,0:00:45.54,0:00:46.87,Cap,,0,0,0,,which white point,
+Dialogue: 0,0:00:46.87,0:00:50.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 61 858 l 659 858 b 667 858 673 864 673 872 l 673 961 b 673 969 667 975 659 975 l 61 975 b 53 975 47 969 47 961 l 47 872 b 47 864 53 858 61 858{\p0}
+Dialogue: 1,0:00:46.87,0:00:50.78,Cap,,0,0,0,,which transfer function the\Npresentation engine assumes.
+Dialogue: 0,0:00:50.78,0:00:55.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 693 858 699 864 699 872 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 872 b 21 864 27 858 35 858{\p0}
+Dialogue: 1,0:00:50.78,0:00:55.09,Cap,,0,0,0,,And notice what it does not do: it\Nconverts nothing.
+Dialogue: 0,0:00:55.09,0:00:59.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 858 l 687 858 b 695 858 701 864 701 872 l 701 961 b 701 969 695 975 687 975 l 33 975 b 25 975 19 969 19 961 l 19 872 b 19 864 25 858 33 858{\p0}
+Dialogue: 1,0:00:55.09,0:00:59.20,Cap,,0,0,0,,The encoding is the application's\Njob, in its shaders.
+Dialogue: 0,0:00:59.20,0:01:03.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 858 l 677 858 b 685 858 691 864 691 872 l 691 961 b 691 969 685 975 677 975 l 43 975 b 35 975 29 969 29 961 l 29 872 b 29 864 35 858 43 858{\p0}
+Dialogue: 1,0:00:59.20,0:01:03.41,Cap,,0,0,0,,The declaration just tells the\Nother side how to read what you
+Dialogue: 0,0:01:03.41,0:01:04.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 290 910 l 430 910 b 437 910 444 916 444 924 l 444 961 b 444 969 437 975 430 975 l 290 975 b 283 975 276 969 276 961 l 276 924 b 276 916 283 910 290 910{\p0}
+Dialogue: 1,0:01:03.41,0:01:04.46,Cap,,0,0,0,,wrote.
+Dialogue: 0,0:01:04.46,0:01:06.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 93 910 l 627 910 b 635 910 641 916 641 924 l 641 961 b 641 969 635 975 627 975 l 93 975 b 85 975 79 969 79 961 l 79 924 b 79 916 85 910 93 910{\p0}
+Dialogue: 1,0:01:04.46,0:01:06.50,Cap,,0,0,0,,It mirrors the texture story:
+Dialogue: 0,0:01:06.50,0:01:11.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 61 858 l 659 858 b 666 858 673 864 673 872 l 673 961 b 673 969 666 975 659 975 l 61 975 b 54 975 47 969 47 961 l 47 872 b 47 864 54 858 61 858{\p0}
+Dialogue: 1,0:01:06.50,0:01:11.80,Cap,,0,0,0,,an sRGB texture declares how\Nincoming values get decoded;
+Dialogue: 0,0:01:11.80,0:01:15.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 91 858 l 629 858 b 636 858 643 864 643 872 l 643 961 b 643 969 636 975 629 975 l 91 975 b 84 975 77 969 77 961 l 77 872 b 77 864 84 858 91 858{\p0}
+Dialogue: 1,0:01:11.80,0:01:15.00,Cap,,0,0,0,,this declares how outgoing\Nvalues will be read.
