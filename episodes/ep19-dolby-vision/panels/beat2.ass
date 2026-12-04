@@ -1,0 +1,55 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.63,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 102 858 l 618 858 b 626 858 632 864 632 872 l 632 961 b 632 969 626 975 618 975 l 102 975 b 94 975 88 969 88 961 l 88 872 b 88 864 94 858 102 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:03.63,Cap,,0,0,0,,Remember HDR10's static\Nmetadata:
+Dialogue: 0,0:00:03.63,0:00:06.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 69 858 l 651 858 b 659 858 665 864 665 872 l 665 961 b 665 969 659 975 651 975 l 69 975 b 61 975 55 969 55 961 l 55 872 b 55 864 61 858 69 858{\p0}
+Dialogue: 1,0:00:03.63,0:00:06.17,Cap,,0,0,0,,one description for the whole\Nfilm —
+Dialogue: 0,0:00:06.17,0:00:09.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 60 858 l 660 858 b 667 858 674 864 674 872 l 674 961 b 674 969 667 975 660 975 l 60 975 b 53 975 46 969 46 961 l 46 872 b 46 864 53 858 60 858{\p0}
+Dialogue: 1,0:00:06.17,0:00:09.85,Cap,,0,0,0,,the mastering display's colour\Nvolume, the brightest pixel,
+Dialogue: 0,0:00:09.85,0:00:12.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 77 910 l 643 910 b 651 910 657 916 657 924 l 657 961 b 657 969 651 975 643 975 l 77 975 b 69 975 63 969 63 961 l 63 924 b 63 916 69 910 77 910{\p0}
+Dialogue: 1,0:00:09.85,0:00:12.04,Cap,,0,0,0,,the brightest average frame.
+Dialogue: 0,0:00:12.04,0:00:16.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 78 858 l 642 858 b 649 858 656 864 656 872 l 656 961 b 656 969 649 975 642 975 l 78 975 b 71 975 64 969 64 961 l 64 872 b 64 864 71 858 78 858{\p0}
+Dialogue: 1,0:00:12.04,0:00:16.22,Cap,,0,0,0,,One set of numbers, and the\Ntelevision guesses the rest.
+Dialogue: 0,0:00:16.22,0:00:19.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 858 l 677 858 b 685 858 691 864 691 872 l 691 961 b 691 969 685 975 677 975 l 43 975 b 35 975 29 969 29 961 l 29 872 b 29 864 35 858 43 858{\p0}
+Dialogue: 1,0:00:16.22,0:00:19.85,Cap,,0,0,0,,Dolby Vision replaces the guess\Nwith instructions.
+Dialogue: 0,0:00:19.85,0:00:21.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 112 910 l 608 910 b 616 910 622 916 622 924 l 622 961 b 622 969 616 975 608 975 l 112 975 b 104 975 98 969 98 961 l 98 924 b 98 916 104 910 112 910{\p0}
+Dialogue: 1,0:00:19.85,0:00:21.91,Cap,,0,0,0,,It starts with an analysis:
+Dialogue: 0,0:00:21.91,0:00:26.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 858 l 689 858 b 697 858 703 864 703 872 l 703 961 b 703 969 697 975 689 975 l 31 975 b 23 975 17 969 17 961 l 17 872 b 17 864 23 858 31 858{\p0}
+Dialogue: 1,0:00:21.91,0:00:26.20,Cap,,0,0,0,,the mastering system measures\Nevery scene — its brightest pixel,
+Dialogue: 0,0:00:26.20,0:00:29.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 910 l 668 910 b 676 910 682 916 682 924 l 682 961 b 682 969 676 975 668 975 l 52 975 b 44 975 38 969 38 961 l 38 924 b 38 916 44 910 52 910{\p0}
+Dialogue: 1,0:00:26.20,0:00:29.09,Cap,,0,0,0,,its averages, its colour volume.
+Dialogue: 0,0:00:29.09,0:00:33.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 48 858 l 672 858 b 679 858 686 864 686 872 l 686 961 b 686 969 679 975 672 975 l 48 975 b 41 975 34 969 34 961 l 34 872 b 34 864 41 858 48 858{\p0}
+Dialogue: 1,0:00:29.09,0:00:33.59,Cap,,0,0,0,,In the grade, once the master is\Nfinished on a reference display,
+Dialogue: 0,0:00:33.59,0:00:37.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 858 l 689 858 b 697 858 703 864 703 872 l 703 961 b 703 969 697 975 689 975 l 31 975 b 23 975 17 969 17 961 l 17 872 b 17 864 23 858 31 858{\p0}
+Dialogue: 1,0:00:33.59,0:00:37.52,Cap,,0,0,0,,the colourist authors trims on top\Nof those measurements:
+Dialogue: 0,0:00:37.52,0:00:42.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 51 858 l 669 858 b 676 858 683 864 683 872 l 683 961 b 683 969 676 975 669 975 l 51 975 b 44 975 37 969 37 961 l 37 872 b 37 864 44 858 51 858{\p0}
+Dialogue: 1,0:00:37.52,0:00:42.52,Cap,,0,0,0,,metadata, scene by scene — in\Nthe fullest form, shot by shot,
+Dialogue: 0,0:00:42.52,0:00:44.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 127 910 l 593 910 b 600 910 607 916 607 924 l 607 961 b 607 969 600 975 593 975 l 127 975 b 120 975 113 969 113 961 l 113 924 b 113 916 120 910 127 910{\p0}
+Dialogue: 1,0:00:42.52,0:00:44.54,Cap,,0,0,0,,even frame by frame —
+Dialogue: 0,0:00:44.54,0:00:48.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 858 l 677 858 b 685 858 691 864 691 872 l 691 961 b 691 969 685 975 677 975 l 43 975 b 35 975 29 969 29 961 l 29 872 b 29 864 35 858 43 858{\p0}
+Dialogue: 1,0:00:44.54,0:00:48.20,Cap,,0,0,0,,describing how each scene\Nshould be tone mapped down to
+Dialogue: 0,0:00:48.20,0:00:51.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 132 858 l 588 858 b 595 858 602 864 602 872 l 602 961 b 602 969 595 975 588 975 l 132 975 b 125 975 118 969 118 961 l 118 872 b 118 864 125 858 132 858{\p0}
+Dialogue: 1,0:00:48.20,0:00:51.87,Cap,,0,0,0,,a lesser display's peak\Nbrightness and gamut,
+Dialogue: 0,0:00:51.87,0:00:55.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 89 858 l 631 858 b 638 858 645 864 645 872 l 645 961 b 645 969 638 975 631 975 l 89 975 b 82 975 75 969 75 961 l 75 872 b 75 864 82 858 89 858{\p0}
+Dialogue: 1,0:00:51.87,0:00:55.83,Cap,,0,0,0,,checked against real target\Ndisplays before it ships.
+Dialogue: 0,0:00:55.83,0:01:00.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 32 858 l 688 858 b 696 858 702 864 702 872 l 702 961 b 702 969 696 975 688 975 l 32 975 b 24 975 18 969 18 961 l 18 872 b 18 864 24 858 32 858{\p0}
+Dialogue: 1,0:00:55.83,0:01:00.33,Cap,,0,0,0,,At home, your set reads the trims\Nwritten for its class of display,
+Dialogue: 0,0:01:00.33,0:01:02.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 181 910 l 539 910 b 547 910 553 916 553 924 l 553 961 b 553 969 547 975 539 975 l 181 975 b 173 975 167 969 167 961 l 167 924 b 167 916 173 910 181 910{\p0}
+Dialogue: 1,0:01:00.33,0:01:02.33,Cap,,0,0,0,,and follows them.
+Dialogue: 0,0:01:02.33,0:01:05.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 50 858 l 670 858 b 678 858 684 864 684 872 l 684 961 b 684 969 678 975 670 975 l 50 975 b 42 975 36 969 36 961 l 36 872 b 36 864 42 858 50 858{\p0}
+Dialogue: 1,0:01:02.33,0:01:05.70,Cap,,0,0,0,,The tone mapping still happens\Ninside your television —
+Dialogue: 0,0:01:05.70,0:01:10.63,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 858 l 682 858 b 690 858 696 864 696 872 l 696 961 b 696 969 690 975 682 975 l 38 975 b 30 975 24 969 24 961 l 24 872 b 24 864 30 858 38 858{\p0}
+Dialogue: 1,0:01:05.70,0:01:10.63,Cap,,0,0,0,,but it follows the colourist's map\Ninstead of inventing its own.
+Dialogue: 0,0:01:10.63,0:01:13.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 63 858 l 657 858 b 664 858 671 864 671 872 l 671 961 b 671 969 664 975 657 975 l 63 975 b 56 975 49 969 49 961 l 49 872 b 49 864 56 858 63 858{\p0}
+Dialogue: 1,0:01:10.63,0:01:13.50,Cap,,0,0,0,,Static metadata describes the\Nfilm.
+Dialogue: 0,0:01:13.50,0:01:15.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 128 910 l 592 910 b 600 910 606 916 606 924 l 606 961 b 606 969 600 975 592 975 l 128 975 b 120 975 114 969 114 961 l 114 924 b 114 916 120 910 128 910{\p0}
+Dialogue: 1,0:01:13.50,0:01:15.70,Cap,,0,0,0,,Dynamic trims direct it.

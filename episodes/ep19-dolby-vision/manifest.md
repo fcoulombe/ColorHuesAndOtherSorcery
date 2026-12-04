@@ -1,0 +1,185 @@
+# Episode 19 — What is Dolby Vision? — build manifest
+
+Goal: this episode must be re-creatable from scratch from this folder.
+Run `python3 build.py` here (chain: make_clips.py → build_umbrella.py
+→ make_subtitles.py → join_umbrella.py) to rebuild everything into
+`out/`.
+
+Displayed as **Episode 19**. Closes the owner's Dec 3, 2026 HDR arc
+("an episode to take apart pq, then log, then dolby vision"), after
+Episode 17 (What is PQ?) and Episode 18 (What is HLOG?), before the
+RGBM and BC6H pair (Episodes 20–21). 29-episode order, Dec 4, 2026.
+Card hue follows the DISPLAY number: hue(19) = 315.1° (golden-angle
+table in build-tools/make_intro_cards.py).
+
+STATUS (Dec 4, 2026): BUILD-READY, VM-verified short of the finals.
+Per the owner's Dec 4 steering, NO final encode was run on the VM:
+the deliverable finals come from the owner's clean Mac rebuild —
+`python3 clean_all.py ep19-dolby-vision` then the PATH-prefixed
+`build_all.py ep19-dolby-vision`. Everything the Mac build needs is
+in this folder and verified as listed below; `out/` is intentionally
+empty.
+
+## SOURCE note
+Narration is the owner-approved script draft of Dec 3, 2026
+(files/doc-review/ep19-dolby-vision-script-draft-2026-12-03.md),
+609 words, 4 beats (1 PQ, plus intent · 2 Trims · 3 The open rival ·
+4 A product, not just a format; 8/9/10/10 sentences), with the TWO
+mandatory spoken-reference fixes in the DEVIATIONS section below
+and no other wording changes. "P Q", "H D R", "H D R ten" and
+"H D R ten plus" are letter-spaced / spelled in the TTS text;
+DISPLAY carries PQ / HDR / HDR10 / HDR10+ / ST 2084 / Dolby Vision
+via panels.DISPLAY replacements. Content anchors: PQ (ST 2084)
+base at 12-bit; per-scene dynamic metadata/trims vs HDR10's static
+metadata (ST 2086 / MaxCLL / MaxFALL); dual-layer heritage →
+single-layer delivery today; HDR10+ (SMPTE ST 2094-40) as the open
+rival, one neutral paragraph; certification/licensing as the
+product layer. Factual anchors are in source.md.
+
+## DEVIATIONS from the draft (all mandated, Dec 4, 2026)
+(a) Beat 1 narration — the draft predates the final renumbering and
+    pointed at the HDR episode's 2014 first-to-market material by a
+    stale number (HDR is now Episode 15):
+    BEFORE: "Dolby Vision came first — Episode Twelve told that story: launched in twenty fourteen, the first H D R format on the market."
+    AFTER:  "Dolby Vision came first — the H D R episode told that story: launched in twenty fourteen, the first H D R format on the market."
+(b) Beat 3 narration — same stale reference for the HDR10+
+    introduction (also Episode 15's material):
+    BEFORE: "H D R ten plus — met briefly back in Episode Twelve — does a similar job on the same P Q base"
+    AFTER:  "H D R ten plus — met briefly back in the H D R episode — does a similar job on the same P Q base"
+(c) Visual notes — the draft cited the PQ-curve block
+    inconsistently (beat 1's note "from Episode 16", beat 4's "from
+    Episode 15"; PQ is Episode 17). Reconciled in production: the
+    block is Episode 17's PQ material, labelled on screen
+    "ST 2084 — PQ" exactly as the note itself prescribes, and NO
+    episode number is printed on screen anywhere (series rule).
+    The same fixed references (the HDR episode, never "Episode
+    Twelve") are carried in every translated script and subtitle
+    track; a grep over script.md / panels.py / make_subtitles.py and
+    all script.<lang>.md files confirms no stale "Episode Twelve"
+    reference remains in any narration text (the string survives
+    only in this manifest's and the script/source headers'
+    before/after record of the fix itself).
+No other narration changes.
+
+## Inputs
+- `script.md` — narration per beat (with fixes (a)/(b) applied);
+  `panels.py` carries the same text as NARR (TTS form) and DISPLAY
+  (caption form).
+- `audio-umbrella/beat1..4.mp3` — Rueful Umbrella takes
+  (avocado_v2:vd2_somber_umbrella), recorded Dec 4, 2026 via
+  build-tools/umbrella_record.py. Raw durations 59.00 / 69.96 /
+  66.96 / 48.84 s; fitted (atempo 0.92) 64.13 / 76.04 / 72.78 /
+  53.09 s (148 / 135 / 137 / 136 wpm fitted — no dragged or
+  false-start takes; ASR transcripts match the FIXED script,
+  including "the HDR episode told that story" in beat 1 and "met
+  briefly back in the HDR episode" in beat 3).
+- `clips/beatN.mp4` — programmatic clips (make_clips.py, PIL +
+  numpy + stdlib only, 30 fps true unique frames, full segment
+  length; rendered + frame-verified on the VM Dec 4, 2026): beat 1
+  — the layer stack: the PQ curve block (ST 2084 — open standard)
+  as base layer with a 12-bit badge, an enhancement-layer slab
+  sliding in on top (dual-layer heritage) then dissolving away,
+  leaving the single PQ layer plus a slim metadata envelope
+  ("authored shot by shot" / "the intent"). Beat 2 — a film strip
+  of scenes under ONE static HDR10 card (ST 2086 · MaxCLL ·
+  MaxFALL) while a television guesses (dashed, wobbling curve);
+  the strip re-runs with a trim card clipped to EACH scene,
+  authored at a colourist's desk block, and the television reads
+  the card for its "1,000-nit class" badge and redraws its curve to
+  follow. Beat 3 — two parallel pipelines from one shared master:
+  Dolby Vision path with a "licensed" stamp, HDR10+ path with an
+  "open — royalty-free" stamp (SMPTE ST 2094-40 on screen), both
+  running scene-by-scene metadata cards into two televisions
+  showing near-identical pictures under a "same master" tag;
+  neither path is highlighted over the other; badges-on-the-box
+  strip (Dolby Vision only / HDR10+ only / both) closes the beat.
+  Beat 4 — a chain of five blocks (authoring tools, mastering
+  display, encoder, decoder, display) with a "certified" stamp and
+  check landing on each link in narration order and a licence tag
+  hanging from the chain; the closing shot splits: the bare PQ
+  curve alone ("a standard — free to use") vs the same curve
+  inside the full certified chain ("a product").
+- `timings.json` — ASR-anchored caption timings (make_timings.py,
+  faster-whisper word onsets; cache
+  /tmp/ep19-dolby-vision-asr-cache). Patch vs the stock file:
+  _expand_number handles 2000-series years ("2014" → ["twenty",
+  "fourteen"]) and any other ≥1000 number digit-by-digit, which
+  otherwise crashed the alignment on this episode's ASR stream.
+- `subtitles/` — 8 SRTs + EN Studio SRT from make_subtitles.py
+  (cue counts: en 75, fr 73, es 72, it 70, pt-br 65, pt-pt 66,
+  zh 60, pa 65), all sentence-aligned 1:1 with the English
+  (8/9/10/10 sentences per beat), tiling the plain's 266.88 s
+  exactly. Translated scripts script.<lang>.md exist for
+  fr/es/it/pt-br/pt-pt/zh/pa (machine-draft header; Spanish neutral
+  tú, no voseo; pt-BR and pt-PT genuinely distinct). NO Hindi
+  track (Ep9/Ep17 precedent; Hindi is the owner's separate call).
+  Translated DUBS were not recorded (separate later step,
+  series-wide).
+- Intro/outro cards at hue 315.1° via build-tools/make_intro_
+  cards.py / make_outro_cards.py (label-free sting art; portrait
+  card title-first; frame-verified in both orientations).
+- TAIL_PAD = {1: 0.16, 2: 0.38, 3: 0.30} in panels.py,
+  build_umbrella.py and make_clips.py — sized from the takes'
+  measured fitted trailing tails (0.57 / 0.35 / 0.43 s, ASR
+  speech_end vs fitted take length) for ~0.73 s of join air;
+  segment tails are bridged by the room-tone bed at the takes' own
+  pause floor (pause-centre probe, as Ep9/Ep17) — never bare
+  digital silence.
+
+## Audio-chain fixes inherited from Ep9/Ep17's build_umbrella.py
+Kept exactly as the model episodes: loudnorm PTS fix
+(`apad,atrim,apad=whole_dur` — sample-exact segment narration),
+graph-trimmed streams with 0.3 s of mux headroom (no dropped AAC
+tail frames), portrait audio led by `aresample=48000:async=1` +
+asetpts rebase, and plains assembled by DECODING (assemble_plain —
+never stream-copy concat). The compressor + measured loudnorm +
+residual-trim chain targets −16 LUFS / TP −1.5.
+
+## Dec 4, 2026 — production + VM verification (build-ready)
+
+Timeline (fitted, from timings.json + TAIL_PAD): segments 64.29 /
+76.42 / 73.08 / 53.09 s; expected plain 266.88 s both orientations;
+expected with-intro-outro final ≈ 283.9 s (10.00 s card + plain +
+1.0 s end hold + 6.01 s outro). Chapters: 0:10 PQ, plus intent /
+1:14 Trims / 2:30 The open rival / 3:43 A product, not just a
+format (chapters.md).
+
+Encode chain proven on the REAL segments (per the owner's
+no-VM-finals steering, the full build_umbrella.py segment/plain
+build was run on the VM as the proof, measured, and `out/` then
+cleared back to empty): landscape segments 64.37 / 76.50 / 73.12 /
+53.12 s, portrait segments 64.30 / 76.43 / 73.10 / 53.10 s (fitted
+targets 64.29 / 76.42 / 73.08 / 53.09 — frame/mux rounding only);
+plains 266.93 s landscape / 266.94 s portrait (timeline-derived
+expectation 266.88 s). Beat 1's landscape segment: h264 + AAC
+stereo 48 kHz, integrated loudness −16.01 LUFS (TP −3.40 dBTP);
+the plains measure −16.01 LUFS landscape / −16.03 LUFS portrait.
+Test join (intro card + beat-1 segment, stream copy, in /tmp)
+embedded exactly 8 mov_text subtitle streams via
+join_umbrella.embed_subs (eng first/default, spa, fra, ita, pan,
+por ×2, zho). Frame-verified from the RENDERED clips and the built
+segments, both orientations: beat 1 layer stack (enhancement slab
+over the ST 2084 base, dissolve to single layer + metadata
+envelope, 12-bit badge), beat 2 static card + guessing TV then
+per-scene trim cards + following TV (badge "1,000-nit class"
+legible), beat 3 twin pipelines equally lit with licensed /
+open—royalty-free stamps and the badges strip, beat 4 certified
+chain + licence tag and the closing standard-vs-product split;
+portrait persistent banners ("PQ, plus intent", "The open rival")
+centred inside the x 72..648 safe zone, burned captions in the
+MarginV 330 zone clear of the content band; intro/outro cards at
+hue 315.1°. Three clip defects were caught by frame inspection and
+fixed at the source during production: an alpha-composite bug that
+blacked out beat 1's enhancement-layer window, beat 2's clipped
+display-class badge + overflowing static-card line, beat 3's
+bottom-band collisions (stamp / ownership line / badges), and
+in-clip titles overlapping the build's topic headers in beats 1/2/4
+(titles now fade in after the header leaves; the beat-2 static card
+moved clear). NOT LAUNCHED — launch is the owner's call. The
+owner's Mac rebuild owns the deliverable finals:
+`python3 clean_all.py ep19-dolby-vision` then the PATH-prefixed
+`build_all.py ep19-dolby-vision`. Mac sync: script.md was written
+to the Mac by device files.write on Dec 4, 2026 and byte-verified
+(5,060 B, read-back size matches — the Mac was online); the
+remaining inputs flush via the dashboard cron / the owner's
+rebuild.
