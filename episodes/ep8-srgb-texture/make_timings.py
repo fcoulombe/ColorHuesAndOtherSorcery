@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ASR-anchored caption timings for Episode 8 — What is an sRGB texture?
+"""ASR-anchored caption timings for Episode 8 — What is an sRGB Texture?
 
 Why this exists (Nov 30, 2026): the burned portrait captions and the
 SRTs were timed by word share — every cue got a slice of its beat

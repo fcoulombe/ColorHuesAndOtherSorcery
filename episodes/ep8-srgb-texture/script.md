@@ -1,4 +1,4 @@
-# Episode 8 — What is an sRGB texture?
+# Episode 8 — What is an sRGB Texture?
 
 Displayed as Episode 8. Split from Episode 13 (What is SDR?) on
 Dec 1, 2026 (owner decision): Ep7's six-beat cut ran ~7.8 minutes

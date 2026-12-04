@@ -1,4 +1,4 @@
-"""Animated programmatic clips for Episode 8 — What is an sRGB texture?
+"""Animated programmatic clips for Episode 8 — What is an sRGB Texture?
 (1280x720).
 
 Created Dec 1, 2026 by splitting Episode 7 (ep7-sdr, "What is SDR?"):

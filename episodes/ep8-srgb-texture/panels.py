@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Captions for Episode 8 — What is an sRGB texture? (720x1280 portrait .ass).
+"""Captions for Episode 8 — What is an sRGB Texture? (720x1280 portrait .ass).
 
 New portrait pattern (owner correction, Nov 25, 2026): no persistent panel —
 panels.py serves captions only; write_ass() splits the DISPLAY narration

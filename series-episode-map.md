@@ -78,7 +78,7 @@ this either.
    Gamma Correction · Tone mapping (unheaded)
 7. **What is SDR? (Standard Dynamic Range)** (SDR tab) — TEXT, moderately thin — **was 13**
    SDR (CRT-based, ~100 cd/m², Rec.709/sRGB, gamma EOTF) · sRGB · sRGB transfer function (gamma ~2.2 + linear toe)
-8. **What is an sRGB texture?** (split from Ep 7, Dec 1, 2026; renamed Dec 2, 2026) — BUILT as ep8-srgb-texture (folder renamed Dec 3, 2026)
+8. **What is an sRGB Texture?** (split from Ep 7, Dec 1, 2026; renamed Dec 2, 2026) — BUILT as ep8-srgb-texture (folder renamed Dec 3, 2026)
    when to use sRGB textures and framebuffers (the linear-rendering rule, lit-sphere proof; beat added Dec 2, 2026) · sRGB texture sampling (views, linear filtering) · sRGB framebuffer/swapchain blending (linear blending, MSAA resolve, compute bypass)
 9. **What is a LUT?** — PRODUCED Dec 3, 2026 from the approved script draft (doc-review/ep9-lut-script-draft-2026-12-03.md, used verbatim): finals 307.37 s landscape / 307.43 s portrait, 8 subtitle streams (no Hindi), −15.93/−15.95 LUFS; no manuscript coverage exists (a book-section draft for the SDR tab rides with the script draft — still unapproved, manuscript untouched)
    Lookup tables for colour: precompute a transform once, then each pixel is a table read · 1D LUTs per channel (transfer functions) · 3D LUTs as a lattice over RGB, with interpolation · the math-vs-table trade-offs · LUTs as creative artifacts (grades, film emulation, show LUTs, game looks) · the limits (frozen snapshot, lattice precision)

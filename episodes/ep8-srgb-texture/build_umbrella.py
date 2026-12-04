@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild Episode 8 — What is an sRGB texture? from the assets in this folder.
+"""Rebuild Episode 8 — What is an sRGB Texture? from the assets in this folder.
 
 Outputs (out/):
   ep7-sdr-episode-landscape.mp4 / -with-intro.mp4 / -with-intro-outro.mp4
@@ -397,7 +397,7 @@ print("portrait done", dur(port))
 # ---------- episode title card (2.5s, silent, stereo 48k) ----------
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance  # noqa: E402
 EP_LABEL = ""  # no episode numbering in the episode itself (owner, Nov 26, 2026)
-EP_TITLE = "What is an sRGB texture?"
+EP_TITLE = "What is an sRGB Texture?"
 COVER = os.path.join(HERE, "..", "..", "cover-page-image.png")
 FB_T = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 FR_T = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"

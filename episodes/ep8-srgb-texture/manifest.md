@@ -1,4 +1,4 @@
-# Episode 8 — What is an sRGB texture? — build manifest
+# Episode 8 — What is an sRGB Texture? — build manifest
 
 Goal: this episode must be re-creatable from scratch from this folder.
 Run `python3 make_clips.py`, then `python3 build_umbrella.py`, then

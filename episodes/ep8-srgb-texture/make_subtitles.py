@@ -2,7 +2,7 @@
 # Translations in this file are an AI-assisted, file-in/file-out step:
 # sentence-aligned text produced with an LLM (manual paste in/out by
 # default; optional endpoint config in build-tools/llm_config.py).
-"""Sentence-level subtitles for Episode 8 — What is an sRGB texture?, in 7 languages.
+"""Sentence-level subtitles for Episode 8 — What is an sRGB Texture?, in 7 languages.
 
 English sentences come from panels.DISPLAY. Translations below are
 sentence-aligned 1:1 with the English (same sentences, same order, same beat
@@ -377,7 +377,7 @@ def main():
     titles = {1: "When do you use an sRGB texture?",
               2: "sRGB Texture Sampling", 3: "sRGB Framebuffer Blending"}
     for lang in ("fr", "es", "it", "pt", "zh", "pa"):
-        lines = [f"# Episode 8 — What is an sRGB texture? ({NAMES[lang]})",
+        lines = [f"# Episode 8 — What is an sRGB Texture? ({NAMES[lang]})",
                  "",
                  "> Machine-drafted translation (Nov 25, 2026) — native-speaker review recommended before publishing.",
                  ""]
