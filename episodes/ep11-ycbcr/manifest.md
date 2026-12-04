@@ -1,4 +1,31 @@
-# Episode 10 — What is Y'CbCr / YUV? — Manifest
+# Episode 11 — What is YCbCr? — Manifest
+
+## SPLIT — Dec 4, 2026 (owner decision)
+This episode is part 1 of the former combined "What is Y'CbCr / YUV?"
+episode: the model and where it comes from. Its beats are (1) the
+combined episode's beat 1, (2) a NEW origins beat written and
+recorded for the split (Rueful Umbrella; the analog-TV roots —
+black-and-white compatibility and scarce bandwidth forced the
+luminance/chrominance split; PAL's YUV, NTSC's YIQ; digital Y'CbCr
+is that split digitised; staged broadcast-diagram animation in
+make_clips.py `b_orig`, phased to the sentence onsets; subtitle cues
+translated in all 7 of this folder's subtitle languages), and (3)
+the combined episode's beat 2. The combined episode's beats 3–6
+became Episode 12, "What is YCbCr matrix?" (ep12-ycbcr-matrix);
+their pre-split takes/clips are preserved here as
+beat{3,4,5,6}-pre-split.bak.* and the combined finals in
+out/stale-pre-split-2026-12-04/.
+
+VM build verification (Dec 4, 2026): plains 127.67 s (segments
+29.70 / 52.50 / 45.47), with-intro-outro finals 144.70 s, 7 subtitle
+tracks per final, −16.02 LUFS (landscape plain). Joins verified by
+lag-aligned cross-correlation (global lag 1216 samples = AAC
+priming, corr 0.9999; join 1 corr 1.0000, join 2 corr 0.9999).
+Intro cards regenerated with the new title (hue unchanged 295.1°),
+settled frame checked in the final. The Mac deliverable is the
+owner's rebuild from the synced inputs. Everything below this
+section is the combined episode's pre-split manifest, kept as
+history.
 
 ## Inputs
 - `source.md` — verbatim text of the Google Doc's "Y'CbCr" tab (retrieved Nov 25, 2026), plus its linked Wikipedia articles (YCbCr, Chroma subsampling, Luma).

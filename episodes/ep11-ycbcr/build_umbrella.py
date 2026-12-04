@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild Episode 10 — What is Y'CbCr / YUV? from the assets here.
+"""Rebuild Episode 11 — What is YCbCr? from the assets here.
 
 Outputs (out/):
   ep11-ycbcr-episode-landscape.mp4 / -with-intro.mp4 / -with-intro-outro.mp4
@@ -224,8 +224,8 @@ def _bed_gain_db(audio, frag):
         return -33.25
 
 
-BEAT_CLIP = {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6}  # beat -> clips/beatN.mp4
-NBEATS = 6
+BEAT_CLIP = {1: 1, 2: 2, 3: 3}  # beat -> clips/beatN.mp4
+NBEATS = 3
 
 
 def run(cmd):
@@ -273,9 +273,7 @@ def loop_fc(clip, target, slowed=1.0, out="v"):
 # Rendered programmatically here, so headers re-render per language.
 from PIL import Image as _Image, ImageDraw as _ImageDraw, ImageFont as _ImageFont  # noqa: E402
 
-HEADERS = ["Y'CbCr family", "Luma vs luminance",
-           "Conversion sRGB to Y'CbCr", "Range — full vs TV",
-           "Chroma subsampling", "Plane layout"]
+HEADERS = ["Y'CbCr family", "Television roots", "Luma vs luminance"]
 HDR_DIR = os.path.join(HERE, "headers")
 os.makedirs(HDR_DIR, exist_ok=True)
 _FB = ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if os.path.exists("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf") else os.path.expanduser("~/Library/Fonts/DejaVuSans-Bold.ttf"))
@@ -314,7 +312,10 @@ SEG_HDR_FILTER = ("[2:v]format=rgba,fade=t=in:st=0:d=0.3:alpha=1,"
 # the audio chain pads with apad and the visual fills via loop_fc.
 # Since Dec 1, 2026 the pad is bridged by the room-tone bed above
 # (apad's exact digital zeros read as a cut -- see the bed header).
-TAIL_PAD = {2: 0.700, 4: 0.466, 5: 0.361}
+# Split (Dec 4, 2026): beat 3 is the combined episode's old beat 2 and
+# keeps its 0.700 pad; the new origins beat 2 gets 0.500 (its take ends
+# close to the voice, like the audited tight joins).
+TAIL_PAD = {2: 0.500, 3: 0.700}
 
 seg_durs = {}
 for beat in range(1, NBEATS + 1):
@@ -421,7 +422,7 @@ print("portrait done", dur(port))
 # ---------- episode title card (2.5s, silent, stereo 48k) ----------
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance  # noqa: E402
 EP_LABEL = ""  # no episode numbering in the episode itself (owner, Nov 26, 2026)
-EP_TITLE = "What is Y'CbCr / YUV?"
+EP_TITLE = "What is YCbCr?"
 COVER = os.path.join(HERE, "..", "..", "cover-page-image.png")
 FB_T = ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if os.path.exists("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf") else os.path.expanduser("~/Library/Fonts/DejaVuSans-Bold.ttf"))
 FR_T = ("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf" if os.path.exists("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf") else os.path.expanduser("~/Library/Fonts/DejaVuSans.ttf"))

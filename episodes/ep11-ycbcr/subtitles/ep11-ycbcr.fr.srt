@@ -31,217 +31,105 @@ Une fois séparés, la couleur peut être stockée à moindre coût,
 et l'image reste fidèle.
 
 9
-00:00:29,700 --> 00:00:34,509
-Ce canal de luminosité s'appelle la luma, et le prime compte.
+00:00:29,700 --> 00:00:33,253
+Le Y′CbCr n'a pas été inventé pour les ordinateurs.
 
 10
-00:00:34,509 --> 00:00:36,695
-Y prime n'est pas Y.
+00:00:33,253 --> 00:00:38,384
+Il a été inventé pour la télévision, et la télévision avait un problème.
 
 11
-00:00:36,695 --> 00:00:41,941
-Le Y simple est la luminance, une mesure linéaire de la lumière.
+00:00:38,384 --> 00:00:43,121
+Des millions de postes noir et blanc étaient déjà dans les foyers,
 
 12
-00:00:41,941 --> 00:00:45,438
-Y prime est une luminosité encodée en gamma,
+00:00:43,121 --> 00:00:47,463
+et les nouvelles émissions en couleur devaient quand même fonctionner dessus.
 
 13
-00:00:45,438 --> 00:00:48,936
-calculée à partir d'un RGB corrigé en gamma.
+00:00:47,463 --> 00:00:51,016
+Les ingénieurs ont donc divisé l'image en deux :
 
 14
-00:00:48,936 --> 00:00:52,433
-Dans le BT.601, c'est une somme pondérée :
+00:00:51,016 --> 00:00:55,753
+un signal portant la luminosité seule, que les anciens postes pouvaient afficher,
 
 15
-00:00:52,433 --> 00:00:55,931
-zéro virgule deux neuf neuf fois le rouge,
+00:00:55,753 --> 00:01:00,489
+et un second signal, beaucoup plus étroit, ne portant que la couleur.
 
 16
-00:00:55,931 --> 00:00:59,865
-plus zéro virgule cinq huit sept fois le vert,
+00:01:00,489 --> 00:01:02,068
+Les ondes étaient précieuses,
 
 17
-00:00:59,865 --> 00:01:03,800
-plus zéro virgule un un quatre fois le bleu.
+00:01:02,068 --> 00:01:07,989
+et l'œil se soucie bien plus des détails de luminosité que des détails de couleur,
 
 18
-00:01:03,800 --> 00:01:11,232
-Cb est le signal de différence de bleu, et Cr est le signal de différence de rouge.
+00:01:07,989 --> 00:01:10,753
+donc la couleur a eu les restes.
 
 19
-00:01:11,232 --> 00:01:13,418
-Le vert n'est jamais stocké.
+00:01:10,753 --> 00:01:13,516
+Le PAL a appelé sa division YUV.
 
 20
-00:01:13,418 --> 00:01:15,167
-Il revient par soustraction.
+00:01:13,516 --> 00:01:16,279
+Le NTSC a appelé la sienne YIQ.
 
 21
-00:01:15,167 --> 00:01:17,687
-La conversion n'est donc qu'une matrice.
+00:01:16,279 --> 00:01:21,016
+Quand la vidéo est devenue numérique, cette même division a été numérisée.
 
 22
-00:01:17,687 --> 00:01:25,250
-Multipliez le pixel RGB par une matrice trois par trois, et il en sort Y′, Cb et Cr.
+00:01:21,016 --> 00:01:22,200
+C'est le Y′CbCr.
 
 23
-00:01:25,250 --> 00:01:31,132
-La première ligne contient ces poids de luma : zéro virgule deux neuf neuf,
+00:01:22,200 --> 00:01:27,009
+Ce canal de luminosité s'appelle la luma, et le prime compte.
 
 24
-00:01:31,132 --> 00:01:35,333
-zéro virgule cinq huit sept, zéro virgule un un quatre.
+00:01:27,009 --> 00:01:29,195
+Y prime n'est pas Y.
 
 25
-00:01:35,333 --> 00:01:40,795
-Les autres lignes mélangent les canaux pour former les deux signaux de différence.
+00:01:29,195 --> 00:01:34,441
+Le Y simple est la luminance, une mesure linéaire de la lumière.
 
 26
-00:01:40,795 --> 00:01:43,316
-Le retour utilise la matrice inverse.
+00:01:34,441 --> 00:01:37,938
+Y prime est une luminosité encodée en gamma,
 
 27
-00:01:43,316 --> 00:01:48,357
-Mais les coefficients viennent des primaires de la norme, six zéro un,
+00:01:37,938 --> 00:01:41,436
+calculée à partir d'un RGB corrigé en gamma.
 
 28
-00:01:48,357 --> 00:01:51,298
-sept zéro neuf ou deux mille vingt.
+00:01:41,436 --> 00:01:44,933
+Dans le BT.601, c'est une somme pondérée :
 
 29
-00:01:51,298 --> 00:01:55,080
-Décodez avec la mauvaise, et chaque couleur se décale.
+00:01:44,933 --> 00:01:48,431
+zéro virgule deux neuf neuf fois le rouge,
 
 30
-00:01:55,080 --> 00:01:56,220
-Ensuite, la plage.
+00:01:48,431 --> 00:01:52,365
+plus zéro virgule cinq huit sept fois le vert,
 
 31
-00:01:56,220 --> 00:01:58,880
-En plage limitée, aussi appelée plage TV,
+00:01:52,365 --> 00:01:56,300
+plus zéro virgule un un quatre fois le bleu.
 
 32
-00:01:58,880 --> 00:02:04,581
-la luma huit bits n'utilise que les valeurs de code seize à deux cent trente-cinq,
+00:01:56,300 --> 00:02:03,732
+Cb est le signal de différence de bleu, et Cr est le signal de différence de rouge.
 
 33
-00:02:04,581 --> 00:02:07,621
-et la chroma seize à deux cent quarante.
+00:02:03,732 --> 00:02:05,918
+Le vert n'est jamais stocké.
 
 34
-00:02:07,621 --> 00:02:12,942
-Les valeurs en dessous et au-dessus sont la marge haute et la marge basse,
-
-35
-00:02:12,942 --> 00:02:18,262
-une convention de l'ère de la diffusion qui laissait de la place au dépassement.
-
-36
-00:02:18,262 --> 00:02:22,443
-La plage complète utilise tout, de zéro à deux cent cinquante-cinq.
-
-37
-00:02:22,443 --> 00:02:27,763
-Si un lecteur lit du limité comme du complet, ou l'inverse, l'image semble délavée,
-
-38
-00:02:27,763 --> 00:02:30,424
-ou ses ombres s'écrasent vers le noir.
-
-39
-00:02:30,424 --> 00:02:35,573
-C'est là que se fait la vraie économie : le sous-échantillonnage de la chroma.
-
-40
-00:02:35,573 --> 00:02:40,723
-Vos yeux résolvent les détails de luminosité bien mieux que les détails de couleur,
-
-41
-00:02:40,723 --> 00:02:45,872
-donc la couleur peut être échantillonnée à une résolution plus basse que la luma.
-
-42
-00:02:45,872 --> 00:02:50,286
-La notation compte les échantillons dans un bloc de quatre par deux.
-
-43
-00:02:50,286 --> 00:02:53,597
-Le 4:4:4 garde la couleur complète à chaque pixel.
-
-44
-00:02:53,597 --> 00:02:57,643
-Le 4:2:2 garde la moitié de la résolution horizontale de couleur.
-
-45
-00:02:57,643 --> 00:03:01,321
-Le 4:2:0 ne garde qu'un quart des échantillons de couleur.
-
-46
-00:03:01,321 --> 00:03:05,367
-Mais le ratio ne dit pas où se trouve l'échantillon conservé.
-
-47
-00:03:05,367 --> 00:03:10,517
-En vidéo, il se trouve sur le bord gauche de son bloc, à mi-hauteur.
-
-48
-00:03:10,517 --> 00:03:14,563
-Dans une image fixe JPEG, il se trouve en plein centre.
-
-49
-00:03:14,563 --> 00:03:15,666
-Un demi-échantillon d'écart.
-
-50
-00:03:15,666 --> 00:03:17,873
-Reconstruisez l'image avec la mauvaise position,
-
-51
-00:03:17,873 --> 00:03:21,551
-et la couleur se décale des contours auxquels elle appartient.
-
-52
-00:03:21,551 --> 00:03:23,391
-C'est le frangeage de couleur.
-
-53
-00:03:23,391 --> 00:03:27,437
-Les contours restent nets, parce que la luma ne baisse jamais.
-
-54
-00:03:27,437 --> 00:03:29,451
-Enfin, comment c'est stocké.
-
-55
-00:03:29,451 --> 00:03:35,999
-Dans les formats packed, tous les composants sont ensemble dans un seul tableau,
-
-56
-00:03:35,999 --> 00:03:37,510
-pixel après pixel.
-
-57
-00:03:37,510 --> 00:03:43,050
-Dans les formats planar, chaque composant a son propre tableau :
-
-58
-00:03:43,050 --> 00:03:47,079
-toute la luma d'abord, puis toute la chroma.
-
-59
-00:03:47,079 --> 00:03:53,123
-Le YUV420 planar est la disposition vidéo la plus courante de toutes.
-
-60
-00:03:53,123 --> 00:03:56,649
-Strictement, YUV désigne l'ancien encodage analogique PAL.
-
-61
-00:03:56,649 --> 00:04:00,678
-Le Y′CbCr numérique est quand même appelé YUV,
-
-62
-00:04:00,678 --> 00:04:05,211
-et les codes FourCC existent pour tuer cette ambiguïté.
+00:02:05,918 --> 00:02:07,667
+Il revient par soustraction.

@@ -22,6 +22,8 @@ Files per episode come from the project `out/` folder: `<slug>-episode-landscape
 - **Threads:** DECIDED Nov 28, 2026 — follows Instagram: the show's Threads comes from the new show Instagram account @ColorHuesAndOtherSorcery. His @frankycou Threads (active, ~197 posts) stays personal.
 - **LinkedIn:** François Coulombe — linkedin.com/in/francoiscoulombe (Graphics Software Engineer at Meta, Montréal; 500+ connections; posting dormant ~3 years; no Page administered). Plan: personal-profile native video + written insight; no Page needed. DECIDED Nov 28, 2026: LinkedIn is the ONLY platform that stays on his personal profile. **PLAN SETTLED Nov 30, 2026 (owner):** (1) a launch post presenting the show first, then (2) two episode posts per week to catch up through Ep1–Ep6 (~3 weeks), then (3) one post per episode in sync with the weekly releases (LinkedIn stays last in the launch sequence). Drafts — the launch post plus all six episode posts, each a native landscape video with a short professional hook and the YouTube + Facebook Reel links — live in `publishing/linkedin-plan.md`. **HOLD LIFTED Nov 30, 2026** — the owner approved the launch-post text and gave the final go ("Post the launch post as drafted"), lifting the Nov 28, 2026 "hold off posting on linkedin" hold. **LAUNCH POST LIVE Nov 30, 2026** on his personal profile: https://www.linkedin.com/feed/update/urn:li:activity:7533210820072366081/ — native Ep1 landscape video with the approved launch text, plus both owner adds applied: the show cover art (`files/cover-original.png`) set as the video’s custom thumbnail, and a "YouTube channel: https://www.youtube.com/channel/UCFpOE1dInU0ZuboeaW1r-zQ" line added after the Facebook Page line. Audience Anyone/Global, no hashtags. The episode posts follow the settled pace above (two per week catching up through Ep6, then weekly in sync); drafts in `publishing/linkedin-plan.md`.
 
+- **Profile links standard (owner direction Dec 4, 2026):** every show profile carries all three links — the YouTube channel (https://www.youtube.com/channel/UCFpOE1dInU0ZuboeaW1r-zQ), the Facebook Page (https://www.facebook.com/ColorHuesAndOtherSorcery), and the GitHub repo (https://github.com/fcoulombe/ColorHuesAndOtherSorcery, the episodes' build source). Applied Dec 4, 2026 to the YouTube channel's links, the Facebook Page's links, and the owner's LinkedIn profile. Future show accounts get all three at setup: Instagram (@ColorHuesAndOtherSorcery, when created) and TikTok (new account, Dec 28, 2026).
+
 ---
 
 ## Series TOC post — corrected text (prepared Dec 1, 2026; APPLIED Dec 2, 2026 at the Ep7 launch)
@@ -39,26 +41,45 @@ Episode 7 — What is SDR? — https://www.facebook.com/reel/4770764346486503
 Episode 8 — What is an sRGB texture? — coming soon
 Episode 9 — What is a LUT? — coming soon
 Episode 10 — What is ITU Recommendations BT Standards? — coming soon
-Episode 11 — What is Y'CbCr / YUV? — coming soon
-Episode 12 — What is a YCbCr texture? — coming soon
-Episode 13 — What is DCI-P3? — coming soon
-Episode 14 — What is HDR? — coming soon
-Episode 15 — What is VK_EXT_swapchain_colorspace? — coming soon
-Episode 16 — What is PQ? — coming soon
-Episode 17 — What is HLOG? — coming soon
-Episode 18 — What is Dolby Vision? — coming soon
-Episode 19 — What is RGBM? — coming soon
-Episode 20 — What is BC6H? — coming soon
-Episode 21 — What is Light and Perception? — coming soon
-Episode 22 — What is Optic and Lenses? — coming soon
-Episode 23 — Display Fundamentals — coming soon
-Episode 24 — Projectors Technology — coming soon
-Episode 25 — Screens Technology — coming soon
-Episode 26 — How does paint work? — coming soon
-Episode 27 — H.273 / CICP — coming soon
+Episode 11 — What is YCbCr? — coming soon
+Episode 12 — What is YCbCr matrix? — coming soon
+Episode 13 — What is a YCbCr texture? — coming soon
+Episode 14 — What is DCI-P3? — coming soon
+Episode 15 — What is HDR? — coming soon
+Episode 16 — What is VK_EXT_swapchain_colorspace? — coming soon
+Episode 17 — What is PQ? — coming soon
+Episode 18 — What is HLOG? — coming soon
+Episode 19 — What is Dolby Vision? — coming soon
+Episode 20 — What is RGBM? — coming soon
+Episode 21 — What is BC6H? — coming soon
+Episode 22 — What is Light and Perception? — coming soon
+Episode 23 — What is Optic and Lenses? — coming soon
+Episode 24 — Display Fundamentals — coming soon
+Episode 25 — Projectors Technology — coming soon
+Episode 26 — Screens Technology — coming soon
+Episode 27 — How does paint work? — coming soon
+Episode 28 — H.273 / CICP — coming soon
+Episode 29 — What is a rainbow? — coming soon
 
-(Episode list updated Dec 3, 2026 to the 27-episode order: a NEW Episode 9, "What is a LUT?", was inserted after the sRGB texture episode and everything from the old Episode 9 on renumbered +1; H.273/CICP closes the series at Episode 27. PENDING: the live Facebook TOC post still shows the 25-episode list — its Ep9+ lines get renumbered to this 27-episode list at the TOC's next pass, which rides with Ep8's launch. Do not patch the post separately.)
+(Episode list updated Dec 4, 2026 to the 29-episode order: the combined Y'CbCr episode split into Episode 11 "What is YCbCr?" and Episode 12 "What is YCbCr matrix?", the texture episode became Episode 13, everything after shifted +1, H.273/CICP is Episode 28, and a new finale, Episode 29 "What is a rainbow?", closes the series. PENDING: the live Facebook TOC post still shows the 25-episode list — it gets rewritten to this 29-episode list (with durations added beside each entry, per the owner's Dec 4, 2026 request) at the TOC's next pass, which rides with Ep8's launch on Dec 9, 2026. Do not patch the post separately.)
 ```
+
+---
+
+## YouTube metadata standard (owner-approved Dec 4, 2026 — apply at every launch, Ep8 onward)
+
+Settled by the Dec 4, 2026 metadata audit of Ep1–Ep7 (tags were EMPTY on all 7; categories were split People & Blogs vs Science & Technology; Ep7's AI disclosure was unset) and applied retroactively to Ep1–Ep7 the same day. Every new upload ships with:
+
+- **Tags** — core set on every episode: `color science, colour science, computer graphics, color theory, color grading, color space, gamut, rendering, vfx, digital color` — plus 3–5 episode-specific tags (Ep1: color perception, metamerism, color vision, light and color · Ep2: rgb, cmyk, additive color, subtractive color, color model · Ep3: hsv, hsl, hue saturation value, color picker · Ep4: cie xyz, pantone, cieluv, cone cells, chromatic adaptation · Ep5: rec 709, wide gamut, chromaticity diagram, color primaries · Ep6: dynamic range, tone mapping, hdr, exposure, stops · Ep7: sdr, gamma, srgb, transfer function, gamma correction).
+- **Category:** Science & Technology.
+- **Hashtags:** `#ColorScience #ComputerGraphics #ColorTheory` as the last line of every description (after the © line).
+- **Video language:** English. **Title/description language:** English.
+- **Audience:** Not made for kids.
+- **AI / altered-content disclosure:** Yes — synthetic narration voice.
+- **End screen:** a "Video or playlist" element pointing to the NEXT episode; the latest published episode points to the series playlist (PLWO5bX6m1JgA). At each launch, the previous episode's end screen is updated to point at the new episode.
+- Chapters, cross-link lines (Previous/Next, two-way, updated at launch) and the © footer stay as per the existing standing rules.
+
+**Facebook side of the standard (Dec 4, 2026):** Facebook Reels have NO keyword Tags field, NO per-video category, and NO end screens — verified in the Business Suite Reel editor (its only extras are Feeling/activity, Location, message/call buttons, A/B test, Link preview). The portable parts: (1) the same hashtag line `#ColorScience #ComputerGraphics #ColorTheory` as the FINAL line of every Reel caption, after the cross-link lines (applied retroactively to Ep1–Ep7 on Dec 4, 2026, captions otherwise byte-identical; the same pass fixed the two stale Ep6-title chain references in Ep5's and Ep7's captions); (2) keyword-rich caption text (Facebook search indexes it — the settled caption format already carries the topic terms); (3) Page-level categories carry the classification (already set: Digital creator + Science, Technology & Engineering). New Reels get the hashtag line at posting time.
 
 ---
 
@@ -71,7 +92,7 @@ Episode 27 — H.273 / CICP — coming soon
 - **Description:** (always end it with the footer line: "© <year> François Coulombe — all rights reserved.")
 - **Captions / subtitles status:** EN ☐ · FR ☐ · ES ☐ · IT ☐ · PT-BR ☐ · PT-PT ☐ · ZH ☐ · PA ☐ (sidecar SRTs are timed to the plain cut; Studio uploads need the +10 s intro-card shift)
 - **Chapters (YouTube description):** generated from the build — "0:00 Intro", then one chapter per sub-section at its exact start (10 s intro card + cumulative segment durations), titled with the manuscript's sub-section names (the same names shown on screen). Rules: first at 0:00, at least 3 chapters, each at least 10 s. Per-episode list lives in the episode folder as `chapters.md`. ☐ pasted into the description, above the © footer
-- **Hashtags / tags:** 
+- **Hashtags / tags:** per the YouTube metadata standard above (core tag set + 3–5 episode-specific tags; hashtags `#ColorScience #ComputerGraphics #ColorTheory` as the description's last line) — this episode's specific tags: ______
 - **AI disclosure:** Yes — synthetic narration voice (set on every upload that offers the setting)
 - **Thumbnail / title-card check:** ☐ intro card shows the episode title correctly, no planning text on screen
 
@@ -87,6 +108,7 @@ Episode 27 — H.273 / CICP — coming soon
 - ☐ **YouTube (landscape)** — main upload. URL: 
 - ☐ **YouTube series playlist — append at END + verify order (STANDING — owner's direction Dec 2, 2026)** — the series playlist (PLWO5bX6m1JgA) must play in episode order, oldest → newest (Ep1 first). Append the new episode at the END (bottom) of the playlist, then verify the playlist order is Ep1 → latest before the launch is called done.
 - ☐ **YouTube custom thumbnail** — upload the episode's settled landscape intro-card frame as the custom thumbnail (`publishing/assets/epN-youtube-thumbnail.png`). Part of the standard launch since Nov 29, 2026 — custom thumbnails were unlocked Nov 28, 2026 (owner completed phone verification and enabled Advanced features); Ep1–Ep4 were backfilled Nov 29, 2026.
+- ☐ **YouTube end screen (STANDING — metadata standard, Dec 4, 2026)** — the new episode's end screen carries a "Video or playlist" element pointing to the NEXT episode once it exists; at this launch, update the PREVIOUS episode's end screen to point at this episode, and point this episode's end screen at the series playlist until the next episode launches.
 - ☐ **YouTube Shorts (portrait)** — same portrait file. URL: 
 - ☐ **TikTok (portrait, full episode)** — the show TikTok — **DEFERRED to the new account after Dec 28, 2026 (see Channels)**. URL: 
 - ☐ **Instagram Reels (portrait)** — post from the show account @ColorHuesAndOtherSorcery (new account, once created — see Channels). ☐ Threads cross-post (show Threads, same account) turned on. URL: 
@@ -117,7 +139,7 @@ Episode 27 — H.273 / CICP — coming soon
 - **Portuguese dub:** Adoring Flower track recorded Nov 30, 2026 (`avocado_v2:vd3_vd2_r82_rep5k_2290_v068_28k_g5k`; provisional voice, swappable). Uploaded and PUBLISHED Nov 30, 2026 via Languages → Portuguese → Audio. Audio only — no Portuguese title/description translation was added.
 - **Chinese dub:** Deliberate Pillar track recorded Nov 30, 2026 (`avocado_v2:vd2_exacting_pillar`; provisional voice, swappable). Uploaded and PUBLISHED Nov 30, 2026 via Languages → Chinese → Audio. Audio only — no Chinese title/description translation was added.
 - **Hindi:** Subtitle track published Nov 30, 2026 (manual track, staged in `~/workspace/translation-rollout/`). Hindi dub NOT recorded — casting done Nov 30, 2026 (6 auditions, all fits 1.49–1.56, outside the 0.85–1.15 comfort band); the dub decision (pilot one voice on a beat vs leave Hindi subtitles-only) is pending the owner.
-- **Hashtags / tags:** —
+- **Hashtags / tags:** YouTube metadata standard applied Dec 4, 2026: core tag set + Ep1-specific tags `color perception, metamerism, color vision, light and color`; hashtags `#ColorScience #ComputerGraphics #ColorTheory` as the description's last line; category Science & Technology; title/description language English; end screen points to Ep2.
 - **AI disclosure:** Yes — set on the YouTube upload ("Yes, AI was used"; the narration is a synthetic voice)
 - **Thumbnail / title-card check:** ☑ automatic thumbnail; intro card verified
 - **Custom YouTube thumbnail:** applied Nov 29, 2026 — `publishing/assets/ep1-youtube-thumbnail.png` (settled landscape intro-card frame, orange), verified in the Studio Content list.
@@ -173,7 +195,7 @@ Episode 2 of Color, Hues, And Other Sorcery, a series explaining the complicated
 - **Portuguese dub:** Adoring Flower track recorded Nov 30, 2026 (`avocado_v2:vd3_vd2_r82_rep5k_2290_v068_28k_g5k`; provisional voice, swappable). Uploaded and PUBLISHED Nov 30, 2026 via Languages → Portuguese → Audio. Audio only — no Portuguese title/description translation was added.
 - **Chinese dub:** Deliberate Pillar track recorded Nov 30, 2026 (`avocado_v2:vd2_exacting_pillar`; provisional voice, swappable), with a one-character spoken adaptation (取值的集合). Uploaded and PUBLISHED Nov 30, 2026 via Languages → Chinese → Audio. Audio only — no Chinese title/description translation was added.
 - **Hindi:** Subtitle track published Nov 30, 2026 (manual track, staged in `~/workspace/translation-rollout/`). Hindi dub NOT recorded — casting done Nov 30, 2026 (6 auditions, all fits 1.49–1.56, outside the 0.85–1.15 comfort band); the dub decision (pilot one voice on a beat vs leave Hindi subtitles-only) is pending the owner.
-- **Hashtags / tags:** —
+- **Hashtags / tags:** YouTube metadata standard applied Dec 4, 2026: core tag set + Ep2-specific tags `rgb, cmyk, additive color, subtractive color, color model`; hashtags `#ColorScience #ComputerGraphics #ColorTheory` as the description's last line; category Science & Technology; title/description language English; end screen points to Ep3.
 - **AI disclosure:** Yes — synthetic narration voice (set on every upload that offers the setting)
 - **Thumbnail / title-card check:** ☑ verified on the built portrait final — title-first card reads "What is a Color Model?" in Ep2's teal hue, block ends at y=897; cover asset: `publishing/assets/ep2-reel-cover-introcard.png`
 - **Custom YouTube thumbnail:** applied Nov 29, 2026 — `publishing/assets/ep2-youtube-thumbnail.png` (settled landscape intro-card frame, teal), verified in the Studio Content list.
@@ -237,7 +259,7 @@ By François Coulombe.
 - **Portuguese dub:** Adoring Flower track recorded Nov 30, 2026 (`avocado_v2:vd3_vd2_r82_rep5k_2290_v068_28k_g5k`; provisional voice, swappable). Uploaded and PUBLISHED Nov 30, 2026 via Languages → Portuguese → Audio. Audio only — no Portuguese title/description translation was added. One deviation: beat 5's opening is spoken "Agora imagine a geometria." because the TTS refused the original sentence.
 - **Chinese dub:** Deliberate Pillar track recorded Nov 30, 2026 (`avocado_v2:vd2_exacting_pillar`; provisional voice, swappable). Uploaded and PUBLISHED Nov 30, 2026 via Languages → Chinese → Audio. Audio only — no Chinese title/description translation was added.
 - **Hindi:** Subtitle track published Nov 30, 2026 (manual track, staged in `~/workspace/translation-rollout/`). Hindi dub NOT recorded — casting done Nov 30, 2026 (6 auditions, all fits 1.49–1.56, outside the 0.85–1.15 comfort band); the dub decision (pilot one voice on a beat vs leave Hindi subtitles-only) is pending the owner.
-- **Hashtags / tags:** —
+- **Hashtags / tags:** YouTube metadata standard applied Dec 4, 2026: core tag set + Ep3-specific tags `hsv, hsl, hue saturation value, color picker`; hashtags `#ColorScience #ComputerGraphics #ColorTheory` as the description's last line; category Science & Technology; title/description language English; end screen points to Ep4.
 - **AI disclosure:** Yes — synthetic narration voice (set on every upload that offers the setting)
 - **Thumbnail / title-card check:** ☑ verified on the pulled portrait final — title-first card reads "What is a Color Model? HSV" in Ep3's magenta hue (275°), label-free centre tile, block ends at y=897; cover asset: `publishing/assets/ep3-reel-cover-introcard.png` (settled 6.5 s frame of the portrait final)
 - **Custom YouTube thumbnail:** applied Nov 29, 2026 — `publishing/assets/ep3-youtube-thumbnail.png` (settled landscape intro-card frame, magenta), verified in the Studio Content list.
@@ -294,7 +316,7 @@ Episode 4 of Color, Hues, And Other Sorcery, a series explaining the complicated
 - **Portuguese dub:** Adoring Flower track recorded Nov 30, 2026 (`avocado_v2:vd3_vd2_r82_rep5k_2290_v068_28k_g5k`; provisional voice, swappable). Uploaded and PUBLISHED Nov 30, 2026 via Languages → Portuguese → Audio. Audio only — no Portuguese title/description translation was added.
 - **Chinese dub:** Deliberate Pillar track recorded Nov 30, 2026 (`avocado_v2:vd2_exacting_pillar`; provisional voice, swappable). Uploaded and PUBLISHED Nov 30, 2026 via Languages → Chinese → Audio. Audio only — no Chinese title/description translation was added.
 - **Hindi:** Subtitle track published Nov 30, 2026 (manual track, staged in `~/workspace/translation-rollout/`). Hindi dub NOT recorded — casting done Nov 30, 2026 (6 auditions, all fits 1.49–1.56, outside the 0.85–1.15 comfort band); the dub decision (pilot one voice on a beat vs leave Hindi subtitles-only) is pending the owner.
-- **Hashtags / tags:** —
+- **Hashtags / tags:** YouTube metadata standard applied Dec 4, 2026: core tag set + Ep4-specific tags `cie xyz, pantone, cieluv, cone cells, chromatic adaptation`; hashtags `#ColorScience #ComputerGraphics #ColorTheory` as the description's last line; category Science & Technology; title/description language English; end screen points to Ep5.
 - **AI disclosure:** Yes — synthetic narration voice (set on every upload that offers the setting)
 - **Thumbnail / title-card check:** ☑ verified on the pulled portrait final — title-first card reads "What is a Color Model? LMS, Pantones, LUV, XYZ" in Ep4's hue (52.5°), label-free centre tile, block ends at y=897; cover asset: `publishing/assets/ep4-reel-cover-introcard.png` (settled 6.5 s frame of the portrait final)
 - **Custom YouTube thumbnail:** applied Nov 29, 2026 — `publishing/assets/ep4-youtube-thumbnail.png` (settled landscape intro-card frame, chartreuse), verified in the Studio Content list.
@@ -361,7 +383,7 @@ Episode 4 — What is a Color Model? LMS, Pantones, LUV, XYZ — previous episod
 - **Portuguese dub:** Adoring Flower track recorded Nov 30, 2026 (`avocado_v2:vd3_vd2_r82_rep5k_2290_v068_28k_g5k`; provisional voice, swappable). Uploaded and PUBLISHED Nov 30, 2026: Ep5's Portuguese YouTube auto-dub was deleted and replaced with the studio dub; subtitles untouched.
 - **Chinese dub:** Deliberate Pillar track recorded Nov 30, 2026 (`avocado_v2:vd2_exacting_pillar`; provisional voice, swappable). Uploaded and PUBLISHED Nov 30, 2026 — no Ep5 auto-dub existed for Chinese, so the slot was empty and nothing was replaced. Subtitles untouched.
 - **Hindi:** Subtitle track published Nov 30, 2026 (manual track, staged in `~/workspace/translation-rollout/`; on Ep5 both its automatic Hindi track and the manual Hindi track are published). Hindi dub NOT recorded — casting done Nov 30, 2026 (6 auditions, all fits 1.49–1.56, outside the 0.85–1.15 comfort band); the dub decision (pilot one voice on a beat vs leave Hindi subtitles-only) is pending the owner.
-- **Hashtags / tags:** —
+- **Hashtags / tags:** YouTube metadata standard applied Dec 4, 2026: core tag set + Ep5-specific tags `rec 709, wide gamut, chromaticity diagram, color primaries`; hashtags `#ColorScience #ComputerGraphics #ColorTheory` as the description's last line; category Science & Technology; title/description language English; end screen points to Ep6.
 - **AI disclosure:** Yes — synthetic narration voice (set on every upload that offers the setting)
 - **Thumbnail / title-card check:** ☑ verified on the pulled portrait final — title-first card reads "What is a Color Space?" in Ep5's azure hue (190°), label-free centre tile, block ends at y=897; cover asset: `publishing/assets/ep5-reel-cover-introcard.png` (settled 6.5 s frame of the portrait final)
 - **Custom YouTube thumbnail:** prepared — `publishing/assets/ep5-youtube-thumbnail.png` (settled landscape intro-card frame, azure); apply at upload (custom thumbnails unlocked Nov 28, 2026).
@@ -430,7 +452,7 @@ Episode 5 — What is a Color Space? — previous episode: https://www.facebook.
 - **Portuguese dub:** Adoring Flower track recorded Nov 30, 2026 (`avocado_v2:vd3_vd2_r82_rep5k_2290_v068_28k_g5k`; provisional voice, swappable). Uploaded and PUBLISHED Nov 30, 2026 via Languages → Portuguese → Audio. Audio only — no Portuguese title/description translation was added.
 - **Chinese dub:** Deliberate Pillar track recorded Nov 30, 2026 (`avocado_v2:vd2_exacting_pillar`; provisional voice, swappable). Uploaded and PUBLISHED Nov 30, 2026 via Languages → Chinese → Audio. Audio only — no Chinese title/description translation was added. (Recording note: beat 5 needed a heavy fragment rebuild to pass QC; no wording changes.)
 - **Hindi:** Subtitle track published Nov 30, 2026 (manual track, staged in `~/workspace/translation-rollout/`; script.hi.md newly created for Ep6, sentence counts 7/8/6/8/5/5/9). Hindi dub NOT recorded — casting done Nov 30, 2026 (6 auditions, all fits 1.49–1.56, outside the 0.85–1.15 comfort band); the dub decision (pilot one voice on a beat vs leave Hindi subtitles-only) is pending the owner.
-- **Hashtags / tags:** —
+- **Hashtags / tags:** YouTube metadata standard applied Dec 4, 2026: core tag set + Ep6-specific tags `dynamic range, tone mapping, hdr, exposure, stops`; hashtags `#ColorScience #ComputerGraphics #ColorTheory` as the description's last line; category Science & Technology; title/description language English; end screen points to Ep7.
 - **AI disclosure:** Yes — synthetic narration voice (set on every upload that offers the setting)
 - **Thumbnail / title-card check:** ☑ verified on the extracted portrait intro-card frame — title-first card reads "What is dynamic range?" in Ep6's rose hue (327.5°), label-free centre tile; cover asset: `publishing/assets/ep6-reel-cover-introcard.png` (settled 6.5 s frame of `episodes/ep6-dynamic-range/intro-card-portrait.mp4`)
 - **Custom YouTube thumbnail:** prepared — `publishing/assets/ep6-youtube-thumbnail.png` (settled 6.5 s landscape intro-card frame, rose); apply at upload (custom thumbnails unlocked Nov 28, 2026).
@@ -491,7 +513,7 @@ Episode 6 — What is dynamic range? — previous episode: https://www.facebook.
 ```
 - **Captions / subtitles status:** EN ☑ · FR ☑ · ES ☑ · IT ☑ · PT ☑ · ZH ☑ · PA ☑ · HI ☑ — all 8 manual subtitle tracks PUBLISHED in YouTube Studio Dec 2, 2026 (~17:38 EST, verified in Studio): English (Studio SRT, `episodes/ep7-sdr/subtitles/sdr.en.studio.srt`, 59 cues, +10 s intro-card shift, last cue ends 207.747 s) + French, Spanish, Italian, Portuguese (European text — recorded as (BR) in error; true pt-BR + pt-PT Studio files are now staged, see the Ep7 manifest's Dec 2, 2026 Portuguese-split note), Chinese (Simplified), Punjabi, Hindi — all on the intro-offset Studio timing. The Hindi track was newly created for Ep7 (`episodes/ep7-sdr/script.hi.md` + `episodes/ep7-sdr/subtitles/ep7-sdr.hi.srt` in the ep7-sdr folder). Automatic tracks were left untouched.
 - **Dubs:** NOT recorded for Ep7 — studio dubs in 5 languages (fr/es/it/pt/zh) remain the open translation item for Ep7, to follow the Ep1–Ep6 pattern. Hindi dub also not recorded (series-wide Hindi dub decision still pending the owner).
-- **Hashtags / tags:** —
+- **Hashtags / tags:** YouTube metadata standard applied Dec 4, 2026: core tag set + Ep7-specific tags `sdr, gamma, srgb, transfer function, gamma correction`; hashtags `#ColorScience #ComputerGraphics #ColorTheory` as the description's last line; category Science & Technology; title/description language English; AI disclosure set to Yes (was unset); end screen points to the series playlist.
 - **AI disclosure:** Yes — synthetic narration voice (set on every upload that offers the setting)
 - **Thumbnail / title-card check:** ☑ verified on the extracted portrait intro-card frame — title-first card reads "What is SDR?" in Ep7's green hue (105°), label-free centre tile; cover asset: `publishing/assets/ep7-reel-cover-introcard.png` (settled 6.5 s frame of the portrait final)
 - **Custom YouTube thumbnail:** prepared — `publishing/assets/ep7-youtube-thumbnail.png` (settled 6.5 s landscape intro-card frame, green); apply at upload (custom thumbnails unlocked Nov 28, 2026).
@@ -550,7 +572,7 @@ By François Coulombe.
 Episode 7 — What is SDR? — previous episode: <Ep7 Reel URL, filled in at this launch>
 ```
 - **Captions / subtitles status:** EN ☐ (Studio subtitles prepared — `episodes/ep8-srgb-texture/subtitles/srgb-hardware.en.studio.srt`, built from the plain `ep8-srgb-texture.en.srt` + 10 s intro-card shift, 101 cues; first cue 10.000 s, last cue ends 340.873 s; publish at upload) · FR ☐ · ES ☐ · IT ☐ · PT-BR ☐ · PT-PT ☐ · ZH ☐ · PA ☐ · HI ☐ — translated subtitle tracks and dubs follow the Ep1–Ep6 pattern after launch (translated scripts exist for fr/es/it/pt/zh/pa, moved from ep7-sdr with the split; as of the Dec 2, 2026 three-beat build they carry beats 2–3 only — beat 1's translations are PENDING and its cues are absent from those tracks for now; Hindi script not created — Hindi scripts exist for Episodes 1–6 only) UPDATE Dec 2, 2026: beat-1 translations are complete in all six languages, and Portuguese was split into separate pt-BR + pt-PT tracks (see the Ep8 manifest).
-- **Hashtags / tags:** —
+- **Hashtags / tags:** per the YouTube metadata standard (Dec 4, 2026): core tag set + Ep8-specific tags `srgb texture, texture sampling, framebuffer blending, linear rendering`; hashtags `#ColorScience #ComputerGraphics #ColorTheory` as the description's last line; category Science & Technology; title/description language English; end screen per the standard.
 - **AI disclosure:** Yes — synthetic narration voice (set on every upload that offers the setting)
 - **Thumbnail / title-card check:** ☑ verified on the extracted portrait intro-card frame — title-first card reads "What is an sRGB texture?" in Ep8's violet hue (242.6°), label-free centre tile; cover asset: `publishing/assets/ep8-reel-cover-introcard.png` (settled 6.5 s frame of the portrait card)
 - **Custom YouTube thumbnail:** prepared — `publishing/assets/ep8-youtube-thumbnail.png` (settled 6.5 s landscape intro-card frame, violet); apply at upload (custom thumbnails unlocked Nov 28, 2026).

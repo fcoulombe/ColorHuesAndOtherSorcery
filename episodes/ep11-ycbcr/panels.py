@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Captions for Episode 9 — What is Y'CbCr / YUV? (720x1280 portrait).
+"""Captions for Episode 11 — What is YCbCr? (720x1280 portrait).
 
 Captions only (owner correction, Nov 25, 2026): no persistent panel — the
 beat's portrait-native visual fills the frame, build.py overlays the topic
@@ -17,19 +17,13 @@ W, H = 720, 1280
 
 TITLES = [
     "Y'CbCr family",
+    "Television roots",
     "Luma vs luminance",
-    "Conversion sRGB to Y'CbCr",
-    "Range — full vs TV",
-    "Chroma subsampling",
-    "Plane layout",
 ]
 NARR = [
     "R G B stores brightness three times, once in every channel. For video, that is wasteful. Y C b C r is a family of color spaces used across video and photo pipelines, in jay-peg, em-peg, D V B, and Blu-ray. It separates brightness from color, into one brightness channel and two color channels. Once they are separate, the color can be stored more cheaply, and the picture still looks right.",
+    "Y C b C r was not invented for computers. It was invented for television, and television had a problem. Millions of black-and-white sets were already in people's homes, and colour broadcasts still had to work on them. So engineers split the picture in two: one signal carrying brightness alone, which the old sets could show, and a second, much narrower signal carrying only the colour. Airwaves were precious, and the eye cares far more about brightness detail than colour detail, so colour got the scraps. P A L called its split Y U V. N T S C called its Y I Q. When video went digital, that same split was digitised. That is Y C b C r.",
     "That brightness channel is called luma, and the prime matters. The Y in Y C b C r is a primed Y, and a primed Y is not plain Y. Plain Y is luminance, a linear measure of light. The primed Y is gamma-encoded brightness, computed from gamma-corrected R G B. In B T six oh one, it is a weighted sum: zero point two nine nine times red, plus zero point five eight seven times green, plus zero point one one four times blue. C b is the blue-difference signal, and C r is the red-difference signal. Green is never stored. It comes back by subtraction.",
-    "So the conversion is just a matrix. Multiply the R G B pixel by a three by three matrix, and out come Y, C b, and C r. The first row is those luma weights: zero point two nine nine, zero point five eight seven, zero point one one four. The other rows mix the channels into the two difference signals. Going back uses the inverse matrix. But the coefficients come from the primaries of the standard, six oh one, seven oh nine, or twenty twenty. Decode with the wrong one, and every color shifts.",
-    "Next, range. In limited range, also called T V range, eight-bit luma uses only code values sixteen to two hundred thirty-five, and chroma uses sixteen to two hundred forty. The values below and above are headroom and footroom, a broadcast-era convention that left room for overshoot. Full range uses everything, from zero to two hundred fifty-five. If a player reads limited as full, or the reverse, the image looks washed out, or its shadows crush to black.",
-    "Here is where the real saving happens: chroma subsampling. Your eyes resolve brightness detail far better than color detail, so color can be sampled at a lower resolution than luma. The notation counts samples in a four by two block. Four four four keeps full color at every pixel. Four two two keeps half the horizontal color resolution. Four two zero keeps only a quarter of the color samples. But the ratio does not say where the kept sample sits. In video, it sits on the left edge of its block, halfway down. In a jay-peg still, it sits dead center. Half a sample apart. Rebuild the picture with the wrong position, and the color shifts off the edges it belongs to. That is color fringing. The edges stay sharp, because luma never drops.",
-    "Finally, how it is stored. In packed formats, all the components sit together in one array, pixel after pixel. In planar formats, each component gets its own array: all the luma first, then all the chroma. Y U V four two zero planar is the most common video layout of all. Strictly, Y U V means the old analog P A L encoding. Digital Y C b C r gets called Y U V anyway, and Four C C codes exist to kill that ambiguity.",
 ]
 DISPLAY = [
     t.replace("Y C b C r", "Y′CbCr").replace("C b", "Cb").replace("C r", "Cr")
@@ -37,6 +31,7 @@ DISPLAY = [
      .replace("em-peg", "MPEG").replace("D V B", "DVB")
      .replace("B T six oh one", "BT.601").replace("T V", "TV")
      .replace("Y U V", "YUV").replace("P A L", "PAL").replace("Four C C", "FourCC")
+     .replace("N T S C", "NTSC").replace("Y I Q", "YIQ")
      .replace("YUV four two zero", "YUV420")
      .replace("Four four four", "4:4:4").replace("Four two two", "4:2:2")
      .replace("Four two zero", "4:2:0")

@@ -67,23 +67,26 @@ def collect(slug):
     return len(names)
 
 
-# Canonical series order -- 27-episode order (owner, Dec 3, 2026):
-# a NEW Episode 9, "What is a LUT?" (ep9-lut, script draft only --
-# no folder yet), was inserted right after the sRGB texture episode,
-# and everything from the old Episode 9 on shifted +1 (BT Standards
-# is now Episode 10; the six HDR-arc drafts are Episodes 15-20;
-# H.273/CICP closes the series at Episode 27). The rename pass moved
-# the produced folders to match. Draft-only episodes have no folders
-# yet, and all_slugs() filters CANONICAL by os.path.isdir, so they
-# join the build automatically once produced.
+# Canonical series order -- 29-episode order (owner, Dec 4, 2026):
+# the combined Y'CbCr episode SPLIT in two -- Episode 11 "What is
+# YCbCr?" (ep11-ycbcr: the model + a new origins beat) and Episode 12
+# "What is YCbCr matrix?" (ep12-ycbcr-matrix: matrix + variations) --
+# the texture episode became Episode 13, everything after it shifted
+# +1 (the six HDR-arc drafts are Episodes 16-21), and a new finale,
+# Episode 29 "What is a rainbow?" (ep29-rainbow, draft in doc-review),
+# was appended after H.273/CICP (Episode 28). Rename pass 3 moved the
+# produced folders to match. Draft-only episodes have no folders yet,
+# and all_slugs() filters CANONICAL by os.path.isdir, so they join
+# the build automatically once produced.
 CANONICAL = [
     "ep1-intro", "ep2-whats-a-color-model", "ep3-hsv", "ep4-lms-pantone-xyz",
     "ep5-color-space", "ep6-dynamic-range", "ep7-sdr", "ep8-srgb-texture",
-    "ep9-lut", "ep10-bt-standards", "ep11-ycbcr", "ep12-ycbcr-texture",
-    "ep13-dci-p3", "ep14-hdr", "ep15-swapchain-colorspace", "ep16-pq",
-    "ep17-hlog", "ep18-dolby-vision", "ep19-rgbm", "ep20-bc6h",
-    "ep21-light-perception", "ep22-optics-lenses", "ep23-display-fundamentals",
-    "ep24-projectors", "ep25-screens", "ep26-paint", "ep27-h273-cicp",
+    "ep9-lut", "ep10-bt-standards", "ep11-ycbcr", "ep12-ycbcr-matrix",
+    "ep13-ycbcr-texture", "ep14-dci-p3", "ep15-hdr",
+    "ep16-swapchain-colorspace", "ep17-pq", "ep18-hlog", "ep19-dolby-vision",
+    "ep20-rgbm", "ep21-bc6h", "ep22-light-perception", "ep23-optics-lenses",
+    "ep24-display-fundamentals", "ep25-projectors", "ep26-screens",
+    "ep27-paint", "ep28-h273-cicp", "ep29-rainbow",
 ]
 
 

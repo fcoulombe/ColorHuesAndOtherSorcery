@@ -110,24 +110,42 @@ GREY = (190, 190, 200)
 # "What is a LUT?" (ep9-lut, script draft only, no folder yet), was
 # inserted right after the sRGB texture episode; everything from the
 # old Episode 9 on shifted +1 and the produced folders were renamed
-# to match. The series is now 27 episodes, and the renumbered
-# episodes' hues follow the new positions:
+# to match (ep9-bt-standards -> ep10-bt-standards, ep10-ycbcr ->
+# ep11-ycbcr, ep11-ycbcr-texture -> ep12-ycbcr-texture, ep12-dci-p3
+# -> ep13-dci-p3, ep13-hdr -> ep14-hdr, ep20-light-perception ->
+# ep21-light-perception, ep21-optics-lenses -> ep22-optics-lenses,
+# ep22-display-fundamentals -> ep23-display-fundamentals,
+# ep23-projectors -> ep24-projectors, ep24-screens -> ep25-screens,
+# ep25-paint -> ep26-paint). The series is now 27 episodes, and the
+# renumbered episodes' hues follow the new positions:
 # LUT(9)=20.1, BT(10)=157.6, YCbCr(11)=295.1, YCbCr texture(12)=72.6,
 # DCI-P3(13)=210.1, HDR(14)=347.6, swapchain(15)=125.1, PQ(16)=262.6,
 # HLOG(17)=40.1, Dolby Vision(18)=177.6, RGBM(19)=315.1,
 # BC6H(20)=92.7, Light(21)=230.2, Optics(22)=7.7, Display(23)=145.2,
 # Projectors(24)=282.7, Screens(25)=60.2, Paint(26)=197.7,
 # H.273(27)=335.2.
+# EP11 SPLIT + RAINBOW FINALE (owner, Dec 4, 2026): the combined
+# Y'CbCr episode split into Episode 11 "What is YCbCr?" (ep11-ycbcr,
+# hue unchanged 295.1) and Episode 12 "What is YCbCr matrix?"
+# (ep12-ycbcr-matrix); the texture episode became Episode 13 and
+# everything after shifted +1; a new finale, Episode 29 "What is a
+# rainbow?" (ep29-rainbow, draft only), was appended. The series is
+# now 29 episodes; renumbered hues: matrix(12)=72.6, texture(13)=
+# 210.1, DCI-P3(14)=347.6, HDR(15)=125.1, swapchain(16)=262.6,
+# PQ(17)=40.1, HLOG(18)=177.6, Dolby Vision(19)=315.1, RGBM(20)=
+# 92.7, BC6H(21)=230.2, Light(22)=7.7, Optics(23)=145.2,
+# Display(24)=282.7, Projectors(25)=60.2, Screens(26)=197.7,
+# Paint(27)=335.2, H.273(28)=112.7, Rainbow(29)=250.2.
 _EPISODE_ORDER = [
     "ep1-intro", "ep2-whats-a-color-model", "ep3-hsv",
     "ep4-lms-pantone-xyz", "ep5-color-space", "ep6-dynamic-range",
     "ep7-sdr", "ep8-srgb-texture", "ep9-lut", "ep10-bt-standards",
-    "ep11-ycbcr", "ep12-ycbcr-texture", "ep13-dci-p3", "ep14-hdr",
-    "ep15-swapchain-colorspace", "ep16-pq", "ep17-hlog",
-    "ep18-dolby-vision", "ep19-rgbm", "ep20-bc6h",
-    "ep21-light-perception", "ep22-optics-lenses",
-    "ep23-display-fundamentals", "ep24-projectors", "ep25-screens",
-    "ep26-paint", "ep27-h273-cicp",
+    "ep11-ycbcr", "ep12-ycbcr-matrix", "ep13-ycbcr-texture",
+    "ep14-dci-p3", "ep15-hdr", "ep16-swapchain-colorspace",
+    "ep17-pq", "ep18-hlog", "ep19-dolby-vision", "ep20-rgbm",
+    "ep21-bc6h", "ep22-light-perception", "ep23-optics-lenses",
+    "ep24-display-fundamentals", "ep25-projectors", "ep26-screens",
+    "ep27-paint", "ep28-h273-cicp", "ep29-rainbow",
 ]
 EPISODE_HUES = {
     slug: round((n * 137.508) % 360.0, 1)

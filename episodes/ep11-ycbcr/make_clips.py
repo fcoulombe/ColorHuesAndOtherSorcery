@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Animated programmatic clips for Episode 9 — What is Y'CbCr / YUV?
+"""Animated programmatic clips for Episode 11 — What is YCbCr?
+
+(Split Dec 4, 2026: the combined Y'CbCr episode's beats 3–6 moved to
+Episode 12, ep12-ycbcr-matrix; this folder keeps beat 1, a NEW origins
+beat 2 (b_orig — the analog-TV roots, a staged broadcast diagram
+phased to the narration), and the old beat 2 as beat 3.)
 
 Visual standard (owner, Nov 25, 2026): the diagram itself animates — planes
 slide apart, matrix cells fill and a sample pixel computes live, the range
@@ -1336,7 +1341,195 @@ def b6(dr, im, t, W, H):
             font=F(FR, W * 0.020), fill=MUT)
 
 
-BEATS = [b1, b2, b3, b4, b5, b6]
+# ---------------------------------------------------------------- beat 2 (NEW)
+# Origins beat, added in the Dec 4, 2026 split (this episode's new
+# beat 2): the analog-TV roots of the split. A staged broadcast
+# diagram whose phases land on the narration's sentence onsets
+# (word-share over the fitted take, the episode's own timing method):
+# S3 homes 8.52 / S4 split 16.20 / S5 airwaves 28.55 / S6 PAL 37.51 /
+# S7 NTSC 41.34 / S8 digital 45.18 / S9 close 49.02.
+_NOISE = np.random.default_rng(7).integers(0, 255, (240, 360, 3),
+                                           dtype=np.uint8)
+NOISE_IMG = Image.fromarray(_NOISE).convert("RGB")
+SCENE_DIM = Image.eval(SCENE, lambda v: int(v * 0.5))
+_colour_strip = ((np.asarray(CBIMG).astype(int)
+                  + np.asarray(CRIMG).astype(int)) // 2).astype(np.uint8)
+COLOUR_STRIP = Image.fromarray(_colour_strip)
+
+
+def _pix(img, t, t0, t1, kmax=13):
+    """Pixelate `img` progressively between t0 and t1 (the digitise
+    phase): nearest-neighbour down/up-sample with a growing block."""
+    k = 1 + int(ease((t - t0) / (t1 - t0)) * kmax)
+    if k <= 1:
+        return img
+    w, h = img.size
+    return img.resize((max(1, w // k), max(1, h // k)),
+                      Image.NEAREST).resize((w, h), Image.NEAREST)
+
+
+def b_orig(dr, im, t, W, H):
+    port = H > W
+    if not port:
+        sx, sy, sw, sh = 50, 235, 300, 200           # source scene
+        lx0, lx1 = 400, 845                           # lanes span
+        by, bh = 250, 58                              # brightness lane
+        cy, ch = 352, 32                              # colour lane
+        tx, tw, tsh = 885, 345, 150                   # TVs (right column)
+        ty1, ty2 = 190, 445                           # colour / B&W TV tops
+        zx0, zx1 = 50, 850                            # bottom zone span
+        zy, zb = 640, 664                             # airwaves bar
+        zc = 672                                      # chips / closing line
+        lab_s = W * 0.020
+    else:
+        sx, sy, sw, sh = 232, 195, 255, 170
+        lx0, lx1 = 60, 660
+        by, bh = 420, 48
+        cy, ch = 505, 28
+        tx, tw, tsh = 45, 305, 105
+        ty1 = ty2 = 585                               # TVs side by side
+        zx0, zx1 = 60, 660
+        zy, zb = 790, 810
+        zc = 786
+        lab_s = W * 0.026
+    fnt = F(FB, lab_s)
+    split = ease((t - 16.20) / 2.8)                   # the split grows
+    digi = ease((t - 45.18) / 3.3)                    # digitise amount
+
+    # ---- source: the broadcast picture
+    im.paste((SCENE if split < 0.98 else SCENE_DIM).resize((sw, sh)),
+             (sx, sy))
+    dr.rectangle([sx, sy, sx + sw, sy + sh], outline=(200, 200, 205),
+                 width=3)
+    lab = "the broadcast picture"
+    tw_ = dr.textlength(lab, font=fnt)
+    dr.rectangle([sx + 6, sy + sh - fnt.size - 16, sx + tw_ + 16,
+                  sy + sh - 6], fill=(8, 8, 10))
+    dr.text((sx + 11, sy + sh - fnt.size - 11), lab, font=fnt, fill=FG)
+
+    # ---- TVs
+    def tv(x, y, screen, label, sub):
+        hh = tsh + 34
+        dr.rectangle([x, y, x + tw, y + hh], outline=LINE, width=3)
+        im.paste(screen.resize((tw - 16, tsh)), (x + 8, y + 8))
+        dr.text((x + 2, y + hh + 6), label, font=fnt, fill=FG)
+        if sub:
+            dr.text((x + 2, y + hh + 6 + fnt.size + 8), sub,
+                    font=F(FR, lab_s * 0.85), fill=MUT)
+
+    bw_screen = YIMG if split > 0.55 else NOISE_IMG
+    bw_sub = None if port else (
+        "already in millions of homes" if t > 8.52 else "")
+    if port:
+        tv(tx, ty1, SCENE, "colour set", None)
+        tv(370, ty2, bw_screen, "black-and-white set", None)
+    else:
+        tv(tx, ty1, SCENE, "colour set", "new — few homes")
+        tv(tx, ty2, bw_screen, "black-and-white set", bw_sub)
+
+    # ---- before the split: direct broadcast links
+    if split < 0.95:
+        a = 1.0 - ease((t - 16.20) / 1.6)
+        if a > 0.02:
+            col = _mix(BG, MUT, a)
+            if not port:
+                dr.line([sx + sw + 8, sy + 60, tx - 10, ty1 + 70],
+                        fill=col, width=4)
+                dr.line([sx + sw + 8, sy + 150, tx - 10, ty2 + 70],
+                        fill=col, width=4)
+            else:
+                for xx in (197, 522):
+                    yy = sy + sh + 6
+                    while yy < ty1 - 10:
+                        dr.line([xx, yy, xx, yy + 12], fill=col, width=3)
+                        yy += 24
+
+    # ---- the split: two lanes (grow with `split`)
+    if split > 0.02:
+        grow = lx0 + (lx1 - lx0) * split
+        lw = max(2, int(grow - lx0))
+        strip = _pix(YIMG, t, 45.18, 48.5) if digi > 0 else YIMG
+        im.paste(strip.resize((lw, bh)), (lx0, by))
+        dr.rectangle([lx0, by, grow, by + bh], outline=(200, 200, 205),
+                     width=2)
+        blab = ("Y′ — brightness alone" if digi > 0.5
+                else "brightness — one signal")
+        dr.text((lx0, by - fnt.size - 12), blab, font=fnt, fill=FG)
+        cstrip = (_pix(COLOUR_STRIP, t, 45.18, 48.5) if digi > 0
+                  else COLOUR_STRIP)
+        im.paste(cstrip.resize((lw, ch)), (lx0, cy))
+        dr.rectangle([lx0, cy, grow, cy + ch], outline=(200, 200, 205),
+                     width=2)
+        clab = ("Cb · Cr — colour" if digi > 0.5
+                else "colour — a narrower signal")
+        dr.text((lx0, cy + ch + 8), clab, font=fnt, fill=FG)
+        for yy in (by + bh // 2, cy + ch // 2):       # flowing dashes
+            off = int(t * 110) % 52
+            x = lx0 + 6 - off
+            while x < grow - 14:
+                if x > lx0 + 2:
+                    dr.line([x, yy, x + 22, yy], fill=(235, 235, 240),
+                            width=3)
+                x += 52
+        if split > 0.6:                                # lane -> TV links
+            lk = _mix(BG, MUT, (split - 0.6) / 0.4)
+            if not port:
+                dr.line([lx1 + 4, by + bh // 2, tx - 8, ty1 + 60],
+                        fill=lk, width=3)
+                dr.line([lx1 + 4, by + bh // 2, tx - 8, ty2 + 60],
+                        fill=lk, width=3)
+                dr.line([lx1 + 4, cy + ch // 2, tx - 8, ty1 + 120],
+                        fill=lk, width=3)
+            else:
+                for xx in (197, 522):
+                    dr.line([xx, cy + ch + 34, xx, ty1 - 6], fill=lk,
+                            width=3)
+
+    # ---- bottom zone: airwaves bar (S5), naming chips (S6/S7),
+    # closing line (S9)
+    if 28.55 < t < 38.3:
+        u = ease((t - 28.55) / 1.6) * (1.0 - ease((t - 37.51) / 0.8))
+        if u > 0.02:
+            dr.text((zx0, zy - fnt.size - 12),
+                    "one television channel" if port else
+                    "one television channel — colour gets the scraps",
+                    font=fnt, fill=_mix(BG, FG, u))
+            bw_ = int((zx1 - zx0) * 0.78)
+            dr.rectangle([zx0, zy, zx0 + bw_, zb],
+                         fill=_mix(BG, (120, 120, 128), u))
+            dr.rectangle([zx0 + bw_, zy, zx1, zb],
+                         fill=_mix(BG, (235, 235, 240),
+                                   u * (0.45 + 0.55 * _hl(t, 31.5))))
+            dr.text((zx0 + 8, zy + 3), "brightness",
+                    font=F(FB, lab_s * 0.85),
+                    fill=_mix(BG, (10, 10, 12), u))
+            dr.text((zx0 + bw_ + 8, zy + 3), "colour",
+                    font=F(FB, lab_s * 0.85),
+                    fill=_mix(BG, (10, 10, 12), u))
+    if t >= 37.51:
+        u = 1.0 - ease((t - 45.18) / 0.8)
+        if u > 0.02:
+            cx_ = zx0
+            for txt, ton in (("PAL — YUV", 37.51), ("NTSC — YIQ", 41.34)):
+                if t < ton:
+                    continue
+                cu = ease((t - ton) / 0.7) * u
+                cw_ = dr.textlength(txt, font=fnt) + 28
+                dr.rounded_rectangle(
+                    [cx_, zc, cx_ + cw_, zc + fnt.size + 18], 10,
+                    outline=_mix(BG, LINE, cu), width=2)
+                dr.text((cx_ + 14, zc + 8), txt, font=fnt,
+                        fill=_mix(BG, FG, cu))
+                cx_ += cw_ + 22
+    if t > 49.02:
+        u = ease((t - 49.02) / 0.8)
+        txt = "the same split, digitised — that is Y′CbCr"
+        tw2 = dr.textlength(txt, font=F(FB, lab_s * 1.1))
+        dr.text(((W - tw2) / 2, zc + 4), txt, font=F(FB, lab_s * 1.1),
+                fill=_mix(BG, FG, u))
+
+
+BEATS = [b1, b_orig, b2]
 ATEMPO = 0.92  # must match build_umbrella.py
 
 
@@ -1345,20 +1538,19 @@ ATEMPO = 0.92  # must match build_umbrella.py
 # clip must cover the PADDED segment length, or loop_fc takes its
 # xfade loop path and the page crossfades back to its first frame
 # during the tail — for beat 2 that is the empty start page.
-TAIL_PAD = {2: 0.700, 4: 0.466, 5: 0.361}
+TAIL_PAD = {2: 0.500, 3: 0.700}
 
 
 def beat_frames(idx):
     """Frame count for one beat's clip. Beat 1 keeps its 10 s staged
-    loop (its motion is the demonstration) and beat 6 renders the
-    same 10 s of identical frames (static final layout since Nov 28,
-    2026); the build loops both. Beats 2–5 follow their whole
-    narration since the Nov 28, 2026 ring retirement, so they render
-    at full padded segment length (narration duration / ATEMPO +
-    TAIL_PAD); the build's loop_fc then passes them through unlooped
-    and trims to the exact segment. Past the narration's end each
-    page simply holds its settled final state."""
-    if idx in (1, 6):
+    loop (its motion is the demonstration); the build loops it. Beats
+    2–3 follow their whole narration (the origins diagram is phased
+    to its sentences; beat 3 is the animated luma derivation), so
+    they render at full padded segment length (narration duration /
+    ATEMPO + TAIL_PAD); the build's loop_fc then passes them through
+    unlooped and trims to the exact segment. Past the narration's end
+    each page simply holds its settled final state."""
+    if idx == 1:
         return N
     p = os.path.join(HERE, "audio-umbrella", f"beat{idx}.mp3")
     out = subprocess.run(["ffprobe", "-v", "error", "-show_entries",
@@ -1388,8 +1580,8 @@ def render(idx, W, H, outdir):
 
 
 if __name__ == "__main__":
-    for i in range(1, 7):
+    for i in range(1, 4):
         render(i, 1280, 720, CLIPS)
-    for i in range(1, 7):
+    for i in range(1, 4):
         render(i, 720, 1280, os.path.join(CLIPS, "portrait"))
     print("all animated clips done")

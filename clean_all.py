@@ -35,17 +35,19 @@ import sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 EPS = os.path.join(ROOT, "episodes")
 
-# Final series order (owner, Dec 3, 2026; Ep26 added the same day) --
-# same list as build_all.py. Episodes 14-19 and 26 are drafts/planned
-# only (no folders yet); all_slugs() filters by os.path.isdir.
+# Final series order (owner, Dec 4, 2026: Ep11 split + rainbow
+# finale, 29 episodes) -- same list as build_all.py. Episodes 16-21,
+# 28 and 29 are drafts/planned only (no folders yet); all_slugs()
+# filters by os.path.isdir.
 CANONICAL = [
     "ep1-intro", "ep2-whats-a-color-model", "ep3-hsv", "ep4-lms-pantone-xyz",
     "ep5-color-space", "ep6-dynamic-range", "ep7-sdr", "ep8-srgb-texture",
-    "ep9-lut", "ep10-bt-standards", "ep11-ycbcr", "ep12-ycbcr-texture",
-    "ep13-dci-p3", "ep14-hdr", "ep15-swapchain-colorspace", "ep16-pq",
-    "ep17-hlog", "ep18-dolby-vision", "ep19-rgbm", "ep20-bc6h",
-    "ep21-light-perception", "ep22-optics-lenses", "ep23-display-fundamentals",
-    "ep24-projectors", "ep25-screens", "ep26-paint", "ep27-h273-cicp",
+    "ep9-lut", "ep10-bt-standards", "ep11-ycbcr", "ep12-ycbcr-matrix",
+    "ep13-ycbcr-texture", "ep14-dci-p3", "ep15-hdr",
+    "ep16-swapchain-colorspace", "ep17-pq", "ep18-hlog", "ep19-dolby-vision",
+    "ep20-rgbm", "ep21-bc6h", "ep22-light-perception", "ep23-optics-lenses",
+    "ep24-display-fundamentals", "ep25-projectors", "ep26-screens",
+    "ep27-paint", "ep28-h273-cicp", "ep29-rainbow",
 ]
 
 

@@ -1,0 +1,167 @@
+1
+00:00:00,000 --> 00:00:03,139
+Quindi la conversione è solo una matrice.
+
+2
+00:00:03,139 --> 00:00:10,763
+Moltiplica il pixel RGB per una matrice tre per tre, e ne escono Y′, Cb e Cr.
+
+3
+00:00:10,763 --> 00:00:16,593
+La prima riga contiene quei pesi di luma: zero virgola due nove nove,
+
+4
+00:00:16,593 --> 00:00:21,078
+zero virgola cinque otto sette, zero virgola uno uno quattro.
+
+5
+00:00:21,078 --> 00:00:26,011
+Le altre righe mescolano i canali nei due segnali di differenza.
+
+6
+00:00:26,011 --> 00:00:28,701
+Il ritorno usa la matrice inversa.
+
+7
+00:00:28,701 --> 00:00:33,635
+Ma i coefficienti vengono dai primari dello standard, sei zero uno,
+
+8
+00:00:33,635 --> 00:00:35,877
+sette zero nove o duemilaventi.
+
+9
+00:00:35,877 --> 00:00:39,913
+Decodifica con quello sbagliato, e ogni colore si sposta.
+
+10
+00:00:39,913 --> 00:00:40,797
+Poi, l'intervallo.
+
+11
+00:00:40,797 --> 00:00:43,447
+Nell'intervallo limitato, detto anche intervallo TV,
+
+12
+00:00:43,447 --> 00:00:50,074
+la luma a otto bit usa solo i valori di codice da sedici a duecentotrentacinque,
+
+13
+00:00:50,074 --> 00:00:53,167
+e la croma da sedici a duecentoquaranta.
+
+14
+00:00:53,167 --> 00:00:58,027
+I valori sotto e sopra sono il margine superiore e inferiore,
+
+15
+00:00:58,027 --> 00:01:02,003
+una convenzione dell'era broadcast che lasciava spazio al superamento.
+
+16
+00:01:02,003 --> 00:01:05,537
+L'intervallo completo usa tutto, da zero a duecentocinquantacinque.
+
+17
+00:01:05,537 --> 00:01:10,397
+Se un lettore legge il limitato come completo, o il contrario,
+
+18
+00:01:10,397 --> 00:01:15,257
+l'immagine sembra sbiadita, o le sue ombre si schiacciano sul nero.
+
+19
+00:01:15,257 --> 00:01:18,845
+Qui avviene il vero risparmio: il sottocampionamento della croma.
+
+20
+00:01:18,845 --> 00:01:24,427
+I tuoi occhi risolvono i dettagli di luminosità molto meglio dei dettagli di colore,
+
+21
+00:01:24,427 --> 00:01:29,610
+quindi il colore può essere campionato a una risoluzione più bassa della luma.
+
+22
+00:01:29,610 --> 00:01:34,394
+La notazione conta i campioni in un blocco di quattro per due.
+
+23
+00:01:34,394 --> 00:01:37,982
+Il 4:4:4 mantiene il colore completo a ogni pixel.
+
+24
+00:01:37,982 --> 00:01:41,571
+Il 4:2:2 mantiene metà della risoluzione orizzontale del colore.
+
+25
+00:01:41,571 --> 00:01:45,558
+Il 4:2:0 mantiene solo un quarto dei campioni di colore.
+
+26
+00:01:45,558 --> 00:01:49,943
+Ma il rapporto non dice dove si trova il campione conservato.
+
+27
+00:01:49,943 --> 00:01:55,126
+Nel video, si trova sul bordo sinistro del suo blocco, a metà altezza.
+
+28
+00:01:55,126 --> 00:01:58,714
+In un'immagine fissa JPEG, si trova esattamente al centro.
+
+29
+00:01:58,714 --> 00:02:00,309
+Mezzo campione di distanza.
+
+30
+00:02:00,309 --> 00:02:02,701
+Ricostruisci l'immagine con la posizione sbagliata,
+
+31
+00:02:02,701 --> 00:02:06,688
+e il colore si sposta dai bordi a cui appartiene.
+
+32
+00:02:06,688 --> 00:02:08,283
+È il fringing cromatico.
+
+33
+00:02:08,283 --> 00:02:12,270
+I bordi restano nitidi, perché la luma non scende mai.
+
+34
+00:02:12,270 --> 00:02:14,429
+Infine, come viene memorizzato.
+
+35
+00:02:14,429 --> 00:02:20,904
+Nei formati packed, tutti i componenti stanno insieme in un unico array,
+
+36
+00:02:20,904 --> 00:02:22,523
+pixel dopo pixel.
+
+37
+00:02:22,523 --> 00:02:29,538
+Nei formati planar, ogni componente ha il suo array: tutta la luma prima,
+
+38
+00:02:29,538 --> 00:02:31,697
+poi tutta la croma.
+
+39
+00:02:31,697 --> 00:02:37,633
+Lo YUV420 planar è il layout video più comune di tutti.
+
+40
+00:02:37,633 --> 00:02:41,950
+Rigorosamente, YUV significa la vecchia codifica analogica PAL.
+
+41
+00:02:41,950 --> 00:02:45,727
+Lo Y′CbCr digitale viene chiamato YUV comunque,
+
+42
+00:02:45,727 --> 00:02:50,044
+e i codici FourCC esistono per eliminare quell'ambiguità.

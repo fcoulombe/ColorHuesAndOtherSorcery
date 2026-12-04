@@ -25,23 +25,25 @@ TITLES = {
     "ep8-srgb-texture": "What is an sRGB texture?",
     "ep9-lut": "What is a LUT?",
     "ep10-bt-standards": "ITU BT Standards",
-    "ep11-ycbcr": "Y'CbCr",
-    "ep12-ycbcr-texture": "What is a YCbCr texture?",
-    "ep13-dci-p3": "DCI-P3",
-    "ep14-hdr": "HDR",
-    "ep15-swapchain-colorspace": "VK_EXT_swapchain_colorspace",
-    "ep16-pq": "What is PQ?",
-    "ep17-hlog": "What is HLOG?",
-    "ep18-dolby-vision": "What is Dolby Vision?",
-    "ep19-rgbm": "What is RGBM?",
-    "ep20-bc6h": "What is BC6H?",
-    "ep21-light-perception": "What is Light and Perception?",
-    "ep22-optics-lenses": "What is Optic and Lenses?",
-    "ep23-display-fundamentals": "Display Fundamentals",
-    "ep24-projectors": "Projectors",
-    "ep25-screens": "Screens",
-    "ep26-paint": "Paint",
-    "ep27-h273-cicp": "H.273 / CICP",
+    "ep11-ycbcr": "What is YCbCr?",
+    "ep12-ycbcr-matrix": "What is YCbCr matrix?",
+    "ep13-ycbcr-texture": "What is a YCbCr texture?",
+    "ep14-dci-p3": "DCI-P3",
+    "ep15-hdr": "HDR",
+    "ep16-swapchain-colorspace": "VK_EXT_swapchain_colorspace",
+    "ep17-pq": "What is PQ?",
+    "ep18-hlog": "What is HLOG?",
+    "ep19-dolby-vision": "What is Dolby Vision?",
+    "ep20-rgbm": "What is RGBM?",
+    "ep21-bc6h": "What is BC6H?",
+    "ep22-light-perception": "What is Light and Perception?",
+    "ep23-optics-lenses": "What is Optic and Lenses?",
+    "ep24-display-fundamentals": "Display Fundamentals",
+    "ep25-projectors": "Projectors",
+    "ep26-screens": "Screens",
+    "ep27-paint": "Paint",
+    "ep28-h273-cicp": "H.273 / CICP",
+    "ep29-rainbow": "What is a rainbow?",
 }
 
 # Canonical series order + public episode numbers (owner reorder,
@@ -62,14 +64,26 @@ TITLES = {
 # folders yet; they are listed so their numbers are reserved.
 # Ep26 (ep26-h273-cicp, H.273 / CICP) was added later on Dec 3, 2026:
 # Ep9's former beat 6, moved out to shorten Ep9; planned, no folder.
+# LUT INSERTION (owner, Dec 3, 2026, later still): a NEW Episode 9,
+# "What is a LUT?" (ep9-lut, script draft only, no folder yet), was
+# inserted after the sRGB texture episode; everything from the old
+# Episode 9 on shifted +1 and the produced folders were renamed to
+# match, so H.273/CICP is now Episode 27 (ep27-h273-cicp) and the
+# series is 27 episodes.
+# EP11 SPLIT + RAINBOW (owner, Dec 4, 2026): the Y'CbCr episode
+# split into Episodes 11 (What is YCbCr?) and 12 (What is YCbCr
+# matrix?, ep12-ycbcr-matrix); texture -> 13, everything after +1;
+# Episode 29 "What is a rainbow?" appended as the finale. 29 episodes.
 ORDER = [
     "ep1-intro", "ep2-whats-a-color-model", "ep3-hsv",
     "ep4-lms-pantone-xyz", "ep5-color-space", "ep6-dynamic-range",
-    "ep9-lut", "ep10-bt-standards", "ep11-ycbcr", "ep12-ycbcr-texture",
-    "ep13-dci-p3", "ep14-hdr", "ep15-swapchain-colorspace", "ep16-pq",
-    "ep17-hlog", "ep18-dolby-vision", "ep19-rgbm", "ep20-bc6h",
-    "ep21-light-perception", "ep22-optics-lenses", "ep23-display-fundamentals",
-    "ep24-projectors", "ep25-screens", "ep26-paint", "ep27-h273-cicp",
+    "ep7-sdr", "ep8-srgb-texture", "ep9-lut", "ep10-bt-standards",
+    "ep11-ycbcr", "ep12-ycbcr-matrix", "ep13-ycbcr-texture",
+    "ep14-dci-p3", "ep15-hdr", "ep16-swapchain-colorspace",
+    "ep17-pq", "ep18-hlog", "ep19-dolby-vision", "ep20-rgbm",
+    "ep21-bc6h", "ep22-light-perception", "ep23-optics-lenses",
+    "ep24-display-fundamentals", "ep25-projectors", "ep26-screens",
+    "ep27-paint", "ep28-h273-cicp", "ep29-rainbow",
 ]
 EPNUM = {slug: i + 1 for i, slug in enumerate(ORDER)}
 
