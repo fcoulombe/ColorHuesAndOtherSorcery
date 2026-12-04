@@ -1,0 +1,144 @@
+# Episode 17 — What is PQ? — build manifest
+
+Goal: this episode must be re-creatable from scratch from this folder.
+Run `python3 build.py` here (chain: make_clips.py → build_umbrella.py
+→ make_subtitles.py → join_umbrella.py) to rebuild everything into
+`out/`.
+
+Displayed as **Episode 17**. First of the owner's Dec 3, 2026 HDR
+arc ("an episode to take apart pq, then log, then dolby vision"),
+after Episode 15 (What is HDR?) and Episode 16 (What is
+VK_EXT_swapchain_colorspace?), before HLOG (18) and Dolby Vision
+(19). 29-episode order, Dec 4, 2026. Card hue follows the DISPLAY
+number: hue(17) = 40.1° (golden-angle table in
+build-tools/make_intro_cards.py).
+
+STATUS (Dec 4, 2026): BUILD-READY, VM-verified short of the finals.
+Per the owner's Dec 4 steering, NO final encode was run on the VM:
+the deliverable finals come from the owner's clean Mac rebuild —
+`python3 clean_all.py ep17-pq` then the PATH-prefixed
+`build_all.py ep17-pq`. Everything the Mac build needs is in this
+folder and verified as listed below; `out/` is intentionally empty.
+
+## SOURCE note
+Narration is the owner-approved script draft of Dec 3, 2026
+(files/doc-review/ep17-pq-script-draft-2026-12-03.md), used
+VERBATIM — no wording changes were needed in production (601 words,
+4 beats: 1 An absolute curve · 2 Why "perceptual" · 3 The shape of
+the function · 4 A delivery encoding, applied by hand; 10/9/9/9
+sentences). "P Q" and "A P I" are letter-spaced in the TTS text;
+DISPLAY carries PQ / API / SMPTE ST 2084 via panels.DISPLAY
+replacements. PQ is an ABSOLUTE curve, 0–10,000 nits; the EOTF
+constants live ON SCREEN only (beat 3's formula panel), never in
+the spoken text. Factual anchors are in source.md (ST 2084 EOTF
+constants m1 = 0.1593017578125, m2 = 78.84375, c1 = 0.8359375,
+c2 = 18.8515625, c3 = 18.6875; the clips compute every on-screen
+nit label from that EOTF: code 0.50 = 92.2 nits, 0.75 = 983 nits,
+1.00 = 10,000 nits exactly).
+
+ONE on-screen deviation from the draft's visual notes, for the
+record: beat 3's marker reads "≈ 92 nits" where the draft note said
+≈93 — the label is computed from the real ST 2084 EOTF (92.2 nits;
+the draft's facts section rounded it to 92.6). The spoken text is
+untouched ("near ninety nits"). Beat 1's computed ruler labels
+(0 / 5.2 / 92 / 983 / 10,000 nits) come from the same function.
+
+## Inputs
+- `script.md` — narration per beat; `panels.py` carries the same
+  text as NARR (TTS form) and DISPLAY (caption form).
+- `audio-umbrella/beat1..4.mp3` — Rueful Umbrella takes
+  (avocado_v2:vd2_somber_umbrella), recorded Dec 4, 2026 via
+  build-tools/umbrella_record.py. Raw durations 57.64 / 55.56 /
+  53.84 / 58.48 s; fitted (atempo 0.92) 62.65 / 60.39 / 58.52 /
+  63.57 s (144–151 wpm fitted — no dragged or false-start takes;
+  ASR transcripts match the script).
+- `clips/beatN.mp4` — programmatic clips (make_clips.py, PIL +
+  numpy + stdlib only, 30 fps true unique frames, full segment
+  length; rendered + frame-verified on the VM Dec 4, 2026): beat 1
+  — the code axis draws itself and locks into a ruler with computed
+  luminance pins (0 / 5.2 / 92 / 983 / 10,000 nits), while a gamma
+  inset's nit labels slide as its display-peak dial turns, then
+  greys out; on-screen SMPTE ST 2084 / Perceptual Quantizer (PQ).
+  Beat 2 — the Barten just-noticeable-difference curve across a log
+  luminance axis with dark/bright grey pairs, then PQ code steps as
+  equal-perceived-height blocks of growing luminance width beside a
+  power-curve panel whose gradient bands and whose bit counter
+  climbs to 15 while PQ stops at 10 ("10 bits of PQ ≈ 15 bits of
+  power curve"). Beat 3 — the PQ EOTF draws itself on log-luminance
+  axes over a ghosted power law; markers light in turn (0.50 →
+  ≈92, 0.75 → ≈1,000, 1.00 → 10,000 nits), the last quarter shaded
+  as highlight headroom, and the full formula + constants sit in a
+  side panel (shown, never spoken). Beat 4 — mastering badges
+  (1,000 / 4,000 / 10,000 nits) pin on, a display tone maps the
+  4,000-nit master down to an 800-nit peak over the same ruler, a
+  format list shows the PQ format / PQ sampler slots stamped
+  "does not exist", and the pipeline (linear render → tone map →
+  "PQ encode — by hand, in the shader") exits with the
+  VK_COLOR_SPACE_HDR10_ST2084_EXT swapchain tag clipped on.
+- `timings.json` — ASR-anchored caption timings (make_timings.py,
+  faster-whisper word onsets; cache /tmp/ep17-pq-asr-cache).
+  Patches vs the stock file: _expand_number handles "2084"
+  (["twenty", "eighty", "four"]) and a trailing-dot ASR token
+  ("2084."), which otherwise crashed the alignment.
+- `subtitles/` — 8 SRTs + EN Studio SRT from make_subtitles.py
+  (cue counts: en 72, fr 65, es 62, it 63, pt-br 61, pt-pt 60,
+  zh 51, pa 61), all sentence-aligned 1:1 with the English
+  (10/9/9/9 sentences per beat), tiling the plain's 245.99 s
+  exactly. Translated scripts script.<lang>.md exist for
+  fr/es/it/pt-br/pt-pt/zh/pa (machine-draft header; Spanish neutral
+  tú, no voseo; pt-BR and pt-PT genuinely distinct). NO Hindi
+  track (Ep9/Ep13 precedent; Hindi is the owner's separate call).
+  Translated DUBS were not recorded (separate later step,
+  series-wide).
+- Intro/outro cards at hue 40.1° via build-tools/make_intro_
+  cards.py / make_outro_cards.py (label-free sting art; portrait
+  card title-first; frame-verified in both orientations).
+- TAIL_PAD = {1: 0.12, 2: 0.27, 3: 0.47} in panels.py,
+  build_umbrella.py and make_clips.py — sized from the takes'
+  measured fitted trailing tails (0.61 / 0.46 / 0.26 s, ASR
+  speech_end vs fitted take length) for ~0.73 s of join air;
+  segment tails are bridged by the room-tone bed at the takes' own
+  pause floor (pause-centre probe, as Ep9) — never bare digital
+  silence.
+
+## Audio-chain fixes inherited from Ep9's build_umbrella.py
+Kept exactly as the model episode: loudnorm PTS fix
+(`apad,atrim,apad=whole_dur` — sample-exact segment narration),
+graph-trimmed streams with 0.3 s of mux headroom (no dropped AAC
+tail frames), portrait audio led by `aresample=48000:async=1` +
+asetpts rebase, and plains assembled by DECODING (assemble_plain —
+never stream-copy concat). The compressor + measured loudnorm +
+residual-trim chain targets −16 LUFS / TP −1.5.
+
+## Dec 4, 2026 — production + VM verification (build-ready)
+
+Timeline (fitted, from timings.json + TAIL_PAD): segments 62.77 /
+60.66 / 58.99 / 63.57 s; expected plain 245.99 s both orientations;
+expected with-intro-outro final ≈ 263.0 s (10.00 s card + plain +
+1.0 s end hold + 6.01 s outro). Chapters: 0:10 An absolute curve /
+1:13 Why perceptual / 2:13 The shape of the function / 3:12 A
+delivery encoding (chapters.md).
+
+Encode chain proven on ONE beat's real segment (per the owner's
+no-VM-finals steering): beat 1's landscape segment built in /tmp
+through build_umbrella.py's own functions and ffmpeg recipe —
+62.84 s, h264 + AAC stereo 48 kHz, integrated loudness −16.00 LUFS
+(TP −3.83 dBTP); its portrait segment (blurred pad + persistent
+banner + burned captions) built the same way — 62.80 s. Fitted
+narration alone also measures −16.00 LUFS. Test join (intro card +
+test segment, stream copy) embedded exactly 8 mov_text subtitle
+streams via join_umbrella.embed_subs (eng first/default, spa, fra,
+ita, pan, por ×2, zho). Frame-verified from the RENDERED clips and
+test segments, both orientations: beat 1 ruler + gamma inset,
+beat 2 Barten curve + grey pairs + steps/power panel, beat 3 EOTF
++ formula panel + markers + headroom, beat 4 badges/tone map +
+format list + pipeline + swapchain tag; portrait persistent
+banners inside the x 72..648 safe zone, burned captions in the
+MarginV 330 zone clear of the content band; intro/outro cards at
+hue 40.1°. NOT LAUNCHED — launch is the owner's call. The owner's
+Mac rebuild owns the deliverable finals:
+`python3 clean_all.py ep17-pq` then the PATH-prefixed
+`build_all.py ep17-pq`. Mac sync: script.md was written to the Mac
+by device files.write on Dec 4, 2026 and byte-verified (4,437 B —
+the Mac was online); the remaining inputs flush via the dashboard
+cron / the owner's rebuild.

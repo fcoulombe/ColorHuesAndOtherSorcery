@@ -1,0 +1,47 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 73 858 l 647 858 b 654 858 661 864 661 872 l 661 961 b 661 969 654 975 647 975 l 73 975 b 66 975 59 969 59 961 l 59 872 b 59 864 66 858 73 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:03.65,Cap,,0,0,0,,Two episodes back, PQ got a\Nparagraph.
+Dialogue: 0,0:00:03.65,0:00:05.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 132 910 l 588 910 b 596 910 602 916 602 924 l 602 961 b 602 969 596 975 588 975 l 132 975 b 124 975 118 969 118 961 l 118 924 b 118 916 124 910 132 910{\p0}
+Dialogue: 1,0:00:03.65,0:00:05.46,Cap,,0,0,0,,This one takes it apart.
+Dialogue: 0,0:00:05.46,0:00:09.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 858 l 691 858 b 699 858 705 864 705 872 l 705 961 b 705 969 699 975 691 975 l 29 975 b 21 975 15 969 15 961 l 15 872 b 15 864 21 858 29 858{\p0}
+Dialogue: 1,0:00:05.46,0:00:09.00,Cap,,0,0,0,,PQ — the Perceptual Quantizer —\Nbegan
+Dialogue: 0,0:00:09.00,0:00:13.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 688 858 694 864 694 872 l 694 961 b 694 969 688 975 680 975 l 40 975 b 32 975 26 969 26 961 l 26 872 b 26 864 32 858 40 858{\p0}
+Dialogue: 1,0:00:09.00,0:00:13.89,Cap,,0,0,0,,as research at Dolby into how\Nvision actually responds to light,
+Dialogue: 0,0:00:13.89,0:00:21.07,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 73 858 l 647 858 b 655 858 661 864 661 872 l 661 961 b 661 969 655 975 647 975 l 73 975 b 65 975 59 969 59 961 l 59 872 b 59 864 65 858 73 858{\p0}
+Dialogue: 1,0:00:13.89,0:00:21.07,Cap,,0,0,0,,and was published openly as\NSMPTE standard ST 2084.
+Dialogue: 0,0:00:21.07,0:00:24.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 676 858 682 864 682 872 l 682 961 b 682 969 676 975 668 975 l 52 975 b 44 975 38 969 38 961 l 38 872 b 38 864 44 858 52 858{\p0}
+Dialogue: 1,0:00:21.07,0:00:24.80,Cap,,0,0,0,,Its defining property is that it is\Nabsolute.
+Dialogue: 0,0:00:24.80,0:00:29.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 858 l 691 858 b 699 858 705 864 705 872 l 705 961 b 705 969 699 975 691 975 l 29 975 b 21 975 15 969 15 961 l 15 872 b 15 864 21 858 29 858{\p0}
+Dialogue: 1,0:00:24.80,0:00:29.28,Cap,,0,0,0,,A PQ code value does not mean a\Nfraction of whatever your display
+Dialogue: 0,0:00:29.28,0:00:30.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 155 910 l 565 910 b 573 910 579 916 579 924 l 579 961 b 579 969 573 975 565 975 l 155 975 b 147 975 141 969 141 961 l 141 924 b 141 916 147 910 155 910{\p0}
+Dialogue: 1,0:00:29.28,0:00:30.72,Cap,,0,0,0,,happens to manage.
+Dialogue: 0,0:00:30.72,0:00:35.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 858 l 678 858 b 685 858 692 864 692 872 l 692 961 b 692 969 685 975 678 975 l 42 975 b 35 975 28 969 28 961 l 28 872 b 28 864 35 858 42 858{\p0}
+Dialogue: 1,0:00:30.72,0:00:35.35,Cap,,0,0,0,,It means a fixed amount of light:\Ncode zero is black,
+Dialogue: 0,0:00:35.35,0:00:37.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 63 910 l 657 910 b 665 910 671 916 671 924 l 671 961 b 671 969 665 975 657 975 l 63 975 b 55 975 49 969 49 961 l 49 924 b 49 916 55 910 63 910{\p0}
+Dialogue: 1,0:00:35.35,0:00:37.80,Cap,,0,0,0,,code one is ten thousand nits,
+Dialogue: 0,0:00:37.80,0:00:42.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 698 858 704 864 704 872 l 704 961 b 704 969 698 975 690 975 l 30 975 b 22 975 16 969 16 961 l 16 872 b 16 864 22 858 30 858{\p0}
+Dialogue: 1,0:00:37.80,0:00:42.15,Cap,,0,0,0,,and every value in between lands\Non a specific luminance,
+Dialogue: 0,0:00:42.15,0:00:45.30,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 62 910 l 658 910 b 666 910 672 916 672 924 l 672 961 b 672 969 666 975 658 975 l 62 975 b 54 975 48 969 48 961 l 48 924 b 48 916 54 910 62 910{\p0}
+Dialogue: 1,0:00:42.15,0:00:45.30,Cap,,0,0,0,,on every display, everywhere.
+Dialogue: 0,0:00:45.30,0:00:47.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 73 910 l 647 910 b 655 910 661 916 661 924 l 661 961 b 661 969 655 975 647 975 l 73 975 b 65 975 59 969 59 961 l 59 924 b 59 916 65 910 73 910{\p0}
+Dialogue: 1,0:00:45.30,0:00:47.46,Cap,,0,0,0,,Gamma never promised that.
+Dialogue: 0,0:00:47.46,0:00:49.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 50 910 l 670 910 b 678 910 684 916 684 924 l 684 961 b 684 969 678 975 670 975 l 50 975 b 42 975 36 969 36 961 l 36 924 b 36 916 42 910 50 910{\p0}
+Dialogue: 1,0:00:47.46,0:00:49.94,Cap,,0,0,0,,Gamma is relative — a shape —
+Dialogue: 0,0:00:49.94,0:00:53.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 83 858 l 637 858 b 645 858 651 864 651 872 l 651 961 b 651 969 645 975 637 975 l 83 975 b 75 975 69 969 69 961 l 69 872 b 69 864 75 858 83 858{\p0}
+Dialogue: 1,0:00:49.94,0:00:53.15,Cap,,0,0,0,,and the same code can be a\Nhundred nits on one screen
+Dialogue: 0,0:00:53.15,0:00:55.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 70 910 l 650 910 b 657 910 664 916 664 924 l 664 961 b 664 969 657 975 650 975 l 70 975 b 63 975 56 969 56 961 l 56 924 b 56 916 63 910 70 910{\p0}
+Dialogue: 1,0:00:53.15,0:00:55.52,Cap,,0,0,0,,and four hundred on another.
+Dialogue: 0,0:00:55.52,0:00:57.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 179 910 l 541 910 b 549 910 555 916 555 924 l 555 961 b 555 969 549 975 541 975 l 179 975 b 171 975 165 969 165 961 l 165 924 b 165 916 171 910 179 910{\p0}
+Dialogue: 1,0:00:55.52,0:00:57.65,Cap,,0,0,0,,PQ is not a shape.
+Dialogue: 0,0:00:57.65,0:01:02.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 89 858 l 631 858 b 639 858 645 864 645 872 l 645 961 b 645 969 639 975 631 975 l 89 975 b 81 975 75 969 75 961 l 75 872 b 75 864 81 858 89 858{\p0}
+Dialogue: 1,0:00:57.65,0:01:02.04,Cap,,0,0,0,,It is a scale, like a ruler: the\Nnumbers are the light itself.

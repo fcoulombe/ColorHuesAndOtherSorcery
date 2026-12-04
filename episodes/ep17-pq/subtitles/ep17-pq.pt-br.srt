@@ -1,0 +1,243 @@
+1
+00:00:00,000 --> 00:00:03,652
+Dois episódios atrás, o PQ ganhou um parágrafo.
+
+2
+00:00:03,652 --> 00:00:05,457
+Este aqui o desmonta por completo.
+
+3
+00:00:05,457 --> 00:00:08,981
+O PQ — o Perceptual Quantizer —
+
+4
+00:00:08,981 --> 00:00:16,030
+começou como uma pesquisa na Dolby sobre como a visão realmente responde à luz,
+
+5
+00:00:16,030 --> 00:00:21,065
+e foi publicado abertamente como o padrão SMPTE ST 2084.
+
+6
+00:00:21,065 --> 00:00:24,804
+Sua propriedade definidora é que ele é absoluto.
+
+7
+00:00:24,804 --> 00:00:30,717
+Um valor de código PQ não significa uma fração do que a sua tela consegue exibir.
+
+8
+00:00:30,717 --> 00:00:35,985
+Ele significa uma quantidade fixa de luz: o código zero é o preto,
+
+9
+00:00:35,985 --> 00:00:38,821
+o código um é dez mil nits,
+
+10
+00:00:38,821 --> 00:00:43,683
+e cada valor intermediário cai em uma luminância específica, em cada tela,
+
+11
+00:00:43,683 --> 00:00:45,304
+em todos os lugares.
+
+12
+00:00:45,304 --> 00:00:47,457
+O gama nunca prometeu isso.
+
+13
+00:00:47,457 --> 00:00:50,262
+O gama é relativo — uma forma —
+
+14
+00:00:50,262 --> 00:00:55,522
+e o mesmo código pode ser cem nits em uma tela e quatrocentos em outra.
+
+15
+00:00:55,522 --> 00:00:57,652
+O PQ não é uma forma.
+
+16
+00:00:57,652 --> 00:01:02,043
+Ele é uma escala, como uma régua: os números são a própria luz.
+
+17
+00:01:02,772 --> 00:01:04,859
+O nome é a especificação do projeto.
+
+18
+00:01:04,859 --> 00:01:08,533
+A visão humana não responde à luz de maneira uniforme.
+
+19
+00:01:08,533 --> 00:01:12,939
+Você consegue distinguir dois cinzas escuros que diferem por um sussurro,
+
+20
+00:01:12,939 --> 00:01:17,344
+enquanto dois brancos brilhantes precisam de uma diferença bem maior antes
+
+21
+00:01:17,344 --> 00:01:18,946
+que qualquer mudança apareça.
+
+22
+00:01:18,946 --> 00:01:24,792
+Os modelos desse limiar — o modelo de Barten é aquele em que o PQ se apoia —
+
+23
+00:01:24,792 --> 00:01:29,663
+dizem quão grande um passo pode ser em cada brilho antes de se tornar visível.
+
+24
+00:01:29,663 --> 00:01:33,402
+O PQ gasta os seus códigos ao longo desse limiar.
+
+25
+00:01:33,402 --> 00:01:37,228
+Passos de código iguais acompanham passos percebidos iguais,
+
+26
+00:01:37,228 --> 00:01:40,576
+do preto até os dez mil nits.
+
+27
+00:01:40,576 --> 00:01:40,913
+Assim,
+
+28
+00:01:40,913 --> 00:01:45,962
+dez bits de PQ quase nunca são desperdiçados em um passo pequeno demais para ser
+
+29
+00:01:45,962 --> 00:01:50,337
+visto, e quase nunca deixam um passo grande o bastante para gerar banding.
+
+30
+00:01:50,337 --> 00:01:55,185
+Uma curva de potência simples esticada sobre a mesma faixa não pode dizer isso:
+
+31
+00:01:55,185 --> 00:01:56,570
+ela precisaria de algo
+
+32
+00:01:56,570 --> 00:02:00,033
+como quinze bits para continuar invisível em todos os lugares.
+
+33
+00:02:00,033 --> 00:02:02,707
+A curva é o olho, desenhado como uma função.
+
+34
+00:02:03,433 --> 00:02:06,629
+Então, como é a função de verdade?
+
+35
+00:02:06,629 --> 00:02:11,368
+Não é uma lei de potência — não há um único expoente para você citar.
+
+36
+00:02:11,368 --> 00:02:17,337
+A função de transferência PQ é uma função racional: uma razão de polinômios,
+
+37
+00:02:17,337 --> 00:02:22,846
+elevada a uma potência, com as suas constantes ajustadas ao modelo perceptual.
+
+38
+00:02:22,846 --> 00:02:25,306
+Você a executa ao contrário e ela codifica;
+
+39
+00:02:25,306 --> 00:02:29,303
+você a executa para a frente e um valor de código vira nits.
+
+40
+00:02:29,303 --> 00:02:34,137
+A forma que essas constantes produzem é íngreme onde o olho é sensível
+
+41
+00:02:34,137 --> 00:02:36,368
+e generosa onde ele não é.
+
+42
+00:02:36,368 --> 00:02:39,781
+Metade do valor de código cai perto de noventa nits.
+
+43
+00:02:39,781 --> 00:02:45,107
+A três quartos do espaço de código, você está em apenas mil nits.
+
+44
+00:02:45,107 --> 00:02:50,447
+O último quarto dos códigos cobre a subida de mil para dez mil —
+
+45
+00:02:50,447 --> 00:02:55,405
+uma reserva que a curva guarda para os brilhos especulares e o sol,
+
+46
+00:02:55,405 --> 00:02:58,455
+onde o olho aceita passos grandes com prazer.
+
+47
+00:02:58,455 --> 00:03:01,694
+Cada valor de código é um endereço nessa escala.
+
+48
+00:03:02,425 --> 00:03:08,860
+Como a escala é absoluta, o pico de um master é um número real, não uma esperança.
+
+49
+00:03:08,860 --> 00:03:14,020
+O conteúdo é masterizado em mil, quatro mil ou dez mil nits,
+
+50
+00:03:14,020 --> 00:03:16,599
+e esses números viajam com ele.
+
+51
+00:03:16,599 --> 00:03:22,573
+A tela os lê e faz o mapeamento de tons do master para o seu próprio pico —
+
+52
+00:03:22,573 --> 00:03:26,555
+uma negociação que só funciona porque os dois lados concordam sobre o
+
+53
+00:03:26,555 --> 00:03:27,882
+que os códigos valem.
+
+54
+00:03:27,882 --> 00:03:30,599
+E um último fato, prático.
+
+55
+00:03:30,599 --> 00:03:37,273
+Nada no seu pipeline calcula em PQ, e nenhum hardware gráfico o codifica para você.
+
+56
+00:03:37,273 --> 00:03:42,055
+Não existe um formato de textura PQ, nem um amostrador PQ.
+
+57
+00:03:42,055 --> 00:03:48,842
+No Vulkan — em cada API — a codificação é uma função que você escreve no seu shader,
+
+58
+00:03:48,842 --> 00:03:52,990
+executada uma vez, depois do mapeamento de tons, no quadro terminado.
+
+59
+00:03:52,990 --> 00:03:58,338
+O espaço de cor do swapchain do episódio anterior apenas rotula o resultado.
+
+60
+00:03:58,338 --> 00:04:03,608
+O PQ é onde um pipeline termina: uma codificação de entrega, gasta na fronteira,
+
+61
+00:04:03,608 --> 00:04:05,490
+e em nenhum outro lugar.

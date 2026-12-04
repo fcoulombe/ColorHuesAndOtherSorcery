@@ -1,0 +1,45 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 100 858 l 620 858 b 628 858 634 864 634 872 l 634 961 b 634 969 628 975 620 975 l 100 975 b 92 975 86 969 86 961 l 86 872 b 86 864 92 858 100 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:03.20,Cap,,0,0,0,,So what does the function\Nactually look like?
+Dialogue: 0,0:00:03.20,0:00:07.93,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 50 858 l 670 858 b 678 858 684 864 684 872 l 684 961 b 684 969 678 975 670 975 l 50 975 b 42 975 36 969 36 961 l 36 872 b 36 864 42 858 50 858{\p0}
+Dialogue: 1,0:00:03.20,0:00:07.93,Cap,,0,0,0,,Not a power law — there is no\Nsingle exponent you can quote.
+Dialogue: 0,0:00:07.93,0:00:11.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 76 858 l 644 858 b 651 858 658 864 658 872 l 658 961 b 658 969 651 975 644 975 l 76 975 b 69 975 62 969 62 961 l 62 872 b 62 864 69 858 76 858{\p0}
+Dialogue: 1,0:00:07.93,0:00:11.96,Cap,,0,0,0,,The PQ transfer function is a\Nrational function:
+Dialogue: 0,0:00:11.96,0:00:16.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 858 l 687 858 b 695 858 701 864 701 872 l 701 961 b 701 969 695 975 687 975 l 33 975 b 25 975 19 969 19 961 l 19 872 b 19 864 25 858 33 858{\p0}
+Dialogue: 1,0:00:11.96,0:00:16.00,Cap,,0,0,0,,a ratio of polynomials, raised to a\Npower,
+Dialogue: 0,0:00:16.00,0:00:19.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 112 858 l 608 858 b 616 858 622 864 622 872 l 622 961 b 622 969 616 975 608 975 l 112 975 b 104 975 98 969 98 961 l 98 872 b 98 864 104 858 112 858{\p0}
+Dialogue: 1,0:00:16.00,0:00:19.41,Cap,,0,0,0,,its constants fitted to the\Nperceptual model.
+Dialogue: 0,0:00:19.41,0:00:21.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 32 910 l 688 910 b 695 910 702 916 702 924 l 702 961 b 702 969 695 975 688 975 l 32 975 b 25 975 18 969 18 961 l 18 924 b 18 916 25 910 32 910{\p0}
+Dialogue: 1,0:00:19.41,0:00:21.96,Cap,,0,0,0,,Run it backwards and it encodes;
+Dialogue: 0,0:00:21.96,0:00:25.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 858 l 678 858 b 686 858 692 864 692 872 l 692 961 b 692 969 686 975 678 975 l 42 975 b 34 975 28 969 28 961 l 28 872 b 28 864 34 858 42 858{\p0}
+Dialogue: 1,0:00:21.96,0:00:25.87,Cap,,0,0,0,,run it forwards and a code value\Nbecomes nits.
+Dialogue: 0,0:00:25.87,0:00:29.57,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 858 l 691 858 b 699 858 705 864 705 872 l 705 961 b 705 969 699 975 691 975 l 29 975 b 21 975 15 969 15 961 l 15 872 b 15 864 21 858 29 858{\p0}
+Dialogue: 1,0:00:25.87,0:00:29.57,Cap,,0,0,0,,The shape those constants\Nproduce is steep where the eye is
+Dialogue: 0,0:00:29.57,0:00:32.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 45 858 l 675 858 b 683 858 689 864 689 872 l 689 961 b 689 969 683 975 675 975 l 45 975 b 37 975 31 969 31 961 l 31 872 b 31 864 37 858 45 858{\p0}
+Dialogue: 1,0:00:29.57,0:00:32.94,Cap,,0,0,0,,sensitive and generous where it\Nis not.
+Dialogue: 0,0:00:32.94,0:00:36.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 698 858 704 864 704 872 l 704 961 b 704 969 698 975 690 975 l 30 975 b 22 975 16 969 16 961 l 16 872 b 16 864 22 858 30 858{\p0}
+Dialogue: 1,0:00:32.94,0:00:36.35,Cap,,0,0,0,,Half code value lands near ninety\Nnits.
+Dialogue: 0,0:00:36.35,0:00:38.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 858 l 684 858 b 691 858 698 864 698 872 l 698 961 b 698 969 691 975 684 975 l 36 975 b 29 975 22 969 22 961 l 22 872 b 22 864 29 858 36 858{\p0}
+Dialogue: 1,0:00:36.35,0:00:38.78,Cap,,0,0,0,,Three quarters of the way up the\Ncode space,
+Dialogue: 0,0:00:38.78,0:00:41.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 51 910 l 669 910 b 677 910 683 916 683 924 l 683 961 b 683 969 677 975 669 975 l 51 975 b 43 975 37 969 37 961 l 37 924 b 37 916 43 910 51 910{\p0}
+Dialogue: 1,0:00:38.78,0:00:41.67,Cap,,0,0,0,,you are only at a thousand nits.
+Dialogue: 0,0:00:41.67,0:00:45.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 698 858 704 864 704 872 l 704 961 b 704 969 698 975 690 975 l 30 975 b 22 975 16 969 16 961 l 16 872 b 16 864 22 858 30 858{\p0}
+Dialogue: 1,0:00:41.67,0:00:45.33,Cap,,0,0,0,,The last quarter of the codes\Ncovers the climb from a thousand
+Dialogue: 0,0:00:45.33,0:00:47.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 176 910 l 544 910 b 552 910 558 916 558 924 l 558 961 b 558 969 552 975 544 975 l 176 975 b 168 975 162 969 162 961 l 162 924 b 162 916 168 910 176 910{\p0}
+Dialogue: 1,0:00:45.33,0:00:47.00,Cap,,0,0,0,,to ten thousand —
+Dialogue: 0,0:00:47.00,0:00:51.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 693 858 699 864 699 872 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 872 b 21 864 27 858 35 858{\p0}
+Dialogue: 1,0:00:47.00,0:00:51.17,Cap,,0,0,0,,headroom the curve reserves for\Nspecular highlights and the sun,
+Dialogue: 0,0:00:51.17,0:00:55.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 58 858 l 662 858 b 670 858 676 864 676 872 l 676 961 b 676 969 670 975 662 975 l 58 975 b 50 975 44 969 44 961 l 44 872 b 44 864 50 858 58 858{\p0}
+Dialogue: 1,0:00:51.17,0:00:55.02,Cap,,0,0,0,,where the eye happily accepts\Nbig steps.
+Dialogue: 0,0:00:55.02,0:00:58.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 53 858 l 667 858 b 674 858 681 864 681 872 l 681 961 b 681 969 674 975 667 975 l 53 975 b 46 975 39 969 39 961 l 39 872 b 39 864 46 858 53 858{\p0}
+Dialogue: 1,0:00:55.02,0:00:58.26,Cap,,0,0,0,,Every code value is an address\Non that scale.
