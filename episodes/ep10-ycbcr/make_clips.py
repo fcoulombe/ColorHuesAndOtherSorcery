@@ -37,6 +37,8 @@ os.makedirs(os.path.join(CLIPS, "portrait"), exist_ok=True)
 BG = (16, 16, 20)
 FG = (240, 240, 235)
 MUT = (175, 175, 170)
+LINE = (120, 120, 128)
+WHITE = (255, 255, 255)
 ACC = (255, 128, 0)
 ACC_TXT = (255, 255, 255)
 RED = (255, 70, 60)
@@ -173,6 +175,16 @@ def b1(dr, im, t, W, H):
     y0 = int(H * (0.15 if not port else 0.085))
     dxs = 272 if not port else 0
     dys = 64 if not port else 215
+    if port:
+        # Portrait re-pack (owner, Dec 3, 2026): the old stack started
+        # at y=109 (top plane running under the persistent banner)
+        # and ended at ~1051 (last plane inside the caption box).
+        # Narrower planes on a tighter cascade keep the whole stack
+        # inside the clear band, 182..779.
+        pw = 400
+        ph = int(pw * PHOTO.height / PHOTO.width)
+        x0 = (W - pw) // 2
+        y0, dys = 182, 110
     u = ease((t - 1.6) / 3.6)
     planes = [(PHOTO, "RGB — the photo"), (PHOTO_Y, "Y′ — luma (brightness)"),
               (PHOTO_CB, "Cb — blue difference"), (PHOTO_CR, "Cr — red difference")]
@@ -284,6 +296,16 @@ def b2(dr, im, t, W, H):
     sub_h = int(rh * 0.44)
     lx = bx + bw + 14
     yprime_y = int(H * 0.685)
+    wts_y = int(H * 0.648)
+    if port:
+        # Portrait re-pack (owner, Dec 3, 2026): the Y′ row sat at
+        # 877..979 — inside the burned-caption box, which covered it.
+        # Tighter pitch puts the channel rows at 189/357/525 and the
+        # Y′ bar at 736..832, clear of the caption zone; the weights
+        # line moves up to 700 with them.
+        top, pitch, rh = 189, 168, 96
+        sub_h = int(rh * 0.44)
+        yprime_y, wts_y = 736, 700
     su = min(1.0, max(0.0, (t - T["sum0"]) / (T["sum1"] - T["sum0"])))
     slide = ease(min(su / 0.65, 1.0))
     grey = ease((su - 0.5) / 0.5)
@@ -329,7 +351,7 @@ def b2(dr, im, t, W, H):
     # ---- why these weights (spoken at "In BT.601, it is a weighted sum")
     a = _hl(t, T["weights"], fade=0.6)
     if a > 0:
-        dr.text((x0, int(H * 0.648)),
+        dr.text((x0, wts_y),
                 "BT.601 — the weights track the eye's brightness "
                 "sensitivity: green counts most, blue least",
                 font=F(FR, W * 0.019), fill=_mix(BG, MUT, a))
@@ -383,8 +405,93 @@ MAT = [[0.299, 0.587, 0.114], [-0.169, -0.331, 0.500], [0.500, -0.419, -0.081]]
 INP = [0.80, 0.50, 0.20]
 OUTV = [sum(MAT[r][c] * INP[c] for c in range(3)) for r in range(3)]
 
+# Phase 4 of beat 3 (owner, Dec 3, 2026): the coefficients' origin,
+# drawn as a derivation. The Rec. 709 primaries and D65 are plotted on
+# the chromaticity diagram, their coordinate numbers fly off the
+# diagram and resolve into the luma weights Kr/Kg/Kb, and those
+# weights generate the BT.709 matrix beside this beat's BT.601 one —
+# landing on the closing line: decode with the wrong standard's
+# matrix and every colour shifts (shown on one real pixel, decoded
+# both ways with the true matrix inverses).
+KR709, KG709, KB709 = 0.2126, 0.7152, 0.0722
+_SCB = 0.5 / (1.0 - KB709)   # Cb scale factor for 709
+_SCR = 0.5 / (1.0 - KR709)   # Cr scale factor for 709
+MAT709 = [[KR709, KG709, KB709],
+          [_SCB * -KR709, _SCB * -KG709, _SCB * (1.0 - KB709)],
+          [_SCR * (1.0 - KR709), _SCR * -KG709, _SCR * -KB709]]
+PRIM709 = [("R", 0.64, 0.33, RED), ("G", 0.30, 0.60, GRN),
+           ("B", 0.15, 0.06, BLU)]
+D65XY = (0.3127, 0.3290)
+GHOST601 = [(0.64, 0.33), (0.29, 0.60), (0.15, 0.06)]
+GHOST2020 = [(0.708, 0.292), (0.170, 0.797), (0.131, 0.046)]
+# One demo pixel, encoded with the 709 matrix and decoded with both
+# inverses (computed numerically below — no hand-typed results).
+DEMO_PX = np.array([0.30, 0.85, 0.25])
+_DEMO_ENC = np.array(MAT709) @ DEMO_PX
+DEMO_OK = np.linalg.inv(np.array(MAT709)) @ _DEMO_ENC
+DEMO_BAD = np.linalg.inv(np.array(MAT)) @ _DEMO_ENC
+
+# CIE 1931 spectral locus, 380–700 nm in 10 nm steps (CIE 15).
+_LOCUS_XY = [(0.1741, 0.0050), (0.1740, 0.0050), (0.1738, 0.0049),
+             (0.1730, 0.0049), (0.1714, 0.0051), (0.1689, 0.0069),
+             (0.1649, 0.0109), (0.1566, 0.0177), (0.1440, 0.0297),
+             (0.1241, 0.0578), (0.0913, 0.1327), (0.0454, 0.2950),
+             (0.0082, 0.5384), (0.0139, 0.7502), (0.0743, 0.8338),
+             (0.1547, 0.8059), (0.2296, 0.7543), (0.3016, 0.6923),
+             (0.3731, 0.6245), (0.4441, 0.5547), (0.5125, 0.4866),
+             (0.5752, 0.4242), (0.6270, 0.3725), (0.6658, 0.3340),
+             (0.6915, 0.3083), (0.7079, 0.2920), (0.7190, 0.2809),
+             (0.7260, 0.2740), (0.7300, 0.2700), (0.7327, 0.2673),
+             (0.7334, 0.2666), (0.7340, 0.2660), (0.7347, 0.2653)]
+_locus_cache = {}
+
+
+def _locus_img(pw, ph):
+    """The filled chromaticity diagram (plot area only): spectral
+    locus horseshoe in the standard xyY -> sRGB colours, purple line
+    closing the bottom. Cached per plot size."""
+    key = (pw, ph)
+    if key in _locus_cache:
+        return _locus_cache[key]
+    mask = Image.new("L", (pw, ph), 0)
+    md = ImageDraw.Draw(mask)
+    pts = [(x / 0.8 * pw, (0.9 - y) / 0.9 * ph) for x, y in _LOCUS_XY]
+    md.polygon(pts, fill=255)
+    xs = np.linspace(0, 0.8, pw)[None, :].repeat(ph, 0)
+    ys = (0.9 - np.linspace(0, 0.9, ph))[:, None].repeat(pw, 1)
+    yy = np.maximum(ys, 1e-6)
+    X, Yv = xs / yy * 0.6, np.full_like(xs, 0.6)
+    Z = (1 - xs - ys) / yy * 0.6
+    r = 3.2406 * X - 1.5372 * Yv - 0.4986 * Z
+    g = -0.9689 * X + 1.8758 * Yv + 0.0415 * Z
+    b = 0.0557 * X - 0.2040 * Yv + 1.0570 * Z
+    mx = np.maximum(np.maximum(r, g), b)
+    sc = np.where(mx > 1, 1.0 / np.maximum(mx, 1e-6), 1.0)
+    rgb = np.stack([r * sc, g * sc, b * sc], -1)
+    rgb = np.clip(rgb, 0, 1) ** (1 / 2.2)
+    img = Image.fromarray((rgb * 255).astype(np.uint8))
+    out = Image.new("RGB", (pw, ph), BG)
+    out.paste(img, (0, 0), mask)
+    _locus_cache[key] = out
+    return out
+
 
 def b3(dr, im, t, W, H):
+    # Page change at the last sentence (owner, Dec 3, 2026): the
+    # matrix page fades through the background into the derivation
+    # page (primaries -> weights -> the 709 matrix -> the cost of
+    # decoding with the wrong one).
+    if t < 29.17:
+        _b3_page(dr, im, t, W, H)
+        if t > 28.67:
+            k = (t - 28.67) / 0.5
+            im.paste(Image.blend(im, Image.new("RGB", (W, H), BG), k),
+                     (0, 0))
+        return
+    _b3_deriv(dr, im, t, W, H)
+
+
+def _b3_page(dr, im, t, W, H):
     # Emphasis sits ON the narrated element (ring retired Nov 28, 2026),
     # timed to ASR word onsets (segment time): 2.98 "Multiply the RGB
     # pixel by a 3×3 matrix" · 7.37 "out come Y, Cb and Cr" · 11.33 "The
@@ -451,6 +558,248 @@ def b3(dr, im, t, W, H):
             font=F(FR, W * 0.021), fill=_mix(MUT, FG, e_c2))
 
 
+def _b3_deriv(dr, im, t, W, H):
+    """Beat 3, phase 4: where the coefficients come from. Sub-timings
+    after the last ASR onset (28.67 s, 'the coefficients come from
+    the primaries') are word-share estimates at ~0.40 s/word: 'six oh
+    one' ~32.7, 'seven oh nine' ~33.9, 'twenty twenty' ~35.5, the
+    wrong-decode sentence ~36.3-39.9."""
+    port = H > W
+    # ---- chromaticity diagram (left in landscape, top in portrait)
+    if port:
+        ox, oy, ph = 214, 185, 330
+    else:
+        ox, oy, ph = 64, 150, 440
+    pw = int(ph / 0.9 * 0.8)
+
+    def _xy(x, y):
+        return (ox + x / 0.8 * pw, oy + (0.9 - y) / 0.9 * ph)
+
+    u_dia = ease((t - 29.17) / 0.8)
+    if u_dia > 0:
+        loc = _locus_img(pw, ph)
+        im.paste(Image.blend(Image.new("RGB", (pw, ph), BG), loc,
+                             u_dia), (ox, oy))
+        oc = _mix(WHITE, BG, 1 - u_dia)
+        lp = [_xy(x, y) for x, y in _LOCUS_XY]
+        dr.line(lp + [lp[0]], fill=oc, width=2)
+        dr.line([(ox, oy), (ox, oy + ph), (ox + pw, oy + ph)],
+                fill=_mix(MUT, BG, 1 - u_dia), width=1)
+        fs_ax = F(FR, int(W * (0.020 if port else 0.014)))
+        dr.text((ox - 8, oy - 4), "y", font=fs_ax, fill=oc, anchor="ra")
+        dr.text((ox + pw + 6, oy + ph), "x", font=fs_ax, fill=oc,
+                anchor="la")
+    fs_lab = F(FB, int(W * (0.021 if port else 0.016)))
+    ink = (22, 22, 26)      # diagram labels sit on the bright fill
+    # ---- ghost triangles: 601 named ~32.7, 2020 named ~35.5
+    for ghost, t0, lab, loff in ((GHOST601, 32.7, "601", (-12, -8)),
+                                 (GHOST2020, 35.4, "2020", (12, -6))):
+        a = _hl(t, t0, fade=0.6) * 0.6
+        if a <= 0:
+            continue
+        gc = _mix((70, 70, 76), BG, 1 - a)
+        gp = [_xy(x, y) for x, y in ghost]
+        dr.line(gp + [gp[0]], fill=gc, width=2)
+        gx, gy = _xy(*ghost[1])
+        dr.text((gx + loff[0], gy + loff[1]), lab, font=fs_lab,
+                fill=gc, anchor="ra" if loff[0] < 0 else "la")
+    # ---- Rec. 709 triangle, edges drawing themselves 32.3-33.3,
+    #      with a bright pulse when 709 is named (~33.9)
+    tri = [_xy(x, y) for _, x, y, _ in PRIM709]
+    u_tri = (t - 32.3) / 1.0
+    if u_tri > 0:
+        pulse = _hl(t, 33.9, 34.7, fade=0.25)
+        tc = _mix(_mix(WHITE, BG, 0.15), WHITE, 0.35 * pulse)
+        for i in range(3):
+            p1, p2 = tri[i], tri[(i + 1) % 3]
+            ue = min(1.0, max(0.0, u_tri * 3 - i))
+            if ue <= 0:
+                continue
+            mid = (p1[0] + (p2[0] - p1[0]) * ue,
+                   p1[1] + (p2[1] - p1[1]) * ue)
+            dr.line([p1, mid], fill=tc, width=2 + int(2 * pulse))
+    # ---- primaries + D65 plot and label, staggered in
+    lab_pos = {}
+    offs = {"R": (12, -12, "la"), "G": (12, -12, "la"),
+            "B": (12, 4, "la"), "W": (0, 18, "ma")}
+    if port:
+        # the portrait plot is narrow: R's label would run off the
+        # fill onto the dark page (dark ink, unreadable) — mirror it
+        # inside; B's label lifts above its point, clear of the axis
+        offs["R"] = (-12, -12, "ra")
+        offs["B"] = (12, -28, "la")
+    items = [(lab, x, y, col) for lab, x, y, col in PRIM709]
+    items.append(("W", D65XY[0], D65XY[1], FG))
+    for i, (lab, x, y, col) in enumerate(items):
+        a = _hl(t, 29.9 + 0.7 * i, fade=0.4)
+        if a <= 0:
+            continue
+        px, py = _xy(x, y)
+        c = _mix(col, BG, 1 - a)
+        dr.ellipse([px - 7, py - 7, px + 7, py + 7], fill=c,
+                   outline=BG, width=2)
+        dx, dy, anc = offs[lab]
+        name = "D65" if lab == "W" else lab
+        s = "%s (%.2f, %.2f)" % (name, x, y)
+        dr.text((px + dx, py + dy), s, font=fs_lab,
+                fill=_mix(ink, BG, 1 - a), anchor=anc)
+        full = dr.textlength(s, font=fs_lab)
+        left = px + dx - (full if anc == "ra" else
+                          full / 2 if anc == "ma" else 0)
+        lab_pos[lab] = (left + dr.textlength(name + " ", font=fs_lab),
+                        py + dy)
+    if _hl(t, 32.3, fade=0.5) > 0:
+        cap = "Rec. 709 primaries"
+        cc = _mix(MUT, BG, 1 - _hl(t, 32.3, fade=0.5))
+        dr.text((ox + pw / 2, oy + ph + (22 if port else 30)), cap,
+                font=F(FR, int(W * (0.020 if port else 0.015))),
+                fill=cc, anchor="ma")
+    # ---- destinations: weight chips (+ caption), then the matrix
+    if port:
+        chip_y, chip_w, chip_h = 570, 196, 42
+        chip_x = [46, 262, 478]
+        cap_xy = (46, 628)
+        d65_end = (430, 628)
+        gx, gy, cell = 120, 688, 52
+        mlab_xy = (gx, gy - 30)
+        demo_lab_xy, demo_xy = (420, 668), (420, 694)
+    else:
+        chip_y, chip_w, chip_h = 168, 196, 48
+        chip_x = [540, 752, 964]
+        cap_xy = (540, 234)
+        d65_end = (672, 260)
+        gx, gy, cell = 600, 318, 76
+        mlab_xy = (gx - 60, gy - 34)
+        demo_lab_xy, demo_xy = (540, 552), (540, 580)
+    weights = [("Kr", KR709, RED), ("Kg", KG709, GRN), ("Kb", KB709, BLU)]
+    # ---- the flight: coordinate strings leave the diagram and land
+    #      on the chips; D65's pair lands in the caption line
+    fs_fly = F(FB, int(W * (0.020 if port else 0.0155)))
+    for i, (lab, x, y, col) in enumerate(items):
+        t0 = 34.6 + 0.22 * i
+        u = ease((t - t0) / 1.0)
+        if lab in lab_pos and 0 < u < 1:
+            sx, sy = lab_pos[lab]
+            if lab == "W":
+                ex, ey = d65_end
+            else:
+                ex, ey = chip_x[i] + 14, chip_y + (10 if port else 13)
+            fx, fy = sx + (ex - sx) * u, sy + (ey - sy) * u
+            bright = 0.35 + 0.65 * math.sin(math.pi * u)
+            dr.text((fx, fy), "(%.2f, %.2f)" % (x, y), font=fs_fly,
+                    fill=_mix(FG, BG, 1 - bright), anchor="la")
+    # chips appear as their flight lands
+    fs_chip = F(FB, int(W * (0.023 if port else 0.0165)))
+    for i, (kn, kv, col) in enumerate(weights):
+        a = _hl(t, 35.6 + 0.22 * i, fade=0.3)
+        if a <= 0:
+            continue
+        x0 = chip_x[i]
+        dr.rounded_rectangle([x0, chip_y, x0 + chip_w, chip_y + chip_h],
+                             radius=8, outline=_mix(col, BG, 1 - a),
+                             width=2)
+        dr.text((x0 + chip_w / 2, chip_y + chip_h / 2),
+                "%s = %.4f" % (kn, kv), font=fs_chip,
+                fill=_mix(FG, BG, 1 - a), anchor="mm")
+    a_cap = _hl(t, 36.55, fade=0.4)
+    if a_cap > 0:
+        cc = _mix(MUT, BG, 1 - a_cap)
+        s = ("the shares of luminance — primaries + D65"
+             if port else "each primary's share of luminance")
+        dr.text(cap_xy, s, font=F(FR, int(W * (0.020 if port
+                                               else 0.0145))),
+                fill=cc, anchor="la")
+    if t >= 36.3:
+        # the D65 flyer at rest: in the caption line in portrait, on
+        # its own line (with its label) in landscape
+        if not port:
+            dr.text((d65_end[0] - 8, d65_end[1]), "D65 white",
+                    font=fs_fly, fill=MUT, anchor="ra")
+        dr.text(d65_end, "(%.2f, %.2f)" % D65XY, font=fs_fly, fill=FG,
+                anchor="la")
+    # ---- the BT.709 matrix generates from the weights
+    a_mlab = _hl(t, 36.7, fade=0.3)
+    if a_mlab > 0:
+        dr.text(mlab_xy, "BT.709 matrix",
+                font=F(FB, int(W * (0.022 if port else 0.015))),
+                fill=_mix(MUT, BG, 1 - a_mlab), anchor="la")
+    row_lab = [("Y'", FG), ("Cb", BLU), ("Cr", RED)]
+    scale_cap = {1: "× 0.5 / (1 − Kb)", 2: "× 0.5 / (1 − Kr)"}
+    fs_cell = F(FR, int(W * (0.0153 if port else 0.0125)))
+    fs_rowl = F(FB, int(W * (0.026 if port else 0.019)))
+    for r in range(3):
+        a = _hl(t, 36.7 + 0.45 * r, fade=0.35)
+        if a <= 0:
+            continue
+        ry = gy + r * cell
+        dr.text((gx - 14, ry + cell / 2), row_lab[r][0], font=fs_rowl,
+                fill=_mix(row_lab[r][1], BG, 1 - a), anchor="rm")
+        for cix in range(3):
+            x0 = gx + cix * cell
+            dr.rectangle([x0, ry, x0 + cell - 4, ry + cell - 4],
+                         outline=_mix(LINE, BG, 1 - a))
+            dr.text((x0 + (cell - 4) / 2, ry + (cell - 4) / 2),
+                    "%+.4f" % MAT709[r][cix] if MAT709[r][cix] < 0
+                    else "%.4f" % MAT709[r][cix],
+                    font=fs_cell, fill=_mix(FG, BG, 1 - a), anchor="mm")
+        if r in scale_cap:
+            dr.text((gx + 3 * cell + 14, ry + cell / 2), scale_cap[r],
+                    font=F(FR, int(W * (0.019 if port else 0.014))),
+                    fill=_mix(MUT, BG, 1 - a), anchor="lm")
+    # ---- BT.601 mini matrix (landscape; portrait showed it full
+    #      size in this beat's first page)
+    if not port:
+        a = _hl(t, 30.2, fade=0.8)
+        if a > 0:
+            mx2, my2, mc = 1052, gy, 52
+            dr.text((mx2 + 1.5 * mc, my2 - 30), "BT.601 matrix",
+                    font=F(FB, int(W * 0.014)),
+                    fill=_mix(MUT, BG, 1 - a), anchor="ma")
+            for r in range(3):
+                for cix in range(3):
+                    x0, y0 = mx2 + cix * mc, my2 + r * mc
+                    dr.rectangle([x0, y0, x0 + mc - 3, y0 + mc - 3],
+                                 outline=_mix(LINE, BG, 1 - 0.7 * a))
+                    dr.text((x0 + (mc - 3) / 2, y0 + (mc - 3) / 2),
+                            "%.3f" % MAT[r][cix],
+                            font=F(FR, int(W * 0.011)),
+                            fill=_mix(FG, BG, 1 - 0.55 * a), anchor="mm")
+    # ---- closer: one pixel, decoded both ways (38.15+)
+    a = _hl(t, 38.15, fade=0.45)
+    if a <= 0:
+        return
+    ok_c = tuple(int(round(v * 255)) for v in np.clip(DEMO_OK, 0, 1))
+    bad_c = tuple(int(round(v * 255)) for v in np.clip(DEMO_BAD, 0, 1))
+    fmt = lambda v: "(%.2f, %.2f, %.2f)" % tuple(v)
+    fs_dl = F(FB, int(W * (0.020 if port else 0.015)))
+    fs_dv = F(FR, int(W * (0.018 if port else 0.014)))
+    if port:
+        # one patch; at 'the wrong one' (~39.0 est.) it crossfades
+        # to the 601 decode — the colour shifts in place
+        u = ease((t - 39.0) / 0.5)
+        col = tuple(int(round(ok_c[i] + (bad_c[i] - ok_c[i]) * u))
+                    for i in range(3))
+        lab = "decoded with 601" if u >= 0.5 else "decoded with 709"
+        val = fmt(DEMO_BAD if u >= 0.5 else DEMO_OK)
+        dr.text(demo_lab_xy, lab, font=fs_dl,
+                fill=_mix(FG, BG, 1 - a), anchor="la")
+        dr.rectangle([demo_xy[0], demo_xy[1], demo_xy[0] + 240,
+                      demo_xy[1] + 118], fill=col, outline=LINE)
+        dr.text((demo_xy[0], demo_xy[1] + 126), val, font=fs_dv,
+                fill=_mix(MUT, BG, 1 - a), anchor="la")
+    else:
+        for (pxx, lab, col, val) in (
+                (demo_xy[0], "decoded with 709", ok_c, fmt(DEMO_OK)),
+                (demo_xy[0] + 350, "decoded with 601", bad_c,
+                 fmt(DEMO_BAD))):
+            dr.text((pxx, demo_xy[1] - 28), lab, font=fs_dl,
+                    fill=_mix(FG, BG, 1 - a), anchor="la")
+            dr.rectangle([pxx, demo_xy[1], pxx + 300, demo_xy[1] + 92],
+                         fill=col, outline=LINE)
+            dr.text((pxx, demo_xy[1] + 100), val, font=fs_dv,
+                    fill=_mix(MUT, BG, 1 - a), anchor="la")
+
+
 # ---------------------------------------------------------------- beat 4
 def b4(dr, im, t, W, H):
     """Range rulers. Label layout fixed Nov 26, 2026 (owner screenshot):
@@ -460,6 +809,17 @@ def b4(dr, im, t, W, H):
     luma ticks and the chroma label."""
     x0, x1 = int(W * 0.07), int(W * 0.93)
     bh = int(H * 0.09)
+    port = H > W
+    y1, y2, y3 = int(H * 0.19), int(H * 0.52), int(H * 0.765)
+    lab_off, foot_y = int(H * 0.068), int(H * 0.385)
+    if port:
+        # Portrait re-pack (owner, Dec 3, 2026): at the landscape
+        # fractions the LIMITED label (y~156) sat under the persistent
+        # banner and the FULL ruler (y~979) inside the burned-caption
+        # box. Portrait now packs all three sections into the clear
+        # band: labels at 192/452/672, last tick numbers end ~834,
+        # above the caption zone. Landscape geometry untouched.
+        y1, y2, y3, bh, lab_off, foot_y = 232, 492, 712, 84, 40, 400
     # Emphasis ON the narrated ruler (ring retired Nov 28, 2026), timed
     # to ASR word onsets (segment time): 1.98 "In limited range… luma
     # uses only code values 16 to 235" · 10.30 "chroma uses 16 to 240" ·
@@ -488,7 +848,7 @@ def b4(dr, im, t, W, H):
         hx1 = x0 + (x1 - x0) * hi_hi / 255
         dr.rectangle([hx0, y - 10, hx1, y + bh + 10], outline=col,
                      width=5 + round(4 * own))
-        dr.text((x0, y - int(H * 0.068)), label, font=F(FB, W * 0.023),
+        dr.text((x0, y - lab_off), label, font=F(FB, W * 0.023),
                 fill=_mix(lab_col if lab_col is not None else col, (255, 255, 255), own * 0.55))
         fnt = F(FR, W * 0.018)
         for val in ticks:
@@ -502,14 +862,14 @@ def b4(dr, im, t, W, H):
     # present from frame 1, and the luma highlight box sits at its final
     # 16–235 from frame 1 instead of shrinking in from the full range.
     # The ruler() label layout above is untouched (Nov 26 tick fix).
-    ruler(int(H * 0.19), 16, 235, "LIMITED  (“TV”)  —  luma 16–235", ACC,
+    ruler(y1, 16, 235, "LIMITED  (“TV”)  —  luma 16–235", ACC,
           (0, 16, 235, 255), e_lim, lab_col=ACC_TXT)
-    dr.text((x0, int(H * 0.385)),
+    dr.text((x0, foot_y),
             "Footroom 0–15  ·  headroom 236–255  —  room for overshoot",
             font=F(FR, W * 0.020), fill=_mix(MUT, FG, e_foot))
-    ruler(int(H * 0.52), 16, 240, "Chroma 16–240", CYAN,
+    ruler(y2, 16, 240, "Chroma 16–240", CYAN,
           (0, 16, 240, 255), e_chr)
-    ruler(int(H * 0.765), 0, 255, "FULL  —  0–255, everything", GRN,
+    ruler(y3, 0, 255, "FULL  —  0–255, everything", GRN,
           (0, 255), e_full)
     dr.text((x0, int(H * 0.93)),
             "Read it wrong → washed out, or shadows crushed to black",
@@ -517,86 +877,216 @@ def b4(dr, im, t, W, H):
 
 
 # ---------------------------------------------------------------- beat 5
+# Chroma subsampling as a live demonstration (owner, Dec 3, 2026 —
+# replaces the three static sample-grid panels): a detailed test
+# chart (hard colour edges, red text on a white card, 2 px red/teal
+# stripes) is converted with this episode's own BT.601 matrix, its
+# chroma is block-averaged 1x1 -> 2x1 -> 2x2 while the luma is never
+# touched, and the reconstruction is shown beside a chroma-only view
+# (brightness flattened) and a magnified patch carrying the sample
+# grid. The viewer watches colour detail being thrown away while
+# brightness detail survives. Timed to the ASR onsets (segment
+# time): 17.52 "4:4:4" · 21.89 "4:2:2" · 26.52 "4:2:0" · 30.35 "The
+# edges stay sharp"; the 8.2 s notation phase is a word-share
+# estimate. The J:a:b labels and the sample counts stay, subordinate
+# to the demonstration. Portrait keeps every view inside the clear
+# band (main 214..538, side views end 826).
+
+def _b5_chart():
+    """The 384x216 test chart: gradient sky + sun, saturated blocks
+    with hard edges, a white card with red/black text, 2 px red/teal
+    stripes (the worst case for chroma), a magenta/green diagonal."""
+    img = np.zeros((216, 384, 3), float)
+    for yy in range(96):
+        img[yy, :, :] = (70 + yy * 0.3, 140 - yy * 0.4, 220 - yy * 0.6)
+    img[96:, :, :] = (38, 42, 50)
+    yy, xx = np.mgrid[0:216, 0:384]
+    img[(xx - 316) ** 2 + (yy - 38) ** 2 < 22 ** 2] = (250, 205, 60)
+    stripes = (xx >= 192) & (xx < 320) & (yy >= 148) & (yy < 210)
+    img[stripes & ((xx - 192) % 4 < 2)] = (225, 35, 35)
+    img[stripes & ((xx - 192) % 4 >= 2)] = (25, 180, 180)
+    pil = Image.fromarray(img.astype(np.uint8))
+    d = ImageDraw.Draw(pil)
+    blocks = [(230, 40, 30), (40, 200, 60), (40, 80, 230),
+              (240, 210, 30), (220, 40, 200), (30, 210, 210)]
+    for i, col in enumerate(blocks):
+        x = 8 + i * 62
+        d.rectangle([x, 104, x + 56, 144], fill=col)
+    d.rectangle([8, 148, 180, 210], fill=(238, 238, 235))
+    d.text((16, 152), "RED", font=F(FB, 30), fill=(215, 30, 25))
+    d.text((16, 184), "TEXT", font=F(FB, 20), fill=(15, 15, 18))
+    d.rectangle([328, 148, 378, 210], fill=(40, 185, 70))
+    d.polygon([(328, 210), (378, 148), (378, 210)], fill=(215, 45, 195))
+    return np.asarray(pil).astype(float) / 255.0
+
+
+_B5_ENC = _b5_chart() @ np.array(MAT).T + np.array([0.0, 0.5, 0.5])
+_B5_INV = np.linalg.inv(np.array(MAT))
+
+
+def _b5_sub(plane, mode):
+    """Block-average one chroma plane (mode 1: 2x1, mode 2: 2x2) and
+    upsample back nearest — the stored-then-read chroma."""
+    if mode == 0:
+        return plane
+    if mode == 1:
+        return plane.reshape(216, 192, 2).mean(2).repeat(2, axis=1)
+    return plane.reshape(108, 2, 192, 2).mean((1, 3)) \
+        .repeat(2, axis=0).repeat(2, axis=1)
+
+
+_B5_CB = {m: _b5_sub(_B5_ENC[:, :, 1], m) for m in (0, 1, 2)}
+_B5_CR = {m: _b5_sub(_B5_ENC[:, :, 2], m) for m in (0, 1, 2)}
+
+
+def _b5_recon(cb, cr, flat_y=None):
+    yy = _B5_ENC[:, :, 0] if flat_y is None \
+        else np.full((216, 384), flat_y)
+    enc = np.stack([yy, cb, cr], -1) - np.array([0.0, 0.5, 0.5])
+    return np.clip(enc @ _B5_INV.T, 0, 1)
+
+
+_B5_REC_IMG = {m: Image.fromarray(
+    (_b5_recon(_B5_CB[m], _B5_CR[m]) * 255).astype(np.uint8))
+    for m in (0, 1, 2)}
+_B5_CHR_IMG = {m: Image.fromarray(
+    (_b5_recon(_B5_CB[m], _B5_CR[m], flat_y=0.5) * 255)
+    .astype(np.uint8)) for m in (0, 1, 2)}
+_B5_Y = _B5_ENC[:, :, 0]
+_B5_EDGE = (np.abs(np.diff(_B5_Y, axis=0, prepend=_B5_Y[:1])) > 0.22) | \
+           (np.abs(np.diff(_B5_Y, axis=1, prepend=_B5_Y[:, :1])) > 0.22)
+_B5_MODES = {0: ("4:4:4", "full colour at every pixel", 32),
+             1: ("4:2:2", "half the horizontal colour resolution", 16),
+             2: ("4:2:0", "a quarter of the colour samples", 8)}
+
+
+def _b5_sampled(mode, r, c):
+    return mode == 0 or (c % 2 == 0 and (mode == 1 or r % 2 == 0))
+
+
 def b5(dr, im, t, W, H):
-    """Chroma subsampling. All three modes are on screen from frame 1
-    as three panels — the comparison IS the content (the old clip
-    cycled 4:4:4 → 4:2:2 → 4:2:0 in a single grid, so each mode
-    vanished as the next arrived). Emphasis sits ON the narrated panel
-    (ring retired Nov 28, 2026): the spoken mode runs at full
-    brightness while the other two sit dimmed, timed to ASR word
-    onsets (segment time): 17.52 "4:4:4 keeps full color" · 21.89
-    "4:2:2 keeps half" · 26.52 "4:2:0 keeps only a quarter" · 30.35
-    "The edges stay sharp" (all panels back to full). Cell rendering
-    is the old one, smaller: colour cell, white luma dot at every
-    pixel, orange chroma dot where a chroma sample lives."""
     port = H > W
-    cols, rows = 8, 4
-    hues = [(214, 84, 60), (240, 178, 60), (120, 200, 80), (70, 170, 220),
-            (150, 110, 220), (230, 110, 170), (90, 200, 170), (200, 200, 210)]
-    modes = [(0, "4:4:4", 32), (1, "4:2:2", 16), (2, "4:2:0", 8)]
-    if not port:
-        cw = ch = 44
-        gap = 5
-        tops = [int(H * 0.19)] * 3
-        lefts = [45 + i * 404 for i in range(3)]
-        count_dy, grid_dy = int(H * 0.068), int(H * 0.125)
-        legend_y = int(H * 0.635)
-        legend_x = 45
+    if t < 21.89:
+        ma, mb, u = 0, 0, 0.0
+    elif t < 22.79:
+        ma, mb, u = 0, 1, ease((t - 21.89) / 0.9)
+    elif t < 26.52:
+        ma, mb, u = 1, 1, 0.0
+    elif t < 27.42:
+        ma, mb, u = 1, 2, ease((t - 26.52) / 0.9)
     else:
-        cw = ch = 54
-        gap = 5
-        tops = [int(H * 0.145) + i * int(H * 0.244) for i in range(3)]
-        lefts = [(W - (cols * (cw + gap) - gap)) // 2] * 3
-        count_dy, grid_dy = int(H * 0.031), int(H * 0.048)
-        legend_y = int(H * 0.878)
-        legend_x = lefts[0]
-    grid_w = cols * (cw + gap) - gap
-    grid_h = rows * (ch + gap) - gap
-    # on-element emphasis: during the mode walk the two unspoken panels
-    # dim toward the background; before it and at the closing line all
-    # three are at full brightness
-    emph = ease((t - 17.52) / 0.4) * (1 - ease((t - 30.35) / 0.4))
-    hls = [_hl(t, 17.52, 21.89), _hl(t, 21.89, 26.52), _hl(t, 26.52, 30.35)]
-    dims = [0.5 * emph * (1 - h) for h in hls]
-    for (mode, lab, cnt), px, py, dim in zip(modes, lefts, tops, dims):
-        dr.text((px, py), lab, font=F(FB, W * (0.034 if not port else 0.046)),
-                fill=_mix(ACC_TXT, MUT, dim))
-        dr.text((px, py + count_dy), f"{cnt} chroma samples per 32 pixels",
-                font=F(FR, W * (0.019 if port else 0.016)),
-                fill=_mix(MUT, BG, dim * 0.5))
-        gy = py + grid_dy
-        for r in range(rows):
-            for c in range(cols):
-                x, y = px + c * (cw + gap), gy + r * (ch + gap)
-                base = hues[(r * cols + c) % len(hues)]
-                grey = int(0.299 * base[0] + 0.587 * base[1] + 0.114 * base[2])
-                dr.rectangle([x, y, x + cw, y + ch], fill=_mix(base, BG, dim),
-                             outline=(20, 20, 24), width=1)
-                # luma dot: every pixel, always
-                d1 = max(6, cw // 5)
-                dr.ellipse([x + 4, y + 4, x + 4 + d1, y + 4 + d1],
-                           fill=_mix((245, 245, 245), BG, dim * 0.7))
-                has = (mode == 0) or (mode == 1 and c % 2 == 0) or \
-                      (mode == 2 and c % 2 == 0 and r % 2 == 0)
-                d2 = max(9, cw // 3)
-                if has:
-                    dr.ellipse([x + cw - 4 - d2, y + ch - 4 - d2,
-                                x + cw - 4, y + ch - 4],
-                               fill=_mix(ACC, BG, dim * 0.7),
-                               outline=(0, 0, 0), width=2)
-                else:
-                    mix = tuple(int(base[i] * 0.45 + grey * 0.55) for i in range(3))
-                    dr.rectangle([x + cw - 4 - d2, y + ch - 4 - d2,
-                                  x + cw - 4, y + ch - 4],
-                                 outline=_mix(mix, BG, dim), width=2)
-    fleg = F(FR, W * 0.021)
-    s1 = "○ Luma: every pixel"
-    dr.text((legend_x, legend_y), s1, font=fleg, fill=FG)
-    dr.text((legend_x + dr.textlength(s1, font=fleg) + int(W * 0.03), legend_y),
-            "● chroma sample", font=fleg, fill=ACC)
-    dr.text((int(W * 0.06), int(H * 0.90)),
-            "Eyes resolve brightness detail far better than colour detail",
-            font=F(FB, W * 0.022), fill=_mix(FG, MUT, 0.55 * emph))
+        ma, mb, u = 2, 2, 0.0
+    cur = mb if u >= 0.5 else ma
+    # ---- the reconstruction itself
+    if u > 0:
+        cb = _B5_CB[ma] * (1 - u) + _B5_CB[mb] * u
+        cr = _B5_CR[ma] * (1 - u) + _B5_CR[mb] * u
+        main = Image.fromarray((_b5_recon(cb, cr) * 255)
+                               .astype(np.uint8))
+    elif t >= 30.35:
+        # the closer: the luma edge map pulses over the 4:2:0
+        # reconstruction — the edges stayed sharp because they were
+        # never in the chroma to begin with
+        arr = _b5_recon(_B5_CB[2], _B5_CR[2]).copy()
+        pulse = 0.55 + 0.45 * math.sin((t - 30.35) * 2 * math.pi / 2.4)
+        arr[_B5_EDGE] = arr[_B5_EDGE] + \
+            (1 - arr[_B5_EDGE]) * 0.8 * pulse
+        main = Image.fromarray((np.clip(arr, 0, 1) * 255)
+                               .astype(np.uint8))
+    else:
+        main = _B5_REC_IMG[cur]
+    if port:
+        main_xy, main_sz = (72, 214), (576, 324)
+        chr_xy, chr_sz = (36, 664), (288, 162)
+        grd_xy, grd_sz = (396, 664), (288, 144)
+        lab_main, lab_chr, lab_grd = (36, 184), (36, 638), (396, 638)
+        mode_xy, desc_xy = (36, 552), (36, 602)
+        block_cap_xy = (396, 818)
+        eyes_xy = (36, 1010)
+    else:
+        main_xy, main_sz = (36, 128), (768, 432)
+        chr_xy, chr_sz = (856, 128), (384, 216)
+        grd_xy, grd_sz = (856, 404), (384, 192)
+        lab_main, lab_chr, lab_grd = (36, 96), (856, 96), (856, 372)
+        mode_xy, desc_xy = (36, 578), (36, 634)
+        block_cap_xy = (856, 606)
+        eyes_xy = (36, 668)
+    fs_lab = F(FB, W * (0.020 if port else 0.016))
+    dr.text(lab_main, "What you see", font=fs_lab, fill=MUT)
+    im.paste(main.resize(main_sz, Image.NEAREST), main_xy)
+    dr.rectangle([main_xy, (main_xy[0] + main_sz[0],
+                            main_xy[1] + main_sz[1])], outline=LINE)
+    # ---- chroma-only view (fades in as the setup lands, ~3 s)
+    a_chr = _hl(t, 3.0, fade=0.6)
+    if a_chr > 0:
+        dr.text(lab_chr, "Colour only — brightness flattened",
+                font=fs_lab, fill=_mix(MUT, BG, 1 - a_chr))
+        chr_img = _B5_CHR_IMG[cur] if u == 0 else Image.blend(
+            _B5_CHR_IMG[ma], _B5_CHR_IMG[mb], u)
+        im.paste(Image.blend(Image.new("RGB", chr_sz, BG),
+                             chr_img.resize(chr_sz, Image.NEAREST),
+                             a_chr), chr_xy)
+        dr.rectangle([chr_xy, (chr_xy[0] + chr_sz[0],
+                               chr_xy[1] + chr_sz[1])],
+                     outline=_mix(LINE, BG, 1 - a_chr))
+    # ---- the magnified patch with the sample grid (in at ~5.5 s)
+    a_grd = _hl(t, 5.5, fade=0.6)
+    if a_grd > 0:
+        dr.text(lab_grd, "One patch, magnified — the samples",
+                font=fs_lab, fill=_mix(MUT, BG, 1 - a_grd))
+        zoom = main.crop((224, 156, 240, 164)).resize(grd_sz,
+                                                       Image.NEAREST)
+        im.paste(Image.blend(Image.new("RGB", grd_sz, BG), zoom,
+                             a_grd), grd_xy)
+        dr.rectangle([grd_xy, (grd_xy[0] + grd_sz[0],
+                               grd_xy[1] + grd_sz[1])],
+                     outline=_mix(LINE, BG, 1 - a_grd))
+        cw_, ch_ = grd_sz[0] / 16, grd_sz[1] / 8
+        r_max = cw_ * 0.17
+        for r in range(8):
+            for c in range(16):
+                cx = grd_xy[0] + (c + 0.5) * cw_
+                cy = grd_xy[1] + (r + 0.5) * ch_
+                lx, ly = cx - cw_ * 0.20, cy - ch_ * 0.20
+                lr = cw_ * 0.10
+                dr.ellipse([lx - lr, ly - lr, lx + lr, ly + lr],
+                           fill=_mix((245, 245, 245), BG, 1 - a_grd))
+                in_a, in_b = _b5_sampled(ma, r, c), _b5_sampled(mb, r, c)
+                rad = r_max if (in_a and in_b) else \
+                    r_max * u if in_b else r_max * (1 - u) if in_a else 0
+                if rad > 0.6:
+                    ox_, oy_ = cx + cw_ * 0.16, cy + ch_ * 0.16
+                    dr.ellipse([ox_ - rad, oy_ - rad, ox_ + rad,
+                                oy_ + rad],
+                               fill=_mix(ACC, BG, 1 - a_grd),
+                               outline=(0, 0, 0), width=1)
+        # the notation phase: the 4x2 block the J:a:b counts
+        a_blk = _hl(t, 8.2, 17.52, fade=0.5)
+        if a_blk > 0:
+            pulse = 0.65 + 0.35 * math.sin(t * 2 * math.pi / 1.6)
+            bc = _mix(ACC, BG, 1 - a_blk * pulse)
+            dr.rectangle([grd_xy[0], grd_xy[1], grd_xy[0] + 4 * cw_,
+                          grd_xy[1] + 2 * ch_], outline=bc, width=3)
+            dr.text(block_cap_xy, "the 4 × 2 block the notation counts",
+                    font=F(FR, W * (0.018 if port else 0.012)),
+                    fill=_mix(MUT, BG, 1 - a_blk))
+    # ---- the mode line: J:a:b + what it means + the sample count
+    lab, desc, cnt = _B5_MODES[cur]
+    if t >= 30.35:
+        desc = "the edges stay sharp — they live in the luma"
+    dr.text(mode_xy, lab, font=F(FB, W * (0.050 if port else 0.034)),
+            fill=ACC_TXT)
+    dr.text(desc_xy, "%s · %d chroma samples per 32 pixels"
+            % (desc, cnt) if t < 30.35 else desc,
+            font=F(FR, W * (0.020 if port else 0.015)), fill=MUT)
+    # ---- the thesis line, present from the setup on
+    a_eye = _hl(t, 1.2, fade=0.6)
+    if a_eye > 0:
+        dr.text(eyes_xy,
+                "Eyes resolve brightness detail far better than "
+                "colour detail",
+                font=F(FB, W * (0.021 if port else 0.0165)),
+                fill=_mix(FG, BG, 1 - a_eye))
 
 
 # ---------------------------------------------------------------- beat 6
@@ -609,7 +1099,14 @@ def b6(dr, im, t, W, H):
     information gets cut to the still image. So: six real pixels from
     the photo, the PACKED interleaved row, and the three PLANAR
     arrays (12 Y′ / 6 Cb / 6 Cr) — complete, in place, for the whole
-    beat. No flights, no waves, no time dependence at all."""
+    beat. No flights, no waves, no time dependence at all.
+    Chip colours (owner, Dec 3, 2026 — replaces the same day's legend
+    idea): component chips carry FIXED channel colours — Cb flat
+    blue, Cr flat red, Y′ greys (brightness = the luma value, which
+    reads naturally). The old per-sample false-colour tints
+    (_cb_vis/_cr_vis) made a Cb chip read as yellow, grey or olive
+    with no on-screen explanation, so they are gone from the chips;
+    the Y′/Cb/Cr text labels stay."""
     port = H > W
     x0 = int(W * 0.07)
     gap = 5
@@ -622,13 +1119,18 @@ def b6(dr, im, t, W, H):
         row_y = [int(H * f) for f in (0.525, 0.630, 0.735)]
         close_y = (int(H * 0.86), int(H * 0.915))
     else:
+        # Portrait re-pack (owner, Dec 3, 2026): the strip label sat
+        # at y~77 under the persistent banner and the closing line at
+        # y~896 inside the caption box. Everything now lives in the
+        # clear band (strip label 181, rows end 808); the closing
+        # lines drop below the caption box like other beats'.
         sw, sh = int(W * 0.115), 72
-        strip_y = int(H * 0.10)
-        pack_lab_y, pack_y = int(H * 0.20), int(H * 0.24)
+        strip_y = 232
+        pack_lab_y, pack_y = 340, 376
         cw, chh = int(W * 0.062), 52
-        plan_lab_y = int(H * 0.33)
-        row_y = [int(H * f) for f in (0.40, 0.49, 0.58)]
-        close_y = (int(H * 0.70), int(H * 0.755))
+        plan_lab_y = 472
+        row_y = [540, 648, 756]
+        close_y = (1010, 1064)
 
     def cell(x, y, w, h, col, lab=None):
         dr.rectangle([x, y, x + w, y + h], fill=col,
@@ -653,9 +1155,9 @@ def b6(dr, im, t, W, H):
     for j in range(3):
         a, b = STRIP[2 * j], STRIP[2 * j + 1]
         PACK += [("Y′", _gray(a[1])),
-                 ("Cb", _cb_vis((a[2] + b[2]) / 2)),
+                 ("Cb", BLU),
                  ("Y′", _gray(b[1])),
-                 ("Cr", _cr_vis((a[3] + b[3]) / 2))]
+                 ("Cr", RED)]
     dr.text((x0, pack_lab_y), "Packed — one array, components interleaved",
             font=F(FB, W * 0.023), fill=FG)
     for i, (lab, col) in enumerate(PACK):
@@ -665,8 +1167,8 @@ def b6(dr, im, t, W, H):
     dr.text((x0, plan_lab_y), "Planar — one array per component",
             font=F(FB, W * 0.023), fill=FG)
     rows = [("Y′ plane", [_gray(v) for v in PLAN_Y], "Y′"),
-            ("Cb plane", [_cb_vis(v) for v in PLAN_CB], "Cb"),
-            ("Cr plane", [_cr_vis(v) for v in PLAN_CR], "Cr")]
+            ("Cb plane", [BLU] * len(PLAN_CB), "Cb"),
+            ("Cr plane", [RED] * len(PLAN_CR), "Cr")]
     for j, (lab, cols, cell_lab) in enumerate(rows):
         yy = row_y[j]
         if port:

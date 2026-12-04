@@ -344,12 +344,44 @@ for beat in range(1, NBEATS + 1):
     panels.write_ass(beat - 1, d)
 print("landscape segments done")
 
+def assemble_plain(parts, dst):
+    """Assemble a plain cut from its segments by DECODE + concat
+    filter — NOT stream-copy concat (owner audio fix, Dec 3, 2026).
+    Stream copy loses every segment's AAC priming/edit-list
+    compensation mid-file: the priming samples then decode as dead
+    air plus a smeared ramp at EVERY beat head in the plain (the
+    owner's 'sound gets a bit broken, robotic' between beats 4 and
+    5; measured on the old stream-copied portrait plain at the
+    beat 5 head: first 25 ms window exact digital zero, the head
+    converging with seg5's own head only after ~200 ms, while seg5
+    and pseg5 decoded standalone are clean). Decoding each segment
+    on its own lets the demuxer honour its edit list — priming
+    skipped, exactly as when the segment plays alone — and the
+    concat filter lays the decoded streams end to end. Per-input
+    aresample=48000:async=1 is the series' standard guard on
+    decode -> re-encode passes; video re-encodes at crf 12, the
+    visually-transparent setting join_umbrella's plain-normalise
+    pass already uses."""
+    args = ["ffmpeg", "-y", "-v", "error"]
+    for p in parts:
+        args += ["-i", p]
+    fc = "".join(f"[{i}:v]fps=30,format=yuv420p,settb=AVTB[v{i}];"
+                 f"[{i}:a]aresample=48000:async=1[a{i}];"
+                 for i in range(len(parts)))
+    fc += "".join(f"[v{i}][a{i}]" for i in range(len(parts)))
+    fc += f"concat=n={len(parts)}:v=1:a=1[v][a]"
+    run(args + ["-filter_complex", fc, "-map", "[v]", "-map", "[a]",
+                "-c:v", "libx264", "-crf", "12", "-pix_fmt", "yuv420p",
+                "-r", "30", "-c:a", "aac", "-b:a", "160k",
+                "-ar", "48000", "-ac", "2", dst])
+
+
 with open(os.path.join(OUT, "concat.txt"), "w") as f:
     for beat in range(1, NBEATS + 1):
         f.write(f"file '{SEG}/seg{beat}.mp4'\n")
 land = os.path.join(OUT, "ep10-ycbcr-episode-landscape.mp4")
-run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i",
-     os.path.join(OUT, "concat.txt"), "-c", "copy", land])
+assemble_plain([os.path.join(SEG, f"seg{b}.mp4")
+                for b in range(1, NBEATS + 1)], land)
 print("landscape done", dur(land))
 
 # Portrait (owner correction, Nov 25, 2026): NO persistent panel. The
@@ -381,8 +413,8 @@ with open(os.path.join(OUT, "pconcat.txt"), "w") as f:
     for beat in range(1, NBEATS + 1):
         f.write(f"file '{PSEG}/pseg{beat}.mp4'\n")
 port = os.path.join(OUT, "ep10-ycbcr-episode-portrait-native.mp4")
-run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i",
-     os.path.join(OUT, "pconcat.txt"), "-c", "copy", port])
+assemble_plain([os.path.join(PSEG, f"pseg{b}.mp4")
+                for b in range(1, NBEATS + 1)], port)
 print("portrait done", dur(port))
 
 

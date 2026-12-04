@@ -377,7 +377,7 @@ Folders under `episodes/`, map in `series-episode-map.md`:
 | 7 | ep7-sdr | What is SDR? |
 | 8 | ep8-srgb-texture | What is an sRGB texture? |
 | 9 | ep9-bt-standards | What is ITU Recommendations BT Standards? (Rec.601/709/2020/2100…) (Dec 3, 2026: beat 1 re-opened naming Rec.709/Rec.2020/ST 2084 up front + re-recorded, subtitles ported to ASR timing, beat 6 moved out to Ep26 — now 5 beats, 250.9 s plain) |
-| 10 | ep10-ycbcr | What is Y'CbCr / YUV? |
+| 10 | ep10-ycbcr | What is Y'CbCr / YUV? (REWORKED Dec 3, 2026, owner review: beat 3 gained the primaries→weights→BT.709-matrix derivation animation, beat 5 is now a live subsampling demonstration, whole-episode portrait layout audit fixed banner/caption collisions in beats 1/2/4/5/6, beat 6 chips are flat channel colours, and the beat 4→5 'robotic' join was fixed at the source — plains now assemble by decode+concat-filter instead of stream-copy, and the room-tone bed is in the rebuilt segments; finals 240.13 s, −15.9 LUFS) |
 | 11 | ep11-ycbcr-texture | What is a YCbCr texture? (PRODUCED Dec 3, 2026) |
 | 12 | ep12-dci-p3 | What is DCI-P3? |
 | 13 | ep13-hdr | What is HDR? |
