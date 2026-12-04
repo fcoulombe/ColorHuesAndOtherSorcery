@@ -187,7 +187,40 @@ def wrap(draw, text, font, maxw):
             cur = w
     if cur:
         lines.append(cur)
-    return lines
+    # Safety net (Dec 4, 2026): a single word wider than maxw parks on
+    # its own line above and would overflow the card. fit_wrap()
+    # shrinks the font until the word fits whole, so this pass only
+    # fires at the floor size — break such a word at its underscores
+    # (hard-splitting a chunk that still does not fit) so wrap() never
+    # returns a line wider than maxw.
+    fixed = []
+    for ln in lines:
+        if draw.textlength(ln, font=font) <= maxw:
+            fixed.append(ln)
+            continue
+        chunks = [c for c in re.split(r"(?<=_)", ln) if c]
+        cur = ""
+        for c in chunks:
+            while draw.textlength(c, font=font) > maxw:
+                n = max(1, int(len(c) * maxw
+                               / draw.textlength(c, font=font)))
+                while n > 1 and draw.textlength(c[:n], font=font) > maxw:
+                    n -= 1
+                if cur:
+                    fixed.append(cur)
+                    cur = ""
+                fixed.append(c[:n])
+                c = c[n:]
+            t = cur + c
+            if draw.textlength(t, font=font) <= maxw:
+                cur = t
+            else:
+                if cur:
+                    fixed.append(cur)
+                cur = c
+        if cur:
+            fixed.append(cur)
+    return fixed
 
 
 def fit_wrap(draw, text, path, start, maxw, max_lines=2):
@@ -202,7 +235,15 @@ def fit_wrap(draw, text, path, start, maxw, max_lines=2):
     size = start
     while size > 24:
         f = ImageFont.truetype(path, size)
-        if len(wrap(draw, text, f, maxw)) <= max_lines:
+        lines = wrap(draw, text, f, maxw)
+        # A single word longer than maxw lands on its own line at any
+        # size (wrap() never splits a word), so the line-count check
+        # alone lets it overflow the card — Ep16's title
+        # ("VK_EXT_swapchain_colorspace?", one 28-char word) rendered
+        # at 60 px and ran off both card orientations (Dec 4, 2026).
+        # Require every wrapped line to actually fit, too.
+        if len(lines) <= max_lines and all(
+                draw.textlength(ln, font=f) <= maxw for ln in lines):
             return f
         size -= 2
     return ImageFont.truetype(path, 24)

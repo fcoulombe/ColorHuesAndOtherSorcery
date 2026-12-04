@@ -856,6 +856,17 @@ ep1-reel-cover-introcard.png was replaced with the 6.5 s frame of
 the NEW Ep1 title-first portrait card, ready to swap onto the live
 Reel. Cards are static inputs: episodes pick the new cards (and the
 new outro) up on their next build, no cache-clear needed.
+Intro card LONG-TITLE fit (Dec 4, 2026): fit_wrap() in
+make_intro_cards.py requires every wrapped line to fit the column
+(not just the line count) after Ep16's one-word title
+("VK_EXT_swapchain_colorspace?") rendered at 60 px and overflowed;
+wrap() additionally breaks a word at its underscores if it cannot
+fit whole even at the floor size, so no wrapped line can exceed
+the column. STALE-CARD LESSON (same day): Ep16's fixed card was
+regenerated on the VM but never synced — cards sit outside the
+dashboard cron's sync categories — and two Mac builds shipped the
+pre-fix card. After regenerating ANY episode's cards, sync all
+four card files to the Mac explicitly and byte-verify.
 Per-episode HUE system — DEMO (Nov 28, 2026): at the owner's
 request ("how hard is it to make the intro card graphic a different
 hue for each episode?"), make_intro_cards.py now carries an

@@ -149,3 +149,32 @@ removed afterwards, leaving out/ empty):
   byte-for-byte (the device bridge flagged the write quarantined,
   its normal holding state); the remaining inputs (*.py,
   audio-umbrella, clips) flush via the dashboard cron.
+
+## Intro-card title clipping — fixed Dec 4, 2026 (evening)
+
+- Owner screenshot: the LANDSCAPE intro card in the Mac-built final
+  read "What is / VK_EXT_swapch…" — the 29-char token ran off the
+  right edge. Root cause was NOT the current tool: the Mac's
+  intro-card.mp4 was the pre-fix render (477,541 B, written 17:14
+  UTC), made by make_intro_cards.py before fit_wrap() gained its
+  per-line width check. The fixed tool regenerated the card on the
+  VM at 18:05 UTC (470,804 B), but cards are static inputs outside
+  the dashboard cron's sync categories and that day's explicit card
+  sync covered only Ep18–21 — so both Mac builds (first Ep16 build
+  and the full 27-episode rebuild) kept consuming the stale card.
+  The portrait card on the Mac was likewise the pre-fix render.
+- Fix: cards regenerated with the current tool (fit_wrap resolves
+  the title at 26 px landscape / 34 px portrait; the token line
+  measures 462 px in the 488 px column). wrap() also gained a
+  floor-size safety net: a word that cannot fit whole even at the
+  minimum size is broken at its underscores (hard-split as a last
+  resort), so wrap() never returns an over-wide line.
+- Verified from the rebuilt VM finals (plains rebuilt, join
+  re-run): landscape with-intro-outro 315.90 s, portrait 315.93 s,
+  8 subtitle tracks each; intro-card frames from both finals show
+  the complete title — landscape title ink x 746..1204 (75 px right
+  margin), portrait x 59..658. Outro cards carry no episode title
+  (series acrostic only) — nothing to clip; regenerated unchanged.
+- All four cards + make_intro_cards.py synced to the Mac
+  byte-verified; the owner's next build_all.py run for this slug
+  (no clean needed — card-only change) picks the fixed cards up.
