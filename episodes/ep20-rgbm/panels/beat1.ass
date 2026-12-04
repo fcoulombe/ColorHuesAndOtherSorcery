@@ -1,0 +1,47 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 100 910 l 620 910 b 628 910 634 916 634 924 l 634 961 b 634 969 628 975 620 975 l 100 975 b 92 975 86 969 86 961 l 86 924 b 86 916 92 910 100 910{\p0}
+Dialogue: 1,0:00:00.00,0:00:02.00,Cap,,0,0,0,,Here is a familiar problem.
+Dialogue: 0,0:00:02.00,0:00:06.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 858 l 689 858 b 696 858 703 864 703 872 l 703 961 b 703 969 696 975 689 975 l 31 975 b 24 975 17 969 17 961 l 17 872 b 17 864 24 858 31 858{\p0}
+Dialogue: 1,0:00:02.00,0:00:06.61,Cap,,0,0,0,,You have HDR data — a lightmap,\Na reflection probe,
+Dialogue: 0,0:00:06.61,0:00:10.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 858 l 689 858 b 697 858 703 864 703 872 l 703 961 b 703 969 697 975 689 975 l 31 975 b 23 975 17 969 17 961 l 17 872 b 17 864 23 858 31 858{\p0}
+Dialogue: 1,0:00:06.61,0:00:10.94,Cap,,0,0,0,,something with real brightness in\Nit, values well past one.
+Dialogue: 0,0:00:10.94,0:00:14.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 688 858 694 864 694 872 l 694 961 b 694 969 688 975 680 975 l 40 975 b 32 975 26 969 26 961 l 26 872 b 26 864 32 858 40 858{\p0}
+Dialogue: 1,0:00:10.94,0:00:14.85,Cap,,0,0,0,,And the hardware in front of you\Noffers you an ordinary eight-bit
+Dialogue: 0,0:00:14.85,0:00:18.13,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 41 858 l 679 858 b 687 858 693 864 693 872 l 693 961 b 693 969 687 975 679 975 l 41 975 b 33 975 27 969 27 961 l 27 872 b 27 864 33 858 41 858{\p0}
+Dialogue: 1,0:00:14.85,0:00:18.13,Cap,,0,0,0,,texture and nothing else: no half\Nfloats,
+Dialogue: 0,0:00:18.13,0:00:20.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 85 910 l 635 910 b 642 910 649 916 649 924 l 649 961 b 649 969 642 975 635 975 l 85 975 b 78 975 71 969 71 961 l 71 924 b 71 916 78 910 85 910{\p0}
+Dialogue: 1,0:00:18.13,0:00:20.54,Cap,,0,0,0,,no HDR block compression.
+Dialogue: 0,0:00:20.54,0:00:23.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 61 858 l 659 858 b 667 858 673 864 673 872 l 673 961 b 673 969 667 975 659 975 l 61 975 b 53 975 47 969 47 961 l 47 872 b 47 864 53 858 61 858{\p0}
+Dialogue: 1,0:00:20.54,0:00:23.20,Cap,,0,0,0,,Eight bits per channel stops at\None.
+Dialogue: 0,0:00:23.20,0:00:25.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 108 910 l 612 910 b 620 910 626 916 626 924 l 626 961 b 626 969 620 975 612 975 l 108 975 b 100 975 94 969 94 961 l 94 924 b 94 916 100 910 108 910{\p0}
+Dialogue: 1,0:00:23.20,0:00:25.67,Cap,,0,0,0,,Everything brighter clips.
+Dialogue: 0,0:00:25.67,0:00:29.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 51 858 l 669 858 b 677 858 683 864 683 872 l 683 961 b 683 969 677 975 669 975 l 51 975 b 43 975 37 969 37 961 l 37 872 b 37 864 43 858 51 858{\p0}
+Dialogue: 1,0:00:25.67,0:00:29.33,Cap,,0,0,0,,The trick this episode is named\Nafter is a way of smuggling
+Dialogue: 0,0:00:29.33,0:00:31.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 910 l 681 910 b 689 910 695 916 695 924 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 924 b 25 916 31 910 39 910{\p0}
+Dialogue: 1,0:00:29.33,0:00:31.46,Cap,,0,0,0,,that brightness through anyway.
+Dialogue: 0,0:00:31.46,0:00:36.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 688 858 694 864 694 872 l 694 961 b 694 969 688 975 680 975 l 40 975 b 32 975 26 969 26 961 l 26 872 b 26 864 32 858 40 858{\p0}
+Dialogue: 1,0:00:31.46,0:00:36.09,Cap,,0,0,0,,You divide the colour by a single\Nmultiplier before you store it,
+Dialogue: 0,0:00:36.09,0:00:39.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 858 l 691 858 b 698 858 705 864 705 872 l 705 961 b 705 969 698 975 691 975 l 29 975 b 22 975 15 969 15 961 l 15 872 b 15 864 22 858 29 858{\p0}
+Dialogue: 1,0:00:36.09,0:00:39.96,Cap,,0,0,0,,which pulls the values down into\Nthe range an eight-bit texture can
+Dialogue: 0,0:00:39.96,0:00:41.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 303 910 l 417 910 b 424 910 431 916 431 924 l 431 961 b 431 969 424 975 417 975 l 303 975 b 296 975 289 969 289 961 l 289 924 b 289 916 296 910 303 910{\p0}
+Dialogue: 1,0:00:39.96,0:00:41.02,Cap,,0,0,0,,hold.
+Dialogue: 0,0:00:41.02,0:00:45.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 34 858 l 686 858 b 694 858 700 864 700 872 l 700 961 b 700 969 694 975 686 975 l 34 975 b 26 975 20 969 20 961 l 20 872 b 20 864 26 858 34 858{\p0}
+Dialogue: 1,0:00:41.02,0:00:45.11,Cap,,0,0,0,,And the multiplier itself goes into\Nthe one channel you were not
+Dialogue: 0,0:00:45.11,0:00:46.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 228 910 l 492 910 b 500 910 506 916 506 924 l 506 961 b 506 969 500 975 492 975 l 228 975 b 220 975 214 969 214 961 l 214 924 b 214 916 220 910 228 910{\p0}
+Dialogue: 1,0:00:45.11,0:00:46.98,Cap,,0,0,0,,using: alpha.
+Dialogue: 0,0:00:46.98,0:00:50.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 53 858 l 667 858 b 674 858 681 864 681 872 l 681 961 b 681 969 674 975 667 975 l 53 975 b 46 975 39 969 39 961 l 39 872 b 39 864 46 858 53 858{\p0}
+Dialogue: 1,0:00:46.98,0:00:50.78,Cap,,0,0,0,,At sampling, the shader reads\Nthe multiplier back out of alpha
+Dialogue: 0,0:00:50.78,0:00:55.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 57 858 l 663 858 b 671 858 677 864 677 872 l 677 961 b 677 969 671 975 663 975 l 57 975 b 49 975 43 969 43 961 l 43 872 b 43 864 49 858 57 858{\p0}
+Dialogue: 1,0:00:50.78,0:00:55.50,Cap,,0,0,0,,and multiplies once, and the\Noriginal brightness is restored.
+Dialogue: 0,0:00:55.50,0:00:59.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 692 858 699 864 699 872 l 699 961 b 699 969 692 975 685 975 l 35 975 b 28 975 21 969 21 961 l 21 872 b 21 864 28 858 35 858{\p0}
+Dialogue: 1,0:00:55.50,0:00:59.46,Cap,,0,0,0,,Four eight-bit channels, carrying\Nlight far beyond one.
