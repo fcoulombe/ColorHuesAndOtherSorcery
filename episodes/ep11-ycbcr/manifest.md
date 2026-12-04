@@ -47,7 +47,7 @@ is that split digitised; staged broadcast-diagram animation in
 make_clips.py `b_orig`, phased to the sentence onsets; subtitle cues
 translated in all 7 of this folder's subtitle languages), and (3)
 the combined episode's beat 2. The combined episode's beats 3–6
-became Episode 12, "What is Y′CbCr matrix?" (ep12-ycbcr-matrix);
+became Episode 12, "What is Y′CbCr Matrix?" (ep12-ycbcr-matrix);
 their pre-split takes/clips are preserved here as
 beat{3,4,5,6}-pre-split.bak.* and the combined finals in
 out/stale-pre-split-2026-12-04/.

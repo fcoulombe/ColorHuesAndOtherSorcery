@@ -1,4 +1,4 @@
-# Episode 12 — What is Y′CbCr matrix? — manifest
+# Episode 12 — What is Y′CbCr Matrix? — manifest
 
 ## FOLD + GREY FIX — Dec 4, 2026 (owner decisions, later pass)
 Beat 1 gained a NEW opening passage (~30 s): the weighted-sum "why"

@@ -1,4 +1,4 @@
-# Episode 11 — What is a YCbCr texture?
+# Episode 11 — What is Y′CbCr Texture?
 
 Displayed as Episode 11. New episode (owner decision, Dec 3, 2026):
 the graphics-API companion to Episode 9 (What is Y'CbCr / YUV?) the

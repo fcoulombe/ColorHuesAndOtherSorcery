@@ -1,4 +1,4 @@
-# Episode 12 — What is Y′CbCr matrix?
+# Episode 12 — What is Y′CbCr Matrix?
 
 Color Fundamental arc, Episode 12. Source: source.md in this folder (the Doc's
 "Y'CbCr" tab), paraphrased into spoken narration — never read verbatim. Two

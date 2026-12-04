@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild Episode 12 — What is Y′CbCr matrix? from the assets here.
+"""Rebuild Episode 12 — What is Y′CbCr Matrix? from the assets here.
 
 Split Dec 4, 2026: this episode is the combined Y'CbCr episode's
 beats 3-6 (conversion matrix, range, chroma subsampling, plane
@@ -426,7 +426,7 @@ print("portrait done", dur(port))
 # ---------- episode title card (2.5s, silent, stereo 48k) ----------
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance  # noqa: E402
 EP_LABEL = ""  # no episode numbering in the episode itself (owner, Nov 26, 2026)
-EP_TITLE = "What is Y′CbCr matrix?"
+EP_TITLE = "What is Y′CbCr Matrix?"
 COVER = os.path.join(HERE, "..", "..", "cover-page-image.png")
 FB_T = ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if os.path.exists("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf") else os.path.expanduser("~/Library/Fonts/DejaVuSans-Bold.ttf"))
 FR_T = ("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf" if os.path.exists("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf") else os.path.expanduser("~/Library/Fonts/DejaVuSans.ttf"))

@@ -42,8 +42,8 @@ Episode 8 — What is an sRGB texture? — coming soon
 Episode 9 — What is a LUT? — coming soon
 Episode 10 — What is ITU Recommendations BT Standards? — coming soon
 Episode 11 — What is Y′CbCr? — coming soon
-Episode 12 — What is Y′CbCr matrix? — coming soon
-Episode 13 — What is Y′CbCr texture? — coming soon
+Episode 12 — What is Y′CbCr Matrix? — coming soon
+Episode 13 — What is Y′CbCr Texture? — coming soon
 Episode 14 — What is DCI-P3? — coming soon
 Episode 15 — What is HDR? — coming soon
 Episode 16 — What is VK_EXT_swapchain_colorspace? — coming soon
