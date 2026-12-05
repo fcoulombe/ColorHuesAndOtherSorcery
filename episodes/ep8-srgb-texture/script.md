@@ -26,8 +26,12 @@ repeated mid-episode. The pre-singular spliced take is kept as
 audio-umbrella/beat1-pre-singular.bak.mp3 (its old beat-1 number).
 
 No Hindi script: Hindi narration scripts exist for Episodes 1–6
-only. Beat 1's translations are PENDING (Dec 2, 2026): the six
-translated subtitle tracks carry beats 2–3 only for now.
+only. Beat 1's translations are COMPLETE (Dec 4, 2026): the
+fr/es/it/pa/zh beat-1 lists in make_subtitles.py were filled that
+day (pt-BR and pt-PT already had beat 1), and since the
+translations live inline in that generator — it rewrites the
+script.<lang>.md files from its lists on every run — all seven
+translated tracks now carry the full three beats.
 
 ## Beat 1 — When do you use an sRGB texture? (clip: beat1.mp4)
 "In the last episode, we took the s R G B transfer function apart: the power curve, the linear toe, the exact constants. So when do you actually use it? The rule is short. When you want to render in linear space, you use s R G B textures on the way in and an s R G B framebuffer on the way out — and you usually need both: the texture view decodes your colors to linear as they are sampled, the framebuffer view encodes the finished image as it is written, and everything in between stays linear. And you want linear space the moment you start doing any three D shading at all, any lighting, because light does not add up in encoded values. Take a sphere lit by a single light. Shaded in linear light, its brightness falls smoothly, and where the surface has turned halfway away from the light, the shading is exactly half. Do the same math in gamma space, on the encoded values, and at that same halfway point the sphere is not half as bright — it is down near a fifth. The falloff lies."

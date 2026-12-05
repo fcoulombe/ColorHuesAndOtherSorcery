@@ -2,7 +2,7 @@
 # Translations in this file are an AI-assisted, file-in/file-out step:
 # sentence-aligned text produced with an LLM (manual paste in/out by
 # default; optional endpoint config in build-tools/llm_config.py).
-"""Sentence-level subtitles for Episode 8 — What is an sRGB Texture?, in 7 languages.
+"""Sentence-level subtitles for Episode 8 — What is an sRGB Texture?, in 8 languages.
 
 English sentences come from panels.DISPLAY. Translations below are
 sentence-aligned 1:1 with the English (same sentences, same order, same beat
@@ -22,8 +22,8 @@ plain episode build (no sting/title offsets). The Studio SRT
 intro card's duration, regenerated here so it can never go stale
 against the embedded track.
 
-Outputs: script.<lang>.md for fr/es/it/pt/zh/pa (machine-draft header) and
-subtitles/ep8-srgb-texture.<lang>.srt for all 7 languages (en included).
+Outputs: script.<lang>.md for fr/es/it/pt-br/pt-pt/zh/pa (machine-draft header) and
+subtitles/ep8-srgb-texture.<lang>.srt for all 8 languages (en included).
 Run AFTER build.py (segment durations are read from out/seg/).
 
 Cue splitting is sentence-first (panels.split_sentences / panels.
@@ -53,7 +53,16 @@ SEG = os.path.join(HERE, "out", "seg")
 EN = [panels.split_sentences(t) for t in panels.DISPLAY]
 
 FR = [
-    [],  # beat 1 (When do you use an sRGB texture?) — translation PENDING (Dec 2, 2026)
+    [
+     "Dans l'épisode précédent, nous avons démonté la fonction de transfert sRGB : la courbe de puissance, le pied linéaire, les constantes exactes.",
+     "Alors, quand l'utilise-t-on en pratique ?",
+     "La règle est courte.",
+     "Quand vous voulez rendre dans l'espace linéaire, vous utilisez des textures sRGB à l'entrée et un framebuffer sRGB à la sortie — et il vous faut habituellement les deux : la vue de la texture décode vos couleurs en linéaire à mesure qu'elles sont échantillonnées, la vue du framebuffer encode l'image finie à mesure qu'elle est écrite, et tout ce qui se trouve entre les deux reste linéaire.",
+     "Et vous voulez l'espace linéaire dès l'instant où vous commencez à faire le moindre ombrage 3D, la moindre illumination, parce que la lumière ne s'additionne pas en valeurs encodées.",
+     "Prenez une sphère éclairée par une seule lumière.",
+     "Ombrée en lumière linéaire, sa luminosité décroît en douceur, et là où la surface s'est détournée de la lumière à moitié, l'ombrage est exactement la moitié.",
+     "Faites le même calcul dans l'espace gamma, sur les valeurs encodées, et à ce même point de mi-course la sphère n'est pas moitié aussi lumineuse — elle tombe à près d'un cinquième.",
+     "La décroissance ment."],
     [
      "Rien de tout cela n'est que de la théorie.",
      "Les GPU modernes implémentent la courbe sRGB dans le matériel, et chaque API graphique l'expose à travers des formats de pixel sRGB.",
@@ -90,7 +99,16 @@ FR = [
      "La conversion ne coûte rien."],
 ]
 ES = [
-    [],  # beat 1 (When do you use an sRGB texture?) — translation PENDING (Dec 2, 2026)
+    [
+     "En el episodio anterior, desmontamos la función de transferencia sRGB: la curva de potencia, el pie lineal, las constantes exactas.",
+     "Entonces, ¿cuándo la usas realmente?",
+     "La regla es corta.",
+     "Cuando quieres renderizar en el espacio lineal, usas texturas sRGB en la entrada y un framebuffer sRGB en la salida — y normalmente necesitas ambos: la vista de la textura decodifica tus colores a lineal a medida que se muestrean, la vista del framebuffer codifica la imagen terminada a medida que se escribe, y todo lo que queda en medio permanece lineal.",
+     "Y quieres el espacio lineal en el momento en que empiezas a hacer cualquier sombreado 3D, cualquier iluminación, porque la luz no se suma en valores codificados.",
+     "Toma una esfera iluminada por una sola luz.",
+     "Sombreada en luz lineal, su brillo cae suavemente, y donde la superficie se ha girado hasta la mitad alejándose de la luz, el sombreado es exactamente la mitad.",
+     "Haz el mismo cálculo en el espacio gamma, sobre los valores codificados, y en ese mismo punto medio la esfera no tiene la mitad de brillo — baja hasta cerca de un quinto.",
+     "La caída miente."],
     [
      "Nada de esto es solo teoría.",
      "Las GPU modernas implementan la curva sRGB en hardware, y cada API gráfica la expone a través de formatos de píxel sRGB.",
@@ -127,7 +145,16 @@ ES = [
      "La conversión no cuesta nada."],
 ]
 IT = [
-    [],  # beat 1 (When do you use an sRGB texture?) — translation PENDING (Dec 2, 2026)
+    [
+     "Nell'episodio precedente, abbiamo smontato la funzione di trasferimento sRGB: la curva di potenza, il piede lineare, le costanti esatte.",
+     "Quindi quando la usi davvero?",
+     "La regola è breve.",
+     "Quando vuoi renderizzare nello spazio lineare, usi texture sRGB in entrata e un framebuffer sRGB in uscita — e di solito ti servono entrambi: la vista della texture decodifica i tuoi colori in lineare mentre vengono campionati, la vista del framebuffer codifica l'immagine finita mentre viene scritta, e tutto ciò che sta in mezzo resta lineare.",
+     "E vuoi lo spazio lineare nel momento in cui inizi a fare qualsiasi ombreggiatura 3D, qualsiasi illuminazione, perché la luce non si somma nei valori codificati.",
+     "Prendi una sfera illuminata da una sola luce.",
+     "Ombreggiata in luce lineare, la sua luminosità cala dolcemente, e dove la superficie si è girata a metà lontano dalla luce, l'ombreggiatura è esattamente la metà.",
+     "Fai lo stesso calcolo nello spazio gamma, sui valori codificati, e in quello stesso punto di metà la sfera non è luminosa la metà — scende vicino a un quinto.",
+     "La caduta mente."],
     [
      "Niente di tutto questo è solo teoria.",
      "Le GPU moderne implementano la curva sRGB nell'hardware, e ogni API grafica la espone attraverso formati di pixel sRGB.",
@@ -163,45 +190,118 @@ IT = [
      "Tutto il resto è hardware a funzione fissa.",
      "La conversione non costa nulla."],
 ]
-PT = [
-    [],  # beat 1 (When do you use an sRGB texture?) — translation PENDING (Dec 2, 2026)
-    [
-     "Nada disto é apenas teoria.",
-     "As GPUs modernas implementam a curva sRGB em hardware, e cada API gráfica a expõe através de formatos de pixel sRGB.",
-     "Esses formatos existem para que você nunca precise escrever a conversão à mão.",
-     "A alternativa é escrever à mão essa função por troços no código do shader, em cada leitura de textura e em cada saída: custa instruções, e as conversões escritas à mão costumam fazer batota, trocando a função real por uma simples curva de potência, dois vírgula dois ou dois vírgula quatro.",
-     "Essa não é a função sRGB exata, e ela desvia-se perto do preto, exatamente onde o pé linear faz o seu trabalho.",
-     "A via do hardware faz a conversão verdadeira, exatamente, e de graça.",
-     "E na maioria das APIs, sRGB não é realmente uma propriedade da própria imagem.",
-     "A imagem é criada num formato simples, e os seus bytes são valores sRGB codificados comuns.",
-     "A conversão vive na vista: amostre através de uma vista sRGB, e o hardware descodifica cada texel para luz linear, antes de o valor chegar ao seu shader.",
-     "Essa descodificação é também o que torna a filtragem correta.",
-     "A filtragem bilinear, trilinear e anisotrópica faz a média dos texels vizinhos, e fazer médias só funciona em luz linear.",
-     "Filtre antes os valores codificados, e as médias saem erradas: bordas e gradientes ficam visivelmente demasiado escuros.",
-     "É um dos bugs de cor mais comuns em gráficos em tempo real.",
-     "Então a regra: texturas de cor, albedo, mapas difusos, fotos, são criadas em sRGB e amostradas através de uma vista sRGB, descodificadas exatamente uma vez, na amostragem.",
-     "Texturas de dados não são cores.",
-     "Mapas de normais, rugosidade, metalicidade, máscaras: esses são amostrados através de vistas simples.",
-     "Passe um através de uma vista sRGB, e o hardware irá descodificá-lo prestativamente, e corromper os seus dados."],
-    ["O mesmo truque espera na outra extremidade do pipeline: o framebuffer.",
-     "E aqui também, a vista faz o trabalho.",
-     "A maioria das imagens de framebuffer e swapchain é criada num formato simples, em Vulkan, em Metal, em Direct3D igualmente, e renderizada através de uma vista sRGB.",
-     "Onde a imagem é criada mutável, os mesmos bytes também podem ter uma vista simples: escolha a vista sRGB e a conversão está ligada, escolha a vista simples e está desligada.",
-     "Renderize através da vista sRGB, e cada cálculo de sombreamento fica em luz linear; o hardware codifica cada cor acabada para sRGB ao escrevê-la.",
-     "É na mistura que mais importa.",
-     "Quando um fragmento translúcido cai sobre o alvo, a GPU descodifica o pixel guardado para linear, mistura-o com a cor que chega, e recodifica o resultado ao guardar.",
-     "A mistura em si acontece no espaço linear, onde somar e fazer médias da luz realmente significa algo.",
-     "Misture antes no espaço codificado, e as sobreposições translúcidas saem demasiado escuras, com uma franja visível onde se encontram.",
-     "A resolução multisample segue a mesma regra: numa vista sRGB também faz a média em linear, e é por isso que as bordas contra fundos brilhantes param de escurecer.",
-     "O compute é a lacuna neste sistema.",
-     "Um shader de compute não escreve através de uma vista: escreve numa imagem de armazenamento, e escritas em imagens de armazenamento não fazem nenhuma conversão sRGB.",
-     "Então um passe de compute que produz cor apresentável tende a contornar por completo a conversão do hardware.",
-     "Ele deve ou fazer a codificação sRGB ele mesmo, à mão, com o custo e o risco de aproximação de antes, ou entregar o seu resultado linear a um passe posterior que escreva através de uma vista sRGB.",
-     "Tudo o resto é hardware de função fixa.",
-     "A conversão não custa nada."],
+PT_PT = [
+ [
+  "No episódio anterior, desmontámos a função de transferência sRGB: a curva de potência, o pé linear, as constantes exatas.",
+  "Então quando é que você a usa, na prática?",
+  "A regra é curta.",
+  "Quando você quer renderizar no espaço linear, você usa texturas sRGB na entrada e um framebuffer sRGB na saída — e normalmente precisa dos dois: a vista da textura descodifica as suas cores para linear à medida que são amostradas, a vista do framebuffer codifica a imagem acabada à medida que é escrita, e tudo o que fica entre elas permanece linear.",
+  "E você quer o espaço linear no momento em que começa a fazer qualquer sombreamento 3D, qualquer iluminação, porque a luz não se soma em valores codificados.",
+  "Pegue numa esfera iluminada por uma única luz.",
+  "Sombreada em luz linear, o seu brilho cai suavemente, e onde a superfície já se virou metade para longe da luz, o sombreamento é exatamente metade.",
+  "Faça a mesma conta no espaço gama, sobre os valores codificados, e nesse mesmo ponto de metade a esfera não está metade tão brilhante — cai para perto de um quinto.",
+  "A queda mente."
+ ],
+ [
+  "Nada disto é apenas teoria.",
+  "As GPUs modernas implementam a curva sRGB em hardware, e cada API gráfica a expõe através de formatos de pixel sRGB.",
+  "Esses formatos existem para que você nunca precise escrever a conversão à mão.",
+  "A alternativa é escrever à mão essa função por troços no código do shader, em cada leitura de textura e em cada saída: custa instruções, e as conversões escritas à mão costumam fazer batota, trocando a função real por uma simples curva de potência, dois vírgula dois ou dois vírgula quatro.",
+  "Essa não é a função sRGB exata, e ela desvia-se perto do preto, exatamente onde o pé linear faz o seu trabalho.",
+  "A via do hardware faz a conversão verdadeira, exatamente, e de graça.",
+  "E na maioria das APIs, sRGB não é realmente uma propriedade da própria imagem.",
+  "A imagem é criada num formato simples, e os seus bytes são valores sRGB codificados comuns.",
+  "A conversão vive na vista: amostre através de uma vista sRGB, e o hardware descodifica cada texel para luz linear, antes de o valor chegar ao seu shader.",
+  "Essa descodificação é também o que torna a filtragem correta.",
+  "A filtragem bilinear, trilinear e anisotrópica faz a média dos texels vizinhos, e fazer médias só funciona em luz linear.",
+  "Filtre antes os valores codificados, e as médias saem erradas: bordas e gradientes ficam visivelmente demasiado escuros.",
+  "É um dos bugs de cor mais comuns em gráficos em tempo real.",
+  "Então a regra: texturas de cor, albedo, mapas difusos, fotos, são criadas em sRGB e amostradas através de uma vista sRGB, descodificadas exatamente uma vez, na amostragem.",
+  "Texturas de dados não são cores.",
+  "Mapas de normais, rugosidade, metalicidade, máscaras: esses são amostrados através de vistas simples.",
+  "Passe um através de uma vista sRGB, e o hardware irá descodificá-lo prestativamente, e corromper os seus dados."
+ ],
+ [
+  "O mesmo truque espera na outra extremidade do pipeline: o framebuffer.",
+  "E aqui também, a vista faz o trabalho.",
+  "A maioria das imagens de framebuffer e swapchain é criada num formato simples, em Vulkan, em Metal, em Direct3D igualmente, e renderizada através de uma vista sRGB.",
+  "Onde a imagem é criada mutável, os mesmos bytes também podem ter uma vista simples: escolha a vista sRGB e a conversão está ligada, escolha a vista simples e está desligada.",
+  "Renderize através da vista sRGB, e cada cálculo de sombreamento fica em luz linear; o hardware codifica cada cor acabada para sRGB ao escrevê-la.",
+  "É na mistura que mais importa.",
+  "Quando um fragmento translúcido cai sobre o alvo, a GPU descodifica o pixel guardado para linear, mistura-o com a cor que chega, e recodifica o resultado ao guardar.",
+  "A mistura em si acontece no espaço linear, onde somar e fazer médias da luz realmente significa algo.",
+  "Misture antes no espaço codificado, e as sobreposições translúcidas saem demasiado escuras, com uma franja visível onde se encontram.",
+  "A resolução multisample segue a mesma regra: numa vista sRGB também faz a média em linear, e é por isso que as bordas contra fundos brilhantes param de escurecer.",
+  "O compute é a lacuna neste sistema.",
+  "Um shader de compute não escreve através de uma vista: escreve numa imagem de armazenamento, e escritas em imagens de armazenamento não fazem nenhuma conversão sRGB.",
+  "Então um passe de compute que produz cor apresentável tende a contornar por completo a conversão do hardware.",
+  "Ele deve ou fazer a codificação sRGB ele mesmo, à mão, com o custo e o risco de aproximação de antes, ou entregar o seu resultado linear a um passe posterior que escreva através de uma vista sRGB.",
+  "Tudo o resto é hardware de função fixa.",
+  "A conversão não custa nada."
+ ]
+]
+
+PT_BR = [
+ [
+  "No episódio anterior, desmontamos a função de transferência sRGB: a curva de potência, o pé linear, as constantes exatas.",
+  "Então quando você a usa, na prática?",
+  "A regra é curta.",
+  "Quando você quer renderizar no espaço linear, você usa texturas sRGB na entrada e um framebuffer sRGB na saída — e normalmente precisa dos dois: a vista da textura descodifica suas cores para linear à medida que são amostradas, a vista do framebuffer codifica a imagem acabada à medida que é escrita, e tudo o que fica entre elas permanece linear.",
+  "E você quer o espaço linear no momento em que começa a fazer qualquer sombreamento 3D, qualquer iluminação, porque a luz não se soma em valores codificados.",
+  "Pegue uma esfera iluminada por uma única luz.",
+  "Sombreada em luz linear, seu brilho cai suavemente, e onde a superfície já virou metade para longe da luz, o sombreamento é exatamente metade.",
+  "Faça a mesma conta no espaço gama, sobre os valores codificados, e nesse mesmo ponto de metade a esfera não está metade tão brilhante — cai para perto de um quinto.",
+  "A queda mente."
+ ],
+ [
+  "Nada disso é apenas teoria.",
+  "As GPUs modernas implementam a curva sRGB em hardware, e cada API gráfica a expõe por meio de formatos de pixel sRGB.",
+  "Esses formatos existem para que você nunca precise escrever a conversão à mão.",
+  "A alternativa é escrever à mão essa função por trechos no código do shader, em cada leitura de textura e em cada saída: custa instruções, e as conversões escritas à mão costumam trapacear, trocando a função real por uma simples curva de potência, dois vírgula dois ou dois vírgula quatro.",
+  "Essa não é a função sRGB exata, e ela se desvia perto do preto, exatamente onde o pé linear faz seu trabalho.",
+  "A via do hardware faz a conversão verdadeira, exatamente, e de graça.",
+  "E na maioria das APIs, sRGB não é realmente uma propriedade da própria imagem.",
+  "A imagem é criada em um formato simples, e seus bytes são valores sRGB codificados comuns.",
+  "A conversão vive na vista: amostre por meio de uma vista sRGB, e o hardware descodifica cada texel para luz linear, antes que o valor chegue ao seu shader.",
+  "Essa descodificação é também o que torna a filtragem correta.",
+  "A filtragem bilinear, trilinear e anisotrópica faz a média dos texels vizinhos, e fazer médias só funciona em luz linear.",
+  "Filtre os valores codificados antes, e as médias saem erradas: bordas e gradientes ficam visivelmente escuros demais.",
+  "É um dos bugs de cor mais comuns em gráficos em tempo real.",
+  "Então a regra: texturas de cor, albedo, mapas difusos, fotos, são criadas em sRGB e amostradas por meio de uma vista sRGB, descodificadas exatamente uma vez, na amostragem.",
+  "Texturas de dados não são cores.",
+  "Mapas de normais, rugosidade, metalicidade, máscaras: esses são amostrados por meio de vistas simples.",
+  "Passe um por meio de uma vista sRGB, e o hardware vai descodificá-lo direitinho, e vai corromper seus dados."
+ ],
+ [
+  "O mesmo truque espera na outra ponta do pipeline: o framebuffer.",
+  "E aqui também, a vista faz o trabalho.",
+  "A maioria das imagens de framebuffer e swapchain é criada em um formato simples, em Vulkan, em Metal, em Direct3D da mesma forma, e renderizada por meio de uma vista sRGB.",
+  "Quando a imagem é criada como mutável, os mesmos bytes também podem ter uma vista simples: escolha a vista sRGB e a conversão está ligada, escolha a vista simples e está desligada.",
+  "Renderize por meio da vista sRGB, e cada cálculo de sombreamento fica em luz linear; o hardware codifica cada cor acabada para sRGB à medida que a escreve.",
+  "É na mistura que mais importa.",
+  "Quando um fragmento translúcido cai sobre o alvo, a GPU descodifica o pixel armazenado para linear, o mistura com a cor que chega, e recodifica o resultado ao armazenar.",
+  "A mistura em si acontece no espaço linear, onde somar e fazer médias da luz realmente significa algo.",
+  "Misture no espaço codificado antes, e as sobreposições translúcidas saem escuras demais, com uma franja visível onde se encontram.",
+  "A resolução multisample segue a mesma regra: em uma vista sRGB também faz a média em linear, e é por isso que as bordas contra fundos brilhantes param de escurecer.",
+  "O compute é a lacuna neste sistema.",
+  "Um shader de compute não escreve por meio de uma vista: escreve em uma imagem de armazenamento, e escritas em imagens de armazenamento não fazem nenhuma conversão sRGB.",
+  "Então um passe de compute que produz cor apresentável tende a contornar por completo a conversão do hardware.",
+  "Ele deve ou fazer a codificação sRGB ele mesmo, à mão, com o custo e o risco de aproximação de antes, ou entregar seu resultado linear a um passe posterior que escreva por meio de uma vista sRGB.",
+  "Todo o resto é hardware de função fixa.",
+  "A conversão não custa nada."
+ ]
 ]
 ZH = [
-    [],  # beat 1 (When do you use an sRGB texture?) — translation PENDING (Dec 2, 2026)
+    [
+     "在上一集里，我们把 sRGB 传递函数拆开来看了：幂曲线、线性趾部、精确的常数。",
+     "那么你到底什么时候才真正用它？",
+     "规则很短。",
+     "当你想在线性空间中渲染时，你在输入端使用 sRGB 纹理，在输出端使用 sRGB 帧缓冲 — 而且通常两者都需要：纹理视图在采样时把你的颜色解码为线性，帧缓冲视图在写入时把完成的图像编码，而介于两者之间的一切都保持线性。",
+     "而且从你开始做任何 3D 着色、任何光照的那一刻起，你就需要线性空间，因为光并不会在编码值中相加。",
+     "拿一个被单盏灯照亮的球体来看。",
+     "在线性光中着色时，它的亮度平滑地下降，而在表面已经转离光源一半的地方，着色恰好是一半。",
+     "在伽马空间中对编码值做同样的计算，在同样的半程点上，球体并没有一半那么亮 — 而是降到了接近五分之一。",
+     "这种衰减是骗人的。"],
     [
      "这一切都不只是理论。",
      "现代 GPU 在硬件中实现 sRGB 曲线，每种图形 API 都通过 sRGB 像素格式将其暴露出来。",
@@ -238,7 +338,16 @@ ZH = [
      "转换不花费任何代价。"],
 ]
 PA = [
-    [],  # beat 1 (When do you use an sRGB texture?) — translation PENDING (Dec 2, 2026)
+    [
+     "ਪਿਛਲੇ ਐਪੀਸੋਡ ਵਿੱਚ, ਅਸੀਂ sRGB ਟ੍ਰਾਂਸਫਰ ਫੰਕਸ਼ਨ ਨੂੰ ਖੋਲ੍ਹ ਕੇ ਵੇਖਿਆ: ਪਾਵਰ ਕਰਵ, ਲੀਨੀਅਰ ਪੈਰ, ਸਹੀ ਸਥਿਰਾਂਕ।",
+     "ਤਾਂ ਤੁਸੀਂ ਅਸਲ ਵਿੱਚ ਇਸਨੂੰ ਕਦੋਂ ਵਰਤਦੇ ਹੋ?",
+     "ਨਿਯਮ ਛੋਟਾ ਹੈ।",
+     "ਜਦੋਂ ਤੁਸੀਂ ਲੀਨੀਅਰ ਸਪੇਸ ਵਿੱਚ ਰੈਂਡਰ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ, ਤੁਸੀਂ ਅੰਦਰ ਆਉਂਦੇ ਸਮੇਂ sRGB ਟੈਕਸਚਰ ਅਤੇ ਬਾਹਰ ਜਾਂਦੇ ਸਮੇਂ ਇੱਕ sRGB ਫਰੇਮਬਫਰ ਵਰਤਦੇ ਹੋ — ਅਤੇ ਆਮ ਤੌਰ 'ਤੇ ਤੁਹਾਨੂੰ ਦੋਵਾਂ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ: ਟੈਕਸਚਰ ਵਿਊ ਤੁਹਾਡੇ ਰੰਗਾਂ ਨੂੰ ਸੈਂਪਲ ਕੀਤੇ ਜਾਂਦੇ ਸਮੇਂ ਲੀਨੀਅਰ ਵਿੱਚ ਡੀਕੋਡ ਕਰਦਾ ਹੈ, ਫਰੇਮਬਫਰ ਵਿਊ ਤਿਆਰ ਚਿੱਤਰ ਨੂੰ ਲਿਖੇ ਜਾਂਦੇ ਸਮੇਂ ਏਨਕੋਡ ਕਰਦਾ ਹੈ, ਅਤੇ ਵਿਚਕਾਰਲੀ ਹਰ ਚੀਜ਼ ਲੀਨੀਅਰ ਰਹਿੰਦੀ ਹੈ।",
+     "ਅਤੇ ਤੁਸੀਂ ਲੀਨੀਅਰ ਸਪੇਸ ਉਸੇ ਪਲ ਚਾਹੁੰਦੇ ਹੋ ਜਦੋਂ ਤੁਸੀਂ ਕੋਈ ਵੀ 3D ਸ਼ੇਡਿੰਗ, ਕੋਈ ਵੀ ਰੋਸ਼ਨੀ ਕਰਨਾ ਸ਼ੁਰੂ ਕਰਦੇ ਹੋ, ਕਿਉਂਕਿ ਰੌਸ਼ਨੀ ਏਨਕੋਡ ਕੀਤੇ ਮੁੱਲਾਂ ਵਿੱਚ ਨਹੀਂ ਜੁੜਦੀ।",
+     "ਇੱਕ ਸਿੰਗਲ ਰੌਸ਼ਨੀ ਨਾਲ ਰੌਸ਼ਨ ਇੱਕ ਗੋਲਾ ਲਓ।",
+     "ਲੀਨੀਅਰ ਰੌਸ਼ਨੀ ਵਿੱਚ ਸ਼ੇਡ ਕੀਤਾ ਹੋਇਆ, ਇਸਦੀ ਚਮਕ ਸੁਚਾਰੂ ਢੰਗ ਨਾਲ ਘਟਦੀ ਹੈ, ਅਤੇ ਜਿੱਥੇ ਸਤਹ ਰੌਸ਼ਨੀ ਤੋਂ ਅੱਧੀ ਮੁੜ ਗਈ ਹੈ, ਸ਼ੇਡਿੰਗ ਬਿਲਕੁਲ ਅੱਧੀ ਹੈ।",
+     "ਓਹੀ ਹਿਸਾਬ ਗਾਮਾ ਸਪੇਸ ਵਿੱਚ, ਏਨਕੋਡ ਕੀਤੇ ਮੁੱਲਾਂ ਉੱਤੇ ਕਰੋ, ਅਤੇ ਉਸੇ ਅੱਧੇ ਬਿੰਦੂ ਉੱਤੇ ਗੋਲਾ ਅੱਧਾ ਚਮਕਦਾਰ ਨਹੀਂ ਹੈ — ਇਹ ਪੰਜਵੇਂ ਹਿੱਸੇ ਦੇ ਨੇੜੇ ਹੇਠਾਂ ਆ ਜਾਂਦਾ ਹੈ।",
+     "ਢਲਾਣ ਝੂਠ ਬੋਲਦੀ ਹੈ।"],
     [
      "ਇਸ ਵਿੱਚੋਂ ਕੁਝ ਵੀ ਸਿਰਫ਼ ਸਿਧਾਂਤ ਨਹੀਂ ਹੈ।",
      "ਆਧੁਨਿਕ GPU ਹਾਰਡਵੇਅਰ ਵਿੱਚ sRGB ਕਰਵ ਨੂੰ ਲਾਗੂ ਕਰਦੇ ਹਨ, ਅਤੇ ਹਰ ਗ੍ਰਾਫਿਕਸ API ਇਸਨੂੰ sRGB ਪਿਕਸਲ ਫਾਰਮੈਟਾਂ ਰਾਹੀਂ ਪੇਸ਼ ਕਰਦਾ ਹੈ।",
@@ -275,8 +384,8 @@ PA = [
      "ਪਰਿਵਰਤਨ ਦੀ ਕੋਈ ਕੀਮਤ ਨਹੀਂ ਹੈ।"],
 ]
 
-LANGS = {"en": EN, "fr": FR, "es": ES, "it": IT, "pt": PT, "zh": ZH, "pa": PA}
-NAMES = {"fr": "Français", "es": "Español", "it": "Italiano", "pt": "Português",
+LANGS = {"en": EN, "fr": FR, "es": ES, "it": IT, "pt-br": PT_BR, "pt-pt": PT_PT, "zh": ZH, "pa": PA}
+NAMES = {"fr": "Français", "es": "Español", "it": "Italiano", "pt-br": "Português (Brasil)", "pt-pt": "Português (Portugal)",
          "zh": "中文", "pa": "ਪੰਜਾਬੀ"}
 
 
@@ -376,7 +485,7 @@ def main():
     # translated script files (machine-draft header)
     titles = {1: "When do you use an sRGB texture?",
               2: "sRGB Texture Sampling", 3: "sRGB Framebuffer Blending"}
-    for lang in ("fr", "es", "it", "pt", "zh", "pa"):
+    for lang in ("fr", "es", "it", "pt-br", "pt-pt", "zh", "pa"):
         lines = [f"# Episode 8 — What is an sRGB Texture? ({NAMES[lang]})",
                  "",
                  "> Machine-drafted translation (Nov 25, 2026) — native-speaker review recommended before publishing.",

@@ -1,4 +1,4 @@
-# Episode 8 — What is an sRGB texture? (Português (Brasil))
+# Episode 8 — What is an sRGB Texture? (Português (Brasil))
 
 > Machine-drafted translation (Nov 25, 2026) — native-speaker review recommended before publishing.
 
