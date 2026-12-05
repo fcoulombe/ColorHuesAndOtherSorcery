@@ -223,10 +223,20 @@ def b1(dr, im, t, W, H):
     dr.text((int(W * 0.05), int(H * 0.90)),
             "One brightness channel + two colour channels",
             font=F(FB, W * 0.023), fill=ACC_TXT)
-    if t > 5.5:
-        dr.text((int(W * 0.05), int(H * 0.90) - int(H * 0.07)),
-                "JPEG · MPEG · DVB · Blu-ray",
-                font=F(FR, W * 0.021), fill=MUT)
+    # The formats line is drawn on EVERY frame (owner fix, Dec 5, 2026).
+    # This clip is a 10 s staged loop (build loop period ≈9.2 s after
+    # the join crossfades), and the narration's format list — "...in
+    # JPEG, MPEG, DVB, and Blu-ray", segment ≈11.3–15.6 s — falls in
+    # the SECOND loop pass, at clip times ≈1.3–6.8 s. The old t > 5.5
+    # gate therefore hid the line for exactly the seconds the names
+    # are spoken (audited hole: final-cut ≈19.8–24.9 s). No clip-time
+    # window can cover the list in loop 2 without also covering the
+    # whole loop, so — like the line directly beneath it — the
+    # formats line is simply always on screen. Position, font and
+    # colour unchanged; nothing else in the beat moves.
+    dr.text((int(W * 0.05), int(H * 0.90) - int(H * 0.07)),
+            "JPEG · MPEG · DVB · Blu-ray",
+            font=F(FR, W * 0.021), fill=MUT)
 
 
 # ---------------------------------------------------------------- beat 2

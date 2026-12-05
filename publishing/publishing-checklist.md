@@ -732,3 +732,65 @@ Episode 9 — What is a LUT? — previous episode: <Ep9 Reel URL, filled in at t
 
 ### LAGGING / OWNED
 - ☐ **Episode page** — URL: 
+
+## Episode 11: What is Y′CbCr?
+
+**Episode:** 11 · **Slug:** ep11-ycbcr · **Status:** **YOUTUBE LIVE Dec 5, 2026 — PUBLIC.** YouTube: https://youtu.be/ALm9-5PiEWI (package prepared Dec 5, 2026 — this instance, both assets, all 7 Studio subtitle tracks, the NAME-CHIP AUDIT + TIMING FIX below; staged as UNLISTED, verified, flipped to Public on the owner's go; appended to playlist PLWO5bX6m1JgA at END, public order verified Ep1 → Ep11 with Ep11 last; Ep10's description gained its Next line and Ep10's end screen re-pointed to Ep11; all 7 subtitle tracks published and present in the CC menu; full metadata standard applied and verified on the public page). The feed launch stays Wed Dec 30, 2026. Production: split + restructure completed Dec 4, 2026 — this episode is part 1 of the former combined Y′CbCr episode (the model and its television origins; the conversion matrix, range, subsampling and plane layout became Episode 12), with a NEW origins beat (analog-TV roots) and a NEW closing beat ("The remap is the saving"); the weighted-sum beat left for Episode 12's matrix beat. Finals 157.63 s landscape / 157.63 s portrait (2:38), 7 subtitle streams each (EN + fr/es/it/pa/pt/zh — Portuguese is a SINGLE unsplit track for this episode, and there is NO Hindi track — whether Ep11 gets one is the owner's call, still open). NO studio dubs recorded. Card hue 295.1°. Finals live in `episodes/ep11-ycbcr/out/` (landscape + portrait with-intro-outro cuts) — the owner's Mac rebuild (clean + build, ep11-ycbcr, Dec 5, 2026) with the timing fix below produced the upload copy.
+
+**NAME-CHIP AUDIT + TIMING FIX NOTE — Dec 5, 2026:** under the owner's Dec 5, 2026 standing rule (standard names on screen when mentioned), every named-standard mention in Ep11's narration was audited against the finals. No BT designation is mentioned anywhere in this episode; the designations named are YCbCr, RGB, JPEG, MPEG, DVB, Blu-ray, PAL, YUV, NTSC, YIQ. All were already covered (the Y′/Cb/Cr component labels, the "PAL — YUV" and "NTSC — YIQ" chips landing on their mentions, the closing "that is Y′CbCr" line) EXCEPT one mistimed graphic: the designed beat-1 line "JPEG · MPEG · DVB · Blu-ray" was gated `if t > 5.5` inside beat 1's 10 s staged loop clip, so the build's loop joins (period ≈9.2 s) hid it for final-cut ≈19.8–24.9 s — exactly while the narration speaks JPEG (≈23.0 s), MPEG (≈23.4 s) and DVB (≈23.9 s). **Fix (Dec 5, 2026, owner-approved):** the gate was removed in `episodes/ep11-ycbcr/make_clips.py` (`b1()`) — the line is now drawn on every frame, like the "One brightness channel + two colour channels" line directly beneath it (position, font and colour unchanged; no clip-time window can cover the list in the loop's second pass without covering the whole loop, and the beat's animation is frame-identical). Beat-1 clips re-rendered (both orientations), clean rebuild on the VM verified: finals unchanged at 157.63 s, 7 subtitle streams; frames at final-cut 20.5 / 22 / 23 / 24 / 25 s (landscape) and 23 s (portrait) all show the line present. Changed source + both clips synced to the Mac byte-verified; the owner's Mac rebuild (clean + build, Dec 5, 2026) produced the upload copy.
+
+### Release details
+- **Title:** What is Y′CbCr?
+- **Description:**
+```
+Episode 11 of Color, Hues, And Other Sorcery, a series explaining the complicated science of color.
+
+0:00 Intro
+0:10 Y′CbCr family
+0:40 Television roots
+1:32 The remap is the saving
+
+▶ Previous episode: What is ITU Recommendations BT Standards? — https://youtu.be/yDMaPeUc9-k
+
+© 2026 François Coulombe — all rights reserved.
+
+#ColorScience #ComputerGraphics #ColorTheory
+```
+  (Chapter list also lives in `episodes/ep11-ycbcr/chapters.md`; timestamps = 10 s intro card + cumulative segment durations 29.70 / 52.50 / 58.43. Chapter titles are the build's HEADERS list, the Ep4/Ep5/Ep6 convention.)
+- **Facebook caption (use verbatim, with the YouTube URL filled in):**
+```
+What is Y′CbCr? — Episode 11 of Color, Hues, And Other Sorcery is live.
+RGB stores brightness three times, once in every channel — wasteful for video. Y′CbCr splits the picture into one brightness channel and two colour channels, a split invented for television so colour broadcasts still worked on black-and-white sets. And the remap itself is the saving: brightness is stored once, at full precision, and the colour differences carry only what is left — twenty-four bits per pixel become about twelve.
+Watch it on YouTube: <YouTube URL>
+By François Coulombe.
+Episode 10 — What is ITU Recommendations BT Standards? — previous episode: <Ep10 Reel URL, filled in at the Dec 30 feed launch>
+#ColorScience #ComputerGraphics #ColorTheory
+```
+- **Captions / subtitles status:** all 7 Studio files PUBLISHED Dec 5, 2026 on the live video (every track present in the CC menu): EN (Studio file `episodes/ep11-ycbcr/subtitles/ep11-ycbcr.en.studio.srt`, built from the plain `ep11-ycbcr.en.srt` + 10 s intro-card shift, 39 cues; first cue 10.000 s) · FR (`ep11-ycbcr.fr.studio.srt`, 36 cues) · ES (`ep11-ycbcr.es.studio.srt`, 36 cues) · IT (`ep11-ycbcr.it.studio.srt`, 37 cues) · PA (`ep11-ycbcr.pa.studio.srt`, 35 cues) · PT — SINGLE unsplit track (`ep11-ycbcr.pt.studio.srt`, 35 cues; this episode's Portuguese was never split into pt-BR / pt-PT — one Portuguese track only) · ZH (`ep11-ycbcr.zh.studio.srt`, 30 cues) · HI ☐ — no Hindi track exists for Ep11 (owner's call, still open). Every track's first cue verified as Ep11's own beat-1 opening — "RGB stores brightness three times, once in every channel." — in its own language.
+- **Hashtags / tags:** per the YouTube metadata standard (Dec 4, 2026): core tag set + Ep11-specific tags `ycbcr, y'cbcr, chroma subsampling, component video, color encoding`; hashtags `#ColorScience #ComputerGraphics #ColorTheory` as the description's last line; category Science & Technology; title/description language English; end screen per the standard (this episode's end screen → series playlist; it is the latest until Ep12 publishes).
+- **AI disclosure:** Yes — synthetic narration voice (set on every upload that offers the setting)
+- **Thumbnail / title-card check:** ☑ verified on the extracted landscape intro-card frame — title-first card reads "What is Y′CbCr?" (primed) in Ep11's hue (295.1°), label-free centre tile; cover asset: `publishing/assets/ep11-reel-cover-introcard.png` (settled 6.5 s frame of the portrait card)
+- **Custom YouTube thumbnail:** `publishing/assets/ep11-youtube-thumbnail.png` — applied at upload.
+
+### CORE
+
+**Launch order for this launch (cadence split, Dec 4, 2026):** YouTube publishes when ready — stage as Unlisted, flip to Public on the owner's go, with the playlist append and the Ep10 chain edits at the flip. The feed launch follows on Wed Dec 30, 2026: Facebook first (Page post + profile share), then Shorts / TikTok / Reels when online, **LinkedIn last**. TikTok joins the circuit from this launch (the show account is created Dec 28, 2026).
+
+- ☑ **YouTube (landscape)** — LIVE Dec 5, 2026. Package prepared Dec 5, 2026 (this instance, both assets, all 7 Studio subtitle tracks, the NAME-CHIP AUDIT + TIMING FIX above); staged as UNLISTED, verified, flipped to Public on the owner's go; appended to playlist PLWO5bX6m1JgA at END, order verified Ep1 → Ep11; Ep10 chain edits done (below). Title/description/chapters exact as above; audience Not made for kids; AI disclosure Yes; custom thumbnail `publishing/assets/ep11-youtube-thumbnail.png`; end screen → series playlist (switches to Ep12 at Ep12's publish). Upload copy: the Mac landscape final, `episodes/ep11-ycbcr/out/ep11-ycbcr-episode-landscape-with-intro-outro.mp4` (157.63 s) — from the owner's Mac rebuild with the Dec 5 timing fix. URL: https://youtu.be/ALm9-5PiEWI
+- ☐ **Facebook — Page post (portrait — Reels / native video)** — at the Wed Dec 30, 2026 feed launch: NEW Reel via the Reel creator, as the Page, public, AI-content label ON, caption verbatim as above with the YouTube URL filled in, cover = `publishing/assets/ep11-reel-cover-introcard.png` — wait at least 1 minute after the cover upload before publishing; verify on the Page's Reels grid. URL: 
+- ☑ **Cross-link chain (STANDING)** — YouTube publish (Dec 5, 2026): DONE — "▶ Next episode: What is Y′CbCr? — https://youtu.be/ALm9-5PiEWI" added to Ep10's YouTube description, and Ep10's end screen re-pointed from the series playlist to Ep11. At the Dec 30 feed launch: append the final line "Episode 11 — What is Y′CbCr? — is out now: <Ep11 Reel URL>" to Ep10's Reel caption. (Ep11's own caption and description already carry their Previous lines, above.)
+- ☐ **Series TOC post — patch the link (STANDING)** — at the Dec 30 feed launch: edit the Page's intro post (https://www.facebook.com/share/p/1NJmG2RgFc/) to replace Ep11's entry with its Reel link.
+- ☐ **Facebook — profile share** — François shares the Page post to his personal profile with a short personal note. URL: 
+- ☐ **YouTube Shorts (portrait)** — same portrait file. URL: 
+- ☐ **TikTok (portrait, full episode)** — the show TikTok (new account, created Dec 28, 2026 — live from this launch). URL: 
+- ☐ **Instagram Reels (portrait)** — from the show account @ColorHuesAndOtherSorcery (new account, once created). ☐ Threads cross-post (show Threads, same account). URL: 
+- ☐ **LinkedIn (native video + insight lines)** — per the settled pace (Nov 30, 2026): episode posts run in sync with the weekly releases once the Ep1–Ep6 catch-up completes, LinkedIn last in the launch sequence; no Ep11 draft yet in `publishing/linkedin-plan.md`. URL: 
+
+### CONDITIONAL
+- ☐ **Facebook Groups (VFX / graphics)** — URL: 
+- ☐ **Reddit** — URL: 
+- ☐ **X / Bluesky thread** — URL: 
+- ☐ **ArtStation** — URL: 
+
+### LAGGING / OWNED
+- ☐ **Episode page** — URL: 
