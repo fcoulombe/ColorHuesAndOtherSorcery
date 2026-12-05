@@ -134,3 +134,24 @@ launch is the owner's call (weekly cadence; the publishing
 checklist instance is a separate step). The owner's Mac rebuild
 owns the deliverable finals: `python3 clean_all.py ep9-lut`
 then the PATH-prefixed `build_all.py ep9-lut`.
+
+## Dec 5, 2026 — stand-line fix + YouTube publication
+
+Owner review of the first (Unlisted) staging caught a defect in
+beat 3's "Table or math?" panel: the display-controller monitor
+icon carried a dangling stand line — a single `dr.line` call in
+make_clips.py drawing a short vertical stroke beneath the monitor
+box, down toward the frame's bottom edge, where it read as a stray
+line running off-screen. The call was deleted (one line removed,
+nothing else in the scene touched); beat 3 was re-rendered and the
+episode rebuilt — Mac deliverable finals verified clean (307.33 s
+landscape / 307.43 s portrait, 8 subtitle streams each), and a
+frame pixel-diff against the pre-fix cut shows exactly 20 px
+changed: the line's footprint and nothing else. The defective
+staging (https://youtu.be/2SVXup2ebbo) was deleted before
+publication. Ep9 went live on YouTube Dec 5, 2026 as
+https://youtu.be/qQNFbNNG40I (Public; playlist PLWO5bX6m1JgA
+append-at-END, public order verified Ep1 → Ep9 with Ep9 last;
+Ep8's description gained its Next line and Ep8's end screen
+re-pointed to Ep9; all 8 subtitle tracks published and present in
+the CC menu). Feed launch stays Wed Dec 16, 2026.

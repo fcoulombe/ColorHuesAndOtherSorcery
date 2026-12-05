@@ -671,7 +671,6 @@ def beat3(t):
         mx, my = 724, 622
         dr.rounded_rectangle([mx, my, mx + 108, my + 56], 5, outline=FG, width=2)
         mini_lattice(dr, (mx + 62.0, my + 44.0), 3, 0.13, dot=2, alpha=ga)
-        dr.line([mx + 54, my + 56, mx + 54, my + 66], fill=FG, width=2)
         text_a(im, (mx + 124, my + 14), "display controller — its own LUT", f_sm, MUT, ga)
     # no-formula feeders (sentence 8)
     if t >= A[7]:
