@@ -249,6 +249,53 @@ def fit_wrap(draw, text, path, start, maxw, max_lines=2):
     return ImageFont.truetype(path, 24)
 
 
+def fit_title(draw, text, path, start, maxw, y0, y_limit, lead2, parity):
+    """Size the EPISODE TITLE so it keeps priority over the acrostic.
+
+    The legacy pick (fit_wrap: largest size whose wrap fits in <= 2
+    lines) collapses on long titles — Ep10 landed at 28 px (cap
+    height 20 px) against the acrostic's 32 px cap height baked into
+    the sting, so the series branding read BIGGER than the episode
+    title (owner flag, Dec 5, 2026). Measured on the rendered cards:
+    acrostic cap height is 32 px landscape / 28 px portrait, its
+    glyph top sits at y=315 landscape / y=631 portrait, and DejaVu
+    Bold's cap height is 0.7333 of font size — so `parity` is the
+    smallest font size whose cap height matches the acrostic's
+    (44 landscape, 40 portrait).
+
+    Policy:
+      - If the legacy pick already reaches parity, keep it — the
+        card renders exactly as before. (Ep8, the owner-approved
+        reference at 60 px / ratio 1.375, is in this class, as is
+        every episode already at or above parity.)
+      - Otherwise rescue: take the largest size whose wrap fits in
+        THREE lines within maxw AND whose rendered block bottom —
+        exact glyph extents via getbbox — stays above y_limit, the
+        ceiling just under the acrostic's glyph top. Three-line
+        blocks use tighter leading (size + 6 instead of size +
+        lead2). The rescue never returns smaller than the legacy
+        pick; if no three-line size qualifies, the legacy pick
+        stands.
+    Returns (font, lines, extra_leading).
+    """
+    from PIL import ImageFont
+    f2 = fit_wrap(draw, text, path, start, maxw)
+    lines2 = wrap(draw, text, f2, maxw)
+    if f2.size >= parity:
+        return f2, lines2, lead2
+    size = start
+    while size > f2.size:
+        f = ImageFont.truetype(path, size)
+        lines = wrap(draw, text, f, maxw)
+        if len(lines) == 3 and all(
+                draw.textlength(ln, font=f) <= maxw for ln in lines):
+            bottom = y0 + 2 * (size + 6) + f.getbbox(lines[-1])[3]
+            if bottom <= y_limit:
+                return f, lines, 6
+        size -= 2
+    return f2, lines2, lead2
+
+
 def overlay_png(path, W, H, label, title):
     from PIL import Image, ImageDraw, ImageFont
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -264,11 +311,16 @@ def overlay_png(path, W, H, label, title):
         f_label = ImageFont.truetype(FR, 25)
         dr.rectangle([x0, 84, x0 + 120, 88], fill=ORANGE + (255,))
         dr.text((x0, 102), label, font=f_label, fill=GREY + (255,))
-        f_title = fit_wrap(dr, title, FB, 60, maxw)
+        # fit_title: parity with the acrostic (cap 32 px, glyph top
+        # y=315) is the floor — long titles get a 3-line rescue block
+        # ending by y=305 instead of shrinking below the branding.
+        f_title, title_lines, lead = fit_title(
+            dr, title, FB, 60, maxw, y0=140, y_limit=305, lead2=10,
+            parity=44)
         y = 140
-        for ln in wrap(dr, title, f_title, maxw)[:2]:
+        for ln in title_lines:
             dr.text((x0, y), ln, font=f_title, fill=WHITE + (255,))
-            y += f_title.size + 10
+            y += f_title.size + lead
     else:  # portrait: centred title only (no episode label here — the
         # number appears on the landscape card only).
         # TITLE-FIRST (Nov 28, 2026, Ep1 pilot): the title is the
@@ -280,12 +332,19 @@ def overlay_png(path, W, H, label, title):
         # the credit at ~899 <= 920 (build_sting_portrait.py).
         cx = W // 2
         dr.rectangle([cx - 60, 452, cx + 60, 456], fill=ORANGE + (255,))
-        f_title = fit_wrap(dr, title, FB, 60, 620)
+        # fit_title: parity with the portrait acrostic (cap 28 px,
+        # glyph top y=631) is the floor — long titles get a 3-line
+        # rescue block ending by y=619; the composed block (title +
+        # acrostic + credit, all in the sting below) still ends at
+        # ~899, inside the safe zone.
+        f_title, title_lines, lead = fit_title(
+            dr, title, FB, 60, 620, y0=468, y_limit=619, lead2=8,
+            parity=40)
         y = 468
-        for ln in wrap(dr, title, f_title, 620)[:2]:
+        for ln in title_lines:
             tw = dr.textlength(ln, font=f_title)
             dr.text((cx - tw / 2, y), ln, font=f_title, fill=WHITE + (255,))
-            y += f_title.size + 8
+            y += f_title.size + lead
     im.save(path)
 
 

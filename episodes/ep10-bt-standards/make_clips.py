@@ -172,6 +172,17 @@ def pkg_pills(dr,t,D,dim=False):
 def caption_low(dr,txt,col=FG,sz=24):
     fnt=F(FB,sz); tw=dr.textlength(txt,font=fnt)
     dr.text(((W-tw)/2,632),txt,font=fnt,fill=col)
+def name_chip(dr,x,y,w,name,sub,edge,a):
+    """Timed name plate for a spoken standard designation (Dec 5, 2026):
+    dark rounded chip in the family clips' card language — designation in
+    bold white, small caption under it, outline in the standard's card
+    colour — fading/rising in with alpha a (0..1)."""
+    if a<=0: return
+    def _b(c1,c2): return tuple(int(c1[i]+(c2[i]-c1[i])*a) for i in range(3))
+    y=y+int((1-ease(a))*10)
+    dr.rounded_rectangle([x,y,x+w,y+84],10,fill=_b(BG,(26,26,34)),outline=_b(BG,edge),width=3)
+    dr.text((x+24,y+11),name,font=F(FB,30),fill=_b(BG,FG))
+    dr.text((x+24,y+51),sub,font=F(FR,18),fill=_b(BG,MUT))
 D3=seg_dur(3)
 def b3n(dr,t):
     u=t/D3
@@ -226,6 +237,14 @@ def b4n(dr,t):
         if u>=0.24: lines=[("3840 × 2160 · 7680 × 4320",FG,24),("Progressive only · up to 120 fps",FG,24),("10 / 12-bit",FG,24)]
         if u>=0.44: lines=lines+[("Primaries on the spectral locus",ACC_TXT,24)]
         card(dr,800,268,440,178,"Rec.2020 — 2012",ACC,lines,slide=min(1,(u-0.05)/0.06),ttxt=ACC_TXT)
+    # Rec.2100 name chip (Dec 5, 2026): the narration names Rec.2100 at
+    # 21.0 s but its card does not land until u 0.58 (~29.2 s) — only the
+    # timeline's bare "2100" is on screen at the mention. The chip holds
+    # the card's slot from the spoken mention until the card slides in;
+    # it is drawn BEFORE the card block so the card paints over it.
+    _a=ease((t-21.0)/0.35)
+    if t>28.7: _a=min(_a,1-ease((t-28.7)/0.7))
+    name_chip(dr,800,452,440,"Rec.2100","HDR television",(90,255,140),_a)
     if u>=0.58:
         lines=[("Same gamut · same frame rates",FG,24),("Brightness redefined: PQ · HLG",FG,24),("HDR television",MUT,24)] if u>=0.72 else []
         card(dr,800,452,440,160,"Rec.2100 — 2016",(90,255,140),lines,slide=min(1,(u-0.58)/0.06))
@@ -246,6 +265,12 @@ def b5n(dr,t):
     u=t/D5
     x0,y0,cw,ch=110,200,680,400
     dr.text((850,190),"BT.1886",font=F(FB,44),fill=ACC_TXT)
+    # Rec.709 name chip (Dec 5, 2026): the beat opens by naming Rec.709
+    # (ASR onset 0.67 s) but only BT.1886 is on screen — chip the name
+    # under the BT.1886 column for the first sentence (out before s2).
+    _a=ease((t-0.67)/0.35)
+    if t>5.9: _a=min(_a,1-ease((t-5.9)/0.6))
+    name_chip(dr,850,612,370,"Rec.709","the HDTV standard",(0,220,255),_a)
     lines5=[("Reference display curve",FG,27,0.16),("For SDR — the display side",FG,27,0.22),
             ("γ ≈ 2.4",ACC_TXT,30,0.30),("With a black-level offset",FG,27,0.38),
             ("The CRT studio monitor's",MUT,25,0.62),("Response, written down",MUT,25,0.68)]
@@ -290,7 +315,11 @@ def b5n(dr,t):
         dr.text((bx+8,iy0+ih-52),"Offset",font=F(FR,19),fill=(90,255,140))
 render_pipe(5,b5n,D5+0.15)
 # === Beat 6: H.273 / CICP alone — the labelling dictionary =============
-D6=seg_dur(6)
+# (Beat 6 moved OUT of this episode Dec 3, 2026 — its take survives as
+# audio-umbrella/beat6-held-h273.bak.mp3 — so D6 is 0 and the beat-6
+# render below is skipped; the guard keeps this file runnable for the
+# five beats the episode still has.)
+D6=seg_dur(6) if os.path.exists(os.path.join(HERE,"audio-umbrella","beat6.mp3")) else 0
 def _lerp(a,b,w): return tuple(int(a[i]+(b[i]-a[i])*w) for i in range(3))
 def b6n(dr,t):
     u=t/D6
@@ -327,5 +356,5 @@ def b6n(dr,t):
     if u>=0.76:
         pill(dr,640,548,580,42,"Player reads:  Rec.2020 · PQ · BT.2020 matrix",col=(90,255,140),sz=19)
         caption_low(dr,"One dictionary for every standard in the family",sz=23)
-render_pipe(6,b6n,D6+0.15)
+if D6: render_pipe(6,b6n,D6+0.15)
 print("all clips done")

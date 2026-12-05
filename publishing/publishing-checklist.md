@@ -668,3 +668,67 @@ Episode 8 — What is an sRGB Texture? — previous episode: <Ep8 Reel URL, fill
 
 ### LAGGING / OWNED
 - ☐ **Episode page** — URL: 
+
+## Episode 10: What is ITU Recommendations BT Standards?
+
+**Episode:** 10 · **Slug:** ep10-bt-standards · **Status:** **YOUTUBE LIVE Dec 5, 2026 — PUBLIC.** YouTube: https://youtu.be/yDMaPeUc9-k (the corrected upload — see the CARD + NAME-CHIPS FIX NOTE below; the first upload, https://youtu.be/DdlrbbwvyFU, was flipped Public and then deleted the same day after the owner's review caught the intro-card title proportion and the missing on-screen standard names; playlist PLWO5bX6m1JgA append-at-END done, public order verified Ep1 → Ep10 with Ep10 last; Ep9's description gained its Next line and Ep9's end screen re-pointed to Ep10, both click-verified on the public pages; all 7 subtitle tracks published and present in the CC menu; full metadata standard applied and verified on the public page). The feed launch stays Wed Dec 23, 2026. Production: owner review fixes completed Dec 3, 2026 — the episode was restructured to 5 beats (beat 1's opening rewritten to name Rec.709 / Rec.2020 / ST 2084 up front; the old beat 6, H.273 / CICP, moved OUT — preserved in `episodes/ep10-bt-standards/held-beat6-h273.md`, it is the source material for Episode 28, H.273 / CICP; caption timing moved to ASR-measured word onsets for all beats and tracks). Finals 267.93 s landscape / 267.97 s portrait (4:28), 7 subtitle streams each (EN + fr/es/it/pa/pt/zh — Portuguese is a SINGLE unsplit track for this episode, and there is NO Hindi track). NO studio dubs recorded. Card hue 157.6°. Mac deliverable finals live in `episodes/ep10-bt-standards/out/` (landscape + portrait with-intro-outro cuts); the VM holds only the build segments (landscape segs sum to the 250.88 s plain).
+
+**CARD + NAME-CHIPS FIX NOTE — Dec 5, 2026:** the first upload of this episode (https://youtu.be/DdlrbbwvyFU, published Dec 5, 2026) was replaced the same day after the owner's review caught two defects. (1) **Intro-card title proportion:** the episode title rendered noticeably smaller than the "Color Hues And Other Sorcery" acrostic — title:acrostic cap-height ratio 0.645, against Ep8's approved 1.375 — because the legacy `fit_wrap` forced the title into ≤2 lines in the 488 px column and long titles collapsed. `build-tools/make_intro_cards.py` gained a new `fit_title()` policy: titles already at/above parity with the acrostic keep the legacy pick exactly (Ep8's card is byte-identical under the new generator; 49 of 54 overlays series-wide are unchanged), and below-parity titles reflow to 3 lines and size back up under a ceiling just below the acrostic's glyph top. Ep10's card now measures 1.097 (landscape) / 1.214 (portrait). (2) **On-screen standard-name chips:** all 22 narration mentions of named standards were audited against ASR onsets and frames; the 5 mentions not already legibly on screen got name chips in the episode's card language — the beat-1 opening trio (Rec.709, Rec.2020, ST 2084 — ST 2084 had never appeared anywhere in the episode), Rec.2100 in beat 4 (its card lagged the mention by ~8 s), and Rec.709 in beat 5. The affected clips (beats 1, 4, 5) were re-rendered and the episode rebuilt on the VM and the Mac (finals unchanged at 267.93 / 267.97 s, 7 subtitle streams). The corrected cut was uploaded as https://youtu.be/yDMaPeUc9-k; once it was verified Public and in the playlist, DdlrbbwvyFU was DELETED and its playlist placeholder removed. yDMaPeUc9-k is the current Ep10; the Dec 23 feed launch uses this URL. **Portuguese note:** Ep10's Portuguese is a SINGLE unsplit track, uploaded as Portuguese (Brazil) — no pt-PT variant exists for this episode.
+
+### Release details
+- **Title:** What is ITU Recommendations BT Standards?
+- **Description:**
+```
+Episode 10 of Color, Hues, And Other Sorcery, a series explaining the complicated science of color.
+
+0:00 Intro
+0:10 ITU-R Recommendations
+1:23 One picture: the triangle
+1:57 Rec.601 and Rec.709
+2:57 Rec.2020 and Rec.2100
+3:47 BT.1886 — the SDR display curve
+
+▶ Previous episode: What is a LUT? — https://youtu.be/qQNFbNNG40I
+
+© 2026 François Coulombe — all rights reserved.
+
+#ColorScience #ComputerGraphics #ColorTheory
+```
+  (Chapter list also lives in `episodes/ep10-bt-standards/chapters.md`; timestamps = 10 s intro card + cumulative segment durations, whole seconds floored, the Ep3/Ep4 convention. Chapter titles are the build's HEADERS list, the Ep4/Ep5/Ep6 convention.)
+- **Facebook caption (use verbatim, with the YouTube URL filled in):**
+```
+What is ITU Recommendations BT Standards? — Episode 10 of Color, Hues, And Other Sorcery is live.
+You've probably heard these names: Rec.709, Rec.2020, ST 2084. They are documents — formal Recommendations from the ITU — and they pin down the primaries, the white point, the resolution and the transfer curves everyone must agree on, so a program made anywhere plays correctly everywhere.
+Watch it on YouTube: <YouTube URL>
+By François Coulombe.
+Episode 9 — What is a LUT? — previous episode: <Ep9 Reel URL, filled in at the Dec 23 feed launch>
+#ColorScience #ComputerGraphics #ColorTheory
+```
+- **Captions / subtitles status:** all 7 Studio files PUBLISHED Dec 5, 2026 on the live video (every track present in the CC menu): EN (Studio file `episodes/ep10-bt-standards/subtitles/bt-standards.en.studio.srt`, built from the plain `ep10-bt-standards.en.srt` + 10 s intro-card shift, 67 cues; first cue 10.000 s) · FR (`bt-standards.fr.studio.srt`, 62 cues) · ES (`bt-standards.es.studio.srt`, 57 cues) · IT (`bt-standards.it.studio.srt`, 59 cues) · PA (`bt-standards.pa.studio.srt`, 52 cues) · PT — SINGLE unsplit track (`bt-standards.pt.studio.srt`, 56 cues; this episode's Portuguese was never split into pt-BR / pt-PT — one Portuguese track only) · ZH (`bt-standards.zh.studio.srt`, 47 cues) · HI ☐ — no Hindi track exists for Ep10. The 7 studio files were generated Dec 5, 2026 from the plain SRTs with the same +10 s intro-card shift (cue counts preserved; every track's first cue verified as Ep10's own beat-1 opening — "You've probably heard these names: Rec.709, Rec.2020, ST 2084." — in its own language; the Ep8 empty/foreign-text trap checked and absent).
+- **Hashtags / tags:** per the YouTube metadata standard (Dec 4, 2026): core tag set + Ep10-specific tags `bt.709, bt.2020, bt.1886, rec.2100, itu recommendations`; hashtags `#ColorScience #ComputerGraphics #ColorTheory` as the description's last line; category Science & Technology; title/description language English; end screen per the standard (this episode's end screen → series playlist; it is the latest until Ep11 publishes).
+- **AI disclosure:** Yes — synthetic narration voice (set on every upload that offers the setting)
+- **Thumbnail / title-card check:** ☑ verified on the extracted landscape intro-card frame — title-first card reads "What is ITU Recommendations BT Standards?" in Ep10's hue (157.6°), label-free centre tile; cover asset: `publishing/assets/ep10-reel-cover-introcard.png` (settled 6.5 s frame of the portrait card)
+- **Custom YouTube thumbnail:** `publishing/assets/ep10-youtube-thumbnail.png` — applied at upload; refreshed Dec 5, 2026 from the proportion-fixed intro card (settled 6.5 s landscape frame).
+
+### CORE
+
+**Launch order for this launch (cadence split, Dec 4, 2026):** YouTube publishes when ready — stage as Unlisted, flip to Public on the owner's go, with the playlist append and the Ep9 chain edits at the flip. The feed launch follows on Wed Dec 23, 2026: Facebook first (Page post + profile share), then Shorts / TikTok / Reels when online, **LinkedIn last**.
+
+- ☑ **YouTube (landscape)** — LIVE Dec 5, 2026. Package prepared Dec 5, 2026 (this instance, both assets, all 7 Studio subtitle tracks); the corrected cut (see the CARD + NAME-CHIPS FIX NOTE in the Status) was staged as UNLISTED, verified, flipped to Public on the owner's go; appended to playlist PLWO5bX6m1JgA at END, order verified Ep1 → Ep10; Ep9 chain edits done (below). Title/description/chapters exact as above; audience Not made for kids; AI disclosure Yes; custom thumbnail `publishing/assets/ep10-youtube-thumbnail.png`; end screen → series playlist (switches to Ep11 at Ep11's publish). Upload copy: the Mac landscape final, `episodes/ep10-bt-standards/out/ep10-bt-standards-episode-landscape-with-intro-outro.mp4` (267.93 s). The first upload (https://youtu.be/DdlrbbwvyFU) was deleted after the swap and its playlist placeholder removed. URL: https://youtu.be/yDMaPeUc9-k
+- ☐ **Facebook — Page post (portrait — Reels / native video)** — at the Wed Dec 23, 2026 feed launch: NEW Reel via the Reel creator, as the Page, public, AI-content label ON, caption verbatim as above with the YouTube URL filled in, cover = `publishing/assets/ep10-reel-cover-introcard.png` — wait at least 1 minute after the cover upload before publishing; verify on the Page's Reels grid. URL: 
+- ☑ **Cross-link chain (STANDING)** — YouTube launch (Dec 5, 2026): DONE — "▶ Next episode: What is ITU Recommendations BT Standards? — https://youtu.be/yDMaPeUc9-k" added to Ep9's YouTube description, and Ep9's end screen re-pointed from the series playlist to Ep10 (both click-verified on the public pages). At the Dec 23 feed launch: append the final line "Episode 10 — What is ITU Recommendations BT Standards? — is out now: <Ep10 Reel URL>" to Ep9's Reel caption. (Ep10's own caption and description already carry their Previous lines, above.)
+- ☐ **Series TOC post — patch the link (STANDING)** — at the Dec 23 feed launch: edit the Page's intro post (https://www.facebook.com/share/p/1NJmG2RgFc/) to replace Ep10's entry with its Reel link (the full 29-episode TOC rewrite rides with Ep8's Dec 9 launch).
+- ☐ **Facebook — profile share** — François shares the Page post to his personal profile with a short personal note. URL: 
+- ☐ **YouTube Shorts (portrait)** — same portrait file. URL: 
+- ☐ **TikTok (portrait, full episode)** — the show TikTok — **DEFERRED to the new account after Dec 28, 2026 (see Channels)**. URL: 
+- ☐ **Instagram Reels (portrait)** — from the show account @ColorHuesAndOtherSorcery (new account, once created). ☐ Threads cross-post (show Threads, same account). URL: 
+- ☐ **LinkedIn (native video + insight lines)** — per the settled pace (Nov 30, 2026): episode posts run in sync with the weekly releases once the Ep1–Ep6 catch-up completes, LinkedIn last in the launch sequence; no Ep10 draft yet in `publishing/linkedin-plan.md`. URL: 
+
+### CONDITIONAL
+- ☐ **Facebook Groups (VFX / graphics)** — URL: 
+- ☐ **Reddit** — URL: 
+- ☐ **X / Bluesky thread** — URL: 
+- ☐ **ArtStation** — URL: 
+
+### LAGGING / OWNED
+- ☐ **Episode page** — URL: 

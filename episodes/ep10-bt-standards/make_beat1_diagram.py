@@ -222,7 +222,48 @@ def frame_a(u):
     if hi > 0:
         dr.text((620, 540), "BT — Broadcasting (Television)", font=F(FB, 27),
                 fill=blend(BG, ACC_TXT, hi))
+    draw_name_chips(dr, u)
     return im
+
+
+# ---------------- Opening name chips (Dec 5, 2026) ----------------
+# The narration opens by naming Rec.709 / Rec.2020 / ST 2084 in one
+# breath (ASR onsets 2.04 / 3.76 / 5.22 s) while the screen still shows
+# only the document stack — owner: names that are hard to remember must
+# appear on screen as they are spoken. Three name chips stack on the
+# right, one per mention (dark chip, designation in bold white, small
+# caption under it, outline in the standard's own card colour), and
+# clear before the ITU caption lands (u 0.185). u constants are
+# seconds / segment (73.478 s); the fade-in is 0.35 s.
+
+NAME_CHIPS = [
+    (0.0278, "Rec.709", "high-definition television", CYAN),
+    (0.0512, "Rec.2020", "ultra high definition · wide gamut", ACC),
+    (0.0710, "ST 2084", "the PQ transfer function", (150, 150, 160)),
+]
+CHIPS_OUT = (0.150, 0.171)  # fade out 11.0 s -> 12.6 s
+
+
+def name_chip(dr, x, y, w, name, sub, edge, a):
+    if a <= 0:
+        return
+    y = y + int((1 - ease(a)) * 10)
+    dr.rounded_rectangle([x, y, x + w, y + 84], 10,
+                         fill=blend(BG, (26, 26, 34), a),
+                         outline=blend(BG, edge, a), width=3)
+    dr.text((x + 24, y + 11), name, font=F(FB, 30), fill=blend(BG, FG, a))
+    dr.text((x + 24, y + 51), sub, font=F(FR, 18), fill=blend(BG, MUT, a))
+
+
+def draw_name_chips(dr, u):
+    out = 1.0
+    if u > CHIPS_OUT[0]:
+        out = 1 - ease((u - CHIPS_OUT[0]) / (CHIPS_OUT[1] - CHIPS_OUT[0]))
+    if out <= 0:
+        return
+    for i, (on, name, sub, edge) in enumerate(NAME_CHIPS):
+        a = ease((u - on) / 0.0048) * out
+        name_chip(dr, 640, 168 + i * 100, 500, name, sub, edge, a)
 
 
 # ---------------- Phase B: the two headline documents ----------------

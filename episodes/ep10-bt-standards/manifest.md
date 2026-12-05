@@ -385,3 +385,73 @@ the caches before the next local build_all:
 `rm -rf episodes/ep10-bt-standards/out/seg episodes/ep10-bt-standards/out/pseg`
 (or run clean_all.py for this episode). The Mac copy of the old beat-6
 take was renamed to beat6-held-h273.bak.mp3 to match.
+
+## Dec 5, 2026 — intro-card title proportion fix + on-screen standard-name chips; YouTube publication (with swap)
+
+Two owner-review fixes applied in one rebuild, then publication:
+
+1. **Intro-card title proportion (generator fix).** On the first upload
+the episode title rendered noticeably smaller than the "Color Hues And
+Other Sorcery" acrostic — title:acrostic cap-height ratio 0.645 against
+Ep8's approved 1.375. Root cause: the legacy `fit_wrap` in
+build-tools/make_intro_cards.py forced the title into ≤2 lines inside
+the 488 px column, so any title with a long word collapsed to the
+high-20s px. New `fit_title()` policy: titles already at/above parity
+with the acrostic keep the legacy pick exactly (Ep8's card is
+byte-identical under the new generator; 49 of 54 overlays series-wide
+are unchanged); below-parity titles reflow to 3 lines and size back up
+under a ceiling set just under the acrostic's glyph top. Ep10:
+landscape title font 28 → 46 px, ratio 0.645 → 1.097; portrait 34 → 46
+px, ratio → 1.214. Cards regenerated (intro-card.mp4 /
+intro-card-portrait.mp4) and the YouTube thumbnail asset re-extracted
+from the fixed card. (The same rescue lifts Ep16 and Ep4 on any future
+card regeneration; their current cards were not regenerated.)
+
+2. **On-screen standard-name chips.** All 22 narration mentions of
+named standards were audited against timings.json ASR onsets with
+frame checks: 17 were already legibly on screen in time; 5 were not
+and got chips in the episode's card language (dark rounded chip,
+designation in bold white, muted caption under it, outline in the
+standard's own card colour; fade + 10 px rise-in over 0.35 s at the
+ASR onset): beat 1's opening trio — "Rec.709 / high-definition
+television", "Rec.2020 / ultra high definition · wide gamut",
+"ST 2084 / the PQ transfer function" (ST 2084 had never appeared
+anywhere in the episode) — in make_beat1_diagram.py; "Rec.2100 / HDR
+television" in beat 4 (make_clips.py b4n — its card lagged the
+mention by ~8.2 s; the chip holds the empty card slot and hands off
+as the real card slides in); "Rec.709 / the HDTV standard" in beat 5
+(make_clips.py b5n). Clips beat1/beat4/beat5 re-rendered at 30 fps,
+durations unchanged; frame pixel-diffs vs the pre-fix finals are
+confined to the chip windows (previously covered frames pixel-identical
+or encode noise). Chips verified legible in the portrait (blurred-pad)
+final at phone scale.
+
+3. **make_clips.py beat-6 existence guard (enabling fix).**
+make_clips.py could no longer run at all: its module-level beat-6
+block probes `audio-umbrella/beat6.mp3`, which was renamed when beat 6
+moved out on Dec 3. A small existence guard now wraps the beat-6
+duration/render probe — beat 6's code and held take untouched — which
+is what let beats 4–5 re-render.
+
+Rebuilds: VM clean rebuild (clean_all + build_all) SUMMARY OK, built
+on top of the card fix's state so the new cards are in the finals;
+owner Mac clean rebuild verified from build-log.txt (SUMMARY OK, 73 s;
+finals 267.93 s landscape / 267.97 s portrait, 7 subtitle streams
+each; subtitle cue counts unchanged: en 67 · fr 62 · es 57 · it 59 ·
+pt 56 · zh 47 · pa 52).
+
+Publication: the first upload (https://youtu.be/DdlrbbwvyFU) was
+flipped Public on Dec 5, 2026 and added to the playlist, with Ep9's
+description Next line added, before the owner's catches stopped the
+sequence (Ep9's end-screen re-point and the CC-menu check were still
+open at the stop). The corrected cut was staged Unlisted as
+https://youtu.be/yDMaPeUc9-k and swapped in on the owner's go:
+Public, playlist append-at-END, public order verified Ep1 → Ep10
+with the new Ep10 last; Ep9's description Next line corrected to the
+new URL and Ep9's end screen re-pointed to it (both click-verified on
+the public pages); all 7 subtitle tracks present in the CC menu
+(Portuguese uploaded as Portuguese (Brazil) — this episode's
+Portuguese is a single unsplit track; no pt-PT variant exists).
+DdlrbbwvyFU was then deleted and its "[Deleted video]" playlist
+placeholder removed. yDMaPeUc9-k is the current Ep10. Feed launch
+stays Wed Dec 23, 2026.
