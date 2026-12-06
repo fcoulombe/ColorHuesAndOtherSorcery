@@ -189,3 +189,25 @@ pt-pt 60 · zh 51 · pa 61; es +1 cue from chunking of the new beat-4
 sentence). Segment-level ASR confirms both lines in the built
 segments. Owner rebuild: clean_all + build_all ep17-pq (clean
 mandatory — takes/captions changed).
+
+## Dec 6, 2026 — launch package prepared (staging to follow)
+
+Checklist instance created in publishing/publishing-checklist.md (mirrors
+the Ep15 instance): title "What is PQ?", description with chapters and
+Previous → Ep15 (https://youtu.be/XPagwMi7E6A), tags = core + pq,
+perceptual quantizer, st 2084, hdr, ultra hd, Facebook caption in the
+settled format (Ep15 Reel URL placeholder pending the Feb 3, 2027 feed
+launch). chapters.md CORRECTED at this pass (1:13 → 1:12): timestamps =
+10 s intro card + cumulative analytic segment durations 62.90 / 60.66 /
+58.99 / 63.82 (fitted take ÷ 0.92 + TAIL_PAD — the build's own
+derivation; the Mac build's plain measured 246.38 s vs analytic
+246.37 s), boundaries 1:12 / 2:13 / 3:12. All 8 Studio subtitle tracks
+prepared: EN (pq.en.studio.srt, 72 cues, from make_subtitles.py) plus
+fr 65 · es 63 · it 63 · pt-br 61 · pt-pt 60 · zh 51 · pa 61 generated
+from the plain SRTs by the +10 s intro-card shift (the shift verified
+to reproduce the EN Studio file exactly). No Hindi track (owner's
+call, still open). Thumbnail + reel cover verified against the NEW
+Episode 16 card (violet, hue 262.6°): publishing/assets/
+ep16-youtube-thumbnail.png + ep16-reel-cover-introcard.png. Mac finals
+(263.40 / 263.43 s, clean build Dec 6, 2026, SUMMARY OK) are the
+staging upload copies. Feed launch Wed Feb 3, 2027.

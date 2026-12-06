@@ -179,3 +179,23 @@ owner's Mac build (plain `build_all.py ep18-hlog`, no clean needed:
 cards feed only the join) produces them. Reference audit: this
 episode's beat 1 "Last episode took apart P Q" stays CORRECT under the
 new order (PQ is now Episode 16, immediately before).
+
+## Dec 6, 2026 — launch package prepared (staging to follow)
+
+Checklist instance created in publishing/publishing-checklist.md (mirrors
+the Ep15 instance): title "What is HLOG?", description with chapters and
+Previous → Ep16 (URL placeholder, filled in at staging), tags = core +
+hlg, hybrid log-gamma, broadcast hdr, bbc, nhk, Facebook caption in the
+settled format (Ep16 Reel URL placeholder pending the Feb 10, 2027 feed
+launch). chapters.md CORRECTED at this pass (1:19 → 1:18, 2:18 → 2:17):
+timestamps = 10 s intro card + cumulative analytic segment durations
+68.71 / 59.06 / 62.41 / 62.30 (fitted take ÷ 0.92 + TAIL_PAD),
+boundaries 1:18 / 2:17 / 3:20. All 8 Studio subtitle tracks prepared:
+EN (hlog.en.studio.srt, 73 cues, from make_subtitles.py) plus fr 64 ·
+es 65 · it 65 · pt-br 62 · pt-pt 61 · zh 55 · pa 59 generated from the
+plain SRTs by the +10 s intro-card shift (verified to reproduce the EN
+Studio file exactly). No Hindi track (owner's call, still open).
+Thumbnail + reel cover verified against the NEW Episode 17 card
+(chartreuse, hue 40.1°): publishing/assets/ep17-youtube-thumbnail.png +
+ep17-reel-cover-introcard.png. Mac finals (269.50 s, built Dec 6, 2026)
+are the staging upload copies. Feed launch Wed Feb 10, 2027.

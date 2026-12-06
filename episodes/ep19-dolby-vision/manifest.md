@@ -195,3 +195,24 @@ the owner's Mac build (plain `build_all.py ep19-dolby-vision`, no clean
 needed: cards feed only the join) produces them. Reference audit: this
 episode's references are by name only ("the H D R episode", "the P Q
 episode") — unaffected by the renumber.
+
+## Dec 6, 2026 — launch package prepared (staging to follow)
+
+Checklist instance created in publishing/publishing-checklist.md (mirrors
+the Ep15 instance): title "What is Dolby Vision?", description with
+chapters and Previous → Ep17 (URL placeholder, filled in at staging),
+tags = core + dolby vision, dynamic metadata, hdr10+, hdr, tone
+mapping, Facebook caption in the settled format (Ep17 Reel URL
+placeholder pending the Feb 17, 2027 feed launch). chapters.md VERIFIED
+unchanged at this pass: timestamps = 10 s intro card + cumulative
+analytic segment durations 64.29 / 76.42 / 73.08 / 53.09 (fitted take ÷
+0.92 + TAIL_PAD), boundaries 1:14 / 2:30 / 3:43. All 8 Studio subtitle
+tracks prepared: EN (dolby-vision.en.studio.srt, 75 cues, from
+make_subtitles.py) plus fr 73 · es 72 · it 70 · pt-br 65 · pt-pt 66 ·
+zh 60 · pa 65 generated from the plain SRTs by the +10 s intro-card
+shift (verified to reproduce the EN Studio file exactly). No Hindi
+track (owner's call, still open). Thumbnail + reel cover verified
+against the NEW Episode 18 card (azure, hue 177.6°):
+publishing/assets/ep18-youtube-thumbnail.png +
+ep18-reel-cover-introcard.png. Mac finals (283.93 s, built Dec 6, 2026)
+are the staging upload copies. Feed launch Wed Feb 17, 2027.

@@ -231,3 +231,26 @@ pt-pt 71 · zh 64 · pa 65; zh +1 cue from chunking of the new beat-1
 sentence). Segment-level ASR confirms all three lines in the built
 segments. Owner rebuild: clean_all + build_all
 ep16-swapchain-colorspace (clean mandatory — takes/captions changed).
+
+## Dec 6, 2026 — launch package prepared (staging to follow)
+
+Checklist instance created in publishing/publishing-checklist.md (mirrors
+the Ep15 instance): title "What is VK_EXT_swapchain_colorspace?",
+description with chapters and Previous → Ep18 (URL placeholder, filled
+in at staging), tags = core + vulkan, swapchain,
+vk_ext_swapchain_colorspace, hdr gaming, presentation, Facebook caption
+in the settled format (Ep18 Reel URL placeholder pending the Feb 24,
+2027 feed launch). chapters.md CORRECTED at this pass (2:46 → 2:48,
+3:58 → 4:00 — the file still carried the pre-line-fix segment timings):
+timestamps = 10 s intro card + cumulative analytic segment durations
+75.84 / 82.40 / 71.88 / 70.48 (fitted take ÷ 0.92 + TAIL_PAD),
+boundaries 1:25 / 2:48 / 4:00. All 8 Studio subtitle tracks prepared:
+EN (swapchain.en.studio.srt, 83 cues, from make_subtitles.py) plus
+fr 75 · es 72 · it 74 · pt-br 70 · pt-pt 71 · zh 64 · pa 65 generated
+from the plain SRTs by the +10 s intro-card shift (verified to
+reproduce the EN Studio file exactly). No Hindi track (owner's call,
+still open). Thumbnail + reel cover verified against the NEW Episode 19
+card (rose, hue 315.1°, full title fits): publishing/assets/
+ep19-youtube-thumbnail.png + ep19-reel-cover-introcard.png. Mac finals
+(317.60 / 317.70 s, clean build Dec 6, 2026, SUMMARY OK) are the
+staging upload copies. Feed launch Wed Feb 24, 2027.
