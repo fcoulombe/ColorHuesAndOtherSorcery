@@ -9,7 +9,6 @@ from the built segment durations; the intro card is 10 s):
 0:32 Pointer's gamut
 1:26 Display P3
 2:00 Same triangle, different white
-2:55 The wide-gamut yardstick
 ```
 
 2026-12-05: created at launch-package preparation (the episode
@@ -48,5 +47,11 @@ and the Pointer beat chains in second, reverted to its pre-lead-in
 form (original take and renders; the lead-in sentences are removed
 in all 7 languages). Segments are back to 22.21 / 54.21 / 33.85 /
 55.51 / 22.04 s (plain 187.82 s), boundaries at 0:32 / 1:26 /
-2:00 / 2:55. Finals: 204.87 s both orientations. The marks above
-are the current ones.
+2:00 / 2:55. Finals: 204.87 s both orientations.
+
+RECOMPUTED 2026-12-06 (beat-5 cut): the owner cut beat 5, "The
+wide-gamut yardstick" — "Feels like repetition" (the Pointer beat
+already grades P3 against sRGB / Rec. 2020). The episode is now
+4 beats: segments 22.21 / 54.21 / 33.85 / 55.51 s (plain 165.78 s),
+boundaries at 0:32 / 1:26 / 2:00, and it ends on beat 4. Finals:
+182.83 s both orientations. The marks above are the current ones.

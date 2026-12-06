@@ -15,6 +15,3 @@ Sentence-aligned 1:1 with script.md (English). Core technical terms follow files
 
 ## Beat 4 — Same triangle, different white
 "Desenhe os dois espaços, e os dois triângulos caem exatamente um sobre o outro — mesmos primários, mesmo contorno. As diferenças reais se escondem nos detalhes. Primeiro, o ponto branco. O DCI-P3 mira em um branco de sala especial, visivelmente mais verde que a luz do dia, enquanto o Display P3 usa o simples D65. Segundo, a transferência. A versão de cinema é um gama puro de 2,6, masterizada para uma sala escura a 48 candelas por metro quadrado, e os filmes viajam dentro de um DCP como X′Y′Z′ de 12 bits. O Display P3 funciona no brilho normal de uma tela, com a curva sRGB. Confunda os dois — faça a gradação em um, exiba como o outro — e os brancos mudam, e os tons médios mudam de contraste. É o mesmo P3, e não é a mesma imagem."
-
-## Beat 5 — The wide-gamut yardstick
-"E você já encontrou o P3 nesta série, como a régua da gama ampla. Ele fica entre os dois triângulos que você já conhece: um bom passo mais largo que o sRGB, e ainda bem dentro do Rec. 2020. Quando qualquer coisa se gaba de cores amplas, o P3 é a régua pela qual é medida."

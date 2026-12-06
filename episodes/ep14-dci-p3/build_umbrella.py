@@ -31,8 +31,9 @@ for d in (OUT, SEG, PSEG):
     os.makedirs(d, exist_ok=True)
 SHARED = os.path.abspath(os.path.join(HERE, "..", "..", "episode"))
 ATEMPO = 0.92
-BEAT_CLIP = {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}  # beat -> clips/beatN.mp4
-NBEATS = 5
+BEAT_CLIP = {1: 1, 2: 2, 3: 3, 4: 4}  # beat -> clips/beatN.mp4
+NBEATS = 4  # beat 5 ("The wide-gamut yardstick") cut Dec 6, 2026 (owner:
+# repetition); its take/clips/text are preserved as beat5-yardstick.bak.*
 
 
 def _loudnorm_stats(path):
@@ -273,7 +274,7 @@ def loop_fc(clip, target, slowed=1.0, out="v"):
 from PIL import Image as _Image, ImageDraw as _ImageDraw, ImageFont as _ImageFont  # noqa: E402
 
 HEADERS = ["DCI-P3", "Pointer's gamut", "Display P3",
-           "Same triangle, different white", "The wide-gamut yardstick"]
+           "Same triangle, different white"]
 HDR_DIR = os.path.join(HERE, "headers")
 os.makedirs(HDR_DIR, exist_ok=True)
 _FB = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -319,6 +320,8 @@ SEG_HDR_FILTER = ("[2:v]format=rgba,fade=t=in:st=0:d=0.3:alpha=1,"
 # Rekeyed again Dec 6, 2026 (opening restructure): the DCI-P3 beat
 # moved to beat 1 carrying its 0.559 pad, and the Pointer beat moved
 # to beat 2 carrying its 0.25 pad; Display P3 keeps 0.403 at beat 3.
+# Beat 5 cut Dec 6, 2026 (owner: repetition) — it carried no pad, so
+# nothing is rekeyed; beat 4 (now last) keeps its unpadded tail.
 TAIL_PAD = {1: 0.559, 2: 0.25, 3: 0.403}
 
 seg_durs = {}

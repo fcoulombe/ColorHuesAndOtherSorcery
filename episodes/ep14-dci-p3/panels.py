@@ -15,19 +15,21 @@ PANELS = os.path.join(HERE, "panels")
 os.makedirs(PANELS, exist_ok=True)
 W, H = 720, 1280
 
+# 4 beats since Dec 6, 2026: beat 5 ("The wide-gamut yardstick") was
+# cut at the owner's decision (repetition — the Pointer beat already
+# grades P3 against sRGB / Rec. 2020). Its text/take/clips are
+# preserved in-folder as beat5-yardstick.bak.*.
 TITLES = [
     "DCI-P3",
     "Pointer's gamut",
     "Display P3",
     "Same triangle, different white",
-    "The wide-gamut yardstick",
 ]
 NARR = [
     "D C I P three is a color gamut born in the cinema. It was introduced in two thousand five by Digital Cinema Initiatives, as part of the D C D M specification that defines how movies are packaged for theatrical distribution. On the chromaticity diagram, its triangle reaches well past s R G B.",
     "Why is P three's triangle exactly that size? It was not picked at random. In nineteen eighty, Michael Pointer measured the colors that real surfaces reflect — paints, fabrics, skin, leaves — under diffuse light. That measured set, Pointer's gamut, fills forty-seven point nine percent of the C I E nineteen thirty-one x y diagram. And ever since, it is the yardstick every color space gets graded against: how much of Pointer's gamut can your triangle cover? s R G B covers sixty-nine point four percent. P three covers eighty-six point nine percent. Rec. twenty twenty covers ninety-nine point nine percent. So when this episode calls P three the wide-gamut yardstick, it stands on a measurement.",
     "Display P three takes those same primaries and repackages them as an ordinary R G B display space. The white point moves to D sixty-five, the standard white of everyday screens, and the transfer curve is the familiar s R G B curve. Apple introduced it in two thousand fifteen, on the iMac and the iPhone, and it is written down as S M P T E E G four three two dash one. When a phone or a monitor brags about P three today, this is the P three it means.",
     "Plot both spaces, and the two triangles land exactly on top of each other — same primaries, same outline. The real differences hide in the fine print. First, the white point. D C I P three aims at a special theater white, noticeably greener than daylight, while Display P three uses plain D sixty-five. Second, the transfer. The cinema version is a pure gamma of two point six, mastered for a dark room at forty-eight candelas per square meter, and films travel inside a D C P as twelve-bit X Y Z. Display P three runs at screen brightness, on the s R G B curve. Confuse the two — grade in one, show it as the other — and the whites shift, and the midtones change contrast. It is the same P three, and it is not the same picture.",
-    "And you have already met P three in this series, as the wide-gamut yardstick. It sits between the two triangles you already know: a good step wider than s R G B, and still well inside Rec. twenty twenty. When anything brags about wide color, P three is the bar it gets measured against.",
 ]
 DISPLAY = [
     t.replace("D C I P three", "DCI-P3").replace("D C D M", "DCDM")

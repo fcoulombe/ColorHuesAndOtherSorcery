@@ -14,7 +14,9 @@ POINTER BEAT (Dec 6, 2026, owner decision): a new beat, "Pointer's
 gamut" — why is P3's triangle that size? Michael R. Pointer (1980)
 measured the colors real surfaces reflect (diffuse reflection); that
 measured set is the yardstick every color space gets graded against,
-and beat 5's "wide-gamut yardstick" line lands on the ground it lays. Coverage figures are TFTCentral's
+and the beat's own closing line ("So when this episode calls P three
+the wide-gamut yardstick, it stands on a measurement") lands on the
+ground it lays. Coverage figures are TFTCentral's
 calculations from Pointer's data, CIE 1931 xy: Pointer's gamut =
 47.9% of all xy chromaticities; coverage OF Pointer's gamut — sRGB /
 Rec.709 69.4%, DCI-P3 86.9%, Rec.2020 99.9% (the u'v' figures are a
@@ -46,6 +48,16 @@ lead-in take and renders are kept as beat1-leadin-rejected.bak /
 beat1-leadin.bak.mp4; the Pointer beat's production take is
 audio-umbrella/beat2.mp3 (the pre-lead-in take, formerly beat 1).
 
+BEAT-5 CUT (Dec 6, 2026, owner decision): beat 5, "The wide-gamut
+yardstick", is REMOVED — "Feels like repetition": with Pointer's
+gamut (beat 2) now grading P3 against sRGB / Rec. 2020 inside the
+episode, the closing beat recapped ground already covered. The
+episode is now 4 beats and ends on beat 4's closing line, "It is
+the same P three, and it is not the same picture." The cut beat's
+text (all 7 languages), take and clips are preserved in-folder:
+beat5-yardstick.bak.md, audio-umbrella/beat5-yardstick.bak.mp3,
+beat5-yardstick.bak.mp4, beat5-yardstick-portrait.bak.mp4.
+
 EXPANSION (Nov 26, 2026, owner request: "give more info about DCI-P3 vs
 Display P3"): beat 2 expanded and a new beat 3 added, so the comparison
 gets real substance. Added facts are the standard DCI-P3 / Display P3
@@ -69,5 +81,5 @@ and spec chips.
 ## Beat 4 — Same triangle, different white (clip: beat4.mp4)
 "Plot both spaces, and the two triangles land exactly on top of each other — same primaries, same outline. The real differences hide in the fine print. First, the white point. D C I P three aims at a special theater white, noticeably greener than daylight, while Display P three uses plain D sixty-five. Second, the transfer. The cinema version is a pure gamma of two point six, mastered for a dark room at forty-eight candelas per square meter, and films travel inside a D C P as twelve-bit X Y Z. Display P three runs at screen brightness, on the s R G B curve. Confuse the two — grade in one, show it as the other — and the whites shift, and the midtones change contrast. It is the same P three, and it is not the same picture."
 
-## Beat 5 — The wide-gamut yardstick (clip: beat5.mp4)
-"And you have already met P three in this series, as the wide-gamut yardstick. It sits between the two triangles you already know: a good step wider than s R G B, and still well inside Rec. twenty twenty. When anything brags about wide color, P three is the bar it gets measured against."
+## Beat 5 — The wide-gamut yardstick — CUT Dec 6, 2026 (see the
+BEAT-5 CUT note above; text preserved in beat5-yardstick.bak.md)
