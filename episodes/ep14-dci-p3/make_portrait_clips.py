@@ -121,6 +121,23 @@ def ease(u):
     return u * u * (3 - 2 * u)
 
 
+def name_chip(dr, x, y, w, name, sub, edge, a):
+    """Timed name plate for a spoken standard designation (Dec 5, 2026
+    standing rule; Ep10 design): dark rounded chip — designation in bold
+    white, small caption under it, outline in an episode colour — fading
+    and rising in with alpha a (0..1)."""
+    if a <= 0:
+        return
+
+    def _b(c1, c2):
+        return tuple(int(c1[i] + (c2[i] - c1[i]) * a) for i in range(3))
+    y = y + int((1 - ease(a)) * 10)
+    dr.rounded_rectangle([x, y, x + w, y + 84], 10, fill=_b(BG, (26, 26, 34)),
+                         outline=_b(BG, edge), width=3)
+    dr.text((x + 24, y + 11), name, font=F(FB, 30), fill=_b(BG, FG))
+    dr.text((x + 24, y + 51), sub, font=F(FR, 18), fill=_b(BG, MUT))
+
+
 def draw_tri(dr, tri, col, width=5, frac=1.0, dots=True):
     pts = [P(x, y) for x, y in tri]
     pts = pts + [pts[0]]
@@ -297,6 +314,18 @@ def b3(dr, t, T):
             fill=GRN)
     dr.text((zx(D65[0]) + 16, zy(D65[1]) - 10), "D65", font=F(FB, 18),
             fill=FG)
+    # X′Y′Z′ name chip (Dec 5, 2026 names audit): the narration says
+    # "twelve-bit X Y Z" at word-share 35.0 s into this segment, but the
+    # designation appeared nowhere in the visuals (only in captions).
+    # Chip it under the persistent beat header (which occupies the
+    # top ~150 px of the portrait final for the whole beat), above the
+    # locus, clear of the inset and the caption zone, held past the
+    # sentence.
+    _a = ease((t - 35.0) / 0.35)
+    if t > 39.5:
+        _a = min(_a, 1 - ease((t - 39.5) / 0.6))
+    name_chip(dr, 72, 185, 380, "X′Y′Z′", "12-bit · carried in the DCP",
+              (255, 80, 110), _a)
 
 
 ROWS = [

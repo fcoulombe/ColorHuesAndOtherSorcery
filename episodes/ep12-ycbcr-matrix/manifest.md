@@ -1,5 +1,85 @@
 # Episode 12 — What is Y′CbCr Matrix? — manifest
 
+## PUBLISHED — Dec 5, 2026
+Episode 12 is LIVE on YouTube: https://youtu.be/kPvasgKA9FY
+(published Dec 5, 2026 ~19:06 EST, Public). Playlist
+PLWO5bX6m1JgA verified at publish: exactly 12 videos,
+Ep1 → Ep12, Ep12 last. Ep11 (ALm9-5PiEWI) gained its
+"▶ Next episode: What is Y′CbCr Matrix?" description line,
+and its end screen now points to Ep12. Feed launch stays
+Wed Jan 6, 2027.
+Final package: FIVE beats (segments 47.10 / 69.13 / 35.34 /
+57.01 / 37.77; finals 263.33 s in both orientations, 4:23),
+chapters 0:00 Intro / 0:10 The conversion is a matrix /
+0:57 Conversion sRGB to Y'CbCr / 2:06 Range — full vs TV /
+2:42 Chroma subsampling / 3:39 Plane layout; 7 subtitle
+tracks published (EN + fr/es/it/pa/pt/zh; Portuguese a
+SINGLE unsplit track; no Hindi track — the owner's call,
+still open); no studio dubs recorded.
+Production history of the published cut: split part 2
+(Dec 4, 2026) with the weighted-sum fold and the uniform
+Y-grey fix; the Rec.2020 label fix (Dec 5, 2026, next
+section); a NEW intro beat (Dec 5, 2026) presenting the
+conversion and the matrix in general form before the
+details; and the symbolic K-form matrix + inverse cameo
+(Dec 5, 2026, from the owner's Wikipedia screenshots —
+the grid assembles in K coefficients under "KR + KG + KB
+= 1 · set by the primaries", flips to the BT.601 numbers,
+and the inverse matrix closes the beat). Staging history:
+the first staging (J3n_4xp8Ymg, the pre-intro 216.23 s
+cut) was deleted once the final staging verified; the
+published video is the second staging, kPvasgKA9FY. The
+upload copy is the owner's Mac rebuild (clean + build,
+Dec 5, 2026) of the final sources.
+Beat list with the intro beat (the Beats section below
+predates it): 1. The conversion is a matrix (47.10 s,
+NEW) · 2. Conversion sRGB to Y'CbCr (69.13 s) · 3. Range
+— full vs TV (35.34 s) · 4. Chroma subsampling (57.01 s)
+· 5. Plane layout (37.77 s).
+
+## REC.2020 LABEL FIX — Dec 5, 2026 (owner-approved)
+Under the owner's Dec 5, 2026 standing rule (standard names on
+screen when mentioned), a names audit of the Dec 4 finals found
+13 of 14 standard mentions covered; the one gap was beat 1's
+derivation page. The narration speaks "six oh one" (deriv
+≈31.3 s), "seven oh nine" (≈32.6 s), "twenty twenty"
+(≈34.3–35.1 s; final-cut 74.5–75.4 s), but the 2020 ghost
+triangle was keyed to stale sub-timing estimates: it only began
+fading at deriv 35.4 s — after the mention had ended — was
+capped at 0.6 × a dim grey (70,70,76), and its label sat on the
+dark page just above the locus fill, where dark ghost ink cannot
+read at any alpha. Fix in make_clips.py `_b3_deriv`: the ghost
+loop is parameterised per standard; 601 is untouched (t0 32.7,
+cap 0.6, ink (70,70,76)); for 2020 the fade starts at deriv
+33.9 s (rising as "twenty" begins, full by the second "twenty"),
+alpha cap 1.0 with darker ink (40,40,46), and the label offset
+moved (12,−6) → (−12,16) so "2020" sits beside the G vertex on
+the bright locus fill, mirroring the 601 label's placement. The
+stale docstring timings were corrected to the SRT-derived
+values. No chip was needed — the episode's own ghost-label
+design now lands on its mention.
+CAPTION FLAG — NOT A DEFECT (same audit): the caption "Rec. 709
+primaries" at final-cut 73.5–76 s was flagged as possibly one
+step ahead of the morph. Frame evidence shows the plotted
+points are Rec.709's own — G (0.30, 0.60), R (0.64, 0.33),
+B (0.15, 0.06), D65 — with the bright white 709 triangle drawn
+at deriv 32.3–33.3 s, as "seven oh nine" is spoken; what read
+as "the 601 triangle" is the deliberately ghosted 601
+comparison triangle behind it (shares its R and B vertices with
+709; G differs by 0.01 in x, ~5 px). Caption and triangle agree;
+no caption change was made.
+Beat-1 clips re-rendered at 30 fps (both orientations, 69.13 s
+each); VM clean rebuild verified: finals 216.23 s landscape and
+portrait, 7 subtitle streams each; frames at 74.0 / 74.6 /
+75.2 s (landscape) and 74.6 s (portrait) show the 2020 label
+legible mid-mention. Changed source + both clips synced to the
+Mac byte-verified; the owner's Mac rebuild (clean + build,
+Dec 5, 2026) produced the current finals, and the 74.6 s frame
+of the Mac landscape final confirms the "2020" label legible in
+dark ink on the green locus fill. YouTube package prepared
+Dec 5, 2026 (publishing checklist instance, both assets, 7
+Studio subtitle tracks); feed launch Wed Jan 6, 2027.
+
 ## FOLD + GREY FIX — Dec 4, 2026 (owner decisions, later pass)
 Beat 1 gained a NEW opening passage (~30 s): the weighted-sum "why"
 that used to be Episode 11's standalone beat — why the Y-row

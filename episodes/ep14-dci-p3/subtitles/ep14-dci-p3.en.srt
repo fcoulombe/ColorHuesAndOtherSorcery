@@ -1,151 +1,151 @@
 1
-00:00:00,000 --> 00:00:03,421
+00:00:00,000 --> 00:00:03,507
 DCI-P3 is a color gamut born in the cinema.
 
 2
-00:00:03,421 --> 00:00:07,222
+00:00:03,507 --> 00:00:07,404
 It was introduced in two thousand five by Digital Cinema
 
 3
-00:00:07,222 --> 00:00:09,883
+00:00:07,404 --> 00:00:10,131
 Initiatives, as part of the DCDM specification
 
 4
-00:00:09,883 --> 00:00:12,924
+00:00:10,131 --> 00:00:13,249
 that defines how movies are packaged for theatrical
 
 5
-00:00:12,924 --> 00:00:17,865
+00:00:13,249 --> 00:00:18,314
 distribution.
 
 6
-00:00:17,865 --> 00:00:21,667
+00:00:18,314 --> 00:00:22,211
 On the chromaticity diagram, its triangle reaches well past sRGB.
 
 7
-00:00:21,667 --> 00:00:25,734
+00:00:22,211 --> 00:00:26,327
 Display P3 takes those same primaries and repackages them
 
 8
-00:00:25,734 --> 00:00:28,446
+00:00:26,327 --> 00:00:29,072
 as an ordinary RGB display space.
 
 9
-00:00:28,446 --> 00:00:31,157
+00:00:29,072 --> 00:00:31,816
 The white point moves to D65,
 
 10
-00:00:31,157 --> 00:00:33,869
+00:00:31,816 --> 00:00:34,560
 the standard white of everyday screens,
 
 11
-00:00:33,869 --> 00:00:37,936
+00:00:34,560 --> 00:00:38,677
 and the transfer curve is the familiar sRGB curve.
 
 12
-00:00:37,936 --> 00:00:41,100
+00:00:38,677 --> 00:00:41,878
 Apple introduced it in two thousand fifteen,
 
 13
-00:00:41,100 --> 00:00:43,811
+00:00:41,878 --> 00:00:44,623
 on the iMac and the iPhone,
 
 14
-00:00:43,811 --> 00:00:47,879
+00:00:44,623 --> 00:00:48,739
 and it is written down as SMPTE EG 432-1.
 
 15
-00:00:47,879 --> 00:00:52,398
+00:00:48,739 --> 00:00:53,313
 When a phone or a monitor brags about P3 today,
 
 16
-00:00:52,398 --> 00:00:55,110
+00:00:53,313 --> 00:00:56,057
 this is the P3 it means.
 
 17
-00:00:55,110 --> 00:00:56,486
+00:00:56,057 --> 00:00:57,433
 Plot both spaces,
 
 18
-00:00:56,486 --> 00:01:01,990
+00:00:57,433 --> 00:01:02,939
 and the two triangles land exactly on top of each other —
 
 19
-00:01:01,990 --> 00:01:03,825
+00:01:02,939 --> 00:01:04,774
 same primaries, same outline.
 
 20
-00:01:03,825 --> 00:01:07,494
+00:01:04,774 --> 00:01:08,444
 The real differences hide in the fine print.
 
 21
-00:01:07,494 --> 00:01:09,329
+00:01:08,444 --> 00:01:10,279
 First, the white point.
 
 22
-00:01:09,329 --> 00:01:12,539
+00:01:10,279 --> 00:01:13,491
 DCI-P3 aims at a special theater white,
 
 23
-00:01:12,539 --> 00:01:17,126
+00:01:13,491 --> 00:01:18,079
 noticeably greener than daylight, while Display P3 uses plain D65.
 
 24
-00:01:17,126 --> 00:01:18,502
+00:01:18,079 --> 00:01:19,455
 Second, the transfer.
 
 25
-00:01:18,502 --> 00:01:22,630
+00:01:19,455 --> 00:01:23,584
 The cinema version is a pure gamma of 2.6,
 
 26
-00:01:22,630 --> 00:01:26,300
+00:01:23,584 --> 00:01:27,254
 mastered for a dark room at 48 cd/m²,
 
 27
-00:01:26,300 --> 00:01:30,428
+00:01:27,254 --> 00:01:31,383
 and films travel inside a DCP as 12-bit X′Y′Z′.
 
 28
-00:01:30,428 --> 00:01:35,015
+00:01:31,383 --> 00:01:35,971
 Display P3 runs at screen brightness, on the sRGB curve.
 
 29
-00:01:35,015 --> 00:01:40,977
+00:01:35,971 --> 00:01:41,936
 Confuse the two — grade in one, show it as the other —
 
 30
-00:01:40,977 --> 00:01:45,106
+00:01:41,936 --> 00:01:46,065
 and the whites shift, and the midtones change contrast.
 
 31
-00:01:45,106 --> 00:01:50,610
+00:01:46,065 --> 00:01:51,570
 It is the same P3, and it is not the same picture.
 
 32
-00:01:50,610 --> 00:01:54,669
+00:01:51,570 --> 00:01:55,629
 And you have already met P3 in this series,
 
 33
-00:01:54,669 --> 00:01:56,473
+00:01:55,629 --> 00:01:57,433
 as the wide-gamut yardstick.
 
 34
-00:01:56,473 --> 00:01:59,179
+00:01:57,433 --> 00:02:00,139
 Laser-phosphor projectors top out around it.
 
 35
-00:01:59,179 --> 00:02:01,434
+00:02:00,139 --> 00:02:02,394
 QLED screens reach it easily.
 
 36
-00:02:01,434 --> 00:02:06,395
+00:02:02,394 --> 00:02:07,356
 Dolby Vision mastering displays must cover at least 99 percent of
 
 37
-00:02:06,395 --> 00:02:07,748
+00:02:07,356 --> 00:02:08,709
 it.
 
 38
-00:02:07,748 --> 00:02:12,710
+00:02:08,709 --> 00:02:13,670
 When a device brags about wide color, P3 is the bar.

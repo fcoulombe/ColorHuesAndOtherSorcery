@@ -4,7 +4,9 @@
 (Split Dec 4, 2026: the combined Y'CbCr episode's beats 3-6,
 renumbered 1-4 — BEATS below maps the new indices onto the
 original b3-b6 drawing functions, whose internal ASR timings are
-in their own segment time and carry over unchanged.)
+in their own segment time and carry over unchanged. Intro beat
+added Dec 5, 2026: b_intro is the new beat 1 and the b3-b6 beats
+shifted to 2-5, takes, clips and timings intact.)
 
 Visual standard (owner, Nov 25, 2026): the diagram itself animates — planes
 slide apart, matrix cells fill and a sample pixel computes live, the range
@@ -170,6 +172,519 @@ PLAN_CB = [(_cbn[_SY, _PLANX[2 * i]] + _cbn[_SY, _PLANX[2 * i + 1]]) / 2
            for i in range(6)]
 PLAN_CR = [(_crn[_SY, _PLANX[2 * i]] + _crn[_SY, _PLANX[2 * i + 1]]) / 2
            for i in range(6)]
+
+
+# ------------------------------------------------------- intro beat (new 1)
+# Added Dec 5, 2026 (owner direction): the episode opened mid-
+# derivation — "Start with the top row" pointed at a matrix that was
+# never presented. This beat presents it: the split recalled, the
+# question posed, the multiplication layout assembling, the three
+# formulas in the general form (KR/KG/KB), the constants resolving
+# the grid into the BT.601 numbers — the same grid _b3_page then
+# takes apart — and one pixel flowing through. Sentence onsets are
+# word-share over the recorded take (43.32 s raw, 47.09 s fitted),
+# snapped to the take's measured pauses (silencedetect): S1 0.00 ·
+# S2 7.32 · S3 13.84 · S4 19.51 · S5 24.66 (the blue difference
+# lands ~30.3, the red ~33.1) · S6 35.89 · S7 40.93 · S8 44.94.
+B1I = dict(s2=7.32, s3=13.84, s4=19.51, s5=24.66, blue=30.3,
+           red=33.1, s6=35.89, s7=40.93, s8=44.94)
+
+# The three formulas, as (text, colour) parts drawn in sequence —
+# the channel letters carry their channel colours and the Y′ inside
+# the two difference formulas is full white: it is the subtraction
+# the narration names.
+B1I_FORMULAS = [
+    [("Y′ = ", FG), ("KR", RED), ("·R′ + ", FG), ("KG", GRN),
+     ("·G′ + ", FG), ("KB", BLU), ("·B′", FG)],
+    [("Cb = ½ · (", FG), ("B′", BLU), (" − ", FG), ("Y′", WHITE),
+     (") / (1 − ", FG), ("KB", BLU), (")", FG)],
+    [("Cr = ½ · (", FG), ("R′", RED), (" − ", FG), ("Y′", WHITE),
+     (") / (1 − ", FG), ("KR", RED), (")", FG)],
+]
+
+
+def _b1i_formula(dr, x, y, parts, fnt, alpha):
+    """Draw one formula from its coloured parts at full/partial
+    alpha (every part mixed from BG by the same envelope)."""
+    if alpha <= 0:
+        return
+    cx = x
+    for txt, col in parts:
+        dr.text((cx, y), txt, font=fnt, fill=_mix(col, BG, 1 - alpha))
+        cx += dr.textlength(txt, font=fnt)
+
+
+def _b1i_parts_c(dr, cx, y, parts, fnt, alpha):
+    """Draw a coloured part list horizontally centred at cx."""
+    if alpha <= 0:
+        return
+    w = sum(dr.textlength(p, font=fnt) for p, _ in parts)
+    _b1i_formula(dr, cx - w / 2, y, parts, fnt, alpha)
+
+
+def _b1i_frac(dr, cx, cy, num_parts, den_parts, fnt, alpha):
+    """A stacked fraction centred at (cx, cy): numerator over a
+    vinculum over denominator, each side a coloured part list —
+    the shape Wikipedia's YCbCr article prints the color matrix
+    in (e.g. −½·KR/(1−KB) drawn as −KR over 2(1−KB))."""
+    if alpha <= 0:
+        return
+
+    def w(parts):
+        return sum(dr.textlength(p, font=fnt) for p, _ in parts)
+    nw, dw = w(num_parts), w(den_parts)
+    lw = max(nw, dw) + 8
+    fs = fnt.size
+    _b1i_parts_c(dr, cx, cy - fs - 4, num_parts, fnt, alpha)
+    dr.line([cx - lw / 2, cy, cx + lw / 2, cy],
+            fill=_mix(FG, BG, 1 - alpha), width=2)
+    _b1i_parts_c(dr, cx, cy + 4, den_parts, fnt, alpha)
+
+
+# The grid in its symbolic K-form (owner, Dec 5, 2026 — Wikipedia's
+# "color matrix" shown as it is BUILT from the primaries' constants
+# before any standard's numbers go in): [Y′; Cb; Cr] rows, each cell
+# either a centred part list ("t") or a stacked fraction ("f").
+# Row 2: −KR/(2(1−KB)), −KG/(2(1−KB)), ½ — i.e. Wikipedia's
+# −½·KR/(1−KB), −½·KG/(1−KB), ½; row 3 mirrors it with (1−KR).
+B1I_SYM = [
+    [("t", [("KR", RED)]), ("t", [("KG", GRN)]), ("t", [("KB", BLU)])],
+    [("f", [("−", FG), ("KR", RED)],
+      [("2(1−", FG), ("KB", BLU), (")", FG)]),
+     ("f", [("−", FG), ("KG", GRN)],
+      [("2(1−", FG), ("KB", BLU), (")", FG)]),
+     ("t", [("½", FG)])],
+    [("t", [("½", FG)]),
+     ("f", [("−", FG), ("KG", GRN)],
+      [("2(1−", FG), ("KR", RED), (")", FG)]),
+     ("f", [("−", FG), ("KB", BLU)],
+      [("2(1−", FG), ("KR", RED), (")", FG)])],
+]
+
+# The inverse color matrix (Wikipedia, same section) for the S8
+# cameo — [R′; G′; B′] = M⁻¹ · [Y′; Cb; Cr]:
+# row 1: 1, 0, 2−2KR · row 2: 1, −KB(2−2KB)/KG, −KR(2−2KR)/KG
+# (Wikipedia's −(KB/KG)·(2−2KB) and −(KR/KG)·(2−2KR) restacked)
+# · row 3: 1, 2−2KB, 0.
+B1I_INV = [
+    [("t", [("1", FG)]), ("t", [("0", FG)]),
+     ("t", [("2−2", FG), ("KR", RED)])],
+    [("t", [("1", FG)]),
+     ("f", [("−", FG), ("KB", BLU), ("(2−2", FG), ("KB", BLU),
+            (")", FG)], [("KG", GRN)]),
+     ("f", [("−", FG), ("KR", RED), ("(2−2", FG), ("KR", RED),
+            (")", FG)], [("KG", GRN)])],
+    [("t", [("1", FG)]), ("t", [("2−2", FG), ("KB", BLU)]),
+     ("t", [("0", FG)])],
+]
+
+
+def _b1i_scene1(dr, im, t, W, H):
+    """The split recalled: the toucan photo, its three true planes
+    sliding out beside it (b1's language, compact), then the
+    question — '?' over each plane while the photo pulses."""
+    T = B1I
+    port = H > W
+    pw = int(W * (0.27 if not port else 0.60))
+    ph = int(pw * PHOTO.height / PHOTO.width)
+    if not port:
+        px, py = 64, 185
+        slots = [(470, 200), (745, 200), (1020, 200)]
+        tw_ = 250
+        line_y = int(H * 0.90)
+    else:
+        px, py = (W - pw) // 2, 195
+        tw_ = 216
+        slots = [(18, 520), (252, 520), (486, 520)]
+        line_y = 800
+    th = int(tw_ * PHOTO.height / PHOTO.width)
+    planes = [(PHOTO_Y, "Y′ — luma"), (PHOTO_CB, "Cb — blue difference"),
+              (PHOTO_CR, "Cr — red difference")]
+    # the photo, with a pulsing outline once the question is posed
+    pulse = 0.0
+    if t >= T["s2"]:
+        pulse = 0.5 + 0.5 * math.sin((t - T["s2"]) * 2 * math.pi / 1.6)
+    im.paste(PHOTO.resize((pw, ph)), (px, py))
+    dr.rectangle([px, py, px + pw, py + ph],
+                 outline=_mix((200, 200, 205), WHITE, pulse),
+                 width=3 + round(2 * pulse))
+    lab = "RGB — the photo"
+    fnt = F(FB, W * (0.024 if not port else 0.030))
+    tw = dr.textlength(lab, font=fnt)
+    cy = py + ph - fnt.size - 24
+    cx = px + pw - tw - 25
+    dr.rectangle([cx - 5, cy, cx + tw + 5, cy + fnt.size + 14],
+                 fill=(8, 8, 10))
+    dr.text((cx, cy + 5), lab, font=fnt, fill=FG)
+    # the planes slide out from behind the photo, staggered
+    for k, (img, slab) in enumerate(planes):
+        u = ease((t - 0.8 - 0.55 * k) / 1.6)
+        if u <= 0:
+            continue
+        sx, sy = slots[k]
+        x = int(px + (sx - px) * u)
+        y = int(py + (sy - py) * u)
+        dr.rectangle([x + 6, y + 8, x + tw_ + 6, y + th + 8],
+                     fill=(0, 0, 0))
+        im.paste(img.resize((tw_, th)), (x, y))
+        dr.rectangle([x, y, x + tw_, y + th],
+                     outline=(200, 200, 205), width=3)
+        if u > 0.55:
+            lf = F(FB, W * (0.0165 if not port else 0.024))
+            dr.text((x, y + th + 10), slab, font=lf, fill=FG)
+        qa = _hl(t, T["s2"] + 0.3 + 0.25 * k, fade=0.5)
+        if qa > 0:
+            qf = F(FB, W * (0.075 if not port else 0.11))
+            qs = "?"
+            qw = dr.textlength(qs, font=qf)
+            qx, qy = x + (tw_ - qw) / 2, y + (th - qf.size) / 2
+            dr.rectangle([qx - 7, qy - 2, qx + qw + 7,
+                          qy + qf.size + 8], fill=_mix((8, 8, 10), BG, 1 - qa))
+            dr.text((qx, qy), qs, font=qf, fill=_mix(FG, BG, 1 - qa))
+    dr.text((int(W * 0.05), line_y),
+            "One brightness channel + two colour channels",
+            font=F(FB, W * (0.023 if not port else 0.027)), fill=ACC_TXT)
+
+
+def _b1i_inverse(dr, t, W, H):
+    """S8 cameo: the inverse color matrix — the way back to RGB.
+    Landscape has dead space bottom-right (below the formulas,
+    right of the chips) and the panel sits there from S8+0.15.
+    Portrait has NO dead space at the close (the caption box tops
+    at ~y 858 in the joined frame and the chips/note block ends
+    ~y 790), so there the panel crossfades INTO the formulas'
+    region as they fade out (see the portrait formula envelopes
+    in _b1i_scene2) — the forward grid, chips and pixel flow
+    above/below it stay untouched."""
+    T = B1I
+    port = H > W
+    if not port:
+        a = _hl(t, T["s8"] + 0.15, fade=0.45)
+        if a <= 0:
+            return
+        px0, py0, pw_, ph_ = 852, 524, 420, 176
+        lab_fs, cell_w, cell_h, pitch_y = 15, 96, 36, 40
+        gy = py0 + 54
+        out_x, eq_x, gx, mul_x, in_x = 868, 894, 916, 1220, 1238
+        title_fs = W * 0.016
+        ent_fs, frac_fs = 17, 13
+    else:
+        a = _hl(t, T["s8"] + 0.55, fade=0.4)
+        if a <= 0:
+            return
+        px0, py0, pw_, ph_ = 24, 494, 672, 172
+        lab_fs, cell_w, cell_h, pitch_y = 16, 118, 36, 40
+        gy = py0 + 48
+        out_x, eq_x, gx, mul_x, in_x = 140, 166, 192, 566, 586
+        title_fs = W * 0.023
+        ent_fs, frac_fs = 17, 14
+    dr.rounded_rectangle([px0, py0, px0 + pw_, py0 + ph_], radius=10,
+                         fill=_mix((22, 22, 28), BG, 1 - a),
+                         outline=_mix(LINE, BG, 1 - a), width=2)
+    dr.text((px0 + 16, py0 + 11), "The way back — the inverse",
+            font=F(FB, title_fs), fill=_mix(FG, BG, 1 - a))
+    # output labels (the RGB column the inverse produces)
+    for r, (lab, col) in enumerate([("R′", RED), ("G′", GRN),
+                                    ("B′", BLU)]):
+        y = gy + r * pitch_y
+        dr.text((out_x, y + cell_h * 0.22), lab,
+                font=F(FB, lab_fs), fill=_mix(col, BG, 1 - a))
+    dr.text((eq_x, gy + pitch_y + cell_h * 0.18), "=",
+            font=F(FB, lab_fs + 2), fill=_mix(FG, BG, 1 - a))
+    # the inverse grid
+    for r in range(3):
+        for c in range(3):
+            x, y = gx + c * (cell_w + 5), gy + r * pitch_y
+            dr.rectangle([x, y, x + cell_w, y + cell_h],
+                         fill=_mix((30, 30, 38), BG, 1 - a),
+                         outline=_mix((110, 110, 118), BG, 1 - a),
+                         width=1)
+            kind = B1I_INV[r][c]
+            if kind[0] == "t":
+                _b1i_parts_c(dr, x + cell_w / 2, y + cell_h * 0.24,
+                             kind[1], F(FB, ent_fs), a)
+            else:
+                _b1i_frac(dr, x + cell_w / 2, y + cell_h / 2,
+                          kind[1], kind[2], F(FB, frac_fs), a)
+    dr.text((mul_x, gy + pitch_y + cell_h * 0.18), "×",
+            font=F(FB, lab_fs + 2), fill=_mix(FG, BG, 1 - a))
+    # input labels (the Y′CbCr column it consumes)
+    for r, (lab, col) in enumerate([("Y′", ACC), ("Cb", BLU),
+                                    ("Cr", RED)]):
+        y = gy + r * pitch_y
+        dr.text((in_x, y + cell_h * 0.24), lab,
+                font=F(FB, lab_fs - 2), fill=_mix(col, BG, 1 - a))
+
+
+def _b1i_scene2(dr, im, t, W, H):
+    """The multiplication layout, mirroring _b3_page's geometry:
+    input column × 3×3 grid = output column, formulas beside/below.
+    Assembles during S3; row 1 warms and the luma fill grows during
+    S4; the difference formulas and the Y′ feedback arrows land
+    during S5; during S6 the KR/KG/KB chips land and the grid
+    fills with its SYMBOLIC K-form (Wikipedia's construction —
+    the entries as fractions of the constants) under the line
+    'KR + KG + KB = 1 · set by the primaries'; at S7 the entries
+    flip to the BT.601 numbers as the 'BT.601 matrix' label lands;
+    at S8 the sample pixel flows through, the outputs take their
+    values, and the inverse matrix makes its cameo — the settled
+    frame the old beat 1 then points into."""
+    T = B1I
+    port = H > W
+    if not port:
+        cs, ix, mx, ox, my = 118, 118, 320, 724, 168
+        fx = 905
+        f_fs = W * 0.018
+        chip_y, chip_h, chip_w, chip_gap = 560, 46, 168, 12
+        note_y = 622
+    else:
+        cs, ix, mx, ox, my = 86, 66, 196, 506, 210
+        fx = 36
+        f_fs = W * 0.026
+        chip_y, chip_h, chip_w, chip_gap = 680, 42, 150, 14
+        note_y = 738
+    s3 = T["s3"]
+    # ---- input column (assembles first)
+    a_in = _hl(t, s3, fade=0.5)
+    if a_in > 0:
+        for r, (lab, v, col) in enumerate(
+                [("R′", INP[0], RED), ("G′", INP[1], GRN),
+                 ("B′", INP[2], BLU)]):
+            y = my + r * cs
+            pulse = 0.0
+            if T["s4"] <= t < T["s5"]:  # the three channels, in turn
+                k = min(2, int((t - T["s4"]) / ((T["s5"] - T["s4"]) / 3)))
+                if k == r:
+                    pulse = _hl(t, T["s4"] + k * (T["s5"] - T["s4"]) / 3,
+                                T["s4"] + (k + 1) * (T["s5"] - T["s4"]) / 3,
+                                fade=0.3, tail=0.3)
+            if t >= T["s8"]:
+                pulse = max(pulse, _hl(t, T["s8"] + 0.3 * r,
+                                       T["s8"] + 0.3 * r + 0.55,
+                                       fade=0.18, tail=0.25))
+            dr.rectangle([ix, y, ix + cs, y + cs],
+                         outline=_mix(col, BG, 1 - a_in),
+                         width=3 + round(2 * pulse))
+            fnt = F(FB, W * (0.022 if not port else 0.026))
+            s = f"{v:.2f}"
+            tw = dr.textlength(s, font=fnt)
+            dr.text((ix + (cs - tw) / 2, y + cs * 0.32), s, font=fnt,
+                    fill=_mix(FG, WHITE, pulse * a_in))
+            dr.text((ix - 10, y + cs * 0.30), lab,
+                    font=F(FB, W * (0.020 if not port else 0.024)),
+                    fill=_mix(col, BG, 1 - a_in), anchor="ra")
+        fnt = F(FB, W * 0.034)
+        dr.text((ix + cs + int(W * 0.015), my + cs), "×", font=fnt,
+                fill=_mix(FG, BG, 1 - a_in))
+    # ---- the grid: outlines assemble cell by cell (S3), rows warm
+    #      as their formula is spoken (S4/S5), the symbolic K-form
+    #      fills the cells during S6 and flips to the BT.601
+    #      numbers at S7, cell by cell
+    warm = [0.0, 0.0, 0.0]
+    if t >= T["s4"]:
+        warm[0] = _hl(t, T["s4"], T["s6"] + 1.2, fade=0.45, tail=0.0)
+    if t >= T["blue"]:
+        warm[1] = _hl(t, T["blue"], T["s6"] + 1.2, fade=0.45, tail=0.0)
+    if t >= T["red"]:
+        warm[2] = _hl(t, T["red"], T["s6"] + 1.2, fade=0.45, tail=0.0)
+    for r in range(3):
+        for c in range(3):
+            a = _hl(t, s3 + 1.1 + (r * 3 + c) * 0.18, fade=0.35)
+            if a <= 0:
+                continue
+            x, y = mx + c * cs, my + r * cs
+            dr.rectangle([x, y, x + cs, y + cs],
+                         fill=_mix(_mix((34, 34, 42), BG, 1 - a),
+                                   (74, 60, 28), warm[r] * a),
+                         outline=_mix(_mix((110, 110, 118), BG, 1 - a),
+                                      ACC, warm[r] * a), width=2)
+            # the symbolic K-form entry: in during S6 (after the
+            # chips start landing), out cell by cell as its number
+            # flips in at S7
+            sa = _hl(t, T["s6"] + 1.45 + (r * 3 + c) * 0.12,
+                     T["s7"] + (r * 3 + c) * 0.12, fade=0.3)
+            if sa > 0:
+                kind = B1I_SYM[r][c]
+                if kind[0] == "t":
+                    _b1i_parts_c(dr, x + cs / 2, y + cs * 0.32,
+                                 kind[1],
+                                 F(FB, W * (0.020 if not port
+                                            else 0.024)), sa)
+                else:
+                    _b1i_frac(dr, x + cs / 2, y + cs / 2,
+                              kind[1], kind[2],
+                              F(FB, W * (0.015 if not port
+                                         else 0.021)), sa)
+            na = _hl(t, T["s7"] + (r * 3 + c) * 0.12, fade=0.3)
+            if na > 0:
+                s = f"{MAT[r][c]:.3f}".replace("0.", ".")
+                fnt = F(FB, W * (0.020 if not port else 0.024))
+                tw = dr.textlength(s, font=fnt)
+                base = ACC_TXT if r == 0 else FG
+                dr.text((x + (cs - tw) / 2, y + cs * 0.32), s,
+                        font=fnt, fill=_mix(base, BG, 1 - na))
+    # ---- the construction line (S6): the constants sum to 1 and
+    #      come from the primaries — it holds the label slot until
+    #      'BT.601 matrix' takes it over at S7
+    a_sum = _hl(t, T["s6"] + 1.35, T["s7"], fade=0.4)
+    if a_sum > 0:
+        _b1i_formula(dr, mx, my - int(cs * 0.42),
+                     [("KR", RED), (" + ", MUT), ("KG", GRN),
+                      (" + ", MUT), ("KB", BLU), (" = 1", MUT),
+                      ("  ·  set by the primaries", MUT)],
+                     F(FR, W * (0.019 if not port else 0.023)),
+                     a_sum)
+    a_lab = _hl(t, T["s7"], fade=0.5)
+    if a_lab > 0:
+        dr.text((mx, my - int(cs * 0.42)), "BT.601 matrix",
+                font=F(FB, W * (0.020 if not port else 0.024)),
+                fill=_mix(MUT, BG, 1 - a_lab))
+    # ---- '=' and the output column
+    a_out = _hl(t, s3 + 3.0, fade=0.5)
+    if a_out > 0:
+        dr.text((ox - int(W * 0.035), my + cs), "=",
+                font=F(FB, W * 0.034), fill=_mix(FG, BG, 1 - a_out))
+        for r, (lab, col) in enumerate([("Y′", ACC), ("Cb", BLU),
+                                        ("Cr", RED)]):
+            y = my + r * cs
+            dr.rectangle([ox, y, ox + cs, y + cs],
+                         outline=_mix(col, BG, 1 - a_out), width=3)
+        # (the output labels are drawn at the very end of the
+        # scene, inside the cells' top-left corners — the space
+        # right of the cells belongs to the formulas and the
+        # feedback channel, and the labels must sit over the
+        # cells' fills)
+    # the luma fill grows inside the Y′ cell as S4 lands ("that
+    # gives luma"), at the value the sample pixel really gives
+    grow = ease((t - (T["s5"] - 1.4)) / 1.2)
+    if grow > 0:
+        y = my
+        dr.rectangle([ox + 4, y + 4, ox + 4 + (cs - 8) * OUTV[0] * grow,
+                      y + cs - 4], fill=(142, 142, 142))
+    # ---- formulas: F1 with S4; F2/F3 as their difference is named
+    fnt = F(FB, f_fs)
+    # portrait only: at S8 the formulas hand their region to the
+    # inverse cameo (see _b1i_inverse) and fade as it fades in
+    a_swap = _hl(t, T["s8"] + 0.55, fade=0.4) if port else 0.0
+    if not port:
+        fy = [my + r * cs + int(cs * 0.32) for r in range(3)]
+        _b1i_formula(dr, fx, fy[0], B1I_FORMULAS[0], fnt,
+                     _hl(t, T["s4"] + 0.3, fade=0.5))
+        _b1i_formula(dr, fx, fy[1], B1I_FORMULAS[1], fnt,
+                     _hl(t, T["blue"], fade=0.5))
+        _b1i_formula(dr, fx, fy[2], B1I_FORMULAS[2], fnt,
+                     _hl(t, T["red"], fade=0.5))
+        # feedback arrows: out of the Y′ cell, down the channel
+        # between the outputs and the formulas, then UNDER each
+        # difference formula with a tick up to its Y′ term — the
+        # subtraction made visible
+        aa = _hl(t, T["s5"] + 0.55, fade=0.6)
+        if aa > 0:
+            acol = _mix(FG, BG, 1 - aa)
+            ax = ox + cs + 30
+            y1 = my + cs // 2
+            dr.line([ox + cs + 2, y1, ax, y1], fill=acol, width=3)
+            branches = []
+            for r in (1, 2):
+                fy_r = my + r * cs + int(cs * 0.32)
+                by = fy_r + fnt.size + 12
+                branches.append(by)
+                pre = "".join(p[0] for p in B1I_FORMULAS[r][:3])
+                tick = fx + dr.textlength(pre, font=fnt) \
+                    + dr.textlength("Y′", font=fnt) / 2
+                dr.line([ax, by, tick, by], fill=acol, width=3)
+                dr.line([tick, by, tick, fy_r + fnt.size + 3],
+                        fill=acol, width=3)
+                dr.polygon([(tick, fy_r + fnt.size + 3),
+                            (tick - 5, fy_r + fnt.size + 11),
+                            (tick + 5, fy_r + fnt.size + 11)],
+                           fill=acol)
+            dr.line([ax, y1, ax, branches[-1]], fill=acol, width=3)
+    else:
+        fy = [my + 3 * cs + 52, my + 3 * cs + 100, my + 3 * cs + 148]
+        _b1i_formula(dr, fx, fy[0], B1I_FORMULAS[0], fnt,
+                     _hl(t, T["s4"] + 0.3, fade=0.5) * (1 - a_swap))
+        _b1i_formula(dr, fx, fy[1], B1I_FORMULAS[1], fnt,
+                     _hl(t, T["blue"], fade=0.5) * (1 - a_swap))
+        _b1i_formula(dr, fx, fy[2], B1I_FORMULAS[2], fnt,
+                     _hl(t, T["red"], fade=0.5) * (1 - a_swap))
+        # no room for the arrow channel: the Y′ cell pulses as each
+        # difference formula lands — the link is temporal
+        for onset in (T["blue"], T["red"]):
+            p = _hl(t, onset, onset + 0.9, fade=0.25)
+            if p > 0:
+                dr.rectangle([ox - 3, my - 3, ox + cs + 3, my + cs + 3],
+                             outline=_mix(WHITE, BG, 1 - p), width=2)
+    # ---- the constants chips (S6): KR and KB land first — the two
+    #      constants named — then KG with its derivation noted
+    chips = [("KR = 0.299", RED, T["s6"] + 0.2),
+             ("KB = 0.114", BLU, T["s6"] + 0.7),
+             ("KG = 0.587", GRN, T["s6"] + 1.2)]
+    for i, (txt, col, onset) in enumerate(chips):
+        a = _hl(t, onset, fade=0.35)
+        if a <= 0:
+            continue
+        x0 = mx + i * (chip_w + chip_gap)
+        dr.rounded_rectangle([x0, chip_y, x0 + chip_w,
+                              chip_y + chip_h], radius=8,
+                             outline=_mix(col, BG, 1 - a), width=2)
+        dr.text((x0 + chip_w / 2, chip_y + chip_h / 2), txt,
+                font=F(FB, W * (0.0165 if not port else 0.021)),
+                fill=_mix(FG, BG, 1 - a), anchor="mm")
+    a_note = _hl(t, T["s6"] + 1.2, fade=0.4)
+    if a_note > 0:
+        dr.text((mx, note_y), "KG = 1 − KR − KB",
+                font=F(FR, W * (0.019 if not port else 0.023)),
+                fill=_mix(MUT, BG, 1 - a_note))
+    # ---- S8: the pixel flows through — the output cells take the
+    #      values _b3_page will show for this same pixel
+    if t >= T["s8"]:
+        fills = [(142, 142, 142), _cb_vis(0.5 + OUTV[1]),
+                 _cr_vis(0.5 + OUTV[2])]
+        for r in range(3):
+            a = _hl(t, T["s8"] + 0.95 + 0.35 * r, fade=0.3)
+            if a <= 0:
+                continue
+            y = my + r * cs
+            if r > 0:
+                dr.rectangle([ox + 4, y + 4, ox + cs - 4, y + cs - 4],
+                             fill=_mix(fills[r], BG, 1 - a))
+            v = OUTV[r]
+            s = f"{v:.2f}" if r == 0 else f"{v:+.2f}"
+            fnt = F(FB, W * (0.020 if not port else 0.024))
+            tw = dr.textlength(s, font=fnt)
+            tx, ty = ox + (cs - tw) / 2, y + cs * 0.32
+            dr.rectangle([tx - 5, ty - 2, tx + tw + 5,
+                          ty + fnt.size + 6], fill=(8, 8, 10))
+            dr.text((tx, ty), s, font=fnt, fill=_mix(FG, BG, 1 - a))
+    # ---- output labels, inside the cells' top-left corners, over
+    #      every fill (see the note at the output column above)
+    if a_out > 0:
+        for r, (lab, col) in enumerate([("Y′", ACC), ("Cb", BLU),
+                                        ("Cr", RED)]):
+            dr.text((ox + 9, my + r * cs + 7), lab,
+                    font=F(FB, W * (0.017 if not port else 0.022)),
+                    fill=_mix(col, BG, 1 - a_out))
+    # ---- S8 cameo: the inverse matrix — the way back to RGB
+    _b1i_inverse(dr, t, W, H)
+
+
+def b_intro(dr, im, t, W, H):
+    """New beat 1 (Dec 5, 2026): present the matrix before the
+    episode takes it apart — scene 1 recalls Ep11's split, scene 2
+    builds the conversion itself. The page change crossfades
+    through the background like b3's."""
+    s3 = B1I["s3"]
+    if t < s3 - 0.25:
+        _b1i_scene1(dr, im, t, W, H)
+        return
+    if t < s3 + 0.25:
+        _b1i_scene1(dr, im, t, W, H)
+        k = (t - (s3 - 0.25)) / 0.5
+        im.paste(Image.blend(im, Image.new("RGB", (W, H), BG), k),
+                 (0, 0))
+        return
+    _b1i_scene2(dr, im, t, W, H)
 
 
 # ---------------------------------------------------------------- beat 1
@@ -688,9 +1203,10 @@ def _b3_page(dr, im, t, W, H):
 def _b3_deriv(dr, im, t, W, H):
     """Beat 3, phase 4: where the coefficients come from. Sub-timings
     after the last ASR onset (28.67 s, 'the coefficients come from
-    the primaries') are word-share estimates at ~0.40 s/word: 'six oh
-    one' ~32.7, 'seven oh nine' ~33.9, 'twenty twenty' ~35.5, the
-    wrong-decode sentence ~36.3-39.9."""
+    the primaries') are word-share over the beat's SRT cues (the
+    list sentence runs 31.3-35.1 in this local time): 'six oh one'
+    ~31.3, 'seven oh nine' ~32.6, 'twenty twenty' ~34.3, the
+    wrong-decode sentence ~35.1-38.9."""
     port = H > W
     # ---- chromaticity diagram (left in landscape, top in portrait)
     if port:
@@ -718,13 +1234,22 @@ def _b3_deriv(dr, im, t, W, H):
                 anchor="la")
     fs_lab = F(FB, int(W * (0.021 if port else 0.016)))
     ink = (22, 22, 26)      # diagram labels sit on the bright fill
-    # ---- ghost triangles: 601 named ~32.7, 2020 named ~35.5
-    for ghost, t0, lab, loff in ((GHOST601, 32.7, "601", (-12, -8)),
-                                 (GHOST2020, 35.4, "2020", (12, -6))):
-        a = _hl(t, t0, fade=0.6) * 0.6
+    # ---- ghost triangles: 601 named ~31.3, 2020 named ~34.3.
+    # 601 keeps its dim ghost ink. 2020 was mistimed to 35.4 — after
+    # its mention ended — at the same dim cap, so it never read at
+    # the spoken "twenty twenty" (owner names rule, Dec 5, 2026):
+    # it now fades in just before the mention and reaches full
+    # ghost ink (a darker ink), and its label moves beside the G
+    # vertex onto the locus fill — the old spot, right of the
+    # vertex, sits on the dark page just above the fill, where
+    # dark ghost ink cannot read.
+    for ghost, t0, lab, loff, cap, ink in (
+            (GHOST601, 32.7, "601", (-12, -8), 0.6, (70, 70, 76)),
+            (GHOST2020, 33.9, "2020", (-12, 16), 1.0, (40, 40, 46))):
+        a = _hl(t, t0, fade=0.6) * cap
         if a <= 0:
             continue
-        gc = _mix((70, 70, 76), BG, 1 - a)
+        gc = _mix(ink, BG, 1 - a)
         gp = [_xy(x, y) for x, y in ghost]
         dr.line(gp + [gp[0]], fill=gc, width=2)
         gx, gy = _xy(*ghost[1])
@@ -1466,7 +1991,7 @@ def b6(dr, im, t, W, H):
             font=F(FR, W * 0.020), fill=MUT)
 
 
-BEATS = [b3, b4, b5, b6]
+BEATS = [b_intro, b3, b4, b5, b6]
 ATEMPO = 0.92  # must match build_umbrella.py
 
 
@@ -1475,20 +2000,21 @@ ATEMPO = 0.92  # must match build_umbrella.py
 # clip must cover the PADDED segment length, or loop_fc takes its
 # xfade loop path and the page crossfades back to its first frame
 # during the tail — for beat 2 that is the empty start page.
-TAIL_PAD = {2: 0.466, 3: 0.361}
+# (Keys shifted +1 with the Dec 5, 2026 intro-beat insertion: the
+# pads sit after the range and subsampling beats, now 3 and 4.)
+TAIL_PAD = {3: 0.466, 4: 0.361}
 
 
 def beat_frames(idx):
-    """Frame count for one beat's clip. Beat 1 keeps its 10 s staged
-    loop (its motion is the demonstration) and beat 6 renders the
-    same 10 s of identical frames (static final layout since Nov 28,
-    2026); the build loops both. Beats 2–5 follow their whole
-    narration since the Nov 28, 2026 ring retirement, so they render
-    at full padded segment length (narration duration / ATEMPO +
-    TAIL_PAD); the build's loop_fc then passes them through unlooped
-    and trims to the exact segment. Past the narration's end each
-    page simply holds its settled final state."""
-    if idx == 4:
+    """Frame count for one beat's clip. Beat 5 (plane layout)
+    renders 10 s of identical frames (static final layout since
+    Nov 28, 2026); the build loops it. The other beats follow their
+    whole narration, so they render at full padded segment length
+    (narration duration / ATEMPO + TAIL_PAD); the build's loop_fc
+    then passes them through unlooped and trims to the exact
+    segment. Past the narration's end each page simply holds its
+    settled final state."""
+    if idx == 5:
         return N
     p = os.path.join(HERE, "audio-umbrella", f"beat{idx}.mp3")
     out = subprocess.run(["ffprobe", "-v", "error", "-show_entries",
@@ -1518,8 +2044,8 @@ def render(idx, W, H, outdir):
 
 
 if __name__ == "__main__":
-    for i in range(1, 5):
+    for i in range(1, 6):
         render(i, 1280, 720, CLIPS)
-    for i in range(1, 5):
+    for i in range(1, 6):
         render(i, 720, 1280, os.path.join(CLIPS, "portrait"))
     print("all animated clips done")

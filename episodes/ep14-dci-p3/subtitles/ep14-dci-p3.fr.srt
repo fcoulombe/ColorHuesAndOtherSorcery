@@ -1,131 +1,131 @@
 1
-00:00:00,000 --> 00:00:03,900
+00:00:00,000 --> 00:00:03,998
 DCI-P3 est un gamut de couleurs né au cinéma.
 
 2
-00:00:03,900 --> 00:00:08,233
+00:00:03,998 --> 00:00:08,440
 Il a été introduit en 2005 par Digital Cinema Initiatives,
 
 3
-00:00:08,233 --> 00:00:11,267
+00:00:08,440 --> 00:00:11,550
 dans le cadre de la spécification DCDM
 
 4
-00:00:11,267 --> 00:00:16,467
+00:00:11,550 --> 00:00:16,880
 qui définit comment les films sont conditionnés pour la distribution en salles.
 
 5
-00:00:16,467 --> 00:00:21,667
+00:00:16,880 --> 00:00:22,211
 Sur le diagramme de chromaticité, son triangle s'étend bien au-delà de sRGB.
 
 6
-00:00:21,667 --> 00:00:24,378
+00:00:22,211 --> 00:00:24,955
 Display P3 reprend ces mêmes primaires
 
 7
-00:00:24,378 --> 00:00:28,446
+00:00:24,955 --> 00:00:29,072
 et les reconditionne en un espace d'affichage RGB ordinaire.
 
 8
-00:00:28,446 --> 00:00:34,321
+00:00:29,072 --> 00:00:35,018
 Le point blanc passe à D65, le blanc standard des écrans du quotidien,
 
 9
-00:00:34,321 --> 00:00:38,840
+00:00:35,018 --> 00:00:39,591
 et la courbe de transfert est la familière courbe sRGB.
 
 10
-00:00:38,840 --> 00:00:42,907
+00:00:39,591 --> 00:00:43,708
 Apple l'a introduit en 2015, sur l'iMac et l'iPhone,
 
 11
-00:00:42,907 --> 00:00:47,427
+00:00:43,708 --> 00:00:48,282
 et il est décrit dans le document SMPTE EG 432-1.
 
 12
-00:00:47,427 --> 00:00:52,398
+00:00:48,282 --> 00:00:53,313
 Quand un téléphone ou un moniteur se vante de P3 aujourd'hui,
 
 13
-00:00:52,398 --> 00:00:55,110
+00:00:53,313 --> 00:00:56,057
 c'est de ce P3-là qu'il s'agit.
 
 14
-00:00:55,110 --> 00:01:00,194
+00:00:56,057 --> 00:01:01,142
 Tracez les deux espaces, et les deux triangles se superposent exactement —
 
 15
-00:01:00,194 --> 00:01:01,888
+00:01:01,142 --> 00:01:02,837
 mêmes primaires, même contour.
 
 16
-00:01:01,888 --> 00:01:05,278
+00:01:02,837 --> 00:01:06,227
 Les vraies différences se cachent dans les détails.
 
 17
-00:01:05,278 --> 00:01:06,972
+00:01:06,227 --> 00:01:07,922
 D'abord, le point blanc.
 
 18
-00:01:06,972 --> 00:01:13,327
+00:01:07,922 --> 00:01:14,279
 DCI-P3 vise un blanc de salle spécial, nettement plus vert que la lumière du jour,
 
 19
-00:01:13,327 --> 00:01:16,717
+00:01:14,279 --> 00:01:17,669
 tandis que Display P3 utilise le simple D65.
 
 20
-00:01:16,717 --> 00:01:17,988
+00:01:17,669 --> 00:01:18,940
 Ensuite, le transfert.
 
 21
-00:01:17,988 --> 00:01:21,801
+00:01:18,940 --> 00:01:22,754
 La version cinéma est un gamma pur de 2,6,
 
 22
-00:01:21,801 --> 00:01:26,461
+00:01:22,754 --> 00:01:27,415
 masterisée pour une salle obscure à 48 candelas par mètre carré,
 
 23
-00:01:26,461 --> 00:01:31,121
+00:01:27,415 --> 00:01:32,077
 et les films voyagent dans un DCP en X′Y′Z′ 12 bits.
 
 24
-00:01:31,121 --> 00:01:36,629
+00:01:32,077 --> 00:01:37,586
 Display P3 fonctionne à la luminosité normale d'un écran, avec la courbe sRGB.
 
 25
-00:01:36,629 --> 00:01:41,289
+00:01:37,586 --> 00:01:42,247
 Confondez les deux — étalonnez dans l'un, affichez-le comme l'autre —
 
 26
-00:01:41,289 --> 00:01:45,949
+00:01:42,247 --> 00:01:46,909
 et les blancs dérivent, et les tons moyens changent de contraste.
 
 27
-00:01:45,949 --> 00:01:50,610
+00:01:46,909 --> 00:01:51,570
 C'est le même P3, et ce n'est pas la même image.
 
 28
-00:01:50,610 --> 00:01:55,682
+00:01:51,570 --> 00:01:56,642
 Et vous avez déjà rencontré P3 dans cette série, comme étalon du large gamut.
 
 29
-00:01:55,682 --> 00:01:58,218
+00:01:56,642 --> 00:01:59,178
 Les projecteurs laser-phosphore plafonnent autour de lui.
 
 30
-00:01:58,218 --> 00:02:00,029
+00:01:59,178 --> 00:02:00,990
 Les écrans QLED l'atteignent facilement.
 
 31
-00:02:00,029 --> 00:02:05,101
+00:02:00,990 --> 00:02:06,062
 Les écrans de mastering Dolby Vision doivent couvrir au moins 99 pour cent de
 
 32
-00:02:05,101 --> 00:02:08,362
+00:02:06,062 --> 00:02:09,322
 celui-ci.
 
 33
-00:02:08,362 --> 00:02:12,710
+00:02:09,322 --> 00:02:13,670
 Quand un appareil se vante de couleurs larges, P3 est la barre.

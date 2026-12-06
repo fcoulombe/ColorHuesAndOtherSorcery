@@ -1,207 +1,263 @@
 1
-00:00:00,000 --> 00:00:05,444
-Start with the top row, because it is the one your eye wrote.
+00:00:00,000 --> 00:00:04,037
+Last time, we split the picture: one brightness channel,
 
 2
-00:00:05,444 --> 00:00:09,632
-The weights are zero point two nine nine for red,
+00:00:04,037 --> 00:00:07,626
+and two colour channels carrying only the differences.
 
 3
-00:00:09,632 --> 00:00:12,564
-zero point five eight seven for green,
+00:00:07,626 --> 00:00:12,560
+But how do you actually compute Y′CbCr from an RGB pixel?
 
 4
-00:00:12,564 --> 00:00:15,495
-zero point one one four for blue.
+00:00:12,560 --> 00:00:16,597
+You multiply the pixel by a matrix: three formulas,
 
 5
-00:00:15,495 --> 00:00:19,264
-They are not arbitrary: they follow the eye's sensitivity.
+00:00:16,597 --> 00:00:18,391
+one for each output.
 
 6
-00:00:19,264 --> 00:00:23,452
-Green dominates because human vision is most sensitive to green.
+00:00:18,391 --> 00:00:22,429
+The top one adds the three channels in proportion,
 
 7
-00:00:23,452 --> 00:00:27,221
-Blue barely registers, so it gets the smallest share.
+00:00:22,429 --> 00:00:24,223
+and that gives luma.
 
 8
-00:00:27,221 --> 00:00:30,990
-Add the weighted channels together, and you get luma.
+00:00:24,223 --> 00:00:28,260
+The other two take one channel, subtract the luma,
 
 9
-00:00:30,990 --> 00:00:33,922
-So the conversion is just a matrix.
+00:00:28,260 --> 00:00:32,746
+and scale what is left: blue minus brightness gives Cb,
 
 10
-00:00:33,922 --> 00:00:39,785
-Multiply the RGB pixel by a three by three matrix, and out come Y,
+00:00:32,746 --> 00:00:34,989
+red minus brightness gives Cr.
 
 11
-00:00:39,785 --> 00:00:41,041
-Cb, and Cr.
+00:00:34,989 --> 00:00:38,577
+Two constants from the standard's primaries set every
 
 12
-00:00:41,041 --> 00:00:43,973
-The first row is those luma weights:
+00:00:38,577 --> 00:00:40,371
+number in the grid.
 
 13
-00:00:43,973 --> 00:00:48,161
-zero point two nine nine, zero point five eight seven,
+00:00:40,371 --> 00:00:43,960
+For six oh one, it looks like this.
 
 14
-00:00:48,161 --> 00:00:50,255
-zero point one one four.
+00:00:43,960 --> 00:00:47,100
+Nine numbers: that is the whole conversion.
 
 15
-00:00:50,255 --> 00:00:54,861
-The other rows mix the channels into the two difference signals.
+00:00:47,100 --> 00:00:52,544
+Start with the top row, because it is the one your eye wrote.
 
 16
-00:00:54,861 --> 00:00:57,374
-Going back uses the inverse matrix.
+00:00:52,544 --> 00:00:56,732
+The weights are zero point two nine nine for red,
 
 17
-00:00:57,374 --> 00:01:01,562
-But the coefficients come from the primaries of the standard,
+00:00:56,732 --> 00:00:59,664
+zero point five eight seven for green,
 
 18
-00:01:01,562 --> 00:01:05,331
-six oh one, seven oh nine, or twenty twenty.
+00:00:59,664 --> 00:01:02,595
+zero point one one four for blue.
 
 19
-00:01:05,331 --> 00:01:09,100
-Decode with the wrong one, and every color shifts.
+00:01:02,595 --> 00:01:06,364
+They are not arbitrary: they follow the eye's sensitivity.
 
 20
-00:01:09,100 --> 00:01:10,030
-Next, range.
+00:01:06,364 --> 00:01:10,552
+Green dominates because human vision is most sensitive to green.
 
 21
-00:01:10,030 --> 00:01:13,285
-In limited range, also called TV range,
+00:01:10,552 --> 00:01:14,321
+Blue barely registers, so it gets the smallest share.
 
 22
-00:01:13,285 --> 00:01:17,936
-eight-bit luma uses only code values sixteen to two hundred
+00:01:14,321 --> 00:01:18,090
+Add the weighted channels together, and you get luma.
 
 23
-00:01:17,936 --> 00:01:22,121
-thirty-five, and chroma uses sixteen to two hundred forty.
+00:01:18,090 --> 00:01:21,022
+So the conversion is just a matrix.
 
 24
-00:01:22,121 --> 00:01:26,307
-The values below and above are headroom and footroom,
+00:01:21,022 --> 00:01:26,885
+Multiply the RGB pixel by a three by three matrix, and out come Y,
 
 25
-00:01:26,307 --> 00:01:30,027
-a broadcast-era convention that left room for overshoot.
+00:01:26,885 --> 00:01:28,141
+Cb, and Cr.
 
 26
-00:01:30,027 --> 00:01:34,678
-Full range uses everything, from zero to two hundred fifty-five.
+00:01:28,141 --> 00:01:31,073
+The first row is those luma weights:
 
 27
-00:01:34,678 --> 00:01:39,328
-If a player reads limited as full, or the reverse,
+00:01:31,073 --> 00:01:35,261
+zero point two nine nine, zero point five eight seven,
 
 28
-00:01:39,328 --> 00:01:44,444
-the image looks washed out, or its shadows crush to black.
+00:01:35,261 --> 00:01:37,355
+zero point one one four.
 
 29
-00:01:44,444 --> 00:01:48,453
-Here is where the real saving happens: chroma subsampling.
+00:01:37,355 --> 00:01:41,961
+The other rows mix the channels into the two difference signals.
 
 30
-00:01:48,453 --> 00:01:52,907
-Your eyes resolve brightness detail far better than color detail,
+00:01:41,961 --> 00:01:44,474
+Going back uses the inverse matrix.
 
 31
-00:01:52,907 --> 00:01:57,806
-so color can be sampled at a lower resolution than luma.
+00:01:44,474 --> 00:01:48,662
+But the coefficients come from the primaries of the standard,
 
 32
-00:01:57,806 --> 00:02:02,261
-The notation counts samples in a four by two block.
+00:01:48,662 --> 00:01:52,431
+six oh one, seven oh nine, or twenty twenty.
 
 33
-00:02:02,261 --> 00:02:05,378
-4:4:4 keeps full color at every pixel.
+00:01:52,431 --> 00:01:56,200
+Decode with the wrong one, and every color shifts.
 
 34
-00:02:05,378 --> 00:02:08,496
-4:2:2 keeps half the horizontal color resolution.
+00:01:56,200 --> 00:01:57,130
+Next, range.
 
 35
-00:02:08,496 --> 00:02:12,505
-4:2:0 keeps only a quarter of the color samples.
+00:01:57,130 --> 00:02:00,385
+In limited range, also called TV range,
 
 36
-00:02:12,505 --> 00:02:17,405
-But the ratio does not say where the kept sample sits.
+00:02:00,385 --> 00:02:05,036
+eight-bit luma uses only code values sixteen to two hundred
 
 37
-00:02:17,405 --> 00:02:23,195
-In video, it sits on the left edge of its block, halfway down.
+00:02:05,036 --> 00:02:09,221
+thirty-five, and chroma uses sixteen to two hundred forty.
 
 38
-00:02:23,195 --> 00:02:26,758
-In a JPEG still, it sits dead center.
+00:02:09,221 --> 00:02:13,407
+The values below and above are headroom and footroom,
 
 39
-00:02:26,758 --> 00:02:28,540
-Half a sample apart.
+00:02:13,407 --> 00:02:17,127
+a broadcast-era convention that left room for overshoot.
 
 40
-00:02:28,540 --> 00:02:31,658
-Rebuild the picture with the wrong position,
+00:02:17,127 --> 00:02:21,778
+Full range uses everything, from zero to two hundred fifty-five.
 
 41
-00:02:31,658 --> 00:02:36,112
-and the color shifts off the edges it belongs to.
+00:02:21,778 --> 00:02:26,428
+If a player reads limited as full, or the reverse,
 
 42
-00:02:36,112 --> 00:02:37,894
-That is color fringing.
+00:02:26,428 --> 00:02:31,544
+the image looks washed out, or its shadows crush to black.
 
 43
-00:02:37,894 --> 00:02:41,457
-The edges stay sharp, because luma never drops.
+00:02:31,544 --> 00:02:35,553
+Here is where the real saving happens: chroma subsampling.
 
 44
-00:02:41,457 --> 00:02:44,234
-Finally, how it is stored.
+00:02:35,553 --> 00:02:40,007
+Your eyes resolve brightness detail far better than color detail,
 
 45
-00:02:44,234 --> 00:02:45,901
-In packed formats,
+00:02:40,007 --> 00:02:44,906
+so color can be sampled at a lower resolution than luma.
 
 46
-00:02:45,901 --> 00:02:52,012
-all the components sit together in one array, pixel after pixel.
+00:02:44,906 --> 00:02:49,361
+The notation counts samples in a four by two block.
 
 47
-00:02:52,012 --> 00:02:57,011
-In planar formats, each component gets its own array:
+00:02:49,361 --> 00:02:52,478
+4:4:4 keeps full color at every pixel.
 
 48
-00:02:57,011 --> 00:03:01,455
-all the luma first, then all the chroma.
+00:02:52,478 --> 00:02:55,596
+4:2:2 keeps half the horizontal color resolution.
 
 49
-00:03:01,455 --> 00:03:07,010
-YUV420 planar is the most common video layout of all.
+00:02:55,596 --> 00:02:59,605
+4:2:0 keeps only a quarter of the color samples.
 
 50
-00:03:07,010 --> 00:03:11,454
-Strictly, YUV means the old analog PAL encoding.
+00:02:59,605 --> 00:03:04,505
+But the ratio does not say where the kept sample sits.
 
 51
-00:03:11,454 --> 00:03:14,787
-Digital Y′CbCr gets called YUV anyway,
+00:03:04,505 --> 00:03:10,295
+In video, it sits on the left edge of its block, halfway down.
 
 52
-00:03:14,787 --> 00:03:19,231
+00:03:10,295 --> 00:03:13,858
+In a JPEG still, it sits dead center.
+
+53
+00:03:13,858 --> 00:03:15,640
+Half a sample apart.
+
+54
+00:03:15,640 --> 00:03:18,758
+Rebuild the picture with the wrong position,
+
+55
+00:03:18,758 --> 00:03:23,212
+and the color shifts off the edges it belongs to.
+
+56
+00:03:23,212 --> 00:03:24,994
+That is color fringing.
+
+57
+00:03:24,994 --> 00:03:28,557
+The edges stay sharp, because luma never drops.
+
+58
+00:03:28,557 --> 00:03:31,334
+Finally, how it is stored.
+
+59
+00:03:31,334 --> 00:03:33,001
+In packed formats,
+
+60
+00:03:33,001 --> 00:03:39,112
+all the components sit together in one array, pixel after pixel.
+
+61
+00:03:39,112 --> 00:03:44,111
+In planar formats, each component gets its own array:
+
+62
+00:03:44,111 --> 00:03:48,555
+all the luma first, then all the chroma.
+
+63
+00:03:48,555 --> 00:03:54,110
+YUV420 planar is the most common video layout of all.
+
+64
+00:03:54,110 --> 00:03:58,554
+Strictly, YUV means the old analog PAL encoding.
+
+65
+00:03:58,554 --> 00:04:01,887
+Digital Y′CbCr gets called YUV anyway,
+
+66
+00:04:01,887 --> 00:04:06,331
 and FourCC codes exist to kill that ambiguity.

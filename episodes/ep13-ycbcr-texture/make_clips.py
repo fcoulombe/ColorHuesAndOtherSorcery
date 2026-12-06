@@ -75,6 +75,37 @@ def anchors(idx):
         _ANCH[idx] = [s["start"] for s in tj["beats"][idx - 1]["sentences"]]
     return _ANCH[idx]
 
+# ASR word onsets for the Dec 5, 2026 standard-name audit (timings.json
+# word_starts; cross-checked against the English SRT cues):
+#  - beat 1 sentence 8, word 11: "s" of "s R G B" ("the way it does for
+#    sRGB") at 54.67 s — beat 1 showed no sRGB text anywhere (gap, fixed
+#    by the name chip in beat1()).
+#  - beat 2 sentence 5, words 8 / 11 / 15: "six" 29.85, "seven" 32.87,
+#    "twenty" 34.59 — the model highlight + preview state machine were
+#    keyed to stale 31.5 / 36.5 literals, so 2020's emphasis landed
+#    during "no matrix at all" (retimed below).
+_TJ = json.load(open(os.path.join(HERE, "timings.json")))
+SRGB_ON_B1 = _TJ["beats"][0]["sentences"][7]["word_starts"][11]
+_MWS = _TJ["beats"][1]["sentences"][4]["word_starts"]
+MODEL_ON = (601, _MWS[8]), (709, _MWS[11]), (2020, _MWS[15])
+
+def _name_chip(desig, caption, outline):
+    """Standard-name chip (owner rule, Dec 5, 2026): dark (26,26,34)
+    rounded chip, bold white 30 px designation, muted 18 px caption,
+    3 px outline."""
+    fd_, fc_ = F(FB, 30), F(FR, 18)
+    wd = _scratch.textlength(desig, font=fd_)
+    wc = _scratch.textlength(caption, font=fc_) if caption else 0
+    w = int(wd + (14 + wc if caption else 0)) + 32
+    im = Image.new("RGBA", (w, 54), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(im)
+    dr.rounded_rectangle([2, 2, w - 3, 51], 12, fill=(26, 26, 34, 255),
+                         outline=outline + (255,), width=3)
+    dr.text((16, 9), desig, font=fd_, fill=FG + (255,))
+    if caption:
+        dr.text((16 + wd + 14, 18), caption, font=fc_, fill=MUT + (255,))
+    return im
+
 def render(idx, fn):
     d = seg_dur(idx)
     n = int(math.ceil(d * FPS)) + 2
@@ -368,6 +399,12 @@ def beat1(t):
         pu = 0.5 + 0.5 * math.sin(t * 2.6)
         dr.rounded_rectangle([749, 244, 971, 466], 14,
                              outline=GOLD + (int(90 + 90 * pu),), width=3)
+    # sRGB name chip (Dec 5, 2026 audit): "the way it does for sRGB" —
+    # the name rises under the sampler as it is spoken (ASR onset).
+    su = ap(t, SRGB_ON_B1, SRGB_ON_B1 + 0.35)
+    if su > 0:
+        paste_alpha(im, _name_chip("sRGB", "done in hardware", GOLD),
+                    745, 486 + int(10 * (1.0 - su)), su)
     # final pulse along the hardware path (S9)
     if t > a[8]:
         u = ((t - a[8]) % 2.2) / 2.2
@@ -466,13 +503,13 @@ def beat2(t):
         _row_label(im, y, "ycbcrModel", ra)
         label(im, (258, y - 4), "VK_SAMPLER_YCBCR_MODEL_CONVERSION_", 15,
               MUT, alpha=ra)
+        # highlight follows the spoken model names (ASR onsets,
+        # MODEL_ON — Dec 5, 2026 audit retime; was stale 31.5 / 36.5)
         hi = None
-        if a[4] <= t < 31.5:
-            hi = 601
-        elif 31.5 <= t < 36.5:
-            hi = 709
-        elif 36.5 <= t < a[5]:
-            hi = 2020
+        if t < a[5]:
+            for mname, mon in MODEL_ON:
+                if t >= mon:
+                    hi = mname
         for j, mname in enumerate(("YCBCR_601", "YCBCR_709", "YCBCR_2020")):
             on = (mname == f"YCBCR_{hi}") if hi else False
             chip = _chip(mname, GOLD if on else EDGE,
@@ -571,8 +608,8 @@ def beat2(t):
         # decode model state machine: 709 reference; during the model
         # sentence the decode follows the highlighted matrix (the data
         # stays 709-encoded, so 601/2020 visibly shift), then returns.
-        segs = [(0.0, 709), (a[4], 601), (31.5, 709), (36.5, 2020),
-                (a[5], 709)]
+        segs = [(0.0, 709)] + [(mon, m) for m, mon in MODEL_ON] + \
+            [(a[5], 709)]
         cur = nxt = 709
         fu = 0.0
         for k in range(1, len(segs)):

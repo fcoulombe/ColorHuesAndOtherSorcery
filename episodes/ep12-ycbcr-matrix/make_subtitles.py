@@ -40,6 +40,14 @@ ATEMPO = 0.92
 EN = [panels.split_sentences(t) for t in panels.DISPLAY]
 
 FR = [
+    ["La dernière fois, nous avons divisé l'image : un canal de luminosité, et deux canaux de couleur ne portant que les différences.",
+     "Mais comment calcule-t-on réellement Y′CbCr à partir d'un pixel RGB ?",
+     "Vous multipliez le pixel par une matrice : trois formules, une pour chaque sortie.",
+     "Celle du haut additionne les trois canaux en proportion, et cela donne la luma.",
+     "Les deux autres prennent un canal, soustraient la luma, et mettent à l'échelle ce qui reste : le bleu moins la luminosité donne Cb, le rouge moins la luminosité donne Cr.",
+     "Deux constantes issues des primaires de la norme fixent chaque nombre de la grille.",
+     "Pour le six zéro un, cela donne ceci.",
+     "Neuf nombres : c'est toute la conversion."],
     ["Commencez par la première ligne, car c'est celle que votre œil a écrite.",
      "Les poids sont zéro virgule deux neuf neuf pour le rouge, zéro virgule cinq huit sept pour le vert et zéro virgule un un quatre pour le bleu.",
      "Ils ne sont pas arbitraires : ils suivent la sensibilité de l'œil.",
@@ -80,6 +88,14 @@ FR = [
 ]
 
 ES = [
+    ["La última vez, dividimos la imagen: un canal de brillo y dos canales de color que llevan solo las diferencias.",
+     "Pero ¿cómo se calcula realmente Y′CbCr a partir de un píxel RGB?",
+     "Multiplicas el píxel por una matriz: tres fórmulas, una para cada salida.",
+     "La superior suma los tres canales en proporción, y eso da la luma.",
+     "Las otras dos toman un canal, restan la luma y escalan lo que queda: el azul menos el brillo da Cb, el rojo menos el brillo da Cr.",
+     "Dos constantes de los primarios del estándar fijan cada número de la cuadrícula.",
+     "Para el seis cero uno, se ve así.",
+     "Nueve números: esa es toda la conversión."],
     ["Empieza por la fila superior, porque es la que escribió tu ojo.",
      "Los pesos son cero punto dos nueve nueve para el rojo, cero punto cinco ocho siete para el verde y cero punto uno uno cuatro para el azul.",
      "No son arbitrarios: siguen la sensibilidad del ojo.",
@@ -120,6 +136,14 @@ ES = [
 ]
 
 IT = [
+    ["L'ultima volta, abbiamo diviso l'immagine: un canale di luminosità e due canali di colore che portano solo le differenze.",
+     "Ma come si calcola davvero Y′CbCr da un pixel RGB?",
+     "Moltiplichi il pixel per una matrice: tre formule, una per ogni uscita.",
+     "Quella in alto somma i tre canali in proporzione, e questo dà la luma.",
+     "Le altre due prendono un canale, sottraggono la luma e scalano ciò che resta: il blu meno la luminosità dà Cb, il rosso meno la luminosità dà Cr.",
+     "Due costanti dei primari dello standard fissano ogni numero della griglia.",
+     "Per il sei zero uno, si presenta così.",
+     "Nove numeri: è tutta la conversione."],
     ["Parti dalla prima riga, perché è quella che ha scritto il tuo occhio.",
      "I pesi sono zero virgola due nove nove per il rosso, zero virgola cinque otto sette per il verde e zero virgola uno uno quattro per il blu.",
      "Non sono arbitrari: seguono la sensibilità dell'occhio.",
@@ -160,6 +184,14 @@ IT = [
 ]
 
 PT = [
+    ["Da última vez, dividimos a imagem: um canal de brilho e dois canais de cor que transportam apenas as diferenças.",
+     "Mas como se calcula realmente Y′CbCr a partir de um pixel RGB?",
+     "Multiplica-se o pixel por uma matriz: três fórmulas, uma para cada saída.",
+     "A de cima soma os três canais em proporção, e isso dá a luma.",
+     "As outras duas pegam num canal, subtraem a luma e escalam o que resta: o azul menos o brilho dá Cb, o vermelho menos o brilho dá Cr.",
+     "Duas constantes dos primários do padrão fixam cada número da grelha.",
+     "Para o seis zero um, fica assim.",
+     "Nove números: é toda a conversão."],
     ["Comece pela linha de cima, porque foi o seu olho que a escreveu.",
      "Os pesos são zero vírgula dois nove nove para o vermelho, zero vírgula cinco oito sete para o verde e zero vírgula um um quatro para o azul.",
      "Não são arbitrários: seguem a sensibilidade do olho.",
@@ -200,6 +232,14 @@ PT = [
 ]
 
 ZH = [
+    ["上一次，我们把图像分开了：一个亮度通道，和两个只携带差值的颜色通道。",
+     "但是，到底怎样从一个 RGB 像素算出 Y′CbCr 呢？",
+     "你把这个像素乘以一个矩阵：三个公式，每个输出一个。",
+     "最上面那个把三个通道按比例相加，得到 luma。",
+     "另外两个取一个通道，减去 luma，再把剩下的部分缩放：蓝色减去亮度得到 Cb，红色减去亮度得到 Cr。",
+     "来自标准原色的两个常数决定了网格中的每一个数字。",
+     "对于六零一，它是这个样子。",
+     "九个数字：这就是整个转换。"],
     ["先看第一行，因为那是你的眼睛写下的一行。",
      "权重是：红色零点二九九，绿色零点五八七，蓝色零点一一四。",
      "它们不是任意定的：它们遵循眼睛的敏感度。",
@@ -240,6 +280,14 @@ ZH = [
 ]
 
 PA = [
+    ["ਪਿਛਲੀ ਵਾਰ, ਅਸੀਂ ਤਸਵੀਰ ਨੂੰ ਵੰਡਿਆ ਸੀ: ਇੱਕ ਚਮਕ ਚੈਨਲ, ਅਤੇ ਦੋ ਰੰਗ ਚੈਨਲ ਜੋ ਸਿਰਫ਼ ਫ਼ਰਕ ਹੀ ਲੈ ਕੇ ਜਾਂਦੇ ਹਨ।",
+     "ਪਰ ਤੁਸੀਂ ਅਸਲ ਵਿੱਚ ਇੱਕ RGB ਪਿਕਸਲ ਤੋਂ Y′CbCr ਦੀ ਗਣਨਾ ਕਿਵੇਂ ਕਰਦੇ ਹੋ?",
+     "ਤੁਸੀਂ ਪਿਕਸਲ ਨੂੰ ਇੱਕ ਮੈਟ੍ਰਿਕਸ ਨਾਲ ਗੁਣਾ ਕਰਦੇ ਹੋ: ਤਿੰਨ ਫ਼ਾਰਮੂਲੇ, ਹਰ ਆਉਟਪੁੱਟ ਲਈ ਇੱਕ।",
+     "ਉੱਪਰ ਵਾਲਾ ਤਿੰਨਾਂ ਚੈਨਲਾਂ ਨੂੰ ਅਨੁਪਾਤ ਵਿੱਚ ਜੋੜਦਾ ਹੈ, ਅਤੇ ਇਸ ਨਾਲ ਲੂਮਾ ਮਿਲਦਾ ਹੈ।",
+     "ਦੂਜੇ ਦੋ ਇੱਕ ਚੈਨਲ ਲੈਂਦੇ ਹਨ, ਲੂਮਾ ਘਟਾਉਂਦੇ ਹਨ, ਅਤੇ ਜੋ ਬਚਦਾ ਹੈ ਉਸ ਨੂੰ ਸਕੇਲ ਕਰਦੇ ਹਨ: ਨੀਲਾ ਘਟਾਓ ਚਮਕ Cb ਦਿੰਦਾ ਹੈ, ਲਾਲ ਘਟਾਓ ਚਮਕ Cr ਦਿੰਦਾ ਹੈ।",
+     "ਮਿਆਰ ਦੀਆਂ ਪ੍ਰਾਇਮਰੀਆਂ ਤੋਂ ਦੋ ਸਥਿਰਾਂਕ ਗਰਿੱਡ ਦਾ ਹਰ ਅੰਕ ਤੈਅ ਕਰਦੇ ਹਨ।",
+     "ਛੇ ਜ਼ੀਰੋ ਇੱਕ ਲਈ, ਇਹ ਇਸ ਤਰ੍ਹਾਂ ਦਿਖਦਾ ਹੈ।",
+     "ਨੌਂ ਅੰਕ: ਇਹੀ ਪੂਰਾ ਪਰਿਵਰਤਨ ਹੈ।"],
     ["ਉੱਪਰ ਵਾਲੀ ਕਤਾਰ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ, ਕਿਉਂਕਿ ਇਹ ਉਹੀ ਹੈ ਜੋ ਤੁਹਾਡੀ ਅੱਖ ਨੇ ਲਿਖੀ ਹੈ।",
      "ਭਾਰ ਹਨ: ਲਾਲ ਲਈ ਜ਼ੀਰੋ ਪੁਆਇੰਟ ਦੋ ਨੌਂ ਨੌਂ, ਹਰੇ ਲਈ ਜ਼ੀਰੋ ਪੁਆਇੰਟ ਪੰਜ ਅੱਠ ਸੱਤ, ਅਤੇ ਨੀਲੇ ਲਈ ਜ਼ੀਰੋ ਪੁਆਇੰਟ ਇੱਕ ਇੱਕ ਚਾਰ।",
      "ਇਹ ਮਨਮਰਜ਼ੀ ਦੇ ਨਹੀਂ ਹਨ: ਇਹ ਅੱਖ ਦੀ ਸੰਵੇਦਨਸ਼ੀਲਤਾ ਦਾ ਪਾਲਣ ਕਰਦੇ ਹਨ।",
@@ -293,7 +341,7 @@ def dur(path):
 
 def seg_durs():
     ds = []
-    for b in range(1, 5):
+    for b in range(1, 6):
         seg = os.path.join(HERE, "out", "seg", f"seg{b}.mp4")
         if os.path.exists(seg):
             ds.append(dur(seg))
@@ -360,7 +408,7 @@ def main():
     print("segment durations:", [round(d, 2) for d in ds], "total", round(sum(ds), 2))
     counts = {}
     for lang, beats in LANGS.items():
-        assert len(beats) == 4, lang
+        assert len(beats) == 5, lang
         for b, (tb, eb) in enumerate(zip(beats, EN)):
             assert len(tb) == len(eb), f"{lang} beat {b + 1}: {len(tb)} != {len(eb)} sentences"
         p, n = write_srt(lang, beats, ds)

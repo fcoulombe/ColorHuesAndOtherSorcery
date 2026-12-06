@@ -196,6 +196,7 @@ Episode 2 of Color, Hues, And Other Sorcery, a series explaining the complicated
 - **Chinese dub:** Deliberate Pillar track recorded Nov 30, 2026 (`avocado_v2:vd2_exacting_pillar`; provisional voice, swappable), with a one-character spoken adaptation (取值的集合). Uploaded and PUBLISHED Nov 30, 2026 via Languages → Chinese → Audio. Audio only — no Chinese title/description translation was added.
 - **Hindi:** Subtitle track published Nov 30, 2026 (manual track, staged in `~/workspace/translation-rollout/`). Hindi dub NOT recorded — casting done Nov 30, 2026 (6 auditions, all fits 1.49–1.56, outside the 0.85–1.15 comfort band); the dub decision (pilot one voice on a beat vs leave Hindi subtitles-only) is pending the owner.
 - **Hashtags / tags:** YouTube metadata standard applied Dec 4, 2026: core tag set + Ep2-specific tags `rgb, cmyk, additive color, subtractive color, color model`; hashtags `#ColorScience #ComputerGraphics #ColorTheory` as the description's last line; category Science & Technology; title/description language English; end screen points to Ep3.
+- **Content note (owner, Dec 5, 2026):** the owner ruled Ep2 must mention RGB and CMYK. Audit the same day: the published cut already names both — narration (Ch2 is the RGB model; Ch3: "That is CMYK: cyan, magenta, yellow, and black, the printer's inks."), on-screen headers ("RGB Color Model"; mid-beat "CMYK Color Model"; lineup chip "HSV · YCbCr · LMS · RGB · CMYK · …"), description chapter "RGB Color Model", tags `rgb, cmyk`. No re-upload needed for this note. The episode title names neither model (the manuscript heading names both, with the "CMKY" typo); a title change is a separate owner decision. Standing ruling recorded in Context.md and in the episode's script.md.
 - **AI disclosure:** Yes — synthetic narration voice (set on every upload that offers the setting)
 - **Thumbnail / title-card check:** ☑ verified on the built portrait final — title-first card reads "What is a Color Model?" in Ep2's teal hue, block ends at y=897; cover asset: `publishing/assets/ep2-reel-cover-introcard.png`
 - **Custom YouTube thumbnail:** applied Nov 29, 2026 — `publishing/assets/ep2-youtube-thumbnail.png` (settled landscape intro-card frame, teal), verified in the Studio Content list.
@@ -260,6 +261,7 @@ By François Coulombe.
 - **Chinese dub:** Deliberate Pillar track recorded Nov 30, 2026 (`avocado_v2:vd2_exacting_pillar`; provisional voice, swappable). Uploaded and PUBLISHED Nov 30, 2026 via Languages → Chinese → Audio. Audio only — no Chinese title/description translation was added.
 - **Hindi:** Subtitle track published Nov 30, 2026 (manual track, staged in `~/workspace/translation-rollout/`). Hindi dub NOT recorded — casting done Nov 30, 2026 (6 auditions, all fits 1.49–1.56, outside the 0.85–1.15 comfort band); the dub decision (pilot one voice on a beat vs leave Hindi subtitles-only) is pending the owner.
 - **Hashtags / tags:** YouTube metadata standard applied Dec 4, 2026: core tag set + Ep3-specific tags `hsv, hsl, hue saturation value, color picker`; hashtags `#ColorScience #ComputerGraphics #ColorTheory` as the description's last line; category Science & Technology; title/description language English; end screen points to Ep4.
+- **Content note (owner, Dec 5, 2026):** the owner ruled Ep3 must say HSV and HSL. Audit the same day: the published cut already names HSL alongside HSV — narration (beats 1, 4, 5, 6), on-screen headers ("HSV / HSL", "HSV / HSL Geometries"), description chapters ("HSV / HSL", "HSV / HSL Geometries"), tags `hsv, hsl`. No re-upload needed for this note. The episode title names HSV only (the manuscript section is headed "HSV / HSL"); a title change is a separate owner decision. Standing ruling recorded in Context.md and in the episode's script.md.
 - **AI disclosure:** Yes — synthetic narration voice (set on every upload that offers the setting)
 - **Thumbnail / title-card check:** ☑ verified on the pulled portrait final — title-first card reads "What is a Color Model? HSV" in Ep3's magenta hue (275°), label-free centre tile, block ends at y=897; cover asset: `publishing/assets/ep3-reel-cover-introcard.png` (settled 6.5 s frame of the portrait final)
 - **Custom YouTube thumbnail:** applied Nov 29, 2026 — `publishing/assets/ep3-youtube-thumbnail.png` (settled landscape intro-card frame, magenta), verified in the Studio Content list.
@@ -785,6 +787,198 @@ Episode 10 — What is ITU Recommendations BT Standards? — previous episode: <
 - ☐ **TikTok (portrait, full episode)** — the show TikTok (new account, created Dec 28, 2026 — live from this launch). URL: 
 - ☐ **Instagram Reels (portrait)** — from the show account @ColorHuesAndOtherSorcery (new account, once created). ☐ Threads cross-post (show Threads, same account). URL: 
 - ☐ **LinkedIn (native video + insight lines)** — per the settled pace (Nov 30, 2026): episode posts run in sync with the weekly releases once the Ep1–Ep6 catch-up completes, LinkedIn last in the launch sequence; no Ep11 draft yet in `publishing/linkedin-plan.md`. URL: 
+
+### CONDITIONAL
+- ☐ **Facebook Groups (VFX / graphics)** — URL: 
+- ☐ **Reddit** — URL: 
+- ☐ **X / Bluesky thread** — URL: 
+- ☐ **ArtStation** — URL: 
+
+### LAGGING / OWNED
+- ☐ **Episode page** — URL: 
+
+## Episode 12: What is Y′CbCr Matrix?
+
+**Episode:** 12 · **Slug:** ep12-ycbcr-matrix · **Status:** **YOUTUBE LIVE Dec 5, 2026 — PUBLIC.** YouTube: https://youtu.be/kPvasgKA9FY (published Dec 5, 2026 ~19:06 EST on the owner's go; package prepared Dec 5, 2026 — this instance, both assets, all 7 Studio subtitle tracks, the REC.2020 LABEL FIX and the INTRO BEAT + K-FORM note below; the final cut staged as UNLISTED, verified, flipped to Public; appended to playlist PLWO5bX6m1JgA at END, public order verified Ep1 → Ep12 with Ep12 last; Ep11's description gained its Next line and Ep11's end screen re-pointed to Ep12; all 7 subtitle tracks published and present in the CC menu; full metadata standard applied and verified on the public page). The feed launch stays Wed Jan 6, 2027. Production: split part 2 of the former combined Y′CbCr episode — the conversion matrix and all the variations (range, subsampling, plane layout); the model and its origins are Episode 11. FIVE beats: a NEW intro beat (Dec 5, 2026 — "The conversion is a matrix": the general form, the three formulas, the symbolic K-form matrix and its inverse, resolving into the BT.601 grid), then the conversion beat carrying the Dec 4, 2026 fold (the weighted-sum "why" folded in from Episode 11's former standalone beat, the whole extended beat re-recorded as one take, 69.13 s), range, subsampling, and plane layout with the Dec 4, 2026 uniform Y-grey fix. Segment durations 47.10 / 69.13 / 35.34 / 57.01 / 37.77. Finals 263.33 s landscape / 263.33 s portrait (4:23), 7 subtitle streams each (EN + fr/es/it/pa/pt/zh — Portuguese is a SINGLE unsplit track for this episode, and there is NO Hindi track — whether Ep12 gets one is the owner's call, still open). NO studio dubs recorded. Card hue 72.6°. Finals live in `episodes/ep12-ycbcr-matrix/out/` (landscape + portrait with-intro-outro cuts) — the owner's Mac rebuild (clean + build, ep12-ycbcr-matrix, Dec 5, 2026) with the intro beat + K-form produced the upload copy (fetched and verified Dec 5, 2026: 263.333 s, 7 subtitle streams in each orientation). Staging history: the first staging (J3n_4xp8Ymg, the pre-intro 216.23 s cut) was deleted once the final staging verified; the published video is the second staging, kPvasgKA9FY.
+
+**REC.2020 LABEL FIX NOTE — Dec 5, 2026:** under the owner's Dec 5, 2026 standing rule (standard names on screen when mentioned), a names audit of Ep12's finals found 13 of 14 standard mentions covered; the one gap was beat 1's derivation page: the narration speaks "six oh one" (deriv ≈31.3 s), "seven oh nine" (≈32.6 s), "twenty twenty" (≈34.3–35.1 s; final-cut 74.5–75.4 s), but the 2020 ghost triangle was keyed to stale sub-timing estimates — it only began fading at deriv 35.4 s, after the mention had ended, was capped at 0.6 × a dim grey, and its label sat on the dark page above the locus fill, where it could not read at any alpha. **Fix (Dec 5, 2026, owner-approved):** in `episodes/ep12-ycbcr-matrix/make_clips.py` (`_b3_deriv`), the ghost loop is parameterised per standard — for 2020 the fade now starts at deriv 33.9 s (rising as "twenty" begins, full by the second "twenty"), alpha cap 1.0 with darker ink (40,40,46), and the label offset moved so "2020" sits beside the G vertex on the bright locus fill, mirroring the 601 label's placement; 601 untouched; the stale docstring timings were corrected to the SRT-derived values. No chip was needed. Beat-1 clips re-rendered (30 fps, both orientations), VM clean rebuild verified: finals unchanged at 216.23 s, 7 subtitle streams; frames at 74.0 / 74.6 / 75.2 s (landscape) and 74.6 s (portrait) show the label legible mid-mention, and the 74.6 s frame of the owner's Mac final confirms it in the upload copy. **Caption flag — NOT a defect:** the same audit flagged the caption "Rec. 709 primaries" at final-cut 73.5–76 s as possibly one morph-step ahead of the visual; frame evidence shows the plotted points are Rec.709's own (G (0.30, 0.60), R (0.64, 0.33), B (0.15, 0.06), D65) with the bright 709 triangle drawn as "seven oh nine" is spoken — what read as "the 601 triangle" is the deliberately ghosted 601 comparison triangle behind it (shares R/B vertices with 709; G differs by ~5 px). No caption change was made. Changed source + both clips synced to the Mac byte-verified before the owner's rebuild.
+
+**INTRO BEAT + K-FORM NOTE — Dec 5, 2026:** the owner directed (~16:27 EST) that the episode "needs a bit of an introduction. Start talking about conversion from rgb to ycbcr and using a matrix to do so... right now it's like if you dig in without presenting the matrix." Scoped proposal approved → script draft (`files/doc-review/ep12-intro-beat-script-draft-2026-12-05.md`, 113 words ≈45 s; the grid shown is the episode's OWN normalised matrix, verified as Wikipedia's general form with BT.601 constants substituted; studio-swing offsets stay in the range beat) → production approved and completed the same day: a NEW beat 1, "The conversion is a matrix" (Rueful Umbrella take recorded verbatim from the draft, fitted segment 47.10 s) — toucan photo with its true Y′/Cb/Cr planes sliding out, the multiplication layout, the three formulas landing row by row (Y′ = KR·R′ + KG·G′ + KB·B′; Cb/Cr as half-scaled differences with the Y′ feedback arrows), the KR/KB/KG chips resolving the grid into the BT.601 numbers, and the same pixel (0.80 / 0.50 / 0.20) flowing through to identical outputs (0.56 / −0.20 / +0.17). All takes/clips shifted by one; subtitles regenerated in all 7 languages with beat-1 sentence lists aligned 1:1 (per-beat sentence counts [8, 13, 5, 13, 6] in every language). Then, from the owner's Wikipedia screenshots (~17:05 EST; he approved adding both): the symbolic K-FORM matrix step — on "Two constants from the standard's primaries set every number in the grid," the grid assembles with the fractional K entries under the line "KR + KG + KB = 1 · set by the primaries," and on "For six oh one, it looks like this" each cell crossfades to its BT.601 number — and the INVERSE matrix cameo at the beat's close ("The way back — the inverse": landscape holds it ~1.6 s in the dead space at bottom-right; portrait crossfades it into the formulas' region for the last ~1.2 s, there being no dead space at the portrait close). Both forms verified against Wikipedia's YCbCr article (the inverse pulled in full from the article, not from the owner's cut-off screenshot); no narration change, runtime unchanged. VM clean rebuild and the owner's Mac rebuild both verified SUMMARY OK: finals 263.33 s both orientations, 7 subtitle streams, cue counts en 66 · fr 60 · es 59 · it 60 · pt 59 · zh 52 · pa 59; frames verified (K-form grid held mid-sentence, numeric resolve, inverse cameo, both orientations; portrait fractions legible at phone width). CONTINUITY NOTE (owner's call, left unchanged in production): the old beat 1's mid-beat line "So the conversion is just a matrix…" now reads as a recap rather than a reveal after the new intro beat. OPEN FLAG (owner's call, noted Dec 4, 2026, not rewritten): beat 4 ("Chroma subsampling") opens "Here is where the real saving happens: chroma subsampling," in tension with Ep11's remap-beat thesis, since the 24 → ~12 tally is largely realised by that subsampling.
+
+### Release details
+- **Title:** What is Y′CbCr Matrix?
+- **Description:**
+```
+Episode 12 of Color, Hues, And Other Sorcery, a series explaining the complicated science of color.
+
+0:00 Intro
+0:10 The conversion is a matrix
+0:57 Conversion sRGB to Y'CbCr
+2:06 Range — full vs TV
+2:42 Chroma subsampling
+3:39 Plane layout
+
+▶ Previous episode: What is Y′CbCr? — https://youtu.be/ALm9-5PiEWI
+
+© 2026 François Coulombe — all rights reserved.
+
+#ColorScience #ComputerGraphics #ColorTheory
+```
+  (Chapter list also lives in `episodes/ep12-ycbcr-matrix/chapters.md` — updated Dec 5, 2026 for the new intro beat; timestamps = 10 s intro card + cumulative segment durations 47.10 / 69.13 / 35.34 / 57.01 / 37.77. Chapter titles are the build's HEADERS list, the Ep4/Ep5/Ep6 convention.)
+- **Facebook caption (use verbatim, with the YouTube URL filled in):**
+```
+What is Y′CbCr Matrix? — Episode 12 of Color, Hues, And Other Sorcery is live.
+RGB becomes Y′CbCr through one three-by-three matrix — and its top row is the row your eye wrote: the luma weights follow the eye's sensitivity, green dominating because human vision is most sensitive to green. Then come the variations that trip people up: full range versus TV range, chroma subsampling — and where the kept colour sample actually sits — and how the components are laid out in memory, packed or planar.
+Watch it on YouTube: <YouTube URL>
+By François Coulombe.
+Episode 11 — What is Y′CbCr? — previous episode: <Ep11 Reel URL, filled in at the Jan 6 feed launch>
+#ColorScience #ComputerGraphics #ColorTheory
+```
+- **Captions / subtitles status:** all 7 Studio files PUBLISHED Dec 5, 2026 on the live video (every track present in the CC menu): EN (Studio file `episodes/ep12-ycbcr-matrix/subtitles/ep12-ycbcr-matrix.en.studio.srt`, regenerated Dec 5, 2026 from the 5-beat plain SRTs + 10 s intro-card shift, 66 cues; first cue 10.000 s) · FR (`ep12-ycbcr-matrix.fr.studio.srt`, 60 cues) · ES (`ep12-ycbcr-matrix.es.studio.srt`, 59 cues) · IT (`ep12-ycbcr-matrix.it.studio.srt`, 60 cues) · PA (`ep12-ycbcr-matrix.pa.studio.srt`, 59 cues) · PT — SINGLE unsplit track (`ep12-ycbcr-matrix.pt.studio.srt`, 59 cues; this episode's Portuguese was never split into pt-BR / pt-PT — one Portuguese track only, uploaded as Portuguese (Brazil)) · ZH (`ep12-ycbcr-matrix.zh.studio.srt`, 52 cues) · HI ☐ — no Hindi track exists for Ep12 (owner's call, still open). Every track's first cue verified as the new intro beat's opening — "Last time, we split the picture: one brightness channel…" — in its own language. (The pre-intro Studio files — 52 / 49 / 49 / 50 / 49 / 49 / 43 cues, first cue "Start with the top row…" — were superseded by the Dec 5 regeneration.)
+- **Hashtags / tags:** per the YouTube metadata standard (Dec 4, 2026): core tag set + Ep12-specific tags `ycbcr matrix, rgb to ycbcr, chroma subsampling, bt.709, color matrix`; hashtags `#ColorScience #ComputerGraphics #ColorTheory` as the description's last line; category Science & Technology; title/description language English; end screen per the standard (this episode's end screen → series playlist; it is the latest until Ep13 publishes).
+- **AI disclosure:** Yes — synthetic narration voice (set on every upload that offers the setting)
+- **Thumbnail / title-card check:** ☑ verified on the extracted landscape intro-card frame — title-first card reads "What is Y′CbCr Matrix?" (primed, capital M) in Ep12's hue (72.6°), label-free centre tile; cover asset: `publishing/assets/ep12-reel-cover-introcard.png` (settled 6.5 s frame of the portrait card)
+- **Custom YouTube thumbnail:** `publishing/assets/ep12-youtube-thumbnail.png` — apply at upload.
+
+### CORE
+
+**Launch order for this launch (cadence split, Dec 4, 2026):** YouTube publishes when ready — stage as Unlisted, flip to Public on the owner's go, with the playlist append and the Ep11 chain edits at the flip. The feed launch follows on Wed Jan 6, 2027: Facebook first (Page post + profile share), then Shorts / TikTok / Reels when online, **LinkedIn last**.
+
+- ☑ **YouTube (landscape)** — LIVE Dec 5, 2026 (~19:06 EST). Package prepared Dec 5, 2026 (this instance, both assets, all 7 Studio subtitle tracks, the REC.2020 LABEL FIX and the INTRO BEAT + K-FORM note above); the final cut staged as UNLISTED, verified, flipped to Public on the owner's go; appended to playlist PLWO5bX6m1JgA at END, order verified Ep1 → Ep12; Ep11 chain edits done (below). Title/description/chapters exact as above; audience Not made for kids; AI disclosure Yes; custom thumbnail `publishing/assets/ep12-youtube-thumbnail.png`; end screen → series playlist (switches to Ep13 at Ep13's publish). Upload copy: the Mac landscape final, `episodes/ep12-ycbcr-matrix/out/ep12-ycbcr-matrix-episode-landscape-with-intro-outro.mp4` (263.33 s) — from the owner's Mac rebuild with the intro beat + K-form (fetched + verified Dec 5, 2026, staged copy in `~/workspace/ep12-publish/`). The first staging (J3n_4xp8Ymg, the pre-intro cut) was deleted. URL: https://youtu.be/kPvasgKA9FY
+- ☐ **Facebook — Page post (portrait — Reels / native video)** — at the Wed Jan 6, 2027 feed launch: NEW Reel via the Reel creator, as the Page, public, AI-content label ON, caption verbatim as above with the YouTube URL filled in, cover = `publishing/assets/ep12-reel-cover-introcard.png` — wait at least 1 minute after the cover upload before publishing; verify on the Page's Reels grid. URL: 
+- ☑ **Cross-link chain (STANDING)** — YouTube publish (Dec 5, 2026): DONE — "▶ Next episode: What is Y′CbCr Matrix? — https://youtu.be/kPvasgKA9FY" added to Ep11's YouTube description, and Ep11's end screen re-pointed from the series playlist to Ep12. At the Jan 6 feed launch: append the final line "Episode 12 — What is Y′CbCr Matrix? — is out now: <Ep12 Reel URL>" to Ep11's Reel caption. (Ep12's own caption and description already carry their Previous lines, above.)
+- ☐ **Series TOC post — patch the link (STANDING)** — at the Jan 6 feed launch: edit the Page's intro post (https://www.facebook.com/share/p/1NJmG2RgFc/) to replace Ep12's entry with its Reel link.
+- ☐ **Facebook — profile share** — François shares the Page post to his personal profile with a short personal note. URL: 
+- ☐ **YouTube Shorts (portrait)** — same portrait file. URL: 
+- ☐ **TikTok (portrait, full episode)** — the show TikTok (new account, created Dec 28, 2026). URL: 
+- ☐ **Instagram Reels (portrait)** — from the show account @ColorHuesAndOtherSorcery (new account, once created). ☐ Threads cross-post (show Threads, same account). URL: 
+- ☐ **LinkedIn (native video + insight lines)** — per the settled pace (Nov 30, 2026): episode posts run in sync with the weekly releases once the Ep1–Ep6 catch-up completes, LinkedIn last in the launch sequence; no Ep12 draft yet in `publishing/linkedin-plan.md`. URL: 
+
+### CONDITIONAL
+- ☐ **Facebook Groups (VFX / graphics)** — URL: 
+- ☐ **Reddit** — URL: 
+- ☐ **X / Bluesky thread** — URL: 
+- ☐ **ArtStation** — URL: 
+
+### LAGGING / OWNED
+- ☐ **Episode page** — URL: 
+
+## Episode 13: What is Y′CbCr Texture?
+
+**Episode:** 13 · **Slug:** ep13-ycbcr-texture · **Status:** **PACKAGE PREPARED Dec 5, 2026 — stage as UNLISTED after the owner's Mac rebuild with the Dec 5 audit fixes below; publish pending the owner's go.** (This instance, both assets, all 8 Studio subtitle tracks, the STANDARD-NAME CHIPS AUDIT + FIXES below.) The feed launch is Wed Jan 13, 2027. Production: the graphics-API companion to the Y′CbCr episodes — how you actually sample YCbCr: the Vulkan extension VK_KHR_sampler_ycbcr_conversion (Metal and Direct3D have no out-of-the-box equivalent and get a brief contrast in beat 4 only), the immutable-sampler requirement (the conversion is baked into a VkSamplerYcbcrConversion object chained into BOTH the sampler and the image view, as an immutable sampler in the descriptor set layout), the full parameter set (ycbcrModel 601/709/2020/identity, ycbcrRange ITU full/narrow, component mapping, x/y chroma offsets cosited/midpoint, chroma filter, forceExplicitReconstruction), and the caveat that the conversion does NOT do sRGB decoding — no sRGB variants of the multi-planar formats exist, so a linear pipeline owes a hand-written shader decode (echoing Episode 8). Script approved Dec 3, 2026; narration says plain "YCbCr". Finals 316.03 s portrait / 315.93 s landscape (5:16), 8 subtitle streams each (EN + fr/es/it/pa/pt-BR/pt-PT/zh — Portuguese is SPLIT into two tracks for this episode, and there is NO Hindi track — whether Ep13 gets one is the owner's call, still open). NO studio dubs recorded. Card hue 210.1°. Finals live in `episodes/ep13-ycbcr-texture/out/` (landscape + portrait with-intro-outro cuts) — the owner's Mac finals were built Dec 4, 2026 (release calendar: 316.03 s, 8 subtitle tracks); **the Dec 5 audit fixes below are NOT in those Mac finals — the upload copy must come from a fresh Mac rebuild (clean + build, ep13-ycbcr-texture) after the Dec 5 sync.** The Mac was offline when this package was prepared (Dec 5, 2026 evening), so the Mac finals could not be re-read; the VM finals were verified instead (315.99 s landscape / 316.03 s portrait, 8 subtitle streams each, pre-fix).
+
+**STANDARD-NAME CHIPS AUDIT — Dec 5, 2026:** under the owner's Dec 5, 2026 standing rule (standard names on screen when mentioned), every designation in Ep13's narration was audited against ASR word onsets (timings.json word_starts, cross-checked against the English SRT cues; final-cut = beat-local + 10 s intro + prior segments). Mentions: beat 1 "sRGB" (beat-local 54.67, final ≈1:04.7) · beat 2 "4:2:0" (16.87, ≈1:27.3) · beat 2 "six oh one" (29.85, ≈1:40.3) · "seven oh nine" (32.87, ≈1:43.3) · "twenty twenty" (34.59, ≈1:45.0) · beat 4 "sRGB" ×2 (beat-local ≈8.9, ≈3:51 final; and 44.65, ≈4:27 final). Covered as designed: 4:2:0 (the VK_FORMAT_..._420_UNORM names are on screen from the format sentence, before the mention), both beat-4 sRGB mentions (the "no sRGB decode here" chip is up from the preceding sentence; the "sRGB formats do this in hardware — Episode 8" chip rises at its sentence start, just before the word), the VkSamplerYcbcrConversion panel header (the object the narration names, on screen from beat 2's start; the extension name itself is never spoken), and the Metal / Direct3D cards (up before their mentions, and they stay). **Two gaps found and fixed at the source in `episodes/ep13-ycbcr-texture/make_clips.py` (Dec 5, 2026):** (1) **Beat 1 sRGB never shown** — beat 1 contained no "sRGB" text anywhere while the narration says "the way it does for s R G B"; a standard name chip now rises under the sampler at the ASR onset (54.67 s): dark (26,26,34) chip, bold white 30 px "sRGB", muted 18 px caption "done in hardware", 3 px gold outline, fade + 10 px rise over 0.35 s, and it stays to the beat's end. (2) **Beat 2 model emphasis mistimed** — the YCBCR_601/709/2020 chip highlight and the live decode preview's state machine were keyed to stale 31.5 / 36.5 s literals: during the spoken "twenty twenty" (34.59) the gold highlight, the preview decode and its "matrix: BT.709" label were all still on 709, and 2020's emphasis only landed at 36.5 s, during "no matrix at all". Both are now keyed to the ASR onsets (601 at 29.85, 709 at 32.87, 2020 at 34.59, read from timings.json as MODEL_ON / SRGB_ON_B1 constants). Beats 1–2 clips re-rendered (30 fps); VM clean rebuild verified: finals unchanged (portrait 316.03 s / landscape 315.93 s, 8 subtitle streams, cue counts unchanged); frames verified at the chip rise and at each model mention. Changed source + both re-rendered clips synced to the Mac byte-verified Dec 5, 2026 — **owner's Mac rebuild required before staging** (command in the prep report).
+
+### Release details
+- **Title:** What is Y′CbCr Texture?
+- **Description:**
+```
+Episode 13 of Color, Hues, And Other Sorcery, a series explaining the complicated science of color.
+
+0:00 Intro
+0:10 Not just a texture
+1:10 The conversion object
+2:34 The catch: immutable samplers
+3:43 The other catch: no sRGB decode
+
+▶ Previous episode: What is Y′CbCr Matrix? — https://youtu.be/kPvasgKA9FY
+
+© 2026 François Coulombe — all rights reserved.
+
+#ColorScience #ComputerGraphics #ColorTheory
+```
+  (Chapter list also lives in `episodes/ep13-ycbcr-texture/chapters.md`; timestamps = 10 s intro card + cumulative segment durations. Chapter titles are the build's HEADERS list, the Ep4/Ep5/Ep6 convention.)
+- **Facebook caption (use verbatim, with the YouTube URL filled in):**
+```
+What is Y′CbCr Texture? — Episode 13 of Color, Hues, And Other Sorcery is live.
+A decoder or a camera does not hand you a tidy RGB texture — it hands you planes: a full-resolution luma plane and smaller chroma planes, maybe in separate memory entirely. Vulkan's sampler YCbCr conversion gathers the planes, rebuilds the missing chroma and runs the conversion matrix in hardware, on every sample. Two catches: the conversion is baked into an immutable sampler, part of the shape of your pipeline — and it stops at nonlinear RGB. There is no sRGB decode, so a linear pipeline still owes one hand-written step in the shader.
+Watch it on YouTube: <YouTube URL>
+By François Coulombe.
+Episode 12 — What is Y′CbCr Matrix? — previous episode: <Ep12 Reel URL, filled in at the Jan 13 feed launch>
+#ColorScience #ComputerGraphics #ColorTheory
+```
+- **Captions / subtitles status:** all 8 Studio files PREPARED Dec 5, 2026 (upload and publish at staging): EN (Studio file `episodes/ep13-ycbcr-texture/subtitles/ep13-ycbcr-texture.en.studio.srt`, built from the plain `ep13-ycbcr-texture.en.srt` + 10 s intro-card shift, 87 cues; first cue 10.000 s) · FR (`ep13-ycbcr-texture.fr.studio.srt`, 78 cues) · ES (`ep13-ycbcr-texture.es.studio.srt`, 71 cues) · IT (`ep13-ycbcr-texture.it.studio.srt`, 75 cues) · PA (`ep13-ycbcr-texture.pa.studio.srt`, 66 cues) · PT-BR (`ep13-ycbcr-texture.pt-br.studio.srt`, 72 cues) · PT-PT (`ep13-ycbcr-texture.pt-pt.studio.srt`, 73 cues) — Portuguese is SPLIT for this episode, two Studio files from their respective plain SRTs · ZH (`ep13-ycbcr-texture.zh.studio.srt`, 62 cues) · HI ☐ — no Hindi track exists for Ep13 (owner's call, still open). Every track's first cue verified as Ep13's own beat-1 opening — "In the last episode, we took YCbCr apart:" — in its own language. (A pre-existing `subtitles/ycbcr-texture.en.studio.srt` is byte-identical to the regenerated EN Studio file — same content under an older name; the canonical name above is the one to upload.)
+- **Hashtags / tags:** per the YouTube metadata standard (Dec 4, 2026): core tag set + Ep13-specific tags `ycbcr texture, sampler ycbcr conversion, vulkan, ycbcr conversion, multiplanar formats`; hashtags `#ColorScience #ComputerGraphics #ColorTheory` as the description's last line; category Science & Technology; title/description language English; end screen per the standard (this episode's end screen → series playlist; it is the latest until Ep14 publishes).
+- **AI disclosure:** Yes — synthetic narration voice (set on every upload that offers the setting)
+- **Thumbnail / title-card check:** ☑ verified on the extracted landscape intro-card frame — title-first card reads "What is Y′CbCr Texture?" (primed, capital T) in Ep13's hue (210.1°), label-free centre tile; cover asset: `publishing/assets/ep13-reel-cover-introcard.png` (settled 6.5 s frame of the portrait card, generated Dec 5, 2026)
+- **Custom YouTube thumbnail:** `publishing/assets/ep13-youtube-thumbnail.png` (settled 6.5 s frame of the landscape card, generated Dec 5, 2026) — apply at upload.
+
+### CORE
+
+**Launch order for this launch (cadence split, Dec 4, 2026):** YouTube publishes when ready — stage as Unlisted, flip to Public on the owner's go, with the playlist append and the Ep12 chain edits at the flip. The feed launch follows on Wed Jan 13, 2027: Facebook first (Page post + profile share), then Shorts / TikTok / Reels when online, **LinkedIn last**.
+
+- ☐ **YouTube (landscape)** — package prepared Dec 5, 2026 (this instance, both assets, all 8 Studio subtitle tracks, the STANDARD-NAME CHIPS AUDIT + FIXES above). Stage as UNLISTED, verify, flip to Public on the owner's go; append to playlist PLWO5bX6m1JgA at END, verify order Ep1 → Ep13; Ep12 chain edits at the flip (below). Title/description/chapters exact as above; audience Not made for kids; AI disclosure Yes; custom thumbnail `publishing/assets/ep13-youtube-thumbnail.png`; end screen → series playlist (switches to Ep14 at Ep14's publish). Upload copy: the Mac landscape final, `episodes/ep13-ycbcr-texture/out/ep13-ycbcr-texture-episode-landscape-with-intro-outro.mp4` (315.93 s) — **from the owner's Mac rebuild with the Dec 5 audit fixes (rebuild required first; his current Mac finals predate them)**. URL: 
+- ☐ **Facebook — Page post (portrait — Reels / native video)** — at the Wed Jan 13, 2027 feed launch: NEW Reel via the Reel creator, as the Page, public, AI-content label ON, caption verbatim as above with the YouTube URL filled in, cover = `publishing/assets/ep13-reel-cover-introcard.png` — wait at least 1 minute after the cover upload before publishing; verify on the Page's Reels grid. URL: 
+- ☐ **Cross-link chain (STANDING)** — at the YouTube publish: add "▶ Next episode: What is Y′CbCr Texture? — <Ep13 YouTube URL>" to Ep12's YouTube description, and re-point Ep12's end screen from the series playlist to Ep13. At the Jan 13 feed launch: append the final line "Episode 13 — What is Y′CbCr Texture? — is out now: <Ep13 Reel URL>" to Ep12's Reel caption. (Ep13's own caption and description already carry their Previous lines, above.)
+- ☐ **Series TOC post — patch the link (STANDING)** — at the Jan 13 feed launch: edit the Page's intro post (https://www.facebook.com/share/p/1NJmG2RgFc/) to replace Ep13's entry with its Reel link.
+- ☐ **Facebook — profile share** — François shares the Page post to his personal profile with a short personal note. URL: 
+- ☐ **YouTube Shorts (portrait)** — same portrait file. URL: 
+- ☐ **TikTok (portrait, full episode)** — the show TikTok (new account, created Dec 28, 2026). URL: 
+- ☐ **Instagram Reels (portrait)** — from the show account @ColorHuesAndOtherSorcery (new account, once created). ☐ Threads cross-post (show Threads, same account). URL: 
+- ☐ **LinkedIn (native video + insight lines)** — per the settled pace (Nov 30, 2026): episode posts run in sync with the weekly releases once the Ep1–Ep6 catch-up completes, LinkedIn last in the launch sequence; no Ep13 draft yet in `publishing/linkedin-plan.md`. URL: 
+
+### CONDITIONAL
+- ☐ **Facebook Groups (VFX / graphics)** — URL: 
+- ☐ **Reddit** — URL: 
+- ☐ **X / Bluesky thread** — URL: 
+- ☐ **ArtStation** — URL: 
+
+### LAGGING / OWNED
+- ☐ **Episode page** — URL: 
+
+## Episode 14: What is DCI-P3?
+
+**Episode:** 14 · **Slug:** ep14-dci-p3 · **Status:** **PACKAGE PREPARED Dec 5, 2026 — stage as UNLISTED after the owner's Mac rebuild with the Dec 5 audit fix below; publish pending the owner's go.** (This instance, both assets, all 7 Studio subtitle tracks, the STANDARD-NAME CHIPS AUDIT + FIX below.) The feed launch is Wed Jan 20, 2027. Production: the cinema gamut episode — DCI-P3 (born in the cinema, 2005, part of the DCDM specification) versus Display P3 (the same primaries repackaged as an ordinary RGB display space: D65 white point, sRGB transfer curve, Apple 2015, SMPTE EG 432-1), the head-to-head (same triangle, different white — theater white vs D65, gamma 2.6 / 48 cd/m² / 12-bit X′Y′Z′ in a DCP versus the sRGB curve at screen brightness), and P3 as the series' wide-gamut yardstick (laser-phosphor projectors, QLED, Dolby Vision mastering ≥ 99% of P3). Finals 150.73 s landscape / 150.73 s portrait (2:31), 7 subtitle streams each (EN + fr/es/it/pa/pt/zh — Portuguese is a SINGLE unsplit track for this episode, and there is NO Hindi track — whether Ep14 gets one is the owner's call, still open). NO studio dubs recorded. Card hue 347.6°. Finals live in `episodes/ep14-dci-p3/out/` (landscape + portrait with-intro-outro cuts) — the owner's Mac finals were built Dec 4, 2026 (150.73 s); **the Dec 5 audit fix below is NOT in those Mac finals — the upload copy must come from a fresh Mac rebuild (clean + build, ep14-dci-p3) after the Dec 5 sync.** The Mac was offline when this package was prepared (Dec 5, 2026 evening — the owner is out reviewing), so the Mac finals could not be re-read; the VM finals were verified instead (150.733 s, 7 subtitle streams each, post-fix).
+
+**STANDARD-NAME CHIPS AUDIT — Dec 5, 2026:** under the owner's Dec 5, 2026 standing rule (standard names on screen when mentioned), every designation in Ep14's narration was audited against the episode's timing basis — this episode has NO timings.json/ASR; timings are word-share (panels.py NARR windows, the same basis as the burned captions and the EN SRT cue boundaries; final-cut = plain + 10 s intro card). Mentions (plain → final-cut): beat 1 "DCI-P3" (0.0 → 0:10) · "Digital Cinema Initiatives / DCDM" (DCDM ≈11.8 → ≈0:21.8) · "sRGB" (≈20.9 → ≈0:30.9) · beat 2 "Display P3" (21.7 → 0:31.7) · "D65" (≈28.4–31.2 → ≈0:38.4) · "sRGB curve" (≈33.9–37.9 → ≈0:43.9) · "SMPTE EG 432-1" (≈43.8–47.9 → ≈0:53.8) · beat 3 "DCI-P3 / Display P3 / D65" (D65 ≈76.5 → ≈1:26.5) · "DCP" (≈89 → ≈1:39) · "X′Y′Z′" (35.0 into beat 3 → ≈1:40.1) · "sRGB curve" (≈85.4–90.4 → ≈1:35.4) · beat 4 "QLED" (≈119.2–121.4 → ≈2:09.2) · "Dolby Vision" (≈121.4–126.4 → ≈2:11.4). Covered as designed: every other designation is carried by a permanent on-screen label present for its whole beat in both orientations — beat 1's "DCI-P3" + "Introduced 2005 · DCI" + "Part of the DCDM spec" and the "sRGB" triangle label; beat 2's "Display P3", "Apple · wide-gamut displays · D65", "sRGB transfer curve" and "Spec — SMPTE EG 432-1"; beat 3's two space names, the D65 dot + "(0.313, 0.329)" line, and the spec table's "Display P3 — sRGB curve" and "DCI-P3 — DCP · cinema projector" rows; beat 4's "QLED screen" and "Dolby Vision mastering" bar labels. **One gap found and fixed at the source (Dec 5, 2026): X′Y′Z′ was spoken ("films travel inside a DCP as twelve-bit X Y Z") but appeared NOWHERE in either orientation's visuals — it existed only in the caption spelling table (panels.py DISPLAY).** Fix: a `name_chip()` in the Ep10 design (dark (26,26,34) rounded chip, bold white 30 px designation, muted 18 px caption, 3 px outline, fade + 10 px rise over 0.35 s) added to beat 3 of both `episodes/ep14-dci-p3/make_clips.py` and `make_portrait_clips.py` — "X′Y′Z′" / "12-bit · carried in the DCP", outline in the episode's rose (255, 80, 110), rising at the word-share onset (segment 35.0 s), held to 39.5 s, out by 40.1 s. Placement: landscape top-left, clear of the locus; portrait at y 185 — the first placement (y 56) was verified in the clip but the built portrait final showed it hidden behind the persistent beat header, so it was moved below the header band, above the locus, clear of the inset and the caption zone, and re-verified in the final. Beat-3 clips re-rendered (30 fps, both orientations); VM clean rebuild verified: finals unchanged (150.73 s both orientations, 7 subtitle streams, cue counts unchanged); frames verified at final-cut 101.5 s in both finals. **Mac sync PENDING (Dec 5, 2026 evening): the Mac was offline while this package was prepared, so the changed sources + both re-rendered clips could not be synced or byte-verified — sync them when it is back, then the owner's Mac rebuild is required before staging** (command in the prep report).
+
+### Release details
+- **Title:** What is DCI-P3?
+- **Description:**
+```
+Episode 14 of Color, Hues, And Other Sorcery, a series explaining the complicated science of color.
+
+0:00 Intro
+0:10 DCI-P3
+0:31 Display P3
+1:05 Same triangle, different white
+2:00 The wide-gamut yardstick
+
+▶ Previous episode: What is Y′CbCr Texture? — <Ep13 YouTube URL, filled in at Ep13's publish>
+
+© 2026 François Coulombe — all rights reserved.
+
+#ColorScience #ComputerGraphics #ColorTheory
+```
+  (Chapter list also lives in `episodes/ep14-dci-p3/chapters.md` — created Dec 5, 2026 at this package's preparation; timestamps = 10 s intro card + cumulative segment durations 21.67 / 33.44 / 55.50 / 22.10 from the built EN SRT's beat boundaries. Chapter titles are the build's HEADERS list, the Ep4/Ep5/Ep6 convention.)
+- **Facebook caption (use verbatim, with the YouTube URL filled in):**
+```
+What is DCI-P3? — Episode 14 of Color, Hues, And Other Sorcery is live.
+DCI-P3 is the wide gamut born in the cinema — the triangle movies are packaged in. Display P3 takes those exact same primaries and repackages them for phones and monitors: a D65 white point and the familiar sRGB curve. Same triangle, different white, different curve — confuse the two and the whites shift. And P3 is the yardstick: when a projector, a screen or a mastering display brags about wide color, P3 is the bar it is measured against.
+Watch it on YouTube: <YouTube URL>
+By François Coulombe.
+Episode 13 — What is Y′CbCr Texture? — previous episode: <Ep13 Reel URL, filled in at the Jan 20 feed launch>
+#ColorScience #ComputerGraphics #ColorTheory
+```
+- **Captions / subtitles status:** all 7 Studio files PREPARED Dec 5, 2026 (upload and publish at staging): EN (Studio file `episodes/ep14-dci-p3/subtitles/ep14-dci-p3.en.studio.srt`, built from the plain `ep14-dci-p3.en.srt` + 10 s intro-card shift, 38 cues; first cue 10.000 s) · FR (`ep14-dci-p3.fr.studio.srt`, 33 cues) · ES (`ep14-dci-p3.es.studio.srt`, 33 cues) · IT (`ep14-dci-p3.it.studio.srt`, 31 cues) · PA (`ep14-dci-p3.pa.studio.srt`, 31 cues) · PT — SINGLE unsplit track (`ep14-dci-p3.pt.studio.srt`, 31 cues; this episode's Portuguese was never split into pt-BR / pt-PT — one Portuguese track only) · ZH (`ep14-dci-p3.zh.studio.srt`, 30 cues) · HI ☐ — no Hindi track exists for Ep14 (owner's call, still open). Every track's first cue verified as Ep14's own beat-1 opening — "DCI-P3 is a color gamut born in the cinema." — in its own language.
+- **Hashtags / tags:** per the YouTube metadata standard (Dec 4, 2026): core tag set + Ep14-specific tags `dci-p3, display p3, wide gamut, digital cinema, p3 color`; hashtags `#ColorScience #ComputerGraphics #ColorTheory` as the description's last line; category Science & Technology; title/description language English; end screen per the standard (this episode's end screen → series playlist; it is the latest until Ep15 publishes).
+- **AI disclosure:** Yes — synthetic narration voice (set on every upload that offers the setting)
+- **Thumbnail / title-card check:** ☑ verified on the extracted landscape intro-card frame — title-first card reads "What is DCI-P3?" in Ep14's hue (347.6° rotation; centre-tile hue measured ≈21°, consistent with the series' landed-hue offset from the orange base, cf. Ep13's 210.1° → ≈238°), label-free centre tile; cover asset: `publishing/assets/ep14-reel-cover-introcard.png` (settled 6.5 s frame of the portrait card)
+- **Custom YouTube thumbnail:** `publishing/assets/ep14-youtube-thumbnail.png` — apply at upload.
+
+### CORE
+
+**Launch order for this launch (cadence split, Dec 4, 2026):** YouTube publishes when ready — stage as Unlisted, flip to Public on the owner's go, with the playlist append and the Ep13 chain edits at the flip. The feed launch follows on Wed Jan 20, 2027: Facebook first (Page post + profile share), then Shorts / TikTok / Reels when online, **LinkedIn last**.
+
+- ☐ **YouTube (landscape)** — package prepared Dec 5, 2026 (this instance, both assets, all 7 Studio subtitle tracks, the STANDARD-NAME CHIPS AUDIT + FIX above). Stage as UNLISTED, verify, flip to Public on the owner's go; append to playlist PLWO5bX6m1JgA at END, verify order Ep1 → Ep14; Ep13 chain edits at the flip (below). Title/description/chapters exact as above; audience Not made for kids; AI disclosure Yes; custom thumbnail `publishing/assets/ep14-youtube-thumbnail.png`; end screen → series playlist (switches to Ep15 at Ep15's publish). Upload copy: the Mac landscape final, `episodes/ep14-dci-p3/out/ep14-dci-p3-episode-landscape-with-intro-outro.mp4` (150.73 s) — **from the owner's Mac rebuild with the Dec 5 audit fix (rebuild required first; his current Mac finals predate it)**. URL: 
+- ☐ **Facebook — Page post (portrait — Reels / native video)** — at the Wed Jan 20, 2027 feed launch: NEW Reel via the Reel creator, as the Page, public, AI-content label ON, caption verbatim as above with the YouTube URL filled in, cover = `publishing/assets/ep14-reel-cover-introcard.png` — wait at least 1 minute after the cover upload before publishing; verify on the Page's Reels grid. URL: 
+- ☐ **Cross-link chain (STANDING)** — at the YouTube publish: add "▶ Next episode: What is DCI-P3? — <Ep14 YouTube URL>" to Ep13's YouTube description, and re-point Ep13's end screen from the series playlist to Ep14. At the Jan 20 feed launch: append the final line "Episode 14 — What is DCI-P3? — is out now: <Ep14 Reel URL>" to Ep13's Reel caption. (Ep14's own caption and description already carry their Previous lines, above.)
+- ☐ **Series TOC post — patch the link (STANDING)** — at the Jan 20 feed launch: edit the Page's intro post (https://www.facebook.com/share/p/1NJmG2RgFc/) to replace Ep14's entry with its Reel link.
+- ☐ **Facebook — profile share** — François shares the Page post to his personal profile with a short personal note. URL: 
+- ☐ **YouTube Shorts (portrait)** — same portrait file. URL: 
+- ☐ **TikTok (portrait, full episode)** — the show TikTok (new account, created Dec 28, 2026). URL: 
+- ☐ **Instagram Reels (portrait)** — from the show account @ColorHuesAndOtherSorcery (new account, once created). ☐ Threads cross-post (show Threads, same account). URL: 
+- ☐ **LinkedIn (native video + insight lines)** — per the settled pace (Nov 30, 2026): episode posts run in sync with the weekly releases once the Ep1–Ep6 catch-up completes, LinkedIn last in the launch sequence; no Ep14 draft yet in `publishing/linkedin-plan.md`. URL: 
 
 ### CONDITIONAL
 - ☐ **Facebook Groups (VFX / graphics)** — URL: 

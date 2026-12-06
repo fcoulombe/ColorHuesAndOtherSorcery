@@ -4,6 +4,9 @@
 Split Dec 4, 2026: this episode is the combined Y'CbCr episode's
 beats 3-6 (conversion matrix, range, chroma subsampling, plane
 layout), renumbered 1-4 with their takes, clips and timings intact.
+Intro beat added Dec 5, 2026 (owner direction — present the matrix
+before taking it apart): the new beat 1 presents the conversion;
+the four Dec 4 beats follow as 2-5, unchanged.
 
 Outputs (out/):
   ep12-ycbcr-matrix-episode-landscape.mp4 / -with-intro.mp4 / -with-intro-outro.mp4
@@ -228,8 +231,8 @@ def _bed_gain_db(audio, frag):
         return -33.25
 
 
-BEAT_CLIP = {1: 1, 2: 2, 3: 3, 4: 4}  # beat -> clips/beatN.mp4
-NBEATS = 4
+BEAT_CLIP = {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}  # beat -> clips/beatN.mp4
+NBEATS = 5
 
 
 def run(cmd):
@@ -277,8 +280,8 @@ def loop_fc(clip, target, slowed=1.0, out="v"):
 # Rendered programmatically here, so headers re-render per language.
 from PIL import Image as _Image, ImageDraw as _ImageDraw, ImageFont as _ImageFont  # noqa: E402
 
-HEADERS = ["Conversion sRGB to Y'CbCr", "Range — full vs TV",
-           "Chroma subsampling", "Plane layout"]
+HEADERS = ["The conversion is a matrix", "Conversion sRGB to Y'CbCr",
+           "Range — full vs TV", "Chroma subsampling", "Plane layout"]
 HDR_DIR = os.path.join(HERE, "headers")
 os.makedirs(HDR_DIR, exist_ok=True)
 _FB = ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if os.path.exists("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf") else os.path.expanduser("~/Library/Fonts/DejaVuSans-Bold.ttf"))
@@ -318,8 +321,9 @@ SEG_HDR_FILTER = ("[2:v]format=rgba,fade=t=in:st=0:d=0.3:alpha=1,"
 # Since Dec 1, 2026 the pad is bridged by the room-tone bed above
 # (apad's exact digital zeros read as a cut -- see the bed header).
 # Pads carried over from the combined episode (they sat after its
-# beats 4 and 5 — this episode's beats 2 and 3).
-TAIL_PAD = {2: 0.466, 3: 0.361}
+# beats 4 and 5 — the range and subsampling beats; keys shifted +1
+# when the intro beat was inserted, Dec 5, 2026).
+TAIL_PAD = {3: 0.466, 4: 0.361}
 
 seg_durs = {}
 for beat in range(1, NBEATS + 1):
