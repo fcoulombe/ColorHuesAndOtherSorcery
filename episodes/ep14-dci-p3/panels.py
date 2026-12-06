@@ -25,10 +25,11 @@ NARR = [
     "D C I P three is a color gamut born in the cinema. It was introduced in two thousand five by Digital Cinema Initiatives, as part of the D C D M specification that defines how movies are packaged for theatrical distribution. On the chromaticity diagram, its triangle reaches well past s R G B.",
     "Display P three takes those same primaries and repackages them as an ordinary R G B display space. The white point moves to D sixty-five, the standard white of everyday screens, and the transfer curve is the familiar s R G B curve. Apple introduced it in two thousand fifteen, on the iMac and the iPhone, and it is written down as S M P T E E G four three two dash one. When a phone or a monitor brags about P three today, this is the P three it means.",
     "Plot both spaces, and the two triangles land exactly on top of each other — same primaries, same outline. The real differences hide in the fine print. First, the white point. D C I P three aims at a special theater white, noticeably greener than daylight, while Display P three uses plain D sixty-five. Second, the transfer. The cinema version is a pure gamma of two point six, mastered for a dark room at forty-eight candelas per square meter, and films travel inside a D C P as twelve-bit X Y Z. Display P three runs at screen brightness, on the s R G B curve. Confuse the two — grade in one, show it as the other — and the whites shift, and the midtones change contrast. It is the same P three, and it is not the same picture.",
-    "And you have already met P three in this series, as the wide-gamut yardstick. Laser-phosphor projectors top out around it. Q L E D screens reach it easily. Dolby Vision mastering displays must cover at least ninety-nine percent of it. When a device brags about wide color, P three is the bar.",
+    "And you have already met P three in this series, as the wide-gamut yardstick. It sits between the two triangles you already know: a good step wider than s R G B, and still well inside Rec. twenty twenty. When anything brags about wide color, P three is the bar it gets measured against.",
 ]
 DISPLAY = [
     t.replace("D C I P three", "DCI-P3").replace("D C D M", "DCDM")
+     .replace("Rec. twenty twenty", "Rec. 2020")
      .replace("s R G B", "sRGB").replace("Display P three", "Display P3")
      .replace("D sixty-five", "D65").replace("P three", "P3")
      .replace("Q L E D", "QLED").replace("ninety-nine percent", "99 percent")
@@ -138,6 +139,10 @@ def split_sentences(text):
     merged = []
     for s in parts:  # keep quoted speech whole: rejoin fragments split inside a quote
         if merged and (merged[-1].count('"') + merged[-1].count("\u201c")) % 2 == 1:
+            merged[-1] += " " + s
+        elif merged and merged[-1].endswith("Rec."):
+            # "Rec. 2020" (beat 4, Dec 5, 2026): the abbreviation's
+            # period is not a sentence end — rejoin the fragments.
             merged[-1] += " " + s
         else:
             merged.append(s)

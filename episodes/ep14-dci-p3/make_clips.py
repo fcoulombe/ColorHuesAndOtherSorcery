@@ -79,7 +79,14 @@ SEG_DUR = {b: dur(os.path.join(HERE, "audio-umbrella", f"beat{b}.mp3")) / ATEMPO
 
 
 def _sentences(text):
-    return [s.strip() for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s.strip()]
+    parts = [s.strip() for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s.strip()]
+    out = []
+    for s in parts:
+        if out and out[-1].endswith("Rec."):
+            out[-1] += " " + s  # "Rec. twenty twenty" is one designation
+        else:
+            out.append(s)
+    return out
 
 
 def windows(beat):
@@ -105,6 +112,7 @@ LOCUS = [(0.174, 0.005), (0.173, 0.005), (0.171, 0.005), (0.164, 0.011), (0.157,
          (0.665, 0.335), (0.691, 0.308), (0.707, 0.293), (0.726, 0.274), (0.735, 0.265)]
 SRGB = [(0.640, 0.330), (0.300, 0.600), (0.150, 0.060)]
 P3 = [(0.680, 0.320), (0.265, 0.690), (0.150, 0.060)]
+R2020 = [(0.708, 0.292), (0.170, 0.797), (0.131, 0.046)]  # series standard (Ep10)
 D65 = (0.3127, 0.3290)
 DCIW = (0.314, 0.351)
 OX, OY, SC = 300, 640, 640
@@ -401,28 +409,45 @@ def b3(dr, t, T):
               (255, 80, 110), _a)
 
 
-# ---- Beat 4: the yardstick — coverage bars vs the P3 line ----
-ROWS = [
-    ("Laser-phosphor projector", 1.00, "Tops out ≈ P3", (90, 200, 255)),
-    ("QLED screen", 1.00, "Reaches P3 easily", (80, 255, 120)),
-    ("Dolby Vision mastering", 0.99, "≥ 99% of P3", (255, 210, 60)),
-]
+# ---- Beat 4: the yardstick — P3 nested between sRGB and Rec. 2020 ----
+# REWORKED Dec 5, 2026 (owner's no-front-running rule): the device
+# coverage bars (laser-phosphor projector / QLED / Dolby Vision
+# mastering) leaned on topics owned by later, unshipped episodes
+# (Ep25 / Ep26 / Ep15+Ep19) and are gone. The beat now shows the scale
+# itself: the three nested triangles on the same chromaticity diagram
+# as beats 1 and 3 — sRGB inside P3 inside Rec. 2020 (both already
+# covered: sRGB throughout, Rec. 2020 in Ep10). Legend text is present
+# from frame 1 (visual standard 12); the triangles draw on in step
+# with the sentences, and P3 takes an orange halo on the closing line.
 
 def b4(dr, t, T):
-    x0, x1 = 90, 1090
-    dr.text((90, 130), "Gamut coverage — measured against P3", font=F(FB, 32), fill=FG)
-    # yardstick line at 100%
-    dr.line([x1, 185, x1, 600], fill=ACC, width=5)
-    dr.text((x1 - 118, 140), "P3 = 100%", font=F(FB, 26), fill=ACC_TXT)
-    # bars at their final values from frame 1, notes included
-    for i, (lab, frac, note, col) in enumerate(ROWS):
-        y = 230 + i * 135
-        dr.text((90, y - 52), lab, font=F(FB, 30), fill=FG)
-        dr.rectangle([x0, y, x1, y + 44], outline=(110, 110, 118), width=3)
-        dr.rectangle([x0, y, x0 + (x1 - x0) * frac, y + 44], fill=col)
-        dr.text((x0 + (x1 - x0) * frac + 18 if frac < 1 else x0, y + 54),
-                note, font=F(FB, 26), fill=col)
-    dr.text((90, 650), "P3 is the bar for wide color", font=F(FB, 30), fill=ACC_TXT)
+    w = WIN[4]
+    # all text present from frame 1
+    dr.text((800, 200), "Rec. 2020", font=F(FB, 32), fill=(90, 200, 255))
+    dr.text((800, 252), "DCI-P3", font=F(FB, 32), fill=FG)
+    dr.text((800, 304), "sRGB", font=F(FB, 32), fill=(255, 210, 60))
+    dr.text((800, 470), "P3 is the bar for wide color",
+            font=F(FB, 28), fill=ACC_TXT)
+    dr.text((60, 665), "CIE 1931 chromaticity — x →, y ↑",
+            font=F(FR, 22), fill=MUT)
+    # sentence 2: sRGB is named at ~60% of the sentence, Rec. 2020 at
+    # ~92% — start each draw-on just ahead of its mention
+    s2 = w[1][0] + 0.45 * (w[1][1] - w[1][0])
+    s3 = w[1][0] + 0.78 * (w[1][1] - w[1][0])
+    if t > s3:
+        draw_tri(dr, R2020, (90, 200, 255), 5,
+                 frac=min(1, (t - s3) / 2.2), dots=False)
+    if t > s2:
+        draw_tri(dr, SRGB, (255, 210, 60), 5,
+                 frac=min(1, (t - s2) / 2.2), dots=False)
+    # sentence 3: P3 takes the yardstick halo — an orange underlay
+    # grows in under its white outline over the first 0.8 s
+    if t > w[2][0]:
+        hw = 6 + int(5 * ease((t - w[2][0]) / 0.8))
+        if hw > 6:
+            draw_tri(dr, P3, ACC, hw, frac=1.0, dots=False)
+    # sentence 1: the P3 triangle itself draws on
+    draw_tri(dr, P3, (255, 255, 255), 6, frac=min(1, t / 3.0))
 
 
 def main():
@@ -434,7 +459,7 @@ def main():
     if not only or 3 in only:
         render_long(3, b3, seg_dur(3), base=BASE3)
     if not only or 4 in only:
-        render_long(4, b4, seg_dur(4))
+        render_long(4, b4, seg_dur(4), base=BASE)
     print("all animated clips done")
 
 

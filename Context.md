@@ -361,6 +361,29 @@ undecided; the videos are the live production track.
 - Open manuscript flags awaiting the owner: Ep2 heading typo "CMKY", Transfer
   Function covered in both Ep5 and Ep6, LUV named in Ep4's title with no
   subsection.
+- Ep2 must mention RGB and CMYK by name (owner, Dec 5, 2026 — he wrote
+  "CMKY"; CMYK is the correct spelling). Audit Dec 5, 2026: both are already
+  in the narration (Ch2 is the RGB model; Ch3 names CMYK in full), the
+  on-screen headers ("RGB Color Model", mid-beat "CMYK Color Model", the
+  models-lineup chip) and the tags. Any future Ep2 rewrite/re-voice must keep
+  both mentions. The episode title names neither (the manuscript heading
+  names both); a title change needs new intro cards + re-upload — separate
+  owner decision. No video regen was ordered with this ruling.
+- Ep3 must say HSV and HSL — HSL named alongside HSV (owner, Dec 5, 2026).
+  Audit Dec 5, 2026: HSL is already named in the narration (beats 1, 4, 5, 6),
+  the on-screen headers ("HSV / HSL", "HSV / HSL Geometries"), the chapters
+  and the tags. Any future Ep3 rewrite/re-voice must keep HSL alongside HSV.
+  The episode title names HSV only (the manuscript section is "HSV / HSL");
+  a title change needs new intro cards + re-upload — separate owner decision.
+  No video regen was ordered with this ruling.
+- No front-running later episodes' topics (owner, Dec 5, 2026): an episode
+  may introduce its own subject, but must not lean on topics owned by
+  later, unshipped episodes — no depth on projectors (Ep25), HDR / Dolby
+  Vision (Ep15 / Ep19) or screens (Ep26) before their episodes ship.
+  Ground new material in what the series has already covered. (First
+  applied Dec 5, 2026: Ep14's yardstick beat was reworked — the
+  projector / QLED / Dolby Vision device bars were replaced by the
+  sRGB ⊂ P3 ⊂ Rec. 2020 nested-triangles scale.)
 
 ## Episodes
 
