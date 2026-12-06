@@ -108,3 +108,37 @@ is a separate step). The owner's Mac rebuild owns the
 deliverable finals: `python3 clean_all.py ep12-ycbcr-texture`
 then the PATH-prefixed `build_all.py ep12-ycbcr-texture`
 (folder slug until the rename pass).
+
+## Dec 5, 2026 — staged UNLISTED on YouTube
+
+Staged UNLISTED Dec 5, 2026 (~19:29 EST):
+https://youtu.be/4804e7HVsd8 — publish pending the owner's go.
+Full package verified at staging: title and description
+verbatim (Previous → Episode 12, https://youtu.be/kPvasgKA9FY),
+custom thumbnail (publishing/assets/ep13-youtube-thumbnail.png),
+15 tags (core set + ycbcr texture, sampler ycbcr conversion,
+vulkan, ycbcr conversion, multiplanar formats), category
+Science & Technology, AI disclosure Yes, end screen → series
+playlist, all 8 subtitle tracks published (EN + fr/es/it/pa/
+pt-BR/pt-PT/zh — Portuguese SPLIT; no Hindi track, owner's
+call still open). The upload copy is the owner's Mac landscape
+final from his Dec 5, 2026 rebuild (clean + build, SUMMARY OK;
+315.93 s landscape / 316.03 s portrait, 8 subtitle streams),
+which carries the Dec 5, 2026 standard-name chips audit fixes
+(beat-1 sRGB chip; beat-2 model emphasis retimed to the ASR
+onsets). Feed launch stays Wed Jan 13, 2027.
+
+## Dec 5, 2026 — PUBLISHED on YouTube
+
+Published PUBLIC Dec 5, 2026 (~19:51 EST) on the owner's go:
+https://youtu.be/4804e7HVsd8. Appended to playlist
+PLWO5bX6m1JgA at END; public order verified Ep1 → Ep13 with
+Ep13 last (13 videos). Ep12 chain done at the flip: Ep12's
+description gained "▶ Next episode: What is Y′CbCr Texture? —
+https://youtu.be/4804e7HVsd8" and Ep12's end screen re-pointed
+from the series playlist to Ep13. Full package as staged (see
+the staging entry above): title/description verbatim, custom
+thumbnail, 15 tags, Science & Technology, AI disclosure Yes,
+all 8 subtitle tracks live in the CC menu; full metadata
+standard verified on the public page. Feed launch stays
+Wed Jan 13, 2027.
