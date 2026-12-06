@@ -5,11 +5,11 @@ from the built segment durations; the intro card is 10 s):
 
 ```
 0:00 Intro
-0:10 Pointer's gamut
-1:12 DCI-P3
-1:34 Display P3
-2:08 Same triangle, different white
-3:03 The wide-gamut yardstick
+0:10 DCI-P3
+0:32 Pointer's gamut
+1:26 Display P3
+2:00 Same triangle, different white
+2:55 The wide-gamut yardstick
 ```
 
 2026-12-05: created at launch-package preparation (the episode
@@ -39,3 +39,14 @@ triangle. Beat 1 grew 54.21 → 62.13 s; current segments are
 62.13 / 22.21 / 33.85 / 55.51 / 22.04 s (plain 195.75 s), putting
 the boundaries at 1:12 / 1:34 / 2:08 / 3:03. Finals: 212.80 s
 both orientations. The next re-staging uses the marks above.
+
+RECOMPUTED 2026-12-06 (opening restructure): the owner rejected
+the lead-in fix the same day — the DCI-P3 beat should simply open
+the episode and then chain into Pointer's gamut. The DCI-P3 beat
+now opens the episode
+and the Pointer beat chains in second, reverted to its pre-lead-in
+form (original take and renders; the lead-in sentences are removed
+in all 7 languages). Segments are back to 22.21 / 54.21 / 33.85 /
+55.51 / 22.04 s (plain 187.82 s), boundaries at 0:32 / 1:26 /
+2:00 / 2:55. Finals: 204.87 s both orientations. The marks above
+are the current ones.

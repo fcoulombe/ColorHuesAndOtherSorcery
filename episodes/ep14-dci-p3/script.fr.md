@@ -4,11 +4,11 @@ Machine draft — native review recommended before publishing.
 
 Sentence-aligned 1:1 with script.md (English). Core technical terms follow files/i18n/glossary.md.
 
-## Beat 1 — Pointer's gamut
-"Cet épisode parle de P3 — le grand triangle dans lequel les films sont conditionnés. Mais pourquoi ce triangle a-t-il exactement cette taille? Il n'a pas été choisi au hasard. En 1980, Michael Pointer a mesuré les couleurs que les surfaces réelles reflètent — peintures, tissus, peau, feuilles — sous une lumière diffuse. Cet ensemble mesuré, le gamut de Pointer, remplit 47,9 % du diagramme xy CIE 1931. Et depuis, c'est l'étalon auquel chaque espace de couleur est noté : quelle part du gamut de Pointer votre triangle peut-il couvrir? sRGB en couvre 69,4 %. P3 en couvre 86,9 %. Le Rec. 2020 en couvre 99,9 %. Alors quand cet épisode appelle P3 l'étalon du large gamut, il s'appuie sur une mesure."
-
-## Beat 2 — DCI-P3
+## Beat 1 — DCI-P3
 "DCI-P3 est un gamut de couleurs né au cinéma. Il a été introduit en 2005 par Digital Cinema Initiatives, dans le cadre de la spécification DCDM qui définit comment les films sont conditionnés pour la distribution en salles. Sur le diagramme de chromaticité, son triangle s'étend bien au-delà de sRGB."
+
+## Beat 2 — Pointer's gamut
+"Pourquoi le triangle de P3 a-t-il exactement cette taille? Il n'a pas été choisi au hasard. En 1980, Michael Pointer a mesuré les couleurs que les surfaces réelles reflètent — peintures, tissus, peau, feuilles — sous une lumière diffuse. Cet ensemble mesuré, le gamut de Pointer, remplit 47,9 % du diagramme xy CIE 1931. Et depuis, c'est l'étalon auquel chaque espace de couleur est noté : quelle part du gamut de Pointer votre triangle peut-il couvrir? sRGB en couvre 69,4 %. P3 en couvre 86,9 %. Le Rec. 2020 en couvre 99,9 %. Alors quand cet épisode appelle P3 l'étalon du large gamut, il s'appuie sur une mesure."
 
 ## Beat 3 — Display P3
 "Display P3 reprend ces mêmes primaires et les reconditionne en un espace d'affichage RGB ordinaire. Le point blanc passe à D65, le blanc standard des écrans du quotidien, et la courbe de transfert est la familière courbe sRGB. Apple l'a introduit en 2015, sur l'iMac et l'iPhone, et il est décrit dans le document SMPTE EG 432-1. Quand un téléphone ou un moniteur se vante de P3 aujourd'hui, c'est de ce P3-là qu'il s'agit."

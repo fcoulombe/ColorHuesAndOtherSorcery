@@ -4,11 +4,11 @@ Machine draft — native review recommended before publishing.
 
 Sentence-aligned 1:1 with script.md (English). Core technical terms follow files/i18n/glossary.md.
 
-## Beat 1 — Pointer's gamut
-"本集讲的是 P3——电影打包所用的那个宽三角形。 但为什么那个三角形恰好是这个大小？ 它不是随意选定的。 1980年，Michael Pointer 测量了真实表面反射的颜色——油漆、织物、皮肤、树叶——在漫射光之下。 这个测量得到的集合，即 Pointer 色域，占据了 CIE 1931 xy 图的 47.9%。 从那时起，它就是衡量每个色彩空间的标尺：你的三角形能覆盖 Pointer 色域的多少？ sRGB 覆盖了其中的 69.4%。 P3 覆盖了 86.9%。 Rec. 2020 覆盖了 99.9%。 所以，当本集称 P3 为广色域的标尺时，它依据的是一次测量。"
-
-## Beat 2 — DCI-P3
+## Beat 1 — DCI-P3
 "DCI-P3 是一个诞生于电影的色域。 它由数字电影倡导组织于2005年推出，是 DCDM 规范的一部分，该规范定义了电影如何打包用于影院发行。 在色度图上，它的三角形远远超出了 sRGB。"
+
+## Beat 2 — Pointer's gamut
+"为什么 P3 的三角形恰好是这个大小？ 它不是随意选定的。 1980年，Michael Pointer 测量了真实表面反射的颜色——油漆、织物、皮肤、树叶——在漫射光之下。 这个测量得到的集合，即 Pointer 色域，占据了 CIE 1931 xy 图的 47.9%。 从那时起，它就是衡量每个色彩空间的标尺：你的三角形能覆盖 Pointer 色域的多少？ sRGB 覆盖了其中的 69.4%。 P3 覆盖了 86.9%。 Rec. 2020 覆盖了 99.9%。 所以，当本集称 P3 为广色域的标尺时，它依据的是一次测量。"
 
 ## Beat 3 — Display P3
 "Display P3 采用相同的三原色，将它们重新包装成一个普通的 RGB 显示色彩空间。 白点变为 D65，即日常屏幕的标准白，传输曲线则是大家熟悉的 sRGB 曲线。 苹果在2015年推出了它，用于 iMac 和 iPhone，它被记录在 SMPTE EG 432-1 文档中。 如今当一部手机或显示器宣称支持 P3 时，指的就是这个 P3。"

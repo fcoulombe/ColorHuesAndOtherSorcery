@@ -10,12 +10,11 @@ Grounding: beats 2–3 paraphrase the two source sentences (plus the D65
 white point for Display P3, from the Wikipedia article the tab links —
 diagram data only).
 
-POINTER INTRO (Dec 6, 2026, owner decision): a new opening beat,
-"Pointer's gamut", now frames the episode — why is P3's triangle that
-size? Michael R. Pointer (1980) measured the colors real surfaces
-reflect (diffuse reflection); that measured set is the yardstick every
-color space gets graded against, and beat 5's "wide-gamut yardstick"
-line lands on the ground it lays. Coverage figures are TFTCentral's
+POINTER BEAT (Dec 6, 2026, owner decision): a new beat, "Pointer's
+gamut" — why is P3's triangle that size? Michael R. Pointer (1980)
+measured the colors real surfaces reflect (diffuse reflection); that
+measured set is the yardstick every color space gets graded against,
+and beat 5's "wide-gamut yardstick" line lands on the ground it lays. Coverage figures are TFTCentral's
 calculations from Pointer's data, CIE 1931 xy: Pointer's gamut =
 47.9% of all xy chromaticities; coverage OF Pointer's gamut — sRGB /
 Rec.709 69.4%, DCI-P3 86.9%, Rec.2020 99.9% (the u'v' figures are a
@@ -35,15 +34,17 @@ against triangles the series has already covered — sRGB and Rec. 2020
 (Ep10). The pre-rework script is script-pre-rework.bak.md; the old take
 is audio-umbrella/beat4-pre-rework.bak.mp3.
 
-LEAD-IN FIX (Dec 6, 2026, owner review of the Pointer cut): beat 1
-opened by asking why P3's triangle is that size before the episode
-had introduced P3 at all. Pointer stays as beat 1, but the beat now
-opens with a lead-in that names the subject first ("This episode is
-about P three — the wide triangle movies are packaged in. But why is
-that triangle exactly that size?"); every later sentence is unchanged.
-The P3 triangle draws in on the diagram during the lead-in so the
-question lands on a visible triangle, then clears before Pointer's
-region draws. Pre-fix take: audio-umbrella/beat1-pre-leadin.bak.mp3.
+OPENING RESTRUCTURE (Dec 6, 2026, owner decision, superseding the
+same-day lead-in fix, which he called a mistake): the Pointer beat
+originally opened the episode, asking why P3's triangle is that size
+before the episode had introduced P3 at all. A spoken lead-in naming
+the subject first was tried and rejected. The episode now opens with
+the DCI-P3 beat (which introduces the colorspace) and the Pointer
+beat chains in second, reverted to its original form — it opens on
+the question, "Why is P three's triangle exactly that size?" The
+lead-in take and renders are kept as beat1-leadin-rejected.bak /
+beat1-leadin.bak.mp4; the Pointer beat's production take is
+audio-umbrella/beat2.mp3 (the pre-lead-in take, formerly beat 1).
 
 EXPANSION (Nov 26, 2026, owner request: "give more info about DCI-P3 vs
 Display P3"): beat 2 expanded and a new beat 3 added, so the comparison
@@ -56,11 +57,11 @@ X′Y′Z′ in a DCP. Per the owner's Ep8 ruling, no coordinate decimals are
 recited in the narration — the numbers live on screen in the diagrams
 and spec chips.
 
-## Beat 1 — Pointer's gamut (clip: beat1.mp4)
-"This episode is about P three — the wide triangle movies are packaged in. But why is that triangle exactly that size? It was not picked at random. In nineteen eighty, Michael Pointer measured the colors that real surfaces reflect — paints, fabrics, skin, leaves — under diffuse light. That measured set, Pointer's gamut, fills forty-seven point nine percent of the C I E nineteen thirty-one x y diagram. And ever since, it is the yardstick every color space gets graded against: how much of Pointer's gamut can your triangle cover? s R G B covers sixty-nine point four percent. P three covers eighty-six point nine percent. Rec. twenty twenty covers ninety-nine point nine percent. So when this episode calls P three the wide-gamut yardstick, it stands on a measurement."
-
-## Beat 2 — DCI-P3 (clip: beat2.mp4)
+## Beat 1 — DCI-P3 (clip: beat1.mp4)
 "D C I P three is a color gamut born in the cinema. It was introduced in two thousand five by Digital Cinema Initiatives, as part of the D C D M specification that defines how movies are packaged for theatrical distribution. On the chromaticity diagram, its triangle reaches well past s R G B."
+
+## Beat 2 — Pointer's gamut (clip: beat2.mp4)
+"Why is P three's triangle exactly that size? It was not picked at random. In nineteen eighty, Michael Pointer measured the colors that real surfaces reflect — paints, fabrics, skin, leaves — under diffuse light. That measured set, Pointer's gamut, fills forty-seven point nine percent of the C I E nineteen thirty-one x y diagram. And ever since, it is the yardstick every color space gets graded against: how much of Pointer's gamut can your triangle cover? s R G B covers sixty-nine point four percent. P three covers eighty-six point nine percent. Rec. twenty twenty covers ninety-nine point nine percent. So when this episode calls P three the wide-gamut yardstick, it stands on a measurement."
 
 ## Beat 3 — Display P3 (clip: beat3.mp4)
 "Display P three takes those same primaries and repackages them as an ordinary R G B display space. The white point moves to D sixty-five, the standard white of everyday screens, and the transfer curve is the familiar s R G B curve. Apple introduced it in two thousand fifteen, on the iMac and the iPhone, and it is written down as S M P T E E G four three two dash one. When a phone or a monitor brags about P three today, this is the P three it means."

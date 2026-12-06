@@ -1,179 +1,175 @@
 1
-00:00:00,000 --> 00:00:07,639
-Cet épisode parle de P3 — le grand triangle dans lequel les films sont conditionnés.
-
-2
-00:00:07,639 --> 00:00:11,714
-Mais pourquoi ce triangle a-t-il exactement cette taille?
-
-3
-00:00:11,714 --> 00:00:15,279
-Il n'a pas été choisi au hasard.
-
-4
-00:00:15,279 --> 00:00:22,409
-En 1980, Michael Pointer a mesuré les couleurs que les surfaces réelles reflètent —
-
-5
-00:00:22,409 --> 00:00:26,992
-peintures, tissus, peau, feuilles — sous une lumière diffuse.
-
-6
-00:00:26,992 --> 00:00:34,632
-Cet ensemble mesuré, le gamut de Pointer, remplit 47,9 % du diagramme xy CIE 1931.
-
-7
-00:00:34,632 --> 00:00:40,743
-Et depuis, c'est l'étalon auquel chaque espace de couleur est noté :
-
-8
-00:00:40,743 --> 00:00:45,836
-quelle part du gamut de Pointer votre triangle peut-il couvrir?
-
-9
-00:00:45,836 --> 00:00:48,383
-sRGB en couvre 69,4 %.
-
-10
-00:00:48,383 --> 00:00:50,929
-P3 en couvre 86,9 %.
-
-11
-00:00:50,929 --> 00:00:54,494
-Le Rec. 2020 en couvre 99,9 %.
-
-12
-00:00:54,494 --> 00:00:59,587
-Alors quand cet épisode appelle P3 l'étalon du large gamut,
-
-13
-00:00:59,587 --> 00:01:02,133
-il s'appuie sur une mesure.
-
-14
-00:01:02,133 --> 00:01:06,131
+00:00:00,000 --> 00:00:03,998
 DCI-P3 est un gamut de couleurs né au cinéma.
 
-15
-00:01:06,131 --> 00:01:10,574
+2
+00:00:03,998 --> 00:00:08,440
 Il a été introduit en 2005 par Digital Cinema Initiatives,
 
-16
-00:01:10,574 --> 00:01:13,683
+3
+00:00:08,440 --> 00:00:11,550
 dans le cadre de la spécification DCDM
 
-17
-00:01:13,683 --> 00:01:19,014
+4
+00:00:11,550 --> 00:00:16,880
 qui définit comment les films sont conditionnés pour la distribution en salles.
 
-18
-00:01:19,014 --> 00:01:24,344
+5
+00:00:16,880 --> 00:00:22,211
 Sur le diagramme de chromaticité, son triangle s'étend bien au-delà de sRGB.
 
-19
-00:01:24,344 --> 00:01:27,089
+6
+00:00:22,211 --> 00:00:26,728
+Pourquoi le triangle de P3 a-t-il exactement cette taille?
+
+7
+00:00:26,728 --> 00:00:30,242
+Il n'a pas été choisi au hasard.
+
+8
+00:00:30,242 --> 00:00:37,268
+En 1980, Michael Pointer a mesuré les couleurs que les surfaces réelles reflètent —
+
+9
+00:00:37,268 --> 00:00:41,786
+peintures, tissus, peau, feuilles — sous une lumière diffuse.
+
+10
+00:00:41,786 --> 00:00:49,314
+Cet ensemble mesuré, le gamut de Pointer, remplit 47,9 % du diagramme xy CIE 1931.
+
+11
+00:00:49,314 --> 00:00:55,338
+Et depuis, c'est l'étalon auquel chaque espace de couleur est noté :
+
+12
+00:00:55,338 --> 00:01:00,357
+quelle part du gamut de Pointer votre triangle peut-il couvrir?
+
+13
+00:01:00,357 --> 00:01:02,866
+sRGB en couvre 69,4 %.
+
+14
+00:01:02,866 --> 00:01:05,376
+P3 en couvre 86,9 %.
+
+15
+00:01:05,376 --> 00:01:08,889
+Le Rec. 2020 en couvre 99,9 %.
+
+16
+00:01:08,889 --> 00:01:13,908
+Alors quand cet épisode appelle P3 l'étalon du large gamut,
+
+17
+00:01:13,908 --> 00:01:16,418
+il s'appuie sur une mesure.
+
+18
+00:01:16,418 --> 00:01:19,162
 Display P3 reprend ces mêmes primaires
 
-20
-00:01:27,089 --> 00:01:31,205
+19
+00:01:19,162 --> 00:01:23,279
 et les reconditionne en un espace d'affichage RGB ordinaire.
 
-21
-00:01:31,205 --> 00:01:37,151
+20
+00:01:23,279 --> 00:01:29,225
 Le point blanc passe à D65, le blanc standard des écrans du quotidien,
 
-22
-00:01:37,151 --> 00:01:41,725
+21
+00:01:29,225 --> 00:01:33,798
 et la courbe de transfert est la familière courbe sRGB.
 
-23
-00:01:41,725 --> 00:01:45,841
+22
+00:01:33,798 --> 00:01:37,915
 Apple l'a introduit en 2015, sur l'iMac et l'iPhone,
 
-24
-00:01:45,841 --> 00:01:50,415
+23
+00:01:37,915 --> 00:01:42,489
 et il est décrit dans le document SMPTE EG 432-1.
 
-25
-00:01:50,415 --> 00:01:55,446
+24
+00:01:42,489 --> 00:01:47,520
 Quand un téléphone ou un moniteur se vante de P3 aujourd'hui,
 
-26
-00:01:55,446 --> 00:01:58,190
+25
+00:01:47,520 --> 00:01:50,264
 c'est de ce P3-là qu'il s'agit.
 
-27
-00:01:58,190 --> 00:02:03,275
+26
+00:01:50,264 --> 00:01:55,349
 Tracez les deux espaces, et les deux triangles se superposent exactement —
 
-28
-00:02:03,275 --> 00:02:04,971
+27
+00:01:55,349 --> 00:01:57,044
 mêmes primaires, même contour.
 
-29
-00:02:04,971 --> 00:02:08,361
+28
+00:01:57,044 --> 00:02:00,434
 Les vraies différences se cachent dans les détails.
 
-30
-00:02:08,361 --> 00:02:10,056
+29
+00:02:00,434 --> 00:02:02,129
 D'abord, le point blanc.
 
-31
-00:02:10,056 --> 00:02:16,412
+30
+00:02:02,129 --> 00:02:08,486
 DCI-P3 vise un blanc de salle spécial, nettement plus vert que la lumière du jour,
 
-32
-00:02:16,412 --> 00:02:19,802
+31
+00:02:08,486 --> 00:02:11,876
 tandis que Display P3 utilise le simple D65.
 
-33
-00:02:19,802 --> 00:02:21,074
+32
+00:02:11,876 --> 00:02:13,147
 Ensuite, le transfert.
 
-34
-00:02:21,074 --> 00:02:24,887
+33
+00:02:13,147 --> 00:02:16,961
 La version cinéma est un gamma pur de 2,6,
 
-35
-00:02:24,887 --> 00:02:29,549
+34
+00:02:16,961 --> 00:02:21,622
 masterisée pour une salle obscure à 48 candelas par mètre carré,
 
-36
-00:02:29,549 --> 00:02:34,210
+35
+00:02:21,622 --> 00:02:26,284
 et les films voyagent dans un DCP en X′Y′Z′ 12 bits.
 
-37
-00:02:34,210 --> 00:02:39,719
+36
+00:02:26,284 --> 00:02:31,793
 Display P3 fonctionne à la luminosité normale d'un écran, avec la courbe sRGB.
 
-38
-00:02:39,719 --> 00:02:44,381
+37
+00:02:31,793 --> 00:02:36,454
 Confondez les deux — étalonnez dans l'un, affichez-le comme l'autre —
 
-39
-00:02:44,381 --> 00:02:49,042
+38
+00:02:36,454 --> 00:02:41,116
 et les blancs dérivent, et les tons moyens changent de contraste.
 
-40
-00:02:49,042 --> 00:02:53,703
+39
+00:02:41,116 --> 00:02:45,777
 C'est le même P3, et ce n'est pas la même image.
 
-41
-00:02:53,703 --> 00:02:58,847
+40
+00:02:45,777 --> 00:02:50,920
 Et vous avez déjà rencontré P3 dans cette série, comme étalon du large gamut.
 
-42
-00:02:58,847 --> 00:03:03,255
+41
+00:02:50,920 --> 00:02:55,329
 Il se situe entre les deux triangles que vous connaissez déjà :
 
-43
-00:03:03,255 --> 00:03:08,766
+42
+00:02:55,329 --> 00:03:00,840
 un bon cran plus large que sRGB, et toujours bien à l'intérieur du Rec. 2020.
 
-44
-00:03:08,766 --> 00:03:12,440
+43
+00:03:00,840 --> 00:03:04,514
 Quand quoi que ce soit se vante de couleurs larges,
 
-45
-00:03:12,440 --> 00:03:15,746
+44
+00:03:04,514 --> 00:03:07,820
 P3 est la barre à laquelle il est mesuré.

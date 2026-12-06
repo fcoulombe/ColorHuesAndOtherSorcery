@@ -13,7 +13,7 @@ chips. (Beat 5's device coverage bars were replaced Dec 5, 2026 by the
 nested-triangles scale — see b5.) (The narration
 highlight ring that used to follow the sentence windows was retired
 series-wide Nov 28, 2026.) Genuine demonstrations stay as motion: the gamut
-triangles drawing on (beats 2 and 4 — in beat 4 the second outline
+triangles drawing on (beats 1 and 4 — in beat 4 the second outline
 landing exactly on the first IS the point) and the triangle travelling
 from the cinema screen down to the devices (beat 3). All five beats
 render at a native 30 fps for the FULL segment length (duration read
@@ -254,65 +254,12 @@ def render_long(idx, draw_fn, seconds, base=None):
     print("animated long portrait clip", out, f"{seconds:.1f}s")
 
 
-# ---- Beat 1: Pointer's gamut — the measured yardstick (added Dec 6, 2026) ----
-# Portrait twin of make_clips.b1: LEAD-IN (Dec 6, 2026, owner review)
-# — the beat now opens by naming the subject, and the P3 triangle
-# draws in on the diagram as it is named, holds through the question,
-# then un-draws before the measurement sequence (no triangle while
-# the region is the subject); the measured region draws on over the
-# measurement sentences, then the three triangles grade in, one per
-# grade sentence, each figure fading in beside its name. Text block
-# sits in the beat-4 band (y 990+), clear of the caption box and the
-# header.
-
-
-def b1(dr, t, T):
-    w = WIN[1]
-    dr.text((36, 160), "CIE 1931 chromaticity — x →, y ↑", font=F(FR, 20), fill=MUT)
-    # all text present from frame 1
-    dr.text((36, 990), "Pointer's gamut", font=F(FB, 34), fill=FG)
-    dr.text((36, 1042), "Measured surface colors · 1980", font=F(FR, 23), fill=MUT)
-    dr.text((36, 1078), "47.9% of the CIE 1931 xy diagram", font=F(FR, 23), fill=MUT)
-    # lead-in: P3 triangle in as named (sentence 1), held through the
-    # question (sentence 2), un-drawn across the back of sentence 3
-    d0 = w[0][1] - w[0][0]
-    f_in = ease((t - (w[0][0] + 0.30 * d0)) / (0.70 * d0))
-    e0 = w[2][0] + 0.45 * (w[2][1] - w[2][0])
-    f_out = 1.0 - ease((t - e0) / (w[2][1] - e0)) if t > e0 else 1.0
-    f_lead = min(f_in, f_out)
-    if f_lead > 0:
-        draw_tri(dr, P3, (255, 255, 255), 5, frac=f_lead, dots=False)
-    # the measured region draws on across windows 4–5
-    f_reg = min(1.0, max(0.0, (t - w[3][0]) / (w[4][1] - w[3][0])))
-    if f_reg > 0:
-        draw_poly(dr, PTR, (24, 24, 30), 9, frac=f_reg)
-        draw_poly(dr, PTR, (245, 245, 250), 4, frac=f_reg)
-    grades = [(SRGB, (255, 210, 60), "sRGB", "69.4%", 1128, w[6]),
-              (P3, (255, 255, 255), "DCI-P3", "86.9%", 1168, w[7]),
-              (R2020, (90, 200, 255), "Rec. 2020", "99.9%", 1208, w[8])]
-    for tri, col, name, fig, gy, (a, b) in grades:
-        dr.text((36, gy), name, font=F(FB, 25), fill=col)
-        if t > a:
-            draw_tri(dr, tri, col, 5, frac=min(1, (t - a) / (b - a)),
-                     dots=False)
-        fa = ease((t - (a + 0.45 * (b - a))) / 0.35)
-        if fa > 0:
-            fc = tuple(int(BG[i] + (FG[i] - BG[i]) * fa) for i in range(3))
-            nx = 36 + dr.textlength(name, font=F(FB, 25)) + 18
-            dr.text((nx, gy + 2), fig, font=F(FR, 23), fill=fc)
-    if f_reg >= 1.0:
-        lx, ly = P(0.30, 0.30)
-        dr.text((lx + 2, ly + 2), "Pointer's gamut", font=F(FB, 20),
-                fill=(24, 24, 30))
-        dr.text((lx, ly), "Pointer's gamut", font=F(FB, 20), fill=FG)
-
-
-# ---- Beat 2: chromaticity — sRGB triangle, then the larger P3 triangle ----
+# ---- Beat 1: chromaticity — sRGB triangle, then the larger P3 triangle ----
 # Page complete from frame 1; the two triangle draw-ons are the
 # demonstration.
 
 
-def b2(dr, t, T):
+def b1(dr, t, T):
     # all text present from frame 1
     dr.text((36, 930), "sRGB", font=F(FB, 36), fill=(255, 210, 60))
     for (x, y), lab, (dx, dy) in zip(P3, ["R", "G", "B"],
@@ -330,6 +277,50 @@ def b2(dr, t, T):
     draw_tri(dr, SRGB, (255, 210, 60), 5, frac=min(1, t / 2.5))
     if t > 3.2:
         draw_tri(dr, P3, (255, 255, 255), 6, frac=min(1, (t - 3.2) / 3.0))
+
+
+# ---- Beat 2: Pointer's gamut — the measured yardstick (added Dec 6, 2026) ----
+# Portrait twin of make_clips.b2: the beat chains in after the DCI-P3
+# beat (owner restructure, Dec 6, 2026; originally the opener, briefly
+# with a spoken lead-in the owner rejected the same day — this is the
+# beat's original form, opening on the question). The measured region
+# draws on over the measurement sentences (no triangle while the
+# region is the subject), then the three triangles grade in, one per
+# grade sentence, each figure fading in beside its name. Text block
+# sits in the beat-4 band (y 990+), clear of the caption box and the
+# header.
+
+
+def b2(dr, t, T):
+    w = WIN[2]
+    dr.text((36, 160), "CIE 1931 chromaticity — x →, y ↑", font=F(FR, 20), fill=MUT)
+    # all text present from frame 1
+    dr.text((36, 990), "Pointer's gamut", font=F(FB, 34), fill=FG)
+    dr.text((36, 1042), "Measured surface colors · 1980", font=F(FR, 23), fill=MUT)
+    dr.text((36, 1078), "47.9% of the CIE 1931 xy diagram", font=F(FR, 23), fill=MUT)
+    # the measured region draws on across windows 3–4
+    f_reg = min(1.0, max(0.0, (t - w[2][0]) / (w[3][1] - w[2][0])))
+    if f_reg > 0:
+        draw_poly(dr, PTR, (24, 24, 30), 9, frac=f_reg)
+        draw_poly(dr, PTR, (245, 245, 250), 4, frac=f_reg)
+    grades = [(SRGB, (255, 210, 60), "sRGB", "69.4%", 1128, w[5]),
+              (P3, (255, 255, 255), "DCI-P3", "86.9%", 1168, w[6]),
+              (R2020, (90, 200, 255), "Rec. 2020", "99.9%", 1208, w[7])]
+    for tri, col, name, fig, gy, (a, b) in grades:
+        dr.text((36, gy), name, font=F(FB, 25), fill=col)
+        if t > a:
+            draw_tri(dr, tri, col, 5, frac=min(1, (t - a) / (b - a)),
+                     dots=False)
+        fa = ease((t - (a + 0.45 * (b - a))) / 0.35)
+        if fa > 0:
+            fc = tuple(int(BG[i] + (FG[i] - BG[i]) * fa) for i in range(3))
+            nx = 36 + dr.textlength(name, font=F(FB, 25)) + 18
+            dr.text((nx, gy + 2), fig, font=F(FR, 23), fill=fc)
+    if f_reg >= 1.0:
+        lx, ly = P(0.30, 0.30)
+        dr.text((lx + 2, ly + 2), "Pointer's gamut", font=F(FB, 20),
+                fill=(24, 24, 30))
+        dr.text((lx, ly), "Pointer's gamut", font=F(FB, 20), fill=FG)
 
 
 def mini_tri(dr, cx, cy, s, col, frac=1.0):

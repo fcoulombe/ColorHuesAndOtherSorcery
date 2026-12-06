@@ -4,11 +4,11 @@ Machine draft — native review recommended before publishing.
 
 Sentence-aligned 1:1 with script.md (English). Core technical terms follow files/i18n/glossary.md.
 
-## Beat 1 — Pointer's gamut
-"Este episódio é sobre o P3 — o triângulo amplo em que os filmes são empacotados. Mas por que esse triângulo tem exatamente esse tamanho? Ele não foi escolhido ao acaso. Em 1980, Michael Pointer mediu as cores que as superfícies reais refletem — tintas, tecidos, pele, folhas — sob luz difusa. Esse conjunto medido, a gama de Pointer, preenche 47,9% do diagrama xy CIE 1931. E desde então, é a régua pela qual cada espaço de cor é avaliado: quanto da gama de Pointer o seu triângulo consegue cobrir? O sRGB cobre 69,4% dela. O P3 cobre 86,9%. O Rec. 2020 cobre 99,9%. Então, quando este episódio chama o P3 de régua da gama ampla, ele se apoia em uma medição."
-
-## Beat 2 — DCI-P3
+## Beat 1 — DCI-P3
 "DCI-P3 é uma gama de cores nascida no cinema. Foi introduzido em 2005 pela Digital Cinema Initiatives, como parte da especificação DCDM que define como os filmes são empacotados para distribuição em salas. No diagrama de cromaticidade, seu triângulo vai muito além do sRGB."
+
+## Beat 2 — Pointer's gamut
+"Por que o triângulo do P3 tem exatamente esse tamanho? Ele não foi escolhido ao acaso. Em 1980, Michael Pointer mediu as cores que as superfícies reais refletem — tintas, tecidos, pele, folhas — sob luz difusa. Esse conjunto medido, a gama de Pointer, preenche 47,9% do diagrama xy CIE 1931. E desde então, é a régua pela qual cada espaço de cor é avaliado: quanto da gama de Pointer o seu triângulo consegue cobrir? O sRGB cobre 69,4% dela. O P3 cobre 86,9%. O Rec. 2020 cobre 99,9%. Então, quando este episódio chama o P3 de régua da gama ampla, ele se apoia em uma medição."
 
 ## Beat 3 — Display P3
 "Display P3 pega nesses mesmos primários e os reempacota como um espaço de exibição RGB comum. O ponto branco passa para D65, o branco padrão das telas do dia a dia, e a curva de transferência é a familiar curva sRGB. A Apple o introduziu em 2015, no iMac e no iPhone, e ele está descrito no documento SMPTE EG 432-1. Quando um telefone ou monitor se gaba de P3 hoje, é deste P3 que ele está falando."

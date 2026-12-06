@@ -4,11 +4,11 @@ Machine draft — native review recommended before publishing.
 
 Sentence-aligned 1:1 with script.md (English). Core technical terms follow files/i18n/glossary.md.
 
-## Beat 1 — Pointer's gamut
-"Questo episodio parla di P3 — l'ampio triangolo in cui i film vengono confezionati. Ma perché quel triangolo ha esattamente quella dimensione? Non è stato scelto a caso. Nel 1980, Michael Pointer misurò i colori che le superfici reali riflettono — vernici, tessuti, pelle, foglie — sotto una luce diffusa. Quell'insieme misurato, il gamut di Pointer, riempie il 47,9% del diagramma xy CIE 1931. E da allora è il metro con cui ogni spazio colore viene valutato: quanto del gamut di Pointer può coprire il tuo triangolo? sRGB ne copre il 69,4%. P3 ne copre l'86,9%. Rec. 2020 ne copre il 99,9%. Così, quando questo episodio chiama P3 il metro di misura del gamut ampio, si appoggia su una misura."
-
-## Beat 2 — DCI-P3
+## Beat 1 — DCI-P3
 "DCI-P3 è un gamut di colori nato nel cinema. È stato introdotto nel 2005 da Digital Cinema Initiatives, come parte della specifica DCDM che definisce come i film vengono confezionati per la distribuzione nelle sale. Sul diagramma di cromaticità, il suo triangolo arriva ben oltre sRGB."
+
+## Beat 2 — Pointer's gamut
+"Perché il triangolo di P3 ha esattamente quella dimensione? Non è stato scelto a caso. Nel 1980, Michael Pointer misurò i colori che le superfici reali riflettono — vernici, tessuti, pelle, foglie — sotto una luce diffusa. Quell'insieme misurato, il gamut di Pointer, riempie il 47,9% del diagramma xy CIE 1931. E da allora è il metro con cui ogni spazio colore viene valutato: quanto del gamut di Pointer può coprire il tuo triangolo? sRGB ne copre il 69,4%. P3 ne copre l'86,9%. Rec. 2020 ne copre il 99,9%. Così, quando questo episodio chiama P3 il metro di misura del gamut ampio, si appoggia su una misura."
 
 ## Beat 3 — Display P3
 "Display P3 prende gli stessi primari e li reimpacchetta come un normale spazio di visualizzazione RGB. Il punto di bianco passa a D65, il bianco standard degli schermi di tutti i giorni, e la curva di trasferimento è la familiare curva sRGB. Apple lo ha introdotto nel 2015, su iMac e iPhone, ed è descritto nel documento SMPTE EG 432-1. Quando un telefono o un monitor vanta P3 oggi, è di questo P3 che parla."

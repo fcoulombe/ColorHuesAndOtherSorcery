@@ -15,7 +15,7 @@ applied Nov 27, 2026): every information page is COMPLETE from frame 1 —
 all labels, coordinate values, the spec table, the coverage bars at their
 final values. (The narration highlight ring that used to follow the
 sentence windows was retired series-wide Nov 28, 2026.) Genuine
-demonstrations stay as motion: the gamut triangles drawing on (beats 2
+demonstrations stay as motion: the gamut triangles drawing on (beats 1
 and 4 — in beat 4 the second outline landing exactly on the first IS the
 point), the triangle travelling from the cinema screen to the devices
 (beat 3), and a marker sweeping the sRGB transfer curve while the
@@ -275,75 +275,12 @@ def render_long(idx, draw_fn, seconds, base=None):
     print("animated long clip", out, f"{seconds:.1f}s")
 
 
-# ---- Beat 1: Pointer's gamut — the measured yardstick (added Dec 6, 2026) ----
-# The opening beat (owner decision): why is P3's triangle that size?
-# LEAD-IN (Dec 6, 2026, owner review): the beat originally opened on
-# that question before P3 had been introduced at all — it now opens
-# by naming the subject ("This episode is about P three — the wide
-# triangle movies are packaged in"), and the P3 triangle draws in on
-# the diagram as it is named, so the question lands on a visible
-# triangle. The triangle holds through the question and un-draws
-# across the back of "It was not picked at random", clearing the
-# diagram before the measurement sequence: Pointer's measured region
-# then draws on over the measurement sentences — NO gamut triangle
-# while the diagram and the region are the subject (standing locus
-# rule). The three triangles grade in afterwards, one per grade
-# sentence, each coverage figure fading in beside its name as its
-# number is spoken. Text complete from frame 1 (standard 12).
-
-
-def b1(dr, t, T):
-    w = WIN[1]
-    # all text present from frame 1
-    dr.text((770, 150), "Pointer's gamut", font=F(FB, 46), fill=FG)
-    dr.text((770, 215), "Measured surface colors · 1980", font=F(FR, 27), fill=MUT)
-    dr.text((770, 255), "47.9% of the CIE 1931 xy diagram", font=F(FR, 27), fill=MUT)
-    dr.text((770, 345), "sRGB", font=F(FB, 32), fill=(255, 210, 60))
-    dr.text((770, 397), "DCI-P3", font=F(FB, 32), fill=FG)
-    dr.text((770, 449), "Rec. 2020", font=F(FB, 32), fill=(90, 200, 255))
-    dr.text((60, 665), "CIE 1931 chromaticity — x →, y ↑", font=F(FR, 22), fill=MUT)
-    # lead-in: the P3 triangle draws in as it is named in sentence 1
-    # (starting ~30% in, where "P three" lands), holds through the
-    # question (sentence 2), then un-draws across the back of
-    # sentence 3 so the measurement sequence starts triangle-free
-    d0 = w[0][1] - w[0][0]
-    f_in = ease((t - (w[0][0] + 0.30 * d0)) / (0.70 * d0))
-    e0 = w[2][0] + 0.45 * (w[2][1] - w[2][0])
-    f_out = 1.0 - ease((t - e0) / (w[2][1] - e0)) if t > e0 else 1.0
-    f_lead = min(f_in, f_out)
-    if f_lead > 0:
-        draw_tri(dr, P3, (255, 255, 255), 5, frac=f_lead, dots=False)
-    # demonstration 1: the measured region draws on across the
-    # measurement sentence and the naming sentence (windows 4–5)
-    f_reg = min(1.0, max(0.0, (t - w[3][0]) / (w[4][1] - w[3][0])))
-    if f_reg > 0:
-        draw_poly(dr, PTR, P, (24, 24, 30), 9, frac=f_reg)
-        draw_poly(dr, PTR, P, (245, 245, 250), 4, frac=f_reg)
-    if f_reg >= 1.0:
-        lx, ly = P(0.30, 0.30)
-        dr.text((lx + 2, ly + 2), "Pointer's gamut", font=F(FB, 22),
-                fill=(24, 24, 30))
-        dr.text((lx, ly), "Pointer's gamut", font=F(FB, 22), fill=FG)
-    # demonstration 2: the grades — one triangle per grade sentence
-    grades = [(SRGB, (255, 210, 60), "69.4%", 345, w[6]),
-              (P3, (255, 255, 255), "86.9%", 397, w[7]),
-              (R2020, (90, 200, 255), "99.9%", 449, w[8])]
-    for tri, col, fig, gy, (a, b) in grades:
-        if t > a:
-            draw_tri(dr, tri, col, 5, frac=min(1, (t - a) / (b - a)),
-                     dots=False)
-        fa = ease((t - (a + 0.45 * (b - a))) / 0.35)
-        if fa > 0:
-            fc = tuple(int(BG[i] + (FG[i] - BG[i]) * fa) for i in range(3))
-            dr.text((1010, gy + 3), fig, font=F(FR, 27), fill=fc)
-
-
-# ---- Beat 2: chromaticity — sRGB triangle, then the larger P3 triangle ----
+# ---- Beat 1: chromaticity — sRGB triangle, then the larger P3 triangle ----
 # Page complete from frame 1; the two triangle draw-ons are the
 # demonstration.
 
 
-def b2(dr, t, T):
+def b1(dr, t, T):
     # all text present from frame 1
     dr.text((770, 150), "sRGB", font=F(FB, 40), fill=(255, 210, 60))
     coord_labels(dr, P3)
@@ -357,6 +294,54 @@ def b2(dr, t, T):
     draw_tri(dr, SRGB, (255, 210, 60), 5, frac=min(1, t / 2.5))
     if t > 3.2:
         draw_tri(dr, P3, (255, 255, 255), 6, frac=min(1, (t - 3.2) / 3.0))
+
+
+# ---- Beat 2: Pointer's gamut — the measured yardstick (added Dec 6, 2026) ----
+# Why is P3's triangle that size? The beat chains in after the DCI-P3
+# beat has introduced the colorspace (owner restructure, Dec 6, 2026 —
+# the Pointer beat originally opened the episode, briefly with a
+# spoken lead-in the owner rejected the same day; the beat here is
+# its original form, opening on the question). Pointer's measured
+# region draws on over the measurement sentences — NO gamut triangle
+# while the diagram and the region are the subject (standing locus
+# rule). The three triangles grade in afterwards, one per grade
+# sentence, each coverage figure fading in beside its name as its
+# number is spoken. Text complete from frame 1 (standard 12).
+
+
+def b2(dr, t, T):
+    w = WIN[2]
+    # all text present from frame 1
+    dr.text((770, 150), "Pointer's gamut", font=F(FB, 46), fill=FG)
+    dr.text((770, 215), "Measured surface colors · 1980", font=F(FR, 27), fill=MUT)
+    dr.text((770, 255), "47.9% of the CIE 1931 xy diagram", font=F(FR, 27), fill=MUT)
+    dr.text((770, 345), "sRGB", font=F(FB, 32), fill=(255, 210, 60))
+    dr.text((770, 397), "DCI-P3", font=F(FB, 32), fill=FG)
+    dr.text((770, 449), "Rec. 2020", font=F(FB, 32), fill=(90, 200, 255))
+    dr.text((60, 665), "CIE 1931 chromaticity — x →, y ↑", font=F(FR, 22), fill=MUT)
+    # demonstration 1: the measured region draws on across the
+    # measurement sentence and the naming sentence (windows 3–4)
+    f_reg = min(1.0, max(0.0, (t - w[2][0]) / (w[3][1] - w[2][0])))
+    if f_reg > 0:
+        draw_poly(dr, PTR, P, (24, 24, 30), 9, frac=f_reg)
+        draw_poly(dr, PTR, P, (245, 245, 250), 4, frac=f_reg)
+    if f_reg >= 1.0:
+        lx, ly = P(0.30, 0.30)
+        dr.text((lx + 2, ly + 2), "Pointer's gamut", font=F(FB, 22),
+                fill=(24, 24, 30))
+        dr.text((lx, ly), "Pointer's gamut", font=F(FB, 22), fill=FG)
+    # demonstration 2: the grades — one triangle per grade sentence
+    grades = [(SRGB, (255, 210, 60), "69.4%", 345, w[5]),
+              (P3, (255, 255, 255), "86.9%", 397, w[6]),
+              (R2020, (90, 200, 255), "99.9%", 449, w[7])]
+    for tri, col, fig, gy, (a, b) in grades:
+        if t > a:
+            draw_tri(dr, tri, col, 5, frac=min(1, (t - a) / (b - a)),
+                     dots=False)
+        fa = ease((t - (a + 0.45 * (b - a))) / 0.35)
+        if fa > 0:
+            fc = tuple(int(BG[i] + (FG[i] - BG[i]) * fa) for i in range(3))
+            dr.text((1010, gy + 3), fig, font=F(FR, 27), fill=fc)
 
 
 # ---- Beat 3: cinema screen -> phone/laptop, the Display P3 repackaging ----
