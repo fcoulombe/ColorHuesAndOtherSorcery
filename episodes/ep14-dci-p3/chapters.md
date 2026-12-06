@@ -6,10 +6,10 @@ from the built segment durations; the intro card is 10 s):
 ```
 0:00 Intro
 0:10 Pointer's gamut
-1:04 DCI-P3
-1:26 Display P3
-2:00 Same triangle, different white
-2:55 The wide-gamut yardstick
+1:12 DCI-P3
+1:34 Display P3
+2:08 Same triangle, different white
+3:03 The wide-gamut yardstick
 ```
 
 2026-12-05: created at launch-package preparation (the episode
@@ -24,7 +24,18 @@ at 0:32 / 1:06 / 2:01. Finals were 150.67 s.
 
 RECOMPUTED 2026-12-06 (Pointer intro beat): a new opening beat,
 "Pointer's gamut", was inserted at the owner's decision; the old
-beats 1–4 shifted down one. Current segments: 54.21 / 22.21 /
-33.85 / 55.51 / 22.04 s (plain 187.82 s), putting the boundaries
-at 1:04 / 1:26 / 2:00 / 2:55. Finals: 204.87 s both orientations.
-The next re-staging uses the marks above.
+beats 1–4 shifted down one. Segments were 54.21 / 22.21 / 33.85 /
+55.51 / 22.04 s (plain 187.82 s), boundaries at 1:04 / 1:26 /
+2:00 / 2:55. Finals: 204.87 s both orientations.
+
+RECOMPUTED 2026-12-06 (beat-1 lead-in fix): the owner, reviewing
+the Pointer cut, flagged that beat 1 asked why P3's triangle is
+that size before the episode had introduced P3. Beat 1 now opens
+with a lead-in naming the subject ("This episode is about P3 —
+the wide triangle movies are packaged in. But why is that
+triangle exactly that size?"); the P3 triangle draws in on the
+diagram during the lead-in so the question lands on a visible
+triangle. Beat 1 grew 54.21 → 62.13 s; current segments are
+62.13 / 22.21 / 33.85 / 55.51 / 22.04 s (plain 195.75 s), putting
+the boundaries at 1:12 / 1:34 / 2:08 / 3:03. Finals: 212.80 s
+both orientations. The next re-staging uses the marks above.

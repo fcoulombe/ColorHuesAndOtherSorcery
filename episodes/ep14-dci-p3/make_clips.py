@@ -277,11 +277,19 @@ def render_long(idx, draw_fn, seconds, base=None):
 
 # ---- Beat 1: Pointer's gamut — the measured yardstick (added Dec 6, 2026) ----
 # The opening beat (owner decision): why is P3's triangle that size?
-# Pointer's measured region draws on over the measurement sentences —
-# NO gamut triangle while the diagram and the region are the subject
-# (standing locus rule). The three triangles then grade in, one per
-# grade sentence, each coverage figure fading in beside its name as
-# its number is spoken. Text complete from frame 1 (standard 12).
+# LEAD-IN (Dec 6, 2026, owner review): the beat originally opened on
+# that question before P3 had been introduced at all — it now opens
+# by naming the subject ("This episode is about P three — the wide
+# triangle movies are packaged in"), and the P3 triangle draws in on
+# the diagram as it is named, so the question lands on a visible
+# triangle. The triangle holds through the question and un-draws
+# across the back of "It was not picked at random", clearing the
+# diagram before the measurement sequence: Pointer's measured region
+# then draws on over the measurement sentences — NO gamut triangle
+# while the diagram and the region are the subject (standing locus
+# rule). The three triangles grade in afterwards, one per grade
+# sentence, each coverage figure fading in beside its name as its
+# number is spoken. Text complete from frame 1 (standard 12).
 
 
 def b1(dr, t, T):
@@ -294,9 +302,20 @@ def b1(dr, t, T):
     dr.text((770, 397), "DCI-P3", font=F(FB, 32), fill=FG)
     dr.text((770, 449), "Rec. 2020", font=F(FB, 32), fill=(90, 200, 255))
     dr.text((60, 665), "CIE 1931 chromaticity — x →, y ↑", font=F(FR, 22), fill=MUT)
+    # lead-in: the P3 triangle draws in as it is named in sentence 1
+    # (starting ~30% in, where "P three" lands), holds through the
+    # question (sentence 2), then un-draws across the back of
+    # sentence 3 so the measurement sequence starts triangle-free
+    d0 = w[0][1] - w[0][0]
+    f_in = ease((t - (w[0][0] + 0.30 * d0)) / (0.70 * d0))
+    e0 = w[2][0] + 0.45 * (w[2][1] - w[2][0])
+    f_out = 1.0 - ease((t - e0) / (w[2][1] - e0)) if t > e0 else 1.0
+    f_lead = min(f_in, f_out)
+    if f_lead > 0:
+        draw_tri(dr, P3, (255, 255, 255), 5, frac=f_lead, dots=False)
     # demonstration 1: the measured region draws on across the
-    # measurement sentence and the naming sentence (windows 3–4)
-    f_reg = min(1.0, max(0.0, (t - w[2][0]) / (w[3][1] - w[2][0])))
+    # measurement sentence and the naming sentence (windows 4–5)
+    f_reg = min(1.0, max(0.0, (t - w[3][0]) / (w[4][1] - w[3][0])))
     if f_reg > 0:
         draw_poly(dr, PTR, P, (24, 24, 30), 9, frac=f_reg)
         draw_poly(dr, PTR, P, (245, 245, 250), 4, frac=f_reg)
@@ -306,9 +325,9 @@ def b1(dr, t, T):
                 fill=(24, 24, 30))
         dr.text((lx, ly), "Pointer's gamut", font=F(FB, 22), fill=FG)
     # demonstration 2: the grades — one triangle per grade sentence
-    grades = [(SRGB, (255, 210, 60), "69.4%", 345, w[5]),
-              (P3, (255, 255, 255), "86.9%", 397, w[6]),
-              (R2020, (90, 200, 255), "99.9%", 449, w[7])]
+    grades = [(SRGB, (255, 210, 60), "69.4%", 345, w[6]),
+              (P3, (255, 255, 255), "86.9%", 397, w[7]),
+              (R2020, (90, 200, 255), "99.9%", 449, w[8])]
     for tri, col, fig, gy, (a, b) in grades:
         if t > a:
             draw_tri(dr, tri, col, 5, frac=min(1, (t - a) / (b - a)),

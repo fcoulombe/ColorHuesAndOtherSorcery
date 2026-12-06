@@ -255,11 +255,15 @@ def render_long(idx, draw_fn, seconds, base=None):
 
 
 # ---- Beat 1: Pointer's gamut — the measured yardstick (added Dec 6, 2026) ----
-# Portrait twin of make_clips.b1: the measured region draws on over
-# the measurement sentences (no triangle while the region is the
-# subject), then the three triangles grade in, one per grade
-# sentence, each figure fading in beside its name. Text block sits in
-# the beat-4 band (y 990+), clear of the caption box and the header.
+# Portrait twin of make_clips.b1: LEAD-IN (Dec 6, 2026, owner review)
+# — the beat now opens by naming the subject, and the P3 triangle
+# draws in on the diagram as it is named, holds through the question,
+# then un-draws before the measurement sequence (no triangle while
+# the region is the subject); the measured region draws on over the
+# measurement sentences, then the three triangles grade in, one per
+# grade sentence, each figure fading in beside its name. Text block
+# sits in the beat-4 band (y 990+), clear of the caption box and the
+# header.
 
 
 def b1(dr, t, T):
@@ -269,14 +273,23 @@ def b1(dr, t, T):
     dr.text((36, 990), "Pointer's gamut", font=F(FB, 34), fill=FG)
     dr.text((36, 1042), "Measured surface colors · 1980", font=F(FR, 23), fill=MUT)
     dr.text((36, 1078), "47.9% of the CIE 1931 xy diagram", font=F(FR, 23), fill=MUT)
-    # the measured region draws on across windows 3–4
-    f_reg = min(1.0, max(0.0, (t - w[2][0]) / (w[3][1] - w[2][0])))
+    # lead-in: P3 triangle in as named (sentence 1), held through the
+    # question (sentence 2), un-drawn across the back of sentence 3
+    d0 = w[0][1] - w[0][0]
+    f_in = ease((t - (w[0][0] + 0.30 * d0)) / (0.70 * d0))
+    e0 = w[2][0] + 0.45 * (w[2][1] - w[2][0])
+    f_out = 1.0 - ease((t - e0) / (w[2][1] - e0)) if t > e0 else 1.0
+    f_lead = min(f_in, f_out)
+    if f_lead > 0:
+        draw_tri(dr, P3, (255, 255, 255), 5, frac=f_lead, dots=False)
+    # the measured region draws on across windows 4–5
+    f_reg = min(1.0, max(0.0, (t - w[3][0]) / (w[4][1] - w[3][0])))
     if f_reg > 0:
         draw_poly(dr, PTR, (24, 24, 30), 9, frac=f_reg)
         draw_poly(dr, PTR, (245, 245, 250), 4, frac=f_reg)
-    grades = [(SRGB, (255, 210, 60), "sRGB", "69.4%", 1128, w[5]),
-              (P3, (255, 255, 255), "DCI-P3", "86.9%", 1168, w[6]),
-              (R2020, (90, 200, 255), "Rec. 2020", "99.9%", 1208, w[7])]
+    grades = [(SRGB, (255, 210, 60), "sRGB", "69.4%", 1128, w[6]),
+              (P3, (255, 255, 255), "DCI-P3", "86.9%", 1168, w[7]),
+              (R2020, (90, 200, 255), "Rec. 2020", "99.9%", 1208, w[8])]
     for tri, col, name, fig, gy, (a, b) in grades:
         dr.text((36, gy), name, font=F(FB, 25), fill=col)
         if t > a:

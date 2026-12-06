@@ -1,171 +1,175 @@
 1
-00:00:00,000 --> 00:00:04,559
-Perché il triangolo di P3 ha esattamente quella dimensione?
+00:00:00,000 --> 00:00:07,249
+Questo episodio parla di P3 — l'ampio triangolo in cui i film vengono confezionati.
 
 2
-00:00:04,559 --> 00:00:07,599
-Non è stato scelto a caso.
+00:00:07,249 --> 00:00:11,391
+Ma perché quel triangolo ha esattamente quella dimensione?
 
 3
-00:00:07,599 --> 00:00:14,185
-Nel 1980, Michael Pointer misurò i colori che le superfici reali riflettono —
+00:00:11,391 --> 00:00:14,498
+Non è stato scelto a caso.
 
 4
-00:00:14,185 --> 00:00:18,744
-vernici, tessuti, pelle, foglie — sotto una luce diffusa.
+00:00:14,498 --> 00:00:21,229
+Nel 1980, Michael Pointer misurò i colori che le superfici reali riflettono —
 
 5
-00:00:18,744 --> 00:00:21,784
-Quell'insieme misurato, il gamut di Pointer,
+00:00:21,229 --> 00:00:25,889
+vernici, tessuti, pelle, foglie — sotto una luce diffusa.
 
 6
-00:00:21,784 --> 00:00:25,837
-riempie il 47,9% del diagramma xy CIE 1931.
+00:00:25,889 --> 00:00:28,996
+Quell'insieme misurato, il gamut di Pointer,
 
 7
-00:00:25,837 --> 00:00:32,423
-E da allora è il metro con cui ogni spazio colore viene valutato:
+00:00:28,996 --> 00:00:33,138
+riempie il 47,9% del diagramma xy CIE 1931.
 
 8
-00:00:32,423 --> 00:00:37,489
-quanto del gamut di Pointer può coprire il tuo triangolo?
+00:00:33,138 --> 00:00:39,869
+E da allora è il metro con cui ogni spazio colore viene valutato:
 
 9
-00:00:37,489 --> 00:00:40,022
-sRGB ne copre il 69,4%.
+00:00:39,869 --> 00:00:45,047
+quanto del gamut di Pointer può coprire il tuo triangolo?
 
 10
-00:00:40,022 --> 00:00:42,048
-P3 ne copre l'86,9%.
+00:00:45,047 --> 00:00:47,636
+sRGB ne copre il 69,4%.
 
 11
-00:00:42,048 --> 00:00:45,088
-Rec. 2020 ne copre il 99,9%.
+00:00:47,636 --> 00:00:49,707
+P3 ne copre l'86,9%.
 
 12
-00:00:45,088 --> 00:00:51,674
-Così, quando questo episodio chiama P3 il metro di misura del gamut ampio,
+00:00:49,707 --> 00:00:52,813
+Rec. 2020 ne copre il 99,9%.
 
 13
-00:00:51,674 --> 00:00:54,207
-si appoggia su una misura.
+00:00:52,813 --> 00:00:59,544
+Così, quando questo episodio chiama P3 il metro di misura del gamut ampio,
 
 14
-00:00:54,207 --> 00:00:58,553
-DCI-P3 è un gamut di colori nato nel cinema.
+00:00:59,544 --> 00:01:02,133
+si appoggia su una misura.
 
 15
-00:00:58,553 --> 00:01:02,898
-È stato introdotto nel 2005 da Digital Cinema Initiatives,
+00:01:02,133 --> 00:01:06,479
+DCI-P3 è un gamut di colori nato nel cinema.
 
 16
-00:01:02,898 --> 00:01:06,278
-come parte della specifica DCDM che definisce
+00:01:06,479 --> 00:01:10,825
+È stato introdotto nel 2005 da Digital Cinema Initiatives,
 
 17
-00:01:06,278 --> 00:01:11,107
-come i film vengono confezionati per la distribuzione nelle sale.
+00:01:10,825 --> 00:01:14,205
+come parte della specifica DCDM che definisce
 
 18
-00:01:11,107 --> 00:01:16,418
-Sul diagramma di cromaticità, il suo triangolo arriva ben oltre sRGB.
+00:01:14,205 --> 00:01:19,033
+come i film vengono confezionati per la distribuzione nelle sale.
 
 19
-00:01:16,418 --> 00:01:20,480
-Display P3 prende gli stessi primari e li reimpacchetta
+00:01:19,033 --> 00:01:24,344
+Sul diagramma di cromaticità, il suo triangolo arriva ben oltre sRGB.
 
 20
-00:01:20,480 --> 00:01:23,638
-come un normale spazio di visualizzazione RGB.
+00:01:24,344 --> 00:01:28,406
+Display P3 prende gli stessi primari e li reimpacchetta
 
 21
-00:01:23,638 --> 00:01:30,859
-Il punto di bianco passa a D65, il bianco standard degli schermi di tutti i giorni,
+00:01:28,406 --> 00:01:31,565
+come un normale spazio di visualizzazione RGB.
 
 22
-00:01:30,859 --> 00:01:35,372
-e la curva di trasferimento è la familiare curva sRGB.
+00:01:31,565 --> 00:01:38,785
+Il punto di bianco passa a D65, il bianco standard degli schermi di tutti i giorni,
 
 23
-00:01:35,372 --> 00:01:39,885
-Apple lo ha introdotto nel 2015, su iMac e iPhone,
+00:01:38,785 --> 00:01:43,298
+e la curva di trasferimento è la familiare curva sRGB.
 
 24
-00:01:39,885 --> 00:01:43,495
-ed è descritto nel documento SMPTE EG 432-1.
+00:01:43,298 --> 00:01:47,811
+Apple lo ha introdotto nel 2015, su iMac e iPhone,
 
 25
-00:01:43,495 --> 00:01:50,264
-Quando un telefono o un monitor vanta P3 oggi, è di questo P3 che parla.
+00:01:47,811 --> 00:01:51,421
+ed è descritto nel documento SMPTE EG 432-1.
 
 26
-00:01:50,264 --> 00:01:55,428
-Disegna entrambi gli spazi, e i due triangoli si sovrappongono esattamente —
+00:01:51,421 --> 00:01:58,190
+Quando un telefono o un monitor vanta P3 oggi, è di questo P3 che parla.
 
 27
-00:01:55,428 --> 00:01:57,149
-stessi primari, stesso contorno.
+00:01:58,190 --> 00:02:03,354
+Disegna entrambi gli spazi, e i due triangoli si sovrappongono esattamente —
 
 28
-00:01:57,149 --> 00:02:00,162
-Le vere differenze si nascondono nei dettagli.
+00:02:03,354 --> 00:02:05,076
+stessi primari, stesso contorno.
 
 29
-00:02:00,162 --> 00:02:02,313
-Primo, il punto di bianco.
+00:02:05,076 --> 00:02:08,088
+Le vere differenze si nascondono nei dettagli.
 
 30
-00:02:02,313 --> 00:02:08,338
-DCI-P3 punta a uno speciale bianco da sala, nettamente più verde della luce diurna,
+00:02:08,088 --> 00:02:10,240
+Primo, il punto di bianco.
 
 31
-00:02:08,338 --> 00:02:11,350
-mentre Display P3 usa il semplice D65.
+00:02:10,240 --> 00:02:16,264
+DCI-P3 punta a uno speciale bianco da sala, nettamente più verde della luce diurna,
 
 32
-00:02:11,350 --> 00:02:12,641
-Secondo, il trasferimento.
+00:02:16,264 --> 00:02:19,277
+mentre Display P3 usa il semplice D65.
 
 33
-00:02:12,641 --> 00:02:16,514
-La versione cinematografica è una gamma pura di 2,6,
+00:02:19,277 --> 00:02:20,568
+Secondo, il trasferimento.
 
 34
-00:02:16,514 --> 00:02:21,248
-masterizzata per una sala buia a 48 candele per metro quadrato,
+00:02:20,568 --> 00:02:24,441
+La versione cinematografica è una gamma pura di 2,6,
 
 35
-00:02:21,248 --> 00:02:26,412
-e i film viaggiano in un DCP come X′Y′Z′ a 12 bit.
+00:02:24,441 --> 00:02:29,174
+masterizzata per una sala buia a 48 candele per metro quadrato,
 
 36
-00:02:26,412 --> 00:02:32,006
-Display P3 funziona alla normale luminosità di uno schermo, con la curva sRGB.
+00:02:29,174 --> 00:02:34,338
+e i film viaggiano in un DCP come X′Y′Z′ a 12 bit.
 
 37
-00:02:32,006 --> 00:02:37,601
-Confondi i due — correggi il colore in uno, mostralo come l'altro —
+00:02:34,338 --> 00:02:39,933
+Display P3 funziona alla normale luminosità di uno schermo, con la curva sRGB.
 
 38
-00:02:37,601 --> 00:02:41,474
-e i bianchi slittano, e i mezzitoni cambiano contrasto.
+00:02:39,933 --> 00:02:45,527
+Confondi i due — correggi il colore in uno, mostralo come l'altro —
 
 39
-00:02:41,474 --> 00:02:45,777
-È lo stesso P3, e non è la stessa immagine.
+00:02:45,527 --> 00:02:49,400
+e i bianchi slittano, e i mezzitoni cambiano contrasto.
 
 40
-00:02:45,777 --> 00:02:52,525
-E hai già incontrato P3 in questa serie, come metro di misura del gamut ampio.
+00:02:49,400 --> 00:02:53,703
+È lo stesso P3, e non è la stessa immagine.
 
 41
-00:02:52,525 --> 00:02:59,723
-Si colloca tra i due triangoli che già conosci: un bel passo più ampio di sRGB,
+00:02:53,703 --> 00:03:00,451
+E hai già incontrato P3 in questa serie, come metro di misura del gamut ampio.
 
 42
-00:02:59,723 --> 00:03:02,422
-e ancora ben dentro Rec. 2020.
+00:03:00,451 --> 00:03:07,649
+Si colloca tra i due triangoli che già conosci: un bel passo più ampio di sRGB,
 
 43
-00:03:02,422 --> 00:03:07,820
+00:03:07,649 --> 00:03:10,348
+e ancora ben dentro Rec. 2020.
+
+44
+00:03:10,348 --> 00:03:15,746
 Quando qualcosa vanta colori ampi, P3 è l'asticella con cui viene misurato.
