@@ -342,7 +342,7 @@ def render_beat2():
     pbase=_base_chroma_wh(720,1280,_PORT2["OX"],_PORT2["OY"],_PORT2["SC"])
     _stream2(_cloud_draw(dots,pbase,_PORT2),dur,os.path.join(CLIPS,"portrait","beat2.mp4"))
 render_beat2()
-# ---- Beat 3: spectral locus ----
+# ---- Beat 3: the chromaticity diagram ----
 def b3(dr,t):
     n=len(LOCUS); frac=min(1,t/5); m=max(2,int(n*frac))
     pts=[P(x,y) for x,y in LOCUS[:m]]; dr.line(pts,fill=(255,255,255),width=7,joint="curve")
@@ -351,23 +351,23 @@ def b3(dr,t):
     dr.text((760,170),f"{wl} nm",font=F(FB,52),fill=ACC_TXT)
     dr.text((760,240),"Pure spectral light,",font=F(FR,28),fill=FG); dr.text((760,280),"one wavelength at a time",font=F(FR,28),fill=FG)
     if t>5.5:
-        dr.text((760,360),"Straight edge = purples",font=F(FR,28),fill=(200,120,255))
+        dr.text((760,360),"The line of purples",font=F(FR,28),fill=(200,120,255))
     # Owner ruling (Nov 29, 2026): NO gamut triangle in this beat —
-    # the spectral locus is the subject and a triangle inside it is
+    # the diagram itself is the subject and a triangle inside it is
     # confusing; triangles belong to the gamut beats (2 and 5). The
     # closing narration sentence stays as words only, over the bare
-    # locus. (The line is also split in two: at FB 27 it measures
+    # diagram. (The line is also split in two: at FB 27 it measures
     # 590 px from x=760 and overflowed the right edge of the frame.)
     if t>8:
         dr.text((760,430),"Every gamut lives inside —",font=F(FB,27),fill=FG)
         dr.text((760,466),"none fills it",font=F(FB,27),fill=FG)
-    dr.text((60,660),"Spectral locus = ALL colors humans can see",font=F(FB,24),fill=FG)
+    dr.text((60,660),"The chromaticity diagram: every color humans can see",font=F(FB,24),fill=FG)
 # Beat 3 is NOT rendered by the loop-unit path anymore (Nov 29,
 # 2026): render_beat3() at the bottom of this file renders it at
 # full segment length with the Ep4 mapping sequence accompanying
-# the locus diagram. b3 above is the retired 10 s page, kept for
+# the diagram. b3 above is the retired 10 s page, kept for
 # reference only — do not re-enable this render line.
-# render(3,b3,"Spectral Locus",base=BASE)
+# render(3,b3,"The Chromaticity Diagram",base=BASE)
 # ---- Beat 4: primaries compare ----
 def b4(dr,t):
     if t<3.5:
@@ -554,56 +554,74 @@ def _pline_frac(dr, pts, col, width, frac):
         dr.line([a, e], fill=col, width=width)
         done += L
 
-# ---- Beat 3: spectral locus — the Ep4 XYZ mapping sequence
-# brought back (owner's direction): the 1931 lab (scientists at
-# the colour-matching apparatus) and the plotting hands accompany
-# the beat, then the triangle-free locus diagram carries the
-# wavelength trace and readouts. ASR staging: lab over "Now meet
-# the map underneath every gamut" (0.0) through the naming of the
-# locus (6.70) and "It holds every colour a human eye can see"
-# (8.52); crossfade 9.2-10.0 (Ep4's window); plotting hands over
-# "plotted on a flat diagram" (11.98); crossfade centred on "The
-# curved edge" (14.57); the edge traces over "pure spectral
-# light, one wavelength at a time" (15.83-18.98); the purple
-# closing line draws on "The straight edge closes the shape"
-# (20.39-21.89); the closing lines land on "Every gamut triangle
-# lives inside this shoehorn" (25.13) — words only, NO triangle
-# (owner ruling, Nov 29, 2026, kept). ----
+# ---- Beat 3: the chromaticity diagram — the Ep4 XYZ mapping
+# sequence accompanies the beat (owner's direction): the 1931 lab
+# (scientists at the colour-matching apparatus) and the plotting
+# hands first, then the triangle-free diagram. Dec 6, 2026
+# TERMINOLOGY RESTRUCTURE (owner correction): the diagram is the
+# chromaticity diagram; the spectral locus is ONLY its curved
+# edge, and the straight edge is the line of purples — the old
+# narration named the whole shoehorn "the spectral locus". New
+# staging (segment seconds; sentence onsets from silencedetect on
+# the re-recorded take, raw/0.92): lab over "Now meet the map
+# underneath every gamut: the chromaticity diagram" (0.0) into
+# "Every color a human eye can see has a place on it" (5.70);
+# crossfade 8.2-9.0; plotting hands over the coordinates sentence
+# and "Plot them all, and they fill that strange shoehorn shape"
+# (13.20); crossfade centred on "Its curved edge is the spectral
+# locus" (17.37); the diagram then stands as the MAP first (axis
+# labels + the footer naming the diagram), the curved edge traces
+# over "pure spectral light, one wavelength at a time" (19.17-
+# 22.77) with the locus named beside the trace; the purple line
+# draws on "The straight edge is the line of purples" (24.08-
+# 25.58, label from 25.7); the closing lines land on "Every gamut
+# triangle lives inside this shoehorn" (31.22) — words only, NO
+# triangle (owner ruling, Nov 29, 2026, kept). ----
 def _draw_beat3():
     _ensure_gen()
     lab = _Seq(_gen_frames(GEN_LAB, "lab"))
     plot = _Seq(_gen_frames(GEN_PLOT, "plot"))
-    XF1 = (9.2, 10.0)
-    XF2 = (14.17, 14.97)
+    XF1 = (8.2, 9.0)
+    XF2 = (16.97, 17.77)
+    TRACE_T0, TRACE_T1 = 19.17, 22.77
+    PURP_T0, PURP_T1 = 24.08, 25.58
+    PURP_LAB_T = 25.7
+    CLOSE_T = 31.22
 
     def diagram(t):
         im = BASE.copy()
         dr = ImageDraw.Draw(im, "RGBA")
-        u = min(1, max(0, (t - 14.97) / 4.0))
-        n = len(LOCUS)
-        m = max(2, int(n * u))
-        pts = [P(x, y) for x, y in LOCUS[:m]]
-        if len(pts) > 1:
-            dr.line(pts, fill=(255, 255, 255), width=7, joint="curve")
-        wl = WL[min(m - 1, n - 1)]
-        dr.text((760, 170), f"{wl} nm", font=F(FB, 52), fill=ACC_TXT)
-        dr.text((760, 240), "Pure spectral light,", font=F(FR, 28), fill=FG)
-        dr.text((760, 280), "one wavelength at a time", font=F(FR, 28), fill=FG)
-        u2 = min(1, max(0, (t - 20.39) / 1.5))
+        # The map first: axis labels + the footer naming the
+        # diagram are on screen for the whole diagram phase.
+        dr.text((782, 612), "x →", font=F(FR, 22), fill=MUT)
+        dr.text((268, 84), "y ↑", font=F(FR, 22), fill=MUT)
+        dr.text((60, 660), "The chromaticity diagram: every color humans can see",
+                font=F(FB, 24), fill=FG)
+        u = min(1, max(0, (t - TRACE_T0) / (TRACE_T1 - TRACE_T0)))
+        if u > 0:
+            n = len(LOCUS)
+            m = max(2, int(n * u))
+            pts = [P(x, y) for x, y in LOCUS[:m]]
+            if len(pts) > 1:
+                dr.line(pts, fill=(255, 255, 255), width=7, joint="curve")
+            wl = WL[min(m - 1, n - 1)]
+            dr.text((760, 170), f"{wl} nm", font=F(FB, 52), fill=ACC_TXT)
+            dr.text((760, 240), "The spectral locus", font=F(FB, 30), fill=FG)
+            dr.text((760, 282), "Pure spectral light,", font=F(FR, 28), fill=FG)
+            dr.text((760, 318), "one wavelength at a time", font=F(FR, 28), fill=FG)
+        u2 = min(1, max(0, (t - PURP_T0) / (PURP_T1 - PURP_T0)))
         if u2 > 0:
             a = P(*LOCUS[-1])
             b = P(*LOCUS[0])
             e = (a[0] + (b[0] - a[0]) * u2, a[1] + (b[1] - a[1]) * u2)
             dr.line([a, e], fill=(200, 120, 255), width=7)
-        if t > 21.9:
-            dr.text((760, 360), "Straight edge = purples",
-                    font=F(FR, 28), fill=(200, 120, 255))
-        if t > 25.13:
-            dr.text((760, 430), "Every gamut lives inside —",
+        if t > PURP_LAB_T:
+            dr.text((760, 380), "The line of purples",
+                    font=F(FB, 28), fill=(200, 120, 255))
+        if t > CLOSE_T:
+            dr.text((760, 450), "Every gamut lives inside —",
                     font=F(FB, 27), fill=FG)
-            dr.text((760, 466), "none fills it", font=F(FB, 27), fill=FG)
-        dr.text((60, 660), "Spectral locus = ALL colors humans can see",
-                font=F(FB, 24), fill=FG)
+            dr.text((760, 486), "none fills it", font=F(FB, 27), fill=FG)
         return im
 
     def draw(t):
@@ -619,7 +637,7 @@ def _draw_beat3():
                              ease((t - XF2[0]) / 0.8))
         else:
             im = diagram(t)
-        return _hdr2(im, "Spectral Locus", t)
+        return _hdr2(im, "The Chromaticity Diagram", t)
     return draw
 
 def render_beat3():

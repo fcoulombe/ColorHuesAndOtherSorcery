@@ -3,7 +3,7 @@
 
 PORTRAIT CONTENT PARITY (owner flag, Nov 29, 2026): the below-card panel
 must carry the SAME diagram as the landscape clip in the card above it —
-same filled spectral locus, same triangles, same white points — never a
+same filled chromaticity diagram, same triangles, same white points — never a
 re-drawn flat/outline version (the old chroma() drew a dark-slate outline
 locus that appears nowhere in the landscape episode; the remapping panel
 even showed the Adobe triangle where the landscape morphs to Rec. 2020,
@@ -23,11 +23,11 @@ W,H=720,1280; BG=(16,16,20); FG=(240,240,235); MUT=(170,170,165); ACC=(255,128,0
 ACC_TXT = (255, 255, 255)  # in-episode text is white (owner, Nov 29, 2026: orange text removed); ACC stays for shapes only
 FD="/usr/share/fonts/truetype/dejavu"; FB=f"{FD}/DejaVuSans-Bold.ttf"; FR=f"{FD}/DejaVuSans.ttf"
 def F(p,s): return ImageFont.truetype(p,s)
-TITLES=["Model vs space","Color Gamut","Spectral locus: the shoehorn","Primary Colors","Remapping is geometry","White points: white is a definition","Transfer function"]
+TITLES=["Model vs space","Color Gamut","The chromaticity diagram","Primary Colors","Remapping is geometry","White points: white is a definition","Transfer function"]
 NARR=[
 "A color model is just an idea: a way to write a color as a tuple of numbers. Three numbers for R G B. But numbers alone do not tell a screen what to show. A color space pins that model down. It defines the exact primaries, and the exact white, so the same numbers mean the same color on a real device, every time. Some spaces are even physical: a book of printed swatches, each with a name and a number, that you match by eye.",
 "Once a space is defined, it can only reach some colors, not all of them. That reachable set is its gamut. For a three primary system, we draw the gamut as a triangle. Every point inside the triangle is a color the space can reproduce, by mixing its three primaries in different amounts. Every point outside is out of reach. Two coordinates are enough to locate any color the triangle contains: its x and y on the diagram.",
-"Now meet the map underneath every gamut. That strange shoehorn shape is called the spectral locus. It holds every color a human eye can see, plotted on a flat diagram. The curved edge is pure spectral light, one wavelength at a time. The straight edge closes the shape with purples that no single wavelength can make. Every gamut triangle lives inside this shoehorn, and none can ever fill it.",
+"Now meet the map underneath every gamut: the chromaticity diagram. Every color a human eye can see has a place on it, fixed by two coordinates: its x and its y. Plot them all, and they fill that strange shoehorn shape. Its curved edge is the spectral locus: pure spectral light, one wavelength at a time. The straight edge is the line of purples: the two ends mixed, which no single wavelength can make. Every gamut triangle lives inside this shoehorn, and none can ever fill it.",
 "Primaries are the ingredients: the three lights, or colorants, that everything else is mixed from. Change a primary, and you change the whole triangle. s R G B and Adobe R G B use the same R G B model, and share their red and blue primaries. But Adobe R G B chooses a greener, more saturated green primary. That one corner pulls outward, the triangle grows, and the space can reproduce vivid greens and cyans that s R G B simply cannot reach.",
 "Moving a color from one color space to another sounds abstract, but picture it as geometry. A color is a point in a three-dimensional space, and a gamut is a volume — on a chromaticity diagram, its shadow is a triangle. Remapping picks up the whole volume and carries it into the new space: stretched, rotated, sheared. Between two RGB spaces, that move is a three by three matrix. Points that land outside the new volume have no home: they get clipped, or compressed back in. And there is a catch when the new gamut is bigger. Your code values are a grid: at eight bits, two hundred fifty-six steps per axis. Spread that grid over a bigger volume, and each step covers more color. The smaller space's colors end up using only a fraction of the codes — effectively fewer bits per color, coarser quantization, banding closer than you think. That is why wide-gamut conversions belong in sixteen bit, or floating point.",
 "White sounds obvious, until you have to define it. In a color space, white is a chosen point, not a fact of nature. D sixty five means white like average daylight, at six thousand five hundred kelvin. D fifty is warmer, at five thousand kelvin. Those numbers are color temperatures: the color of a black body heated until it glows. Choose daylight as your white, then correct a photo shot under orange indoor light, and the whole image fights you. Wrong white, wrong colors.",
@@ -94,8 +94,8 @@ def base(idx):
     dr.rounded_rectangle([24,158,696,536],14,outline=(70,70,76),width=3)
     dr.line([36,1030,684,1030],fill=(60,60,66),width=2)
     return im,dr
-# ---- chromaticity recap: the SAME filled spectral locus as the
-# landscape clips (make_clips.py base_chroma / xy2rgb), drawn once at
+# ---- chromaticity recap: the SAME filled chromaticity diagram as
+# the landscape clips (make_clips.py base_chroma / xy2rgb), drawn once at
 # panel scale and pasted into each frame. Geometry: xy origin at
 # (COX, COY), CSC px per unit; the locus patch spans y 548-795, inside
 # the below-card zone (548-848) and clear of the caption box (~858+).
@@ -108,7 +108,7 @@ def _xy2rgb(x,y):
     return tuple(int(255*max(0.0,c)**(1/2.2)) for c in (r,g,b))
 _PATCH=None
 def _locus_patch():
-    """Filled-locus raster for xy x in [0,0.75], y in [0,0.85] at CSC —
+    """Filled-diagram raster for xy x in [0,0.75], y in [0,0.85] at CSC —
     pixel-identical colour math to the landscape base_chroma()."""
     global _PATCH
     if _PATCH is not None: return _PATCH
@@ -187,7 +187,7 @@ def p1(im,dr):
         x=48+i*104; dr.rectangle([x,784,x+88,840],fill=c,outline=(90,90,96),width=2)
 def p2(im,dr):
     # Mirror the landscape clip's settled end state (Nov 29, 2026 —
-    # the pixel-cloud beat): the photo's cloud on the filled locus,
+    # the pixel-cloud beat): the photo's cloud on the filled diagram,
     # the sRGB triangle over it, and the x/y probe on the mix point.
     dr=chroma(im,dr,triangles=[SRGB],cloud=True)
     px,py=[int(v) for v in _P(0.38,0.36)]
@@ -198,14 +198,23 @@ def p2(im,dr):
     dr.text((48,FOOT2),"Probe point: x = 0.38 \u00b7 y = 0.36",font=F(FR,24),fill=(255,210,60))
 def p3(im,dr):
     # Owner ruling (Nov 29, 2026): NO gamut triangle in this beat's
-    # panel either — the spectral locus is the subject; the triangle
+    # panel either — the diagram itself is the subject; the triangle
     # belongs to the gamut beats (p2 / p_remap keep theirs). The
     # footer stays as words, echoing the narration's closing line.
     # Nov 29, 2026 (accompaniment rework): the landscape card now
     # opens with the 1931 colour-matching sequence (Ep4's lab +
     # plotting footage) before the diagram — FOOT1 mirrors that
     # mapping story; the ruling line moves to FOOT2, unchanged.
+    # Dec 6, 2026 (terminology restructure): the panel names the
+    # diagram's two edges in the free zone left of the patch — the
+    # curved edge is the spectral locus, the straight edge is the
+    # line of purples; the diagram as a whole is never called the
+    # locus (owner correction).
     dr=chroma(im,dr)
+    dr.text((48,596),"Curved edge:",font=F(FR,20),fill=MUT)
+    dr.text((48,622),"spectral locus",font=F(FB,21),fill=FG)
+    dr.text((48,672),"Straight edge:",font=F(FR,20),fill=MUT)
+    dr.text((48,698),"line of purples",font=F(FB,21),fill=(200,120,255))
     dr.text((48,FOOT1),"Plotted from matching experiments in 1931",font=F(FR,24),fill=FG)
     dr.text((48,FOOT2),"All visible colors \u2014 no triangle fills it",font=F(FR,24),fill=ACC_TXT)
 def p4(im,dr):

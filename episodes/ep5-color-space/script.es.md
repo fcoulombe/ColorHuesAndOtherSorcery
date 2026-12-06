@@ -10,8 +10,8 @@ Sentence-aligned 1:1 with script.md (English). Core technical terms follow files
 ## Beat 2 — Color Gamut
 "Una vez definido un espacio, solo puede alcanzar algunos colores, no todos. Ese conjunto alcanzable es su gamut. Para un sistema de tres primarios, dibujamos el gamut como un triángulo. Cada punto dentro del triángulo es un color que el espacio puede reproducir, mezclando sus tres primarios en cantidades diferentes. Cada punto fuera está fuera de alcance. Dos coordenadas bastan para ubicar cualquier color que contiene el triángulo: su x y su y en el diagrama."
 
-## Beat 3 — Spectral locus: the shoehorn
-"Ahora conoce el mapa debajo de cada gamut. Esa extraña forma de calzador se llama lugar espectral. Contiene todos los colores que un ojo humano puede ver, trazados en un diagrama plano. El borde curvo es luz espectral pura, una longitud de onda a la vez. El borde recto cierra la forma con púrpuras que ninguna longitud de onda única puede producir. Cada triángulo de gamut vive dentro de este calzador, y ninguno puede llenarla jamás."
+## Beat 3 — The chromaticity diagram
+"Ahora conoce el mapa debajo de cada gamut: el diagrama de cromaticidad. Cada color que un ojo humano puede ver tiene su lugar en él, fijado por dos coordenadas: su x y su y. Trázalos todos, y llenan esa extraña forma de calzador. Su borde curvo es el lugar espectral: luz espectral pura, una longitud de onda a la vez. El borde recto es la línea de púrpuras: los dos extremos mezclados, que ninguna longitud de onda única puede producir. Cada triángulo de gamut vive dentro de este calzador, y ninguno puede llenarla jamás."
 
 ## Beat 4 — Primary Colors
 "Los primarios son los ingredientes: las tres luces, o colorantes, desde los que se mezcla todo lo demás. Cambia un primario, y cambias todo el triángulo. sRGB y Adobe RGB usan el mismo modelo RGB, y comparten sus primarios rojo y azul. Pero Adobe RGB elige un primario verde más verde, más saturado. Esa única esquina se estira hacia afuera, el triángulo crece, y el espacio puede reproducir verdes y cianes vivos que sRGB simplemente no puede alcanzar."

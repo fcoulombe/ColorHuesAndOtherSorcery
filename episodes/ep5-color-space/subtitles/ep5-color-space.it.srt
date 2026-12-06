@@ -39,245 +39,249 @@ Alcuni spazi sono persino fisici: un libro di campioni stampati,
 ciascuno con un nome e un numero, che abbini a occhio.
 
 11
-00:00:31,233 --> 00:00:35,804
+00:00:31,233 --> 00:00:36,275
 Una volta definito uno spazio, può raggiungere solo alcuni colori, non tutti.
 
 12
-00:00:35,804 --> 00:00:38,089
+00:00:36,275 --> 00:00:38,796
 Quell'insieme raggiungibile è il suo gamut.
 
 13
-00:00:38,089 --> 00:00:42,660
+00:00:38,796 --> 00:00:43,839
 Per un sistema a tre primari, disegniamo il gamut come un triangolo.
 
 14
-00:00:42,660 --> 00:00:47,612
+00:00:43,839 --> 00:00:49,301
 Ogni punto dentro il triangolo è un colore che lo spazio può riprodurre,
 
 15
-00:00:47,612 --> 00:00:50,659
+00:00:49,301 --> 00:00:52,662
 mescolando i suoi tre primari in quantità diverse.
 
 16
-00:00:50,659 --> 00:00:52,563
+00:00:52,662 --> 00:00:54,763
 Ogni punto fuori è irraggiungibile.
 
 17
-00:00:52,563 --> 00:00:56,372
+00:00:54,763 --> 00:00:58,965
 Due coordinate bastano per localizzare qualsiasi colore contenuto nel triangolo:
 
 18
-00:00:56,372 --> 00:00:59,800
+00:00:58,965 --> 00:01:02,746
 la sua x e la sua y sul diagramma.
 
 19
-00:00:59,800 --> 00:01:02,588
-Ora incontra la mappa sotto ogni gamut.
+00:01:02,746 --> 00:01:06,881
+Ora incontra la mappa sotto ogni gamut: il diagramma di cromaticità.
 
 20
-00:01:02,588 --> 00:01:06,968
-Quella strana forma a corno da scarpe si chiama luogo spettrale.
+00:01:06,881 --> 00:01:12,518
+Ogni colore che un occhio umano può vedere ha il suo posto su di esso,
 
 21
-00:01:06,968 --> 00:01:10,950
-Contiene tutti i colori che un occhio umano può vedere,
+00:01:12,518 --> 00:01:16,653
+fissato da due coordinate: la sua x e la sua y.
 
 22
-00:01:10,950 --> 00:01:12,941
-tracciati su un diagramma piatto.
+00:01:16,653 --> 00:01:20,787
+Tracciali tutti, e riempiono quella strana forma a corno da scarpe.
 
 23
-00:01:12,941 --> 00:01:17,720
-Il bordo curvo è luce spettrale pura, una lunghezza d'onda alla volta.
+00:01:20,787 --> 00:01:24,922
+Il suo bordo curvo è il luogo spettrale: luce spettrale pura,
 
 24
-00:01:17,720 --> 00:01:20,906
-Il bordo dritto chiude la forma con viola
+00:01:24,922 --> 00:01:26,801
+una lunghezza d'onda alla volta.
 
 25
-00:01:20,906 --> 00:01:23,693
-che nessuna singola lunghezza d'onda può produrre.
+00:01:26,801 --> 00:01:31,311
+Il bordo dritto è la linea dei viola: le due estremità mescolate,
 
 26
-00:01:23,693 --> 00:01:27,676
-Ogni triangolo di gamut vive dentro questo corno da scarpe,
+00:01:31,311 --> 00:01:33,942
+che nessuna singola lunghezza d'onda può produrre.
 
 27
-00:01:27,676 --> 00:01:29,667
-e nessuno potrà mai riempirlo.
+00:01:33,942 --> 00:01:37,700
+Ogni triangolo di gamut vive dentro questo corno da scarpe,
 
 28
-00:01:29,667 --> 00:01:34,142
-I primari sono gli ingredienti: le tre luci, o coloranti,
+00:01:37,700 --> 00:01:39,580
+e nessuno potrà mai riempirlo.
 
 29
-00:01:34,142 --> 00:01:37,275
-da cui si mescola tutto il resto.
+00:01:39,580 --> 00:01:44,056
+I primari sono gli ingredienti: le tre luci, o coloranti,
 
 30
-00:01:37,275 --> 00:01:40,408
-Cambia un primario, e cambi l'intero triangolo.
+00:01:44,056 --> 00:01:47,190
+da cui si mescola tutto il resto.
 
 31
-00:01:40,408 --> 00:01:47,569
-sRGB e Adobe RGB usano lo stesso modello RGB, e condividono i primari rosso e blu.
+00:01:47,190 --> 00:01:50,323
+Cambia un primario, e cambi l'intero triangolo.
 
 32
-00:01:47,569 --> 00:01:52,492
-Ma Adobe RGB sceglie un primario verde più verde, più saturo.
+00:01:50,323 --> 00:01:57,486
+sRGB e Adobe RGB usano lo stesso modello RGB, e condividono i primari rosso e blu.
 
 33
-00:01:52,492 --> 00:01:56,520
-Quell'unico angolo si allunga verso l'esterno, il triangolo cresce,
+00:01:57,486 --> 00:02:02,410
+Ma Adobe RGB sceglie un primario verde più verde, più saturo.
 
 34
-00:01:56,520 --> 00:02:00,548
-e lo spazio può riprodurre verdi e ciani vividi
+00:02:02,410 --> 00:02:06,439
+Quell'unico angolo si allunga verso l'esterno, il triangolo cresce,
 
 35
-00:02:00,548 --> 00:02:03,233
-che sRGB semplicemente non può raggiungere.
+00:02:06,439 --> 00:02:10,468
+e lo spazio può riprodurre verdi e ciani vividi
 
 36
-00:02:03,233 --> 00:02:08,083
-Spostare un colore da uno spazio colore a un altro suona astratto,
+00:02:10,468 --> 00:02:13,154
+che sRGB semplicemente non può raggiungere.
 
 37
-00:02:08,083 --> 00:02:09,699
-ma immaginalo come geometria.
+00:02:13,154 --> 00:02:18,003
+Spostare un colore da uno spazio colore a un altro suona astratto,
 
 38
-00:02:09,699 --> 00:02:15,761
-Un colore è un punto in uno spazio tridimensionale, e un gamut è un volume:
+00:02:18,003 --> 00:02:19,620
+ma immaginalo come geometria.
 
 39
-00:02:15,761 --> 00:02:20,206
-in un diagramma di cromaticità, la sua ombra è un triangolo.
+00:02:19,620 --> 00:02:25,681
+Un colore è un punto in uno spazio tridimensionale, e un gamut è un volume:
 
 40
-00:02:20,206 --> 00:02:25,056
-La rimappatura solleva l'intero volume e lo trasporta nel nuovo spazio: allungato,
+00:02:25,681 --> 00:02:30,127
+in un diagramma di cromaticità, la sua ombra è un triangolo.
 
 41
-00:02:25,056 --> 00:02:25,864
-ruotato, deformato.
+00:02:30,127 --> 00:02:34,976
+La rimappatura solleva l'intero volume e lo trasporta nel nuovo spazio: allungato,
 
 42
-00:02:25,864 --> 00:02:30,713
-Tra due spazi RGB, quel movimento è una matrice tre per tre.
+00:02:34,976 --> 00:02:35,784
+ruotato, deformato.
 
 43
-00:02:30,713 --> 00:02:35,967
-I punti che cadono fuori dal nuovo volume non hanno casa: vengono tagliati,
+00:02:35,784 --> 00:02:40,634
+Tra due spazi RGB, quel movimento è una matrice tre per tre.
 
 44
-00:02:35,967 --> 00:02:37,179
-o ricompressi all'interno.
+00:02:40,634 --> 00:02:45,887
+I punti che cadono fuori dal nuovo volume non hanno casa: vengono tagliati,
 
 45
-00:02:37,179 --> 00:02:41,625
-E c'è un problema quando il nuovo gamut è più grande.
+00:02:45,887 --> 00:02:47,100
+o ricompressi all'interno.
 
 46
-00:02:41,625 --> 00:02:46,070
-I tuoi valori di codice sono una griglia: a otto bit,
+00:02:47,100 --> 00:02:51,545
+E c'è un problema quando il nuovo gamut è più grande.
 
 47
-00:02:46,070 --> 00:02:47,686
-duecentocinquantasei passi per asse.
+00:02:51,545 --> 00:02:55,990
+I tuoi valori di codice sono una griglia: a otto bit,
 
 48
-00:02:47,686 --> 00:02:53,344
-Distendi quella griglia su un volume più grande, e ogni passo copre più colore.
+00:02:55,990 --> 00:02:57,607
+duecentocinquantasei passi per asse.
 
 49
-00:02:53,344 --> 00:02:59,002
-I colori dello spazio più piccolo finiscono per usare solo una frazione dei codici:
+00:02:57,607 --> 00:03:03,264
+Distendi quella griglia su un volume più grande, e ogni passo copre più colore.
 
 50
-00:02:59,002 --> 00:03:02,639
-effettivamente meno bit per colore, una quantizzazione più grossolana,
+00:03:03,264 --> 00:03:08,922
+I colori dello spazio più piccolo finiscono per usare solo una frazione dei codici:
 
 51
-00:03:02,639 --> 00:03:05,467
-un banding più vicino di quanto pensi.
+00:03:08,922 --> 00:03:12,559
+effettivamente meno bit per colore, una quantizzazione più grossolana,
 
 52
-00:03:05,467 --> 00:03:10,317
-Ecco perché le conversioni verso un gamut ampio appartengono ai sedici bit,
+00:03:12,559 --> 00:03:15,388
+un banding più vicino di quanto pensi.
 
 53
-00:03:10,317 --> 00:03:11,933
-o alla virgola mobile.
+00:03:15,388 --> 00:03:20,237
+Ecco perché le conversioni verso un gamut ampio appartengono ai sedici bit,
 
 54
-00:03:11,933 --> 00:03:15,484
-Il bianco sembra ovvio, finché non devi definirlo.
+00:03:20,237 --> 00:03:21,854
+o alla virgola mobile.
 
 55
-00:03:15,484 --> 00:03:22,140
-In uno spazio colore, il bianco è un punto scelto, non un fatto della natura.
+00:03:21,854 --> 00:03:25,404
+Il bianco sembra ovvio, finché non devi definirlo.
 
 56
-00:03:22,140 --> 00:03:27,465
-D65 significa un bianco come la luce diurna media, a seimilacinquecento kelvin.
+00:03:25,404 --> 00:03:32,061
+In uno spazio colore, il bianco è un punto scelto, non un fatto della natura.
 
 57
-00:03:27,465 --> 00:03:30,572
-D50 è più caldo, a cinquemila kelvin.
+00:03:32,061 --> 00:03:37,386
+D65 significa un bianco come la luce diurna media, a seimilacinquecento kelvin.
 
 58
-00:03:30,572 --> 00:03:33,235
-Quei numeri sono temperature di colore:
+00:03:37,386 --> 00:03:40,493
+D50 è più caldo, a cinquemila kelvin.
 
 59
-00:03:33,235 --> 00:03:37,672
-il colore di un corpo nero riscaldato fino a brillare.
+00:03:40,493 --> 00:03:43,156
+Quei numeri sono temperature di colore:
 
 60
-00:03:37,672 --> 00:03:40,335
-Scegli la luce diurna come bianco,
+00:03:43,156 --> 00:03:47,594
+il colore di un corpo nero riscaldato fino a brillare.
 
 61
-00:03:40,335 --> 00:03:44,773
-poi correggi una foto scattata sotto una luce interna arancione,
+00:03:47,594 --> 00:03:50,257
+Scegli la luce diurna come bianco,
 
 62
-00:03:44,773 --> 00:03:46,992
-e l'intera immagine ti combatte.
+00:03:50,257 --> 00:03:54,695
+poi correggi una foto scattata sotto una luce interna arancione,
 
 63
-00:03:46,992 --> 00:03:48,767
-Bianco sbagliato, colori sbagliati.
+00:03:54,695 --> 00:03:56,913
+e l'intera immagine ti combatte.
 
 64
-00:03:48,767 --> 00:03:53,622
-Infine, uno spazio ha bisogno di una funzione di trasferimento:
+00:03:56,913 --> 00:03:58,689
+Bianco sbagliato, colori sbagliati.
 
 65
-00:03:53,622 --> 00:03:57,507
-come la luce diventa un segnale, e viceversa.
+00:03:58,689 --> 00:04:03,545
+Infine, uno spazio ha bisogno di una funzione di trasferimento:
 
 66
-00:03:57,507 --> 00:04:01,392
-Nella fotocamera, l'OETF, la funzione di trasferimento optoelettronica,
+00:04:03,545 --> 00:04:07,429
+come la luce diventa un segnale, e viceversa.
 
 67
-00:04:01,392 --> 00:04:05,762
-trasforma la luce della scena in un segnale immagine.
+00:04:07,429 --> 00:04:11,314
+Nella fotocamera, l'OETF, la funzione di trasferimento optoelettronica,
 
 68
-00:04:05,762 --> 00:04:11,589
-Nello schermo, l'EOTF fa l'inverso, trasformando il segnale di nuovo in luce.
+00:04:11,314 --> 00:04:15,684
+trasforma la luce della scena in un segnale immagine.
 
 69
-00:04:11,589 --> 00:04:17,902
-Unisci le due e ottieni l'OOTF, dalla luce della scena alla luce visualizzata,
+00:04:15,684 --> 00:04:21,511
+Nello schermo, l'EOTF fa l'inverso, trasformando il segnale di nuovo in luce.
 
 70
-00:04:17,902 --> 00:04:20,815
-di solito non lineare per progetto.
+00:04:21,511 --> 00:04:27,824
+Unisci le due e ottieni l'OOTF, dalla luce della scena alla luce visualizzata,
 
 71
-00:04:20,815 --> 00:04:24,700
+00:04:27,824 --> 00:04:30,737
+di solito non lineare per progetto.
+
+72
+00:04:30,737 --> 00:04:34,622
 La prossima volta, approfondiremo le funzioni di trasferimento.

@@ -39,281 +39,289 @@ Some spaces are even physical: a book of printed swatches,
 each with a name and a number, that you match by eye.
 
 11
-00:00:31,233 --> 00:00:35,262
+00:00:31,233 --> 00:00:35,677
 Once a space is defined, it can only reach some colors,
 
 12
-00:00:35,262 --> 00:00:36,727
+00:00:35,677 --> 00:00:37,294
 not all of them.
 
 13
-00:00:36,727 --> 00:00:38,924
+00:00:37,294 --> 00:00:39,718
 That reachable set is its gamut.
 
 14
-00:00:38,924 --> 00:00:43,319
+00:00:39,718 --> 00:00:44,566
 For a three primary system, we draw the gamut as a triangle.
 
 15
-00:00:43,319 --> 00:00:47,714
+00:00:44,566 --> 00:00:49,414
 Every point inside the triangle is a color the space can reproduce,
 
 16
-00:00:47,714 --> 00:00:50,644
+00:00:49,414 --> 00:00:52,646
 by mixing its three primaries in different amounts.
 
 17
-00:00:50,644 --> 00:00:53,208
+00:00:52,646 --> 00:00:55,474
 Every point outside is out of reach.
 
 18
-00:00:53,208 --> 00:00:56,870
+00:00:55,474 --> 00:00:59,514
 Two coordinates are enough to locate any color the triangle
 
 19
-00:00:56,870 --> 00:00:59,800
+00:00:59,514 --> 00:01:02,746
 contains: its x and y on the diagram.
 
 20
-00:00:59,800 --> 00:01:02,830
-Now meet the map underneath every gamut.
+00:01:02,746 --> 00:01:05,710
+Now meet the map underneath every gamut:
 
 21
-00:01:02,830 --> 00:01:06,726
-That strange shoehorn shape is called the spectral locus.
+00:01:05,710 --> 00:01:06,980
+the chromaticity diagram.
 
 22
-00:01:06,726 --> 00:01:10,621
-It holds every color a human eye can see,
+00:01:06,980 --> 00:01:12,061
+Every color a human eye can see has a place on it,
 
 23
-00:01:10,621 --> 00:01:12,786
-plotted on a flat diagram.
+00:01:12,061 --> 00:01:15,871
+fixed by two coordinates: its x and its y.
 
 24
-00:01:12,786 --> 00:01:17,980
-The curved edge is pure spectral light, one wavelength at a time.
+00:01:15,871 --> 00:01:20,105
+Plot them all, and they fill that strange shoehorn shape.
 
 25
-00:01:17,980 --> 00:01:21,443
-The straight edge closes the shape with purples
+00:01:20,105 --> 00:01:24,338
+Its curved edge is the spectral locus: pure spectral light,
 
 26
-00:01:21,443 --> 00:01:24,040
-that no single wavelength can make.
+00:01:24,338 --> 00:01:26,455
+one wavelength at a time.
 
 27
-00:01:24,040 --> 00:01:27,070
-Every gamut triangle lives inside this shoehorn,
+00:01:26,455 --> 00:01:31,536
+The straight edge is the line of purples: the two ends mixed,
 
 28
-00:01:27,070 --> 00:01:29,667
-and none can ever fill it.
+00:01:31,536 --> 00:01:34,076
+which no single wavelength can make.
 
 29
-00:01:29,667 --> 00:01:33,863
-Primaries are the ingredients: the three lights, or colorants,
+00:01:34,076 --> 00:01:37,039
+Every gamut triangle lives inside this shoehorn,
 
 30
-00:01:33,863 --> 00:01:36,660
-that everything else is mixed from.
+00:01:37,039 --> 00:01:39,580
+and none can ever fill it.
 
 31
-00:01:36,660 --> 00:01:40,856
-Change a primary, and you change the whole triangle.
+00:01:39,580 --> 00:01:43,776
+Primaries are the ingredients: the three lights, or colorants,
 
 32
-00:01:40,856 --> 00:01:45,051
-sRGB and Adobe RGB use the same RGB model,
+00:01:43,776 --> 00:01:46,574
+that everything else is mixed from.
 
 33
-00:01:45,051 --> 00:01:48,315
-and share their red and blue primaries.
+00:01:46,574 --> 00:01:50,771
+Change a primary, and you change the whole triangle.
 
 34
-00:01:48,315 --> 00:01:51,112
-But Adobe RGB chooses a greener,
+00:01:50,771 --> 00:01:54,968
+sRGB and Adobe RGB use the same RGB model,
 
 35
-00:01:51,112 --> 00:01:52,977
-more saturated green primary.
+00:01:54,968 --> 00:01:58,232
+and share their red and blue primaries.
 
 36
-00:01:52,977 --> 00:01:56,706
-That one corner pulls outward, the triangle grows,
+00:01:58,232 --> 00:02:01,030
+But Adobe RGB chooses a greener,
 
 37
-00:01:56,706 --> 00:02:00,902
-and the space can reproduce vivid greens and cyans
+00:02:01,030 --> 00:02:02,895
+more saturated green primary.
 
 38
-00:02:00,902 --> 00:02:03,233
-that sRGB simply cannot reach.
+00:02:02,895 --> 00:02:06,625
+That one corner pulls outward, the triangle grows,
 
 39
-00:02:03,233 --> 00:02:07,448
-Moving a color from one color space to another sounds
+00:02:06,625 --> 00:02:10,822
+and the space can reproduce vivid greens and cyans
 
 40
-00:02:07,448 --> 00:02:09,977
-abstract, but picture it as geometry.
+00:02:10,822 --> 00:02:13,154
+that sRGB simply cannot reach.
 
 41
-00:02:09,977 --> 00:02:13,770
-A color is a point in a three-dimensional space,
+00:02:13,154 --> 00:02:17,368
+Moving a color from one color space to another sounds
 
 42
-00:02:13,770 --> 00:02:18,406
-and a gamut is a volume — on a chromaticity diagram,
+00:02:17,368 --> 00:02:19,897
+abstract, but picture it as geometry.
 
 43
-00:02:18,406 --> 00:02:20,514
-its shadow is a triangle.
+00:02:19,897 --> 00:02:23,690
+A color is a point in a three-dimensional space,
 
 44
-00:02:20,514 --> 00:02:23,043
-Remapping picks up the whole volume
+00:02:23,690 --> 00:02:28,327
+and a gamut is a volume — on a chromaticity diagram,
 
 45
-00:02:23,043 --> 00:02:27,257
-and carries it into the new space: stretched, rotated, sheared.
+00:02:28,327 --> 00:02:30,434
+its shadow is a triangle.
 
 46
-00:02:27,257 --> 00:02:32,315
-Between two RGB spaces, that move is a three by three matrix.
+00:02:30,434 --> 00:02:32,963
+Remapping picks up the whole volume
 
 47
-00:02:32,315 --> 00:02:36,530
-Points that land outside the new volume have no home:
+00:02:32,963 --> 00:02:37,178
+and carries it into the new space: stretched, rotated, sheared.
 
 48
-00:02:36,530 --> 00:02:39,480
-they get clipped, or compressed back in.
+00:02:37,178 --> 00:02:42,235
+Between two RGB spaces, that move is a three by three matrix.
 
 49
-00:02:39,480 --> 00:02:44,116
-And there is a catch when the new gamut is bigger.
+00:02:42,235 --> 00:02:46,450
+Points that land outside the new volume have no home:
 
 50
-00:02:44,116 --> 00:02:47,909
-Your code values are a grid: at eight bits,
+00:02:46,450 --> 00:02:49,400
+they get clipped, or compressed back in.
 
 51
-00:02:47,909 --> 00:02:50,438
-two hundred fifty-six steps per axis.
+00:02:49,400 --> 00:02:54,036
+And there is a catch when the new gamut is bigger.
 
 52
-00:02:50,438 --> 00:02:53,389
-Spread that grid over a bigger volume,
+00:02:54,036 --> 00:02:57,830
+Your code values are a grid: at eight bits,
 
 53
-00:02:53,389 --> 00:02:55,917
-and each step covers more color.
+00:02:57,830 --> 00:03:00,359
+two hundred fifty-six steps per axis.
 
 54
-00:02:55,917 --> 00:03:00,975
-The smaller space's colors end up using only a fraction of the
+00:03:00,359 --> 00:03:03,309
+Spread that grid over a bigger volume,
 
 55
-00:03:00,975 --> 00:03:04,768
-codes — effectively fewer bits per color, coarser quantization,
+00:03:03,309 --> 00:03:05,838
+and each step covers more color.
 
 56
-00:03:04,768 --> 00:03:06,876
-banding closer than you think.
+00:03:05,838 --> 00:03:10,895
+The smaller space's colors end up using only a fraction of the
 
 57
-00:03:06,876 --> 00:03:10,247
-That is why wide-gamut conversions belong in sixteen
+00:03:10,895 --> 00:03:14,689
+codes — effectively fewer bits per color, coarser quantization,
 
 58
-00:03:10,247 --> 00:03:11,933
-bit, or floating point.
+00:03:14,689 --> 00:03:16,796
+banding closer than you think.
 
 59
-00:03:11,933 --> 00:03:15,880
-White sounds obvious, until you have to define it.
+00:03:16,796 --> 00:03:20,168
+That is why wide-gamut conversions belong in sixteen
 
 60
-00:03:15,880 --> 00:03:19,826
-In a color space, white is a chosen point,
+00:03:20,168 --> 00:03:21,854
+bit, or floating point.
 
 61
-00:03:19,826 --> 00:03:22,019
-not a fact of nature.
+00:03:21,854 --> 00:03:25,800
+White sounds obvious, until you have to define it.
 
 62
-00:03:22,019 --> 00:03:25,527
-D sixty five means white like average daylight,
+00:03:25,800 --> 00:03:29,747
+In a color space, white is a chosen point,
 
 63
-00:03:25,527 --> 00:03:28,158
-at six thousand five hundred kelvin.
+00:03:29,747 --> 00:03:31,939
+not a fact of nature.
 
 64
-00:03:28,158 --> 00:03:31,665
-D fifty is warmer, at five thousand kelvin.
+00:03:31,939 --> 00:03:35,448
+D sixty five means white like average daylight,
 
 65
-00:03:31,665 --> 00:03:33,858
-Those numbers are color temperatures:
+00:03:35,448 --> 00:03:38,079
+at six thousand five hundred kelvin.
 
 66
-00:03:33,858 --> 00:03:38,243
-the color of a black body heated until it glows.
+00:03:38,079 --> 00:03:41,587
+D fifty is warmer, at five thousand kelvin.
 
 67
-00:03:38,243 --> 00:03:40,435
-Choose daylight as your white,
+00:03:41,587 --> 00:03:43,779
+Those numbers are color temperatures:
 
 68
-00:03:40,435 --> 00:03:44,382
-then correct a photo shot under orange indoor light,
+00:03:43,779 --> 00:03:48,164
+the color of a black body heated until it glows.
 
 69
-00:03:44,382 --> 00:03:47,013
-and the whole image fights you.
+00:03:48,164 --> 00:03:50,357
+Choose daylight as your white,
 
 70
-00:03:47,013 --> 00:03:48,767
-Wrong white, wrong colors.
+00:03:50,357 --> 00:03:54,304
+then correct a photo shot under orange indoor light,
 
 71
-00:03:48,767 --> 00:03:52,076
-Finally, a space needs a transfer function:
+00:03:54,304 --> 00:03:56,935
+and the whole image fights you.
 
 72
-00:03:52,076 --> 00:03:55,859
-how light becomes a signal, and back again.
+00:03:56,935 --> 00:03:58,689
+Wrong white, wrong colors.
 
 73
-00:03:55,859 --> 00:04:00,587
-In the camera, the OETF, the opto electronic transfer function,
+00:03:58,689 --> 00:04:01,998
+Finally, a space needs a transfer function:
 
 74
-00:04:00,587 --> 00:04:03,896
-turns scene light into a picture signal.
+00:04:01,998 --> 00:04:05,781
+how light becomes a signal, and back again.
 
 75
-00:04:03,896 --> 00:04:07,679
-In the display, the EOTF does the reverse,
+00:04:05,781 --> 00:04:10,509
+In the camera, the OETF, the opto electronic transfer function,
 
 76
-00:04:07,679 --> 00:04:10,516
-turning the signal back into light.
+00:04:10,509 --> 00:04:13,818
+turns scene light into a picture signal.
 
 77
-00:04:10,516 --> 00:04:14,771
-Put the two together and you get the OOTF,
+00:04:13,818 --> 00:04:17,601
+In the display, the EOTF does the reverse,
 
 78
-00:04:14,771 --> 00:04:18,553
-scene light all the way to displayed light,
+00:04:17,601 --> 00:04:20,438
+turning the signal back into light.
 
 79
-00:04:18,553 --> 00:04:20,917
-usually non linear by design.
+00:04:20,438 --> 00:04:24,693
+Put the two together and you get the OOTF,
 
 80
-00:04:20,917 --> 00:04:24,700
+00:04:24,693 --> 00:04:28,476
+scene light all the way to displayed light,
+
+81
+00:04:28,476 --> 00:04:30,840
+usually non linear by design.
+
+82
+00:04:30,840 --> 00:04:34,622
 Next time, we go deep on transfer functions.

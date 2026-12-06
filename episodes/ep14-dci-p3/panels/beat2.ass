@@ -9,23 +9,15 @@ Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0
 Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:04.12,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 47 858 l 673 858 b 681 858 687 864 687 872 l 687 961 b 687 969 681 975 673 975 l 47 975 b 39 975 33 969 33 961 l 33 872 b 33 864 39 858 47 858{\p0}
-Dialogue: 1,0:00:00.00,0:00:04.12,Cap,,0,0,0,,Display P3 takes those same\Nprimaries and repackages them
-Dialogue: 0,0:00:04.12,0:00:06.86,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 94 858 l 626 858 b 634 858 640 864 640 872 l 640 961 b 640 969 634 975 626 975 l 94 975 b 86 975 80 969 80 961 l 80 872 b 80 864 86 858 94 858{\p0}
-Dialogue: 1,0:00:04.12,0:00:06.86,Cap,,0,0,0,,as an ordinary RGB display\Nspace.
-Dialogue: 0,0:00:06.86,0:00:09.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 59 910 l 661 910 b 669 910 675 916 675 924 l 675 961 b 675 969 669 975 661 975 l 59 975 b 51 975 45 969 45 961 l 45 924 b 45 916 51 910 59 910{\p0}
-Dialogue: 1,0:00:06.86,0:00:09.61,Cap,,0,0,0,,The white point moves to D65,
-Dialogue: 0,0:00:09.61,0:00:12.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 676 858 682 864 682 872 l 682 961 b 682 969 676 975 668 975 l 52 975 b 44 975 38 969 38 961 l 38 872 b 38 864 44 858 52 858{\p0}
-Dialogue: 1,0:00:09.61,0:00:12.35,Cap,,0,0,0,,the standard white of everyday\Nscreens,
-Dialogue: 0,0:00:12.35,0:00:16.47,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 80 858 l 640 858 b 648 858 654 864 654 872 l 654 961 b 654 969 648 975 640 975 l 80 975 b 72 975 66 969 66 961 l 66 872 b 66 864 72 858 80 858{\p0}
-Dialogue: 1,0:00:12.35,0:00:16.47,Cap,,0,0,0,,and the transfer curve is the\Nfamiliar sRGB curve.
-Dialogue: 0,0:00:16.47,0:00:19.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 104 858 l 616 858 b 623 858 630 864 630 872 l 630 961 b 630 969 623 975 616 975 l 104 975 b 97 975 90 969 90 961 l 90 872 b 90 864 97 858 104 858{\p0}
-Dialogue: 1,0:00:16.47,0:00:19.67,Cap,,0,0,0,,Apple introduced it in two\Nthousand fifteen,
-Dialogue: 0,0:00:19.67,0:00:22.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 84 910 l 636 910 b 644 910 650 916 650 924 l 650 961 b 650 969 644 975 636 975 l 84 975 b 76 975 70 969 70 961 l 70 924 b 70 916 76 910 84 910{\p0}
-Dialogue: 1,0:00:19.67,0:00:22.41,Cap,,0,0,0,,on the iMac and the iPhone,
-Dialogue: 0,0:00:22.41,0:00:26.53,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 44 858 l 676 858 b 684 858 690 864 690 872 l 690 961 b 690 969 684 975 676 975 l 44 975 b 36 975 30 969 30 961 l 30 872 b 30 864 36 858 44 858{\p0}
-Dialogue: 1,0:00:22.41,0:00:26.53,Cap,,0,0,0,,and it is written down as SMPTE\NEG 432-1.
-Dialogue: 0,0:00:26.53,0:00:31.10,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 858 l 689 858 b 697 858 703 864 703 872 l 703 961 b 703 969 697 975 689 975 l 31 975 b 23 975 17 969 17 961 l 17 872 b 17 864 23 858 31 858{\p0}
-Dialogue: 1,0:00:26.53,0:00:31.10,Cap,,0,0,0,,When a phone or a monitor brags\Nabout P3 today,
-Dialogue: 0,0:00:31.10,0:00:33.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 135 910 l 585 910 b 593 910 599 916 599 924 l 599 961 b 599 969 593 975 585 975 l 135 975 b 127 975 121 969 121 961 l 121 924 b 121 916 127 910 135 910{\p0}
-Dialogue: 1,0:00:31.10,0:00:33.85,Cap,,0,0,0,,this is the P3 it means.
+Dialogue: 0,0:00:00.00,0:00:04.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 51 858 l 669 858 b 676 858 683 864 683 872 l 683 961 b 683 969 676 975 669 975 l 51 975 b 44 975 37 969 37 961 l 37 872 b 37 864 44 858 51 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:04.44,Cap,,0,0,0,,DCI-P3 is a color gamut born in\Nthe cinema.
+Dialogue: 0,0:00:04.44,0:00:09.38,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 858 l 674 858 b 682 858 688 864 688 872 l 688 961 b 688 969 682 975 674 975 l 46 975 b 38 975 32 969 32 961 l 32 872 b 32 864 38 858 46 858{\p0}
+Dialogue: 1,0:00:04.44,0:00:09.38,Cap,,0,0,0,,It was introduced in two\Nthousand five by Digital Cinema
+Dialogue: 0,0:00:09.38,0:00:12.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 675 858 682 864 682 872 l 682 961 b 682 969 675 975 668 975 l 52 975 b 45 975 38 969 38 961 l 38 872 b 38 864 45 858 52 858{\p0}
+Dialogue: 1,0:00:09.38,0:00:12.83,Cap,,0,0,0,,Initiatives, as part of the DCDM\Nspecification
+Dialogue: 0,0:00:12.83,0:00:16.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 80 858 l 640 858 b 648 858 654 864 654 872 l 654 961 b 654 969 648 975 640 975 l 80 975 b 72 975 66 969 66 961 l 66 872 b 66 864 72 858 80 858{\p0}
+Dialogue: 1,0:00:12.83,0:00:16.78,Cap,,0,0,0,,that defines how movies are\Npackaged for theatrical
+Dialogue: 0,0:00:16.78,0:00:17.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 235 910 l 485 910 b 493 910 499 916 499 924 l 499 961 b 499 969 493 975 485 975 l 235 975 b 227 975 221 969 221 961 l 221 924 b 221 916 227 910 235 910{\p0}
+Dialogue: 1,0:00:16.78,0:00:17.28,Cap,,0,0,0,,distribution.
+Dialogue: 0,0:00:17.28,0:00:22.21,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 41 858 l 679 858 b 687 858 693 864 693 872 l 693 961 b 693 969 687 975 679 975 l 41 975 b 33 975 27 969 27 961 l 27 872 b 27 864 33 858 41 858{\p0}
+Dialogue: 1,0:00:17.28,0:00:22.21,Cap,,0,0,0,,On the chromaticity diagram, its\Ntriangle reaches well past sRGB.

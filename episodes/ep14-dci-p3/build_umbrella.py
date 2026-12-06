@@ -31,8 +31,8 @@ for d in (OUT, SEG, PSEG):
     os.makedirs(d, exist_ok=True)
 SHARED = os.path.abspath(os.path.join(HERE, "..", "..", "episode"))
 ATEMPO = 0.92
-BEAT_CLIP = {1: 1, 2: 2, 3: 3, 4: 4}  # beat -> clips/beatN.mp4
-NBEATS = 4
+BEAT_CLIP = {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}  # beat -> clips/beatN.mp4
+NBEATS = 5
 
 
 def _loudnorm_stats(path):
@@ -272,8 +272,8 @@ def loop_fc(clip, target, slowed=1.0, out="v"):
 # Rendered programmatically here, so headers re-render per language.
 from PIL import Image as _Image, ImageDraw as _ImageDraw, ImageFont as _ImageFont  # noqa: E402
 
-HEADERS = ["DCI-P3", "Display P3", "Same triangle, different white",
-           "The wide-gamut yardstick"]
+HEADERS = ["Pointer's gamut", "DCI-P3", "Display P3",
+           "Same triangle, different white", "The wide-gamut yardstick"]
 HDR_DIR = os.path.join(HERE, "headers")
 os.makedirs(HDR_DIR, exist_ok=True)
 _FB = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -312,7 +312,11 @@ SEG_HDR_FILTER = ("[2:v]format=rgba,fade=t=in:st=0:d=0.3:alpha=1,"
 # the audio chain pads with apad and the visual fills via loop_fc.
 # Since Dec 1, 2026 the pad is bridged by the room-tone bed above
 # (apad's exact digital zeros read as a cut -- see the bed header).
-TAIL_PAD = {1: 0.559, 2: 0.403}
+# Rekeyed Dec 6, 2026 when the Pointer intro beat was inserted: each
+# pad follows its TAKE (old beat 1 -> beat 2 keeps 0.559, old beat 2 ->
+# beat 3 keeps 0.403); the new beat 1's pad is 0.70 - its measured
+# fitted tail (~0.46 s of floor after the last word).
+TAIL_PAD = {1: 0.25, 2: 0.559, 3: 0.403}
 
 seg_durs = {}
 for beat in range(1, NBEATS + 1):

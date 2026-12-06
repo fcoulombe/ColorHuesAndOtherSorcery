@@ -4,10 +4,11 @@
 (make_clips.py b1: two device swatches whose colours drifted toward
 each other, the 10 s clip looped ~3x across the segment) read as
 flickering colours and "sucks". The beat now OPENS on the episode's
-own hero visual — a colour space grabbing its section of the spectral
-locus — and the definition content follows. Narration is UNTOUCHED and
-its order unchanged: beats 2 (gamut triangle) and 3 (spectral locus)
-now land as the explanation of what this opening showed.
+own hero visual — a colour space grabbing its section of the
+chromaticity diagram — and the definition content follows. Narration
+is UNTOUCHED and its order unchanged: beats 2 (gamut triangle) and
+3 (the chromaticity diagram) now land as the explanation of what
+this opening showed.
 
 Programmatic PIL frames -> ffmpeg, 30 fps, rendered at the FULL
 segment length (narration / atempo + 0.5 s headroom) so
@@ -20,14 +21,15 @@ copied from make_clips.py so the opening previews beats 2-3 exactly.
 
 Story, timed to the narration (ASR word onsets, faster-whisper
 small.en on audio-umbrella/beat1.mp3; segment time = raw / 0.92):
-  A (0.0-11.8)  THE FIELD. The spectral locus traces in wavelength by
-      wavelength (edge in spectral colours, wavelength readout on the
-      rail), the interior blooms in behind the pen, the line of
-      purples closes the shape. Under "a tuple of numbers" (tuple
+  A (0.0-11.8)  THE FIELD. The diagram's curved edge — the spectral
+      locus — traces in wavelength by wavelength (edge in spectral
+      colours, wavelength readout on the rail), the interior blooms
+      in behind the pen, the line of purples closes the shape. Under
+      "a tuple of numbers" (tuple
       onset raw 3.74 -> seg 4.07) the tuple "( 0.80 , 0.20 , 0.10 )"
       fades in on the rail: numbers only — which color is it?
   B (11.8-22.7) THE GRAB. On "A color space pins that model down"
-      (raw 10.90 -> seg 11.85) the sRGB triangle draws onto the locus;
+      (raw 10.90 -> seg 11.85) the sRGB triangle draws onto the diagram;
       its corners land as the R/G/B primaries ("primaries" raw 14.70
       -> seg 15.98), the D65 white point appears on "the exact white"
       (raw 16.12 -> seg 17.52), and on "so the same numbers mean the

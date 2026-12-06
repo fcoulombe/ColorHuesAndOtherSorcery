@@ -17,8 +17,8 @@ spaced letter names.
 ## Beat 2 — Color Gamut
 "Una volta definito uno spazio, può raggiungere solo alcuni colori, non tutti. Quell'insieme raggiungibile è il suo gamut. Per un sistema a tre primari, disegniamo il gamut come un triangolo. Ogni punto dentro il triangolo è un colore che lo spazio può riprodurre, mescolando i suoi tre primari in quantità diverse. Ogni punto fuori è irraggiungibile. Due coordinate bastano per localizzare qualsiasi colore contenuto nel triangolo: la sua x e la sua y sul diagramma."
 
-## Beat 3 — Spectral locus: the shoehorn
-"Ora incontra la mappa sotto ogni gamut. Quella strana forma a corno da scarpe si chiama luogo spettrale. Contiene tutti i colori che un occhio umano può vedere, tracciati su un diagramma piatto. Il bordo curvo è luce spettrale pura, una lunghezza d'onda alla volta. Il bordo dritto chiude la forma con viola che nessuna singola lunghezza d'onda può produrre. Ogni triangolo di gamut vive dentro questo corno da scarpe, e nessuno potrà mai riempirlo."
+## Beat 3 — The chromaticity diagram
+"Ora incontra la mappa sotto ogni gamut: il diagramma di cromaticità. Ogni colore che un occhio umano può vedere ha il suo posto su di esso, fissato da due coordinate: la sua x e la sua y. Tracciali tutti, e riempiono quella strana forma a corno da scarpe. Il suo bordo curvo è il luogo spettrale: luce spettrale pura, una lunghezza d'onda alla volta. Il bordo dritto è la linea dei viola: le due estremità mescolate, che nessuna singola lunghezza d'onda può produrre. Ogni triangolo di gamut vive dentro questo corno da scarpe, e nessuno potrà mai riempirlo."
 
 ## Beat 4 — Primary Colors
 "I primari sono gli ingredienti: le tre luci, o coloranti, da cui si mescola tutto il resto. Cambia un primario, e cambi l'intero triangolo. S R G B e Adobe R G B usano lo stesso modello R G B, e condividono i primari rosso e blu. Ma Adobe R G B sceglie un primario verde più verde, più saturo. Quell'unico angolo si allunga verso l'esterno, il triangolo cresce, e lo spazio può riprodurre verdi e ciani vividi che S R G B semplicemente non può raggiungere."

@@ -15,11 +15,11 @@ applied Nov 27, 2026): every information page is COMPLETE from frame 1 —
 all labels, coordinate values, the spec table, the coverage bars at their
 final values. (The narration highlight ring that used to follow the
 sentence windows was retired series-wide Nov 28, 2026.) Genuine
-demonstrations stay as motion: the gamut triangles drawing on (beats 1
-and 3 — in beat 3 the second outline landing exactly on the first IS the
+demonstrations stay as motion: the gamut triangles drawing on (beats 2
+and 4 — in beat 4 the second outline landing exactly on the first IS the
 point), the triangle travelling from the cinema screen to the devices
-(beat 2), and a marker sweeping the sRGB transfer curve while the
-narration covers the transfer (beat 2). All four beats render at a
+(beat 3), and a marker sweeping the sRGB transfer curve while the
+narration covers the transfer (beat 3). All five beats render at a
 native 30 fps for the FULL segment length (duration read from the
 production narration), so nothing loops. Headers are added by
 build_umbrella.py. Frame rendering skips frames already on disk
@@ -75,7 +75,7 @@ def seg_dur(beat):
 
 # ---- narration-sentence windows (narration timing) ----
 SEG_DUR = {b: dur(os.path.join(HERE, "audio-umbrella", f"beat{b}.mp3")) / ATEMPO
-           for b in range(1, 5)}
+           for b in range(1, 6)}
 
 
 def _sentences(text):
@@ -102,7 +102,7 @@ def windows(beat):
     return out
 
 
-WIN = {b: windows(b) for b in range(1, 5)}
+WIN = {b: windows(b) for b in range(1, 6)}
 
 
 LOCUS = [(0.174, 0.005), (0.173, 0.005), (0.171, 0.005), (0.164, 0.011), (0.157, 0.018),
@@ -113,6 +113,20 @@ LOCUS = [(0.174, 0.005), (0.173, 0.005), (0.171, 0.005), (0.164, 0.011), (0.157,
 SRGB = [(0.640, 0.330), (0.300, 0.600), (0.150, 0.060)]
 P3 = [(0.680, 0.320), (0.265, 0.690), (0.150, 0.060)]
 R2020 = [(0.708, 0.292), (0.170, 0.797), (0.131, 0.046)]  # series standard (Ep10)
+# Pointer's gamut boundary (CIE xy) — Pointer (1980) measured surface
+# colors; 32-point boundary as published in the colour library's
+# CCS_POINTER_GAMUT_BOUNDARY (Pointer's own data). Coverage grades
+# shown in beat 1 are TFTCentral's calculations from that data:
+# Pointer = 47.9% of the xy diagram; sRGB covers 69.4% of Pointer,
+# DCI-P3 86.9%, Rec. 2020 99.9%.
+PTR = [(0.659, 0.316), (0.634, 0.351), (0.594, 0.391), (0.557, 0.427),
+       (0.523, 0.462), (0.482, 0.491), (0.444, 0.515), (0.409, 0.546),
+       (0.371, 0.558), (0.332, 0.573), (0.288, 0.584), (0.242, 0.576),
+       (0.202, 0.530), (0.177, 0.454), (0.151, 0.389), (0.151, 0.330),
+       (0.162, 0.295), (0.157, 0.266), (0.159, 0.245), (0.142, 0.214),
+       (0.141, 0.195), (0.129, 0.168), (0.138, 0.141), (0.145, 0.129),
+       (0.145, 0.106), (0.161, 0.094), (0.188, 0.084), (0.252, 0.104),
+       (0.324, 0.127), (0.393, 0.165), (0.451, 0.199), (0.508, 0.226)]
 D65 = (0.3127, 0.3290)
 DCIW = (0.314, 0.351)
 OX, OY, SC = 300, 640, 640
@@ -205,6 +219,26 @@ def draw_tri(dr, tri, col, width=5, frac=1.0, dots=True):
     draw_tri_m(dr, tri, P, col, width, frac, dots)
 
 
+def draw_poly(dr, poly, mapper, col, width=4, frac=1.0):
+    """Closed polygon outline drawn on to `frac` of its perimeter
+    (same perimeter-walk as draw_tri_m, for an n-point outline)."""
+    pts = [mapper(x, y) for x, y in poly]
+    pts = pts + [pts[0]]
+    segs, total = [], 0
+    for a, b in zip(pts, pts[1:]):
+        L = math.hypot(b[0] - a[0], b[1] - a[1])
+        segs.append((a, b, L))
+        total += L
+    target, done = total * frac, 0
+    for a, b, L in segs:
+        if done >= target:
+            break
+        f = min(1.0, (target - done) / L)
+        e = (a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f)
+        dr.line([a, e], fill=col, width=width)
+        done += L
+
+
 def coord_labels(dr, tri, names=("R", "G", "B"), offs=((16, -16), (16, -16), (16, 6))):
     for (x, y), lab, (dx, dy) in zip(tri, names, offs):
         px, py = P(x, y)
@@ -241,12 +275,56 @@ def render_long(idx, draw_fn, seconds, base=None):
     print("animated long clip", out, f"{seconds:.1f}s")
 
 
-# ---- Beat 1: chromaticity — sRGB triangle, then the larger P3 triangle ----
+# ---- Beat 1: Pointer's gamut — the measured yardstick (added Dec 6, 2026) ----
+# The opening beat (owner decision): why is P3's triangle that size?
+# Pointer's measured region draws on over the measurement sentences —
+# NO gamut triangle while the diagram and the region are the subject
+# (standing locus rule). The three triangles then grade in, one per
+# grade sentence, each coverage figure fading in beside its name as
+# its number is spoken. Text complete from frame 1 (standard 12).
+
+
+def b1(dr, t, T):
+    w = WIN[1]
+    # all text present from frame 1
+    dr.text((770, 150), "Pointer's gamut", font=F(FB, 46), fill=FG)
+    dr.text((770, 215), "Measured surface colors · 1980", font=F(FR, 27), fill=MUT)
+    dr.text((770, 255), "47.9% of the CIE 1931 xy diagram", font=F(FR, 27), fill=MUT)
+    dr.text((770, 345), "sRGB", font=F(FB, 32), fill=(255, 210, 60))
+    dr.text((770, 397), "DCI-P3", font=F(FB, 32), fill=FG)
+    dr.text((770, 449), "Rec. 2020", font=F(FB, 32), fill=(90, 200, 255))
+    dr.text((60, 665), "CIE 1931 chromaticity — x →, y ↑", font=F(FR, 22), fill=MUT)
+    # demonstration 1: the measured region draws on across the
+    # measurement sentence and the naming sentence (windows 3–4)
+    f_reg = min(1.0, max(0.0, (t - w[2][0]) / (w[3][1] - w[2][0])))
+    if f_reg > 0:
+        draw_poly(dr, PTR, P, (24, 24, 30), 9, frac=f_reg)
+        draw_poly(dr, PTR, P, (245, 245, 250), 4, frac=f_reg)
+    if f_reg >= 1.0:
+        lx, ly = P(0.30, 0.30)
+        dr.text((lx + 2, ly + 2), "Pointer's gamut", font=F(FB, 22),
+                fill=(24, 24, 30))
+        dr.text((lx, ly), "Pointer's gamut", font=F(FB, 22), fill=FG)
+    # demonstration 2: the grades — one triangle per grade sentence
+    grades = [(SRGB, (255, 210, 60), "69.4%", 345, w[5]),
+              (P3, (255, 255, 255), "86.9%", 397, w[6]),
+              (R2020, (90, 200, 255), "99.9%", 449, w[7])]
+    for tri, col, fig, gy, (a, b) in grades:
+        if t > a:
+            draw_tri(dr, tri, col, 5, frac=min(1, (t - a) / (b - a)),
+                     dots=False)
+        fa = ease((t - (a + 0.45 * (b - a))) / 0.35)
+        if fa > 0:
+            fc = tuple(int(BG[i] + (FG[i] - BG[i]) * fa) for i in range(3))
+            dr.text((1010, gy + 3), fig, font=F(FR, 27), fill=fc)
+
+
+# ---- Beat 2: chromaticity — sRGB triangle, then the larger P3 triangle ----
 # Page complete from frame 1; the two triangle draw-ons are the
 # demonstration.
 
 
-def b1(dr, t, T):
+def b2(dr, t, T):
     # all text present from frame 1
     dr.text((770, 150), "sRGB", font=F(FB, 40), fill=(255, 210, 60))
     coord_labels(dr, P3)
@@ -262,7 +340,7 @@ def b1(dr, t, T):
         draw_tri(dr, P3, (255, 255, 255), 6, frac=min(1, (t - 3.2) / 3.0))
 
 
-# ---- Beat 2: cinema screen -> phone/laptop, the Display P3 repackaging ----
+# ---- Beat 3: cinema screen -> phone/laptop, the Display P3 repackaging ----
 def mini_tri(dr, cx, cy, s, col, frac=1.0):
     # triangle in a local box centred (cx,cy), half-size s, from xy coords
     def lp(x, y):
@@ -289,7 +367,7 @@ def srgb_eotf(x):
     return x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4
 
 
-def b2(dr, t, T):
+def b3(dr, t, T):
     # cinema screen (left) — present from frame 1
     dr.rounded_rectangle([70, 170, 520, 470], 10, outline=FG, width=4)
     dr.rectangle([70, 470, 520, 486], fill=(90, 90, 96))
@@ -321,7 +399,7 @@ def b2(dr, t, T):
             y0 - srgb_eotf(i / steps) * (y0 - y1)) for i in range(steps + 1)]
     dr.line(pts, fill=(90, 200, 255), width=4)
     dr.text((995, 188), "sRGB transfer curve", font=F(FR, 21), fill=MUT)
-    a2, b2w = WIN[2][1]
+    a2, b2w = WIN[3][1]
     if a2 <= t < b2w:
         xv = (t - a2) / (b2w - a2)
         mx = x0 + xv * (x1 - x0)
@@ -331,7 +409,7 @@ def b2(dr, t, T):
     dr.text((330, 645), "The P3 on the spec sheet", font=F(FB, 28), fill=ACC_TXT)
 
 
-# ---- Beat 3: same triangle, different white — the head-to-head ----
+# ---- Beat 4: same triangle, different white — the head-to-head ----
 OX3, OY3, SC3 = 110, 655, 580
 
 
@@ -341,7 +419,7 @@ def P3m(x, y):
 
 BASE3 = base_chroma(OX3, OY3, SC3)
 
-def b3(dr, t, T):
+def b4(dr, t, T):
     # all text and data present from frame 1
     dr.text((600, 118), "DCI-P3", font=F(FB, 42), fill=FG)
     dr.text((600, 176), "Display P3", font=F(FB, 42), fill=ACC_TXT)
@@ -409,7 +487,7 @@ def b3(dr, t, T):
               (255, 80, 110), _a)
 
 
-# ---- Beat 4: the yardstick — P3 nested between sRGB and Rec. 2020 ----
+# ---- Beat 5: the yardstick — P3 nested between sRGB and Rec. 2020 ----
 # REWORKED Dec 5, 2026 (owner's no-front-running rule): the device
 # coverage bars (laser-phosphor projector / QLED / Dolby Vision
 # mastering) leaned on topics owned by later, unshipped episodes
@@ -420,8 +498,8 @@ def b3(dr, t, T):
 # from frame 1 (visual standard 12); the triangles draw on in step
 # with the sentences, and P3 takes an orange halo on the closing line.
 
-def b4(dr, t, T):
-    w = WIN[4]
+def b5(dr, t, T):
+    w = WIN[5]
     # all text present from frame 1
     dr.text((800, 200), "Rec. 2020", font=F(FB, 32), fill=(90, 200, 255))
     dr.text((800, 252), "DCI-P3", font=F(FB, 32), fill=FG)
@@ -455,11 +533,13 @@ def main():
     if not only or 1 in only:
         render_long(1, b1, seg_dur(1), base=BASE)
     if not only or 2 in only:
-        render_long(2, b2, seg_dur(2))
+        render_long(2, b2, seg_dur(2), base=BASE)
     if not only or 3 in only:
-        render_long(3, b3, seg_dur(3), base=BASE3)
+        render_long(3, b3, seg_dur(3))
     if not only or 4 in only:
-        render_long(4, b4, seg_dur(4), base=BASE)
+        render_long(4, b4, seg_dur(4), base=BASE3)
+    if not only or 5 in only:
+        render_long(5, b5, seg_dur(5), base=BASE)
     print("all animated clips done")
 
 

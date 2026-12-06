@@ -14,8 +14,8 @@ Narration: ~629 words, 7 beats.
 ## Beat 2 — Gamut: the triangle (clip: beat2.mp4)
 "Once a space is defined, it can only reach some colors, not all of them. That reachable set is its gamut. For a three primary system, we draw the gamut as a triangle. Every point inside the triangle is a color the space can reproduce, by mixing its three primaries in different amounts. Every point outside is out of reach. Two coordinates are enough to locate any color the triangle contains: its x and y on the diagram."
 
-## Beat 3 — Spectral locus: the shoehorn (clip: beat3.mp4)
-"Now meet the map underneath every gamut. That strange shoehorn shape is called the spectral locus. It holds every color a human eye can see, plotted on a flat diagram. The curved edge is pure spectral light, one wavelength at a time. The straight edge closes the shape with purples that no single wavelength can make. Every gamut triangle lives inside this shoehorn, and none can ever fill it."
+## Beat 3 — The chromaticity diagram (clip: beat3.mp4)
+"Now meet the map underneath every gamut: the chromaticity diagram. Every color a human eye can see has a place on it, fixed by two coordinates: its x and its y. Plot them all, and they fill that strange shoehorn shape. Its curved edge is the spectral locus: pure spectral light, one wavelength at a time. The straight edge is the line of purples: the two ends mixed, which no single wavelength can make. Every gamut triangle lives inside this shoehorn, and none can ever fill it."
 
 ## Beat 4 — Primaries: why Adobe RGB is bigger (clip: beat4.mp4)
 "Primaries are the ingredients: the three lights, or colorants, that everything else is mixed from. Change a primary, and you change the whole triangle. s R G B and Adobe R G B use the same R G B model, and share their red and blue primaries. But Adobe R G B chooses a greener, more saturated green primary. That one corner pulls outward, the triangle grows, and the space can reproduce vivid greens and cyans that s R G B simply cannot reach."

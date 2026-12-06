@@ -314,19 +314,33 @@ undecided; the videos are the live production track.
     that colour. Applied to Ep1–4 and Ep7–17 on Nov 29, 2026 (ACC_TXT
     pattern at text call sites); Ep5 and Ep6 follow in a separate
     pass because other work was editing those episodes at the time.
-15. The spectral locus stands alone (owner ruling, Nov 29, 2026):
-    when the spectral locus is the subject of a beat, NO gamut
-    triangle is drawn inside it — "it has nothing to do with the
-    spectral locus and it's confusing". Triangles belong to gamut
-    discussion (Ep5 beats 2 and 5 keep theirs). A narration sentence
-    may still NAME gamuts as a transition while the locus holds the
-    frame; the ban is on drawing the triangle. Caught on Ep5 beat 3
-    (landscape clip + portrait panel both drew the sRGB triangle
-    over the locus) within minutes of its first launch — the episode
-    was taken down and the triangle removed at the source the same
-    day. Series check at the time: Ep4 beat 3 traces the locus with
-    no triangle, and Ep8 only draws triangles where gamuts are the
-    subject — both clear.
+15. The spectral locus stands alone (owner ruling, Nov 29, 2026;
+    terminology restated precisely Dec 6, 2026): when the spectral
+    locus (the curved boundary of the chromaticity diagram) is the
+    subject of a beat, NO gamut triangle is drawn inside it — "it
+    has nothing to do with the spectral locus and it's confusing".
+    Triangles belong to gamut discussion (Ep5 beats 2 and 5 keep
+    theirs). A narration sentence may still NAME gamuts as a
+    transition while the diagram holds the frame; the ban is on
+    drawing the triangle. Caught on Ep5 beat 3 (landscape clip +
+    portrait panel both drew the sRGB triangle over the diagram)
+    within minutes of its first launch — the episode was taken down
+    and the triangle removed at the source the same day. Series
+    check at the time: Ep4 beat 3 traces the locus with no triangle,
+    and Ep8 only draws triangles where gamuts are the subject —
+    both clear.
+    TERMINOLOGY (owner correction, Dec 6, 2026): the diagram is the
+    CIE chromaticity diagram; the spectral locus is ONLY its curved
+    boundary — the monochromatic points; the straight edge is the
+    line of purples. Never call the whole diagram (the filled
+    shoehorn) "the spectral locus" in narration, on-screen text or
+    titles. Ep5 beat 3 originally did exactly that and was
+    restructured Dec 6, 2026 (beat retitled "The chromaticity
+    diagram", narration rewritten, republish pending) — the
+    owner's restructure direction overrides the manuscript-name
+    rule for that beat, since the manuscript's section is itself
+    titled "Spectral Locus" (flagged for the owner's separate Doc
+    decision; the Doc is not edited on this point).
 16. Portrait banner text fits inside safe margins (owner flag,
     Nov 29, 2026): portrait titles/mastheads must keep their ink
     within x 72..648 of the 720-wide frame (≥10% side margins),

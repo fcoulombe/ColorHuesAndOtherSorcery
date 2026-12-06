@@ -16,9 +16,7 @@ import subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
 EP = os.path.dirname(HERE)
 BEATS = 7
-# Path to the published English final on the build machine (dub timing
-# reference only). Set locally; not part of this repository.
-PUBLISHED_FINAL = os.environ.get("CHAOS_PUBLISHED_FINAL", "published-final.mp4")
+PUBLISHED_FINAL = os.path.join(EP, "out", "ep5-color-space-episode-landscape-with-intro-outro.mp4")
 OUT_NAME = "ep5-color-space-french-audio-track.m4a"
 ATEMPO = 0.92
 CARD = 10.0

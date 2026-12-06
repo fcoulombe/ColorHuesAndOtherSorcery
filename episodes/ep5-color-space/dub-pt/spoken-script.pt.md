@@ -17,8 +17,8 @@ Brazilian Portuguese, você register, as in the source script.
 ## Beat 2 — Color Gamut
 "Depois que um espaço é definido, ele só pode alcançar algumas cores, não todas. Esse conjunto alcançável é o seu gamut. Para um sistema de três primários, desenhamos o gamut como um triângulo. Cada ponto dentro do triângulo é uma cor que o espaço pode reproduzir, misturando seus três primários em quantidades diferentes. Cada ponto fora está fora de alcance. Duas coordenadas bastam para localizar qualquer cor contida no triângulo: o seu x e o seu y no diagrama."
 
-## Beat 3 — Spectral locus: the shoehorn
-"Agora conheça o mapa por baixo de cada gamut. Essa estranha forma de calçadeira chama-se lócus espectral. Ele contém todas as cores que um olho humano pode ver, traçadas em um diagrama plano. A borda curva é luz espectral pura, um comprimento de onda por vez. A borda reta fecha a forma com roxos que nenhum comprimento de onda único pode produzir. Cada triângulo de gamut vive dentro dessa calçadeira, e nenhum pode jamais preenchê-la."
+## Beat 3 — The chromaticity diagram
+"Agora conheça o mapa por baixo de cada gamut: o diagrama de cromaticidade. Cada cor que um olho humano pode ver tem o seu lugar nele, fixado por duas coordenadas: o seu x e o seu y. Trace todas elas, e elas preenchem essa estranha forma de calçadeira. A sua borda curva é o lócus espectral: luz espectral pura, um comprimento de onda por vez. A borda reta é a linha dos roxos: as duas pontas misturadas, que nenhum comprimento de onda único pode produzir. Cada triângulo de gamut vive dentro dessa calçadeira, e nenhum pode jamais preenchê-la."
 
 ## Beat 4 — Primary Colors
 "Os primários são os ingredientes: as três luzes, ou corantes, a partir dos quais tudo o resto é misturado. Mude um primário, e você muda o triângulo inteiro. S R G B e Adobe R G B usam o mesmo modelo R G B, e compartilham seus primários vermelho e azul. Mas o Adobe R G B escolhe um primário verde mais verde, mais saturado. Esse único canto se estica para fora, o triângulo cresce, e o espaço pode reproduzir verdes e cianos vivos que o S R G B simplesmente não consegue alcançar."
