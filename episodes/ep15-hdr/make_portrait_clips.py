@@ -66,6 +66,21 @@ def base(key, builder):
     if key not in _BASE: _BASE[key] = builder()
     return _BASE[key].copy()
 
+def name_chip(dr, x, y, w, name, sub, edge, a):
+    """Timed name plate for a spoken standard designation (Dec 5, 2026
+    standing rule; Ep10/Ep14 design): dark rounded chip — designation in
+    bold white, small caption under it, outline in a standard colour —
+    fading and rising in with alpha a (0..1)."""
+    if a <= 0:
+        return
+    def _b(c1, c2):
+        return tuple(int(c1[i] + (c2[i] - c1[i]) * a) for i in range(3))
+    y = y + int((1 - ease(a)) * 10)
+    dr.rounded_rectangle([x, y, x + w, y + 84], 10, fill=_b(BG, (26, 26, 34)),
+                         outline=_b(BG, edge), width=3)
+    dr.text((x + 24, y + 11), name, font=F(FB, 30), fill=_b(BG, FG))
+    dr.text((x + 24, y + 51), sub, font=F(FR, 18), fill=_b(BG, MUT))
+
 # ---------------------------------------------------------------- beat 1
 def base1():
     im = Image.new("RGB", (W, H), BG); dr = ImageDraw.Draw(im)
@@ -155,6 +170,23 @@ def frame3(t):
         dr.line([mx, my, mx, y1], fill=(120, 120, 128), width=2)
         dr.ellipse([mx - 9, my - 9, mx + 9, my + 9], fill=(255, 255, 255), outline=ACC, width=3)
         dr.text((48, 730), f"→ {int(round(10 ** (4 * pq(u)))):,} nits", font=F(FB, 34), fill=FG)
+    # Standard-name chips (Dec 5, 2026 standing rule; audit Dec 6, 2026):
+    # same three gaps as landscape — HDR10, HDR10+ and Dolby Vision are
+    # named in the closing sentence but appear nowhere on this page.
+    # Same word-share onsets; each chip replaces the previous, the last
+    # holds to the segment end. Placed right of the parked nits readout,
+    # below the plot, clear of the strips and the caption zone (the
+    # Ep14 portrait lesson: never under the persistent header).
+    s6a, s6b = WIN[3][5]
+    pw = (s6b - s6a) / 18.0
+    for on, off, nm, sub, col in (
+            (s6a + 6 * pw, s6a + 10 * pw, "HDR10", "PQ · static metadata", ACC),
+            (s6a + 10 * pw, s6a + 16 * pw, "HDR10+", "PQ · dynamic metadata", CYAN),
+            (s6a + 16 * pw, None, "Dolby Vision", "PQ · dynamic, dual layer", GREEN)):
+        a = ease((t - on) / 0.35)
+        if off is not None and t > off - 0.6:
+            a = min(a, 1 - ease((t - (off - 0.6)) / 0.6))
+        name_chip(dr, 340, 700, 332, nm, sub, col, a)
     return im
 
 # ---------------------------------------------------------------- beat 4

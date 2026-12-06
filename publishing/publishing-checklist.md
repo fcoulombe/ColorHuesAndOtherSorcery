@@ -1004,3 +1004,68 @@ Episode 13 — What is Y′CbCr Texture? — previous episode: <Ep13 Reel URL, f
 
 ### LAGGING / OWNED
 - ☐ **Episode page** — URL: 
+
+## Episode 15: What is HDR?
+
+**Episode:** 15 · **Slug:** ep15-hdr · **Status:** **STAGED UNLISTED Dec 6, 2026 — https://youtu.be/XPagwMi7E6A** (full package verified at staging: title/description/chapters verbatim, 15 tags, custom thumbnail, end screen → series playlist, all 7 subtitle tracks in the CC menu with PLAIN French/Spanish labels; NOT added to the playlist). **YouTube publishes on the owner's go.** (This instance, both assets, all 7 Studio subtitle tracks, the STANDARD-NAME CHIPS AUDIT + FIX below.) The feed launch is Wed Jan 27, 2027. Production: the HDR overview — HDR as a package (new transfer functions PQ/HLG replacing gamma, a gamut widening to Rec.2020, 10/12-bit depth; the whole package standardized as Rec.2100), the gamut coverage comparison against CIE 1931 (Rec.2020 75.8% / DCI-P3 53.6% / Rec.709 35.9%, with the 16-bit wide-gamut note and ACES), the PQ beat (ST 2084, 0–10,000 nits, 12-bit PQ vs the 15-bit power curve), the HLG beat (BBC + NHK, gamma shadows / log highlights, SDR backward compatibility, BT.2020 primaries at 10-bit), static vs dynamic metadata (HDR10's ST 2086 / MaxCLL / MaxFALL against HDR10+'s per-scene updates), and the Dolby Vision beat (first HDR format, 2014; dynamic metadata, dual-layer profiles, ≥99% DCI-P3 mastering). Finals 238.43 s landscape / 238.43 s portrait (3:58), 6 beats, 7 subtitle streams each (EN + fr/es/it/pa/pt/zh — Portuguese is a SINGLE unsplit track for this episode, and there is NO Hindi track — whether Ep15 gets one is the owner's call, still open). NO studio dubs recorded. Card hue 125.1°. Finals live in `episodes/ep15-hdr/out/` (landscape + portrait with-intro-outro cuts) — the owner's Mac finals were built Dec 4, 2026; the current finals were built on the VM Dec 6, 2026 (clean rebuild SUMMARY OK) with the chips fix below, and the changed sources + re-rendered beat-3 clips + new finals are synced to the Mac (Dec 6, 2026), so the staging upload copy can be either final — they are the same build.
+
+**STANDARD-NAME CHIPS AUDIT — Dec 6, 2026:** under the owner's Dec 5, 2026 standing rule (standard names on screen when mentioned), every designation in Ep15's narration was audited against the episode's timing basis — this episode has NO timings.json/ASR; timings are word-share (panels.py NARR windows, the same basis as the burned captions; final-cut = beat-local + 10 s intro card + prior segments). Covered as designed: beat 1's PQ and HLG (the "Transfer — PQ / HLG" pillar card, from frame 1), Rec.2020 (the "Color gamut — Up to Rec.2020" pillar card) and Rec.2100 (the "Standardized as Rec.2100" bracket line); beat 2's CIE 1931 (page title), Rec.2020 / DCI-P3 / Rec.709 (coverage-bar labels; the Rec.709 label carries "(SDR)" for the SDR mention in the same sentence) and ACES (the ACES box plus the timed "ACES" sub-section title at the mention sentence); beat 3's PQ (the timed "PQ" title and the "PQ — ST 2084" curve label) and ST 2084 (same label; portrait sub-line "0 → 10,000 nits · ST 2084"); beat 4's HLG (page title "HLG — Hybrid Log-Gamma (BBC + NHK)"), BBC and NHK (same title), SDR ("The SDR shape — old displays still read it") and BT.2020 (the "HLG format: BT.2020 primaries · 10-bit" note); beat 5's HDR10 (the static-metadata card heading and the beat header), ST 2086 / MaxCLL / MaxFALL (the card's metadata line) and HDR10+ (the "HDR10+ / Dolby Vision — dynamic, per scene:" heading plus the timed "HDR10+" title at the mention); beat 6's Dolby Vision (the beat header — the beat's subject) and DCI-P3 (the mastering coverage bar and its "At least 99% of DCI-P3" line). BT.1886 is NOT mentioned anywhere in Ep15's narration. **Three gaps found and fixed at the source in `episodes/ep15-hdr/make_clips.py` + `make_portrait_clips.py` (Dec 6, 2026), all in beat 3's closing sentence** — "PQ is the engine inside HDR10, HDR10+, and Dolby Vision": none of the three designations appears anywhere in beat 3's visuals in either orientation (they existed only in the captions). A `name_chip()` in the Ep10/Ep14 design (dark (26,26,34) rounded chip, bold white 30 px designation, muted 18 px caption, 3 px outline, fade + 10 px rise over 0.35 s) now fires the three chips in sequence at their word-share onsets within sentence 6 (segment-local 34.47 / 36.16 / 38.68 s; final-cut ≈2:01.4 / 2:03.1 / 2:05.6), each replacing the previous, the last held to the segment end: "HDR10" / "PQ · static metadata" (orange outline), "HDR10+" / "PQ · dynamic metadata" (cyan), "Dolby Vision" / "PQ · dynamic, dual layer" (green). Placement: landscape in the PQ plot's empty mid-left grid (200, 176), clear of both curves at every rise phase; portrait right of the parked nits readout (340, 700), below the plot, clear of the strips, the caption zone and the persistent "PQ" title (the Ep14 portrait lesson). Beat-3 clips re-rendered (30 fps, both orientations); VM clean rebuild verified: finals unchanged (238.43 s both orientations, 7 subtitle streams; cue counts en 65 · fr 58 · es 58 · it 57 · pt 55 · zh 48 · pa 53); frames verified at all three chip moments in both finals (`episodes/ep15-hdr/verify-chips/`). NOT touched: the salmon-red "Power curve: visible steps — needs 15 bits" line (owner's call, already flagged) and all narration. Front-running note (reported, not rewritten): beats 3 / 4 / 6 give PQ, HLG and Dolby Vision a full survey beat each — that is this episode's designed role as the HDR overview; Ep17 / Ep18 / Ep19 own the depth.
+
+### Release details
+- **Title:** What is HDR?
+- **Description:**
+```
+Episode 15 of Color, Hues, And Other Sorcery, a series explaining the complicated science of color.
+
+0:00 Intro
+0:10 High Dynamic Range
+0:43 Wide Color Gamut
+1:26 Transfer: PQ/HLG
+2:06 HLG
+2:39 HDR10 / HDR10+
+3:15 Dolby Vision
+
+▶ Previous episode: What is DCI-P3? — https://youtu.be/z4ZkvIZ2sOY
+
+© 2026 François Coulombe — all rights reserved.
+
+#ColorScience #ComputerGraphics #ColorTheory
+```
+  (Chapter list also lives in `episodes/ep15-hdr/chapters.md` — created Dec 6, 2026 at this package's preparation; timestamps = 10 s intro card + cumulative segment durations 33.04 / 43.88 / 39.53 / 32.87 / 36.27 / 35.80, boundaries at 0:43 / 1:26 / 2:06 / 2:39 / 3:15. Chapter titles are the build's HEADERS list, the Ep4/Ep5/Ep6 convention.)
+- **Facebook caption (use verbatim, with the YouTube URL filled in):**
+```
+What is HDR? — Episode 15 of Color, Hues, And Other Sorcery is live.
+HDR is not one trick — it is a package: new transfer functions, PQ and HLG, in place of the old gamma curve, a gamut that widens all the way to Rec. 2020, and ten or twelve bits so the bigger range does not fall apart into bands. That whole package is what Rec. 2100 standardizes. Then come the formats built on it: HDR10, carrying one static description for the whole film; HDR10+, making that metadata dynamic, scene by scene; and Dolby Vision, the first HDR format of all, adjusting the picture per shot to match what your display can actually do.
+Watch it on YouTube: <YouTube URL>
+By François Coulombe.
+Episode 14 — What is DCI-P3? — previous episode: <Ep14 Reel URL, filled in at the Jan 27 feed launch>
+#ColorScience #ComputerGraphics #ColorTheory
+```
+- **Captions / subtitles status:** all 7 Studio files PREPARED Dec 6, 2026 (upload and publish at staging): EN (Studio file `episodes/ep15-hdr/subtitles/ep15-hdr.en.studio.srt`, built from the plain `ep15-hdr.en.srt` + 10 s intro-card shift, 65 cues; first cue 10.000 s) · FR (`ep15-hdr.fr.studio.srt`, 58 cues) · ES (`ep15-hdr.es.studio.srt`, 58 cues) · IT (`ep15-hdr.it.studio.srt`, 57 cues) · PA (`ep15-hdr.pa.studio.srt`, 53 cues) · PT — SINGLE unsplit track (`ep15-hdr.pt.studio.srt`, 55 cues; this episode's Portuguese was never split into pt-BR / pt-PT — one Portuguese track only) · ZH (`ep15-hdr.zh.studio.srt`, 48 cues) · HI ☐ — no Hindi track exists for Ep15 (owner's call, still open). Every track's first cue verified as Ep15's own beat-1 opening — "What is HDR?" — in its own language.
+- **Hashtags / tags:** per the YouTube metadata standard (Dec 4, 2026): core tag set + Ep15-specific tags `hdr, high dynamic range, rec.2100, pq, hdr10`; hashtags `#ColorScience #ComputerGraphics #ColorTheory` as the description's last line; category Science & Technology; title/description language English; end screen per the standard (this episode's end screen → series playlist; it is the latest until Ep16 publishes).
+- **AI disclosure:** Yes — synthetic narration voice (set on every upload that offers the setting)
+- **Thumbnail / title-card check:** ☑ verified on the extracted landscape intro-card frame — title-first card reads "What is HDR?" in Ep15's hue (125.1°), label-free centre tile; cover asset: `publishing/assets/ep15-reel-cover-introcard.png` (settled 6.5 s frame of the portrait card, generated Dec 6, 2026)
+- **Custom YouTube thumbnail:** `publishing/assets/ep15-youtube-thumbnail.png` (settled 6.5 s frame of the landscape card, generated Dec 6, 2026) — apply at upload.
+
+### CORE
+
+**Launch order for this launch (cadence split, Dec 4, 2026):** YouTube publishes when ready — stage as Unlisted, flip to Public on the owner's go, with the playlist append and the Ep14 chain edits at the flip. The feed launch follows on Wed Jan 27, 2027: Facebook first (Page post + profile share), then Shorts / TikTok / Reels when online, **LinkedIn last**.
+
+- ☐ **YouTube (landscape)** — package prepared Dec 6, 2026 (this instance, both assets, all 7 Studio subtitle tracks, the STANDARD-NAME CHIPS AUDIT + FIX above). Stage as UNLISTED, verify, flip to Public on the owner's go; append to playlist PLWO5bX6m1JgA at END, order verified Ep1 → Ep15; Ep14 chain edits at the flip (below). Title/description/chapters exact as above; audience Not made for kids; AI disclosure Yes; custom thumbnail `publishing/assets/ep15-youtube-thumbnail.png`; end screen → series playlist (switches to Ep16 at Ep16's publish). Upload copy: the landscape final, `episodes/ep15-hdr/out/ep15-hdr-episode-landscape-with-intro-outro.mp4` (238.43 s, VM clean build Dec 6, 2026, SUMMARY OK — carries the chips fix; the Mac copy is the same build via the Dec 6 sync). URL: https://youtu.be/XPagwMi7E6A (STAGED UNLISTED Dec 6, 2026)
+- ☐ **Facebook — Page post (portrait — Reels / native video)** — at the Wed Jan 27, 2027 feed launch: NEW Reel via the Reel creator, as the Page, public, AI-content label ON, caption verbatim as above with the YouTube URL filled in, cover = `publishing/assets/ep15-reel-cover-introcard.png` — wait at least 1 minute after the cover upload before publishing; verify on the Page's Reels grid. URL: 
+- ☐ **Cross-link chain (STANDING)** — at the YouTube publish: add "▶ Next episode: What is HDR? — <Ep15 URL>" to Ep14's YouTube description, and re-point Ep14's end screen from the series playlist to Ep15. At the Jan 27 feed launch: append the final line "Episode 15 — What is HDR? — is out now: <Ep15 Reel URL>" to Ep14's Reel caption. (Ep15's own caption and description already carry their Previous lines, above.)
+- ☐ **Series TOC post — patch the link (STANDING)** — at the Jan 27 feed launch: edit the Page's intro post (https://www.facebook.com/share/p/1NJmG2RgFc/) to replace Ep15's entry with its Reel link.
+- ☐ **Facebook — profile share** — François shares the Page post to his personal profile with a short personal note. URL: 
+- ☐ **YouTube Shorts (portrait)** — same portrait file. URL: 
+- ☐ **TikTok (portrait, full episode)** — the show TikTok (new account, created Dec 28, 2026). URL: 
+- ☐ **Instagram Reels (portrait)** — from the show account @ColorHuesAndOtherSorcery (new account, once created). ☐ Threads cross-post (show Threads, same account). URL: 
+- ☐ **LinkedIn (native video + insight lines)** — per the settled pace (Nov 30, 2026): episode posts run in sync with the weekly releases once the Ep1–Ep6 catch-up completes, LinkedIn last in the launch sequence; no Ep15 draft yet in `publishing/linkedin-plan.md`. URL: 
+
+### CONDITIONAL
+- ☐ **Facebook Groups (VFX / graphics)** — URL: 
+- ☐ **Reddit** — URL: 
+- ☐ **X / Bluesky thread** — URL: 
+- ☐ **ArtStation** — URL: 
+
+### LAGGING / OWNED
+- ☐ **Episode page** — URL: 
