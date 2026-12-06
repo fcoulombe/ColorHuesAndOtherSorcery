@@ -199,3 +199,7 @@ Thumbnail + reel cover verified against the NEW Episode 17 card
 (chartreuse, hue 40.1°): publishing/assets/ep17-youtube-thumbnail.png +
 ep17-reel-cover-introcard.png. Mac finals (269.50 s, built Dec 6, 2026)
 are the staging upload copies. Feed launch Wed Feb 10, 2027.
+
+## Dec 6, 2026 — STAGED UNLISTED on YouTube
+
+Staged from the Dec 6, 2026 launch package as https://youtu.be/8qldg_AiIGg (Unlisted). Full package verified at staging: title "What is HLOG?", description with chapters verbatim (0:00 Intro / 0:10 The other transfer function / 1:18 The hybrid curve / 2:17 Scene-referred, no metadata / 3:20 Two siblings, two problems, Previous → Ep16 https://youtu.be/slYesTnS97k), 15 tags (core set + hlg, hybrid log-gamma, broadcast hdr, bbc, nhk), custom thumbnail `publishing/assets/ep17-youtube-thumbnail.png`, category Science & Technology, audience Not made for kids, AI disclosure Yes, end screen → series playlist PLWO5bX6m1JgA. All 8 subtitle tracks published and verified in the watch-page CC menu with PLAIN "French" and PLAIN "Spanish" labels (Portuguese SPLIT into pt-BR + pt-PT; no Hindi track — owner's call, still open). NOT added to the playlist — it joins at the publish flip, with the Ep16 description/end-screen chain edits. Feed launch Wed Feb 10, 2027.

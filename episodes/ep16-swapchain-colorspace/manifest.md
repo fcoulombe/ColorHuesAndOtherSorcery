@@ -254,3 +254,7 @@ card (rose, hue 315.1°, full title fits): publishing/assets/
 ep19-youtube-thumbnail.png + ep19-reel-cover-introcard.png. Mac finals
 (317.60 / 317.70 s, clean build Dec 6, 2026, SUMMARY OK) are the
 staging upload copies. Feed launch Wed Feb 24, 2027.
+
+## Dec 6, 2026 — STAGED UNLISTED on YouTube
+
+Staged from the Dec 6, 2026 launch package as https://youtu.be/fKDOE57IJ1s (Unlisted). Full package verified at staging: title "What is VK_EXT_swapchain_colorspace?", description with chapters verbatim (0:00 Intro / 0:10 A label, not a conversion / 1:25 The menu of meanings / 2:48 The HDR signals / 4:00 The negotiation, Previous → Ep18 https://youtu.be/nYvyz2gLxtU), 15 tags (core set + vulkan, swapchain, vk_ext_swapchain_colorspace, hdr gaming, presentation), custom thumbnail `publishing/assets/ep19-youtube-thumbnail.png`, category Science & Technology, audience Not made for kids, AI disclosure Yes, end screen → series playlist PLWO5bX6m1JgA. All 8 subtitle tracks published and verified in the watch-page CC menu with PLAIN "French" and PLAIN "Spanish" labels (Portuguese SPLIT into pt-BR + pt-PT; no Hindi track — owner's call, still open). NOT added to the playlist — it joins at the publish flip, with the Ep18 description/end-screen chain edits. Feed launch Wed Feb 24, 2027.

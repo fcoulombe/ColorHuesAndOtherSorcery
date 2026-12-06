@@ -216,3 +216,7 @@ against the NEW Episode 18 card (azure, hue 177.6°):
 publishing/assets/ep18-youtube-thumbnail.png +
 ep18-reel-cover-introcard.png. Mac finals (283.93 s, built Dec 6, 2026)
 are the staging upload copies. Feed launch Wed Feb 17, 2027.
+
+## Dec 6, 2026 — STAGED UNLISTED on YouTube
+
+Staged from the Dec 6, 2026 launch package as https://youtu.be/nYvyz2gLxtU (Unlisted). Full package verified at staging: title "What is Dolby Vision?", description with chapters verbatim (0:00 Intro / 0:10 PQ, plus intent / 1:14 Trims / 2:30 The open rival / 3:43 A product, not just a format, Previous → Ep17 https://youtu.be/8qldg_AiIGg), 15 tags (core set + dolby vision, dynamic metadata, hdr10+, hdr, tone mapping), custom thumbnail `publishing/assets/ep18-youtube-thumbnail.png`, category Science & Technology, audience Not made for kids, AI disclosure Yes, end screen → series playlist PLWO5bX6m1JgA. All 8 subtitle tracks published and verified in the watch-page CC menu with PLAIN "French" and PLAIN "Spanish" labels (Portuguese SPLIT into pt-BR + pt-PT; no Hindi track — owner's call, still open). NOT added to the playlist — it joins at the publish flip, with the Ep17 description/end-screen chain edits. Feed launch Wed Feb 17, 2027.

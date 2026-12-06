@@ -211,3 +211,7 @@ Episode 16 card (violet, hue 262.6°): publishing/assets/
 ep16-youtube-thumbnail.png + ep16-reel-cover-introcard.png. Mac finals
 (263.40 / 263.43 s, clean build Dec 6, 2026, SUMMARY OK) are the
 staging upload copies. Feed launch Wed Feb 3, 2027.
+
+## Dec 6, 2026 — STAGED UNLISTED on YouTube
+
+Staged from the Dec 6, 2026 launch package as https://youtu.be/slYesTnS97k (Unlisted). Full package verified at staging: title "What is PQ?", description with chapters verbatim (0:00 Intro / 0:10 An absolute curve / 1:12 Why perceptual / 2:13 The shape of the function / 3:12 A delivery encoding, Previous → Ep15 https://youtu.be/XPagwMi7E6A), 15 tags (core set + pq, perceptual quantizer, st 2084, hdr, ultra hd), custom thumbnail `publishing/assets/ep16-youtube-thumbnail.png`, category Science & Technology, audience Not made for kids, AI disclosure Yes, end screen → series playlist PLWO5bX6m1JgA. All 8 subtitle tracks published and verified in the watch-page CC menu with PLAIN "French" and PLAIN "Spanish" labels (Portuguese SPLIT into pt-BR + pt-PT; no Hindi track — owner's call, still open). NOT added to the playlist — it joins at the publish flip, with the Ep15 description/end-screen chain edits. Feed launch Wed Feb 3, 2027.
