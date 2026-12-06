@@ -393,7 +393,7 @@ undecided; the videos are the live production track.
 - No front-running later episodes' topics (owner, Dec 5, 2026): an episode
   may introduce its own subject, but must not lean on topics owned by
   later, unshipped episodes — no depth on projectors (Ep25), HDR / Dolby
-  Vision (Ep15 / Ep19) or screens (Ep26) before their episodes ship.
+  Vision (Ep15 / Ep18) or screens (Ep26) before their episodes ship.
   Ground new material in what the series has already covered. (First
   applied Dec 5, 2026: Ep14's yardstick beat was reworked — the
   projector / QLED / Dolby Vision device bars were replaced by the
@@ -420,10 +420,10 @@ Folders under `episodes/`, map in `series-episode-map.md`:
 | 13 | ep13-ycbcr-texture | What is Y′CbCr Texture? (PRODUCED Dec 3, 2026) |
 | 14 | ep14-dci-p3 | What is DCI-P3? |
 | 15 | ep15-hdr | What is HDR? |
-| 16 | ep16-swapchain-colorspace | What is VK_EXT_swapchain_colorspace? (SCRIPT DRAFT Dec 3, 2026 — not yet produced, no folder yet) |
-| 17 | ep17-pq | What is PQ? (SCRIPT DRAFT Dec 3, 2026 — not yet produced, no folder yet) |
-| 18 | ep18-hlog | What is HLOG? (SCRIPT DRAFT Dec 3, 2026 — not yet produced, no folder yet) |
-| 19 | ep19-dolby-vision | What is Dolby Vision? (SCRIPT DRAFT Dec 3, 2026 — not yet produced, no folder yet) |
+| 16 | ep17-pq | What is PQ? (PRODUCED Dec 4, 2026; was Ep17 — moved up Dec 6, 2026 in the swapchain move) |
+| 17 | ep18-hlog | What is HLOG? (PRODUCED Dec 4, 2026; was Ep18 — moved up Dec 6, 2026) |
+| 18 | ep19-dolby-vision | What is Dolby Vision? (PRODUCED Dec 4, 2026; was Ep19 — moved up Dec 6, 2026) |
+| 19 | ep16-swapchain-colorspace | What is VK_EXT_swapchain_colorspace? (PRODUCED Dec 4, 2026; was Ep16 — moved after Dolby Vision Dec 6, 2026, owner decision) |
 | 20 | ep20-rgbm | What is RGBM? (SCRIPT DRAFT Dec 3, 2026 — not yet produced, no folder yet) |
 | 21 | ep21-bc6h | What is BC6H? (SCRIPT DRAFT Dec 3, 2026 — not yet produced, no folder yet) |
 | 22 | ep22-light-perception | What is Light and Perception? |
@@ -434,6 +434,18 @@ Folders under `episodes/`, map in `series-episode-map.md`:
 | 27 | ep27-paint | How does paint work? |
 | 28 | ep28-h273-cicp | H.273 / CICP (PLANNED Dec 3, 2026 — Ep10's former beat 6, not yet produced, no folder yet) |
 | 29 | ep29-rainbow | What is a rainbow? (ADDED Dec 4, 2026 — series finale; script draft in doc-review, not yet produced, no folder yet) |
+
+Swapchain move (owner, Dec 6, 2026): VK_EXT_swapchain_colorspace
+moved from Episode 16 to Episode 19, after PQ (now 16), HLOG (now
+17) and Dolby Vision (now 18) — the swapchain declaration labels
+the encodings those episodes take apart. Folder slugs unchanged;
+cards/outros regenerated at the new hues (PQ 262.6°, HLOG 40.1°,
+Dolby Vision 177.6°, swapchain 315.1°) and the four episodes
+re-joined. The pre-move reference audit flagged narration
+cross-references that break under the new order (swapchain beats
+1–3's "last episode" framing, PQ's "Two episodes back" opener and
+its closing "swapchain colour space from the last episode") —
+flagged to the owner Dec 6, 2026, NOT rewritten.
 
 Series reorder (owner, Nov 28, 2026): the old episodes 13–16 (SDR,
 Y'CbCr, DCI-P3, HDR) moved up to positions 7–10, and the old 7–12

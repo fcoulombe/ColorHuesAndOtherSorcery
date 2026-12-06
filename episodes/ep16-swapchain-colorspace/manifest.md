@@ -178,3 +178,23 @@ removed afterwards, leaving out/ empty):
 - All four cards + make_intro_cards.py synced to the Mac
   byte-verified; the owner's next build_all.py run for this slug
   (no clean needed — card-only change) picks the fixed cards up.
+
+## Dec 6, 2026 — renumbered: Episode 16 → Episode 19 (the swapchain move)
+
+Owner decision (Dec 6, 2026): this episode moves AFTER the PQ, HLOG
+and Dolby Vision episodes — it becomes **Episode 19** (PQ is now 16,
+HLOG 17, Dolby Vision 18). Folder slug unchanged. Intro + outro cards
+regenerated at the new golden-angle hue 315.1° (was 262.6°). The VM
+re-join (run before the owner's stop-VM-builds steering arrived)
+verifies the new cards in the built finals: landscape with-intro-outro
+315.90 s, portrait 315.93 s, 8 subtitle tracks each, all join checks
+OK; intro/outro frames show the full title at the rose identity in
+both orientations. The deliverable finals remain the owner's Mac build
+(plain `build_all.py ep16-swapchain-colorspace`, no clean needed:
+cards feed only the join). Reference audit FLAGGED this episode's
+"last episode" framing (owner's call, NOT rewritten): beat 1 opens
+"Last episode took H D R apart — P Q, H L G, the twenty twenty gamut"
+and beats 2–3 cite "the full wide gamut from the last episode" and
+"the two encodings from the last episode" — under the new order the
+previous episode is Dolby Vision (18); the HDR episode those lines
+describe is Episode 15, four back.

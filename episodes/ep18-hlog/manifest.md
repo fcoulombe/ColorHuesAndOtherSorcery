@@ -167,3 +167,15 @@ PATH-prefixed `build_all.py ep18-hlog`. Mac sync: script.md was
 written to the Mac by device files.write on Dec 4, 2026 and
 byte-verified (4,740 B — the Mac was online); the remaining
 inputs flush via the dashboard cron / the owner's rebuild.
+
+## Dec 6, 2026 — renumbered: Episode 18 → Episode 17 (swapchain move)
+
+Owner decision (Dec 6, 2026): VK_EXT_swapchain_colorspace moves from
+Episode 16 to Episode 19; this episode becomes **Episode 17**. Folder
+slug unchanged. Intro + outro cards regenerated at the new golden-angle
+hue 40.1° (was 177.6°); card frames verified on the VM (title "What is
+HLOG?", chartreuse identity). Finals are NOT re-joined on the VM — the
+owner's Mac build (plain `build_all.py ep18-hlog`, no clean needed:
+cards feed only the join) produces them. Reference audit: this
+episode's beat 1 "Last episode took apart P Q" stays CORRECT under the
+new order (PQ is now Episode 16, immediately before).

@@ -51,6 +51,20 @@ episode script draft (both in doc-review/, awaiting the owner's
 approval; the Doc is untouched). The series is now 27 episodes.
 The Google Doc's tags were NOT renumbered for this either.
 
+**Swapchain move (Dec 6, 2026, owner decision):**
+VK_EXT_swapchain_colorspace moved from Episode 16 to Episode 19,
+after the PQ (16), HLOG (17) and Dolby Vision (18) episodes whose
+encodings the swapchain declaration labels. P3 (14) and HDR (15)
+unmoved. Folder slugs unchanged. Cards/outros regenerated at the
+new numbers' golden-angle hues (PQ 262.6°, HLOG 40.1°, Dolby Vision
+177.6°, swapchain 315.1°) and the four episodes re-joined. The
+Google Doc carries no Episode tags for these four topics (they were
+draft-only additions), so no Doc tags change. NOTE: the reference
+audit for this move flagged narration cross-references that break
+under the new order (swapchain's "last episode" beats, PQ's "two
+episodes back" and "swapchain … from the last episode") — flagged
+to the owner, NOT rewritten.
+
 **Ep11 split + rename pass 3 to 29 episodes (Dec 4, 2026, owner
 decisions):** the combined "What is Y'CbCr / YUV?" episode split in
 two — Episode 11, "What is Y′CbCr?" (the model: old beats 1–2 plus a
@@ -94,14 +108,14 @@ this either.
    DCI-P3 (2005, Digital Cinema Initiatives, DCDM) · Display P3 (Apple variant)
 15. **What is HDR? (Hight Dynamic Range)** [sic] (HDR tab) — TEXT — **was 16**
     Wide Color Gamut · ACES · Transfer: PQ/HLG · HDR (Rec.2100) · HDR10 · HDR10+ · Dolby Vision · Hybrid Log (HLG format) · Metadata (static/dynamic, dual-layer)
-16. **What is VK_EXT_swapchain_colorspace?** — SCRIPT DRAFT Dec 3, 2026 (doc-review/ep16-swapchain-colorspace-script-draft-2026-12-03.md) — not yet produced
-    The swapchain colour space as signalling, not conversion: VkColorSpaceKHR paired with the surface format · the menu of meanings · the HDR signals (PQ, HLG) · negotiating with the surface
-17. **What is PQ?** — SCRIPT DRAFT Dec 3, 2026 (doc-review/ep17-pq-script-draft-2026-12-03.md) — not yet produced
+16. **What is PQ?** — PRODUCED Dec 4, 2026 (folder ep17-pq) — **was 17** (moved up Dec 6, 2026 in the swapchain move)
     ST 2084 taken apart: the absolute, display-referred curve · the Barten-model shape · mastering peaks · the encode is hand-coded (no hardware conversion)
-18. **What is HLOG?** — SCRIPT DRAFT Dec 3, 2026 (doc-review/ep18-hlog-script-draft-2026-12-03.md) — not yet produced
+17. **What is HLOG?** — PRODUCED Dec 4, 2026 (folder ep18-hlog) — **was 18** (moved up Dec 6, 2026)
     Hybrid Log-Gamma: gamma in the shadows, log in the highlights · scene-referred and relative · no metadata · broadcast's one-signal answer
-19. **What is Dolby Vision?** — SCRIPT DRAFT Dec 3, 2026 (doc-review/ep19-dolby-vision-script-draft-2026-12-03.md) — not yet produced
+18. **What is Dolby Vision?** — PRODUCED Dec 4, 2026 (folder ep19-dolby-vision) — **was 19** (moved up Dec 6, 2026)
     PQ base + dynamic per-scene metadata and colourist trims · HDR10+ as the open rival · the licensed, certified ecosystem
+19. **What is VK_EXT_swapchain_colorspace?** — PRODUCED Dec 4, 2026 (folder ep16-swapchain-colorspace) — **was 16** (moved after Dolby Vision Dec 6, 2026, owner decision)
+    The swapchain colour space as signalling, not conversion: VkColorSpaceKHR paired with the surface format · the menu of meanings · the HDR signals (PQ, HLG) · negotiating with the surface
 20. **What is RGBM?** — SCRIPT DRAFT Dec 3, 2026 (doc-review/ep-rgbm-script-draft-2026-12-03.md) — not yet produced
     HDR in an eight-bit texture: divide by a shared multiplier, park it in alpha · filtering the encoded values · lightmaps, probes, mobile HDR
 21. **What is BC6H?** — SCRIPT DRAFT Dec 3, 2026 (doc-review/ep-bc6h-script-draft-2026-12-03.md) — not yet produced

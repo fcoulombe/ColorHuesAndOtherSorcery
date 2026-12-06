@@ -183,3 +183,15 @@ to the Mac by device files.write on Dec 4, 2026 and byte-verified
 (5,060 B, read-back size matches — the Mac was online); the
 remaining inputs flush via the dashboard cron / the owner's
 rebuild.
+
+## Dec 6, 2026 — renumbered: Episode 19 → Episode 18 (swapchain move)
+
+Owner decision (Dec 6, 2026): VK_EXT_swapchain_colorspace moves from
+Episode 16 to Episode 19; this episode becomes **Episode 18**. Folder
+slug unchanged. Intro + outro cards regenerated at the new golden-angle
+hue 177.6° (was 315.1°); card frames verified on the VM (title "What is
+Dolby Vision?", azure identity). Finals are NOT re-joined on the VM —
+the owner's Mac build (plain `build_all.py ep19-dolby-vision`, no clean
+needed: cards feed only the join) produces them. Reference audit: this
+episode's references are by name only ("the H D R episode", "the P Q
+episode") — unaffected by the renumber.

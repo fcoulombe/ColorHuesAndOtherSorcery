@@ -142,3 +142,22 @@ Mac rebuild owns the deliverable finals:
 by device files.write on Dec 4, 2026 and byte-verified (4,437 B —
 the Mac was online); the remaining inputs flush via the dashboard
 cron / the owner's rebuild.
+
+## Dec 6, 2026 — renumbered: Episode 17 → Episode 16 (swapchain move)
+
+Owner decision (Dec 6, 2026): VK_EXT_swapchain_colorspace moves from
+Episode 16 to Episode 19, after PQ / HLOG / Dolby Vision; this episode
+becomes **Episode 16**. Folder slug unchanged (number is presentation).
+Intro + outro cards regenerated at the new golden-angle hue 262.6°
+(was 40.1°) with build-tools/make_intro_cards.py + make_outro_cards.py;
+card frames verified on the VM (title "What is PQ?", violet identity).
+Per the owner's standing Mac-build workflow, the finals are NOT
+re-joined on the VM — the owner's Mac build (plain `build_all.py
+ep17-pq`, no clean needed: cards feed only the join) produces the
+re-joined finals at the new hue. Reference audit for the move FLAGGED
+two lines in this episode (owner's call, NOT rewritten): beat 1's
+"Two episodes back, P Q got a paragraph." (PQ's paragraph is in
+Episode 15 — now ONE episode back) and the closing beat's "The
+swapchain colour space from the last episode only labels the result."
+(the swapchain episode is now Episode 19, AFTER this one). Both lines
+also stand in all 7 subtitle languages in make_subtitles.py.
