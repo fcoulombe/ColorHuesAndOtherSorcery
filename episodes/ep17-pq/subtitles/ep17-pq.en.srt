@@ -1,287 +1,287 @@
 1
-00:00:00,000 --> 00:00:03,652
-Two episodes back, PQ got a paragraph.
+00:00:00,000 --> 00:00:03,783
+One episode back, PQ got a paragraph.
 
 2
-00:00:03,652 --> 00:00:05,457
+00:00:03,783 --> 00:00:05,609
 This one takes it apart.
 
 3
-00:00:05,457 --> 00:00:09,000
+00:00:05,609 --> 00:00:09,130
 PQ — the Perceptual Quantizer — began
 
 4
-00:00:09,000 --> 00:00:13,891
+00:00:09,130 --> 00:00:13,761
 as research at Dolby into how vision actually responds to light,
 
 5
-00:00:13,891 --> 00:00:21,065
+00:00:13,761 --> 00:00:21,196
 and was published openly as SMPTE standard ST 2084.
 
 6
-00:00:21,065 --> 00:00:24,804
+00:00:21,196 --> 00:00:24,935
 Its defining property is that it is absolute.
 
 7
-00:00:24,804 --> 00:00:29,283
+00:00:24,935 --> 00:00:29,413
 A PQ code value does not mean a fraction of whatever your display
 
 8
-00:00:29,283 --> 00:00:30,717
+00:00:29,413 --> 00:00:30,826
 happens to manage.
 
 9
-00:00:30,717 --> 00:00:35,348
+00:00:30,826 --> 00:00:35,500
 It means a fixed amount of light: code zero is black,
 
 10
-00:00:35,348 --> 00:00:37,804
+00:00:35,500 --> 00:00:37,957
 code one is ten thousand nits,
 
 11
-00:00:37,804 --> 00:00:42,152
+00:00:37,957 --> 00:00:41,935
 and every value in between lands on a specific luminance,
 
 12
-00:00:42,152 --> 00:00:45,304
+00:00:41,935 --> 00:00:45,370
 on every display, everywhere.
 
 13
-00:00:45,304 --> 00:00:47,457
+00:00:45,370 --> 00:00:47,630
 Gamma never promised that.
 
 14
-00:00:47,457 --> 00:00:49,935
+00:00:47,630 --> 00:00:50,087
 Gamma is relative — a shape —
 
 15
-00:00:49,935 --> 00:00:53,152
+00:00:50,087 --> 00:00:53,283
 and the same code can be a hundred nits on one screen
 
 16
-00:00:53,152 --> 00:00:55,522
+00:00:53,283 --> 00:00:55,652
 and four hundred on another.
 
 17
-00:00:55,522 --> 00:00:57,652
+00:00:55,652 --> 00:00:57,739
 PQ is not a shape.
 
 18
-00:00:57,652 --> 00:01:02,043
+00:00:57,739 --> 00:01:02,174
 It is a scale, like a ruler: the numbers are the light itself.
 
 19
-00:01:02,772 --> 00:01:04,859
+00:01:02,897 --> 00:01:04,984
 The name is the design brief.
 
 20
-00:01:04,859 --> 00:01:08,533
+00:01:04,984 --> 00:01:08,658
 Human vision does not respond to light evenly.
 
 21
-00:01:08,533 --> 00:01:13,033
+00:01:08,658 --> 00:01:13,158
 We can tell two dark greys apart when they differ by a whisper,
 
 22
-00:01:13,033 --> 00:01:17,359
+00:01:13,158 --> 00:01:17,484
 while two bright whites need a far bigger gap before any
 
 23
-00:01:17,359 --> 00:01:18,946
+00:01:17,484 --> 00:01:19,071
 difference shows.
 
 24
-00:01:18,946 --> 00:01:20,707
+00:01:19,071 --> 00:01:20,832
 Models of that threshold —
 
 25
-00:01:20,707 --> 00:01:24,098
+00:01:20,832 --> 00:01:24,223
 Barten's model is the one PQ leans on —
 
 26
-00:01:24,098 --> 00:01:28,076
+00:01:24,223 --> 00:01:28,201
 say how big a step can be at every brightness before it
 
 27
-00:01:28,076 --> 00:01:29,663
+00:01:28,201 --> 00:01:29,788
 becomes visible.
 
 28
-00:01:29,663 --> 00:01:33,402
+00:01:29,788 --> 00:01:33,527
 PQ spends its codes along that threshold.
 
 29
-00:01:33,402 --> 00:01:36,620
+00:01:33,527 --> 00:01:36,745
 Equal code steps track equal perceived steps,
 
 30
-00:01:36,620 --> 00:01:40,576
+00:01:36,745 --> 00:01:40,701
 from black all the way to ten thousand nits.
 
 31
-00:01:40,576 --> 00:01:45,381
+00:01:40,701 --> 00:01:45,506
 So ten bits of PQ are almost never wasted on a step too small
 
 32
-00:01:45,381 --> 00:01:50,337
+00:01:45,506 --> 00:01:50,462
 to see, and almost never leave a step big enough to band.
 
 33
-00:01:50,337 --> 00:01:54,402
+00:01:50,462 --> 00:01:54,527
 A plain power curve stretched over the same range cannot say
 
 34
-00:01:54,402 --> 00:01:58,576
+00:01:54,527 --> 00:01:58,701
 that: it would need something like fifteen bits to stay invisible
 
 35
-00:01:58,576 --> 00:02:00,033
+00:01:58,701 --> 00:02:00,158
 everywhere.
 
 36
-00:02:00,033 --> 00:02:02,707
+00:02:00,158 --> 00:02:02,832
 The curve is the eye, drawn as a function.
 
 37
-00:02:03,433 --> 00:02:06,629
+00:02:03,558 --> 00:02:06,754
 So what does the function actually look like?
 
 38
-00:02:06,629 --> 00:02:11,368
+00:02:06,754 --> 00:02:11,493
 Not a power law — there is no single exponent you can quote.
 
 39
-00:02:11,368 --> 00:02:15,390
+00:02:11,493 --> 00:02:15,515
 The PQ transfer function is a rational function:
 
 40
-00:02:15,390 --> 00:02:19,433
+00:02:15,515 --> 00:02:19,558
 a ratio of polynomials, raised to a power,
 
 41
-00:02:19,433 --> 00:02:22,846
+00:02:19,558 --> 00:02:22,971
 its constants fitted to the perceptual model.
 
 42
-00:02:22,846 --> 00:02:25,390
+00:02:22,971 --> 00:02:25,515
 Run it backwards and it encodes;
 
 43
-00:02:25,390 --> 00:02:29,303
+00:02:25,515 --> 00:02:29,428
 run it forwards and a code value becomes nits.
 
 44
-00:02:29,303 --> 00:02:32,998
+00:02:29,428 --> 00:02:33,123
 The shape those constants produce is steep where the eye is
 
 45
-00:02:32,998 --> 00:02:36,368
+00:02:33,123 --> 00:02:36,493
 sensitive and generous where it is not.
 
 46
-00:02:36,368 --> 00:02:39,781
+00:02:36,493 --> 00:02:39,906
 Half code value lands near ninety nits.
 
 47
-00:02:39,781 --> 00:02:42,216
+00:02:39,906 --> 00:02:42,341
 Three quarters of the way up the code space,
 
 48
-00:02:42,216 --> 00:02:45,107
+00:02:42,341 --> 00:02:45,232
 you are only at a thousand nits.
 
 49
-00:02:45,107 --> 00:02:48,759
+00:02:45,232 --> 00:02:48,884
 The last quarter of the codes covers the climb from a thousand
 
 50
-00:02:48,759 --> 00:02:50,433
+00:02:48,884 --> 00:02:50,558
 to ten thousand —
 
 51
-00:02:50,433 --> 00:02:54,607
+00:02:50,558 --> 00:02:54,732
 headroom the curve reserves for specular highlights and the sun,
 
 52
-00:02:54,607 --> 00:02:58,455
+00:02:54,732 --> 00:02:58,580
 where the eye happily accepts big steps.
 
 53
-00:02:58,455 --> 00:03:01,694
+00:02:58,580 --> 00:03:01,819
 Every code value is an address on that scale.
 
 54
-00:03:02,425 --> 00:03:04,947
+00:03:02,550 --> 00:03:05,072
 Because the scale is absolute,
 
 55
-00:03:04,947 --> 00:03:08,860
+00:03:05,072 --> 00:03:08,985
 the peak of a master is a real number, not a hope.
 
 56
-00:03:08,860 --> 00:03:12,142
+00:03:08,985 --> 00:03:12,267
 Content is mastered to a thousand, four thousand,
 
 57
-00:03:12,142 --> 00:03:16,599
+00:03:12,267 --> 00:03:16,724
 or ten thousand nits, and those numbers travel with it.
 
 58
-00:03:16,599 --> 00:03:17,903
+00:03:16,724 --> 00:03:18,007
 The display reads them
 
 59
-00:03:17,903 --> 00:03:21,577
+00:03:18,007 --> 00:03:21,659
 and tone maps the master down to its own peak —
 
 60
-00:03:21,577 --> 00:03:23,795
+00:03:21,659 --> 00:03:23,941
 a negotiation that only works
 
 61
-00:03:23,795 --> 00:03:27,882
+00:03:23,941 --> 00:03:28,050
 because both sides agree on what the code values are.
 
 62
-00:03:27,882 --> 00:03:30,599
+00:03:28,050 --> 00:03:30,724
 And one last, practical fact.
 
 63
-00:03:30,599 --> 00:03:33,947
+00:03:30,724 --> 00:03:34,093
 Nothing in your pipeline computes in PQ,
 
 64
-00:03:33,947 --> 00:03:37,273
+00:03:34,093 --> 00:03:37,398
 and no graphics hardware encodes it for you.
 
 65
-00:03:37,273 --> 00:03:42,055
+00:03:37,398 --> 00:03:42,180
 There is no PQ texture format, and no PQ sampler.
 
 66
-00:03:42,055 --> 00:03:44,990
+00:03:42,180 --> 00:03:45,115
 In Vulkan — in every API —
 
 67
-00:03:44,990 --> 00:03:49,468
+00:03:45,115 --> 00:03:49,572
 the encode is a function you write in your shader, run once,
 
 68
-00:03:49,468 --> 00:03:52,990
+00:03:49,572 --> 00:03:53,072
 after the tone map, on the finished frame.
 
 69
-00:03:52,990 --> 00:03:57,034
-The swapchain colour space from the last episode only labels
+00:03:53,072 --> 00:03:56,093
+The swapchain colour space, when we get to it,
 
 70
-00:03:57,034 --> 00:03:58,338
-the result.
+00:03:56,093 --> 00:03:58,767
+only labels the result.
 
 71
-00:03:58,338 --> 00:04:02,577
+00:03:58,767 --> 00:04:02,963
 PQ is where a pipeline ends: a delivery encoding,
 
 72
-00:04:02,577 --> 00:04:05,490
+00:04:02,963 --> 00:04:05,854
 spent at the boundary, and nowhere else.

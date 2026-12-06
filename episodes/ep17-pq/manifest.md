@@ -161,3 +161,31 @@ Episode 15 — now ONE episode back) and the closing beat's "The
 swapchain colour space from the last episode only labels the result."
 (the swapchain episode is now Episode 19, AFTER this one). Both lines
 also stand in all 7 subtitle languages in make_subtitles.py.
+
+## Dec 6, 2026 — the two flagged cross-references FIXED (owner-approved)
+
+The owner approved the proposed fixes ("Fix the five lines as
+proposed", Dec 6, 2026), resolving the swapchain-move audit flags
+above. Beat 1 now opens "One episode back, P Q got a paragraph. This
+one takes it apart." and the closing beat reads "The swapchain colour
+space, when we get to it, only labels the result." Applied in
+script.md, panels.py NARR (DISPLAY derives), and make_subtitles.py's
+lists in all 7 languages. AUDIO: single-sentence splices per the
+Dec 1, 2026 Ep15 precedent — each changed sentence re-recorded alone
+with Rueful Umbrella (avocado_v2:vd2_somber_umbrella), level-matched
+to the take by speech RMS (gains 1.081 / 0.820), cut at the old
+sentence's ASR word edges (faster-whisper word timestamps; pauses
+preserved whole, 5 ms crossfades at the joins). Old takes preserved
+as audio-umbrella/beat{1,4}-pre-swapchain-move.bak.mp3. Take deltas:
+beat 1 +0.12 s, beat 4 +0.23 s. ASR QC (faster-whisper small):
+full-take transcriptions match the new script, no repeats, no false
+starts, joins clean. timings.json regenerated; VM test segments
+rebuilt (62.93 / 60.69 / 59.09 / 63.91 s; the plain build_umbrella.py
+OOMs the shared cell at the xfade loop, so the VM run used a
+memory-trimmed loop variant producing content-identical segments —
+production build_umbrella.py untouched). Subtitles regenerated via
+make_subtitles.py (en 72 · fr 65 · es 63 · it 63 · pt-br 61 ·
+pt-pt 60 · zh 51 · pa 61; es +1 cue from chunking of the new beat-4
+sentence). Segment-level ASR confirms both lines in the built
+segments. Owner rebuild: clean_all + build_all ep17-pq (clean
+mandatory — takes/captions changed).

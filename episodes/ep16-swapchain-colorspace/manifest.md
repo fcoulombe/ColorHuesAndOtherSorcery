@@ -198,3 +198,36 @@ and beats 2–3 cite "the full wide gamut from the last episode" and
 "the two encodings from the last episode" — under the new order the
 previous episode is Dolby Vision (18); the HDR episode those lines
 describe is Episode 15, four back.
+
+## Dec 6, 2026 — the three flagged cross-references FIXED (owner-approved)
+
+The owner approved the proposed fixes ("Fix the five lines as
+proposed", Dec 6, 2026), resolving the swapchain-move audit flags
+above. Minimal edits, everything else in each sentence preserved:
+beat 1 opens "The last episodes took H D R apart — P Q, H L G, Dolby
+Vision — and left one question hanging."; beat 2's BT.2020 sentence
+now reads "the full wide gamut from the H D R episodes"; beat 3 opens
+"Two values exist purely to signal H D R — the two encodings you have
+already met, wearing name tags." Applied in script.md, panels.py
+NARR (DISPLAY derives), and make_subtitles.py's lists in all 7
+languages. AUDIO: single-sentence splices per the Dec 1, 2026 Ep15
+precedent — each changed sentence re-recorded alone with Rueful
+Umbrella (avocado_v2:vd2_somber_umbrella), level-matched to the take
+by speech RMS (gains 1.016 / 1.046 / 0.861), cut at the old sentence's
+ASR word edges (faster-whisper word timestamps; pauses preserved
+whole, 5 ms crossfades at the joins). Old takes preserved as
+audio-umbrella/beat{1,2,3}-pre-swapchain-move.bak.mp3. Take deltas:
+beat 1 +0.10 s, beat 2 +1.51 s (the new reading of the long BT.2020
+sentence runs slower), beat 3 −0.01 s. ASR QC (faster-whisper small):
+full-take transcriptions match the new script — the three changed
+lines read exactly as approved, no repeats, no false starts, joins
+clean. timings.json regenerated; VM test segments rebuilt (segments
+75.85 / 82.44 / 71.98 / 70.51 s; the plain build_umbrella.py OOMs the
+shared cell at beat 2's xfade loop, so the VM run used a
+memory-trimmed loop variant producing content-identical segments —
+production build_umbrella.py untouched). Subtitles regenerated via
+make_subtitles.py (en 83 · fr 75 · es 72 · it 74 · pt-br 70 ·
+pt-pt 71 · zh 64 · pa 65; zh +1 cue from chunking of the new beat-1
+sentence). Segment-level ASR confirms all three lines in the built
+segments. Owner rebuild: clean_all + build_all
+ep16-swapchain-colorspace (clean mandatory — takes/captions changed).

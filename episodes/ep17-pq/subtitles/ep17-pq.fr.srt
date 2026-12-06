@@ -1,259 +1,259 @@
 1
-00:00:00,000 --> 00:00:03,652
-Il y a deux épisodes, PQ a eu droit à un paragraphe.
+00:00:00,000 --> 00:00:03,783
+Il y a un épisode, PQ a eu droit à un paragraphe.
 
 2
-00:00:03,652 --> 00:00:05,457
+00:00:03,783 --> 00:00:05,609
 Celui-ci le démonte en détail.
 
 3
-00:00:05,457 --> 00:00:08,295
+00:00:05,609 --> 00:00:08,443
 PQ — le Perceptual Quantizer —
 
 4
-00:00:08,295 --> 00:00:15,862
+00:00:08,443 --> 00:00:16,000
 est né de recherches chez Dolby sur la façon dont la vision répond réellement à la
 
 5
-00:00:15,862 --> 00:00:21,065
+00:00:16,000 --> 00:00:21,196
 lumière, et a été publié ouvertement comme norme SMPTE ST 2084.
 
 6
-00:00:21,065 --> 00:00:24,804
+00:00:21,196 --> 00:00:24,935
 Sa propriété définissante est qu'il est absolu.
 
 7
-00:00:24,804 --> 00:00:28,539
+00:00:24,935 --> 00:00:28,656
 Une valeur de code PQ ne désigne pas une fraction de ce
 
 8
-00:00:28,539 --> 00:00:30,717
+00:00:28,656 --> 00:00:30,826
 que votre écran se trouve capable d'afficher.
 
 9
-00:00:30,717 --> 00:00:36,723
+00:00:30,826 --> 00:00:36,815
 Elle désigne une quantité fixe de lumière : le code zéro est le noir,
 
 10
-00:00:36,723 --> 00:00:39,727
+00:00:36,815 --> 00:00:39,809
 le code un vaut dix mille nits,
 
 11
-00:00:39,727 --> 00:00:44,875
+00:00:39,809 --> 00:00:44,942
 et chaque valeur intermédiaire correspond à une luminance précise, sur chaque écran,
 
 12
-00:00:44,875 --> 00:00:45,304
+00:00:44,942 --> 00:00:45,370
 partout.
 
 13
-00:00:45,304 --> 00:00:47,457
+00:00:45,370 --> 00:00:47,630
 Le gamma n'a jamais promis cela.
 
 14
-00:00:47,457 --> 00:00:50,038
+00:00:47,630 --> 00:00:50,197
 Le gamma est relatif — une forme —
 
 15
-00:00:50,038 --> 00:00:55,522
+00:00:50,197 --> 00:00:55,652
 et le même code peut valoir cent nits sur un écran et quatre cents sur un autre.
 
 16
-00:00:55,522 --> 00:00:57,652
+00:00:55,652 --> 00:00:57,739
 PQ n'est pas une forme.
 
 17
-00:00:57,652 --> 00:01:02,043
+00:00:57,739 --> 00:01:02,174
 C'est une échelle, comme une règle : les nombres sont la lumière elle-même.
 
 18
-00:01:02,772 --> 00:01:04,859
+00:01:02,897 --> 00:01:04,984
 Le nom est le cahier des charges.
 
 19
-00:01:04,859 --> 00:01:08,533
+00:01:04,984 --> 00:01:08,658
 La vision humaine ne répond pas à la lumière de façon uniforme.
 
 20
-00:01:08,533 --> 00:01:12,872
+00:01:08,658 --> 00:01:12,997
 Nous distinguons deux gris foncés qui diffèrent d'un souffle, alors
 
 21
-00:01:12,872 --> 00:01:18,512
+00:01:12,997 --> 00:01:18,637
 que deux blancs éclatants exigent un écart bien plus grand avant qu'une différence
 
 22
-00:01:18,512 --> 00:01:18,946
+00:01:18,637 --> 00:01:19,071
 apparaisse.
 
 23
-00:01:18,946 --> 00:01:25,019
+00:01:19,071 --> 00:01:25,144
 Les modèles de ce seuil — le modèle de Barten est celui sur lequel PQ s'appuie —
 
 24
-00:01:25,019 --> 00:01:29,306
+00:01:25,144 --> 00:01:29,431
 indiquent la taille maximale d'un pas à chaque luminosité avant qu'il devienne
 
 25
-00:01:29,306 --> 00:01:29,663
+00:01:29,431 --> 00:01:29,788
 visible.
 
 26
-00:01:29,663 --> 00:01:33,402
+00:01:29,788 --> 00:01:33,527
 PQ dépense ses codes le long de ce seuil.
 
 27
-00:01:33,402 --> 00:01:40,576
+00:01:33,527 --> 00:01:40,701
 Des pas de code égaux suivent des pas perçus égaux, du noir jusqu'à dix mille nits.
 
 28
-00:01:40,576 --> 00:01:40,891
+00:01:40,701 --> 00:01:41,016
 Ainsi,
 
 29
-00:01:40,891 --> 00:01:46,244
+00:01:41,016 --> 00:01:46,369
 dix bits de PQ ne sont presque jamais gaspillés sur un pas trop petit pour être vu,
 
 30
-00:01:46,244 --> 00:01:50,337
+00:01:46,369 --> 00:01:50,462
 et ne laissent presque jamais un pas assez grand pour créer des bandes.
 
 31
-00:01:50,337 --> 00:01:56,021
+00:01:50,462 --> 00:01:56,146
 Une simple courbe de puissance étirée sur la même plage ne peut pas en dire autant :
 
 32
-00:01:56,021 --> 00:02:00,033
+00:01:56,146 --> 00:02:00,158
 il lui faudrait quelque chose comme quinze bits pour rester invisible partout.
 
 33
-00:02:00,033 --> 00:02:02,707
+00:02:00,158 --> 00:02:02,832
 La courbe, c'est l'œil, dessiné comme une fonction.
 
 34
-00:02:03,433 --> 00:02:06,629
+00:02:03,558 --> 00:02:06,754
 Alors, à quoi ressemble réellement la fonction ?
 
 35
-00:02:06,629 --> 00:02:11,368
+00:02:06,754 --> 00:02:11,493
 Ce n'est pas une loi de puissance — il n'y a aucun exposant unique à citer.
 
 36
-00:02:11,368 --> 00:02:18,064
+00:02:11,493 --> 00:02:18,189
 La fonction de transfert PQ est une fonction rationnelle : un rapport de polynômes,
 
 37
-00:02:18,064 --> 00:02:22,846
+00:02:18,189 --> 00:02:22,971
 élevé à une puissance, ses constantes ajustées au modèle perceptuel.
 
 38
-00:02:22,846 --> 00:02:25,429
+00:02:22,971 --> 00:02:25,554
 Faites-la fonctionner à l'envers et elle encode ;
 
 39
-00:02:25,429 --> 00:02:29,303
+00:02:25,554 --> 00:02:29,428
 faites-la fonctionner à l'endroit et une valeur de code devient des nits.
 
 40
-00:02:29,303 --> 00:02:33,677
+00:02:29,428 --> 00:02:33,802
 La forme que ces constantes produisent est raide là où l'œil est sensible
 
 41
-00:02:33,677 --> 00:02:36,368
+00:02:33,802 --> 00:02:36,493
 et généreuse là où il ne l'est pas.
 
 42
-00:02:36,368 --> 00:02:39,781
+00:02:36,493 --> 00:02:39,906
 La moitié de la valeur de code tombe près de quatre-vingt-dix nits.
 
 43
-00:02:39,781 --> 00:02:45,107
+00:02:39,906 --> 00:02:45,232
 Aux trois quarts de l'espace de code, vous n'êtes qu'à mille nits.
 
 44
-00:02:45,107 --> 00:02:50,447
+00:02:45,232 --> 00:02:50,572
 Le dernier quart des codes couvre la montée de mille à dix mille —
 
 45
-00:02:50,447 --> 00:02:55,405
+00:02:50,572 --> 00:02:55,530
 une réserve que la courbe garde pour les reflets spéculaires et le soleil,
 
 46
-00:02:55,405 --> 00:02:58,455
+00:02:55,530 --> 00:02:58,580
 là où l'œil accepte volontiers de grands pas.
 
 47
-00:02:58,455 --> 00:03:01,694
+00:02:58,580 --> 00:03:01,819
 Chaque valeur de code est une adresse sur cette échelle.
 
 48
-00:03:02,425 --> 00:03:07,654
+00:03:02,550 --> 00:03:07,779
 Parce que l'échelle est absolue, le pic d'un master est un nombre réel,
 
 49
-00:03:07,654 --> 00:03:08,860
+00:03:07,779 --> 00:03:08,985
 pas un espoir.
 
 50
-00:03:08,860 --> 00:03:14,020
+00:03:08,985 --> 00:03:14,145
 Le contenu est masterisé à mille, quatre mille ou dix mille nits,
 
 51
-00:03:14,020 --> 00:03:16,599
+00:03:14,145 --> 00:03:16,724
 et ces nombres voyagent avec lui.
 
 52
-00:03:16,599 --> 00:03:21,331
+00:03:16,724 --> 00:03:21,474
 L'écran les lit et mappe tonalement le master vers son propre pic —
 
 53
-00:03:21,331 --> 00:03:26,426
+00:03:21,474 --> 00:03:26,589
 une négociation qui ne fonctionne que parce que les deux côtés s'entendent sur ce
 
 54
-00:03:26,426 --> 00:03:27,882
+00:03:26,589 --> 00:03:28,050
 que valent les codes.
 
 55
-00:03:27,882 --> 00:03:30,599
+00:03:28,050 --> 00:03:30,724
 Et un dernier fait, pratique.
 
 56
-00:03:30,599 --> 00:03:33,936
+00:03:30,724 --> 00:03:34,061
 Rien dans votre pipeline ne calcule en PQ,
 
 57
-00:03:33,936 --> 00:03:37,273
+00:03:34,061 --> 00:03:37,398
 et aucun matériel graphique ne l'encode pour vous.
 
 58
-00:03:37,273 --> 00:03:42,055
+00:03:37,398 --> 00:03:42,180
 Il n'existe aucun format de texture PQ, et aucun échantillonneur PQ.
 
 59
-00:03:42,055 --> 00:03:44,890
+00:03:42,180 --> 00:03:45,004
 Dans Vulkan — dans chaque API —
 
 60
-00:03:44,890 --> 00:03:50,155
+00:03:45,004 --> 00:03:50,248
 l'encodage est une fonction que vous écrivez dans votre shader, exécutée une fois,
 
 61
-00:03:50,155 --> 00:03:52,990
+00:03:50,248 --> 00:03:53,072
 après le mappage tonal, sur l'image terminée.
 
 62
-00:03:52,990 --> 00:03:57,893
-L'espace colorimétrique du swapchain de l'épisode précédent ne fait qu'étiqueter le
+00:03:53,072 --> 00:03:56,577
+L'espace colorimétrique du swapchain, quand on y arrivera,
 
 63
-00:03:57,893 --> 00:03:58,338
-résultat.
+00:03:56,577 --> 00:03:58,767
+ne fait qu'étiqueter le résultat.
 
 64
-00:03:58,338 --> 00:04:02,766
+00:03:58,767 --> 00:04:03,154
 PQ est là où un pipeline se termine : un encodage de livraison,
 
 65
-00:04:02,766 --> 00:04:05,490
+00:04:03,154 --> 00:04:05,854
 dépensé à la frontière, et nulle part ailleurs.

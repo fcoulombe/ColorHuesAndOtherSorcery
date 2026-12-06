@@ -445,7 +445,17 @@ re-joined. The pre-move reference audit flagged narration
 cross-references that break under the new order (swapchain beats
 1–3's "last episode" framing, PQ's "Two episodes back" opener and
 its closing "swapchain colour space from the last episode") —
-flagged to the owner Dec 6, 2026, NOT rewritten.
+flagged to the owner Dec 6, 2026. RESOLVED the same day: the owner
+approved the proposed fixes ("Fix the five lines as proposed") and
+all five lines were rewritten minimally, re-recorded as
+single-sentence splices (Rueful Umbrella, Ep15 precedent), and
+verified by ASR in the takes and the rebuilt test segments —
+swapchain beats 1–3 now anchor on "the last episodes" / "the H D R
+episodes" / "you have already met", PQ opens "One episode back" and
+closes with "The swapchain colour space, when we get to it". All 7
+subtitle languages updated; see the two episodes' manifest.md
+entries of Dec 6, 2026. The owner's Mac rebuild (clean_all +
+build_all for both slugs) produces the finals.
 
 Series reorder (owner, Nov 28, 2026): the old episodes 13–16 (SDR,
 Y'CbCr, DCI-P3, HDR) moved up to positions 7–10, and the old 7–12
