@@ -78,12 +78,16 @@ def collect(slug):
 # produced folders to match. Draft-only episodes have no folders yet,
 # and all_slugs() filters CANONICAL by os.path.isdir, so they join
 # the build automatically once produced.
+# HDR10/HDR10+ INSERTION (owner, Dec 6, 2026): a NEW Episode 18,
+# "What is HDR10 and HDR10+?" (ep18-hdr10-hdr10plus), inserted BEFORE
+# Dolby Vision; Dolby Vision -> 19, swapchain -> 20, everything
+# after +1, rainbow finale -> 30. The series is now 30 episodes.
 CANONICAL = [
     "ep1-intro", "ep2-whats-a-color-model", "ep3-hsv", "ep4-lms-pantone-xyz",
     "ep5-color-space", "ep6-dynamic-range", "ep7-sdr", "ep8-srgb-texture",
     "ep9-lut", "ep10-bt-standards", "ep11-ycbcr", "ep12-ycbcr-matrix",
     "ep13-ycbcr-texture", "ep14-dci-p3", "ep15-hdr",
-    "ep17-pq", "ep18-hlog", "ep19-dolby-vision", "ep16-swapchain-colorspace",
+    "ep17-pq", "ep18-hlog", "ep18-hdr10-hdr10plus", "ep19-dolby-vision", "ep16-swapchain-colorspace",
     "ep20-rgbm", "ep21-bc6h", "ep22-light-perception", "ep23-optics-lenses",
     "ep24-display-fundamentals", "ep25-projectors", "ep26-screens",
     "ep27-paint", "ep28-h273-cicp", "ep29-rainbow",

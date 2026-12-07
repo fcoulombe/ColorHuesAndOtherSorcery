@@ -220,3 +220,38 @@ are the staging upload copies. Feed launch Wed Feb 17, 2027.
 ## Dec 6, 2026 — STAGED UNLISTED on YouTube
 
 Staged from the Dec 6, 2026 launch package as https://youtu.be/nYvyz2gLxtU (Unlisted). Full package verified at staging: title "What is Dolby Vision?", description with chapters verbatim (0:00 Intro / 0:10 PQ, plus intent / 1:14 Trims / 2:30 The open rival / 3:43 A product, not just a format, Previous → Ep17 https://youtu.be/8qldg_AiIGg), 15 tags (core set + dolby vision, dynamic metadata, hdr10+, hdr, tone mapping), custom thumbnail `publishing/assets/ep18-youtube-thumbnail.png`, category Science & Technology, audience Not made for kids, AI disclosure Yes, end screen → series playlist PLWO5bX6m1JgA. All 8 subtitle tracks published and verified in the watch-page CC menu with PLAIN "French" and PLAIN "Spanish" labels (Portuguese SPLIT into pt-BR + pt-PT; no Hindi track — owner's call, still open). NOT added to the playlist — it joins at the publish flip, with the Ep17 description/end-screen chain edits. Feed launch Wed Feb 17, 2027.
+
+## Dec 6, 2026 — RENUMBERED to Episode 19 (HDR10/HDR10+ insertion)
+
+Owner decision Dec 6, 2026: a NEW Episode 18, "What is HDR10 and
+HDR10+?" (folder ep18-hdr10-hdr10plus), was inserted immediately
+BEFORE this episode. Dolby Vision: Ep18 → Ep19 (it had become 18
+only hours earlier in the swapchain move). Series is now 30
+episodes. Folder slug unchanged.
+
+Cards: intro/outro regenerated at the new hue 315.1° (was 177.6°)
+and verified from rendered frames ("What is Dolby Vision?", rose).
+Publishing assets re-mapped by number: this episode's assets now
+live at publishing/assets/ep19-youtube-thumbnail.png +
+ep19-reel-cover-introcard.png (regenerated from the new cards);
+the ep18-* assets now belong to the new HDR10+ episode. Finals
+NOT rebuilt on the VM — the owner's Mac re-join (plain build_all;
+the new cards feed only the join) produces the corrected finals.
+
+STAGING SUPERSEDED-PENDING: the Dec 6, 2026 Unlisted staging
+https://youtu.be/nYvyz2gLxtU carries the old "Episode 18"
+description (with a Previous line to HLOG) and the old-hue
+(177.6°) card/thumbnail. It is NOT deleted and must NOT be
+published as-is; it gets re-staged from the rebuilt finals with
+the corrected Ep19 package in publishing-checklist.md (Previous →
+the new Ep18, URL filled in when Ep18 stages). Feed launch moved
+to Wed Feb 24, 2027.
+
+Reference audit (flagged, NOT rewritten): beat 3 — "H D R ten
+plus — met briefly back in the H D R episode — does a similar
+job on the same P Q base" — HDR10+ now gets the full episode
+immediately before this one, so "met briefly" is wrong; flagged
+to the owner Dec 6, 2026, his word required before any rewrite
+(the line stands in script.md, panels.py and all 7 subtitle
+languages). Beat 1's by-name references ("the H D R episode",
+"the P Q episode") checked and still correct.

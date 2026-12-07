@@ -392,8 +392,8 @@ undecided; the videos are the live production track.
   No video regen was ordered with this ruling.
 - No front-running later episodes' topics (owner, Dec 5, 2026): an episode
   may introduce its own subject, but must not lean on topics owned by
-  later, unshipped episodes — no depth on projectors (Ep25), HDR / Dolby
-  Vision (Ep15 / Ep18) or screens (Ep26) before their episodes ship.
+  later, unshipped episodes — no depth on projectors (Ep26), HDR / Dolby
+  Vision (Ep15 / Ep19) or screens (Ep27) before their episodes ship.
   Ground new material in what the series has already covered. (First
   applied Dec 5, 2026: Ep14's yardstick beat was reworked — the
   projector / QLED / Dolby Vision device bars were replaced by the
@@ -422,18 +422,19 @@ Folders under `episodes/`, map in `series-episode-map.md`:
 | 15 | ep15-hdr | What is HDR? |
 | 16 | ep17-pq | What is PQ? (PRODUCED Dec 4, 2026; was Ep17 — moved up Dec 6, 2026 in the swapchain move) |
 | 17 | ep18-hlog | What is HLOG? (PRODUCED Dec 4, 2026; was Ep18 — moved up Dec 6, 2026) |
-| 18 | ep19-dolby-vision | What is Dolby Vision? (PRODUCED Dec 4, 2026; was Ep19 — moved up Dec 6, 2026) |
-| 19 | ep16-swapchain-colorspace | What is VK_EXT_swapchain_colorspace? (PRODUCED Dec 4, 2026; was Ep16 — moved after Dolby Vision Dec 6, 2026, owner decision) |
-| 20 | ep20-rgbm | What is RGBM? (SCRIPT DRAFT Dec 3, 2026 — not yet produced, no folder yet) |
-| 21 | ep21-bc6h | What is BC6H? (SCRIPT DRAFT Dec 3, 2026 — not yet produced, no folder yet) |
-| 22 | ep22-light-perception | What is Light and Perception? |
-| 23 | ep23-optics-lenses | What is Optic and Lenses? |
-| 24 | ep24-display-fundamentals | Display Fundamentals |
-| 25 | ep25-projectors | Projectors Technology |
-| 26 | ep26-screens | Screens Technology |
-| 27 | ep27-paint | How does paint work? |
-| 28 | ep28-h273-cicp | H.273 / CICP (PLANNED Dec 3, 2026 — Ep10's former beat 6, not yet produced, no folder yet) |
-| 29 | ep29-rainbow | What is a rainbow? (ADDED Dec 4, 2026 — series finale; script draft in doc-review, not yet produced, no folder yet) |
+| 18 | ep18-hdr10-hdr10plus | What is HDR10 and HDR10+? (NEW — inserted Dec 6, 2026, owner decision, before Dolby Vision; production is a separate task; folder holds the card-identity placeholder build_umbrella.py + cards for now) |
+| 19 | ep19-dolby-vision | What is Dolby Vision? (PRODUCED Dec 4, 2026; was Ep19, then Ep18 in the Dec 6 swapchain move — renumbered to Ep19 Dec 6, 2026 in the HDR10/HDR10+ insertion) |
+| 20 | ep16-swapchain-colorspace | What is VK_EXT_swapchain_colorspace? (PRODUCED Dec 4, 2026; was Ep16, then Ep19 — renumbered to Ep20 Dec 6, 2026 in the HDR10/HDR10+ insertion) |
+| 21 | ep20-rgbm | What is RGBM? (PRODUCED Dec 4, 2026; was Ep20 — renumbered Dec 6, 2026) |
+| 22 | ep21-bc6h | What is BC6H? (PRODUCED Dec 4, 2026; was Ep21 — renumbered Dec 6, 2026) |
+| 23 | ep22-light-perception | What is Light and Perception? (was Ep22 — renumbered Dec 6, 2026) |
+| 24 | ep23-optics-lenses | What is Optic and Lenses? (was Ep23 — renumbered Dec 6, 2026) |
+| 25 | ep24-display-fundamentals | Display Fundamentals (was Ep24 — renumbered Dec 6, 2026) |
+| 26 | ep25-projectors | Projectors Technology (was Ep25 — renumbered Dec 6, 2026) |
+| 27 | ep26-screens | Screens Technology (was Ep26 — renumbered Dec 6, 2026) |
+| 28 | ep27-paint | How does paint work? (was Ep27 — renumbered Dec 6, 2026) |
+| 29 | ep28-h273-cicp | H.273 / CICP (PLANNED Dec 3, 2026 — Ep10's former beat 6, not yet produced, no folder yet; was Ep28 — renumbered Dec 6, 2026) |
+| 30 | ep29-rainbow | What is a rainbow? (ADDED Dec 4, 2026 — series finale; script draft in doc-review, not yet produced, no folder yet; was Ep29 — renumbered Dec 6, 2026) |
 
 Swapchain move (owner, Dec 6, 2026): VK_EXT_swapchain_colorspace
 moved from Episode 16 to Episode 19, after PQ (now 16), HLOG (now
@@ -456,6 +457,49 @@ closes with "The swapchain colour space, when we get to it". All 7
 subtitle languages updated; see the two episodes' manifest.md
 entries of Dec 6, 2026. The owner's Mac rebuild (clean_all +
 build_all for both slugs) produces the finals.
+
+HDR10/HDR10+ insertion (owner, Dec 6, 2026): a NEW Episode 18,
+"What is HDR10 and HDR10+?" (folder ep18-hdr10-hdr10plus), was
+inserted BEFORE Dolby Vision — the owner judged the series was
+missing a dedicated HDR10/HDR10+ episode (they were only surveyed
+in Ep15's beat 5 and Ep18's rival beat). Dolby Vision → 19,
+swapchain → 20, and everything after shifted +1; the series is
+now 30 episodes. Folder slugs unchanged. Intro/outro cards were
+generated for the new Ep18 (hue 177.6°) and regenerated for
+Dolby Vision (315.1°), swapchain (92.7°) and every produced
+downstream episode (RGBM 230.2°, BC6H 7.7°, Light and Perception
+145.2°, Optics 282.7°, Display Fundamentals 60.2°, Projectors
+197.7°, Screens 335.2°, Paint 112.7°) — finals NOT rebuilt on
+the VM; the owner's Mac builds own the re-joins. Publishing
+assets re-mapped by episode number (ep18 = HDR10+, ep19 = Dolby
+Vision, ep20 = swapchain, ep21–28 generated fresh from the new
+cards). The Dec 6 Unlisted stagings of Dolby Vision
+(https://youtu.be/nYvyz2gLxtU) and swapchain
+(https://youtu.be/fKDOE57IJ1s) are SUPERSEDED-PENDING: their
+descriptions carry the old episode numbers and their cards /
+thumbnails the old hues — both get re-staged after the Mac
+rebuilds; the uploads are NOT deleted. Reference audit for the
+insertion flagged ONE spoken line that breaks: Dolby Vision
+beat 3 — "H D R ten plus — met briefly back in the H D R
+episode — does a similar job on the same P Q base" — HDR10+ now
+gets the full episode immediately before Dolby Vision, so "met
+briefly" is wrong; FLAGGED to the owner, NOT rewritten (the same
+line stands in script.md and all 7 subtitle languages). Checked
+and still correct: Dolby Vision beat 1 ("the H D R episode",
+"the P Q episode"), PQ's closing ("The swapchain colour space,
+when we get to it" — swapchain is still ahead of PQ), HLOG's
+opener ("Last episode took apart P Q" — PQ still immediately
+precedes HLOG) and closing (no forward reference), swapchain
+beats 1–3 (the beat-1 recap list "P Q, H L G, Dolby Vision"
+remains true but does not name HDR10+ — owner's call whether
+that matters), the RGBM/BC6H pair references, and Display
+Fundamentals' "next episode" (projectors) / "next-but-one"
+(screens) pointers. Production headers and panels.py docstrings
+in the shifted folders carry pre-insertion numbers — production
+history, superseded by the dated manifest entries. The new
+episode's script and production are a separate task; its folder
+currently holds only the card-identity placeholder
+build_umbrella.py and the generated cards.
 
 Series reorder (owner, Nov 28, 2026): the old episodes 13–16 (SDR,
 Y'CbCr, DCI-P3, HDR) moved up to positions 7–10, and the old 7–12

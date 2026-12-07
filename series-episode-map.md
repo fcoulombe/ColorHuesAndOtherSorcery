@@ -63,7 +63,30 @@ draft-only additions), so no Doc tags change. NOTE: the reference
 audit for this move flagged narration cross-references that break
 under the new order (swapchain's "last episode" beats, PQ's "two
 episodes back" and "swapchain … from the last episode") — flagged
-to the owner, NOT rewritten.
+to the owner, NOT rewritten (the owner later approved fixes for
+all five lines the same day; see Context.md).
+
+**HDR10/HDR10+ insertion (Dec 6, 2026, owner decision):** a NEW
+Episode 18, "What is HDR10 and HDR10+?" (folder
+ep18-hdr10-hdr10plus), was inserted BEFORE Dolby Vision — the
+series had no dedicated HDR10/HDR10+ episode (only Ep15's survey
+beat and the Dolby Vision episode's rival beat). Dolby Vision →
+19, swapchain → 20, and everything after shifted +1; the series
+is now 30 episodes. Folder slugs unchanged. Cards generated for
+the new Ep18 (hue 177.6°) and regenerated for Dolby Vision
+(315.1°), swapchain (92.7°) and every produced downstream
+episode; publishing assets re-mapped by episode number (ep18 =
+HDR10+, ep19 = Dolby Vision, ep20 = swapchain, ep21–28 fresh).
+Finals NOT rebuilt on the VM — Mac builds own the re-joins. The
+Dec 6 Unlisted stagings of Dolby Vision and swapchain are
+SUPERSEDED-PENDING (old episode numbers in their descriptions,
+old-hue cards/thumbnails) and get re-staged after the rebuilds;
+the uploads are not deleted. Reference audit: ONE spoken line
+breaks — Dolby Vision beat 3's "met briefly back in the H D R
+episode" for HDR10+ — flagged to the owner, NOT rewritten. The
+new episode's script/production is a separate task. The Google
+Doc carries no Episode tags for the inserted or shifted topics,
+so no Doc tags change.
 
 **Ep11 split + rename pass 3 to 29 episodes (Dec 4, 2026, owner
 decisions):** the combined "What is Y'CbCr / YUV?" episode split in
@@ -112,34 +135,36 @@ this either.
     ST 2084 taken apart: the absolute, display-referred curve · the Barten-model shape · mastering peaks · the encode is hand-coded (no hardware conversion)
 17. **What is HLOG?** — PRODUCED Dec 4, 2026 (folder ep18-hlog) — **was 18** (moved up Dec 6, 2026)
     Hybrid Log-Gamma: gamma in the shadows, log in the highlights · scene-referred and relative · no metadata · broadcast's one-signal answer
-18. **What is Dolby Vision?** — PRODUCED Dec 4, 2026 (folder ep19-dolby-vision) — **was 19** (moved up Dec 6, 2026)
+18. **What is HDR10 and HDR10+?** — NEW (inserted Dec 6, 2026, owner decision; folder ep18-hdr10-hdr10plus) — production is a separate task; folder holds the card-identity placeholder + generated cards for now
+    Owner's shape (Dec 6, 2026): a quick history of HDR10 and HDR10+ · the metadata (static: ST 2086 / MaxCLL / MaxFALL) and how it integrates into the tone-mapping calculation · dynamic metadata (HDR10+, scene by scene)
+19. **What is Dolby Vision?** — PRODUCED Dec 4, 2026 (folder ep19-dolby-vision) — **was 19, then 18** (swapchain move Dec 6, 2026; renumbered back to 19 by the HDR10/HDR10+ insertion, Dec 6, 2026)
     PQ base + dynamic per-scene metadata and colourist trims · HDR10+ as the open rival · the licensed, certified ecosystem
-19. **What is VK_EXT_swapchain_colorspace?** — PRODUCED Dec 4, 2026 (folder ep16-swapchain-colorspace) — **was 16** (moved after Dolby Vision Dec 6, 2026, owner decision)
+20. **What is VK_EXT_swapchain_colorspace?** — PRODUCED Dec 4, 2026 (folder ep16-swapchain-colorspace) — **was 16, then 19** (moved after Dolby Vision Dec 6, 2026; renumbered to 20 by the HDR10/HDR10+ insertion)
     The swapchain colour space as signalling, not conversion: VkColorSpaceKHR paired with the surface format · the menu of meanings · the HDR signals (PQ, HLG) · negotiating with the surface
-20. **What is RGBM?** — SCRIPT DRAFT Dec 3, 2026 (doc-review/ep-rgbm-script-draft-2026-12-03.md) — not yet produced
+21. **What is RGBM?** — PRODUCED Dec 4, 2026 (folder ep20-rgbm) — **was 20** (renumbered Dec 6, 2026)
     HDR in an eight-bit texture: divide by a shared multiplier, park it in alpha · filtering the encoded values · lightmaps, probes, mobile HDR
-21. **What is BC6H?** — SCRIPT DRAFT Dec 3, 2026 (doc-review/ep-bc6h-script-draft-2026-12-03.md) — not yet produced
+22. **What is BC6H?** — PRODUCED Dec 4, 2026 (folder ep21-bc6h) — **was 21** (renumbered Dec 6, 2026)
     The block-compression format built for HDR: linear half-float-range values in 4×4 blocks · environment maps and HDR lightmaps · no alpha (that is BC7)
-22. **What is Light and Perception?** (Color Fundamental) — TEXT — **was 7**
+23. **What is Light and Perception?** (Color Fundamental) — TEXT — **was 7, then 22** (renumbered Dec 6, 2026)
     The Human Visual System · Light · Color Temperature · Contrast
-23. **What is Optic and Lenses?** (Camera tab) — TEXT — **was 9**
+24. **What is Optic and Lenses?** (Camera tab) — TEXT — **was 9, then 23** (renumbered Dec 6, 2026)
     Luminance · Candela · Exposure · F-Number · Exposure Range (link only) · White Balance
-24. **Display Fundamentals** (Displays tab) — TEXT — **was 10**
+25. **Display Fundamentals** (Displays tab) — TEXT — **was 10, then 24** (renumbered Dec 6, 2026)
     Contrast Ratio · TV/CRT tube · Projectors (chip + light source) · Screens (IPS/VA bare)
-25. **Projectors Technology** (Displays tab) — TEXT — **was 11**
+26. **Projectors Technology** (Displays tab) — TEXT — **was 11, then 25** (renumbered Dec 6, 2026)
     By imaging chip: DLP · 3LCD/LCD · LCoS — By light source: UHP lamp · LED · Laser-phosphor · RGB laser · RGBW / white-vs-colour brightness note
-26. **Screens Technology** (Displays tab) — TEXT — **was 12**
+27. **Screens Technology** (Displays tab) — TEXT — **was 12, then 26** (renumbered Dec 6, 2026)
     LCD/LED-LCD · Mini-LED · QLED · OLED · MicroLED · Plasma (historic) · IPS/VA (bare headings, no text)
-27. **How does paint work?** (Paint tab) — TEXT, source-quality problem
-28. **H.273 / CICP** (Color Fundamental) — PLANNED (added Dec 3, 2026): the former Episode 9 beat 6, moved out of Ep9 to shorten it; working slug ep28-h273-cicp; source material held in episodes/ep10-bt-standards/held-beat6-h273.md; title to follow the "What is ...?" convention; not yet produced, no folder yet
-    No paint-specific research in the tab; the paint-relevant material is the subtractive cluster: Subtractive Color (dyes/pigments/painting, Kubelka–Munk) · CMYK · Cyan · Magenta · Yellow · Black. The rest of the tab duplicates the general survey from Episodes 1–28.
-29. **What is a rainbow?** — SCRIPT DRAFT Dec 4, 2026 (doc-review/) — not yet produced; series finale (owner decision Dec 4, 2026)
+28. **How does paint work?** (Paint tab) — TEXT, source-quality problem — **was 27** (renumbered Dec 6, 2026)
+29. **H.273 / CICP** (Color Fundamental) — PLANNED (added Dec 3, 2026): the former Episode 9 beat 6, moved out of Ep9 to shorten it; working slug ep28-h273-cicp; source material held in episodes/ep10-bt-standards/held-beat6-h273.md; title to follow the "What is ...?" convention; not yet produced, no folder yet — **was 28** (renumbered Dec 6, 2026)
+    No paint-specific research in the tab; the paint-relevant material is the subtractive cluster: Subtractive Color (dyes/pigments/painting, Kubelka–Munk) · CMYK · Cyan · Magenta · Yellow · Black. The rest of the tab duplicates the general survey from Episodes 1–29.
+30. **What is a rainbow?** — SCRIPT DRAFT Dec 4, 2026 (doc-review/) — not yet produced; series finale (owner decision Dec 4, 2026) — **was 29** (renumbered Dec 6, 2026)
     How rainbows work, explained by animating light: refraction and dispersion in raindrops · the 42° primary bow · the 51° secondary bow with reversed colours
 
 Open structural notes (author's call, not yet raised as tasks):
 - Transfer Function sits in both Ep 5 (subheading) and Ep 6 (title) — overlap.
 - Episodes 2–4 share the "What is a Color Model?" title stem — a 3-part arc.
 - More Color Fundamental tab (Colorfulness/Chroma/Lightness/Brightness…) has no Episode tag yet.
-- Episodes 25 and 26 (was 11 and 12) split out material that Episode 24's section (was 10) also covers (Projectors, Screens) — Ep 24 stays as mapped (fundamentals + overview); 25/26 go deep.
-- Ep 14's tab (was 15) is two sentences; Ep 27's tab has no paint-specific research. Both will be built short, at the length the material supports, with source-quality notes in their manifests (owner's instruction, Nov 25, 2026: paraphrase, don't pad, don't invent).
+- Episodes 26 and 27 (was 11 and 12) split out material that Episode 25's section (was 10) also covers (Projectors, Screens) — Ep 25 stays as mapped (fundamentals + overview); 26/27 go deep.
+- Ep 14's tab (was 15) is two sentences; Ep 28's tab has no paint-specific research. Both will be built short, at the length the material supports, with source-quality notes in their manifests (owner's instruction, Nov 25, 2026: paraphrase, don't pad, don't invent).
 - Ep 15's title typo "Hight" corrected to "High" on the title card, same treatment as Ep 2's "CMKY".

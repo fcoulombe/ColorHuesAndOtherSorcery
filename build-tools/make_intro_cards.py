@@ -141,13 +141,23 @@ GREY = (190, 190, 200)
 # Vision episodes it labels the output of: PQ(16)=262.6, HLOG(17)=
 # 40.1, Dolby Vision(18)=177.6, swapchain(19)=315.1. P3(14) and
 # HDR(15) unmoved; folder slugs unchanged (number is presentation).
+# HDR10/HDR10+ INSERTION (owner, Dec 6, 2026): a NEW Episode 18,
+# "What is HDR10 and HDR10+?" (ep18-hdr10-hdr10plus), was inserted
+# BEFORE Dolby Vision; Dolby Vision -> 19, swapchain -> 20, and
+# everything after shifted +1 (RGBM 21, BC6H 22, Light 23,
+# Optics 24, Display 25, Projectors 26, Screens 27, Paint 28,
+# H.273 29, rainbow 30). The series is now 30 episodes. New hues:
+# HDR10+(18)=177.6, Dolby Vision(19)=315.1, swapchain(20)=92.7,
+# RGBM(21)=230.2, BC6H(22)=7.7, Light(23)=145.2, Optics(24)=282.7,
+# Display(25)=60.2, Projectors(26)=197.7, Screens(27)=335.2,
+# Paint(28)=112.7, H.273(29)=250.2, Rainbow(30)=27.7.
 _EPISODE_ORDER = [
     "ep1-intro", "ep2-whats-a-color-model", "ep3-hsv",
     "ep4-lms-pantone-xyz", "ep5-color-space", "ep6-dynamic-range",
     "ep7-sdr", "ep8-srgb-texture", "ep9-lut", "ep10-bt-standards",
     "ep11-ycbcr", "ep12-ycbcr-matrix", "ep13-ycbcr-texture",
     "ep14-dci-p3", "ep15-hdr", "ep17-pq",
-    "ep18-hlog", "ep19-dolby-vision", "ep16-swapchain-colorspace", "ep20-rgbm",
+    "ep18-hlog", "ep18-hdr10-hdr10plus", "ep19-dolby-vision", "ep16-swapchain-colorspace", "ep20-rgbm",
     "ep21-bc6h", "ep22-light-perception", "ep23-optics-lenses",
     "ep24-display-fundamentals", "ep25-projectors", "ep26-screens",
     "ep27-paint", "ep28-h273-cicp", "ep29-rainbow",

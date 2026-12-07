@@ -74,13 +74,17 @@ TITLES = {
 # split into Episodes 11 (What is YCbCr?) and 12 (What is YCbCr
 # matrix?, ep12-ycbcr-matrix); texture -> 13, everything after +1;
 # Episode 29 "What is a rainbow?" appended as the finale. 29 episodes.
+# HDR10/HDR10+ INSERTION (owner, Dec 6, 2026): a NEW Episode 18,
+# "What is HDR10 and HDR10+?" (ep18-hdr10-hdr10plus), inserted BEFORE
+# Dolby Vision; Dolby Vision -> 19, swapchain -> 20, everything
+# after +1, rainbow -> 30. The series is now 30 episodes.
 ORDER = [
     "ep1-intro", "ep2-whats-a-color-model", "ep3-hsv",
     "ep4-lms-pantone-xyz", "ep5-color-space", "ep6-dynamic-range",
     "ep7-sdr", "ep8-srgb-texture", "ep9-lut", "ep10-bt-standards",
     "ep11-ycbcr", "ep12-ycbcr-matrix", "ep13-ycbcr-texture",
     "ep14-dci-p3", "ep15-hdr", "ep17-pq",
-    "ep18-hlog", "ep19-dolby-vision", "ep16-swapchain-colorspace", "ep20-rgbm",
+    "ep18-hlog", "ep18-hdr10-hdr10plus", "ep19-dolby-vision", "ep16-swapchain-colorspace", "ep20-rgbm",
     "ep21-bc6h", "ep22-light-perception", "ep23-optics-lenses",
     "ep24-display-fundamentals", "ep25-projectors", "ep26-screens",
     "ep27-paint", "ep28-h273-cicp", "ep29-rainbow",

@@ -258,3 +258,36 @@ staging upload copies. Feed launch Wed Feb 24, 2027.
 ## Dec 6, 2026 — STAGED UNLISTED on YouTube
 
 Staged from the Dec 6, 2026 launch package as https://youtu.be/fKDOE57IJ1s (Unlisted). Full package verified at staging: title "What is VK_EXT_swapchain_colorspace?", description with chapters verbatim (0:00 Intro / 0:10 A label, not a conversion / 1:25 The menu of meanings / 2:48 The HDR signals / 4:00 The negotiation, Previous → Ep18 https://youtu.be/nYvyz2gLxtU), 15 tags (core set + vulkan, swapchain, vk_ext_swapchain_colorspace, hdr gaming, presentation), custom thumbnail `publishing/assets/ep19-youtube-thumbnail.png`, category Science & Technology, audience Not made for kids, AI disclosure Yes, end screen → series playlist PLWO5bX6m1JgA. All 8 subtitle tracks published and verified in the watch-page CC menu with PLAIN "French" and PLAIN "Spanish" labels (Portuguese SPLIT into pt-BR + pt-PT; no Hindi track — owner's call, still open). NOT added to the playlist — it joins at the publish flip, with the Ep18 description/end-screen chain edits. Feed launch Wed Feb 24, 2027.
+
+## Dec 6, 2026 — RENUMBERED to Episode 20 (HDR10/HDR10+ insertion)
+
+Owner decision Dec 6, 2026: a NEW Episode 18, "What is HDR10 and
+HDR10+?" (folder ep18-hdr10-hdr10plus), was inserted before Dolby
+Vision. Swapchain: Ep19 → Ep20. Series is now 30 episodes.
+Folder slug unchanged.
+
+Cards: intro/outro regenerated at the new hue 92.7° (was 315.1°)
+and verified from rendered frames ("What is
+VK_EXT_swapchain_colorspace?", green, full title fits).
+Publishing assets re-mapped by number: this episode's assets now
+live at publishing/assets/ep20-youtube-thumbnail.png +
+ep20-reel-cover-introcard.png (regenerated from the new cards);
+the ep19-* assets now belong to Dolby Vision. Finals NOT rebuilt
+on the VM — the owner's Mac re-join (plain build_all; the new
+cards feed only the join) produces the corrected finals.
+
+STAGING SUPERSEDED-PENDING: the Dec 6, 2026 Unlisted staging
+https://youtu.be/fKDOE57IJ1s carries the old "Episode 19"
+description and the old-hue (315.1°) card/thumbnail. It is NOT
+deleted and must NOT be published as-is; it gets re-staged from
+the rebuilt finals with the corrected Ep20 package in
+publishing-checklist.md (its Previous line's Dolby Vision URL is
+re-verified at the re-stage, since Dolby Vision is itself being
+re-staged). Feed launch moved to Wed Mar 3, 2027.
+
+Reference audit: beats 1–3 checked against the new order and
+still correct ("the last episodes took H D R apart — P Q, H L G,
+Dolby Vision"; "the full wide gamut from the H D R episodes";
+"the two encodings you have already met"). Note only: the beat-1
+recap list does not name HDR10/HDR10+ (now Ep18) — no false
+claim; the owner's call whether that matters.
