@@ -18,7 +18,7 @@ full clean before a from-scratch build.
 
 Usage (same episode selection as build_all.py):
   python3 clean_all.py                     # all episodes
-  python3 clean_all.py ep21-optics-lenses   # one episode
+  python3 clean_all.py ep24-optics-lenses   # one episode
   python3 clean_all.py ep3 ep5 ep16        # several, by number or folder name
   python3 clean_all.py --from ep7          # from this episode onward
   python3 clean_all.py --dry-run ep8       # show what would be deleted
@@ -39,15 +39,18 @@ EPS = os.path.join(ROOT, "episodes")
 # finale, 29 episodes) -- same list as build_all.py. Episodes 16-21,
 # 28 and 29 are drafts/planned only (no folders yet); all_slugs()
 # filters by os.path.isdir.
+# FOLDER RENAME (owner, Dec 6, 2026): produced folders renamed to
+# match episode numbers (see the note in build_all.py); the reserved
+# finales are now ep29-h273-cicp / ep30-rainbow.
 CANONICAL = [
     "ep1-intro", "ep2-whats-a-color-model", "ep3-hsv", "ep4-lms-pantone-xyz",
     "ep5-color-space", "ep6-dynamic-range", "ep7-sdr", "ep8-srgb-texture",
     "ep9-lut", "ep10-bt-standards", "ep11-ycbcr", "ep12-ycbcr-matrix",
     "ep13-ycbcr-texture", "ep14-dci-p3", "ep15-hdr",
-    "ep16-swapchain-colorspace", "ep17-pq", "ep18-hlog", "ep19-dolby-vision",
-    "ep20-rgbm", "ep21-bc6h", "ep22-light-perception", "ep23-optics-lenses",
-    "ep24-display-fundamentals", "ep25-projectors", "ep26-screens",
-    "ep27-paint", "ep28-h273-cicp", "ep29-rainbow",
+    "ep16-pq", "ep17-hlog", "ep18-hdr10-hdr10plus", "ep19-dolby-vision", "ep20-swapchain-colorspace",
+    "ep21-rgbm", "ep22-bc6h", "ep23-light-perception", "ep24-optics-lenses",
+    "ep25-display-fundamentals", "ep26-projectors", "ep27-screens",
+    "ep28-paint", "ep29-h273-cicp", "ep30-rainbow",
 ]
 
 

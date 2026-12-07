@@ -14,7 +14,8 @@ clips are kept), `audio/` (archived TTS narration), `panels/` + `panels.py`
 into `out/`), `manifest.md` (inputs, prompts, assignments, known issues).
 
 Series order (folder names match the episode numbers —
-29-episode order, Ep11 split + rename pass 3 Dec 4, 2026):
+30-episode order: Ep11 split Dec 4, 2026; HDR10/HDR10+ insertion
+and the folder rename pass Dec 6, 2026):
 1. `ep1-intro/` — Intro: Colors are complicated (series opener)
 2. `ep2-whats-a-color-model/` — What's a Color Model (Color Fundamental arc)
 3. `ep3-hsv/` — What is a Color Model? HSV
@@ -30,20 +31,21 @@ Series order (folder names match the episode numbers —
 13. `ep13-ycbcr-texture/` — What is a YCbCr texture?
 14. `ep14-dci-p3/` — What is DCI-P3? (source tab is two sentences — short episode)
 15. `ep15-hdr/` — What is HDR? (High Dynamic Range)
-16. `ep16-swapchain-colorspace/` — What is VK_EXT_swapchain_colorspace? (script draft only — folder does not exist yet)
-17. `ep17-pq/` — What is PQ? (script draft only — folder does not exist yet)
-18. `ep18-hlog/` — What is HLOG? (script draft only — folder does not exist yet)
-19. `ep19-dolby-vision/` — What is Dolby Vision? (script draft only — folder does not exist yet)
-20. `ep20-rgbm/` — What is RGBM? (script draft only — folder does not exist yet)
-21. `ep21-bc6h/` — What is BC6H? (script draft only — folder does not exist yet)
-22. `ep22-light-perception/` — What is Light and Perception?
-23. `ep23-optics-lenses/` — What is Optic and Lenses?
-24. `ep24-display-fundamentals/` — Display Fundamentals
-25. `ep25-projectors/` — Projectors Technology
-26. `ep26-screens/` — Screens Technology
-27. `ep27-paint/` — How does paint work? (paint tab has no paint-specific research — built only from its subtractive-mixing material; see its source.md)
-28. `ep28-h273-cicp/` — H.273 / CICP (planned — folder does not exist yet)
-29. `ep29-rainbow/` — What is a rainbow? (script draft only — folder does not exist yet; series finale)
+16. `ep16-pq/` — What is PQ?
+17. `ep17-hlog/` — What is HLOG?
+18. `ep18-hdr10-hdr10plus/` — What is HDR10 and HDR10+? (inserted Dec 6, 2026 — production is a separate task; folder holds cards + placeholder for now)
+19. `ep19-dolby-vision/` — What is Dolby Vision?
+20. `ep20-swapchain-colorspace/` — What is VK_EXT_swapchain_colorspace?
+21. `ep21-rgbm/` — What is RGBM?
+22. `ep22-bc6h/` — What is BC6H?
+23. `ep23-light-perception/` — What is Light and Perception?
+24. `ep24-optics-lenses/` — What is Optic and Lenses?
+25. `ep25-display-fundamentals/` — Display Fundamentals
+26. `ep26-projectors/` — Projectors Technology
+27. `ep27-screens/` — Screens Technology
+28. `ep28-paint/` — How does paint work? (paint tab has no paint-specific research — built only from its subtractive-mixing material; see its source.md)
+29. `ep29-h273-cicp/` — H.273 / CICP (planned — folder does not exist yet)
+30. `ep30-rainbow/` — What is a rainbow? (script draft only — folder does not exist yet; series finale)
 
 Shared series assets stay in `../episode/` (sting MP4s, dub track) and
 `../cover-page-image.png`. Production rules: no presenter to camera;

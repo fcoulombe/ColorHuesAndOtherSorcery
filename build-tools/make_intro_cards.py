@@ -151,16 +151,23 @@ GREY = (190, 190, 200)
 # RGBM(21)=230.2, BC6H(22)=7.7, Light(23)=145.2, Optics(24)=282.7,
 # Display(25)=60.2, Projectors(26)=197.7, Screens(27)=335.2,
 # Paint(28)=112.7, H.273(29)=250.2, Rainbow(30)=27.7.
+# FOLDER RENAME (owner, Dec 6, 2026): the 11 produced folders whose
+# slugs still carried pre-renumber numbers were renamed to match
+# their episode numbers (ep17-pq -> ep16-pq, ep18-hlog -> ep17-hlog,
+# ep16-swapchain-colorspace -> ep20-swapchain-colorspace, and so on
+# through ep27-paint -> ep28-paint); the reserved finales became
+# ep29-h273-cicp / ep30-rainbow. Hues are positional, so no hue
+# changed -- only the slug strings did.
 _EPISODE_ORDER = [
     "ep1-intro", "ep2-whats-a-color-model", "ep3-hsv",
     "ep4-lms-pantone-xyz", "ep5-color-space", "ep6-dynamic-range",
     "ep7-sdr", "ep8-srgb-texture", "ep9-lut", "ep10-bt-standards",
     "ep11-ycbcr", "ep12-ycbcr-matrix", "ep13-ycbcr-texture",
-    "ep14-dci-p3", "ep15-hdr", "ep17-pq",
-    "ep18-hlog", "ep18-hdr10-hdr10plus", "ep19-dolby-vision", "ep16-swapchain-colorspace", "ep20-rgbm",
-    "ep21-bc6h", "ep22-light-perception", "ep23-optics-lenses",
-    "ep24-display-fundamentals", "ep25-projectors", "ep26-screens",
-    "ep27-paint", "ep28-h273-cicp", "ep29-rainbow",
+    "ep14-dci-p3", "ep15-hdr", "ep16-pq",
+    "ep17-hlog", "ep18-hdr10-hdr10plus", "ep19-dolby-vision", "ep20-swapchain-colorspace", "ep21-rgbm",
+    "ep22-bc6h", "ep23-light-perception", "ep24-optics-lenses",
+    "ep25-display-fundamentals", "ep26-projectors", "ep27-screens",
+    "ep28-paint", "ep29-h273-cicp", "ep30-rainbow",
 ]
 EPISODE_HUES = {
     slug: round((n * 137.508) % 360.0, 1)

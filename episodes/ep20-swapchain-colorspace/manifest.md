@@ -1,0 +1,297 @@
+# Episode 16 — What is VK_EXT_swapchain_colorspace? — build manifest
+
+Goal: this episode must be re-creatable from scratch from this folder.
+Run `python3 build.py` here (chain: make_clips.py → build_umbrella.py
+→ make_subtitles.py → join_umbrella.py) to rebuild everything into
+`out/`.
+
+Displayed as **Episode 16**. NEW material in the HDR arc: placed
+immediately after Episode 15 (What is HDR?), per the 29-episode order
+settled Dec 4, 2026. Card hue follows the DISPLAY number:
+hue(16) = 262.6° (golden-angle table in build-tools/make_intro_cards.py).
+
+## SOURCE note
+Narration is the owner-approved script draft of Dec 3, 2026
+(files/doc-review/ep16-swapchain-colorspace-script-draft-2026-12-03.md),
+used VERBATIM — verified word-for-word against the draft in
+production, no deviations (711 words, 4 beats: 1 A label, not a
+conversion · 2 The menu of meanings · 3 The HDR signals · 4 The
+negotiation; 12/12/9/11 sentences). Raw enum spellings are NOT read
+aloud; panels.py carries NARR (TTS form) + DISPLAY (caption form —
+HDR / PQ / HLG / sRGB / scRGB / BT.709 / BT.2020 / D65 / HDR10 /
+ST 2084 / Display P3 / GPU / RGB via the _display replacement
+chain). Factual anchors are in source.md (extension #105, ratified
+rev. 5; base value VK_COLOR_SPACE_SRGB_NONLINEAR_KHR from
+VK_KHR_surface; the extension's value list; format independent of
+color space; alpha always read as linear).
+
+## Inputs
+- `script.md` — narration per beat; `panels.py` carries the same
+  text as NARR (TTS form) and DISPLAY (caption form).
+- `audio-umbrella/beat1..4.mp3` — Rueful Umbrella takes
+  (avocado_v2:vd2_somber_umbrella), recorded Dec 4, 2026 via
+  build-tools/umbrella_record.py. Raw durations 69.36 / 74.00 /
+  65.80 / 64.84 s (150–162 wpm raw, 138–149 wpm after the atempo
+  0.92 fit — no dragged or false-start takes); fitted 75.39 /
+  80.44 / 71.52 / 70.48 s.
+- `clips/beatN.mp4` — programmatic clips (make_clips.py, PIL +
+  numpy + stdlib only, 30 fps true unique frames, full segment
+  length): beat 1 — a finished swapchain image travels from an
+  APPLICATION block to a PRESENTATION ENGINE / DISPLAY block with
+  a declaration tag clipped to it, the display's interpretation
+  dials (primaries / white point / transfer) turning as it arrives;
+  the tag then enlarges into VkSurfaceFormatKHR's two halves
+  (format — how the bits are stored | color space — what the
+  values mean, unfolding into primaries / white point / transfer
+  function); a conversion gear is greyed and crossed through; a
+  closing inset mirrors the sRGB texture tag (input) against this
+  tag (output). Beat 2 — a menu board of declaration tags sliding
+  in group by group, each printed with its real enum spelling
+  (SRGB_NONLINEAR marked "base Vulkan — the default"; the Display
+  P3, extended sRGB, BT.709 pairs; BT.2020 linear; the Adobe RGB
+  pair; PASS_THROUGH printed blank), the extended sRGB group
+  stretching a value axis below 0 and above 1 (scRGB — floating
+  point, no curve). Beat 3 — one finished frame; the
+  HDR10_ST2084 tag, then the HDR10_HLG tag, clipped on in turn,
+  the decoded picture re-rendering to match and the tag fields
+  (BT.2020 primaries / D65 / ST 2084 — PQ, then HLG) lighting as
+  named; a PROMISE stamp; the upstream pipeline (render in linear
+  → tone map → encode PQ / HLG → scale to brightness) lighting
+  step by step with the declaration STAMPED LAST; the failure
+  case closes it (steps dark, tag "declared: PQ", washed-out
+  picture stamped "exactly as instructed"). Beat 4 — the
+  application queries the surface
+  (vkGetPhysicalDeviceSurfaceFormatsKHR) and the (format,
+  colorSpace) pair list returns, the VK_FORMAT_B8G8R8A8_UNORM rows
+  repeating with different color spaces; the display-path chain
+  (GPU, driver, compositor, cable, panel) below, the panel
+  swapping to an HDR TV making the HDR10 pair row appear; the
+  mastering-display metadata travelling as a separate envelope
+  labelled VK_EXT_hdr_metadata, never merging with the tag.
+  All clip text is white / light grey (no orange text); colour is
+  carried by diagram elements only.
+- `timings.json` — ASR-anchored caption timings (make_timings.py,
+  faster-whisper word onsets; cache /tmp/ep16-swapchain-asr-cache).
+  One patch vs the Ep9 stock file: _expand_number handles "2084"
+  (["twenty", "eighty", "four"] — ST 2084's spoken form), alongside
+  the inherited "2020" case.
+- `subtitles/` — 8 SRTs + EN Studio SRT from make_subtitles.py
+  (cue counts: en 83, fr 75, es 72, it 74, pt-br 70, pt-pt 71,
+  zh 63, pa 65), all sentence-aligned 1:1 with the English
+  (12/12/9/11 sentences per beat). Translated scripts
+  script.<lang>.md exist for fr/es/it/pt-br/pt-pt/zh/pa
+  (machine-draft header; Spanish neutral tú, pt-BR and pt-PT
+  genuinely different tracks). NO Hindi track (Ep9/Ep13 precedent;
+  Hindi is the owner's separate call). Translated DUBS were not
+  recorded (separate later step, series-wide).
+- Intro/outro cards at hue 262.6° via build-tools/make_intro_
+  cards.py / make_outro_cards.py. NOTE (Dec 4, 2026):
+  make_intro_cards.py's fit_wrap() gained a per-line width check —
+  Ep16's title is one 28-char word ("VK_EXT_swapchain_colorspace?")
+  that wrap() never splits, so the line-count-only check rendered
+  it at 60 px running off both card orientations; with the check
+  the title fits on two lines in both orientations (verified by
+  frame grabs). No other episode's card changes (their wrapped
+  lines already fit at their chosen sizes). Portrait title ink
+  spans ~x 58..662 (the tool's 620 px maxw centred) — the widest
+  title in the series, noted for the record.
+- TAIL_PAD = {1: 0.34, 2: 0.32, 3: 0.36} in panels.py,
+  build_umbrella.py and make_clips.py — sized from the takes'
+  measured fitted trailing tails (0.39 / 0.41 / 0.37 s, ASR
+  speech_end vs fitted take length) for ~0.73 s of join air;
+  segment tails are bridged by the room-tone bed at the takes' own
+  pause floor (pause-centre probe, as Ep9) — never bare digital
+  silence. The loudnorm PTS fix + graph-trim/mux-headroom encode
+  treatment are inherited from Ep9's build_umbrella.py unchanged.
+
+## Dec 4, 2026 — production + VM test-segment verification
+
+Produced to BUILD-READY state per the owner's steering (Dec 4,
+2026): NO VM finals — the deliverable finals come from the owner's
+Mac rebuild (below). The encode chain was proven on the VM by
+running build_umbrella.py only (segments + decode-assembled
+plains; join_umbrella.py was NOT run, and the test outputs were
+removed afterwards, leaving out/ empty):
+
+- Segments (fitted take + TAIL_PAD): 75.73 / 80.76 / 71.88 /
+  70.48 s; test plains 298.88 s landscape / 298.90 s portrait
+  (analytic timeline 298.85 s), each h264 + AAC stereo 48 kHz.
+- Per-segment loudness −16.03…−15.99 LUFS, TP −3.57…−1.65 dBTP;
+  test plains −15.97 LUFS landscape / −15.99 LUFS portrait
+  integrated (target −16 ± 0.5); landscape plain sample peak
+  −3.41 dBFS (astats).
+- Join verification (cross-correlation of each following beat's
+  head against the landscape plain, Dec 3–4 method): joins 1→2 /
+  2→3 / 3→4 correlate 0.9995 / 0.9997 / 0.9999 at sample-exact
+  alignment (zero lag) — decode assembly is faithful, no drift.
+- Subtitle embed proven on a /tmp copy of the test plain via
+  join_umbrella.embed_subs: exactly 8 mov_text streams (eng
+  default, spa, fra, ita, pan, por ×2, zho).
+- Frame-verified: intro cards at hue 262.6° (title fits, both
+  orientations), outro card, beat 1 travel/tag-fields/crossed
+  gear/mirror inset, beat 2 menu + scRGB axis + blank
+  pass-through tag, beat 3 ST2084/HLG tags + fields, pipeline +
+  STAMPED LAST, failure case, beat 4 query + pair list + HDR TV
+  row + metadata envelope; portrait test segments show the
+  persistent beat banner (ink inside the safe margins), the clip
+  in the centre band and burned captions in the MarginV 330 zone,
+  factually identical to landscape.
+- Chapters (from the fitted timeline): 0:10 A label, not a
+  conversion / 1:25 The menu of meanings / 2:46 The HDR signals /
+  3:58 The negotiation (chapters.md). Expected final length with
+  intro card + outro + hold ≈ 315.9 s.
+- NOT LAUNCHED — launch is the owner's call. The owner's Mac
+  rebuild owns the deliverable finals:
+  `python3 clean_all.py ep16-swapchain-colorspace` then the
+  PATH-prefixed `build_all.py ep16-swapchain-colorspace`.
+- Mac sync: script.md written to the Mac episode folder Dec 4,
+  2026 via device files.write — 5,629 bytes, matching the VM file
+  byte-for-byte (the device bridge flagged the write quarantined,
+  its normal holding state); the remaining inputs (*.py,
+  audio-umbrella, clips) flush via the dashboard cron.
+
+## Intro-card title clipping — fixed Dec 4, 2026 (evening)
+
+- Owner screenshot: the LANDSCAPE intro card in the Mac-built final
+  read "What is / VK_EXT_swapch…" — the 29-char token ran off the
+  right edge. Root cause was NOT the current tool: the Mac's
+  intro-card.mp4 was the pre-fix render (477,541 B, written 17:14
+  UTC), made by make_intro_cards.py before fit_wrap() gained its
+  per-line width check. The fixed tool regenerated the card on the
+  VM at 18:05 UTC (470,804 B), but cards are static inputs outside
+  the dashboard cron's sync categories and that day's explicit card
+  sync covered only Ep18–21 — so both Mac builds (first Ep16 build
+  and the full 27-episode rebuild) kept consuming the stale card.
+  The portrait card on the Mac was likewise the pre-fix render.
+- Fix: cards regenerated with the current tool (fit_wrap resolves
+  the title at 26 px landscape / 34 px portrait; the token line
+  measures 462 px in the 488 px column). wrap() also gained a
+  floor-size safety net: a word that cannot fit whole even at the
+  minimum size is broken at its underscores (hard-split as a last
+  resort), so wrap() never returns an over-wide line.
+- Verified from the rebuilt VM finals (plains rebuilt, join
+  re-run): landscape with-intro-outro 315.90 s, portrait 315.93 s,
+  8 subtitle tracks each; intro-card frames from both finals show
+  the complete title — landscape title ink x 746..1204 (75 px right
+  margin), portrait x 59..658. Outro cards carry no episode title
+  (series acrostic only) — nothing to clip; regenerated unchanged.
+- All four cards + make_intro_cards.py synced to the Mac
+  byte-verified; the owner's next build_all.py run for this slug
+  (no clean needed — card-only change) picks the fixed cards up.
+
+## Dec 6, 2026 — renumbered: Episode 16 → Episode 19 (the swapchain move)
+
+Owner decision (Dec 6, 2026): this episode moves AFTER the PQ, HLOG
+and Dolby Vision episodes — it becomes **Episode 19** (PQ is now 16,
+HLOG 17, Dolby Vision 18). Folder slug unchanged. Intro + outro cards
+regenerated at the new golden-angle hue 315.1° (was 262.6°). The VM
+re-join (run before the owner's stop-VM-builds steering arrived)
+verifies the new cards in the built finals: landscape with-intro-outro
+315.90 s, portrait 315.93 s, 8 subtitle tracks each, all join checks
+OK; intro/outro frames show the full title at the rose identity in
+both orientations. The deliverable finals remain the owner's Mac build
+(plain `build_all.py ep16-swapchain-colorspace`, no clean needed:
+cards feed only the join). Reference audit FLAGGED this episode's
+"last episode" framing (owner's call, NOT rewritten): beat 1 opens
+"Last episode took H D R apart — P Q, H L G, the twenty twenty gamut"
+and beats 2–3 cite "the full wide gamut from the last episode" and
+"the two encodings from the last episode" — under the new order the
+previous episode is Dolby Vision (18); the HDR episode those lines
+describe is Episode 15, four back.
+
+## Dec 6, 2026 — the three flagged cross-references FIXED (owner-approved)
+
+The owner approved the proposed fixes ("Fix the five lines as
+proposed", Dec 6, 2026), resolving the swapchain-move audit flags
+above. Minimal edits, everything else in each sentence preserved:
+beat 1 opens "The last episodes took H D R apart — P Q, H L G, Dolby
+Vision — and left one question hanging."; beat 2's BT.2020 sentence
+now reads "the full wide gamut from the H D R episodes"; beat 3 opens
+"Two values exist purely to signal H D R — the two encodings you have
+already met, wearing name tags." Applied in script.md, panels.py
+NARR (DISPLAY derives), and make_subtitles.py's lists in all 7
+languages. AUDIO: single-sentence splices per the Dec 1, 2026 Ep15
+precedent — each changed sentence re-recorded alone with Rueful
+Umbrella (avocado_v2:vd2_somber_umbrella), level-matched to the take
+by speech RMS (gains 1.016 / 1.046 / 0.861), cut at the old sentence's
+ASR word edges (faster-whisper word timestamps; pauses preserved
+whole, 5 ms crossfades at the joins). Old takes preserved as
+audio-umbrella/beat{1,2,3}-pre-swapchain-move.bak.mp3. Take deltas:
+beat 1 +0.10 s, beat 2 +1.51 s (the new reading of the long BT.2020
+sentence runs slower), beat 3 −0.01 s. ASR QC (faster-whisper small):
+full-take transcriptions match the new script — the three changed
+lines read exactly as approved, no repeats, no false starts, joins
+clean. timings.json regenerated; VM test segments rebuilt (segments
+75.85 / 82.44 / 71.98 / 70.51 s; the plain build_umbrella.py OOMs the
+shared cell at beat 2's xfade loop, so the VM run used a
+memory-trimmed loop variant producing content-identical segments —
+production build_umbrella.py untouched). Subtitles regenerated via
+make_subtitles.py (en 83 · fr 75 · es 72 · it 74 · pt-br 70 ·
+pt-pt 71 · zh 64 · pa 65; zh +1 cue from chunking of the new beat-1
+sentence). Segment-level ASR confirms all three lines in the built
+segments. Owner rebuild: clean_all + build_all
+ep16-swapchain-colorspace (clean mandatory — takes/captions changed).
+
+## Dec 6, 2026 — launch package prepared (staging to follow)
+
+Checklist instance created in publishing/publishing-checklist.md (mirrors
+the Ep15 instance): title "What is VK_EXT_swapchain_colorspace?",
+description with chapters and Previous → Ep18 (URL placeholder, filled
+in at staging), tags = core + vulkan, swapchain,
+vk_ext_swapchain_colorspace, hdr gaming, presentation, Facebook caption
+in the settled format (Ep18 Reel URL placeholder pending the Feb 24,
+2027 feed launch). chapters.md CORRECTED at this pass (2:46 → 2:48,
+3:58 → 4:00 — the file still carried the pre-line-fix segment timings):
+timestamps = 10 s intro card + cumulative analytic segment durations
+75.84 / 82.40 / 71.88 / 70.48 (fitted take ÷ 0.92 + TAIL_PAD),
+boundaries 1:25 / 2:48 / 4:00. All 8 Studio subtitle tracks prepared:
+EN (swapchain.en.studio.srt, 83 cues, from make_subtitles.py) plus
+fr 75 · es 72 · it 74 · pt-br 70 · pt-pt 71 · zh 64 · pa 65 generated
+from the plain SRTs by the +10 s intro-card shift (verified to
+reproduce the EN Studio file exactly). No Hindi track (owner's call,
+still open). Thumbnail + reel cover verified against the NEW Episode 19
+card (rose, hue 315.1°, full title fits): publishing/assets/
+ep19-youtube-thumbnail.png + ep19-reel-cover-introcard.png. Mac finals
+(317.60 / 317.70 s, clean build Dec 6, 2026, SUMMARY OK) are the
+staging upload copies. Feed launch Wed Feb 24, 2027.
+
+## Dec 6, 2026 — STAGED UNLISTED on YouTube
+
+Staged from the Dec 6, 2026 launch package as https://youtu.be/fKDOE57IJ1s (Unlisted). Full package verified at staging: title "What is VK_EXT_swapchain_colorspace?", description with chapters verbatim (0:00 Intro / 0:10 A label, not a conversion / 1:25 The menu of meanings / 2:48 The HDR signals / 4:00 The negotiation, Previous → Ep18 https://youtu.be/nYvyz2gLxtU), 15 tags (core set + vulkan, swapchain, vk_ext_swapchain_colorspace, hdr gaming, presentation), custom thumbnail `publishing/assets/ep19-youtube-thumbnail.png`, category Science & Technology, audience Not made for kids, AI disclosure Yes, end screen → series playlist PLWO5bX6m1JgA. All 8 subtitle tracks published and verified in the watch-page CC menu with PLAIN "French" and PLAIN "Spanish" labels (Portuguese SPLIT into pt-BR + pt-PT; no Hindi track — owner's call, still open). NOT added to the playlist — it joins at the publish flip, with the Ep18 description/end-screen chain edits. Feed launch Wed Feb 24, 2027.
+
+## Dec 6, 2026 — RENUMBERED to Episode 20 (HDR10/HDR10+ insertion)
+
+Owner decision Dec 6, 2026: a NEW Episode 18, "What is HDR10 and
+HDR10+?" (folder ep18-hdr10-hdr10plus), was inserted before Dolby
+Vision. Swapchain: Ep19 → Ep20. Series is now 30 episodes.
+Folder slug unchanged.
+
+Cards: intro/outro regenerated at the new hue 92.7° (was 315.1°)
+and verified from rendered frames ("What is
+VK_EXT_swapchain_colorspace?", green, full title fits).
+Publishing assets re-mapped by number: this episode's assets now
+live at publishing/assets/ep20-youtube-thumbnail.png +
+ep20-reel-cover-introcard.png (regenerated from the new cards);
+the ep19-* assets now belong to Dolby Vision. Finals NOT rebuilt
+on the VM — the owner's Mac re-join (plain build_all; the new
+cards feed only the join) produces the corrected finals.
+
+STAGING SUPERSEDED-PENDING: the Dec 6, 2026 Unlisted staging
+https://youtu.be/fKDOE57IJ1s carries the old "Episode 19"
+description and the old-hue (315.1°) card/thumbnail. It is NOT
+deleted and must NOT be published as-is; it gets re-staged from
+the rebuilt finals with the corrected Ep20 package in
+publishing-checklist.md (its Previous line's Dolby Vision URL is
+re-verified at the re-stage, since Dolby Vision is itself being
+re-staged). Feed launch moved to Wed Mar 3, 2027.
+
+Reference audit: beats 1–3 checked against the new order and
+still correct ("the last episodes took H D R apart — P Q, H L G,
+Dolby Vision"; "the full wide gamut from the H D R episodes";
+"the two encodings you have already met"). Note only: the beat-1
+recap list does not name HDR10/HDR10+ (now Ep18) — no false
+claim; the owner's call whether that matters.
+
+## Dec 6, 2026 — Folder renamed
+
+Folder renamed ep16-swapchain-colorspace → ep20-swapchain-colorspace so the folder slug matches the episode number (Ep20), per the owner's Dec 6, 2026 decision. In-folder slug references (build/subtitle/timing scripts, subtitle filenames, out/ cut names) updated to match; earlier entries in this manifest keep the old slug as written.

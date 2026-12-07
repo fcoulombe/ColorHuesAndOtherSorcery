@@ -30,20 +30,20 @@ TITLES = {
     "ep13-ycbcr-texture": "What is a YCbCr texture?",
     "ep14-dci-p3": "DCI-P3",
     "ep15-hdr": "HDR",
-    "ep16-swapchain-colorspace": "VK_EXT_swapchain_colorspace",
-    "ep17-pq": "What is PQ?",
-    "ep18-hlog": "What is HLOG?",
+    "ep20-swapchain-colorspace": "VK_EXT_swapchain_colorspace",
+    "ep16-pq": "What is PQ?",
+    "ep17-hlog": "What is HLOG?",
     "ep19-dolby-vision": "What is Dolby Vision?",
-    "ep20-rgbm": "What is RGBM?",
-    "ep21-bc6h": "What is BC6H?",
-    "ep22-light-perception": "What is Light and Perception?",
-    "ep23-optics-lenses": "What is Optic and Lenses?",
-    "ep24-display-fundamentals": "Display Fundamentals",
-    "ep25-projectors": "Projectors",
-    "ep26-screens": "Screens",
-    "ep27-paint": "Paint",
-    "ep28-h273-cicp": "H.273 / CICP",
-    "ep29-rainbow": "What is a rainbow?",
+    "ep21-rgbm": "What is RGBM?",
+    "ep22-bc6h": "What is BC6H?",
+    "ep23-light-perception": "What is Light and Perception?",
+    "ep24-optics-lenses": "What is Optic and Lenses?",
+    "ep25-display-fundamentals": "Display Fundamentals",
+    "ep26-projectors": "Projectors",
+    "ep27-screens": "Screens",
+    "ep28-paint": "Paint",
+    "ep29-h273-cicp": "H.273 / CICP",
+    "ep30-rainbow": "What is a rainbow?",
 }
 
 # Canonical series order + public episode numbers (owner reorder,
@@ -78,16 +78,23 @@ TITLES = {
 # "What is HDR10 and HDR10+?" (ep18-hdr10-hdr10plus), inserted BEFORE
 # Dolby Vision; Dolby Vision -> 19, swapchain -> 20, everything
 # after +1, rainbow -> 30. The series is now 30 episodes.
+# FOLDER RENAME (owner, Dec 6, 2026): the 11 produced folders whose
+# slugs still carried pre-renumber numbers were renamed to match
+# their episode numbers (ep17-pq -> ep16-pq, ep18-hlog -> ep17-hlog,
+# ep16-swapchain-colorspace -> ep20-swapchain-colorspace, and so on
+# through ep27-paint -> ep28-paint); the reserved finales became
+# ep29-h273-cicp / ep30-rainbow. Slug prefixes and public numbers
+# now agree, superseding the Nov 28 note above.
 ORDER = [
     "ep1-intro", "ep2-whats-a-color-model", "ep3-hsv",
     "ep4-lms-pantone-xyz", "ep5-color-space", "ep6-dynamic-range",
     "ep7-sdr", "ep8-srgb-texture", "ep9-lut", "ep10-bt-standards",
     "ep11-ycbcr", "ep12-ycbcr-matrix", "ep13-ycbcr-texture",
-    "ep14-dci-p3", "ep15-hdr", "ep17-pq",
-    "ep18-hlog", "ep18-hdr10-hdr10plus", "ep19-dolby-vision", "ep16-swapchain-colorspace", "ep20-rgbm",
-    "ep21-bc6h", "ep22-light-perception", "ep23-optics-lenses",
-    "ep24-display-fundamentals", "ep25-projectors", "ep26-screens",
-    "ep27-paint", "ep28-h273-cicp", "ep29-rainbow",
+    "ep14-dci-p3", "ep15-hdr", "ep16-pq",
+    "ep17-hlog", "ep18-hdr10-hdr10plus", "ep19-dolby-vision", "ep20-swapchain-colorspace", "ep21-rgbm",
+    "ep22-bc6h", "ep23-light-perception", "ep24-optics-lenses",
+    "ep25-display-fundamentals", "ep26-projectors", "ep27-screens",
+    "ep28-paint", "ep29-h273-cicp", "ep30-rainbow",
 ]
 EPNUM = {slug: i + 1 for i, slug in enumerate(ORDER)}
 

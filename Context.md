@@ -420,21 +420,21 @@ Folders under `episodes/`, map in `series-episode-map.md`:
 | 13 | ep13-ycbcr-texture | What is Y′CbCr Texture? (PRODUCED Dec 3, 2026) |
 | 14 | ep14-dci-p3 | What is DCI-P3? |
 | 15 | ep15-hdr | What is HDR? |
-| 16 | ep17-pq | What is PQ? (PRODUCED Dec 4, 2026; was Ep17 — moved up Dec 6, 2026 in the swapchain move) |
-| 17 | ep18-hlog | What is HLOG? (PRODUCED Dec 4, 2026; was Ep18 — moved up Dec 6, 2026) |
+| 16 | ep16-pq | What is PQ? (PRODUCED Dec 4, 2026; was Ep17 — moved up Dec 6, 2026 in the swapchain move) |
+| 17 | ep17-hlog | What is HLOG? (PRODUCED Dec 4, 2026; was Ep18 — moved up Dec 6, 2026) |
 | 18 | ep18-hdr10-hdr10plus | What is HDR10 and HDR10+? (NEW — inserted Dec 6, 2026, owner decision, before Dolby Vision; production is a separate task; folder holds the card-identity placeholder build_umbrella.py + cards for now) |
 | 19 | ep19-dolby-vision | What is Dolby Vision? (PRODUCED Dec 4, 2026; was Ep19, then Ep18 in the Dec 6 swapchain move — renumbered to Ep19 Dec 6, 2026 in the HDR10/HDR10+ insertion) |
-| 20 | ep16-swapchain-colorspace | What is VK_EXT_swapchain_colorspace? (PRODUCED Dec 4, 2026; was Ep16, then Ep19 — renumbered to Ep20 Dec 6, 2026 in the HDR10/HDR10+ insertion) |
-| 21 | ep20-rgbm | What is RGBM? (PRODUCED Dec 4, 2026; was Ep20 — renumbered Dec 6, 2026) |
-| 22 | ep21-bc6h | What is BC6H? (PRODUCED Dec 4, 2026; was Ep21 — renumbered Dec 6, 2026) |
-| 23 | ep22-light-perception | What is Light and Perception? (was Ep22 — renumbered Dec 6, 2026) |
-| 24 | ep23-optics-lenses | What is Optic and Lenses? (was Ep23 — renumbered Dec 6, 2026) |
-| 25 | ep24-display-fundamentals | Display Fundamentals (was Ep24 — renumbered Dec 6, 2026) |
-| 26 | ep25-projectors | Projectors Technology (was Ep25 — renumbered Dec 6, 2026) |
-| 27 | ep26-screens | Screens Technology (was Ep26 — renumbered Dec 6, 2026) |
-| 28 | ep27-paint | How does paint work? (was Ep27 — renumbered Dec 6, 2026) |
-| 29 | ep28-h273-cicp | H.273 / CICP (PLANNED Dec 3, 2026 — Ep10's former beat 6, not yet produced, no folder yet; was Ep28 — renumbered Dec 6, 2026) |
-| 30 | ep29-rainbow | What is a rainbow? (ADDED Dec 4, 2026 — series finale; script draft in doc-review, not yet produced, no folder yet; was Ep29 — renumbered Dec 6, 2026) |
+| 20 | ep20-swapchain-colorspace | What is VK_EXT_swapchain_colorspace? (PRODUCED Dec 4, 2026; was Ep16, then Ep19 — renumbered to Ep20 Dec 6, 2026 in the HDR10/HDR10+ insertion) |
+| 21 | ep21-rgbm | What is RGBM? (PRODUCED Dec 4, 2026; was Ep20 — renumbered Dec 6, 2026) |
+| 22 | ep22-bc6h | What is BC6H? (PRODUCED Dec 4, 2026; was Ep21 — renumbered Dec 6, 2026) |
+| 23 | ep23-light-perception | What is Light and Perception? (was Ep22 — renumbered Dec 6, 2026) |
+| 24 | ep24-optics-lenses | What is Optic and Lenses? (was Ep23 — renumbered Dec 6, 2026) |
+| 25 | ep25-display-fundamentals | Display Fundamentals (was Ep24 — renumbered Dec 6, 2026) |
+| 26 | ep26-projectors | Projectors Technology (was Ep25 — renumbered Dec 6, 2026) |
+| 27 | ep27-screens | Screens Technology (was Ep26 — renumbered Dec 6, 2026) |
+| 28 | ep28-paint | How does paint work? (was Ep27 — renumbered Dec 6, 2026) |
+| 29 | ep29-h273-cicp | H.273 / CICP (PLANNED Dec 3, 2026 — Ep10's former beat 6, not yet produced, no folder yet; was Ep28 — renumbered Dec 6, 2026) |
+| 30 | ep30-rainbow | What is a rainbow? (ADDED Dec 4, 2026 — series finale; script draft in doc-review, not yet produced, no folder yet; was Ep29 — renumbered Dec 6, 2026) |
 
 Swapchain move (owner, Dec 6, 2026): VK_EXT_swapchain_colorspace
 moved from Episode 16 to Episode 19, after PQ (now 16), HLOG (now
@@ -483,8 +483,11 @@ insertion flagged ONE spoken line that breaks: Dolby Vision
 beat 3 — "H D R ten plus — met briefly back in the H D R
 episode — does a similar job on the same P Q base" — HDR10+ now
 gets the full episode immediately before Dolby Vision, so "met
-briefly" is wrong; FLAGGED to the owner, NOT rewritten (the same
-line stands in script.md and all 7 subtitle languages). Checked
+briefly" was wrong. RESOLVED Dec 6, 2026: the owner approved the
+proposed fix and it was applied the same day — beat 3 now reads
+"H D R ten plus — last episode's subject — does a similar job on
+the same P Q base" (single-sentence splice in the take, all 7
+subtitle languages updated; see ep19-dolby-vision/manifest.md). Checked
 and still correct: Dolby Vision beat 1 ("the H D R episode",
 "the P Q episode"), PQ's closing ("The swapchain colour space,
 when we get to it" — swapchain is still ahead of PQ), HLOG's

@@ -131,19 +131,19 @@ this either.
    DCI-P3 (2005, Digital Cinema Initiatives, DCDM) · Display P3 (Apple variant)
 15. **What is HDR? (Hight Dynamic Range)** [sic] (HDR tab) — TEXT — **was 16**
     Wide Color Gamut · ACES · Transfer: PQ/HLG · HDR (Rec.2100) · HDR10 · HDR10+ · Dolby Vision · Hybrid Log (HLG format) · Metadata (static/dynamic, dual-layer)
-16. **What is PQ?** — PRODUCED Dec 4, 2026 (folder ep17-pq) — **was 17** (moved up Dec 6, 2026 in the swapchain move)
+16. **What is PQ?** — PRODUCED Dec 4, 2026 (folder ep16-pq; renamed from ep17-pq Dec 6, 2026 to match the episode number) — **was 17** (moved up Dec 6, 2026 in the swapchain move)
     ST 2084 taken apart: the absolute, display-referred curve · the Barten-model shape · mastering peaks · the encode is hand-coded (no hardware conversion)
-17. **What is HLOG?** — PRODUCED Dec 4, 2026 (folder ep18-hlog) — **was 18** (moved up Dec 6, 2026)
+17. **What is HLOG?** — PRODUCED Dec 4, 2026 (folder ep17-hlog; renamed from ep18-hlog Dec 6, 2026 to match the episode number) — **was 18** (moved up Dec 6, 2026)
     Hybrid Log-Gamma: gamma in the shadows, log in the highlights · scene-referred and relative · no metadata · broadcast's one-signal answer
 18. **What is HDR10 and HDR10+?** — NEW (inserted Dec 6, 2026, owner decision; folder ep18-hdr10-hdr10plus) — production is a separate task; folder holds the card-identity placeholder + generated cards for now
     Owner's shape (Dec 6, 2026): a quick history of HDR10 and HDR10+ · the metadata (static: ST 2086 / MaxCLL / MaxFALL) and how it integrates into the tone-mapping calculation · dynamic metadata (HDR10+, scene by scene)
 19. **What is Dolby Vision?** — PRODUCED Dec 4, 2026 (folder ep19-dolby-vision) — **was 19, then 18** (swapchain move Dec 6, 2026; renumbered back to 19 by the HDR10/HDR10+ insertion, Dec 6, 2026)
     PQ base + dynamic per-scene metadata and colourist trims · HDR10+ as the open rival · the licensed, certified ecosystem
-20. **What is VK_EXT_swapchain_colorspace?** — PRODUCED Dec 4, 2026 (folder ep16-swapchain-colorspace) — **was 16, then 19** (moved after Dolby Vision Dec 6, 2026; renumbered to 20 by the HDR10/HDR10+ insertion)
+20. **What is VK_EXT_swapchain_colorspace?** — PRODUCED Dec 4, 2026 (folder ep20-swapchain-colorspace; renamed from ep16-swapchain-colorspace Dec 6, 2026 to match the episode number) — **was 16, then 19** (moved after Dolby Vision Dec 6, 2026; renumbered to 20 by the HDR10/HDR10+ insertion)
     The swapchain colour space as signalling, not conversion: VkColorSpaceKHR paired with the surface format · the menu of meanings · the HDR signals (PQ, HLG) · negotiating with the surface
-21. **What is RGBM?** — PRODUCED Dec 4, 2026 (folder ep20-rgbm) — **was 20** (renumbered Dec 6, 2026)
+21. **What is RGBM?** — PRODUCED Dec 4, 2026 (folder ep21-rgbm; renamed from ep20-rgbm Dec 6, 2026 to match the episode number) — **was 20** (renumbered Dec 6, 2026)
     HDR in an eight-bit texture: divide by a shared multiplier, park it in alpha · filtering the encoded values · lightmaps, probes, mobile HDR
-22. **What is BC6H?** — PRODUCED Dec 4, 2026 (folder ep21-bc6h) — **was 21** (renumbered Dec 6, 2026)
+22. **What is BC6H?** — PRODUCED Dec 4, 2026 (folder ep22-bc6h; renamed from ep21-bc6h Dec 6, 2026 to match the episode number) — **was 21** (renumbered Dec 6, 2026)
     The block-compression format built for HDR: linear half-float-range values in 4×4 blocks · environment maps and HDR lightmaps · no alpha (that is BC7)
 23. **What is Light and Perception?** (Color Fundamental) — TEXT — **was 7, then 22** (renumbered Dec 6, 2026)
     The Human Visual System · Light · Color Temperature · Contrast
@@ -156,7 +156,7 @@ this either.
 27. **Screens Technology** (Displays tab) — TEXT — **was 12, then 26** (renumbered Dec 6, 2026)
     LCD/LED-LCD · Mini-LED · QLED · OLED · MicroLED · Plasma (historic) · IPS/VA (bare headings, no text)
 28. **How does paint work?** (Paint tab) — TEXT, source-quality problem — **was 27** (renumbered Dec 6, 2026)
-29. **H.273 / CICP** (Color Fundamental) — PLANNED (added Dec 3, 2026): the former Episode 9 beat 6, moved out of Ep9 to shorten it; working slug ep28-h273-cicp; source material held in episodes/ep10-bt-standards/held-beat6-h273.md; title to follow the "What is ...?" convention; not yet produced, no folder yet — **was 28** (renumbered Dec 6, 2026)
+29. **H.273 / CICP** (Color Fundamental) — PLANNED (added Dec 3, 2026): the former Episode 9 beat 6, moved out of Ep9 to shorten it; working slug ep29-h273-cicp; source material held in episodes/ep10-bt-standards/held-beat6-h273.md; title to follow the "What is ...?" convention; not yet produced, no folder yet — **was 28** (renumbered Dec 6, 2026)
     No paint-specific research in the tab; the paint-relevant material is the subtractive cluster: Subtractive Color (dyes/pigments/painting, Kubelka–Munk) · CMYK · Cyan · Magenta · Yellow · Black. The rest of the tab duplicates the general survey from Episodes 1–29.
 30. **What is a rainbow?** — SCRIPT DRAFT Dec 4, 2026 (doc-review/) — not yet produced; series finale (owner decision Dec 4, 2026) — **was 29** (renumbered Dec 6, 2026)
     How rainbows work, explained by animating light: refraction and dispersion in raindrops · the 42° primary bow · the 51° secondary bow with reversed colours
