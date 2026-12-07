@@ -1,0 +1,307 @@
+1
+00:00:10,000 --> 00:00:17,123
+The HDR episode left two names sharing a single beat: HDR10 and
+
+2
+00:00:17,123 --> 00:00:17,717
+HDR10+.
+
+3
+00:00:17,717 --> 00:00:20,891
+This episode gives them their own.
+
+4
+00:00:20,891 --> 00:00:23,370
+Start with HDR10.
+
+5
+00:00:23,370 --> 00:00:28,969
+In twenty fifteen, the Consumer Technology Association announced it — not a
+
+6
+00:00:28,969 --> 00:00:34,569
+new technology, but a profile: a fixed recipe assembled from parts this
+
+7
+00:00:34,569 --> 00:00:36,435
+series has already met.
+
+8
+00:00:36,435 --> 00:00:41,957
+The PQ curve, ST 2084, from the PQ episode.
+
+9
+00:00:41,957 --> 00:00:44,152
+Rec. 2020 colour.
+
+10
+00:00:44,152 --> 00:00:45,283
+Ten bits.
+
+11
+00:00:45,283 --> 00:00:50,528
+And one new ingredient: metadata — a small block of numbers that
+
+12
+00:00:50,528 --> 00:00:53,587
+travels with the picture and describes it.
+
+13
+00:00:53,587 --> 00:00:57,630
+The recipe was open, and free for anyone to build to.
+
+14
+00:00:57,630 --> 00:01:03,285
+It became the floor of the whole industry: the baseline format on
+
+15
+00:01:03,285 --> 00:01:08,941
+every Ultra HD Blu-ray, and the one HDR format every HDR display
+
+16
+00:01:08,941 --> 00:01:10,826
+is expected to play.
+
+17
+00:01:10,826 --> 00:01:14,217
+Whatever else a screen supports, it supports this.
+
+18
+00:01:14,943 --> 00:01:19,139
+The new ingredient is the metadata, so take it apart.
+
+19
+00:01:19,139 --> 00:01:20,856
+It comes in two parts.
+
+20
+00:01:20,856 --> 00:01:26,493
+The first, standardised as ST 2086, describes the mastering display — the
+
+21
+00:01:26,493 --> 00:01:32,131
+screen the film was finished on: its red, green and blue primaries,
+
+22
+00:01:32,131 --> 00:01:37,769
+its white point, and the brightest and darkest light it could show.
+
+23
+00:01:37,769 --> 00:01:44,460
+The second part describes the film itself: MaxCLL, the single brightest pixel
+
+24
+00:01:44,460 --> 00:01:50,595
+anywhere in it, and MaxFALL, the brightest frame average in it.
+
+25
+00:01:50,595 --> 00:01:54,834
+Now the key point: none of this touches the pixels.
+
+26
+00:01:54,834 --> 00:02:00,159
+A PQ picture is absolute — every value is a real brightness,
+
+27
+00:02:00,159 --> 00:02:02,378
+up to ten thousand nits.
+
+28
+00:02:02,378 --> 00:02:07,399
+Your television almost certainly cannot reach the brightness the master used, so
+
+29
+00:02:07,399 --> 00:02:12,421
+before it can show anything, it has to re-plan the picture for
+
+30
+00:02:12,421 --> 00:02:14,095
+its own, smaller range.
+
+31
+00:02:14,095 --> 00:02:19,508
+That re-planning is tone mapping, and the metadata is its input.
+
+32
+00:02:19,508 --> 00:02:24,512
+Knowing where the mastering display topped out, and where the film itself
+
+33
+00:02:24,512 --> 00:02:29,517
+actually tops out, the television draws its curve between those numbers and
+
+34
+00:02:29,517 --> 00:02:34,522
+its own peak: faithful where it can be, rolling off smoothly where
+
+35
+00:02:34,522 --> 00:02:35,356
+it cannot.
+
+36
+00:02:35,356 --> 00:02:40,160
+Without the metadata, it would be guessing — clipping everything above its
+
+37
+00:02:40,160 --> 00:02:44,965
+own peak, or squashing the whole picture down and making everything dim.
+
+38
+00:02:44,965 --> 00:02:47,334
+The metadata changes no pixel.
+
+39
+00:02:47,334 --> 00:02:51,573
+It steers the calculation every pixel passes through.
+
+40
+00:02:52,299 --> 00:02:56,864
+But one description has to serve the whole film, and films are
+
+41
+00:02:56,864 --> 00:02:57,625
+not uniform.
+
+42
+00:02:57,625 --> 00:03:02,623
+Picture a film mastered at four thousand nits for the sake of
+
+43
+00:03:02,623 --> 00:03:05,538
+one explosion, and otherwise lit by candlelight.
+
+44
+00:03:05,538 --> 00:03:08,864
+The static curve is planned around the explosion.
+
+45
+00:03:08,864 --> 00:03:13,382
+Scene after scene of candlelight is then squeezed into the bottom of
+
+46
+00:03:13,382 --> 00:03:17,901
+a range it never uses — dimmer and flatter than it was
+
+47
+00:03:17,901 --> 00:03:18,277
+mastered.
+
+48
+00:03:18,277 --> 00:03:19,842
+The description is true.
+
+49
+00:03:19,842 --> 00:03:22,669
+It is just true about the wrong scene.
+
+50
+00:03:22,669 --> 00:03:30,486
+In twenty seventeen, Samsung, Panasonic and 20th Century Fox formed an alliance
+
+51
+00:03:30,486 --> 00:03:38,304
+around the fix: HDR10+, its dynamic metadata standardised as ST 2094-40 —
+
+52
+00:03:38,304 --> 00:03:42,212
+open and royalty-free, like HDR10 itself.
+
+53
+00:03:42,212 --> 00:03:47,022
+The fix is to stop describing the film once, and start describing
+
+54
+00:03:47,022 --> 00:03:48,625
+it scene by scene.
+
+55
+00:03:48,625 --> 00:03:53,789
+At mastering, every scene is measured and given metadata of its own:
+
+56
+00:03:53,789 --> 00:03:58,953
+its brightest pixel, its average brightness, how its light is spread between
+
+57
+00:03:58,953 --> 00:04:03,256
+dark and bright, and parameters for the tone curve itself.
+
+58
+00:04:03,256 --> 00:04:08,082
+The metadata now updates at every cut, and the display re-draws its
+
+59
+00:04:08,082 --> 00:04:11,299
+curve for the scene it is actually showing.
+
+60
+00:04:11,299 --> 00:04:14,864
+The candlelit scene is planned as a candlelit scene.
+
+61
+00:04:14,864 --> 00:04:17,277
+The explosion is planned as an explosion.
+
+62
+00:04:18,008 --> 00:04:25,190
+And here is the part that let it spread: HDR10+ is HDR10,
+
+63
+00:04:25,190 --> 00:04:26,986
+plus a layer.
+
+64
+00:04:26,986 --> 00:04:33,899
+Underneath the dynamic metadata sits the same PQ picture, carrying the same
+
+65
+00:04:33,899 --> 00:04:36,204
+static metadata as always.
+
+66
+00:04:36,204 --> 00:04:41,963
+A display that only speaks HDR10 never sees the extra layer at
+
+67
+00:04:41,963 --> 00:04:42,443
+all.
+
+68
+00:04:42,443 --> 00:04:47,731
+It reads the static numbers and tone-maps the way it always did
+
+69
+00:04:47,731 --> 00:04:52,138
+— the same stream plays, correctly, on the older screen.
+
+70
+00:04:52,138 --> 00:04:58,865
+A display that speaks HDR10+ reads the layer too, and re-plans at
+
+71
+00:04:58,865 --> 00:04:59,986
+every scene.
+
+72
+00:04:59,986 --> 00:05:02,225
+Nothing about the picture changed.
+
+73
+00:05:02,225 --> 00:05:06,997
+What changed is how much of the plan travels with it: one
+
+74
+00:05:06,997 --> 00:05:11,769
+description for the whole film, or a fresh one at every cut.
+
+75
+00:05:11,769 --> 00:05:16,803
+One dynamic-metadata system remains — the one that came before all of
+
+76
+00:05:16,803 --> 00:05:20,160
+this, and the one that is not open.
+
+77
+00:05:20,160 --> 00:05:22,030
+That is the next episode.

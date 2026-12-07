@@ -1195,7 +1195,64 @@ Episode 16 — What is PQ? — previous episode: <Ep16 Reel URL, filled in at th
 
 ## Episode 18: What is HDR10 and HDR10+?
 
-**Episode:** 18 · **Slug:** ep18-hdr10-hdr10plus · **Status:** **PLACEHOLDER — inserted Dec 6, 2026 (owner decision), NOT YET PRODUCED.** The owner judged the series was missing a dedicated HDR10/HDR10+ episode and placed it here, before Dolby Vision. Owner's shape (Dec 6, 2026): (1) a quick history of HDR10 and HDR10+; (2) the metadata — static first (ST 2086 mastering-display colour volume, MaxCLL, MaxFALL) — and how it integrates into the tone-mapping calculation; (3) dynamic metadata (HDR10+: scene-by-scene, ST 2094-40). Script + production are a SEPARATE task; the episode folder currently holds only the card-identity placeholder `build_umbrella.py` and the generated intro/outro cards (hue 177.6°, verified from rendered frames — the full title "What is HDR10 and HDR10+?" fits both orientations). Publishing assets generated Dec 6, 2026 in the insertion pass: `publishing/assets/ep18-youtube-thumbnail.png` + `publishing/assets/ep18-reel-cover-introcard.png` (settled frames of the new cards). The full checklist instance (description, chapters, tags, captions, Facebook caption) gets written at the episode's launch-package pass, once it is produced. The feed launch is Wed Feb 17, 2027. Overlap to mind at production: Ep15 beat 5 surveys static vs dynamic metadata and Ep19 (Dolby Vision) beat 3 gives HDR10+ its ownership paragraph — this episode owns the depth.
+**Episode:** 18 · **Slug:** ep18-hdr10-hdr10plus · **Status:** **PRODUCED / BUILD-READY Dec 6, 2026** (owner approved the script Dec 6, 2026; he approves the episode by watching the built video). **YouTube staging waits on the owner's Mac clean build** — the deliverable finals come from the Mac; the VM verified production from test segments + frames only. (This instance, both assets, all 8 Studio subtitle tracks.) The feed launch is Wed Feb 17, 2027. Production: HDR10 as the open baseline (announced 2015 by the Consumer Technology Association — PQ/ST 2084, Rec. 2020, ten bits, plus a block of metadata; open, free, and the mandatory Ultra HD Blu-ray baseline), the metadata steering the tone curve (ST 2086 mastering-display colour volume + MaxCLL/MaxFALL describe the endpoints; the pixels never change — PQ values are absolute — and the display draws its tone curve from those endpoints against its own peak; without the metadata the same display guesses, clipping or squashing), HDR10+ making the metadata dynamic (the 2017 Samsung/Panasonic/20th Century Fox alliance; ST 2094-40; a fresh set of numbers for every scene, the curve re-drawn at every cut), and backward compatibility (an HDR10+ stream is an HDR10 stream with an extra layer an HDR10-only display simply ignores — the next system is pointed at but never named). Expected finals ≈329.4 s (5:29), 4 beats, 8 subtitle streams each (EN + fr/es/it/pa/pt-br/pt-pt/zh — Portuguese is SPLIT into pt-BR + pt-PT for this episode, and there is NO Hindi track — whether Ep18 gets one is the owner's call, still open). NO studio dubs recorded. Card hue 177.6°. Finals will live in `episodes/ep18-hdr10-hdr10plus/out/` (landscape + portrait with-intro-outro cuts) — the owner's Mac finals; the staging upload copy is the Mac landscape final. Name chips (standing rule) verified at production: CTA-861.3 (shown only, never spoken), ST 2084, ST 2086, MaxCLL, MaxFALL, ST 2094-40, all timed to ASR word onsets; every other spoken designation is covered by a permanent on-screen label.
+
+### Release details
+- **Title:** What is HDR10 and HDR10+?
+- **Description:**
+```
+Episode 18 of Color, Hues, And Other Sorcery, a series explaining the complicated science of color.
+
+0:00 Intro
+0:10 The open baseline
+1:14 Metadata steers the curve
+2:52 Scene by scene
+4:18 An extra layer
+
+▶ Previous episode: What is HLOG? — https://youtu.be/8qldg_AiIGg
+
+© 2026 François Coulombe — all rights reserved.
+
+#ColorScience #ComputerGraphics #ColorTheory
+```
+  (Chapter list also lives in `episodes/ep18-hdr10-hdr10plus/chapters.md`; timestamps = 10 s intro card + cumulative segment durations 64.94 / 97.36 / 85.71 / 64.43, the build's own analytic derivation (fitted take ÷ 0.92 + TAIL_PAD; test segments measured 64.97 / 97.37 / 85.73 / 64.47 on the VM), boundaries at 1:14 / 2:52 / 4:18. Chapter titles are the build's HEADERS list, the Ep4/Ep5/Ep6 convention.)
+- **Facebook caption (use verbatim, with the YouTube URL filled in):**
+```
+What is HDR10 and HDR10+? — Episode 18 of Color, Hues, And Other Sorcery is live.
+HDR10 is the open baseline of HDR: one PQ curve, Rec. 2020 colour, ten bits — and a block of metadata riding along with the picture. The metadata never touches a pixel. The static numbers — the mastering display of ST 2086, the brightest pixel MaxCLL, the brightest frame average MaxFALL — tell the television where the film ends and where it ends, and the display draws its tone curve from exactly those endpoints. HDR10+ then makes the same numbers dynamic: standardized as ST 2094-40, a fresh set for every scene, the curve re-drawn at every cut — while underneath, the stream stays plain HDR10 that any HDR10 display can play.
+Watch it on YouTube: <YouTube URL>
+By François Coulombe.
+Episode 17 — What is HLOG? — previous episode: <Ep17 Reel URL, filled in at the Feb 17 feed launch>
+#ColorScience #ComputerGraphics #ColorTheory
+```
+- **Captions / subtitles status:** all 8 Studio files PREPARED Dec 6, 2026 (upload and publish at staging): EN (Studio file `episodes/ep18-hdr10-hdr10plus/subtitles/hdr10.en.studio.srt`, generated by make_subtitles.py from the plain `ep18-hdr10-hdr10plus.en.srt` + 10 s intro-card shift, 77 cues; first cue 10.000 s) · FR (`hdr10.fr.studio.srt`, 86 cues) · ES (`hdr10.es.studio.srt`, 79 cues) · IT (`hdr10.it.studio.srt`, 80 cues) · PT-BR (`hdr10.pt-br.studio.srt`, 80 cues) · PT-PT (`hdr10.pt-pt.studio.srt`, 83 cues) · ZH (`hdr10.zh.studio.srt`, 109 cues) · PA (`hdr10.pa.studio.srt`, 84 cues) — all eight Studio files were generated by make_subtitles.py at production with the same +10 s shift. HI ☐ — no Hindi track exists for Ep18 (owner's call, still open).
+- **Hashtags / tags:** per the YouTube metadata standard (Dec 4, 2026): core tag set + Ep18-specific tags `hdr10, hdr10+, dynamic metadata, st 2094-40, hdr`; hashtags `#ColorScience #ComputerGraphics #ColorTheory` as the description's last line; category Science & Technology; title/description language English; end screen per the standard (this episode's end screen → series playlist; it is the latest until Ep19 publishes).
+- **AI disclosure:** Yes — synthetic narration voice (set on every upload that offers the setting)
+- **Thumbnail / title-card check:** ☑ verified on the asset itself (Dec 6, 2026) — title-first card reads "What is HDR10 and HDR10+?" in Ep18's hue (177.6°), label-free centre tile; cover asset: `publishing/assets/ep18-reel-cover-introcard.png` (settled frame of the portrait card, generated Dec 6, 2026 in the insertion pass)
+- **Custom YouTube thumbnail:** `publishing/assets/ep18-youtube-thumbnail.png` (settled frame of the landscape card, generated Dec 6, 2026 in the insertion pass) — apply at upload.
+
+### CORE
+
+**Launch order for this launch (cadence split, Dec 4, 2026):** YouTube publishes when ready — stage as Unlisted (from the Mac landscape final, once the owner's Mac build lands), flip to Public on the owner's go, with the playlist append and the Ep17 chain edits at the flip. The feed launch follows on Wed Feb 17, 2027: Facebook first (Page post + profile share), then Shorts / TikTok / Reels when online, **LinkedIn last**.
+
+- ☐ **YouTube (landscape)** — package prepared Dec 6, 2026 (this instance, both assets, all 8 Studio subtitle tracks). Stage as UNLISTED, verify, flip to Public on the owner's go; append to playlist PLWO5bX6m1JgA at END, order verified Ep1 → Ep18; Ep17 chain edits at the flip (below). Title/description/chapters exact as above; audience Not made for kids; AI disclosure Yes; custom thumbnail `publishing/assets/ep18-youtube-thumbnail.png`; end screen → series playlist (switches to Ep19 at Ep19's publish). Upload copy: the Mac landscape final, `episodes/ep18-hdr10-hdr10plus/out/ep18-hdr10-hdr10plus-episode-landscape-with-intro-outro.mp4` (≈329.4 s expected, Mac build pending). URL: 
+- ☐ **Facebook — Page post (portrait — Reels / native video)** — at the Wed Feb 17, 2027 feed launch: NEW Reel via the Reel creator, as the Page, public, AI-content label ON, caption verbatim as above with the YouTube URL filled in, cover = `publishing/assets/ep18-reel-cover-introcard.png` — wait at least 1 minute after the cover upload before publishing; verify on the Page's Reels grid. URL: 
+- ☐ **Cross-link chain (STANDING)** — at the YouTube publish: add "▶ Next episode: What is HDR10 and HDR10+? — <Ep18 URL>" to Ep17's YouTube description, and re-point Ep17's end screen from the series playlist to Ep18. At the Feb 17 feed launch: append the final line "Episode 18 — What is HDR10 and HDR10+? — is out now: <Ep18 Reel URL>" to Ep17's Reel caption. (Ep18's own caption and description already carry their Previous lines, above.)
+- ☐ **Series TOC post — patch the link (STANDING)** — at the Feb 17 feed launch: edit the Page's intro post (https://www.facebook.com/share/p/1NJmG2RgFc/) to replace Ep18's entry with its Reel link.
+- ☐ **Facebook — profile share** — François shares the Page post to his personal profile with a short personal note. URL: 
+- ☐ **YouTube Shorts (portrait)** — same portrait file. URL: 
+- ☐ **TikTok (portrait, full episode)** — the show TikTok (new account, created Dec 28, 2026). URL: 
+- ☐ **Instagram Reels (portrait)** — from the show account @ColorHuesAndOtherSorcery (new account, once created). ☐ Threads cross-post (show Threads, same account). URL: 
+- ☐ **LinkedIn (native video + insight lines)** — per the settled pace (Nov 30, 2026): episode posts run in sync with the weekly releases once the Ep1–Ep6 catch-up completes, LinkedIn last in the launch sequence; no Ep18 draft yet in `publishing/linkedin-plan.md`. URL: 
+
+### CONDITIONAL
+- ☐ **Facebook Groups (VFX / graphics)** — URL: 
+- ☐ **Reddit** — URL: 
+- ☐ **X / Bluesky thread** — URL: 
+- ☐ **ArtStation** — URL: 
+
+### LAGGING / OWNED
+- ☐ **Episode page** — URL: 
 
 ## Episode 19: What is Dolby Vision?
 

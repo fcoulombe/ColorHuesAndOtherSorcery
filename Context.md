@@ -422,7 +422,7 @@ Folders under `episodes/`, map in `series-episode-map.md`:
 | 15 | ep15-hdr | What is HDR? |
 | 16 | ep16-pq | What is PQ? (PRODUCED Dec 4, 2026; was Ep17 — moved up Dec 6, 2026 in the swapchain move) |
 | 17 | ep17-hlog | What is HLOG? (PRODUCED Dec 4, 2026; was Ep18 — moved up Dec 6, 2026) |
-| 18 | ep18-hdr10-hdr10plus | What is HDR10 and HDR10+? (NEW — inserted Dec 6, 2026, owner decision, before Dolby Vision; production is a separate task; folder holds the card-identity placeholder build_umbrella.py + cards for now) |
+| 18 | ep18-hdr10-hdr10plus | What is HDR10 and HDR10+? (NEW — inserted Dec 6, 2026, owner decision, before Dolby Vision; PRODUCED Dec 6, 2026 to build-ready from the owner-approved script draft — Rueful Umbrella, ASR timings, 8 subtitle tracks, name chips for ST 2084 / ST 2086 / MaxCLL / MaxFALL / ST 2094-40 + shown-only CTA-861.3; test segments VM-verified 64.97 / 97.37 / 85.73 / 64.47 s, expected final ≈329.4 s; finals come from the owner's Mac clean build) |
 | 19 | ep19-dolby-vision | What is Dolby Vision? (PRODUCED Dec 4, 2026; was Ep19, then Ep18 in the Dec 6 swapchain move — renumbered to Ep19 Dec 6, 2026 in the HDR10/HDR10+ insertion) |
 | 20 | ep20-swapchain-colorspace | What is VK_EXT_swapchain_colorspace? (PRODUCED Dec 4, 2026; was Ep16, then Ep19 — renumbered to Ep20 Dec 6, 2026 in the HDR10/HDR10+ insertion) |
 | 21 | ep21-rgbm | What is RGBM? (PRODUCED Dec 4, 2026; was Ep20 — renumbered Dec 6, 2026) |
@@ -734,6 +734,14 @@ Per episode folder: `source.md` (manuscript extract), `script.md` (narration),
 **Master script (project root): `build_all.py`** — per episode runs
 build_umbrella.py → make_subtitles.py → join_umbrella.py, continues past
 failures, prints a summary.
+
+RENAME GOTCHA (Dec 6, 2026): after a folder rename, the files inside the
+Mac's `out/` keep their OLD-slug names — `out/` is not synced, so the
+rename never reaches them — and the next build writes a NEW-slug plain
+beside the stale one. `join_umbrella.py` then fails with "expected
+exactly 1 plain cut". Before rebuilding renamed episodes on the Mac,
+trash every old-slug `*.mp4` in each episode's `out/` (plain + joined
+cuts, both orientations); the new build re-creates what it needs.
 
 ```
 python3 build_all.py                 # all episodes

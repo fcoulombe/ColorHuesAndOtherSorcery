@@ -1,0 +1,319 @@
+1
+00:00:00,000 --> 00:00:07,123
+O episódio HDR deixou dois nomes dividindo um único trecho: HDR10 e
+
+2
+00:00:07,123 --> 00:00:07,717
+HDR10+.
+
+3
+00:00:07,717 --> 00:00:10,891
+Este episódio dá a eles um trecho próprio.
+
+4
+00:00:10,891 --> 00:00:13,370
+Comece pelo HDR10.
+
+5
+00:00:13,370 --> 00:00:19,177
+Em 2015, a Consumer Technology Association o anunciou — não uma tecnologia
+
+6
+00:00:19,177 --> 00:00:24,983
+nova, mas um perfil: uma receita fixa montada com peças que esta
+
+7
+00:00:24,983 --> 00:00:26,435
+série já conheceu.
+
+8
+00:00:26,435 --> 00:00:31,957
+A curva PQ, ST 2084, do episódio PQ.
+
+9
+00:00:31,957 --> 00:00:34,152
+A cor Rec. 2020.
+
+10
+00:00:34,152 --> 00:00:35,283
+Dez bits.
+
+11
+00:00:35,283 --> 00:00:40,528
+E um ingrediente novo: metadados — um pequeno bloco de números que
+
+12
+00:00:40,528 --> 00:00:43,587
+viaja com a imagem e a descreve.
+
+13
+00:00:43,587 --> 00:00:47,630
+A receita era aberta, e gratuita para quem quisesse construir sobre ela.
+
+14
+00:00:47,630 --> 00:00:53,495
+Ela virou o piso de toda a indústria: o formato base de
+
+15
+00:00:53,495 --> 00:00:59,360
+todo Blu-ray Ultra HD, e o único formato HDR que todo display
+
+16
+00:00:59,360 --> 00:01:00,826
+HDR deve reproduzir.
+
+17
+00:01:00,826 --> 00:01:04,217
+Seja o que mais uma tela suporte, ela suporta isto.
+
+18
+00:01:04,943 --> 00:01:09,139
+O ingrediente novo são os metadados, então vamos desmontá-los.
+
+19
+00:01:09,139 --> 00:01:10,856
+Eles vêm em duas partes.
+
+20
+00:01:10,856 --> 00:01:15,688
+A primeira, padronizada como ST 2086, descreve o display de masterização —
+
+21
+00:01:15,688 --> 00:01:20,520
+a tela em que o filme foi finalizado: seus primários vermelho, verde
+
+22
+00:01:20,520 --> 00:01:25,352
+e azul, seu ponto de branco, e a luz mais brilhante e
+
+23
+00:01:25,352 --> 00:01:27,769
+mais escura que ele podia mostrar.
+
+24
+00:01:27,769 --> 00:01:34,182
+A segunda parte descreve o próprio filme: MaxCLL, o pixel mais brilhante
+
+25
+00:01:34,182 --> 00:01:40,595
+de todo o filme, e MaxFALL, a média de quadro mais brilhante.
+
+26
+00:01:40,595 --> 00:01:44,834
+Agora o ponto-chave: nada disso toca os pixels.
+
+27
+00:01:44,834 --> 00:01:50,492
+Uma imagem PQ é absoluta — cada valor é um brilho real,
+
+28
+00:01:50,492 --> 00:01:52,378
+até dez mil nits.
+
+29
+00:01:52,378 --> 00:01:57,064
+Sua televisão quase certamente não alcança o brilho que o master usou,
+
+30
+00:01:57,064 --> 00:02:01,751
+então, antes de poder mostrar qualquer coisa, ela precisa replanejar a imagem
+
+31
+00:02:01,751 --> 00:02:04,095
+para a sua própria faixa, menor.
+
+32
+00:02:04,095 --> 00:02:09,091
+Esse replanejamento é o tone mapping, e os metadados são a entrada
+
+33
+00:02:09,091 --> 00:02:09,508
+dele.
+
+34
+00:02:09,508 --> 00:02:14,648
+Sabendo onde o display de masterização chegava, e onde o próprio filme
+
+35
+00:02:14,648 --> 00:02:19,787
+realmente chega, a televisão desenha sua curva entre esses números e o
+
+36
+00:02:19,787 --> 00:02:24,927
+seu próprio pico: fiel onde pode ser, com roll-off suave onde não
+
+37
+00:02:24,927 --> 00:02:25,356
+pode.
+
+38
+00:02:25,356 --> 00:02:29,474
+Sem os metadados, ela estaria adivinhando — cortando tudo o que passa
+
+39
+00:02:29,474 --> 00:02:33,592
+do seu próprio pico, ou esmagando a imagem inteira para baixo e
+
+40
+00:02:33,592 --> 00:02:34,965
+deixando tudo mais escuro.
+
+41
+00:02:34,965 --> 00:02:37,334
+Os metadados não mudam nenhum pixel.
+
+42
+00:02:37,334 --> 00:02:41,573
+Eles orientam o cálculo pelo qual cada pixel passa.
+
+43
+00:02:42,299 --> 00:02:46,560
+Mas uma única descrição tem que servir ao filme inteiro, e filmes
+
+44
+00:02:46,560 --> 00:02:47,625
+não são uniformes.
+
+45
+00:02:47,625 --> 00:02:51,941
+Imagine um filme masterizado a quatro mil nits por causa de uma
+
+46
+00:02:51,941 --> 00:02:55,538
+única explosão, e iluminado a luz de velas no resto.
+
+47
+00:02:55,538 --> 00:02:58,864
+A curva estática é planejada em torno da explosão.
+
+48
+00:02:58,864 --> 00:03:02,759
+Cena após cena a luz de velas é então espremida no fundo
+
+49
+00:03:02,759 --> 00:03:06,654
+de uma faixa que ela nunca usa — mais escura e mais
+
+50
+00:03:06,654 --> 00:03:08,277
+plana do que foi masterizada.
+
+51
+00:03:08,277 --> 00:03:09,842
+A descrição é verdadeira.
+
+52
+00:03:09,842 --> 00:03:12,669
+Ela só é verdadeira sobre a cena errada.
+
+53
+00:03:12,669 --> 00:03:19,776
+Em 2017, Samsung, Panasonic e 20th Century Fox formaram uma aliança em
+
+54
+00:03:19,776 --> 00:03:26,882
+torno da correção: HDR10+, seus metadados dinâmicos padronizados como ST 2094-40 —
+
+55
+00:03:26,882 --> 00:03:32,212
+aberto e livre de royalties, como o próprio HDR10.
+
+56
+00:03:32,212 --> 00:03:36,487
+A correção é parar de descrever o filme uma vez só, e
+
+57
+00:03:36,487 --> 00:03:38,625
+começar a descrevê-lo cena por cena.
+
+58
+00:03:38,625 --> 00:03:43,502
+Na masterização, cada cena é medida e recebe metadados próprios: seu pixel
+
+59
+00:03:43,502 --> 00:03:48,379
+mais brilhante, seu brilho médio, como sua luz se distribui entre o
+
+60
+00:03:48,379 --> 00:03:53,256
+escuro e o claro, e parâmetros para a própria curva de tons.
+
+61
+00:03:53,256 --> 00:03:57,852
+Os metadados agora se atualizam a cada corte, e o display redesenha
+
+62
+00:03:57,852 --> 00:04:01,299
+sua curva para a cena que está realmente mostrando.
+
+63
+00:04:01,299 --> 00:04:04,151
+A cena a luz de velas é planejada como uma cena a
+
+64
+00:04:04,151 --> 00:04:04,864
+luz de velas.
+
+65
+00:04:04,864 --> 00:04:07,277
+A explosão é planejada como uma explosão.
+
+66
+00:04:08,008 --> 00:04:14,741
+E aqui está a parte que o deixou se espalhar: HDR10+ é
+
+67
+00:04:14,741 --> 00:04:16,986
+HDR10, mais uma camada.
+
+68
+00:04:16,986 --> 00:04:23,899
+Embaixo dos metadados dinâmicos está a mesma imagem PQ, com os mesmos
+
+69
+00:04:23,899 --> 00:04:26,204
+metadados estáticos de sempre.
+
+70
+00:04:26,204 --> 00:04:32,443
+Um display que só fala HDR10 nunca vê a camada extra.
+
+71
+00:04:32,443 --> 00:04:37,501
+Ele lê os números estáticos e faz o tone mapping como sempre
+
+72
+00:04:37,501 --> 00:04:42,138
+fez — o mesmo fluxo toca, corretamente, na tela mais antiga.
+
+73
+00:04:42,138 --> 00:04:48,865
+Um display que fala HDR10+ lê a camada também, e replaneja a
+
+74
+00:04:48,865 --> 00:04:49,986
+cada cena.
+
+75
+00:04:49,986 --> 00:04:52,225
+Nada na imagem mudou.
+
+76
+00:04:52,225 --> 00:04:57,431
+O que mudou é quanto do plano viaja com ela: uma descrição
+
+77
+00:04:57,431 --> 00:05:01,769
+para o filme inteiro, ou uma nova a cada corte.
+
+78
+00:05:01,769 --> 00:05:06,803
+Resta um sistema de metadados dinâmicos — o que veio antes de
+
+79
+00:05:06,803 --> 00:05:10,160
+tudo isso, e o que não é aberto.
+
+80
+00:05:10,160 --> 00:05:12,030
+Esse é o próximo episódio.
