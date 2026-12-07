@@ -255,3 +255,41 @@ to the owner Dec 6, 2026, his word required before any rewrite
 (the line stands in script.md, panels.py and all 7 subtitle
 languages). Beat 1's by-name references ("the H D R episode",
 "the P Q episode") checked and still correct.
+
+## Dec 6, 2026 — beat-3 cross-reference FIXED (owner-approved)
+
+The owner approved the proposed fix ("Fix the Dolby Vision line as
+proposed", Dec 6, 2026), resolving the insertion audit flag above.
+Beat 3 now reads "H D R ten plus — last episode's subject — does a
+similar job on the same P Q base: dynamic metadata, scene by scene,
+authored in much the same way." Applied in script.md, panels.py
+NARR (DISPLAY derives: "HDR10+ — last episode's subject — ..."),
+and make_subtitles.py's lists in all 7 languages (fr "le sujet de
+l'épisode précédent", es "el tema del episodio anterior", it "il
+soggetto dell'episodio precedente", pt-br/pt-pt "o assunto do
+episódio anterior", zh "上一集的主角", pa "ਪਿਛਲੇ ਐਪੀਸੋਡ ਦਾ ਵਿਸ਼ਾ");
+per-language per-beat sentence counts unchanged ([8, 9, 10, 10]).
+AUDIO: single-sentence splice per the Dec 1, 2026 Ep15 precedent —
+the changed sentence alone re-recorded with Rueful Umbrella
+(avocado_v2:vd2_somber_umbrella), level-matched to the take by
+speech RMS (gain 0.849), cut at the old sentence's ASR word edges
+(faster-whisper: 6.760–19.280 s; both surrounding pauses preserved
+whole, 5 ms crossfades at the joins). Old take preserved as
+audio-umbrella/beat3-pre-hdr10-insert.bak.mp3. Take delta −2.03 s
+(66.96 → 64.93 s). ASR QC (faster-whisper small): full-take and
+built-segment transcriptions match the new script, neighbours
+intact, no repeats, no false starts. timings.json regenerated
+(beat-3 fitted speech 72.348 → 70.152 s); VM test build
+(build_umbrella.py, no finals): segments 64.37 / 76.50 / 70.91 /
+53.12 s — beat 3 −2.20 s fitted; plains 264.73 s. Subtitles
+regenerated via make_subtitles.py (en 75 · fr 73 · es 72 · it 70 ·
+pt-br 65 · pt-pt 66 · zh 60 · pa 64; pa −1 cue from chunking of
+the shorter new sentence) and the 7 translated Studio SRTs
+re-derived as embedded + 10 s (the EN studio file's verified
+transform). chapters.md + the checklist instance corrected:
+beat 4 now starts 3:41 (was 3:43). The re-stage package in
+publishing-checklist.md already carries the corrected wording;
+the owner's clean rebuild (clean_all + build_all
+ep19-dolby-vision — clean mandatory, take changed) produces the
+finals at ≈281.7 s with the new Ep19 cards (hue 315.1°) feeding
+the same build.
