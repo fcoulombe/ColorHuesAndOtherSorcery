@@ -131,8 +131,10 @@ diff looks.
 - **In-episode text is white.** No orange text in panels, clips,
   headers or overlays; orange survives only in the logo/cover artwork
   and the intro/outro cards, and in diagram elements whose colour
-  matches the data they annotate. On-screen text is sentence case,
-  with canonical technical casing (sRGB, Rec.709) preserved.
+  matches the data they annotate. Titles, headers and diagram titles
+  are Title Case; sentence-style labels and annotations use sentence
+  case with a capital first word; canonical forms for proper nouns,
+  acronyms and standard names are preserved (e.g. sRGB, Rec. 709).
 - Portrait: the subsection title banner **persists for the whole
   subsection**; landscape keeps brief headers. Portrait banner ink
   stays inside the safe margins (x 72..648 of the 720-wide frame) with
