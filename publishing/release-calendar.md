@@ -19,10 +19,22 @@ Series restructured Dec 4, 2026 (owner decisions): the combined Y'CbCr episode s
 | Wed Feb 17, 2027 | Ep18 — What is HDR10 and HDR10+? | **YouTube LIVE Dec 8, 2026 — https://youtu.be/4tG-GDHuD4o** (corrected cut, 338.23 s; playlist position 18). Feed launch stays Wed Feb 17, 2027. |
 | Wed Feb 24, 2027 | Ep19 — What is Dolby Vision? | **YouTube LIVE Dec 8, 2026 — https://youtu.be/2UHbJlfDoiQ** (corrected cut, 298.70 s; playlist position 19). Feed launch stays Wed Feb 24, 2027. |
 | Wed Mar 3, 2027 | Ep20 — What is VK_EXT_swapchain_colorspace? | Produced Dec 4, 2026 (folder ep20-swapchain-colorspace; finals 317.60/317.70 s after the Dec 6 line fixes). **Renumbered Dec 6, 2026** (was Ep16 → Ep19 in the swapchain move → Ep20 in the HDR10/HDR10+ insertion); cards regenerated at hue 92.7°; Mac rebuild + re-stage pending (Dec 6 staging SUPERSEDED-PENDING). YouTube when ready. |
-| Wed Mar 10, 2027 | Ep21 — What is RGBM? | Produced Dec 4, 2026 (folder ep21-rgbm; 291.60 s). **Renumbered Dec 6, 2026** (was Ep20); cards regenerated at hue 230.2°; Mac re-join pending. YouTube when ready. |
-| Wed Mar 17, 2027 | Ep22 — What is BC6H? | Produced Dec 4, 2026 (folder ep22-bc6h; 283.83 s). **Renumbered Dec 6, 2026** (was Ep21); cards regenerated at hue 7.7°; Mac re-join pending. YouTube when ready. |
-| (after Ep22) | Ep23 — What is Light and Perception? → Ep28 — How does paint work? | Already produced, but they keep series order — they launch after Ep16–Ep22, one per Wednesday. All renumbered +1 Dec 6, 2026 with cards regenerated at their new hues; Mac re-joins pending. |
-| (then) | Ep29 — H.273 / CICP | Not produced; source material is Ep10's held beat 6 (files/episodes/ep10-bt-standards/held-beat6-h273.md). Renumbered from Ep28 Dec 6, 2026. |
+| Wed Mar 10, 2027 | Ep21 — What is H.273 / CICP? | Produced Dec 8, 2026 (folder ep21-h273-cicp) from Ep10's held beat 6 material. **Moved up Dec 8, 2026** from Ep29 (owner decision — extends Ep20's label thesis); cards at hue 230.2°. **YouTube STAGED UNLISTED Dec 8, 2026: https://youtu.be/f7TJLkQMzWY** (full package verified; publish on the owner's go). |
+| Wed Mar 17, 2027 | Ep22 — What is RGBM? | Produced Dec 4, 2026 (folder ep22-rgbm; 291.60 s). **Renumbered Dec 8, 2026** (was Ep21); cards regenerated at hue 7.7°; Mac re-join done Dec 8, 2026. **YouTube STAGED UNLISTED Dec 8, 2026: https://youtu.be/vBZ7LjtRebE** (full package verified; publish on the owner's go). |
+| Wed Mar 24, 2027 | Ep23 — What is BC6H? | Produced Dec 4, 2026 (folder ep23-bc6h; 283.83 s). **Renumbered Dec 8, 2026** (was Ep22); cards regenerated at hue 145.2°; Mac re-join done Dec 8, 2026. **YouTube STAGED UNLISTED Dec 8, 2026: https://youtu.be/nrawLfzXbLs** (full package verified; publish on the owner's go). |
+| Wed Mar 31 – May 5, 2027 | Ep24 — What is Light and Perception? → Ep29 — How does paint work? | Already produced; one per Wednesday (Light Mar 31, Optics Apr 7, Display Apr 14, Projectors Apr 21, Screens Apr 28, Paint May 5). All renumbered +1 Dec 8, 2026 with cards regenerated at their new hues; Mac re-joins pending. |
 | (finale) | Ep30 — What is a rainbow? | Script draft prepared Dec 4, 2026 (files/doc-review/); not yet produced. Series finale. Renumbered from Ep29 Dec 6, 2026. |
 
 Related standing dates: LinkedIn catch-up posts Ep4 Tue Dec 8, Ep5 Thu Dec 10, Ep6 Tue Dec 15, 2026 (then LinkedIn runs in sync with the Wednesday launches, last in sequence). TikTok show-account setup Mon Dec 28, 2026 — TikTok posting joins the circuit from Ep11's launch (Dec 30) onward. Instagram show account still pending the owner's choice (rebrand @mr.frankyc vs fresh account) — Reels/Threads join once it exists.
+
+**Updated Dec 8, 2026 (owner decision):** H.273 / CICP moved from
+Ep29 to Ep21, immediately after swapchain — RGBM -> Ep22, BC6H ->
+Ep23, Light -> Ep24, Optics -> Ep25, Display -> Ep26, Projectors
+-> Ep27, Screens -> Ep28, Paint -> Ep29; rainbow stays Ep30.
+Folders renamed to match; cards/outros regenerated at the new hues
+(CICP 230.2°, RGBM 7.7°, BC6H 145.2°, Light 282.7°, Optics 60.2°,
+Display 197.7°, Projectors 335.2°, Screens 112.7°, Paint 250.2°).
+Feed dates: Ep21 CICP Wed Mar 10, 2027; Ep22 RGBM Wed Mar 17;
+Ep23 BC6H Wed Mar 24; Ep24 Light Wed Mar 31; Ep25 Optics Wed Apr 7;
+Ep26 Display Wed Apr 14; Ep27 Projectors Wed Apr 21; Ep28 Screens
+Wed Apr 28; Ep29 Paint Wed May 5. YouTube when ready, per episode.

@@ -1,0 +1,263 @@
+1
+00:00:10,000 --> 00:00:14,043
+Quando os dados HDR merecem algo melhor que um truque,
+
+2
+00:00:14,043 --> 00:00:16,065
+eles ganham um formato próprio.
+
+3
+00:00:16,065 --> 00:00:24,261
+O BC6H é uma compressão em blocos feita para HDR, da mesma família BPTC do BC7.
+
+4
+00:00:24,261 --> 00:00:29,109
+Como todo formato em blocos, ele não armazena os pixels um por um.
+
+5
+00:00:29,109 --> 00:00:32,665
+Ele armazena a textura em blocos de quatro por quatro,
+
+6
+00:00:32,665 --> 00:00:37,998
+e cada bloco custa cento e vinte e oito bits — oito bits por pixel,
+
+7
+00:00:37,998 --> 00:00:41,554
+exatamente o que custa uma textura comum de oito bits.
+
+8
+00:00:41,554 --> 00:00:44,696
+A diferença é o que esses bits significam.
+
+9
+00:00:44,696 --> 00:00:50,460
+O BC6H armazena valores lineares em toda a faixa do half float: luz de verdade,
+
+10
+00:00:50,460 --> 00:00:55,072
+de zero até o topo do half float, sem curva de transferência,
+
+11
+00:00:55,072 --> 00:00:56,609
+sem truque de codificação.
+
+12
+00:00:56,609 --> 00:00:58,217
+Ele vem em dois modos.
+
+13
+00:00:58,217 --> 00:01:03,098
+Half sem sinal, para luz e cor, que nunca ficam abaixo de zero.
+
+14
+00:01:03,098 --> 00:01:06,304
+E half com sinal, para os dados que podem ficar.
+
+15
+00:01:06,304 --> 00:01:11,152
+De qualquer forma, o que sai do sampler é luz, pronta para o pipeline.
+
+16
+00:01:11,882 --> 00:01:17,447
+Como você coloca dezesseis pixels HDR em cento e vinte e oito bits?
+
+17
+00:01:17,447 --> 00:01:19,795
+O bloco não armazena os pixels.
+
+18
+00:01:19,795 --> 00:01:22,882
+Ele armazena uma receita para reconstruí-los.
+
+19
+00:01:22,882 --> 00:01:24,773
+Cada bloco carrega endpoints —
+
+20
+00:01:24,773 --> 00:01:31,201
+um par de cores em half float que ancoram um pequeno gradiente — e, para cada pixel,
+
+21
+00:01:31,201 --> 00:01:35,360
+um pequeno índice dizendo onde ele fica ao longo desse gradiente.
+
+22
+00:01:35,360 --> 00:01:40,773
+Você lê um pixel, e o hardware mistura os endpoints pelo peso daquele pixel.
+
+23
+00:01:40,773 --> 00:01:45,597
+Um gradiente nem sempre basta, então os blocos podem se dividir em partições:
+
+24
+00:01:45,597 --> 00:01:50,420
+duas regiões dentro do mesmo bloco, cada uma com os seus próprios endpoints,
+
+25
+00:01:50,420 --> 00:01:55,615
+para que uma borda dura que atravessa o bloco continue dura em vez de
+
+26
+00:01:55,615 --> 00:01:57,099
+se borrar no gradiente.
+
+27
+00:01:57,099 --> 00:02:03,376
+É com perdas — dezesseis pixels arbitrários não vão sobreviver exatamente à viagem —
+
+28
+00:02:03,376 --> 00:02:08,309
+mas os endpoints são half floats, então a receita é precisa,
+
+29
+00:02:08,309 --> 00:02:11,447
+e na prática a qualidade é alta.
+
+30
+00:02:11,447 --> 00:02:16,608
+E a decodificação não custa nada para você: como todo formato em blocos,
+
+31
+00:02:16,608 --> 00:02:20,578
+ela acontece na unidade de textura, na amostragem, de graça.
+
+32
+00:02:20,578 --> 00:02:25,235
+O que o filtro tira a média depois é luz decodificada e linear —
+
+33
+00:02:25,235 --> 00:02:27,230
+então a filtragem também está certa.
+
+34
+00:02:27,958 --> 00:02:33,828
+Esta é a casa comprimida padrão para dados HDR no desktop e no console.
+
+35
+00:02:33,828 --> 00:02:36,796
+Os mapas de ambiente são o uso principal:
+
+36
+00:02:36,796 --> 00:02:42,360
+um céu capturado ou um ambiente renderizado, com todos os brilhos e discos de sol,
+
+37
+00:02:42,360 --> 00:02:47,183
+armazenado a um byte por pixel em vez dos oito bytes por pixel
+
+38
+00:02:47,183 --> 00:02:51,634
+que uma textura half float sem compressão custaria — e amostrado constantemente,
+
+39
+00:02:51,634 --> 00:02:53,118
+de cada superfície reflexiva,
+
+40
+00:02:53,118 --> 00:02:56,828
+então a economia de banda importa tanto quanto a memória.
+
+41
+00:02:56,828 --> 00:03:01,862
+Os lightmaps HDR também moram aqui, e as texturas-fonte HDR em geral:
+
+42
+00:03:01,862 --> 00:03:07,315
+qualquer coisa criada em luz linear que precise ser entregue em um jogo
+
+43
+00:03:07,315 --> 00:03:08,154
+ou aplicativo.
+
+44
+00:03:08,154 --> 00:03:12,328
+Uma ausência para você conhecer: não há canal alfa.
+
+45
+00:03:12,328 --> 00:03:15,175
+O BC6H é só cor.
+
+46
+00:03:15,175 --> 00:03:19,139
+O alfa pertence ao BC7, o membro LDR da família,
+
+47
+00:03:19,139 --> 00:03:25,481
+e os dados HDR que realmente precisam de um canal alfa vão para outro lugar —
+
+48
+00:03:25,481 --> 00:03:27,067
+normalmente half float puro.
+
+49
+00:03:27,067 --> 00:03:28,958
+Dentro do trabalho dele, porém,
+
+50
+00:03:28,958 --> 00:03:32,741
+nada no BC6H é um compromisso que você precise gerenciar.
+
+51
+00:03:32,741 --> 00:03:35,328
+Você comprime, você amostra, você obtém luz.
+
+52
+00:03:36,057 --> 00:03:41,144
+O que nos leva à comparação que este par de episódios realmente discute.
+
+53
+00:03:41,144 --> 00:03:47,723
+BC6H e RGBM resolvem o mesmo problema — dados HDR, bits limitados —
+
+54
+00:03:47,723 --> 00:03:50,253
+a partir de extremos opostos.
+
+55
+00:03:50,253 --> 00:03:56,775
+O BC6H é um formato de verdade: o hardware o conhece, o descomprime na amostragem,
+
+56
+00:03:56,775 --> 00:04:01,992
+filtra a luz decodificada corretamente e não pede nada ao seu shader.
+
+57
+00:04:01,992 --> 00:04:05,543
+Os valores dele são luz linear desde o começo;
+
+58
+00:04:05,543 --> 00:04:09,883
+não há nenhum botão para ajustar e nenhuma decodificação para escrever.
+
+59
+00:04:09,883 --> 00:04:14,282
+O RGBM é aquilo a que você recorre quando nada disso está disponível —
+
+60
+00:04:14,282 --> 00:04:18,996
+quando o hardware lhe dá uma textura comum de oito bits e um canal alfa
+
+61
+00:04:18,996 --> 00:04:20,253
+e deseja boa sorte.
+
+62
+00:04:20,253 --> 00:04:21,927
+Um é compressão.
+
+63
+00:04:21,927 --> 00:04:24,035
+O outro é um truque.
+
+64
+00:04:24,035 --> 00:04:29,000
+Se a sua plataforma tem BC6H, e no desktop e no console ela tem,
+
+65
+00:04:29,000 --> 00:04:30,419
+o truque se aposenta:
+
+66
+00:04:30,419 --> 00:04:36,448
+as suas texturas HDR vivem em um formato que as trata como luz do começo ao fim.

@@ -1,0 +1,144 @@
+# Episode 21 — What is H.273 / CICP? — build manifest
+
+Goal: this episode must be re-creatable from scratch from this folder.
+Run `python3 build.py` here (chain: make_clips.py →
+make_portrait_clips.py → build_umbrella.py → make_subtitles.py →
+join_umbrella.py) to rebuild everything into `out/`.
+
+Displayed as **Episode 21**. NEW episode (owner decision, Dec 8,
+2026): H.273 / CICP moved up from the reserved Episode 29 slot to
+Episode 21, immediately after Episode 20 (swapchain — "a label, not
+a conversion"), whose thesis this episode generalizes from the live
+display path to files and streams. Series is 30 episodes. Card hue
+follows the DISPLAY number: hue(21) = 230.2° (golden-angle table in
+build-tools/make_intro_cards.py).
+
+## SOURCE note
+Narration is the owner-approved script in `script.md` (4 beats:
+1 The Labeling Problem · 2 Three Numbers · 3 Where the Numbers
+Ride · 4 When the Label Is Wrong; 14/8/8/12 sentences), used
+VERBATIM — panels.py carries NARR (TTS form) + DISPLAY (caption
+form) derived from it by the _display replacement chain. Source
+material: Ep10's held beat 6
+(episodes/ep10-bt-standards/held-beat6-h273.md). Facts verified
+Dec 8, 2026 against the H.273 / ISO/IEC 23091-2 tables: primaries
+1 = BT.709, 9 = BT.2020, 12 = Display P3; transfer 13 = sRGB,
+16 = SMPTE ST 2084 (PQ), 18 = ARIB STD-B67 (HLG); matrix
+0 = identity (RGB), 1 = BT.709, 9 = BT.2020 non-constant
+luminance; 2 = unspecified in all three tables. Combos:
+sRGB = 1-13-0, HDR10 (BT.2100 PQ) = 9-16-9, HLG = 9-18-9.
+Carriers: H.264/H.265 VUI, MP4 colr box (nclx), AV1
+color_config, PNG cICP chunk; video_full_range_flag rides
+alongside the three numbers. Front-running check passed: every
+topic named is covered by Episodes 1–20.
+
+## Inputs
+- `script.md` + `script.<lang>.md` (fr/es/it/pt-br/pt-pt/zh/pa) —
+  final owner-side texts. make_subtitles.py READS the translated
+  scripts (sentence-aligned 1:1, asserted at generation) and never
+  rewrites them.
+- `audio-umbrella/beat1..4.mp3` — Rueful Umbrella takes
+  (avocado_v2:vd2_somber_umbrella), recorded Dec 8, 2026 via
+  build-tools/umbrella_record.py. Raw durations 58.08 / 54.44 /
+  48.08 / 43.84 s; fitted (atempo 0.92) 63.13 / 59.17 / 52.26 /
+  47.65 s. ASR QC (faster-whisper small): full-take transcripts
+  match the script sentence-for-sentence with no repeats or false
+  starts; raw word-level similarity 0.953 / 0.726 / 0.850 / 0.877
+  is depressed only by Whisper collapsing the spelled-out tokens
+  ("B T seven oh nine" → "BT709", "H dot two seven three" →
+  "H.273") — the takes themselves are verbatim-clean.
+- `clips/beatN.mp4` + `clips/portrait/beatN.mp4` — programmatic
+  clips (make_clips.py / make_portrait_clips.py, PIL + numpy +
+  stdlib only, 30 fps true unique frames, full segment length):
+  beat 1 — a file box filled with a grid of bare numbers, three
+  empty label slots (Primaries / Transfer / Matrix) with question
+  marks, the rendered picture beside the box shifting wrong (red
+  off, brightness off) on the closing lines; beat 2 — three
+  columns (Primaries / Transfer / Matrix) whose rows land as
+  spoken (1 → BT.709, 9 → BT.2020, 12 → Display P3; 13 → sRGB,
+  16 → PQ, 18 → HLG; 1 → BT.709, 9 → BT.2020, 0 → RGB), closing
+  with two tag cards building digit by digit ("9 · 16 · 9 =
+  HDR10", "1 · 13 · 0 = sRGB"); beat 3 — the tag "9 · 16 · 9"
+  travelling into four carriers (H.264/H.265 VUI, MP4 colr box ·
+  nclx, AV1 color configuration, PNG cICP chunk), the full /
+  limited range flag beside it, and a closing "2 — UNSPECIFIED"
+  stamp over an empty tag; beat 4 — the same picture read as
+  9-16-9 (rich) and as BT.709 (flattening, washed, muted) under
+  the same numbers, closing with the tag stamped onto the file.
+  Portrait clips are native 720×1280 re-layouts of the same
+  diagrams (portrait parity). All clip text is white / light grey
+  (no orange text); colour is carried by diagram elements only.
+- Standard-name chips (owner rule, Dec 5, 2026), timed from ASR
+  word onsets in timings.json: beat 2 — "BT.709" and "BT.2020" on
+  both spoken mentions each (sentence 3 words 7/10, sentence 5
+  words 7/10), "ST 2084" on the spoken word "PQ" (sentence 4
+  word 10); beat 4 — "BT.709" (sentence 2 word 13), "BT.2020"
+  (sentence 3 word 2). Sequential chips at one anchor never
+  overlap: each chip's window ends where the next begins
+  (Context.md standard 18).
+- `timings.json` — ASR-anchored caption timings (make_timings.py,
+  faster-whisper word onsets; cache /tmp/ep21-h273-asr-cache).
+- `subtitles/` — 8 SRTs + 8 Studio SRTs from make_subtitles.py
+  (cue counts: en 61, fr 55, es 52, it 51, pt-br 50, pt-pt 51,
+  zh 48, pa 50), all sentence-aligned 1:1 with the English
+  (14/8/8/12 sentences per beat). NO Hindi track (Ep16–20
+  precedent; Hindi is the owner's separate call). Translated
+  DUBS were not recorded (separate later step, series-wide).
+- Intro/outro cards at hue 230.2° via build-tools/make_intro_
+  cards.py / make_outro_cards.py (generated Dec 8, 2026; title
+  fits both orientations, frame-verified).
+- TAIL_PAD = {1: 0.32, 2: 0.17, 3: 0.51} in panels.py,
+  build_umbrella.py and the clip renderers — sized from the
+  takes' measured fitted trailing tails (0.41 / 0.56 / 0.22 s,
+  ASR speech_end vs fitted take length) for ~0.73 s of join air;
+  segment tails are bridged by the room-tone bed at the takes'
+  own pause floor (pause-centre probe, as Ep20) — never bare
+  digital silence. Build pattern is Ep20's build_umbrella.py
+  (loudnorm + compressor chain, graph-trim/mux-headroom encode,
+  decode-assembled plains) with ONE adaptation: the portrait
+  pass takes its video from the native portrait clips instead
+  of a blurred pad, audio from the finished landscape segment.
+
+## Dec 8, 2026 — production + VM test-segment verification
+
+Produced to BUILD-READY state: NO VM finals — the deliverable
+finals come from the owner's Mac rebuild (below). The encode
+chain was proven on the VM by running build_umbrella.py only
+(segments + decode-assembled plains; join_umbrella.py was NOT
+run, and the test outputs were removed afterwards, leaving
+out/ empty):
+
+- Segments (fitted take + TAIL_PAD): landscape 63.53 / 59.39 /
+  52.82 / 47.72 s; portrait 63.47 / 59.34 / 52.77 / 47.67 s;
+  test plains 223.27 s landscape / 223.27 s portrait (analytic
+  timeline 223.21 s), each h264 + AAC stereo 48 kHz.
+- Test plain loudness −16.00 LUFS integrated, TP −3.35 dBTP
+  (target −16 ± 0.5).
+- Subtitle embed proven on a /tmp copy of the test plain via
+  join_umbrella.embed_subs: exactly 8 mov_text streams (eng
+  default, spa, fra, ita, pan, por ×2, zho).
+- Frame-verified: intro cards at hue 230.2° (title fits, both
+  orientations), outro cards; beat 1 slots/numbers box/wrong-shift
+  picture; beat 2 table (values 1/9/12, 13/16/18, 1/9/0), chips at
+  their spoken words, closing tag cards; beat 3 carriers + range
+  flag + UNSPECIFIED close; beat 4 correct/flat pair + stamped-tag
+  close; portrait segments show the persistent beat banner (ink
+  inside the safe margins), native diagrams and burned captions
+  in the MarginV 330 zone, factually identical to landscape.
+  Defects found in verification and fixed at the source before
+  the final test build: beat-2 rows first landed one sentence
+  late (anchor off-by-one) and their labels were centre-anchored
+  onto the row arrows; beat-3 carrier sub-lines ran under the
+  inner tags; beat-4's closing line overlapped its tag card and
+  its testimony overlapped the digits (standard 18); portrait
+  beat-2 group headers clipped at the left edge; two portrait
+  annotation lines sat inside the caption band and were removed
+  (the landscape lines stay).
+- Chapters (from the fitted timeline): 0:10 The Labeling
+  Problem / 1:13 Three Numbers / 2:13 Where the Numbers Ride /
+  3:06 When the Label Is Wrong (chapters.md). Expected final
+  length with intro card + outro + hold ≈ 240.3 s.
+- NOT LAUNCHED — launch is the owner's call. The owner's Mac
+  rebuild owns the deliverable finals:
+  `python3 clean_all.py ep21-h273-cicp` then the PATH-prefixed
+  `build_all.py ep21-h273-cicp`.

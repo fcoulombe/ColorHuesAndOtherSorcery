@@ -141,22 +141,23 @@ this either.
     PQ base + dynamic per-scene metadata and colourist trims · HDR10+ as the open rival · the licensed, certified ecosystem
 20. **What is VK_EXT_swapchain_colorspace?** — PRODUCED Dec 4, 2026 (folder ep20-swapchain-colorspace; renamed from ep16-swapchain-colorspace Dec 6, 2026 to match the episode number) — **was 16, then 19** (moved after Dolby Vision Dec 6, 2026; renumbered to 20 by the HDR10/HDR10+ insertion)
     The swapchain colour space as signalling, not conversion: VkColorSpaceKHR paired with the surface format · the menu of meanings · the HDR signals (PQ, HLG) · negotiating with the surface
-21. **What is RGBM?** — PRODUCED Dec 4, 2026 (folder ep21-rgbm; renamed from ep20-rgbm Dec 6, 2026 to match the episode number) — **was 20** (renumbered Dec 6, 2026)
+21. **What is H.273 / CICP?** — PRODUCED Dec 8, 2026 (folder ep21-h273-cicp) — **was 29** (moved up Dec 8, 2026, owner decision: it extends Ep20's label thesis)
+    The dictionary for labeling pictures: three code points (primaries / transfer / matrix) riding in streams and files (H.264/H.265 VUI, MP4 colr/nclx, AV1, PNG cICP) · the range flag · 2 = unspecified, and what breaks when the label is wrong or missing
+22. **What is RGBM?** — PRODUCED Dec 4, 2026 (folder ep22-rgbm; renamed from ep21-rgbm Dec 8, 2026 to match the episode number) — **was 21** (renumbered Dec 8, 2026 in the CICP move)
     HDR in an eight-bit texture: divide by a shared multiplier, park it in alpha · filtering the encoded values · lightmaps, probes, mobile HDR
-22. **What is BC6H?** — PRODUCED Dec 4, 2026 (folder ep22-bc6h; renamed from ep21-bc6h Dec 6, 2026 to match the episode number) — **was 21** (renumbered Dec 6, 2026)
+23. **What is BC6H?** — PRODUCED Dec 4, 2026 (folder ep23-bc6h; renamed from ep22-bc6h Dec 8, 2026 to match the episode number) — **was 22** (renumbered Dec 8, 2026 in the CICP move)
     The block-compression format built for HDR: linear half-float-range values in 4×4 blocks · environment maps and HDR lightmaps · no alpha (that is BC7)
-23. **What is Light and Perception?** (Color Fundamental) — TEXT — **was 7, then 22** (renumbered Dec 6, 2026)
+24. **What is Light and Perception?** (Color Fundamental) — TEXT — **was 23** (renumbered Dec 8, 2026 in the CICP move)
     The Human Visual System · Light · Color Temperature · Contrast
-24. **What is Optic and Lenses?** (Camera tab) — TEXT — **was 9, then 23** (renumbered Dec 6, 2026)
+25. **What is Optic and Lenses?** (Camera tab) — TEXT — **was 24** (renumbered Dec 8, 2026 in the CICP move)
     Luminance · Candela · Exposure · F-Number · Exposure Range (link only) · White Balance
-25. **Display Fundamentals** (Displays tab) — TEXT — **was 10, then 24** (renumbered Dec 6, 2026)
+26. **Display Fundamentals** (Displays tab) — TEXT — **was 25** (renumbered Dec 8, 2026 in the CICP move)
     Contrast Ratio · TV/CRT tube · Projectors (chip + light source) · Screens (IPS/VA bare)
-26. **Projectors Technology** (Displays tab) — TEXT — **was 11, then 25** (renumbered Dec 6, 2026)
+27. **Projectors Technology** (Displays tab) — TEXT — **was 26** (renumbered Dec 8, 2026 in the CICP move)
     By imaging chip: DLP · 3LCD/LCD · LCoS — By light source: UHP lamp · LED · Laser-phosphor · RGB laser · RGBW / white-vs-colour brightness note
-27. **Screens Technology** (Displays tab) — TEXT — **was 12, then 26** (renumbered Dec 6, 2026)
+28. **Screens Technology** (Displays tab) — TEXT — **was 27** (renumbered Dec 8, 2026 in the CICP move)
     LCD/LED-LCD · Mini-LED · QLED · OLED · MicroLED · Plasma (historic) · IPS/VA (bare headings, no text)
-28. **How does paint work?** (Paint tab) — TEXT, source-quality problem — **was 27** (renumbered Dec 6, 2026)
-29. **H.273 / CICP** (Color Fundamental) — PLANNED (added Dec 3, 2026): the former Episode 9 beat 6, moved out of Ep9 to shorten it; working slug ep29-h273-cicp; source material held in episodes/ep10-bt-standards/held-beat6-h273.md; title to follow the "What is ...?" convention; not yet produced, no folder yet — **was 28** (renumbered Dec 6, 2026)
+29. **How does paint work?** (Paint tab) — TEXT, source-quality problem — **was 28** (renumbered Dec 8, 2026 in the CICP move)
     No paint-specific research in the tab; the paint-relevant material is the subtractive cluster: Subtractive Color (dyes/pigments/painting, Kubelka–Munk) · CMYK · Cyan · Magenta · Yellow · Black. The rest of the tab duplicates the general survey from Episodes 1–29.
 30. **What is a rainbow?** — SCRIPT DRAFT Dec 4, 2026 (doc-review/) — not yet produced; series finale (owner decision Dec 4, 2026) — **was 29** (renumbered Dec 6, 2026)
     How rainbows work, explained by animating light: refraction and dispersion in raindrops · the 42° primary bow · the 51° secondary bow with reversed colours

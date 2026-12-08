@@ -1,0 +1,35 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 688 858 695 864 695 872 l 695 961 b 695 969 688 975 681 975 l 39 975 b 32 975 25 969 25 961 l 25 872 b 25 864 32 858 39 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:03.83,Cap,,0,0,0,,Those three numbers ride inside\Nthe stream and the file.
+Dialogue: 0,0:00:03.83,0:00:10.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 60 858 l 660 858 b 668 858 674 864 674 872 l 674 961 b 674 969 668 975 660 975 l 60 975 b 52 975 46 969 46 961 l 46 872 b 46 864 52 858 60 858{\p0}
+Dialogue: 1,0:00:03.83,0:00:10.52,Cap,,0,0,0,,In H.264 and H.265, they sit in\Nthe VUI —
+Dialogue: 0,0:00:10.52,0:00:15.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 41 858 l 679 858 b 687 858 693 864 693 872 l 693 961 b 693 969 687 975 679 975 l 41 975 b 33 975 27 969 27 961 l 27 872 b 27 864 33 858 41 858{\p0}
+Dialogue: 1,0:00:10.52,0:00:15.17,Cap,,0,0,0,,the video usability information\Ntucked into the stream's header.
+Dialogue: 0,0:00:15.17,0:00:22.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 74 858 l 646 858 b 654 858 660 864 660 872 l 660 961 b 660 969 654 975 646 975 l 74 975 b 66 975 60 969 60 961 l 60 872 b 60 864 66 858 74 858{\p0}
+Dialogue: 1,0:00:15.17,0:00:22.09,Cap,,0,0,0,,In an MP4, they sit in the colr\Nbox, in the form called nclx.
+Dialogue: 0,0:00:22.09,0:00:25.13,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 84 858 l 636 858 b 644 858 650 864 650 872 l 650 961 b 650 969 644 975 636 975 l 84 975 b 76 975 70 969 70 961 l 70 872 b 70 864 76 858 84 858{\p0}
+Dialogue: 1,0:00:22.09,0:00:25.13,Cap,,0,0,0,,AV1 carries them in its color\Nconfiguration,
+Dialogue: 0,0:00:25.13,0:00:31.76,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 48 858 l 672 858 b 680 858 686 864 686 872 l 686 961 b 686 969 680 975 672 975 l 48 975 b 40 975 34 969 34 961 l 34 872 b 34 864 40 858 48 858{\p0}
+Dialogue: 1,0:00:25.13,0:00:31.76,Cap,,0,0,0,,and even a PNG can carry them\Nnow, in a chunk called CICP.
+Dialogue: 0,0:00:31.76,0:00:36.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 45 858 l 675 858 b 683 858 689 864 689 872 l 689 961 b 689 969 683 975 675 975 l 45 975 b 37 975 31 969 31 961 l 31 872 b 31 864 37 858 45 858{\p0}
+Dialogue: 1,0:00:31.76,0:00:36.85,Cap,,0,0,0,,A fourth value tags along: a flag\Nfor full range or limited range,
+Dialogue: 0,0:00:36.85,0:00:40.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 44 858 l 676 858 b 683 858 690 864 690 872 l 690 961 b 690 969 683 975 676 975 l 44 975 b 37 975 30 969 30 961 l 30 872 b 30 864 37 858 44 858{\p0}
+Dialogue: 1,0:00:36.85,0:00:40.26,Cap,,0,0,0,,because the same numbers can\Nspan the whole scale,
+Dialogue: 0,0:00:40.26,0:00:42.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 217 910 l 503 910 b 511 910 517 916 517 924 l 517 961 b 517 969 511 975 503 975 l 217 975 b 209 975 203 969 203 961 l 203 924 b 203 916 209 910 217 910{\p0}
+Dialogue: 1,0:00:40.26,0:00:42.70,Cap,,0,0,0,,or sit inside it.
+Dialogue: 0,0:00:42.70,0:00:47.06,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 51 858 l 669 858 b 677 858 683 864 683 872 l 683 961 b 683 969 677 975 669 975 l 51 975 b 43 975 37 969 37 961 l 37 872 b 37 864 43 858 51 858{\p0}
+Dialogue: 1,0:00:42.70,0:00:47.06,Cap,,0,0,0,,And then there is the value that\Ncauses all the trouble: two.
+Dialogue: 0,0:00:47.06,0:00:51.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 71 858 l 649 858 b 657 858 663 864 663 872 l 663 961 b 663 969 657 975 649 975 l 71 975 b 63 975 57 969 57 961 l 57 872 b 57 864 63 858 71 858{\p0}
+Dialogue: 1,0:00:47.06,0:00:51.04,Cap,,0,0,0,,In all three tables, two means\Nunspecified.
+Dialogue: 0,0:00:51.04,0:00:52.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 216 910 l 504 910 b 511 910 518 916 518 924 l 518 961 b 518 969 511 975 504 975 l 216 975 b 209 975 202 969 202 961 l 202 924 b 202 916 209 910 216 910{\p0}
+Dialogue: 1,0:00:51.04,0:00:52.04,Cap,,0,0,0,,No label at all.

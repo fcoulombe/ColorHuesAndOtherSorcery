@@ -100,9 +100,9 @@ CANONICAL = [
     "ep9-lut", "ep10-bt-standards", "ep11-ycbcr", "ep12-ycbcr-matrix",
     "ep13-ycbcr-texture", "ep14-dci-p3", "ep15-hdr",
     "ep16-pq", "ep17-hlog", "ep18-hdr10-hdr10plus", "ep19-dolby-vision", "ep20-swapchain-colorspace",
-    "ep21-rgbm", "ep22-bc6h", "ep23-light-perception", "ep24-optics-lenses",
-    "ep25-display-fundamentals", "ep26-projectors", "ep27-screens",
-    "ep28-paint", "ep29-h273-cicp", "ep30-rainbow",
+    "ep21-h273-cicp", "ep22-rgbm", "ep23-bc6h", "ep24-light-perception",
+    "ep25-optics-lenses", "ep26-display-fundamentals", "ep27-projectors",
+    "ep28-screens", "ep29-paint", "ep30-rainbow",
 ]
 
 

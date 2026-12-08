@@ -1,0 +1,39 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 94 858 l 626 858 b 634 858 640 864 640 872 l 640 961 b 640 969 634 975 626 975 l 94 975 b 86 975 80 969 80 961 l 80 872 b 80 864 86 858 94 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:04.61,Cap,,0,0,0,,H.273 is not a way to make\Npictures at all:
+Dialogue: 0,0:00:04.61,0:00:07.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 66 858 l 654 858 b 662 858 668 864 668 872 l 668 961 b 668 969 662 975 654 975 l 66 975 b 58 975 52 969 52 961 l 52 872 b 52 864 58 858 66 858{\p0}
+Dialogue: 1,0:00:04.61,0:00:07.67,Cap,,0,0,0,,it is the dictionary for labeling\Nthem.
+Dialogue: 0,0:00:07.67,0:00:11.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 82 858 l 638 858 b 646 858 652 864 652 872 l 652 961 b 652 969 646 975 638 975 l 82 975 b 74 975 68 969 68 961 l 68 872 b 68 864 74 858 82 858{\p0}
+Dialogue: 1,0:00:07.67,0:00:11.28,Cap,,0,0,0,,It gives every color choice a\Nnumber — three numbers,
+Dialogue: 0,0:00:11.28,0:00:13.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 175 910 l 545 910 b 553 910 559 916 559 924 l 559 961 b 559 969 553 975 545 975 l 175 975 b 167 975 161 969 161 961 l 161 924 b 161 916 167 910 175 910{\p0}
+Dialogue: 1,0:00:11.28,0:00:13.04,Cap,,0,0,0,,traveling together.
+Dialogue: 0,0:00:13.04,0:00:21.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 55 858 l 665 858 b 672 858 679 864 679 872 l 679 961 b 679 969 672 975 665 975 l 55 975 b 48 975 41 969 41 961 l 41 872 b 41 864 48 858 55 858{\p0}
+Dialogue: 1,0:00:13.04,0:00:21.24,Cap,,0,0,0,,The first names the primaries:\None is BT.709, nine is BT.2020,
+Dialogue: 0,0:00:21.24,0:00:24.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 153 910 l 567 910 b 574 910 581 916 581 924 l 581 961 b 581 969 574 975 567 975 l 153 975 b 146 975 139 969 139 961 l 139 924 b 139 916 146 910 153 910{\p0}
+Dialogue: 1,0:00:21.24,0:00:24.15,Cap,,0,0,0,,twelve is Display P3.
+Dialogue: 0,0:00:24.15,0:00:30.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 45 858 l 675 858 b 683 858 689 864 689 872 l 689 961 b 689 969 683 975 675 975 l 45 975 b 37 975 31 969 31 961 l 31 872 b 31 864 37 858 45 858{\p0}
+Dialogue: 1,0:00:24.15,0:00:30.96,Cap,,0,0,0,,The second names the transfer:\Nthirteen is sRGB, sixteen is PQ,
+Dialogue: 0,0:00:30.96,0:00:34.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 153 910 l 567 910 b 575 910 581 916 581 924 l 581 961 b 581 969 575 975 567 975 l 153 975 b 145 975 139 969 139 961 l 139 924 b 139 916 145 910 153 910{\p0}
+Dialogue: 1,0:00:30.96,0:00:34.39,Cap,,0,0,0,,and eighteen is HLG.
+Dialogue: 0,0:00:34.39,0:00:38.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 45 858 l 675 858 b 682 858 689 864 689 872 l 689 961 b 689 969 682 975 675 975 l 45 975 b 38 975 31 969 31 961 l 31 872 b 31 864 38 858 45 858{\p0}
+Dialogue: 1,0:00:34.39,0:00:38.67,Cap,,0,0,0,,The third names the matrix: one\Nfor seven oh nine,
+Dialogue: 0,0:00:38.67,0:00:40.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 108 910 l 612 910 b 619 910 626 916 626 924 l 626 961 b 626 969 619 975 612 975 l 108 975 b 101 975 94 969 94 961 l 94 924 b 94 916 101 910 108 910{\p0}
+Dialogue: 1,0:00:38.67,0:00:40.96,Cap,,0,0,0,,nine for twenty twenty —
+Dialogue: 0,0:00:40.96,0:00:46.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 858 l 682 858 b 690 858 696 864 696 872 l 696 961 b 696 969 690 975 682 975 l 38 975 b 30 975 24 969 24 961 l 24 872 b 24 864 30 858 38 858{\p0}
+Dialogue: 1,0:00:40.96,0:00:46.26,Cap,,0,0,0,,and zero when there is no matrix\Nat all, plain RGB.
+Dialogue: 0,0:00:46.26,0:00:51.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 858 l 678 858 b 685 858 692 864 692 872 l 692 961 b 692 969 685 975 678 975 l 42 975 b 35 975 28 969 28 961 l 28 872 b 28 864 35 858 42 858{\p0}
+Dialogue: 1,0:00:46.26,0:00:51.33,Cap,,0,0,0,,Put them together and a whole\Ncolor pipeline fits in three digits.
+Dialogue: 0,0:00:51.33,0:00:55.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 77 910 l 643 910 b 651 910 657 916 657 924 l 657 961 b 657 969 651 975 643 975 l 77 975 b 69 975 63 969 63 961 l 63 924 b 63 916 69 910 77 910{\p0}
+Dialogue: 1,0:00:51.33,0:00:55.20,Cap,,0,0,0,,Nine, sixteen, nine is HDR10.
+Dialogue: 0,0:00:55.20,0:00:58.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 88 910 l 632 910 b 640 910 646 916 646 924 l 646 961 b 646 969 640 975 632 975 l 88 975 b 80 975 74 969 74 961 l 74 924 b 74 916 80 910 88 910{\p0}
+Dialogue: 1,0:00:55.20,0:00:58.61,Cap,,0,0,0,,One, thirteen, zero is sRGB.

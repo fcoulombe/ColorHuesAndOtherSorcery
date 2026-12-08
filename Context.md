@@ -478,15 +478,15 @@ Folders under `episodes/`, map in `series-episode-map.md`:
 | 18 | ep18-hdr10-hdr10plus | What is HDR10 and HDR10+? (NEW — inserted Dec 6, 2026, owner decision, before Dolby Vision; PRODUCED Dec 6, 2026 to build-ready from the owner-approved script draft — Rueful Umbrella, ASR timings, 8 subtitle tracks, name chips for ST 2084 / ST 2086 / MaxCLL / MaxFALL / ST 2094-40 + shown-only CTA-861.3; test segments VM-verified 64.97 / 97.37 / 85.73 / 64.47 s, expected final ≈329.4 s; finals come from the owner's Mac clean build) |
 | 19 | ep19-dolby-vision | What is Dolby Vision? (PRODUCED Dec 4, 2026; was Ep19, then Ep18 in the Dec 6 swapchain move — renumbered to Ep19 Dec 6, 2026 in the HDR10/HDR10+ insertion) |
 | 20 | ep20-swapchain-colorspace | What is VK_EXT_swapchain_colorspace? (PRODUCED Dec 4, 2026; was Ep16, then Ep19 — renumbered to Ep20 Dec 6, 2026 in the HDR10/HDR10+ insertion) |
-| 21 | ep21-rgbm | What is RGBM? (PRODUCED Dec 4, 2026; was Ep20 — renumbered Dec 6, 2026) |
-| 22 | ep22-bc6h | What is BC6H? (PRODUCED Dec 4, 2026; was Ep21 — renumbered Dec 6, 2026) |
-| 23 | ep23-light-perception | What is Light and Perception? (was Ep22 — renumbered Dec 6, 2026) |
-| 24 | ep24-optics-lenses | What is Optic and Lenses? (was Ep23 — renumbered Dec 6, 2026) |
-| 25 | ep25-display-fundamentals | Display Fundamentals (was Ep24 — renumbered Dec 6, 2026) |
-| 26 | ep26-projectors | Projectors Technology (was Ep25 — renumbered Dec 6, 2026) |
-| 27 | ep27-screens | Screens Technology (was Ep26 — renumbered Dec 6, 2026) |
-| 28 | ep28-paint | How does paint work? (was Ep27 — renumbered Dec 6, 2026) |
-| 29 | ep29-h273-cicp | H.273 / CICP (PLANNED Dec 3, 2026 — Ep10's former beat 6, not yet produced, no folder yet; was Ep28 — renumbered Dec 6, 2026) |
+| 21 | ep21-h273-cicp | What is H.273 / CICP? (MOVED UP Dec 8, 2026 from Ep29 — owner decision: it extends Ep20's label thesis; PRODUCED Dec 8, 2026 from Ep10's held beat 6 material) |
+| 22 | ep22-rgbm | What is RGBM? (PRODUCED Dec 4, 2026; was Ep21 — renumbered Dec 8, 2026 in the CICP move) |
+| 23 | ep23-bc6h | What is BC6H? (PRODUCED Dec 4, 2026; was Ep22 — renumbered Dec 8, 2026 in the CICP move) |
+| 24 | ep24-light-perception | What is Light and Perception? (was Ep23 — renumbered Dec 8, 2026 in the CICP move) |
+| 25 | ep25-optics-lenses | What is Optic and Lenses? (was Ep24 — renumbered Dec 8, 2026 in the CICP move) |
+| 26 | ep26-display-fundamentals | Display Fundamentals (was Ep25 — renumbered Dec 8, 2026 in the CICP move) |
+| 27 | ep27-projectors | Projectors Technology (was Ep26 — renumbered Dec 8, 2026 in the CICP move) |
+| 28 | ep28-screens | Screens Technology (was Ep27 — renumbered Dec 8, 2026 in the CICP move) |
+| 29 | ep29-paint | How does paint work? (was Ep28 — renumbered Dec 8, 2026 in the CICP move) |
 | 30 | ep30-rainbow | What is a rainbow? (ADDED Dec 4, 2026 — series finale; script draft in doc-review, not yet produced, no folder yet; was Ep29 — renumbered Dec 6, 2026) |
 
 Swapchain move (owner, Dec 6, 2026): VK_EXT_swapchain_colorspace
@@ -1197,3 +1197,21 @@ episodes/ep3-hsv/verify-persistent-titles/).
   step, change the script, not just the output.
 
 - EP3 BUILD FIX (Nov 28, 2026): Ep3's build_umbrella.py landscape header chain (from the persistent-title rollout) consumed filter label [lv] but loop_fc() was called without out="lv", so it emitted [v] — unlinked pad + duplicate label, ffmpeg exit 234 on every landscape beat; the owner's full build failed at Ep3 seg1. Fixed at the source (loop_fc(clip, d, out="lv")), verified by running the episode's real build_umbrella.py end-to-end on the VM (plains 179.33/179.35 s, headers verified in frames, grabs in episodes/ep3-hsv/verify-ep3fix/), synced byte-verified. Lesson: rollout test harnesses must execute the shipped build script's literal filter strings, not a parallel replica chain — the replica wired [lv] correctly and masked the bug. Details in episodes/ep3-hsv/manifest.md.
+
+CICP move (owner, Dec 8, 2026): H.273 / CICP moved from Episode 29
+to Episode 21, immediately after swapchain — the swapchain episode's
+"a label, not a conversion" thesis is CICP's whole subject, and its
+code points namecheck Ep10's BT standards, Ep11–13's matrix and
+Ep16/17's PQ (transfer 16) and HLG (transfer 18). RGBM -> 22,
+BC6H -> 23, Light -> 24, Optics -> 25, Display -> 26, Projectors
+-> 27, Screens -> 28, Paint -> 29; rainbow stays 30. The 8 produced
+folders were renamed to match, cards/outros regenerated at the new
+positional hues (CICP 230.2°, RGBM 7.7°, BC6H 145.2°, Light 282.7°,
+Optics 60.2°, Display 197.7°, Projectors 335.2°, Screens 112.7°,
+Paint 250.2°), and stale drawn "Episode N" corner labels in four
+panels.py files (Light 13, Optics 15, Projectors 17, Paint 19 —
+pre-Dec-6 numbers) were corrected to the new numbers. The spoken
+cross-reference audit found NO numbered references in Ep20–28
+narration (relative references only — Display's "next episode /
+next-but-one" still land on Projectors / Screens), so no
+re-records were needed; Ep20's staging (ueqVTpBPNSw) stands.

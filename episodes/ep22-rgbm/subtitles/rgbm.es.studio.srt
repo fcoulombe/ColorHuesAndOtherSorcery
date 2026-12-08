@@ -1,0 +1,283 @@
+1
+00:00:10,000 --> 00:00:12,000
+Aquí tienes un problema familiar.
+
+2
+00:00:12,000 --> 00:00:18,498
+Tienes datos HDR — un mapa de luz, una sonda de reflexión, algo con brillo real,
+
+3
+00:00:18,498 --> 00:00:20,935
+valores muy por encima de uno.
+
+4
+00:00:20,935 --> 00:00:26,315
+Y el hardware que tienes delante te ofrece una textura ordinaria de ocho bits
+
+5
+00:00:26,315 --> 00:00:30,543
+y nada más: sin medios flotantes, sin compresión por bloques HDR.
+
+6
+00:00:30,543 --> 00:00:33,196
+Ocho bits por canal se detienen en uno.
+
+7
+00:00:33,196 --> 00:00:35,674
+Todo lo que es más brillante se recorta.
+
+8
+00:00:35,674 --> 00:00:36,317
+El truco
+
+9
+00:00:36,317 --> 00:00:41,457
+que da nombre a este episodio es una forma de colar ese brillo de todos modos.
+
+10
+00:00:41,457 --> 00:00:45,283
+Divides el color por un único multiplicador antes de guardarlo,
+
+11
+00:00:45,283 --> 00:00:51,022
+lo que baja los valores al rango que una textura de ocho bits puede contener.
+
+12
+00:00:51,022 --> 00:00:56,978
+Y el multiplicador en sí va al único canal que no estabas usando: el alfa.
+
+13
+00:00:56,978 --> 00:00:57,753
+Al muestrear,
+
+14
+00:00:57,753 --> 00:01:03,176
+el shader vuelve a leer el multiplicador desde el alfa y multiplica una vez,
+
+15
+00:01:03,176 --> 00:01:05,500
+y el brillo original queda restaurado.
+
+16
+00:01:05,500 --> 00:01:09,457
+Cuatro canales de ocho bits, que transportan luz mucho más allá de uno.
+
+17
+00:01:10,183 --> 00:01:12,618
+La idea es más antigua de lo que parece.
+
+18
+00:01:12,618 --> 00:01:16,743
+El formato de imagen Radiance lo hizo primero, con RGBE:
+
+19
+00:01:16,743 --> 00:01:23,343
+tres canales de color de ocho bits, y el cuarto byte con un exponente compartido —
+
+20
+00:01:23,343 --> 00:01:29,118
+una sola potencia de dos que vuelve a escalar los tres canales al decodificar.
+
+21
+00:01:29,118 --> 00:01:34,074
+RGBM mantiene la forma y cambia el exponente por un multiplicador.
+
+22
+00:01:34,074 --> 00:01:38,157
+El color almacenado es el color verdadero dividido por ese multiplicador,
+
+23
+00:01:38,157 --> 00:01:44,096
+y el alfa guarda el multiplicador en sí, escalado frente a un máximo que tú eliges.
+
+24
+00:01:44,096 --> 00:01:46,035
+Decodificar es una sola multiplicación:
+
+25
+00:01:46,035 --> 00:01:51,466
+el color resultante es igual al color almacenado por el alfa por ese máximo.
+
+26
+00:01:51,466 --> 00:01:53,596
+Y el máximo es un dial.
+
+27
+00:01:53,596 --> 00:01:57,369
+Lo subes y la textura puede contener luz más brillante —
+
+28
+00:01:57,369 --> 00:01:59,084
+pero los mismos doscientos cincuenta
+
+29
+00:01:59,084 --> 00:02:02,857
+y seis pasos ahora se estiran sobre un rango más amplio,
+
+30
+00:02:02,857 --> 00:02:05,944
+y los degradados oscuros suaves se rompen en bandas.
+
+31
+00:02:05,944 --> 00:02:08,703
+Lo bajas y los pasos se mantienen finos,
+
+32
+00:02:08,703 --> 00:02:11,118
+pero los valores brillantes se recortan antes.
+
+33
+00:02:11,118 --> 00:02:14,002
+Otra cosa que te da el compartir:
+
+34
+00:02:14,002 --> 00:02:18,122
+como los tres canales se dividen por el mismo número,
+
+35
+00:02:18,122 --> 00:02:19,770
+sus proporciones nunca cambian.
+
+36
+00:02:19,770 --> 00:02:21,618
+El brillo se comprime.
+
+37
+00:02:21,618 --> 00:02:23,226
+El tono queda intacto.
+
+38
+00:02:23,957 --> 00:02:28,044
+Ahora, el defecto honesto, y está integrado en el truco.
+
+39
+00:02:28,044 --> 00:02:31,914
+El filtrado de texturas no sabe que nada de esto está pasando.
+
+40
+00:02:31,914 --> 00:02:36,040
+Cuando el hardware filtra la textura de forma bilineal,
+
+41
+00:02:36,040 --> 00:02:37,874
+promedia los valores almacenados:
+
+42
+00:02:37,874 --> 00:02:42,000
+los colores codificados y los multiplicadores codificados, por separado.
+
+43
+00:02:42,000 --> 00:02:47,723
+Pero el promedio de dos colores codificados no es la codificación de la luz
+
+44
+00:02:47,723 --> 00:02:48,131
+promedio.
+
+45
+00:02:48,131 --> 00:02:52,496
+Dos téxeles vecinos con multiplicadores distintos se decodifican en brillos muy
+
+46
+00:02:52,496 --> 00:02:52,892
+diferentes,
+
+47
+00:02:52,892 --> 00:02:59,240
+y promediarlos antes de decodificar cae en un punto que no es ninguno de los dos.
+
+48
+00:02:59,240 --> 00:03:00,805
+¿Dónde se nota?
+
+49
+00:03:00,805 --> 00:03:06,109
+Exactamente donde el brillo cambia más rápido: en los bordes de alto contraste.
+
+50
+00:03:06,109 --> 00:03:11,978
+Un téxel de mapa de luz brillante junto a uno oscuro filtra el color equivocado a
+
+51
+00:03:11,978 --> 00:03:16,746
+través del borde — una franja demasiado brillante, o un halo demasiado oscuro,
+
+52
+00:03:16,746 --> 00:03:20,414
+y los mipmaps heredan el mismo error en cada nivel.
+
+53
+00:03:20,414 --> 00:03:26,042
+Los datos que RGBM suele transportar son suaves — mapas de luz, sondas,
+
+54
+00:03:26,042 --> 00:03:30,370
+degradados suaves — y por eso el defecto es soportable.
+
+55
+00:03:30,370 --> 00:03:32,979
+Pero nunca desaparece.
+
+56
+00:03:32,979 --> 00:03:37,522
+Estás filtrando números que no son luz, y los bordes lo saben.
+
+57
+00:03:38,254 --> 00:03:42,471
+Entonces, ¿dónde se usa RGBM en realidad?
+
+58
+00:03:42,471 --> 00:03:47,363
+Dondequiera que los datos sean HDR y el presupuesto de hardware no lo sea.
+
+59
+00:03:47,363 --> 00:03:52,320
+Los mapas de luz son el caso clásico: iluminación precalculada con rango real,
+
+60
+00:03:52,320 --> 00:03:56,515
+enviada a máquinas que quizá solo tengan texturas de ocho bits.
+
+61
+00:03:56,515 --> 00:04:00,950
+Las sondas de luz y las sondas de reflexión viajan en él por la misma razón.
+
+62
+00:04:00,950 --> 00:04:04,757
+Y tuvo una larga carrera en el HDR móvil,
+
+63
+00:04:04,757 --> 00:04:09,832
+en teléfonos y tabletas cuyas GPU no tenían texturas de medio flotante,
+
+64
+00:04:09,832 --> 00:04:15,754
+o cobraban demasiado por ellas, y no tenían compresión por bloques HDR en absoluto.
+
+65
+00:04:15,754 --> 00:04:19,254
+Ese es el lugar de RGBM en la familia.
+
+66
+00:04:19,254 --> 00:04:22,687
+No es un formato que el hardware entienda —
+
+67
+00:04:22,687 --> 00:04:27,645
+el hardware ve una textura ordinaria de ocho bits y un canal alfa.
+
+68
+00:04:27,645 --> 00:04:32,934
+Lo HDR vive por completo en una convención entre el codificador
+
+69
+00:04:32,934 --> 00:04:35,819
+y una multiplicación en tu shader.
+
+70
+00:04:35,819 --> 00:04:40,711
+Cuando el hardware te ofrece almacenamiento HDR real, lo tomas.
+
+71
+00:04:40,711 --> 00:04:44,037
+RGBM es el truco que guardas para cuando no lo hace.
