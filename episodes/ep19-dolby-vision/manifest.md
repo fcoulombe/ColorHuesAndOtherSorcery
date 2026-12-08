@@ -293,3 +293,53 @@ the owner's clean rebuild (clean_all + build_all
 ep19-dolby-vision — clean mandatory, take changed) produces the
 finals at ≈281.7 s with the new Ep19 cards (hue 315.1°) feeding
 the same build.
+
+## Dec 7, 2026 — HDR fact-check fixes (owner-approved) + capitalization sweep
+
+Source: files/doc-review/hdr-block-fact-check-2026-12-07.md;
+owner decision Dec 7, 2026: fix the wrong line and all 7
+imprecise ones. This episode carries 2 of the 8 fixes, applied
+by single-sentence splices (Rueful Umbrella, speech-RMS level
+match, ASR word-edge cuts, pauses preserved, 5 ms crossfades;
+pre-fix takes kept as audio-umbrella/beatN-pre-fact-check.bak.mp3):
+
+1. Beat 1 (WRONG — the audit's only wrong line) — OLD: "Its
+   heritage is dual-layer: early profiles carried a base layer
+   that any H D R ten display could show, plus an enhancement
+   layer that rebuilt the full-quality picture on top." NEW:
+   "Its heritage is dual-layer: the first profiles paired a
+   base layer an ordinary S D R display could show with an
+   enhancement layer that rebuilt the full-quality picture on
+   top — and on Ultra H D Blu-ray, that base layer is H D R
+   ten itself." (Early dual-layer profiles 0/2/4 had SDR bases;
+   the HDR10 base is Profile 7 / UHD Blu-ray.) Gain 0.920;
+   take 59.00 → 64.41 s; ASR similarity 0.994; built seg1
+   verified.
+2. Beat 3 (IMPRECISE) — OLD ending: "…dynamic metadata, scene
+   by scene, authored in much the same way." NEW: "H D R ten
+   plus — last episode's subject — does a similar job on the
+   same P Q base: dynamic metadata, scene by scene — but where
+   Dolby's trims are authored by the colourist, H D R ten plus
+   metadata is measured from the picture itself: scene
+   statistics and tone-curve parameters, generated at
+   mastering." Gain 0.789; take 64.93 → 75.14 s; ASR
+   similarity 0.990; built seg3 verified.
+
+script.md, panels.py (NARR) and make_subtitles.py updated,
+every other sentence byte-identical; timings.json regenerated;
+subtitles regenerated in all 8 languages (en 81 · fr 77 ·
+es 76 · it 73 · pt-br 68 · pt-pt 69 · zh 64 · pa 67
+cues) with Studio SRTs. Segments (VM test build): 70.18 /
+76.50 / 82.01 / 53.12 s; chapters: beats 2–4 now start
+1:20 / 2:36 / 3:58; corrected finals ≈ 298.7 s. The old
+staging https://youtu.be/nYvyz2gLxtU is already superseded;
+the corrected cut stages fresh after the owner's clean rebuild.
+
+CAPITALIZATION (Context.md standard 17): headers to Title Case
+("PQ, Plus Intent", "The Open Rival", "A Product, Not Just a
+Format"); sentence-style annotations capitalized ("A licensed,
+certified ecosystem — end to end", "Most delivery today: a
+single layer of PQ", "The television follows the trims", …);
+noun-phrase labels to Title Case ("Authoring Tools",
+"Enhancement Layer", "Mastering Display", "Shot by Shot",
+…). All four beats' clips re-rendered.

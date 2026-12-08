@@ -8,7 +8,7 @@ Nov 26, 2026): every page is complete from frame 1; the only motion
 is the PQ marker sweep and the per-scene metadata playhead, which
 demonstrate their concepts. (The narration-synced highlight ring was
 retired series-wide Nov 28, 2026.)
-Sentence case throughout (standard 11). 30 fps native (standard 10),
+Capitalization standard throughout (Dec 7, 2026). 30 fps native (standard 10),
 FULL segment length per beat (narration duration / 0.92, the build's
 own formula), so the build never loops these clips.
 Output: clips/portrait/beatN.mp4.
@@ -122,10 +122,10 @@ def base2():
         dr.rectangle([51, y + 51, 51 + int(618 * pct / 100), y + 115], fill=col)
         dr.text((48, y + 126), f"{pct:.1f}%", font=F(FB, 30), fill=ACC_TXT if col == ACC else col)
     dr.text((48, 800), "Wider gamut stretches the bits —", font=F(FR, 27), fill=MUT)
-    dr.text((48, 842), "work in 16-bit for smooth gradients", font=F(FB, 28), fill=FG)
+    dr.text((48, 842), "Work in 16-bit for smooth gradients", font=F(FB, 28), fill=FG)
     dr.rounded_rectangle([48, 940, 672, 1060], 12, outline=ACC, width=3)
     dr.text((70, 968), "ACES — the Academy's system,", font=F(FB, 26), fill=ACC_TXT)
-    dr.text((70, 1006), "built for exactly this", font=F(FB, 26), fill=ACC_TXT)
+    dr.text((70, 1006), "Built for exactly this", font=F(FB, 26), fill=ACC_TXT)
     return im
 def frame2(t):
     return base(2, base2)
@@ -240,7 +240,7 @@ def base5():
         dr.text((x + 14, y + 18), f"Scene {i + 1}", font=F(FB, 24), fill=FG)
         dr.text((x + 14, y + 58), f"{SCENE_NITS[i]} nits", font=F(FB, 24), fill=(200, 200, 205))
     dr.text((48, 1130), "Full information per scene —", font=F(FB, 26), fill=FG)
-    dr.text((48, 1170), "not one average guess", font=F(FB, 26), fill=FG)
+    dr.text((48, 1170), "Not one average guess", font=F(FB, 26), fill=FG)
     return im
 def frame5(t):
     im = base(5, base5); dr = ImageDraw.Draw(im)
@@ -270,7 +270,7 @@ def base6():
     dr.rectangle([48, 470, 672, 600], outline=ACC, width=3)
     dr.text((64, 518), "Enhancement — full quality", font=F(FB, 25), fill=(20, 16, 8))
     dr.text((48, 680), "Dynamic metadata: per shot,", font=F(FR, 27), fill=MUT)
-    dr.text((48, 720), "per frame — tuned to your display", font=F(FR, 27), fill=MUT)
+    dr.text((48, 720), "Per frame — tuned to your display", font=F(FR, 27), fill=MUT)
     y = 830; dr.text((48, y - 44), "Mastering — DCI-P3 coverage", font=F(FB, 27), fill=FG)
     dr.rectangle([48, y, 672, y + 76], outline=(90, 90, 98), width=3)
     dr.rectangle([51, y + 3, 51 + int(618 * 99.0 / 100), y + 73], fill=CYAN)

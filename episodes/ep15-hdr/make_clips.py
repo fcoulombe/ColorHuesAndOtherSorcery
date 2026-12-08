@@ -8,7 +8,7 @@ genuine demonstrations (the PQ marker sweeping code value → nits, the
 per-scene metadata playhead). A narration highlight ring followed the
 sentence windows until it was retired series-wide Nov 28, 2026.
 All text is PIL-rendered here
-(programmatic, localizable), sentence case (standard 11). Frames:
+(programmatic, localizable), capitalization standard (Dec 7, 2026: Title Case titles, sentence case annotations). Frames:
 1280x720, 30 fps native (standard 10), FULL segment length per beat
 (segment = narration duration / 0.92, the build's own formula), so the
 build never loops these clips. Beats:
@@ -147,7 +147,7 @@ def base2():
         dr.rectangle([x0 + 3, y + 3, x0 + 3 + int((bw - 6) * pct / 100), y + 55], fill=col)
         dr.text((x0 + bw + 22, y + 10), f"{pct:.1f}%", font=F(FB, 31), fill=ACC_TXT if col == ACC else col)
     dr.text((90, 486), "Wider gamut = same bits stretched further apart", font=F(FR, 27), fill=MUT)
-    dr.text((90, 530), "→ work in 16-bit to keep gradients smooth", font=F(FB, 29), fill=FG)
+    dr.text((90, 530), "→ Work in 16-bit to keep gradients smooth", font=F(FB, 29), fill=FG)
     dr.rounded_rectangle([90, 596, 900, 664], 12, outline=ACC, width=3)
     dr.text((114, 614), "ACES — the Academy's system, built for exactly this", font=F(FB, 26), fill=ACC_TXT)
     return im
@@ -310,8 +310,8 @@ def base6():
     dr.rectangle([x0, 330, x0 + bw, 440], outline=ACC, width=3)
     dr.text((x0 + 16, 368), "Enhancement layer — restores full quality", font=F(FB, 24), fill=(20, 16, 8))
     dr.text((790, 190), "Dynamic metadata:", font=F(FB, 27), fill=FG)
-    dr.text((790, 232), "per shot, per frame —", font=F(FR, 26), fill=MUT)
-    dr.text((790, 268), "tuned to your display", font=F(FR, 26), fill=MUT)
+    dr.text((790, 232), "Per shot, per frame —", font=F(FR, 26), fill=MUT)
+    dr.text((790, 268), "Tuned to your display", font=F(FR, 26), fill=MUT)
     y = 520; dr.text((90, y - 42), "Mastering gamut — DCI-P3 coverage", font=F(FB, 26), fill=FG)
     dr.rectangle([90, y, 1090, y + 58], outline=(90, 90, 98), width=3)
     dr.rectangle([93, y + 3, 93 + int(994 * 99.0 / 100), y + 55], fill=CYAN)

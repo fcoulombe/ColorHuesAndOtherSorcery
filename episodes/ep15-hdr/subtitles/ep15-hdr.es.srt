@@ -35,197 +35,209 @@ Todo ese paquete es lo que Rec.2100 estandariza,
 y el episodio diez desglosa ese estándar.
 
 10
-00:00:33,043 --> 00:00:34,715
+00:00:33,043 --> 00:00:34,458
 Empecemos por el color.
 
 11
-00:00:34,715 --> 00:00:40,147
+00:00:34,458 --> 00:00:39,059
 Mide una gama frente a todos los colores que un humano puede ver,
 
 12
-00:00:40,147 --> 00:00:43,908
+00:00:39,059 --> 00:00:42,243
 el diagrama CIE 1931, y las diferencias son enormes.
 
 13
-00:00:43,908 --> 00:00:45,580
+00:00:42,243 --> 00:00:43,659
 Rec.2020 cubre el setenta
 
 14
-00:00:45,580 --> 00:00:50,176
+00:00:43,659 --> 00:00:47,551
 y cinco coma ocho por ciento de todos los colores visibles.
 
 15
-00:00:50,176 --> 00:00:54,355
+00:00:47,551 --> 00:00:51,090
 DCI-P3 cubre el cincuenta y tres coma seis por ciento.
 
 16
-00:00:54,355 --> 00:00:56,445
+00:00:51,090 --> 00:00:52,859
 Rec.709, el antiguo estándar SDR,
 
 17
-00:00:56,445 --> 00:01:00,623
+00:00:52,859 --> 00:00:56,397
 cubre solo el treinta y cinco coma nueve por ciento.
 
 18
-00:01:00,623 --> 00:01:04,384
-Una gama más amplia estira más los mismos bits,
+00:00:56,397 --> 00:00:59,936
+Una gama más amplia estira más los mismos bits —
 
 19
-00:01:04,384 --> 00:01:08,981
-así que se recomiendan dieciséis bits para trabajar en gama amplia,
+00:00:59,936 --> 00:01:03,475
+por eso la entrega HDR usa diez o doce bits,
 
 20
-00:01:08,981 --> 00:01:10,653
-para mantener degradados suaves.
+00:01:03,475 --> 00:01:07,367
+y por eso formatos de producción como ACES almacenan la imagen
 
 21
-00:01:10,653 --> 00:01:14,414
-Y ACES, el sistema de codificación de la Academia,
+00:01:07,367 --> 00:01:10,198
+como flotantes de dieciséis bits en media precisión,
 
 22
-00:01:14,414 --> 00:01:16,921
-fue creado exactamente para ese trabajo.
+00:01:10,198 --> 00:01:11,613
+para mantener degradados suaves.
 
 23
+00:01:11,613 --> 00:01:14,798
+Y ACES, el sistema de codificación de la Academia,
+
+24
+00:01:14,798 --> 00:01:16,921
+fue creado exactamente para ese trabajo.
+
+25
 00:01:16,921 --> 00:01:19,361
 Ahora, la función de transferencia.
 
-24
+26
 00:01:19,361 --> 00:01:23,754
 PQ, el Perceptual Quantizer, publicado como SMPTE ST 2084,
 
-25
+27
 00:01:23,754 --> 00:01:26,194
 sustituye por completo al gamma.
 
-26
+28
 00:01:26,194 --> 00:01:29,123
 Sus valores, de cero a uno,
 
-27
+29
 00:01:29,123 --> 00:01:35,468
 corresponden a cero a diez mil candelas por metro cuadrado: diez mil nits.
 
-28
+30
 00:01:35,468 --> 00:01:40,348
 Está construido en torno a cómo percibimos realmente las bandas.
 
-29
+31
 00:01:40,348 --> 00:01:44,741
 Doce bits de PQ no muestran ninguna banda visible,
 
-30
+32
 00:01:44,741 --> 00:01:51,086
 donde una simple curva de potencia estirada al mismo rango necesitaría quince bits.
 
-31
+33
 00:01:51,086 --> 00:01:56,454
 PQ es el motor dentro de HDR10, HDR10+ y Dolby Vision.
 
-32
-00:01:56,454 --> 00:01:59,156
+34
+00:01:56,454 --> 00:01:58,859
 HLG, Hybrid Log-Gamma, toma otro camino.
 
-33
-00:01:59,156 --> 00:02:03,208
+35
+00:01:58,859 --> 00:02:02,467
 Fue desarrollado conjuntamente por la BBC y la NHK.
 
-34
-00:02:03,208 --> 00:02:07,711
+36
+00:02:02,467 --> 00:02:06,476
 En las sombras se comporta como la familiar curva gamma.
 
-35
-00:02:07,711 --> 00:02:14,465
+37
+00:02:06,476 --> 00:02:12,488
 En las luces altas cambia a una curva logarítmica, de donde viene su nombre híbrido.
 
-36
-00:02:14,465 --> 00:02:19,418
-Como su mitad de sombra coincide con SDR, HLG es retrocompatible:
-
-37
-00:02:19,418 --> 00:02:23,471
-una pantalla SDR aún puede mostrar una imagen aceptable.
-
 38
-00:02:23,471 --> 00:02:29,324
-El propio formato HLG combina primarios BT.2020 con una profundidad de diez bits.
+00:02:12,488 --> 00:02:17,700
+Como su mitad de sombra sigue la curva gamma familiar, HLG es retrocompatible:
 
 39
+00:02:17,700 --> 00:02:18,902
+una pantalla SDR
+
+40
+00:02:18,902 --> 00:02:24,113
+que puede manejar el contenedor Rec. 2020 aún puede mostrar una imagen aceptable.
+
+41
+00:02:24,113 --> 00:02:29,324
+El propio formato HLG combina primarios BT.2020 con una profundidad de diez bits.
+
+42
 00:02:29,324 --> 00:02:32,044
 Un brillo tan extremo necesita instrucciones.
 
-40
+43
 00:02:32,044 --> 00:02:37,031
 HDR10 lleva metadatos estáticos: una sola descripción para toda la película.
 
-41
+44
 00:02:37,031 --> 00:02:42,471
 ST 2086 registra el volumen de color de la pantalla de masterización,
 
-42
+45
 00:02:42,471 --> 00:02:47,004
 mientras que MaxCLL y MaxFALL registran el píxel más brillante
 
-43
+46
 00:02:47,004 --> 00:02:49,724
 y el fotograma medio más brillante.
 
-44
+47
 00:02:49,724 --> 00:02:51,084
 Útil, pero fijo.
 
-45
+48
 00:02:51,084 --> 00:02:55,618
 HDR10+ hace esos metadatos dinámicos: se actualizan escena a escena,
 
-46
+49
 00:02:55,618 --> 00:02:57,884
 o incluso fotograma a fotograma,
 
-47
+50
 00:02:57,884 --> 00:03:03,324
 para que cada pantalla haga el mapeo tonal con la imagen completa,
 
-48
+51
 00:03:03,324 --> 00:03:05,591
 no con una media aproximada.
 
-49
+52
 00:03:05,591 --> 00:03:07,256
 Dolby Vision llegó primero.
 
-50
+53
 00:03:07,256 --> 00:03:11,835
 Lanzado en dos mil catorce, fue el primer formato HDR disponible.
 
-51
+54
 00:03:11,835 --> 00:03:13,500
 También usa metadatos dinámicos,
 
-52
+55
 00:03:13,500 --> 00:03:17,663
 ajustando la imagen plano a plano o fotograma a fotograma,
 
-53
+56
 00:03:17,663 --> 00:03:20,993
 según lo que tu pantalla puede hacer realmente.
 
-54
+57
 00:03:20,993 --> 00:03:24,324
 Algunos perfiles entregan dos capas: una capa base,
 
-55
+58
 00:03:24,324 --> 00:03:29,735
 más una capa de mejora que reconstruye la imagen a plena calidad encima.
 
-56
+59
 00:03:29,735 --> 00:03:34,314
 Y sus pantallas de masterización deben cubrir al menos el noventa
 
-57
+60
 00:03:34,314 --> 00:03:36,812
 y nueve por ciento de DCI-P3.
 
-58
+61
 00:03:36,812 --> 00:03:41,391
 El HDR, al final, es rango, color e instrucciones, trabajando juntos.

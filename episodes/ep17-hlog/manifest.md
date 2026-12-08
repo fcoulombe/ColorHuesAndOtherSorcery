@@ -207,3 +207,45 @@ Staged from the Dec 6, 2026 launch package as https://youtu.be/8qldg_AiIGg (Unli
 ## Dec 6, 2026 — Folder renamed
 
 Folder renamed ep18-hlog → ep17-hlog so the folder slug matches the episode number (Ep17), per the owner's Dec 6, 2026 decision. In-folder slug references (build/subtitle/timing scripts, subtitle filenames, out/ cut names) updated to match; earlier entries in this manifest keep the old slug as written.
+
+## Dec 7, 2026 — HDR fact-check fix (owner-approved) + capitalization sweep
+
+Source: files/doc-review/hdr-block-fact-check-2026-12-07.md;
+owner decision Dec 7, 2026: fix the wrong line and all 7
+imprecise ones. This episode carries 1 of the 8 fixes, applied
+by single-sentence splice (Rueful Umbrella, speech-RMS level
+match, ASR word-edge cuts, pauses preserved, 5 ms crossfades;
+pre-fix take kept as audio-umbrella/beat2-pre-fact-check.bak.mp3):
+
+1. Beat 2 (IMPRECISE) — OLD: "And because the dark half is
+   literally the S D R curve, an S D R display does not need to
+   understand any of this: it reads the signal as an ordinary
+   picture, highlights and all, rolled off by the log segment
+   instead of clipped." NEW: "And because the dark half follows
+   the same kind of gamma curve S D R cameras have always used,
+   an S D R display that understands the Rec. twenty twenty
+   container can still show a watchable picture: it reads the
+   signal as an ordinary picture, with the highlights compressed
+   by the log segment instead of clipped." Gain 0.971; take
+   53.88 → 58.17 s. ASR similarity 1.000; built seg2 verified.
+
+script.md, panels.py (NARR) and make_subtitles.py updated,
+every other sentence byte-identical; timings.json regenerated;
+subtitles regenerated in all 8 languages (en 76 · fr 66 ·
+es 66 · it 66 · pt-br 64 · pt-pt 63 · zh 56 · pa 59
+cues) with Studio SRTs. Segments (VM test build): 68.75 /
+63.81 / 62.44 / 62.31 s; chapters: beats 3–4 now start
+2:22 / 3:25; corrected finals ≈ 274.2 s. The staged upload
+https://youtu.be/8qldg_AiIGg carries the OLD line and is
+replaced after the owner's clean rebuild.
+
+CAPITALIZATION (Context.md standard 17): headers to Title Case
+("The Other Transfer Function", "The Hybrid Curve",
+"Scene-Referred, No Metadata", "Two Siblings, Two Problems");
+sentence-style annotations capitalized ("A colourist fixes the
+scale", "Gamma where SDR lives", "Log where the HDR headroom
+is", "Neither curve is the better one — each fits its pipe",
+…); noun-phrase labels to Title Case ("Live Camera", "Grading
+Suite", "Stadium Screen", "Older SDR Set", "Finished Film",
+"System Gamma", "Scene Light (Relative)", …). Formula labels
+("signal > 0.5:") untouched. All four beats' clips re-rendered.

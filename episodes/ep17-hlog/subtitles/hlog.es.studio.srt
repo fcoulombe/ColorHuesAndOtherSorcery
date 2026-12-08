@@ -1,0 +1,259 @@
+1
+00:00:10,000 --> 00:00:12,507
+El episodio anterior desarmó PQ,
+
+2
+00:00:12,507 --> 00:00:17,522
+una de las dos funciones de transferencia que estandariza BT.2100.
+
+3
+00:00:17,522 --> 00:00:19,000
+Esta es la otra.
+
+4
+00:00:19,000 --> 00:00:25,270
+HLG — Hybrid Log-Gamma — fue desarrollado conjuntamente por la BBC y la NHK,
+
+5
+00:00:25,270 --> 00:00:30,644
+y fue moldeado por un problema que PQ nunca tuvo que resolver:
+
+6
+00:00:30,644 --> 00:00:32,435
+la transmisión en vivo.
+
+7
+00:00:32,435 --> 00:00:37,435
+Una emisora envía una sola señal, una sola vez, a todas las pantallas del país.
+
+8
+00:00:37,435 --> 00:00:40,022
+No hay ninguna sesión de masterización en la
+
+9
+00:00:40,022 --> 00:00:42,609
+que el programa se corrija plano a plano.
+
+10
+00:00:42,609 --> 00:00:45,457
+Puede que no haya metadatos en los que valga la pena confiar.
+
+11
+00:00:45,457 --> 00:00:51,043
+Y la mayor parte del público sigue viendo en televisores SDR comunes.
+
+12
+00:00:51,043 --> 00:00:56,000
+Sea cual sea la señal HDR, tiene que sobrevivir a todo eso.
+
+13
+00:00:56,000 --> 00:00:59,870
+HLG es lo que obtienes cuando esas son las restricciones.
+
+14
+00:00:59,870 --> 00:01:03,694
+Es la respuesta de la transmisión a la misma pregunta
+
+15
+00:01:03,694 --> 00:01:06,370
+que PQ responde para el contenido masterizado.
+
+16
+00:01:06,370 --> 00:01:11,468
+Como PQ, combina los primarios BT.2020 con una profundidad de diez bits:
+
+17
+00:01:11,468 --> 00:01:15,717
+el paquete alrededor de la curva es casi el mismo.
+
+18
+00:01:15,717 --> 00:01:17,978
+Solo difiere la filosofía de la curva.
+
+19
+00:01:18,708 --> 00:01:20,773
+El nombre es la receta.
+
+20
+00:01:20,773 --> 00:01:23,621
+Híbrido: dos curvas en una.
+
+21
+00:01:23,621 --> 00:01:28,259
+La mitad inferior de la señal sigue la familiar curva gamma:
+
+22
+00:01:28,259 --> 00:01:32,053
+la misma forma que el SDR ha usado siempre,
+
+23
+00:01:32,053 --> 00:01:35,425
+la forma que toda pantalla común ya habla.
+
+24
+00:01:35,425 --> 00:01:38,977
+Luego, en un codo situado aproximadamente a mitad de la señal,
+
+25
+00:01:38,977 --> 00:01:41,882
+la curva le pasa el relevo a un logaritmo.
+
+26
+00:01:41,882 --> 00:01:43,560
+La mitad brillante es logarítmica:
+
+27
+00:01:43,560 --> 00:01:47,921
+cada duplicación de la luz ocupa el mismo paso de señal, de modo
+
+28
+00:01:47,921 --> 00:01:53,289
+que un amplio rango de luces altas se comprime en la mitad superior del espacio de
+
+29
+00:01:53,289 --> 00:01:54,295
+código sin aplastarse.
+
+30
+00:01:54,295 --> 00:01:56,991
+Gamma donde vive el SDR.
+
+31
+00:01:56,991 --> 00:02:00,186
+Logaritmo donde está el margen HDR.
+
+32
+00:02:00,186 --> 00:02:04,620
+Y como la mitad oscura es literalmente la curva SDR,
+
+33
+00:02:04,620 --> 00:02:08,610
+una pantalla SDR no necesita entender nada de esto:
+
+34
+00:02:08,610 --> 00:02:13,044
+lee la señal como una imagen común, luces altas incluidas,
+
+35
+00:02:13,044 --> 00:02:17,034
+atenuadas por el segmento logarítmico en lugar de recortadas.
+
+36
+00:02:17,763 --> 00:02:24,589
+HLG está referido a la escena, y es relativo: como la gamma, y a diferencia de PQ.
+
+37
+00:02:24,589 --> 00:02:28,741
+Un valor de código en HLG no es un número de nits.
+
+38
+00:02:28,741 --> 00:02:32,587
+Es una posición dentro del propio rango de la escena,
+
+39
+00:02:32,587 --> 00:02:34,894
+producida frente a una referencia nominal,
+
+40
+00:02:34,894 --> 00:02:39,893
+y la pantalla lo estira hasta el pico que esa pantalla realmente tiene.
+
+41
+00:02:39,893 --> 00:02:43,082
+La pantalla da el último paso por sí misma,
+
+42
+00:02:43,082 --> 00:02:47,334
+a través de la función de transferencia opto-óptica — la OOTF —,
+
+43
+00:02:47,334 --> 00:02:51,586
+cuya gamma del sistema crece con el brillo pico de la pantalla,
+
+44
+00:02:51,586 --> 00:02:56,546
+de modo que una pantalla más brillante muestra la misma señal con más contraste.
+
+45
+00:02:56,546 --> 00:02:58,785
+Y no hay metadatos.
+
+46
+00:02:58,785 --> 00:03:02,133
+Ni por escena, ni estáticos: ninguno.
+
+47
+00:03:02,133 --> 00:03:06,415
+Una sola producción, todos los receptores, ninguna negociación.
+
+48
+00:03:06,415 --> 00:03:11,154
+Los formatos PQ se apoyan en los metadatos para negociar con la pantalla.
+
+49
+00:03:11,154 --> 00:03:15,933
+HLG no puede: una señal en vivo tiene que sostenerse por sí sola por completo,
+
+50
+00:03:15,933 --> 00:03:19,437
+así que el formato no lleva nada más que la imagen.
+
+51
+00:03:20,170 --> 00:03:25,322
+Así que las dos funciones de transferencia de BT.2100 no son rivales.
+
+52
+00:03:25,322 --> 00:03:29,083
+Son respuestas a dos problemas de entrega diferentes.
+
+53
+00:03:29,083 --> 00:03:34,696
+PQ es absoluto y referido a la pantalla, pensado para el contenido masterizado —
+
+54
+00:03:34,696 --> 00:03:38,705
+películas y streaming —, donde un colorista fija la escala
+
+55
+00:03:38,705 --> 00:03:42,713
+y los metadatos pueden viajar con el contenido para describirla.
+
+56
+00:03:42,713 --> 00:03:47,702
+HLG es relativo y referido a la escena, pensado para la transmisión en vivo,
+
+57
+00:03:47,702 --> 00:03:51,265
+donde una sola señal tiene que ser sus propias instrucciones
+
+58
+00:03:51,265 --> 00:03:55,540
+y aun así llegar de forma aceptable a cada pantalla que encuentra.
+
+59
+00:03:55,540 --> 00:03:59,148
+El compromiso es real, y vale la pena decirlo con claridad.
+
+60
+00:03:59,148 --> 00:04:04,051
+El espectador SDR de una transmisión HLG ve una imagen decente:
+
+61
+00:04:04,051 --> 00:04:08,953
+no la imagen que le habría dado una corrección SDR dedicada.
+
+62
+00:04:08,953 --> 00:04:14,611
+Y el espectador HDR está confiando en las decisiones de la pantalla más de lo
+
+63
+00:04:14,611 --> 00:04:16,496
+que PQ jamás le pide.
+
+64
+00:04:16,496 --> 00:04:18,800
+Ninguna de las dos curvas es la mejor.
+
+65
+00:04:18,800 --> 00:04:22,235
+Cada una es la forma correcta para el conducto por el que tiene que viajar.

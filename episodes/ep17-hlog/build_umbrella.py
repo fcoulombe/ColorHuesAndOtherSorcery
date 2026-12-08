@@ -278,8 +278,8 @@ def loop_fc(clip, target, slowed=1.0, out="v"):
 # ---------- topic headers ----------
 from PIL import Image as _Image, ImageDraw as _ImageDraw, ImageFont as _ImageFont  # noqa: E402
 
-HEADERS = ["The other transfer function", "The hybrid curve",
-           "Scene-referred, no metadata", "Two siblings, two problems"]
+HEADERS = ["The Other Transfer Function", "The Hybrid Curve",
+           "Scene-Referred, No Metadata", "Two Siblings, Two Problems"]
 HDR_DIR = os.path.join(HERE, "headers")
 os.makedirs(HDR_DIR, exist_ok=True)
 _FB = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"

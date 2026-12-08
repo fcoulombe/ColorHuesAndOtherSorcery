@@ -187,65 +187,65 @@ donde el ojo acepta con gusto pasos grandes.
 Cada valor de código es una dirección en esa escala.
 
 48
-00:03:02,550 --> 00:03:07,850
+00:03:02,550 --> 00:03:07,778
 Como la escala es absoluta, el pico de un máster es un número real,
 
 49
-00:03:07,850 --> 00:03:08,985
+00:03:07,778 --> 00:03:08,898
 no una esperanza.
 
 50
-00:03:08,985 --> 00:03:14,145
+00:03:08,898 --> 00:03:14,594
 El contenido se masteriza a mil, cuatro mil o diez mil nits,
 
 51
-00:03:14,145 --> 00:03:16,724
-y esos números viajan con él.
+00:03:14,594 --> 00:03:20,289
+y en formatos como HDR10 esos números viajan con él como metadatos.
 
 52
-00:03:16,724 --> 00:03:21,839
+00:03:20,289 --> 00:03:25,385
 La pantalla los lee y mapea tonalmente el máster hacia su propio pico —
 
 53
-00:03:21,839 --> 00:03:26,589
+00:03:25,385 --> 00:03:30,116
 una negociación que solo funciona porque ambos lados están de acuerdo en lo
 
 54
-00:03:26,589 --> 00:03:28,050
+00:03:30,116 --> 00:03:31,572
 que valen los códigos.
 
 55
-00:03:28,050 --> 00:03:30,724
+00:03:31,572 --> 00:03:34,289
 Y un último dato, práctico.
 
 56
-00:03:30,724 --> 00:03:37,398
+00:03:34,289 --> 00:03:40,898
 Nada en tu pipeline calcula en PQ, y ningún hardware gráfico lo codifica por ti.
 
 57
-00:03:37,398 --> 00:03:42,180
+00:03:40,898 --> 00:03:45,572
 No existe un formato de textura PQ, ni un muestreador PQ.
 
 58
-00:03:42,180 --> 00:03:48,153
+00:03:45,572 --> 00:03:51,616
 En Vulkan — en cada API — la codificación es una función que escribes en tu shader,
 
 59
-00:03:48,153 --> 00:03:53,072
+00:03:51,616 --> 00:03:56,593
 que se ejecuta una vez, después del mapeo de tonos, sobre el fotograma terminado.
 
 60
-00:03:53,072 --> 00:03:57,140
+00:03:56,593 --> 00:04:00,662
 El espacio de color del swapchain, cuando lleguemos a él,
 
 61
-00:03:57,140 --> 00:03:58,767
+00:04:00,662 --> 00:04:02,289
 solo etiqueta el resultado.
 
 62
-00:03:58,767 --> 00:04:03,989
+00:04:02,289 --> 00:04:07,575
 PQ es donde termina un pipeline: una codificación de entrega, gastada en el límite,
 
 63
-00:04:03,989 --> 00:04:05,854
+00:04:07,575 --> 00:04:09,463
 y en ningún otro lugar.

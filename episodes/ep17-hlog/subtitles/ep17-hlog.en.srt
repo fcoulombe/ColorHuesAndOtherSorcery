@@ -79,11 +79,11 @@ the package around the curve is much the same.
 Only the curve's philosophy differs.
 
 21
-00:01:08,708 --> 00:01:10,773
+00:01:08,708 --> 00:01:10,795
 The name is the recipe.
 
 22
-00:01:10,773 --> 00:01:13,621
+00:01:10,795 --> 00:01:13,621
 Hybrid: two curves in one.
 
 23
@@ -91,201 +91,213 @@ Hybrid: two curves in one.
 The lower half of the signal follows the familiar gamma curve
 
 24
-00:01:17,882 --> 00:01:21,447
+00:01:17,882 --> 00:01:21,425
 — the same shape SDR has always used,
 
 25
-00:01:21,447 --> 00:01:25,425
+00:01:21,425 --> 00:01:25,425
 the shape every ordinary display already speaks.
 
 26
-00:01:25,425 --> 00:01:28,969
+00:01:25,425 --> 00:01:28,947
 Then, at a knee about halfway up the signal,
 
 27
-00:01:28,969 --> 00:01:31,882
+00:01:28,947 --> 00:01:31,817
 the curve hands over to a logarithm.
 
 28
-00:01:31,882 --> 00:01:33,991
+00:01:31,817 --> 00:01:34,012
 The bright half is log:
 
 29
-00:01:33,991 --> 00:01:37,447
+00:01:34,012 --> 00:01:37,317
 each doubling of light takes the same step of signal,
 
 30
-00:01:37,447 --> 00:01:41,751
+00:01:37,317 --> 00:01:41,751
 so a large highlight range compresses into the top half of
 
 31
-00:01:41,751 --> 00:01:44,295
+00:01:41,751 --> 00:01:44,121
 the code space without crushing.
 
 32
-00:01:44,295 --> 00:01:46,991
+00:01:44,121 --> 00:01:46,991
 Gamma where SDR lives.
 
 33
-00:01:46,991 --> 00:01:50,186
+00:01:46,991 --> 00:01:50,056
 Log where the HDR headroom is.
 
 34
-00:01:50,186 --> 00:01:54,751
-And because the dark half is literally the SDR curve,
+00:01:50,056 --> 00:01:50,447
+And
 
 35
-00:01:54,751 --> 00:01:59,382
-an SDR display does not need to understand any of this:
+00:01:50,447 --> 00:01:55,034
+because the dark half follows the same kind of gamma curve SDR
 
 36
-00:01:59,382 --> 00:02:03,795
-it reads the signal as an ordinary picture, highlights and all,
+00:01:55,034 --> 00:01:58,469
+cameras have always used, an SDR display
 
 37
-00:02:03,795 --> 00:02:07,034
-rolled off by the log segment instead of clipped.
+00:01:58,469 --> 00:02:03,165
+that understands the Rec.2020 container can still show a
 
 38
-00:02:07,763 --> 00:02:12,285
-HLG is scene-referred, and relative — like gamma,
+00:02:03,165 --> 00:02:07,208
+watchable picture: it reads the signal as an ordinary picture,
 
 39
-00:02:12,285 --> 00:02:14,589
-and unlike PQ.
+00:02:07,208 --> 00:02:11,208
+with the highlights compressed by the log segment instead of
 
 40
-00:02:14,589 --> 00:02:18,741
-A code value in HLG is not a number of nits.
+00:02:11,208 --> 00:02:11,708
+clipped.
 
 41
-00:02:18,741 --> 00:02:22,024
-It is a position in the scene's own range,
+00:02:12,426 --> 00:02:16,948
+HLG is scene-referred, and relative — like gamma,
 
 42
-00:02:22,024 --> 00:02:24,437
-produced against a nominal reference,
+00:02:16,948 --> 00:02:19,252
+and unlike PQ.
 
 43
-00:02:24,437 --> 00:02:27,459
-and the display stretches it to whatever peak
+00:02:19,252 --> 00:02:23,404
+A code value in HLG is not a number of nits.
 
 44
-00:02:27,459 --> 00:02:29,893
-that display actually has.
+00:02:23,404 --> 00:02:26,687
+It is a position in the scene's own range,
 
 45
-00:02:29,893 --> 00:02:32,111
-The display does the last step itself,
+00:02:26,687 --> 00:02:29,100
+produced against a nominal reference,
 
 46
-00:02:32,111 --> 00:02:37,067
-through the opto-optical transfer function — the OOTF —
+00:02:29,100 --> 00:02:32,122
+and the display stretches it to whatever peak
 
 47
-00:02:37,067 --> 00:02:40,676
-whose system gamma grows with the display's peak
+00:02:32,122 --> 00:02:34,556
+that display actually has.
 
 48
-00:02:40,676 --> 00:02:41,785
-brightness,
+00:02:34,556 --> 00:02:36,774
+The display does the last step itself,
 
 49
-00:02:41,785 --> 00:02:46,546
-so a brighter screen renders the same signal with more contrast.
+00:02:36,774 --> 00:02:41,730
+through the opto-optical transfer function — the OOTF —
 
 50
-00:02:46,546 --> 00:02:48,785
-And there is no metadata.
+00:02:41,730 --> 00:02:45,339
+whose system gamma grows with the display's peak
 
 51
-00:02:48,785 --> 00:02:52,133
-Not per-scene, not static — none.
+00:02:45,339 --> 00:02:46,448
+brightness,
 
 52
-00:02:52,133 --> 00:02:56,415
-One production, every receiver, no negotiation.
+00:02:46,448 --> 00:02:51,209
+so a brighter screen renders the same signal with more contrast.
 
 53
-00:02:56,415 --> 00:03:01,154
-PQ formats lean on metadata to negotiate with the display.
+00:02:51,209 --> 00:02:53,448
+And there is no metadata.
 
 54
-00:03:01,154 --> 00:03:06,633
-HLG cannot: a live signal has to stand entirely on its own,
+00:02:53,448 --> 00:02:56,796
+Not per-scene, not static — none.
 
 55
-00:03:06,633 --> 00:03:09,437
-so the format carries nothing but the picture.
+00:02:56,796 --> 00:03:01,078
+One production, every receiver, no negotiation.
 
 56
-00:03:10,170 --> 00:03:15,322
-So BT.2100's two transfer functions are not rivals.
+00:03:01,078 --> 00:03:05,817
+PQ formats lean on metadata to negotiate with the display.
 
 57
-00:03:15,322 --> 00:03:19,083
-They are answers to two different delivery problems.
+00:03:05,817 --> 00:03:11,296
+HLG cannot: a live signal has to stand entirely on its own,
 
 58
-00:03:19,083 --> 00:03:22,735
-PQ is absolute and display-referred,
+00:03:11,296 --> 00:03:14,100
+so the format carries nothing but the picture.
 
 59
-00:03:22,735 --> 00:03:26,518
-built for mastered content — films and streaming —
+00:03:14,833 --> 00:03:19,985
+So BT.2100's two transfer functions are not rivals.
 
 60
-00:03:26,518 --> 00:03:28,866
-where a colourist fixes the scale
+00:03:19,985 --> 00:03:23,746
+They are answers to two different delivery problems.
 
 61
-00:03:28,866 --> 00:03:32,713
-and metadata can ride along to describe it.
+00:03:23,746 --> 00:03:27,398
+PQ is absolute and display-referred,
 
 62
-00:03:32,713 --> 00:03:36,040
-HLG is relative and scene-referred,
+00:03:27,398 --> 00:03:31,181
+built for mastered content — films and streaming —
 
 63
-00:03:36,040 --> 00:03:37,996
-built for live broadcast,
+00:03:31,181 --> 00:03:33,529
+where a colourist fixes the scale
 
 64
-00:03:37,996 --> 00:03:40,822
-where one signal has to be its own instructions
+00:03:33,529 --> 00:03:37,376
+and metadata can ride along to describe it.
 
 65
-00:03:40,822 --> 00:03:45,540
-and still land acceptably on every screen it meets.
+00:03:37,376 --> 00:03:40,703
+HLG is relative and scene-referred,
 
 66
-00:03:45,540 --> 00:03:49,148
-The trade is real, and worth stating plainly.
+00:03:40,703 --> 00:03:42,659
+built for live broadcast,
 
 67
-00:03:49,148 --> 00:03:54,648
-The SDR viewer of an HLG broadcast sees a decent picture
+00:03:42,659 --> 00:03:45,485
+where one signal has to be its own instructions
 
 68
-00:03:54,648 --> 00:03:54,648
-—
+00:03:45,485 --> 00:03:50,203
+and still land acceptably on every screen it meets.
 
 69
-00:03:54,648 --> 00:03:58,953
-not the picture a dedicated SDR grade would have given them.
+00:03:50,203 --> 00:03:53,811
+The trade is real, and worth stating plainly.
 
 70
-00:03:58,953 --> 00:04:03,909
-And the HDR viewer is trusting the display's choices more than
+00:03:53,811 --> 00:03:59,311
+The SDR viewer of an HLG broadcast sees a decent picture
 
 71
-00:04:03,909 --> 00:04:06,496
-PQ ever asks them to.
+00:03:59,311 --> 00:03:59,311
+—
 
 72
-00:04:06,496 --> 00:04:08,800
-Neither curve is the better one.
+00:03:59,311 --> 00:04:03,616
+not the picture a dedicated SDR grade would have given them.
 
 73
-00:04:08,800 --> 00:04:12,235
+00:04:03,616 --> 00:04:08,572
+And the HDR viewer is trusting the display's choices more than
+
+74
+00:04:08,572 --> 00:04:11,159
+PQ ever asks them to.
+
+75
+00:04:11,159 --> 00:04:13,463
+Neither curve is the better one.
+
+76
+00:04:13,463 --> 00:04:16,898
 Each is the right shape for the pipe it has to travel down.

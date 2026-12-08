@@ -366,6 +366,33 @@ undecided; the videos are the live production track.
     ≥50 px — Ep1's three long headers sit at 53–62 px margins and
     Ep4's "LMS at work — chromatic adaptation" header at 48 px,
     the closest to the crop zone after Ep5.
+17. CAPITALIZATION (owner, Dec 7, 2026 — "A lot of the text looks
+    unprofessional because it's not well capitalized"): ALL
+    on-screen text must be properly capitalized. Title Case for
+    titles, headers and diagram titles; proper sentence case for
+    sentence-style labels and annotations (capital first word;
+    canonical forms for proper nouns and acronyms / standard
+    names — HDR10, HDR10+, Dolby Vision, PQ, HLG, Rec. 2020,
+    ST 2084). Pure data labels (numbers, "120 nits", axis ticks,
+    formulas) are unaffected. Applied to Ep15–19 in the Dec 7,
+    2026 fix pass; whether published Ep1–14 get the same sweep is
+    the owner's separate call.
+18. SEQUENTIAL ANNOTATIONS AT ONE ANCHOR MUST NOT OVERLAP
+    (diagnosed Dec 7, 2026): when two on-screen lines take turns
+    at the same position, the earlier line's draw window must
+    END where the next line's begins. Ep18's beat-3 diagram
+    broke this twice ("The description is true." was drawn
+    A[4]<=t<A[6] while its successor drew from A[5]; the closing
+    pair stacked with open-ended t>= windows), and Ep18's
+    portrait beat 2 drew its phase-3 header over the previous
+    one from A[9] — the lines rendered on top of each other,
+    which is what the owner spotted at ~3:18–3:20 of the staged
+    Ep18 (he read them as overlapping captions). All three
+    spots fixed at the source Dec 7, 2026 and frame-verified.
+    (The Ep15–19 finals' embedded mov_text streams were
+    separately verified cue-identical to the Studio SRTs with
+    zero timing overlaps — the mux path is clean and no
+    upload-copy change is needed.)
 
 ## Content rules
 
@@ -407,6 +434,23 @@ undecided; the videos are the live production track.
   applied Dec 5, 2026: Ep14's yardstick beat was reworked — the
   projector / QLED / Dolby Vision device bars were replaced by the
   sRGB ⊂ P3 ⊂ Rec. 2020 nested-triangles scale.)
+
+- HDR BLOCK FACT-CHECK (Dec 7, 2026): the owner asked for a
+  fact-check of the HDR block (he does not know HDR well enough
+  to check it himself). Full audit in
+  files/doc-review/hdr-block-fact-check-2026-12-07.md: 80 claims
+  across Ep15/16/17/18/19 — 72 correct, 7 imprecise, 1 wrong
+  (Ep19 beat 1's dual-layer heritage line). The owner approved
+  fixing all 8; all 8 were applied Dec 7, 2026 by
+  single-sentence splice (details in each episode's
+  manifest.md), subtitles regenerated in every language,
+  chapters recomputed, and a full capitalization sweep of
+  Ep15–19 on-screen text was folded into the same pass
+  (standard 17 above). The staged Unlisted uploads of
+  Ep15/16/17/18 carry the OLD lines and are replaced after the
+  owner's clean rebuild of the five episodes; Ep19 stages
+  fresh. The same pass also fixed Ep18's overlapping
+  annotation draw windows (standard 18 above).
 
 ## Episodes
 

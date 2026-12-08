@@ -18,14 +18,14 @@ os.makedirs(PANELS, exist_ok=True)
 W, H = 720, 1280
 
 TITLES = [
-    "The other transfer function",
-    "The hybrid curve",
-    "Scene-referred, no metadata",
-    "Two siblings, two problems",
+    "The Other Transfer Function",
+    "The Hybrid Curve",
+    "Scene-Referred, No Metadata",
+    "Two Siblings, Two Problems",
 ]
 NARR = [
     "Last episode took apart P Q, one of the two transfer functions B T twenty-one hundred standardizes. This is the other one. H L G — Hybrid Log-Gamma — was developed jointly by the B B C and N H K, and it was shaped by a problem P Q never had to solve: live broadcast. A broadcaster sends one signal, once, to every screen in the country. There is no mastering session where the programme gets graded shot by shot. There may be no metadata worth trusting. And most of the audience is still watching on ordinary S D R sets. Whatever the H D R signal is, it has to survive all of that. H L G is what you get when those are the constraints. It is the broadcast answer to the same question P Q answers for mastered content. Like P Q, it pairs B T twenty twenty primaries with ten-bit depth — the package around the curve is much the same. Only the curve's philosophy differs.",
-    'The name is the recipe. Hybrid: two curves in one. The lower half of the signal follows the familiar gamma curve — the same shape S D R has always used, the shape every ordinary display already speaks. Then, at a knee about halfway up the signal, the curve hands over to a logarithm. The bright half is log: each doubling of light takes the same step of signal, so a large highlight range compresses into the top half of the code space without crushing. Gamma where S D R lives. Log where the H D R headroom is. And because the dark half is literally the S D R curve, an S D R display does not need to understand any of this: it reads the signal as an ordinary picture, highlights and all, rolled off by the log segment instead of clipped.',
+    'The name is the recipe. Hybrid: two curves in one. The lower half of the signal follows the familiar gamma curve — the same shape S D R has always used, the shape every ordinary display already speaks. Then, at a knee about halfway up the signal, the curve hands over to a logarithm. The bright half is log: each doubling of light takes the same step of signal, so a large highlight range compresses into the top half of the code space without crushing. Gamma where S D R lives. Log where the H D R headroom is. And because the dark half follows the same kind of gamma curve S D R cameras have always used, an S D R display that understands the Rec. twenty twenty container can still show a watchable picture: it reads the signal as an ordinary picture, with the highlights compressed by the log segment instead of clipped.',
     "H L G is scene-referred, and relative — like gamma, and unlike P Q. A code value in H L G is not a number of nits. It is a position in the scene's own range, produced against a nominal reference, and the display stretches it to whatever peak that display actually has. The display does the last step itself, through the opto-optical transfer function — the O O T F — whose system gamma grows with the display's peak brightness, so a brighter screen renders the same signal with more contrast. And there is no metadata. Not per-scene, not static — none. One production, every receiver, no negotiation. P Q formats lean on metadata to negotiate with the display. H L G cannot: a live signal has to stand entirely on its own, so the format carries nothing but the picture.",
     "So B T twenty-one hundred's two transfer functions are not rivals. They are answers to two different delivery problems. P Q is absolute and display-referred, built for mastered content — films and streaming — where a colourist fixes the scale and metadata can ride along to describe it. H L G is relative and scene-referred, built for live broadcast, where one signal has to be its own instructions and still land acceptably on every screen it meets. The trade is real, and worth stating plainly. The S D R viewer of an H L G broadcast sees a decent picture — not the picture a dedicated S D R grade would have given them. And the H D R viewer is trusting the display's choices more than P Q ever asks them to. Neither curve is the better one. Each is the right shape for the pipe it has to travel down.",
 ]
@@ -34,6 +34,7 @@ NARR = [
 def _display(t):
     t = t.replace("B T twenty-one hundred", "BT.2100")
     t = t.replace("B T twenty twenty", "BT.2020")
+    t = t.replace("Rec. twenty twenty", "Rec.2020")
     t = t.replace("H L G", "HLG").replace("P Q", "PQ")
     t = t.replace("B B C", "BBC").replace("N H K", "NHK")
     t = t.replace("S D R", "SDR").replace("H D R", "HDR")

@@ -187,57 +187,57 @@ onde o olho aceita passos grandes com prazer.
 Cada valor de código é um endereço nessa escala.
 
 48
-00:03:02,550 --> 00:03:08,985
+00:03:02,550 --> 00:03:08,898
 Como a escala é absoluta, o pico de um master é um número real, não uma esperança.
 
 49
-00:03:08,985 --> 00:03:14,145
+00:03:08,898 --> 00:03:14,366
 O conteúdo é masterizado em mil, quatro mil ou dez mil nits,
 
 50
-00:03:14,145 --> 00:03:16,724
-e esses números viajam com ele.
+00:03:14,366 --> 00:03:20,289
+e em formatos como o HDR10 esses números viajam com ele como metadados.
 
 51
-00:03:16,724 --> 00:03:22,720
+00:03:20,289 --> 00:03:26,263
 A tela os lê e faz o mapeamento de tons do master para o seu próprio pico —
 
 52
-00:03:22,720 --> 00:03:26,718
+00:03:26,263 --> 00:03:30,245
 uma negociação que só funciona porque os dois lados concordam sobre o
 
 53
-00:03:26,718 --> 00:03:28,050
+00:03:30,245 --> 00:03:31,572
 que os códigos valem.
 
 54
-00:03:28,050 --> 00:03:30,724
+00:03:31,572 --> 00:03:34,289
 E um último fato, prático.
 
 55
-00:03:30,724 --> 00:03:37,398
+00:03:34,289 --> 00:03:40,898
 Nada no seu pipeline calcula em PQ, e nenhum hardware gráfico o codifica para você.
 
 56
-00:03:37,398 --> 00:03:42,180
+00:03:40,898 --> 00:03:45,572
 Não existe um formato de textura PQ, nem um amostrador PQ.
 
 57
-00:03:42,180 --> 00:03:48,941
+00:03:45,572 --> 00:03:52,413
 No Vulkan — em cada API — a codificação é uma função que você escreve no seu shader,
 
 58
-00:03:48,941 --> 00:03:53,072
+00:03:52,413 --> 00:03:56,593
 executada uma vez, depois do mapeamento de tons, no quadro terminado.
 
 59
-00:03:53,072 --> 00:03:58,767
+00:03:56,593 --> 00:04:02,289
 O espaço de cor do swapchain, quando chegarmos a ele, apenas rotula o resultado.
 
 60
-00:03:58,767 --> 00:04:03,989
+00:04:02,289 --> 00:04:07,575
 O PQ é onde um pipeline termina: uma codificação de entrega, gasta na fronteira,
 
 61
-00:04:03,989 --> 00:04:05,854
+00:04:07,575 --> 00:04:09,463
 e em nenhum outro lugar.

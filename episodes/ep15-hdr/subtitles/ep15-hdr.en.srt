@@ -39,221 +39,229 @@ That whole package is what Rec.2100 standardizes,
 and Episode Ten takes that standard apart.
 
 11
-00:00:33,043 --> 00:00:34,775
+00:00:33,043 --> 00:00:34,490
 Start with color.
 
 12
-00:00:34,775 --> 00:00:40,548
+00:00:34,490 --> 00:00:39,311
 Measure a gamut against every color a human can see,
 
 13
-00:00:40,548 --> 00:00:45,745
+00:00:39,311 --> 00:00:43,651
 the CIE 1931 diagram, and the gaps are stark.
 
 14
-00:00:45,745 --> 00:00:50,363
+00:00:43,651 --> 00:00:47,508
 Rec.2020 covers 75.8 percent of all visible colors.
 
 15
-00:00:50,363 --> 00:00:52,673
+00:00:47,508 --> 00:00:49,437
 DCI-P3 covers 53.6 percent.
 
 16
-00:00:52,673 --> 00:00:57,869
+00:00:49,437 --> 00:00:53,777
 Rec.709, the old SDR standard, covers just 35.9 percent.
 
 17
-00:00:57,869 --> 00:01:03,065
-A wider gamut stretches the same bits further apart,
+00:00:53,777 --> 00:00:58,598
+A wider gamut stretches the same bits further apart —
 
 18
-00:01:03,065 --> 00:01:07,684
-so sixteen bits are recommended for wide-gamut work,
+00:00:58,598 --> 00:01:03,420
+which is why HDR delivery uses ten or twelve bits,
 
 19
-00:01:07,684 --> 00:01:09,993
-to keep gradients smooth.
+00:01:03,420 --> 00:01:07,760
+and why production formats like ACES store the picture
 
 20
-00:01:09,993 --> 00:01:13,457
-And ACES, the Academy's encoding system,
+00:01:07,760 --> 00:01:11,135
+as sixteen-bit half-floats, to keep gradients smooth.
 
 21
-00:01:13,457 --> 00:01:16,921
-was built for exactly this job.
+00:01:11,135 --> 00:01:14,028
+And ACES, the Academy's encoding system,
 
 22
+00:01:14,028 --> 00:01:16,921
+was built for exactly this job.
+
+23
 00:01:16,921 --> 00:01:18,948
 Now the transfer function.
 
-23
+24
 00:01:18,948 --> 00:01:23,510
 PQ, the Perceptual Quantizer, published as SMPTE ST 2084,
 
-24
+25
 00:01:23,510 --> 00:01:25,030
 replaces gamma completely.
 
-25
+26
 00:01:25,030 --> 00:01:28,071
 Its values, from zero to one,
 
-26
+27
 00:01:28,071 --> 00:01:33,140
 map onto zero to ten thousand candelas per square meter:
 
-27
+28
 00:01:33,140 --> 00:01:34,660
 ten thousand nits.
 
-28
+29
 00:01:34,660 --> 00:01:39,222
 It is built around how we actually perceive banding.
 
-29
+30
 00:01:39,222 --> 00:01:44,290
 Twelve bits of PQ show no visible banding at all,
 
-30
+31
 00:01:44,290 --> 00:01:49,359
 where a simple power curve stretched to the same range
 
-31
+32
 00:01:49,359 --> 00:01:51,386
 would need fifteen bits.
 
-32
+33
 00:01:51,386 --> 00:01:56,454
 PQ is the engine inside HDR10, HDR10+, and Dolby Vision.
 
-33
-00:01:56,454 --> 00:01:59,443
+34
+00:01:56,454 --> 00:01:59,130
 HLG, Hybrid Log-Gamma, takes a different road.
 
-34
-00:01:59,443 --> 00:02:03,284
+35
+00:01:59,130 --> 00:02:02,570
 It was developed jointly by the BBC and NHK.
 
-35
-00:02:03,284 --> 00:02:07,553
+36
+00:02:02,570 --> 00:02:06,392
 In the shadows it behaves like the familiar gamma curve.
 
-36
-00:02:07,553 --> 00:02:11,395
+37
+00:02:06,392 --> 00:02:09,832
 In the highlights it switches to a logarithmic curve,
 
-37
-00:02:11,395 --> 00:02:14,810
+38
+00:02:09,832 --> 00:02:12,889
 which is where the hybrid name comes from.
 
-38
-00:02:14,810 --> 00:02:17,372
-Because the shadow half matches SDR,
-
 39
-00:02:17,372 --> 00:02:19,079
-HLG is backward compatible:
+00:02:12,889 --> 00:02:16,329
+Because the shadow half follows the familiar gamma curve,
 
 40
-00:02:19,079 --> 00:02:22,921
-an SDR display can still show a watchable picture.
+00:02:16,329 --> 00:02:19,005
+HLG is backward compatible: an SDR display
 
 41
-00:02:22,921 --> 00:02:26,763
-The HLG format itself pairs BT.2020 primaries with ten-bit
+00:02:19,005 --> 00:02:22,827
+that can handle the Rec.2020 container can still show a
 
 42
-00:02:26,763 --> 00:02:29,324
-depth.
+00:02:22,827 --> 00:02:23,591
+watchable picture.
 
 43
+00:02:23,591 --> 00:02:27,031
+The HLG format itself pairs BT.2020 primaries with ten-bit
+
+44
+00:02:27,031 --> 00:02:29,324
+depth.
+
+45
 00:02:29,324 --> 00:02:32,072
 Brightness that extreme needs instructions.
 
-44
+46
 00:02:32,072 --> 00:02:34,270
 HDR10 carries static metadata:
 
-45
+47
 00:02:34,270 --> 00:02:37,567
 one description for the whole film.
 
-46
+48
 00:02:37,567 --> 00:02:41,963
 ST 2086 records the mastering display's color volume,
 
-47
+49
 00:02:41,963 --> 00:02:46,359
 while MaxCLL and MaxFALL record the brightest pixel
 
-48
+50
 00:02:46,359 --> 00:02:49,106
 and the brightest average frame.
 
-49
+51
 00:02:49,106 --> 00:02:50,755
 Useful, but fixed.
 
-50
+52
 00:02:50,755 --> 00:02:53,502
 HDR10+ makes that metadata dynamic:
 
-51
+53
 00:02:53,502 --> 00:02:58,997
 it updates scene by scene, or even frame by frame,
 
-52
+54
 00:02:58,997 --> 00:03:03,393
 so every display tone-maps with the full picture,
 
-53
+55
 00:03:03,393 --> 00:03:05,591
 not one average guess.
 
-54
+56
 00:03:05,591 --> 00:03:07,316
 Dolby Vision came first.
 
-55
+57
 00:03:07,316 --> 00:03:11,630
 Launched in 2014, it was the first HDR format available.
 
-56
+58
 00:03:11,630 --> 00:03:13,786
 It also uses dynamic metadata,
 
-57
+59
 00:03:13,786 --> 00:03:17,237
 adjusting the picture per shot or per frame,
 
-58
+60
 00:03:17,237 --> 00:03:20,687
 to match what your display can actually do.
 
-59
+61
 00:03:20,687 --> 00:03:24,138
 Some profiles deliver two layers: a base layer,
 
-60
+62
 00:03:24,138 --> 00:03:25,863
 plus an enhancement layer
 
-61
+63
 00:03:25,863 --> 00:03:28,883
 that rebuilds the full-quality image on top.
 
-62
+64
 00:03:28,883 --> 00:03:33,627
 And its mastering displays must cover at least 99 percent of
 
-63
+65
 00:03:33,627 --> 00:03:36,646
 DCI-P3.
 
-64
+66
 00:03:36,646 --> 00:03:40,528
 HDR, in the end, is range, color, and instructions,
 
-65
+67
 00:03:40,528 --> 00:03:41,391
 working together.

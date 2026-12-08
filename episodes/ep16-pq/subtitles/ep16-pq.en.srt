@@ -211,77 +211,85 @@ where the eye happily accepts big steps.
 Every code value is an address on that scale.
 
 54
-00:03:02,550 --> 00:03:05,072
+00:03:02,550 --> 00:03:05,093
 Because the scale is absolute,
 
 55
-00:03:05,072 --> 00:03:08,985
+00:03:05,093 --> 00:03:08,898
 the peak of a master is a real number, not a hope.
 
 56
-00:03:08,985 --> 00:03:12,267
+00:03:08,898 --> 00:03:12,354
 Content is mastered to a thousand, four thousand,
 
 57
-00:03:12,267 --> 00:03:16,724
-or ten thousand nits, and those numbers travel with it.
+00:03:12,354 --> 00:03:14,278
+or ten thousand nits,
 
 58
-00:03:16,724 --> 00:03:18,007
-The display reads them
+00:03:14,278 --> 00:03:19,007
+and in formats like HDR10 those numbers travel with it
 
 59
-00:03:18,007 --> 00:03:21,659
-and tone maps the master down to its own peak —
+00:03:19,007 --> 00:03:20,289
+as metadata.
 
 60
-00:03:21,659 --> 00:03:23,941
-a negotiation that only works
+00:03:20,289 --> 00:03:21,615
+The display reads them
 
 61
-00:03:23,941 --> 00:03:28,050
-because both sides agree on what the code values are.
+00:03:21,615 --> 00:03:25,224
+and tone maps the master down to its own peak —
 
 62
-00:03:28,050 --> 00:03:30,724
-And one last, practical fact.
+00:03:25,224 --> 00:03:27,507
+a negotiation that only works
 
 63
-00:03:30,724 --> 00:03:34,093
-Nothing in your pipeline computes in PQ,
+00:03:27,507 --> 00:03:31,572
+because both sides agree on what the code values are.
 
 64
-00:03:34,093 --> 00:03:37,398
-and no graphics hardware encodes it for you.
+00:03:31,572 --> 00:03:34,289
+And one last, practical fact.
 
 65
-00:03:37,398 --> 00:03:42,180
-There is no PQ texture format, and no PQ sampler.
+00:03:34,289 --> 00:03:37,659
+Nothing in your pipeline computes in PQ,
 
 66
-00:03:42,180 --> 00:03:45,115
-In Vulkan — in every API —
+00:03:37,659 --> 00:03:40,898
+and no graphics hardware encodes it for you.
 
 67
-00:03:45,115 --> 00:03:49,572
-the encode is a function you write in your shader, run once,
+00:03:40,898 --> 00:03:45,572
+There is no PQ texture format, and no PQ sampler.
 
 68
-00:03:49,572 --> 00:03:53,072
-after the tone map, on the finished frame.
+00:03:45,572 --> 00:03:48,637
+In Vulkan — in every API —
 
 69
-00:03:53,072 --> 00:03:56,093
-The swapchain colour space, when we get to it,
+00:03:48,637 --> 00:03:53,159
+the encode is a function you write in your shader, run once,
 
 70
-00:03:56,093 --> 00:03:58,767
-only labels the result.
+00:03:53,159 --> 00:03:56,593
+after the tone map, on the finished frame.
 
 71
-00:03:58,767 --> 00:04:02,963
-PQ is where a pipeline ends: a delivery encoding,
+00:03:56,593 --> 00:03:59,680
+The swapchain colour space, when we get to it,
 
 72
-00:04:02,963 --> 00:04:05,854
+00:03:59,680 --> 00:04:02,289
+only labels the result.
+
+73
+00:04:02,289 --> 00:04:06,572
+PQ is where a pipeline ends: a delivery encoding,
+
+74
+00:04:06,572 --> 00:04:09,463
 spent at the boundary, and nowhere else.

@@ -2,7 +2,7 @@
 
 Machine-draft subtitles text (sentence-aligned with the English narration). The recorded narration is English only; these are the published subtitle tracks.
 
-## Beat 1 — The open baseline
+## Beat 1 — The Open Baseline
 
 O episódio HDR deixou dois nomes dividindo um único trecho: HDR10 e HDR10+.
 
@@ -10,7 +10,7 @@ Este episódio dá a eles um trecho próprio.
 
 Comece pelo HDR10.
 
-Em 2015, a Consumer Technology Association o anunciou — não uma tecnologia nova, mas um perfil: uma receita fixa montada com peças que esta série já conheceu.
+Em 2015, a Consumer Electronics Association — o órgão hoje chamado Consumer Technology Association — o anunciou — não uma tecnologia nova, mas um perfil: uma receita fixa montada com peças que esta série já conheceu.
 
 A curva PQ, ST 2084, do episódio PQ.
 
@@ -22,11 +22,11 @@ E um ingrediente novo: metadados — um pequeno bloco de números que viaja com 
 
 A receita era aberta, e gratuita para quem quisesse construir sobre ela.
 
-Ela virou o piso de toda a indústria: o formato base de todo Blu-ray Ultra HD, e o único formato HDR que todo display HDR deve reproduzir.
+Ela virou o piso de toda a indústria: a base obrigatória do Blu-ray Ultra HD — todo disco HDR o carrega, e todo reprodutor tem que reproduzi-lo — e o único formato HDR que todo display HDR deve reproduzir.
 
 Seja o que mais uma tela suporte, ela suporta isto.
 
-## Beat 2 — Metadata steers the curve
+## Beat 2 — Metadata Steers the Curve
 
 O ingrediente novo são os metadados, então vamos desmontá-los.
 
@@ -52,7 +52,7 @@ Os metadados não mudam nenhum pixel.
 
 Eles orientam o cálculo pelo qual cada pixel passa.
 
-## Beat 3 — Scene by scene
+## Beat 3 — Scene by Scene
 
 Mas uma única descrição tem que servir ao filme inteiro, e filmes não são uniformes.
 
@@ -78,7 +78,7 @@ A cena a luz de velas é planejada como uma cena a luz de velas.
 
 A explosão é planejada como uma explosão.
 
-## Beat 4 — An extra layer
+## Beat 4 — An Extra Layer
 
 E aqui está a parte que o deixou se espalhar: HDR10+ é HDR10, mais uma camada.
 

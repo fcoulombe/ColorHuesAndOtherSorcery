@@ -2,7 +2,7 @@
 
 Machine-draft subtitles text (sentence-aligned with the English narration). The recorded narration is English only; these are the published subtitle tracks.
 
-## Beat 1 — The open baseline
+## Beat 1 — The Open Baseline
 
 HDR 那一集让两个名字共用了一小段：HDR10 和 HDR10+。
 
@@ -10,7 +10,7 @@ HDR 那一集让两个名字共用了一小段：HDR10 和 HDR10+。
 
 先从 HDR10 开始。
 
-2015 年，消费者技术协会宣布了它——它不是一项新技术，而是一个规范：一份固定的配方，由这套系列已经见过的部件组装而成。
+2015 年，消费者电子协会——如今改称消费者技术协会——宣布了它——它不是一项新技术，而是一个规范：一份固定的配方，由这套系列已经见过的部件组装而成。
 
 PQ 曲线，ST 2084，来自 PQ 那一集。
 
@@ -22,11 +22,11 @@ Rec.2020 色彩。
 
 这份配方是开放的，任何人都可以免费用它来开发。
 
-它成了整个行业的地板：每张 Ultra HD 蓝光光盘的基础格式，也是每台 HDR 显示设备都被期望能播放的那一种 HDR 格式。
+它成了整个行业的地板：Ultra HD 蓝光的强制性基础——每张 HDR 光盘都带有它，每台播放机都必须能播放它——也是每台 HDR 显示设备都被期望能播放的那一种 HDR 格式。
 
 一块屏幕无论还支持什么，它都支持这个。
 
-## Beat 2 — Metadata steers the curve
+## Beat 2 — Metadata Steers the Curve
 
 新成分就是元数据，那就把它拆开看看。
 
@@ -52,7 +52,7 @@ PQ 画面是绝对的——每个值都是真实的亮度，最高可达一万�
 
 它引导着每个像素都要经过的那道计算。
 
-## Beat 3 — Scene by scene
+## Beat 3 — Scene by Scene
 
 但一份描述必须服务于整部影片，而影片并不均匀。
 
@@ -78,7 +78,7 @@ PQ 画面是绝对的——每个值都是真实的亮度，最高可达一万�
 
 爆炸按爆炸来规划。
 
-## Beat 4 — An extra layer
+## Beat 4 — An Extra Layer
 
 而让它得以传播开来的，正是这一点：HDR10+ 就是 HDR10，再加一层。
 

@@ -71,11 +71,11 @@ il pacchetto intorno alla curva è più o meno lo stesso.
 A differire è solo la filosofia della curva.
 
 19
-00:01:08,708 --> 00:01:10,773
+00:01:08,708 --> 00:01:10,795
 Il nome è la ricetta.
 
 20
-00:01:10,773 --> 00:01:13,621
+00:01:10,795 --> 00:01:13,621
 Ibrido: due curve in una.
 
 21
@@ -91,169 +91,173 @@ la stessa forma che l'SDR ha sempre usato,
 la forma che ogni display comune parla già.
 
 24
-00:01:25,425 --> 00:01:29,012
+00:01:25,425 --> 00:01:28,976
 Poi, a un ginocchio situato circa a metà del segnale,
 
 25
-00:01:29,012 --> 00:01:31,882
+00:01:28,976 --> 00:01:31,817
 la curva passa il testimone a un logaritmo.
 
 26
-00:01:31,882 --> 00:01:33,822
+00:01:31,817 --> 00:01:33,740
 La metà luminosa è logaritmica:
 
 27
-00:01:33,822 --> 00:01:37,701
+00:01:33,740 --> 00:01:37,585
 ogni raddoppio della luce occupa lo stesso passo di segnale,
 
 28
-00:01:37,701 --> 00:01:43,132
+00:01:37,585 --> 00:01:42,968
 così un'ampia gamma di alte luci si comprime nella metà superiore dello spazio dei
 
 29
-00:01:43,132 --> 00:01:44,295
+00:01:42,968 --> 00:01:44,121
 codici senza schiacciarsi.
 
 30
-00:01:44,295 --> 00:01:46,991
+00:01:44,121 --> 00:01:46,991
 Gamma dove vive l'SDR.
 
 31
-00:01:46,991 --> 00:01:50,186
+00:01:46,991 --> 00:01:50,056
 Logaritmo dove si trova il margine HDR.
 
 32
-00:01:50,186 --> 00:01:54,620
-E poiché la metà scura è letteralmente la curva SDR,
+00:01:50,056 --> 00:01:55,253
+E poiché la metà scura segue lo stesso tipo di curva gamma
 
 33
-00:01:54,620 --> 00:01:59,940
-un display SDR non ha bisogno di capire nulla di tutto questo:
+00:01:55,253 --> 00:01:59,583
+che le fotocamere SDR hanno sempre usato, un display SDR
 
 34
-00:01:59,940 --> 00:02:03,931
-legge il segnale come un'immagine normale, alte luci comprese,
+00:01:59,583 --> 00:02:04,347
+che capisce il contenitore Rec. 2020 può comunque mostrare un'immagine guardabile:
 
 35
-00:02:03,931 --> 00:02:07,034
-attenuate dal segmento logaritmico invece che tagliate.
+00:02:04,347 --> 00:02:06,945
+legge il segnale come un'immagine normale,
 
 36
-00:02:07,763 --> 00:02:14,589
-HLG è riferito alla scena, ed è relativo: come il gamma, e a differenza di PQ.
+00:02:06,945 --> 00:02:11,708
+con le alte luci compresse dal segmento logaritmico invece che tagliate.
 
 37
-00:02:14,589 --> 00:02:18,741
-Un valore di codice in HLG non è un numero di nit.
+00:02:12,426 --> 00:02:19,252
+HLG è riferito alla scena, ed è relativo: come il gamma, e a differenza di PQ.
 
 38
-00:02:18,741 --> 00:02:22,326
-È una posizione all'interno della gamma propria della scena,
+00:02:19,252 --> 00:02:23,404
+Un valore di codice in HLG non è un numero di nit.
 
 39
-00:02:22,326 --> 00:02:24,716
-prodotta rispetto a un riferimento nominale,
+00:02:23,404 --> 00:02:26,989
+È una posizione all'interno della gamma propria della scena,
 
 40
-00:02:24,716 --> 00:02:29,893
-e il display la estende fino al picco che quel display ha realmente.
+00:02:26,989 --> 00:02:29,379
+prodotta rispetto a un riferimento nominale,
 
 41
-00:02:29,893 --> 00:02:32,737
-Il display compie l'ultimo passo da sé,
+00:02:29,379 --> 00:02:34,556
+e il display la estende fino al picco che quel display ha realmente.
 
 42
-00:02:32,737 --> 00:02:36,392
-attraverso la funzione di trasferimento opto-ottica — l'OOTF —
+00:02:34,556 --> 00:02:37,400
+Il display compie l'ultimo passo da sé,
 
 43
-00:02:36,392 --> 00:02:41,672
-la cui gamma di sistema cresce con la luminosità di picco del display,
+00:02:37,400 --> 00:02:41,055
+attraverso la funzione di trasferimento opto-ottica — l'OOTF —
 
 44
-00:02:41,672 --> 00:02:46,546
-così uno schermo più luminoso rende lo stesso segnale con più contrasto.
+00:02:41,055 --> 00:02:46,335
+la cui gamma di sistema cresce con la luminosità di picco del display,
 
 45
-00:02:46,546 --> 00:02:48,785
-E non ci sono metadati.
+00:02:46,335 --> 00:02:51,209
+così uno schermo più luminoso rende lo stesso segnale con più contrasto.
 
 46
-00:02:48,785 --> 00:02:52,133
-Né per scena, né statici: nessuno.
+00:02:51,209 --> 00:02:53,448
+E non ci sono metadati.
 
 47
-00:02:52,133 --> 00:02:56,415
-Una sola produzione, ogni ricevitore, nessuna negoziazione.
+00:02:53,448 --> 00:02:56,796
+Né per scena, né statici: nessuno.
 
 48
-00:02:56,415 --> 00:03:01,154
-I formati PQ si appoggiano ai metadati per negoziare con il display.
+00:02:56,796 --> 00:03:01,078
+Una sola produzione, ogni ricevitore, nessuna negoziazione.
 
 49
-00:03:01,154 --> 00:03:06,124
-HLG non può: un segnale in diretta deve reggersi interamente da solo,
+00:03:01,078 --> 00:03:05,817
+I formati PQ si appoggiano ai metadati per negoziare con il display.
 
 50
-00:03:06,124 --> 00:03:09,437
-quindi il formato non trasporta nient'altro che l'immagine.
+00:03:05,817 --> 00:03:10,787
+HLG non può: un segnale in diretta deve reggersi interamente da solo,
 
 51
-00:03:10,170 --> 00:03:15,322
-Le due funzioni di trasferimento di BT.2100 non sono quindi rivali.
+00:03:10,787 --> 00:03:14,100
+quindi il formato non trasporta nient'altro che l'immagine.
 
 52
-00:03:15,322 --> 00:03:19,083
-Sono risposte a due problemi di distribuzione diversi.
+00:03:14,833 --> 00:03:19,985
+Le due funzioni di trasferimento di BT.2100 non sono quindi rivali.
 
 53
-00:03:19,083 --> 00:03:24,453
-PQ è assoluto e riferito al display, pensato per i contenuti masterizzati —
+00:03:19,985 --> 00:03:23,746
+Sono risposte a due problemi di distribuzione diversi.
 
 54
-00:03:24,453 --> 00:03:28,583
-film e streaming — dove un colorista fissa la scala
+00:03:23,746 --> 00:03:29,116
+PQ è assoluto e riferito al display, pensato per i contenuti masterizzati —
 
 55
-00:03:28,583 --> 00:03:32,713
-e i metadati possono viaggiare con il contenuto per descriverla.
+00:03:29,116 --> 00:03:33,246
+film e streaming — dove un colorista fissa la scala
 
 56
-00:03:32,713 --> 00:03:37,766
-HLG è relativo e riferito alla scena, pensato per la trasmissione in diretta,
+00:03:33,246 --> 00:03:37,376
+e i metadati possono viaggiare con il contenuto per descriverla.
 
 57
-00:03:37,766 --> 00:03:41,265
-dove un solo segnale deve essere le proprie istruzioni
+00:03:37,376 --> 00:03:42,429
+HLG è relativo e riferito alla scena, pensato per la trasmissione in diretta,
 
 58
-00:03:41,265 --> 00:03:45,540
-e arrivare comunque in modo accettabile su ogni schermo che incontra.
+00:03:42,429 --> 00:03:45,928
+dove un solo segnale deve essere le proprie istruzioni
 
 59
-00:03:45,540 --> 00:03:49,148
-Il compromesso è reale, e vale la pena dirlo chiaramente.
+00:03:45,928 --> 00:03:50,203
+e arrivare comunque in modo accettabile su ogni schermo che incontra.
 
 60
-00:03:49,148 --> 00:03:54,051
-Lo spettatore SDR di una trasmissione HLG vede un'immagine decente:
+00:03:50,203 --> 00:03:53,811
+Il compromesso è reale, e vale la pena dirlo chiaramente.
 
 61
-00:03:54,051 --> 00:03:58,953
-non l'immagine che gli avrebbe dato una correzione SDR dedicata.
+00:03:53,811 --> 00:03:58,714
+Lo spettatore SDR di una trasmissione HLG vede un'immagine decente:
 
 62
-00:03:58,953 --> 00:04:05,658
-E lo spettatore HDR si sta fidando delle scelte del display più di quanto PQ gli
+00:03:58,714 --> 00:04:03,616
+non l'immagine che gli avrebbe dato una correzione SDR dedicata.
 
 63
-00:04:05,658 --> 00:04:06,496
-chieda mai.
+00:04:03,616 --> 00:04:10,321
+E lo spettatore HDR si sta fidando delle scelte del display più di quanto PQ gli
 
 64
-00:04:06,496 --> 00:04:08,800
-Nessuna delle due curve è quella migliore.
+00:04:10,321 --> 00:04:11,159
+chieda mai.
 
 65
-00:04:08,800 --> 00:04:12,235
+00:04:11,159 --> 00:04:13,463
+Nessuna delle due curve è quella migliore.
+
+66
+00:04:13,463 --> 00:04:16,898
 Ciascuna è la forma giusta per il condotto che deve percorrere.

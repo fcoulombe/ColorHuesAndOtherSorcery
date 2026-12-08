@@ -21,7 +21,7 @@ on screen (series rule).
   own "1,000-nit class" badge and its curve redraws to follow it.
   Beat 3 — two parallel pipelines from one shared master: the upper
   path carries a Dolby badge and a "licensed" stamp, the lower an
-  HDR10+ badge and an "open — royalty-free" stamp (SMPTE ST
+  HDR10+ badge and an "Open — royalty-free" stamp (SMPTE ST
   2094-40); both run scene-by-scene metadata cards and arrive at two
   televisions showing near-identical pictures. No winner is
   highlighted; both paths stay equally lit.
@@ -169,7 +169,7 @@ def beat1(t):
     ha = ease((t - 3.0) / 0.8) if t >= 3.0 else 0.0
     text_a(im, (W / 2, 92), "Dolby Vision — the first HDR format · 2014",
            f_big, FG, ha, anchor="mm")
-    text_a(im, (W / 2, 132), "it reached the market before HDR10 existed",
+    text_a(im, (W / 2, 132), "It reached the market before HDR10 existed",
            f_sm, MUT, ease((t - A[1]) / 0.7) if t >= A[1] else 0.0, anchor="mm")
 
     # ---- base layer slab (the PQ block) ----
@@ -184,9 +184,9 @@ def beat1(t):
             pts = pq_curve_pts(bx0 + 36, base_y0 + 26, 300, 108)
             dr.line(pts, fill=CYAN, width=3)
             text_a(im, (bx0 + 370, base_y0 + 30), "ST 2084 — PQ", f_lab, FG)
-            text_a(im, (bx0 + 370, base_y0 + 68), "base layer — the same curve",
+            text_a(im, (bx0 + 370, base_y0 + 68), "Base layer — the same curve",
                    f_sm, MUT)
-            text_a(im, (bx0 + 370, base_y0 + 100), "open standard", f_sm, GREEN)
+            text_a(im, (bx0 + 370, base_y0 + 100), "Open Standard", f_sm, GREEN)
     # 12-bit badge (sentence 4)
     if t >= A[3]:
         ba = ease((t - A[3]) / 0.5)
@@ -210,13 +210,13 @@ def beat1(t):
             im.alpha_composite(lay)
             dr = ImageDraw.Draw(im)
             if slide > 0.9:
-                text_a(im, (bx0 + 36, ey0 + 24), "enhancement layer", f_lab, FG,
+                text_a(im, (bx0 + 36, ey0 + 24), "Enhancement Layer", f_lab, FG,
                        1 - diss)
                 text_a(im, (bx0 + 36, ey0 + 62),
-                       "dual-layer profiles (heritage) — rebuilds the full-quality picture",
+                       "Dual-layer profiles (heritage) — rebuilds the full-quality picture",
                        f_sm, MUT, 1 - diss)
         if diss > 0.4:
-            text_a(im, (W / 2, 300), "most delivery today: a single layer of PQ",
+            text_a(im, (W / 2, 300), "Most delivery today: a single layer of PQ",
                    f_lab, FG, ease((diss - 0.4) / 0.6), anchor="mm")
 
     # ---- metadata envelope (sentence 6) ----
@@ -229,9 +229,9 @@ def beat1(t):
         if ma > 0.8:
             text_a(im, (ex0 + 14, ey0 + 18), "metadata", f_lab, GOLD)
             text_a(im, (ex0 + 14, ey0 + 58), "authored", f_sm, FG)
-            text_a(im, (ex0 + 14, ey0 + 86), "shot by shot", f_sm, FG)
+            text_a(im, (ex0 + 14, ey0 + 86), "Shot by Shot", f_sm, FG)
             dr.line([ex0 + 60, ey0, ex0 + 60, ey0 - 26], fill=GOLD, width=2)
-            text_a(im, (ex0 + 60, ey0 - 52), "the intent", f_sm, GOLD, anchor="mm")
+            text_a(im, (ex0 + 60, ey0 - 52), "The Intent", f_sm, GOLD, anchor="mm")
 
     # ---- closing (sentences 7-8) ----
     if t >= A[6]:
@@ -284,12 +284,12 @@ def _tv_block(dr, im, x, y, w, h, mode, t, f_lab, f_sm):
         # dashed guess curve
         for i in range(0, len(pts) - 1, 2):
             dr.line([pts[i], pts[i + 1]], fill=RED, width=3)
-        text_a(im, (x + 30, y + 16), "the television guesses", f_sm, RED)
+        text_a(im, (x + 30, y + 16), "The television guesses", f_sm, RED)
     else:
         pts = [(gx0 + gw * (i / 32), gy0 - gh * ((i / 32) ** 2.0))
                for i in range(33)]
         dr.line(pts, fill=GREEN, width=3)
-        text_a(im, (x + 30, y + 16), "the television follows the trims", f_sm, GREEN)
+        text_a(im, (x + 30, y + 16), "The television follows the trims", f_sm, GREEN)
     # display-class badge
     dr.rounded_rectangle([x + w - 172, y + 14, x + w - 14, y + 50], 8,
                          outline=CYAN, width=2)
@@ -312,14 +312,14 @@ def beat2(t):
             text_a(im, (640, 162), "HDR10 — static metadata",
                    f_lab, FG, anchor="mm")
             text_a(im, (640, 198), "ST 2086 · MaxCLL · MaxFALL", f_lab, CYAN, anchor="mm")
-            text_a(im, (640, 228), "one description for the whole film", f_tick, MUT, anchor="mm")
+            text_a(im, (640, 228), "One description for the whole film", f_tick, MUT, anchor="mm")
         _film_strip(dr, sx0, sy, sw, sh, f_sm=f_sm)
-        text_a(im, (sx0, sy + sh + 16), "every scene, the same numbers", f_sm, MUT,
+        text_a(im, (sx0, sy + sh + 16), "Every scene, the same numbers", f_sm, MUT,
                ease((t - A[1]) / 0.7) if t >= A[1] else 0.0)
         # analysis callouts (sentence 4)
         if t >= A[3]:
             aa = ease((t - A[3]) / 0.7)
-            text_a(im, (sx0, 470), "analysis: every scene measured — brightest pixel · averages · colour volume",
+            text_a(im, (sx0, 470), "Analysis: every scene measured — brightest pixel · averages · colour volume",
                    f_sm, FG, aa)
         _tv_block(dr, im, 340, 520, 600, 170, "guess", t, f_lab, f_sm)
         return im
@@ -331,8 +331,8 @@ def beat2(t):
     da = ease((t - A[4]) / 0.8) if t >= A[4] else 0.0
     panel_box(dr, (110, 124, 470, 202), fill=PANEL, edge=mix(BG, GOLD, da))
     if da > 0.6:
-        text_a(im, (128, 140), "colourist's desk — trims authored", f_sm, FG)
-        text_a(im, (128, 170), "checked against real target displays", f_tick, MUT)
+        text_a(im, (128, 140), "Colourist's desk — trims authored", f_sm, FG)
+        text_a(im, (128, 170), "Checked against real target displays", f_tick, MUT)
     cards = {}
     prog = clamp((t - A[4] - 1.0) / max(0.1, (A[6] - A[4]) * 0.85))
     for i in range(6):
@@ -340,7 +340,7 @@ def beat2(t):
             cards[i] = True
     _film_strip(dr, sx0, sy, sw, sh, cards=cards, f_sm=f_sm)
     text_a(im, (sx0, sy + sh + 16),
-           "shot by shot — in the fullest form, frame by frame", f_sm, MUT,
+           "Shot by shot — in the fullest form, frame by frame", f_sm, MUT,
            ease((t - A[4]) / 0.7))
     _tv_block(dr, im, 340, 520, 600, 170,
               "follow" if t >= A[5] else "guess", t, f_lab, f_sm)
@@ -377,14 +377,14 @@ def beat3(t):
     ma = ease(t / 0.8)
     panel_box(dr, (60, 270, 300, 450), fill=mix(BG, PANEL, ma), edge=mix(BG, GOLD, ma))
     if ma > 0.7:
-        text_a(im, (180, 330), "one master", f_lab, FG, anchor="mm")
-        text_a(im, (180, 368), "the same PQ base", f_sm, MUT, anchor="mm")
-        text_a(im, (180, 396), "fed to both systems", f_sm, MUT, anchor="mm")
+        text_a(im, (180, 330), "One Master", f_lab, FG, anchor="mm")
+        text_a(im, (180, 368), "The Same PQ Base", f_sm, MUT, anchor="mm")
+        text_a(im, (180, 396), "Fed to both systems", f_sm, MUT, anchor="mm")
 
     # two pipelines
     paths = [
         (110, "Dolby Vision", GOLD, "licensed", None),
-        (430, "HDR10+", CYAN, "open — royalty-free", "SMPTE ST 2094-40"),
+        (430, "HDR10+", CYAN, "Open — royalty-free", "SMPTE ST 2094-40"),
     ]
     for pi, (py, name, col, stamp_txt, std_txt) in enumerate(paths):
         st = A[1] + pi * 0.4
@@ -405,7 +405,7 @@ def beat3(t):
                 cx = 580 + u * 280
                 dr.rounded_rectangle([cx, py + 22, cx + 44, py + 58], 6,
                                      fill=(26, 22, 34), outline=col, width=2)
-            text_a(im, (730, py + 96), "dynamic metadata — scene by scene",
+            text_a(im, (730, py + 96), "Dynamic metadata — scene by scene",
                    f_tick, MUT, pa, anchor="mm")
         # stamp
         if t >= (A[4] if pi == 1 else A[3]):
@@ -423,7 +423,7 @@ def beat3(t):
         dr = ImageDraw.Draw(im)
         dr.rounded_rectangle([916, py - 14, 1074, py + 94], 8, outline=mix(BG, EDGE, pa), width=2)
     if t >= A[1]:
-        text_a(im, (997, 72), "same master", f_sm, GOLD,
+        text_a(im, (997, 72), "Same Master", f_sm, GOLD,
                ease((t - A[6]) / 0.7) if t >= A[6] else 0.35, anchor="mm")
     # ownership lines (sentences 3-5)
     if t >= A[2]:
@@ -438,10 +438,10 @@ def beat3(t):
             dr.rounded_rectangle([x, 316, x + 184, 364], 10,
                                  outline=mix(BG, EDGE, ba), width=2)
             text_a(im, (x + 92, 340), lab, f_tick, FG, ba, anchor="mm")
-        text_a(im, (330, 380), "a licensing decision by the manufacturer — not a technical limit",
+        text_a(im, (330, 380), "A licensing decision by the manufacturer — not a technical limit",
                f_tick, MUT, ba)
     if t >= A[9]:
-        text_a(im, (70, 676), "explaining, not advertising", f_sm, GOLD,
+        text_a(im, (70, 676), "Explaining, not advertising", f_sm, GOLD,
                ease((t - A[9]) / 0.7))
     return im
 
@@ -455,10 +455,10 @@ def beat4(t):
     f_lab = F(FB, 26); f_sm = F(FR, 21); f_big = F(FB, 32); f_tick = F(FR, 19)
 
     if t < A[6]:
-        text_a(im, (W / 2, 96), "a licensed, certified ecosystem — end to end",
+        text_a(im, (W / 2, 96), "A licensed, certified ecosystem — end to end",
                f_big, FG, ease((t - 3.0) / 0.8) if t >= 3.0 else 0.0, anchor="mm")
         # chain of five blocks
-        blocks = ["authoring tools", "mastering display", "encoder",
+        blocks = ["Authoring Tools", "Mastering Display", "encoder",
                   "decoder", "display"]
         bx0, bw, gap, by, bh = 60, 216, 20, 250, 120
         # stamp schedule: tools (A2), mastering (A3), decoder+display (A4)
@@ -503,7 +503,7 @@ def beat4(t):
             text_a(im, (cx, by + bh + 118), "licence", f_sm, GOLD, la, anchor="mm")
         if t >= A[5]:
             text_a(im, (W / 2, 640),
-                   "the same trims, the same behaviour, on every certified screen",
+                   "The same trims, the same behaviour, on every certified screen",
                    f_lab, FG, ease((t - A[5]) / 0.7), anchor="mm")
         return im
 
@@ -515,7 +515,7 @@ def beat4(t):
     dr.line(pts, fill=mix(BG, CYAN, sa), width=4)
     if sa > 0.7:
         text_a(im, (330, 180), "PQ — a curve", f_lab, FG, anchor="mm")
-        text_a(im, (330, 478), "a standard — free to use", f_sm, CYAN, anchor="mm")
+        text_a(im, (330, 478), "A standard — free to use", f_sm, CYAN, anchor="mm")
     # right: the curve inside the certified chain
     panel_box(dr, (700, 150, 1200, 520), fill=mix(BG, PANEL, sa), edge=mix(BG, GOLD, sa))
     pts = pq_curve_pts(740, 220, 190, 130)
@@ -529,13 +529,13 @@ def beat4(t):
             text_a(im, (x + 41, 416), lab, F(FR, 14), FG, anchor="mm")
             dr.line([x + 24, 380, x + 34, 390], fill=GREEN, width=3)
             dr.line([x + 34, 390, x + 50, 372], fill=GREEN, width=3)
-        text_a(im, (950, 478), "curve + authored intent + certified delivery",
+        text_a(im, (950, 478), "Curve + authored intent + certified delivery",
                f_sm, GOLD, anchor="mm")
     if t >= A[8]:
         text_a(im, (W / 2, 600), "Dolby Vision is that curve, plus authored intent,",
                f_lab, FG, ease((t - A[8]) / 0.7), anchor="mm")
     if t >= A[9]:
-        text_a(im, (W / 2, 644), "plus an industry arranged to deliver it intact.",
+        text_a(im, (W / 2, 644), "Plus an industry arranged to deliver it intact.",
                f_lab, FG, ease((t - A[9]) / 0.7), anchor="mm")
         text_a(im, (W / 2, 690), "A product, built on top of a function.", f_lab, GOLD,
                ease((t - A[9] - 0.4) / 0.7) if t > A[9] + 0.4 else 0.0, anchor="mm")

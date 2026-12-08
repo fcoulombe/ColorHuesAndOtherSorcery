@@ -2,7 +2,7 @@
 
 Machine-draft subtitles text (sentence-aligned with the English narration). The recorded narration is English only; these are the published subtitle tracks.
 
-## Beat 1 — The open baseline
+## Beat 1 — The Open Baseline
 
 L'épisode HDR a laissé deux noms se partager un seul passage : HDR10 et HDR10+.
 
@@ -10,7 +10,7 @@ Cet épisode leur donne le leur.
 
 Commençons par HDR10.
 
-En 2015, la Consumer Technology Association l'a annoncé — pas une technologie nouvelle, mais un profil : une recette fixe assemblée à partir d'éléments que cette série a déjà rencontrés.
+En 2015, la Consumer Electronics Association — l'organisme aujourd'hui appelé Consumer Technology Association — l'a annoncé — pas une technologie nouvelle, mais un profil : une recette fixe assemblée à partir d'éléments que cette série a déjà rencontrés.
 
 La courbe PQ, ST 2084, de l'épisode PQ.
 
@@ -22,11 +22,11 @@ Et un ingrédient nouveau : les métadonnées — un petit bloc de chiffres qui 
 
 La recette était ouverte, et libre pour quiconque voulait construire dessus.
 
-Elle est devenue le plancher de toute l'industrie : le format de base de chaque Blu-ray Ultra HD, et le seul format HDR que chaque écran HDR est censé lire.
+Elle est devenue le plancher de toute l'industrie : la base obligatoire du Blu-ray Ultra HD — chaque disque HDR le transporte, et chaque lecteur doit le lire — et le seul format HDR que chaque écran HDR est censé lire.
 
 Quoi d'autre qu'un écran prenne en charge, il prend en charge celui-ci.
 
-## Beat 2 — Metadata steers the curve
+## Beat 2 — Metadata Steers the Curve
 
 Le nouvel ingrédient, ce sont les métadonnées — alors démontons-les.
 
@@ -52,7 +52,7 @@ Les métadonnées ne changent aucun pixel.
 
 Elles orientent le calcul que traverse chaque pixel.
 
-## Beat 3 — Scene by scene
+## Beat 3 — Scene by Scene
 
 Mais une seule description doit servir tout le film, et les films ne sont pas uniformes.
 
@@ -78,7 +78,7 @@ La scène à la bougie est planifiée comme une scène à la bougie.
 
 L'explosion est planifiée comme une explosion.
 
-## Beat 4 — An extra layer
+## Beat 4 — An Extra Layer
 
 Et voici ce qui lui a permis de se répandre : HDR10+, c'est HDR10, plus une couche.
 

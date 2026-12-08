@@ -2,7 +2,7 @@
 
 Machine-draft subtitles text (sentence-aligned with the English narration). The recorded narration is English only; these are the published subtitle tracks.
 
-## Beat 1 — The open baseline
+## Beat 1 — The Open Baseline
 
 O episódio HDR deixou dois nomes a partilhar um único trecho: HDR10 e HDR10+.
 
@@ -10,7 +10,7 @@ Este episódio dá-lhes um trecho próprio.
 
 Comecemos pelo HDR10.
 
-Em 2015, a Consumer Technology Association anunciou-o — não uma tecnologia nova, mas um perfil: uma receita fixa montada a partir de peças que esta série já conheceu.
+Em 2015, a Consumer Electronics Association — o órgão hoje chamado Consumer Technology Association — anunciou-o — não uma tecnologia nova, mas um perfil: uma receita fixa montada a partir de peças que esta série já conheceu.
 
 A curva PQ, ST 2084, do episódio PQ.
 
@@ -22,11 +22,11 @@ E um ingrediente novo: metadados — um pequeno bloco de números que viaja com 
 
 A receita era aberta, e grátis para quem quisesse construir sobre ela.
 
-Tornou-se o piso de toda a indústria: o formato base de cada Blu-ray Ultra HD, e o único formato HDR que cada ecrã HDR deve reproduzir.
+Tornou-se o piso de toda a indústria: a base obrigatória do Blu-ray Ultra HD — cada disco HDR o transporta, e cada leitor tem de o reproduzir — e o único formato HDR que cada ecrã HDR deve reproduzir.
 
 Seja o que for que um ecrã suporte mais, suporta isto.
 
-## Beat 2 — Metadata steers the curve
+## Beat 2 — Metadata Steers the Curve
 
 O ingrediente novo são os metadados, por isso vamos desmontá-los.
 
@@ -52,7 +52,7 @@ Os metadados não mudam pixel nenhum.
 
 Orientam o cálculo por onde cada pixel passa.
 
-## Beat 3 — Scene by scene
+## Beat 3 — Scene by Scene
 
 Mas uma única descrição tem de servir o filme inteiro, e os filmes não são uniformes.
 
@@ -78,7 +78,7 @@ A cena a luz de velas é planeada como uma cena a luz de velas.
 
 A explosão é planeada como uma explosão.
 
-## Beat 4 — An extra layer
+## Beat 4 — An Extra Layer
 
 E aqui está a parte que o deixou espalhar-se: HDR10+ é HDR10, mais uma camada.
 

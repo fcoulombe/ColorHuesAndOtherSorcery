@@ -9,7 +9,7 @@ from the ASR sentence anchors in timings.json:
   to a fan of screens (HDR television, SDR set, stadium screen,
   phone); the same waveform arrives at all of them unchanged, and
   the broadcast constraints stamp on as they are named ("one
-  signal", "live", "no grading pass", "SDR sets still watching").
+  signal", "live", "No grading pass", "SDR sets still watching").
   A greyed PQ ruler inset at the side is marked "mastered content —
   the other problem". On-screen: Hybrid Log-Gamma (HLG); BBC + NHK;
   ITU-R BT.2100.
@@ -27,7 +27,7 @@ from the ASR sentence anchors in timings.json:
   inside each display lights up, its system-gamma dial higher on
   the brighter panel. A metadata envelope fills up on a ghosted PQ
   path while the HLG path's slot stays empty, stamped
-  "no metadata".
+  "No metadata".
   Beat 4 — a split screen: the PQ pipeline (grading suite, absolute
   ruler, metadata envelope, one display tone mapping down) against
   the HLG pipeline (live camera, one tower feed, the same scene
@@ -173,7 +173,7 @@ def beat1(t):
         text_a(im, (W / 2, 66), "Hybrid Log-Gamma (HLG)", f_big, FG, a, anchor="mm")
         text_a(im, (W / 2, 108), "BBC + NHK  ·  ITU-R BT.2100", f_lab, CYAN, a, anchor="mm")
     else:
-        text_a(im, (W / 2, 66), "the other transfer function of BT.2100", f_lab, MUT,
+        text_a(im, (W / 2, 66), "The Other Transfer Function of BT.2100", f_lab, MUT,
                ease(t / 0.8), anchor="mm")
 
     # --- tower (centre left), draws in over sentence 1 ---
@@ -184,7 +184,7 @@ def beat1(t):
     dr.line([tx - 44, 430, tx + 44, 430], fill=mix(BG, MUT, du), width=3)
     dr.line([tx - 24, 340, tx + 24, 340], fill=mix(BG, MUT, du), width=3)
     dr.line([tx - 90, tbase, tx + 90, tbase], fill=mix(BG, FG, du), width=4)
-    text_a(im, (tx, tbase + 18), "one broadcast", f_sm, MUT, du, anchor="mm")
+    text_a(im, (tx, tbase + 18), "One Broadcast", f_sm, MUT, du, anchor="mm")
     # radiating waves (continuous pulse once the tower is up)
     if du > 0.9:
         for k in range(3):
@@ -196,8 +196,8 @@ def beat1(t):
     # --- the fan of screens (sentence 5): one signal, every screen ---
     screens = [
         ("HDR television", (700, 170, 1150, 400), 0.0),
-        ("older SDR set", (700, 420, 950, 565), 0.35),
-        ("stadium screen", (990, 430, 1210, 545), 0.7),
+        ("Older SDR Set", (700, 420, 950, 565), 0.35),
+        ("Stadium Screen", (990, 430, 1210, 545), 0.7),
         ("phone", (990, 575, 1090, 678), 1.05),
     ]
     if t >= A[4]:
@@ -214,15 +214,15 @@ def beat1(t):
             waveform(dr, x0 + 22, (y0 + y1) / 2 - 8, (x1 - x0) - 44,
                      amp=min(12, (y1 - y0) / 10), col=mix(BG, CYAN, a), phase=t * 2.0)
             text_a(im, ((x0 + x1) / 2, y1 + 10), lab, f_tick, MUT, a, anchor="mm")
-        text_a(im, (925, 140), "one signal — the same waveform at every screen",
+        text_a(im, (925, 140), "One signal — the same waveform at every screen",
                f_sm, FG, ease((t - A[4] - 0.8) / 0.7) if t > A[4] + 0.8 else 0.0,
                anchor="mm")
 
     # --- constraint stamps, as named ---
     stamps = [(A[3], (70, 150), "live"),
-              (A[4], (70, 205), "one signal"),
-              (A[5], (70, 260), "no grading pass"),
-              (A[6], (70, 315), "no metadata worth trusting"),
+              (A[4], (70, 205), "One Signal"),
+              (A[5], (70, 260), "No grading pass"),
+              (A[6], (70, 315), "No metadata worth trusting"),
               (A[7], (70, 370), "SDR sets still watching")]
     for st, xy, txt in stamps:
         if t >= st:
@@ -237,7 +237,7 @@ def beat1(t):
         x = box[0] + 24 + (box[2] - 174 - box[0]) * u
         dr.line([x, 662, x, 678], fill=grey, width=2)
     text_a(im, (box[0] + 24, box[1] + 12), "PQ — mastered content", f_sm, grey)
-    text_a(im, (box[0] + 24, box[1] + 40), "the other problem", f_tick, grey)
+    text_a(im, (box[0] + 24, box[1] + 40), "The Other Problem", f_tick, grey)
     text_a(im, (box[2] - 128, 640), "PQ", F(FB, 30), grey)
 
     if t >= A[9]:
@@ -263,7 +263,7 @@ def beat2(t):
     # axes
     dr.line([px, py, px + pw, py], fill=EDGE, width=2)
     dr.line([px, py, px, py - ph], fill=EDGE, width=2)
-    text_a(im, (px + pw / 2, py + 40), "scene light (relative)", f_sm, MUT, anchor="mm")
+    text_a(im, (px + pw / 2, py + 40), "Scene Light (Relative)", f_sm, MUT, anchor="mm")
     text_a(im, (px - 58, py - ph - 38), "signal", f_sm, MUT)
     for s in (0.0, 0.5, 1.0):
         dr.line([px - 8, Y(s), px, Y(s)], fill=EDGE, width=2)
@@ -287,7 +287,7 @@ def beat2(t):
                    outline=mix(BG, GOLD, ka), width=3)
         dr.ellipse([kx - 4, ky - 4, kx + 4, ky + 4], fill=mix(BG, GOLD, ka))
         dr.line([kx, ky, kx, py], fill=mix(BG, MUT, ka * 0.7), width=1)
-        text_a(im, (kx + 16, ky + 30), "the knee — signal 0.5", f_sm, FG, ka)
+        text_a(im, (kx + 16, ky + 30), "The knee — signal 0.5", f_sm, FG, ka)
     # log segment (sentence 5)
     if t >= A[4]:
         du = clamp((t - A[4]) / max(0.1, (A[5] - A[4]) * 0.95)) if len(A) > 5 else 1.0
@@ -307,14 +307,14 @@ def beat2(t):
                 text_a(im, (x, py + 14), f"×{int(L) if L >= 1 else L}", f_tick,
                        MUT, ma, anchor="mm")
             text_a(im, (X(7.8), Y(0.30)),
-                   "each doubling of light = the same signal step", f_sm, FG, ma,
+                   "Each doubling of light = the same signal step", f_sm, FG, ma,
                    anchor="mm")
     # half labels (sentences 6-7)
     if len(A) > 5 and t >= A[5]:
-        text_a(im, (X(0.5), py + 66), "gamma where SDR lives", f_sm, CYAN,
+        text_a(im, (X(0.5), py + 66), "Gamma where SDR lives", f_sm, CYAN,
                ease((t - A[5]) / 0.6), anchor="mm")
     if len(A) > 6 and t >= A[6]:
-        text_a(im, (X(7.5), py + 66), "log where the HDR headroom is", f_sm, GOLD,
+        text_a(im, (X(7.5), py + 66), "Log where the HDR headroom is", f_sm, GOLD,
                ease((t - A[6]) / 0.6), anchor="mm")
 
     # piecewise definition panel (side text, shown never spoken)
@@ -327,7 +327,7 @@ def beat2(t):
                  ("  square root (gamma family)", F(FR, 19), CYAN),
                  ("signal > 0.5:", F(FR, 19), MUT),
                  ("  logarithm", F(FR, 19), GOLD),
-                 ("joined at the knee", F(FR, 19), MUT)]
+                 ("Joined at the Knee", F(FR, 19), MUT)]
         yy = box[1] + 16
         for txt, fnt, col in lines:
             text_a(im, (box[0] + 16, yy), txt, fnt, col, fa)
@@ -339,7 +339,7 @@ def beat2(t):
         sa = ease((t - A[7]) / 0.7)
         box = (905, 380, 1252, 662)
         panel_box(dr, box)
-        text_a(im, (box[0] + 16, box[1] + 12), "an SDR display reads…", f_sm, FG, sa)
+        text_a(im, (box[0] + 16, box[1] + 12), "An SDR display reads…", f_sm, FG, sa)
         # mini curve: gamma part solid, log part faint; dashed pure-gamma
         # extension clips at the top of the code space
         mx0, my0, mw, mh = box[0] + 20, box[1] + 190, 200, 120
@@ -354,9 +354,9 @@ def beat2(t):
             p0 = (dash[i][0], max(dash[i][1], clip_y))
             p1 = (dash[i + 1][0], max(dash[i + 1][1], clip_y))
             dr.line([p0, p1], fill=mix(BG, RED, sa * 0.8), width=2)
-        text_a(im, (box[0] + 16, box[1] + 226), "…a normal picture — highlights",
+        text_a(im, (box[0] + 16, box[1] + 226), "…A normal picture — highlights",
                f_tick, MUT, sa)
-        text_a(im, (box[0] + 16, box[1] + 250), "roll off, not clipped", f_tick, MUT, sa)
+        text_a(im, (box[0] + 16, box[1] + 250), "Roll off, not clipped", f_tick, MUT, sa)
         # travelling highlight point rolling along the log segment
         u = clamp((t - A[7]) / max(0.1, (seg_dur(2) - A[7]) * 0.8))
         L = 0.2 + u * (LMAX - 0.2)
@@ -395,12 +395,12 @@ def beat3(t):
     dr = ImageDraw.Draw(im)
     f_lab = F(FB, 26); f_sm = F(FR, 21); f_big = F(FB, 32); f_tick = F(FR, 19)
 
-    text_a(im, (110, 92), "scene-referred, and relative — unlike PQ", f_big, FG,
+    text_a(im, (110, 92), "Scene-referred, and relative — unlike PQ", f_big, FG,
            ease(t / 0.8))
     # --- the one signal (left) ---
     sx0, sy0, sx1, sy1 = 110, 210, 300, 560
     panel_box(dr, (sx0, sy0, sx1, sy1))
-    text_a(im, ((sx0 + sx1) / 2, sy0 + 16), "one HLG signal", f_sm, FG, anchor="mm")
+    text_a(im, ((sx0 + sx1) / 2, sy0 + 16), "One HLG Signal", f_sm, FG, anchor="mm")
     # signal bar: a position in the scene's range, NOT a nit count
     bx = (sx0 + sx1) / 2
     dr.rectangle([bx - 26, sy0 + 70, bx + 26, sy1 - 60], outline=EDGE, width=2)
@@ -410,12 +410,12 @@ def beat3(t):
     waveform(dr, sx0 + 24, sy0 + 52, sx1 - sx0 - 48, amp=6, phase=t * 2.0)
     if t >= A[1]:
         na = ease((t - A[1]) / 0.6)
-        lab = "not a number of nits"
+        lab = "Not a number of nits"
         text_a(im, ((sx0 + sx1) / 2, sy1 - 38), lab, f_tick, RED, na, anchor="mm")
         wtxt = tw(f_tick, lab)
         dr.line([(sx0 + sx1) / 2 - wtxt / 2, sy1 - 28, (sx0 + sx1) / 2 + wtxt / 2,
                  sy1 - 44], fill=mix(BG, RED, na), width=2)
-    text_a(im, ((sx0 + sx1) / 2, sy1 + 16), "a position in the scene's own range",
+    text_a(im, ((sx0 + sx1) / 2, sy1 + 16), "A position in the scene's own range",
            f_tick, MUT, anchor="mm")
 
     # --- two displays (sentence 3) ---
@@ -437,7 +437,7 @@ def beat3(t):
             top = (y1 - 20) - ((y1 - 20) - (y0 + 44)) * (0.30 + 0.62 * frac) * 0.62
             dr.rectangle([bx0, top, bx0 + 30, y1 - 20], fill=mix(BG, CYAN, a))
             text_a(im, ((x0 + x1) / 2, y0 + 16), name, f_sm, FG, a, anchor="mm")
-        text_a(im, (795, 578), "the display stretches it to its own peak",
+        text_a(im, (795, 578), "The display stretches it to its own peak",
                f_sm, MUT, ease((t - A[2] - 0.5) / 0.7) if t > A[2] + 0.5 else 0.0,
                anchor="mm")
     # --- OOTF blocks (sentence 4) ---
@@ -448,7 +448,7 @@ def beat3(t):
             panel_box(dr, ob, fill=mix(BG, (28, 28, 38), a), edge=mix(BG, GOLD, a))
             text_a(im, (ob[0] + 14, ob[1] + 10), "OOTF", f_lab, GOLD, a)
             _dial(dr, ob[0] + 158, ob[1] + 36, 24, 0.25 + 0.65 * frac, GOLD, a)
-            text_a(im, (ob[0] + 14, ob[1] + 46), "system gamma", f_tick, MUT, a)
+            text_a(im, (ob[0] + 14, ob[1] + 46), "System Gamma", f_tick, MUT, a)
         text_a(im, (1015, 628), "OOTF — system gamma scales with display peak",
                f_tick, FG, ease((t - A[3] - 0.4) / 0.7) if t > A[3] + 0.4 else 0.0,
                anchor="mm")
@@ -474,9 +474,9 @@ def beat3(t):
         text_a(im, (slot[0] + 14, slot[1] + 8), "HLG path", f_tick, MUT, a)
         if t >= A[5]:
             sa = ease((t - A[5]) / 0.5)
-            stamp(im, dr, (slot[0] + 84, slot[1] + 30), "no metadata", f_sm, sa, RED)
+            stamp(im, dr, (slot[0] + 84, slot[1] + 30), "No metadata", f_sm, sa, RED)
     if len(A) > 6 and t >= A[6]:
-        text_a(im, (110, 150), "one production, every receiver, no negotiation",
+        text_a(im, (110, 150), "One production, every receiver, no negotiation",
                f_lab, FG, ease((t - A[6]) / 0.7))
     if len(A) > 8 and t >= A[8]:
         text_a(im, (110, 690 - 24), "", f_sm, FG)
@@ -504,22 +504,22 @@ def beat4(t):
     # grading suite
     gb = (90, 170, 330, 260)
     panel_box(dr, gb)
-    text_a(im, ((gb[0] + gb[2]) / 2, gb[1] + 14), "grading suite", f_sm, FG, anchor="mm")
+    text_a(im, ((gb[0] + gb[2]) / 2, gb[1] + 14), "Grading Suite", f_sm, FG, anchor="mm")
     for i, c in enumerate(((200, 60, 60), (60, 200, 90), (70, 110, 230))):
         dr.rectangle([gb[0] + 24 + i * 62, gb[1] + 48, gb[0] + 70 + i * 62, gb[1] + 74],
                      fill=c)
-    text_a(im, ((gb[0] + gb[2]) / 2, gb[3] + 6), "a colourist fixes the scale", f_tick,
+    text_a(im, ((gb[0] + gb[2]) / 2, gb[3] + 6), "A colourist fixes the scale", f_tick,
            MUT, anchor="mm")
     arrow(dr, (midL, 292), (midL, 322), MUT, 3)
     # finished film + metadata envelope + absolute ruler
     fb_ = (90, 330, 330, 386)
     panel_box(dr, fb_)
-    text_a(im, ((fb_[0] + fb_[2]) / 2, fb_[1] + 16), "finished film", f_sm, FG, anchor="mm")
+    text_a(im, ((fb_[0] + fb_[2]) / 2, fb_[1] + 16), "Finished Film", f_sm, FG, anchor="mm")
     ex0, ey0 = 356, 330
     dr.rectangle([ex0, ey0, ex0 + 104, ey0 + 58], outline=GOLD, width=2)
     dr.line([ex0, ey0 + 29, fb_[2] + 4, ey0 + 29], fill=MUT, width=2)
     text_a(im, (ex0 + 52, ey0 + 15), "metadata", f_tick, GOLD, anchor="mm")
-    text_a(im, (ex0 + 52, ey0 + 40), "rides along", f_tick, MUT, anchor="mm")
+    text_a(im, (ex0 + 52, ey0 + 40), "Rides along", f_tick, MUT, anchor="mm")
     # absolute ruler + PQ mini curve
     rx0, rx1, ry = 90, 560, 470
     dr.line([rx0, ry, rx1, ry], fill=FG, width=3)
@@ -532,11 +532,11 @@ def beat4(t):
         u = i / 48
         pts.append((rx0 + (rx1 - rx0) * u, ry - 44 * (u ** 3.2)))
     dr.line(pts, fill=CYAN, width=3)
-    text_a(im, (rx0, ry - 72), "absolute ruler — code = light", f_tick, MUT)
+    text_a(im, (rx0, ry - 72), "Absolute ruler — code = light", f_tick, MUT)
     arrow(dr, (midL, 520), (midL, 548), MUT, 3)
     db = (130, 556, 510, 612)
     panel_box(dr, db)
-    text_a(im, ((db[0] + db[2]) / 2, db[1] + 16), "one display tone maps it down",
+    text_a(im, ((db[0] + db[2]) / 2, db[1] + 16), "One display tone maps it down",
            f_sm, FG, anchor="mm")
 
     # ---------- RIGHT: HLG pipeline ----------
@@ -547,14 +547,14 @@ def beat4(t):
     # live camera + tower
     cb = (700, 170, 900, 260)
     panel_box(dr, cb)
-    text_a(im, ((cb[0] + cb[2]) / 2, cb[1] + 14), "live camera", f_sm, FG, anchor="mm")
+    text_a(im, ((cb[0] + cb[2]) / 2, cb[1] + 14), "Live Camera", f_sm, FG, anchor="mm")
     dr.ellipse([cb[0] + 78, cb[1] + 44, cb[0] + 122, cb[1] + 82], outline=CYAN, width=3)
     dr.ellipse([cb[0] + 92, cb[1] + 56, cb[0] + 108, cb[1] + 70], fill=CYAN)
     if (t * 2) % 1.0 < 0.6:
         dr.ellipse([cb[0] + 160, cb[1] + 12, cb[0] + 172, cb[1] + 24], fill=RED)
     text_a(im, (cb[2] + 26, cb[1] + 30), "LIVE", f_lab, RED)
     arrow(dr, (960, 266), (960, 296), MUT, 3)
-    text_a(im, (974, 270), "one feed", f_tick, MUT)
+    text_a(im, (974, 270), "One Feed", f_tick, MUT)
     # two screens from the single signal
     hdr_b = (690, 330, 940, 470)
     sdr_b = (980, 330, 1230, 470)
@@ -576,19 +576,19 @@ def beat4(t):
     dr.line(pts[:13], fill=CYAN, width=3)
     dr.line(pts[12:], fill=GOLD, width=3)
     dr.line([cx0, cy, cx1, cy], fill=EDGE, width=2)
-    text_a(im, (cx0, cy + 14), "the hybrid curve — gamma below, log above", f_tick, MUT)
+    text_a(im, (cx0, cy + 14), "The hybrid curve — gamma below, log above", f_tick, MUT)
     # trade notes (sentences 6-7)
     if len(A) > 5 and t >= A[5]:
         text_a(im, (960, sdr_b[3] + 20),
-               "a decent picture — not a dedicated SDR grade", f_tick, FG,
+               "A decent picture — not a dedicated SDR grade", f_tick, FG,
                ease((t - A[5]) / 0.7), anchor="mm")
     if len(A) > 6 and t >= A[6]:
         text_a(im, (960, hdr_b[3] + 48),
-               "trusting the display's choices", f_tick, FG,
+               "Trusting the display's choices", f_tick, FG,
                ease((t - A[6]) / 0.7), anchor="mm")
     # closing line (sentences 8-9)
     if len(A) > 7 and t >= A[7]:
-        text_a(im, (W / 2, 668), "neither curve is the better one — each fits its pipe",
+        text_a(im, (W / 2, 668), "Neither curve is the better one — each fits its pipe",
                f_lab, FG, ease((t - A[7]) / 0.8), anchor="mm")
     return im
 
@@ -599,7 +599,7 @@ if __name__ == "__main__":
     step = hlg_signal(4.0) - hlg_signal(2.0)
     assert abs(step - (hlg_signal(8.0) - hlg_signal(4.0))) < 1e-9
     print("HLG anchors OK: knee", hlg_signal(1.0), "top", hlg_signal(LMAX),
-          "doubling step", round(step, 4))
+          "Doubling Step", round(step, 4))
     render(1, beat1)
     render(2, beat2)
     render(3, beat3)

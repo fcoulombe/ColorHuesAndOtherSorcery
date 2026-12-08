@@ -271,3 +271,51 @@ AUDIO — completed Dec 1, 2026 (verification pass): the re-record/splice did NO
 ## Dec 6, 2026 — STAGED UNLISTED on YouTube
 
 Staged from the Dec 6, 2026 launch package as https://youtu.be/XPagwMi7E6A (Unlisted). Full package verified at staging: title "What is HDR?", description with chapters verbatim (0:00 Intro / 0:10 High Dynamic Range / 0:43 Wide Color Gamut / 1:26 Transfer: PQ/HLG / 2:06 HLG / 2:39 HDR10 / HDR10+ / 3:15 Dolby Vision, Previous → Ep14 https://youtu.be/z4ZkvIZ2sOY), 15 tags (core set + hdr, high dynamic range, rec.2100, pq, hdr10), custom thumbnail `publishing/assets/ep15-youtube-thumbnail.png`, category Science & Technology, audience Not made for kids, AI disclosure Yes, end screen → series playlist PLWO5bX6m1JgA. All 7 subtitle tracks published and verified in the watch-page CC menu with PLAIN "French" and PLAIN "Spanish" labels (Portuguese a single track; no Hindi track — owner's call, still open). NOT added to the playlist — it joins at the publish flip, with the Ep14 description/end-screen chain edits. Feed launch Wed Jan 27, 2027.
+
+## Dec 7, 2026 — HDR fact-check fixes (owner-approved) + capitalization sweep
+
+Source: files/doc-review/hdr-block-fact-check-2026-12-07.md
+(80 claims audited: 72 correct, 7 imprecise, 1 wrong); owner
+decision Dec 7, 2026: "Fix the wrong line and all 7 imprecise
+ones." This episode carries 2 of the 8 fixes, both applied by
+single-sentence splice (Rueful Umbrella re-record of the changed
+sentence only, speech-RMS level match, cut at the old sentence's
+ASR word edges, pauses preserved whole, 5 ms crossfades; pre-fix
+takes kept as audio-umbrella/beatN-pre-fact-check.bak.mp3):
+
+1. Beat 2 (IMPRECISE) — OLD: "A wider gamut stretches the same
+   bits further apart, so sixteen bits are recommended for
+   wide-gamut work, to keep gradients smooth." NEW: "A wider
+   gamut stretches the same bits further apart — which is why
+   H D R delivery uses ten or twelve bits, and why production
+   formats like Aces store the picture as sixteen-bit
+   half-floats, to keep gradients smooth." Gain 0.476; take
+   40.37 → 46.04 s. ASR similarity 0.967, spot-check exact;
+   built seg2 verified.
+2. Beat 4 (IMPRECISE) — OLD: "Because the shadow half matches
+   S D R, H L G is backward compatible: an S D R display can
+   still show a watchable picture." NEW: "Because the shadow
+   half follows the familiar gamma curve, H L G is backward
+   compatible: an S D R display that can handle the Rec. twenty
+   twenty container can still show a watchable picture."
+   Gain 0.523; take 30.24 → 35.37 s. ASR similarity 1.000;
+   built seg4 verified.
+
+script.md, panels.py (NARR) and make_subtitles.py updated with
+every other sentence byte-identical; translations of both
+sentences written into all languages. Subtitles regenerated
+(en 67 · fr 61 · es 61 · it 60 · pt 58 · zh 49 · pa 55
+cues) and the 7 Studio SRTs re-derived as embedded + 10.0 s.
+Segments (VM test build): 33.04 / 50.04 / 39.53 / 38.45 /
+36.27 / 35.80 s; chapters moved to 1:33 / 2:12 / 2:51 / 3:27;
+corrected finals ≈ 250.2 s. The staged upload
+https://youtu.be/XPagwMi7E6A carries the OLD lines and is
+replaced after the owner's clean rebuild.
+
+CAPITALIZATION (owner, Dec 7, 2026; Context.md standard 17):
+sentence-style diagram fragments capitalized ("Built for
+exactly this", "Work in 16-bit for smooth gradients", "Not one
+average guess", "Per shot, per frame —", "Tuned to your
+display", "Per frame — tuned to your display"); titles were
+already Title Case. Affected clips re-rendered (beats 2, 4, 6
+landscape; 2, 4, 5, 6 portrait).

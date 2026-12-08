@@ -314,7 +314,7 @@ def _beat1_stage_a(im, t, A):
                f_sm, FG, a_in(A[3]), anchor="mm")
     # ---- the two name tags ----
     if t < A[1]:
-        text_a(im, (W / 2, 122), "two names — one beat in the HDR episode",
+        text_a(im, (W / 2, 122), "Two names — one beat in the HDR episode",
                f_sm, MUT, a_in(0.0), anchor="mm")
     dim = a_in(A[1], 0.8) if t >= A[1] else 0.0
     for lab, box, is_plus in (("HDR10", (450, 140, 640, 196), False),
@@ -396,14 +396,14 @@ def _beat1_stage_a(im, t, A):
         text_a(im, (W / 2, 636),
                "HDR10 = PQ + Rec. 2020 + 10-bit + static metadata",
                F(FB, 27), GOLD, ba, anchor="mm")
-        text_a(im, (W / 2, 676), "open — free for anyone to build to",
+        text_a(im, (W / 2, 676), "Open — free for anyone to build to",
                f_sm, MUT, ba, anchor="mm")
     # ---- chips ----
     cta_on = word_onset(1, 3, 4)
     st_on = word_onset(1, 4, 3)
     name_chip(im, 105, 470, "CTA-861.3", "HDR static metadata extensions",
               GOLD, chip_env(t, cta_on, out_at=st_on))
-    name_chip(im, 105, 470, "ST 2084", "the PQ transfer function",
+    name_chip(im, 105, 470, "ST 2084", "The PQ Transfer Function",
               CYAN, chip_env(t, st_on, hold=3.4))
 
 
@@ -412,9 +412,9 @@ def _beat1_stage_b(im, t, A):
     f_lab = F(FB, 26); f_sm = F(FR, 21)
     def a_in(start, dur=0.7):
         return ease((t - start) / dur)
-    text_a(im, (W / 2, 196), "the baseline format on every Ultra HD Blu-ray",
+    text_a(im, (W / 2, 196), "The baseline format on every Ultra HD Blu-ray",
            f_lab, FG, a_in(A[9] + 0.3), anchor="mm")
-    text_a(im, (W / 2, 232), "the one HDR format every HDR display is expected to play",
+    text_a(im, (W / 2, 232), "The one HDR format every HDR display is expected to play",
            f_sm, MUT, a_in(A[9] + 0.5), anchor="mm")
     for i, x in enumerate((90, 480, 870)):
         sa = a_in(A[9] + 0.15 + i * 0.18, 0.6)
@@ -484,7 +484,7 @@ def beat2(t):
         panel_box(dr, (80, 140, 470, 362), fill=mix(BG, PANEL, pa),
                   edge=mix(BG, EDGE, pa))
         text_a(im, (100, 156), "Mastering display", f_head, mix(BG, FG, pa))
-        text_a(im, (100, 188), "the screen the film was finished on",
+        text_a(im, (100, 188), "The screen the film was finished on",
                f_tick, mix(BG, MUT, pa))
         if t >= A[2]:
             fa = a_in(A[2] + 0.10 * s3_len, 0.6) * panel_a
@@ -498,11 +498,11 @@ def beat2(t):
             text_a(im, (262, 224), "primaries", f_sm, mix(BG, FG, fa))
             fa = a_in(A[2] + 0.42 * s3_len, 0.6) * panel_a
             dr.ellipse([112, 282, 124, 294], fill=mix(BG, FG, fa))
-            text_a(im, (262, 272), "white point", f_sm, mix(BG, FG, fa))
+            text_a(im, (262, 272), "White Point", f_sm, mix(BG, FG, fa))
             fa = a_in(A[2] + 0.68 * s3_len, 0.6) * panel_a
-            text_a(im, (100, 312), "brightest it could show — 4,000 nits",
+            text_a(im, (100, 312), "Brightest it could show — 4,000 nits",
                    f_tick, mix(BG, FG, fa))
-            text_a(im, (100, 336), "darkest — 0.0005 nits",
+            text_a(im, (100, 336), "Darkest — 0.0005 nits",
                    f_tick, mix(BG, FG, fa))
         # --- panel B: the film itself ---
         panel_box(dr, (80, 382, 470, 632), fill=mix(BG, PANEL, pa),
@@ -579,7 +579,7 @@ def beat2(t):
         dr.rounded_rectangle([560, 268, 588, 300], 5,
                              outline=mix(BG, GOLD, pa), width=3)
         dr.arc([566, 254, 582, 278], 180, 360, fill=mix(BG, GOLD, pa), width=3)
-        text_a(im, (600, 272), "the pixels — unchanged", f_sm,
+        text_a(im, (600, 272), "The pixels — unchanged", f_sm,
                mix(BG, FG, pa))
         # S6: the absolute bar (log scale 0.1 .. 10,000 nits)
         if t >= A[5]:
@@ -597,7 +597,7 @@ def beat2(t):
                        mix(BG, MUT, ba), anchor="mm")
             dr.line([LX(4000), by - 12, LX(4000), by + 34],
                     fill=mix(BG, GOLD, ba), width=3)
-            text_a(im, (LX(4000), by - 42), "mastering display — 4,000 nits",
+            text_a(im, (LX(4000), by - 42), "Mastering Display — 4,000 nits",
                    f_tick, mix(BG, GOLD, ba), anchor="mm")
             text_a(im, (bx0, by + 74),
                    "PQ — absolute: every value is a real brightness",
@@ -608,10 +608,10 @@ def beat2(t):
                 gradient_strip(im, (bx0, 452, LX(1000), 486),
                                curve=lambda u: u ** 0.55)
                 dr = ImageDraw.Draw(im)
-                text_a(im, (bx0, 496), "your television — 1,000 nits",
+                text_a(im, (bx0, 496), "Your television — 1,000 nits",
                        f_sm, mix(BG, FG, ta))
                 text_a(im, (bx0, 528),
-                       "it re-plans the picture for its own, smaller range",
+                       "It re-plans the picture for its own, smaller range",
                        f_sm, mix(BG, MUT, ta))
     # ---- the tone-curve plot (from sentence 8) --------------------
     if t >= A[7]:
@@ -623,34 +623,34 @@ def beat2(t):
             dr.line([X(gv), py, X(gv), py + ph], fill=(30, 30, 38), width=1)
             text_a(im, (X(gv), py + ph + 10), f"{gv:,}", f_tick, MUT,
                    ca, anchor="mm")
-        text_a(im, (px + pw / 2, py + ph + 38), "input — the film (nits)",
+        text_a(im, (px + pw / 2, py + ph + 38), "Input — the film (nits)",
                f_tick, MUT, ca, anchor="mm")
         dr.line([px, py + ph, px + pw, py + ph], fill=mix(BG, EDGE, ca), width=2)
         dr.line([px, py, px, py + ph], fill=mix(BG, EDGE, ca), width=2)
         # endpoints, lit by the metadata
         dr.line([X(FILM_MAXCLL), py, X(FILM_MAXCLL), py + ph],
                 fill=mix(BG, CYAN, ca), width=2)
-        _cl = "the film tops out — MaxCLL 2,800"
+        _cl = "The film tops out — MaxCLL 2,800"
         text_a(im, (X(FILM_MAXCLL) - 12 - tw(f_tick, _cl), py + ph - 24),
                _cl, f_tick, mix(BG, CYAN, ca))
         dr.line([X(MASTER_PEAK), py, X(MASTER_PEAK), py + ph],
                 fill=mix(BG, GOLD, ca), width=2)
-        text_a(im, (X(MASTER_PEAK) - tw(f_tick, "mastering — 4,000"),
-                    py - 32), "mastering — 4,000", f_tick,
+        text_a(im, (X(MASTER_PEAK) - tw(f_tick, "Mastering — 4,000"),
+                    py - 32), "Mastering — 4,000", f_tick,
                mix(BG, GOLD, ca))
         dr.line([px, Y(TV_PEAK), px + pw, Y(TV_PEAK)],
                 fill=mix(BG, GOLD, ca), width=2)
-        text_a(im, (px + 6, Y(TV_PEAK) - 28), "television peak — 1,000",
+        text_a(im, (px + 6, Y(TV_PEAK) - 28), "Television Peak — 1,000",
                f_tick, mix(BG, GOLD, ca))
         if t < A[9]:
-            text_a(im, (590, 108), "tone mapping — the metadata is its input",
+            text_a(im, (590, 108), "Tone mapping — the metadata is its input",
                    f_sm, FG, ca)
         # which curve is on stage
         phase = "planned"
         if t >= A[9]:
             half = A[9] + 0.5 * ((A[10] - A[9]) if len(A) > 10 else 8.0)
             phase = "clip" if t < half else "squash"
-            text_a(im, (590, 108), "without the metadata, it would be guessing",
+            text_a(im, (590, 108), "Without the metadata, it would be guessing",
                    f_sm, RED, a_in(A[9], 0.5))
         curve = {"planned": _planned, "clip": _clip_c,
                  "squash": _squash}[phase]
@@ -683,10 +683,10 @@ def beat2(t):
         text_a(im, (512, 570), "in", f_tick, MUT, ca)
         text_a(im, (512, 622), "out", f_tick, MUT, ca)
         if phase == "clip":
-            text_a(im, (880, 536), "clipping — highlights flatten to white",
+            text_a(im, (880, 536), "Clipping — highlights flatten to white",
                    f_sm, RED, ca, anchor="mm")
         if phase == "squash":
-            text_a(im, (880, 536), "squashing — the whole picture dims",
+            text_a(im, (880, 536), "Squashing — the whole picture dims",
                    f_sm, RED, ca, anchor="mm")
         # closing lines
         if t >= A[10]:
@@ -695,12 +695,12 @@ def beat2(t):
                    "calculation every pixel passes through.",
                    F(FB, 24), FG, a_in(A[10], 0.8), anchor="mm")
     # ---- chips ----
-    name_chip(im, 860, 576, "ST 2086", "mastering display colour volume",
+    name_chip(im, 860, 576, "ST 2086", "Mastering Display Colour Volume",
               GOLD, chip_env(t, word_onset(2, 2, 4), hold=3.4))
-    name_chip(im, 860, 576, "MaxCLL", "maximum content light level",
+    name_chip(im, 860, 576, "MaxCLL", "Maximum Content Light Level",
               CYAN, chip_env(t, word_onset(2, 3, 7),
                              out_at=word_onset(2, 3, 16)))
-    name_chip(im, 860, 576, "MaxFALL", "maximum frame-average light level",
+    name_chip(im, 860, 576, "MaxFALL", "Maximum Frame-Average Light Level",
               BLUE, chip_env(t, word_onset(2, 3, 16), hold=3.4))
     return im
 
@@ -753,7 +753,7 @@ def beat3(t):
         for gv in (0, 1000, 2000, 3000, 4000):
             dr.line([X(gv), py, X(gv), py + ph], fill=(30, 30, 38), width=1)
             text_a(im, (X(gv), py + ph + 8), f"{gv:,}", f_tick, MUT, anchor="mm")
-        text_a(im, (px, py - 34), "one curve for the whole film", f_head, FG,
+        text_a(im, (px, py - 34), "One curve for the whole film", f_head, FG,
                a_in(A[2], 0.6))
         if t >= A[2]:
             du = clamp((t - A[2]) / max(0.1, (A[3] - A[2]) * 0.9))
@@ -762,7 +762,7 @@ def beat3(t):
                    for i in range(n)]
             if len(pts) > 1:
                 dr.line(pts, fill=CYAN, width=4)
-            lab = "planned around the explosion — 4,000 nits"
+            lab = "Planned around the explosion — 4,000 nits"
             text_a(im, (px + pw - tw(f_tick, lab), py - 30), lab, f_tick,
                    GOLD, a_in(A[2] + 0.4))
     else:
@@ -773,10 +773,10 @@ def beat3(t):
             dr.line([xx, py, xx, py + ph], fill=(30, 30, 38), width=1)
             text_a(im, (xx, py + ph + 8), f"{int(peak * gv):,}", f_tick,
                    MUT, anchor="mm")
-        text_a(im, (px, py - 34), "a curve for the scene being shown",
+        text_a(im, (px, py - 34), "A curve for the scene being shown",
                f_head, FG, a_in(A[7], 0.6))
-        text_a(im, (px + pw - tw(f_tick, f"scene peak — {peak:,} nits"),
-                    py - 30), f"scene peak — {peak:,} nits", f_tick, GOLD,
+        text_a(im, (px + pw - tw(f_tick, f"Scene Peak — {peak:,} nits"),
+                    py - 30), f"Scene Peak — {peak:,} nits", f_tick, GOLD,
                a_in(A[7], 0.6))
         n = 97
         pts = [(X(peak * i / 96), Y(_scene_curve(peak * i / 96, peak)))
@@ -819,10 +819,10 @@ def beat3(t):
         dr = ImageDraw.Draw(im)
     if not dynamic and A[3] <= t < A[6]:
         text_a(im, (110, 622),
-               "candlelight squeezed into the bottom of the range",
+               "Candlelight squeezed into the bottom of the range",
                f_sm, RED, a_in(A[3], 0.7))
     # ---- sentences 5-6: the description is true -------------------
-    if A[4] <= t < A[6]:
+    if A[4] <= t < A[5]:
         text_a(im, (W / 2, 664), "The description is true.", f_lab, FG,
                a_in(A[4], 0.6), anchor="mm")
     if A[5] <= t < A[6]:
@@ -837,7 +837,7 @@ def beat3(t):
         text_a(im, (1190 - tw(f_lab, "HDR10+ — dynamic metadata"), 640),
                "HDR10+ — dynamic metadata", f_lab, CYAN, ba)
     # ---- closing lines ---------------------------------------------
-    if t >= A[10]:
+    if A[10] <= t < A[11]:
         text_a(im, (W / 2, 664),
                "The candlelit scene is planned as a candlelit scene.",
                f_lab, FG, a_in(A[10], 0.7), anchor="mm")
@@ -871,22 +871,22 @@ def beat4(t):
         u_out = ease((t - (A[2] - 0.45)) / 0.45) if t >= A[2] - 0.45 else 0.0
         base_a = 1.0 - u_out
         _envelope(dr, (340, 150, 940, 198),
-                  "static metadata — ST 2086 · MaxCLL · MaxFALL", GOLD,
+                  "Static Metadata — ST 2086 · MaxCLL · MaxFALL", GOLD,
                   base_a, f_sm)
         text_a(im, (372, 162),
-               "static metadata — ST 2086 · MaxCLL · MaxFALL", f_sm,
+               "Static Metadata — ST 2086 · MaxCLL · MaxFALL", f_sm,
                mix(BG, FG, base_a))
         card = (340, 215, 940, 475)
         paste_scene(im, card, "day", alpha=base_a)
         dr.rectangle(card, outline=mix(BG, FG, base_a), width=3)
         pulse = 0.5 + 0.5 * math.sin(t * 2.4) if t >= A[1] else 0.0
-        _envelope(dr, (340, 492, 940, 532), "dynamic metadata", CYAN,
+        _envelope(dr, (340, 492, 940, 532), "Dynamic Metadata", CYAN,
                   base_a, f_sm)
-        text_a(im, (372, 502), "dynamic metadata — a fresh description "
+        text_a(im, (372, 502), "Dynamic metadata — a fresh description "
                "at every cut", f_sm, mix(BG, FG, base_a))
         if t >= A[1]:
             text_a(im, (W / 2, 580),
-                   "the same PQ picture — plus a layer", f_sm,
+                   "The same PQ picture — plus a layer", f_sm,
                    mix(BG, MUT, base_a), anchor="mm")
         return im
     # ================= phase 2: two televisions ===================
@@ -899,13 +899,13 @@ def beat4(t):
     text_a(im, (340, 118), "HDR10", f_lab, FG, anchor="mm")
     text_a(im, (940, 118), "HDR10+", f_lab, FG, anchor="mm")
     # envelope icons
-    env_icon((80, 140, 300, 174), "static metadata", GOLD, 1.0)
+    env_icon((80, 140, 300, 174), "Static Metadata", GOLD, 1.0)
     drop = ease((t - A[2]) / 0.9) if t >= A[2] else 0.0
     env_icon((310, 140 + int(34 * drop), 530, 174 + int(34 * drop)),
-             "dynamic layer", CYAN, 1.0 - drop)
+             "Dynamic Layer", CYAN, 1.0 - drop)
     r_a = a_in(A[4], 0.6)
-    env_icon((680, 140, 900, 174), "static metadata", GOLD, 1.0)
-    env_icon((910, 140, 1130, 174), "dynamic metadata", CYAN, r_a)
+    env_icon((680, 140, 900, 174), "Static Metadata", GOLD, 1.0)
+    env_icon((910, 140, 1130, 174), "Dynamic Metadata", CYAN, r_a)
     # televisions
     kinds = ["candle", "room", "explosion"]
     peaks = [120, 300, 4000]
@@ -936,7 +936,7 @@ def beat4(t):
                         MY(_static3(4000.0 * i / 48))) for i in range(n)]
                 if len(pts) > 1:
                     dr.line(pts, fill=CYAN, width=3)
-                text_a(im, (mp[0], mp[3] + 14), "one fixed curve", f_tick,
+                text_a(im, (mp[0], mp[3] + 14), "One Fixed Curve", f_tick,
                        MUT, a_in(A[3], 0.6))
         else:
             if t >= A[4]:
@@ -950,21 +950,21 @@ def beat4(t):
                 if len(pts) > 1:
                     dr.line(pts, fill=GREEN, width=3)
                 text_a(im, (mp[0], mp[3] + 14),
-                       f"re-drawn per scene — peak {speak:,}", f_tick,
+                       f"Re-drawn per scene — peak {speak:,}", f_tick,
                        MUT, r_a)
     # under-TV notes and closing text
     if A[2] <= t < A[5]:
-        text_a(im, (340, 492), "ignores the dynamic layer — static fallback",
+        text_a(im, (340, 492), "Ignores the dynamic layer — static fallback",
                f_tick, MUT, a_in(A[2], 0.7), anchor="mm")
     if A[4] <= t < A[5]:
-        text_a(im, (940, 492), "reads the layer too — re-plans at every scene",
+        text_a(im, (940, 492), "Reads the layer too — re-plans at every scene",
                f_tick, MUT, r_a, anchor="mm")
     if t >= A[5] and t < A[6]:
-        text_a(im, (W / 2, 560), "the same picture — two readings",
+        text_a(im, (W / 2, 560), "The same picture — two readings",
                f_lab, FG, a_in(A[5], 0.7), anchor="mm")
     if t >= A[6] and t < A[7]:
         text_a(im, (W / 2, 560),
-               "one description for the whole film — or a fresh one "
+               "One description for the whole film — or a fresh one "
                "at every cut", f_lab, FG, a_in(A[6], 0.7), anchor="mm")
     if t >= A[7]:
         dim = Image.new("RGBA", (W, H), (0, 0, 0, int(150 * a_in(A[7], 0.9))))

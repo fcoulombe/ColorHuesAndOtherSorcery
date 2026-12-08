@@ -219,3 +219,45 @@ Staged from the Dec 6, 2026 launch package as https://youtu.be/slYesTnS97k (Unli
 ## Dec 6, 2026 — Folder renamed
 
 Folder renamed ep17-pq → ep16-pq so the folder slug matches the episode number (Ep16), per the owner's Dec 6, 2026 decision. In-folder slug references (build/subtitle/timing scripts, subtitle filenames, out/ cut names) updated to match; earlier entries in this manifest keep the old slug as written.
+
+## Dec 7, 2026 — HDR fact-check fix (owner-approved) + capitalization sweep
+
+Source: files/doc-review/hdr-block-fact-check-2026-12-07.md;
+owner decision Dec 7, 2026: fix the wrong line and all 7
+imprecise ones. This episode carries 1 of the 8 fixes, applied
+by single-sentence splice (Rueful Umbrella, speech-RMS level
+match, ASR word-edge cuts, pauses preserved, 5 ms crossfades;
+pre-fix take kept as audio-umbrella/beat4-pre-fact-check.bak.mp3):
+
+1. Beat 4 (IMPRECISE) — OLD: "Content is mastered to a
+   thousand, four thousand, or ten thousand nits, and those
+   numbers travel with it." NEW: "Content is mastered to a
+   thousand, four thousand, or ten thousand nits, and in
+   formats like H D R ten those numbers travel with it as
+   metadata." Gain 0.852; take 58.71 → 62.00 s. ASR similarity
+   0.968 (Whisper renders "metadata" as "method" in the spliced
+   take; the standalone recording reads "metadata" correctly
+   and that exact audio was inserted); built seg4 carries the
+   same audio.
+
+script.md, panels.py (NARR) and make_subtitles.py updated,
+every other sentence byte-identical; timings.json regenerated;
+subtitles regenerated in all 8 languages (en 74 · fr 66 ·
+es 63 · it 63 · pt-br 61 · pt-pt 60 · zh 52 · pa 61
+cues) with Studio SRTs. Segments (VM test build): 62.93 /
+60.69 / 59.09 / 67.42 s; NO chapter boundary moves (beat 4 is
+last); corrected finals ≈ 267.0 s. The staged upload
+https://youtu.be/slYesTnS97k carries the OLD line and is
+replaced after the owner's clean rebuild.
+
+CAPITALIZATION (Context.md standard 17): headers to Title Case
+("An Absolute Curve", "Why Perceptual", "The Shape of the
+Function", "A Delivery Encoding" — the chapter titles change
+with them); sentence-style annotations capitalized ("The curve
+is the eye, drawn as a function", "Display tone maps it down to
+its own peak — 800 nits", "A delivery encoding — spent at the
+boundary, and nowhere else", …); noun-phrase diagram labels to
+Title Case ("Linear Render", "Tone Map", "Finished Frame",
+"Power Curve", "Display Peak", "Code Value", "Highlight
+Headroom", "Smallest Visible Step", …). All four beats'
+clips re-rendered.

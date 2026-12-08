@@ -2,7 +2,7 @@
 
 Machine-draft subtitles text (sentence-aligned with the English narration). The recorded narration is English only; these are the published subtitle tracks.
 
-## Beat 1 — The open baseline
+## Beat 1 — The Open Baseline
 
 L'episodio HDR ha lasciato due nomi a condividere un solo passaggio: HDR10 e HDR10+.
 
@@ -10,7 +10,7 @@ Questo episodio dà loro il proprio spazio.
 
 Cominciamo da HDR10.
 
-Nel 2015, la Consumer Technology Association lo annunciò — non una tecnologia nuova, ma un profilo: una ricetta fissa assemblata da pezzi che questa serie ha già incontrato.
+Nel 2015, la Consumer Electronics Association — l'organismo oggi chiamato Consumer Technology Association — lo annunciò — non una tecnologia nuova, ma un profilo: una ricetta fissa assemblata da pezzi che questa serie ha già incontrato.
 
 La curva PQ, ST 2084, dall'episodio PQ.
 
@@ -22,11 +22,11 @@ E un ingrediente nuovo: i metadati — un piccolo blocco di numeri che viaggia c
 
 La ricetta era aperta, e gratuita per chiunque volesse costruirci sopra.
 
-È diventata la base dell'intera industria: il formato di partenza di ogni Blu-ray Ultra HD, e l'unico formato HDR che ogni display HDR deve saper riprodurre.
+È diventata la base dell'intera industria: la base obbligatoria dell'Ultra HD Blu-ray — ogni disco HDR lo contiene, e ogni lettore deve saperlo riprodurre — e l'unico formato HDR che ogni display HDR deve saper riprodurre.
 
 Qualunque altra cosa uno schermo supporti, supporta questa.
 
-## Beat 2 — Metadata steers the curve
+## Beat 2 — Metadata Steers the Curve
 
 Il nuovo ingrediente sono i metadati, quindi smontiamoli.
 
@@ -52,7 +52,7 @@ I metadati non cambiano nessun pixel.
 
 Orientano il calcolo che ogni pixel attraversa.
 
-## Beat 3 — Scene by scene
+## Beat 3 — Scene by Scene
 
 Ma una sola descrizione deve servire l'intero film, e i film non sono uniformi.
 
@@ -78,7 +78,7 @@ La scena a lume di candela è pianificata come una scena a lume di candela.
 
 L'esplosione è pianificata come un'esplosione.
 
-## Beat 4 — An extra layer
+## Beat 4 — An Extra Layer
 
 Ed ecco la parte che gli ha permesso di diffondersi: HDR10+ è HDR10, più uno strato.
 

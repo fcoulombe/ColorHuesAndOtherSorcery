@@ -183,69 +183,69 @@ dove l'occhio accetta volentieri passi grandi.
 Ogni valore di codice è un indirizzo su quella scala.
 
 47
-00:03:02,550 --> 00:03:07,850
+00:03:02,550 --> 00:03:07,778
 Poiché la scala è assoluta, il picco di un master è un numero reale,
 
 48
-00:03:07,850 --> 00:03:08,985
+00:03:07,778 --> 00:03:08,898
 non una speranza.
 
 49
-00:03:08,985 --> 00:03:13,822
+00:03:08,898 --> 00:03:14,076
 I contenuti vengono masterizzati a mille, quattromila o diecimila nit,
 
 50
-00:03:13,822 --> 00:03:16,724
-e quei numeri viaggiano con essi.
+00:03:14,076 --> 00:03:20,289
+e in formati come HDR10 quei numeri viaggiano con essi come metadati.
 
 51
-00:03:16,724 --> 00:03:22,010
+00:03:20,289 --> 00:03:25,555
 Il display li legge e mappa tonalmente il master verso il suo picco —
 
 52
-00:03:22,010 --> 00:03:23,897
+00:03:25,555 --> 00:03:27,435
 una negoziazione che funziona solo
 
 53
-00:03:23,897 --> 00:03:28,050
+00:03:27,435 --> 00:03:31,572
 perché entrambe le parti sono d'accordo su quanto valgono i codici.
 
 54
-00:03:28,050 --> 00:03:30,724
+00:03:31,572 --> 00:03:34,289
 E un ultimo fatto, pratico.
 
 55
-00:03:30,724 --> 00:03:33,839
+00:03:34,289 --> 00:03:37,373
 Niente nella tua pipeline calcola in PQ,
 
 56
-00:03:33,839 --> 00:03:37,398
+00:03:37,373 --> 00:03:40,898
 e nessun hardware grafico lo codifica per te.
 
 57
-00:03:37,398 --> 00:03:42,180
+00:03:40,898 --> 00:03:45,572
 Non esiste un formato di texture PQ, né un campionatore PQ.
 
 58
-00:03:42,180 --> 00:03:49,038
+00:03:45,572 --> 00:03:52,511
 In Vulkan — in ogni API — la codifica è una funzione che scrivi nel tuo shader,
 
 59
-00:03:49,038 --> 00:03:53,072
+00:03:52,511 --> 00:03:56,593
 eseguita una volta, dopo la tone map, sul frame finito.
 
 60
-00:03:53,072 --> 00:03:56,327
+00:03:56,593 --> 00:03:59,848
 Lo spazio colore dello swapchain, quando ci arriveremo,
 
 61
-00:03:56,327 --> 00:03:58,767
+00:03:59,848 --> 00:04:02,289
 si limita a etichettare il risultato.
 
 62
-00:03:58,767 --> 00:04:03,886
+00:04:02,289 --> 00:04:07,470
 PQ è dove una pipeline finisce: una codifica di consegna, spesa al confine,
 
 63
-00:04:03,886 --> 00:04:05,854
+00:04:07,470 --> 00:04:09,463
 e in nessun altro luogo.

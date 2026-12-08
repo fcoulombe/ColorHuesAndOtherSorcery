@@ -1021,10 +1021,10 @@ Episode 15 of Color, Hues, And Other Sorcery, a series explaining the complicate
 0:00 Intro
 0:10 High Dynamic Range
 0:43 Wide Color Gamut
-1:26 Transfer: PQ/HLG
-2:06 HLG
-2:39 HDR10 / HDR10+
-3:15 Dolby Vision
+1:33 Transfer: PQ/HLG
+2:12 HLG
+2:51 HDR10 / HDR10+
+3:27 Dolby Vision
 
 ▶ Previous episode: What is DCI-P3? — https://youtu.be/z4ZkvIZ2sOY
 
@@ -1032,7 +1032,8 @@ Episode 15 of Color, Hues, And Other Sorcery, a series explaining the complicate
 
 #ColorScience #ComputerGraphics #ColorTheory
 ```
-  (Chapter list also lives in `episodes/ep15-hdr/chapters.md` — created Dec 6, 2026 at this package's preparation; timestamps = 10 s intro card + cumulative segment durations 33.04 / 43.88 / 39.53 / 32.87 / 36.27 / 35.80, boundaries at 0:43 / 1:26 / 2:06 / 2:39 / 3:15. Chapter titles are the build's HEADERS list, the Ep4/Ep5/Ep6 convention.)
+  (Chapter list also lives in `episodes/ep15-hdr/chapters.md` — created Dec 6, 2026 at this package's preparation; timestamps = 10 s intro card + cumulative segment durations 33.04 / 50.04 / 39.53 / 38.45 / 36.27 / 35.80 (Dec 7, 2026 fact-check build, VM-measured), boundaries at 0:43 / 1:33 / 2:12 / 2:51 / 3:27. Chapter titles are the build's HEADERS list, the Ep4/Ep5/Ep6 convention.)
+**FACT-CHECK FIX + CAPITALIZATION PASS — Dec 7, 2026:** two narration lines corrected (beat 2: the 16-bit claim → HDR delivery is 10/12-bit, 16-bit half-float is ACES production; beat 4: HLG backward compatibility now carries the Rec. 2020-container qualifier) by single-sentence splice, ASR-verified in the take and the built segments; subtitles regenerated in all 7 languages and the Studio SRTs re-derived. Full capitalization sweep of all on-screen text (Context.md standard 17). **The staged upload https://youtu.be/XPagwMi7E6A carries the OLD lines** — after the owner's clean rebuild of the corrected episode, a corrected upload replaces it and the old staging is deleted. Corrected finals ≈ 250.2 s; chapters updated above.
 - **Facebook caption (use verbatim, with the YouTube URL filled in):**
 ```
 What is HDR? — Episode 15 of Color, Hues, And Other Sorcery is live.
@@ -1082,10 +1083,10 @@ Episode 14 — What is DCI-P3? — previous episode: <Ep14 Reel URL, filled in a
 Episode 16 of Color, Hues, And Other Sorcery, a series explaining the complicated science of color.
 
 0:00 Intro
-0:10 An absolute curve
-1:12 Why perceptual
-2:13 The shape of the function
-3:12 A delivery encoding
+0:10 An Absolute Curve
+1:12 Why Perceptual
+2:13 The Shape of the Function
+3:12 A Delivery Encoding
 
 ▶ Previous episode: What is HDR? — https://youtu.be/XPagwMi7E6A
 
@@ -1093,7 +1094,8 @@ Episode 16 of Color, Hues, And Other Sorcery, a series explaining the complicate
 
 #ColorScience #ComputerGraphics #ColorTheory
 ```
-  (Chapter list also lives in `episodes/ep16-pq/chapters.md` — corrected Dec 6, 2026 at this package's preparation (1:13 → 1:12); timestamps = 10 s intro card + cumulative segment durations 62.90 / 60.66 / 58.99 / 63.82, the build's own analytic derivation (fitted take ÷ 0.92 + TAIL_PAD; the Mac build's plain measured 246.38 s against the analytic 246.37 s), boundaries at 1:12 / 2:13 / 3:12. Chapter titles are the build's HEADERS list, the Ep4/Ep5/Ep6 convention.)
+  (Chapter list also lives in `episodes/ep16-pq/chapters.md` — corrected Dec 6, 2026 at this package's preparation (1:13 → 1:12); timestamps = 10 s intro card + cumulative segment durations 62.93 / 60.69 / 59.09 / 67.42 (Dec 7, 2026 fact-check build, VM-measured), the build's own analytic derivation (fitted take ÷ 0.92 + TAIL_PAD; the Mac build's plain measured 246.38 s against the analytic 246.37 s), boundaries at 1:12 / 2:13 / 3:12. Chapter titles are the build's HEADERS list, the Ep4/Ep5/Ep6 convention.)
+**FACT-CHECK FIX + CAPITALIZATION PASS — Dec 7, 2026:** one narration line corrected (beat 4: mastering peaks travel as format metadata, not inside the PQ signal) by single-sentence splice, ASR-verified; subtitles regenerated in all 8 languages. Full capitalization sweep of all on-screen text (Context.md standard 17) — chapter TIMES are unchanged, but the chapter TITLES are now Title Case (above). **The staged upload https://youtu.be/slYesTnS97k carries the OLD line** — after the owner's clean rebuild, a corrected upload replaces it and the old staging is deleted. Corrected finals ≈ 267.0 s.
 - **Facebook caption (use verbatim, with the YouTube URL filled in):**
 ```
 What is PQ? — Episode 16 of Color, Hues, And Other Sorcery is live.
@@ -1143,10 +1145,10 @@ Episode 15 — What is HDR? — previous episode: <Ep15 Reel URL, filled in at t
 Episode 17 of Color, Hues, And Other Sorcery, a series explaining the complicated science of color.
 
 0:00 Intro
-0:10 The other transfer function
-1:18 The hybrid curve
-2:17 Scene-referred, no metadata
-3:20 Two siblings, two problems
+0:10 The Other Transfer Function
+1:18 The Hybrid Curve
+2:22 Scene-Referred, No Metadata
+3:25 Two Siblings, Two Problems
 
 ▶ Previous episode: What is PQ? — https://youtu.be/slYesTnS97k
 
@@ -1154,7 +1156,8 @@ Episode 17 of Color, Hues, And Other Sorcery, a series explaining the complicate
 
 #ColorScience #ComputerGraphics #ColorTheory
 ```
-  (Chapter list also lives in `episodes/ep17-hlog/chapters.md` — corrected Dec 6, 2026 at this package's preparation (1:19 → 1:18, 2:18 → 2:17); timestamps = 10 s intro card + cumulative segment durations 68.71 / 59.06 / 62.41 / 62.30, the build's own analytic derivation (fitted take ÷ 0.92 + TAIL_PAD), boundaries at 1:18 / 2:17 / 3:20. Chapter titles are the build's HEADERS list, the Ep4/Ep5/Ep6 convention.)
+  (Chapter list also lives in `episodes/ep17-hlog/chapters.md` — corrected Dec 6, 2026 at this package's preparation (1:19 → 1:18, 2:18 → 2:17); timestamps = 10 s intro card + cumulative segment durations 68.75 / 63.81 / 62.44 / 62.31 (Dec 7, 2026 fact-check build, VM-measured), the build's own analytic derivation (fitted take ÷ 0.92 + TAIL_PAD), boundaries at 1:18 / 2:22 / 3:25. Chapter titles are the build's HEADERS list, the Ep4/Ep5/Ep6 convention.)
+**FACT-CHECK FIX + CAPITALIZATION PASS — Dec 7, 2026:** one narration line corrected (beat 2: the HLG dark half follows the same KIND of gamma curve SDR cameras have always used; SDR compatibility now carries the Rec. 2020-container qualifier) by single-sentence splice, ASR-verified; subtitles regenerated in all 8 languages. Full capitalization sweep of all on-screen text (Context.md standard 17); chapter titles now Title Case and beats 3–4 start later (above). **The staged upload https://youtu.be/8qldg_AiIGg carries the OLD line** — after the owner's clean rebuild, a corrected upload replaces it and the old staging is deleted. Corrected finals ≈ 274.2 s.
 - **Facebook caption (use verbatim, with the YouTube URL filled in):**
 ```
 What is HLOG? — Episode 17 of Color, Hues, And Other Sorcery is live.
@@ -1195,7 +1198,7 @@ Episode 16 — What is PQ? — previous episode: <Ep16 Reel URL, filled in at th
 
 ## Episode 18: What is HDR10 and HDR10+?
 
-**Episode:** 18 · **Slug:** ep18-hdr10-hdr10plus · **Status:** **PRODUCED / BUILD-READY Dec 6, 2026** (owner approved the script Dec 6, 2026; he approves the episode by watching the built video). **YouTube staging waits on the owner's Mac clean build** — the deliverable finals come from the Mac; the VM verified production from test segments + frames only. (This instance, both assets, all 8 Studio subtitle tracks.) The feed launch is Wed Feb 17, 2027. Production: HDR10 as the open baseline (announced 2015 by the Consumer Technology Association — PQ/ST 2084, Rec. 2020, ten bits, plus a block of metadata; open, free, and the mandatory Ultra HD Blu-ray baseline), the metadata steering the tone curve (ST 2086 mastering-display colour volume + MaxCLL/MaxFALL describe the endpoints; the pixels never change — PQ values are absolute — and the display draws its tone curve from those endpoints against its own peak; without the metadata the same display guesses, clipping or squashing), HDR10+ making the metadata dynamic (the 2017 Samsung/Panasonic/20th Century Fox alliance; ST 2094-40; a fresh set of numbers for every scene, the curve re-drawn at every cut), and backward compatibility (an HDR10+ stream is an HDR10 stream with an extra layer an HDR10-only display simply ignores — the next system is pointed at but never named). Expected finals ≈329.4 s (5:29), 4 beats, 8 subtitle streams each (EN + fr/es/it/pa/pt-br/pt-pt/zh — Portuguese is SPLIT into pt-BR + pt-PT for this episode, and there is NO Hindi track — whether Ep18 gets one is the owner's call, still open). NO studio dubs recorded. Card hue 177.6°. Finals will live in `episodes/ep18-hdr10-hdr10plus/out/` (landscape + portrait with-intro-outro cuts) — the owner's Mac finals; the staging upload copy is the Mac landscape final. Name chips (standing rule) verified at production: CTA-861.3 (shown only, never spoken), ST 2084, ST 2086, MaxCLL, MaxFALL, ST 2094-40, all timed to ASR word onsets; every other spoken designation is covered by a permanent on-screen label.
+**Episode:** 18 · **Slug:** ep18-hdr10-hdr10plus · **Status:** **STAGED (pre-fix cut) Dec 7, 2026** — https://youtu.be/eVJuI_VH1RE (Unlisted, full package verified; NOT in playlist; publish on the owner's go). The Mac build verified clean Dec 7, 2026 (finals 329.53 s both orientations, 8 subtitle tracks embedded). **This staging carries the PRE-FIX narration**: two beat-1 sentences were corrected the same evening under the owner-approved HDR fact-check fixes (Dec 7, 2026 — the Consumer Electronics Association wording and the Ultra HD Blu-ray baseline wording; see the episode manifest). After the owner's clean rebuild, a corrected upload replaces this staging (the current upload is then deleted/superseded), like the Ep15/16/17 staged uploads. (Owner approved the script Dec 6, 2026; he approves the episode by watching the built video.) The feed launch is Wed Feb 17, 2027. Production: HDR10 as the open baseline (announced 2015 by the Consumer Technology Association — PQ/ST 2084, Rec. 2020, ten bits, plus a block of metadata; open, free, and the mandatory Ultra HD Blu-ray baseline), the metadata steering the tone curve (ST 2086 mastering-display colour volume + MaxCLL/MaxFALL describe the endpoints; the pixels never change — PQ values are absolute — and the display draws its tone curve from those endpoints against its own peak; without the metadata the same display guesses, clipping or squashing), HDR10+ making the metadata dynamic (the 2017 Samsung/Panasonic/20th Century Fox alliance; ST 2094-40; a fresh set of numbers for every scene, the curve re-drawn at every cut), and backward compatibility (an HDR10+ stream is an HDR10 stream with an extra layer an HDR10-only display simply ignores — the next system is pointed at but never named). Expected finals ≈329.4 s (5:29), 4 beats, 8 subtitle streams each (EN + fr/es/it/pa/pt-br/pt-pt/zh — Portuguese is SPLIT into pt-BR + pt-PT for this episode, and there is NO Hindi track — whether Ep18 gets one is the owner's call, still open). NO studio dubs recorded. Card hue 177.6°. Finals will live in `episodes/ep18-hdr10-hdr10plus/out/` (landscape + portrait with-intro-outro cuts) — the owner's Mac finals; the staging upload copy is the Mac landscape final. Name chips (standing rule) verified at production: CTA-861.3 (shown only, never spoken), ST 2084, ST 2086, MaxCLL, MaxFALL, ST 2094-40, all timed to ASR word onsets; every other spoken designation is covered by a permanent on-screen label.
 
 ### Release details
 - **Title:** What is HDR10 and HDR10+?
@@ -1204,10 +1207,10 @@ Episode 16 — What is PQ? — previous episode: <Ep16 Reel URL, filled in at th
 Episode 18 of Color, Hues, And Other Sorcery, a series explaining the complicated science of color.
 
 0:00 Intro
-0:10 The open baseline
-1:14 Metadata steers the curve
-2:52 Scene by scene
-4:18 An extra layer
+0:10 The Open Baseline
+1:23 Metadata Steers the Curve
+3:01 Scene by Scene
+4:26 An Extra Layer
 
 ▶ Previous episode: What is HLOG? — https://youtu.be/8qldg_AiIGg
 
@@ -1215,7 +1218,8 @@ Episode 18 of Color, Hues, And Other Sorcery, a series explaining the complicate
 
 #ColorScience #ComputerGraphics #ColorTheory
 ```
-  (Chapter list also lives in `episodes/ep18-hdr10-hdr10plus/chapters.md`; timestamps = 10 s intro card + cumulative segment durations 64.94 / 97.36 / 85.71 / 64.43, the build's own analytic derivation (fitted take ÷ 0.92 + TAIL_PAD; test segments measured 64.97 / 97.37 / 85.73 / 64.47 on the VM), boundaries at 1:14 / 2:52 / 4:18. Chapter titles are the build's HEADERS list, the Ep4/Ep5/Ep6 convention.)
+  (Chapter list also lives in `episodes/ep18-hdr10-hdr10plus/chapters.md`; timestamps = 10 s intro card + cumulative segment durations 73.67 / 97.37 / 85.73 / 64.47 (Dec 7, 2026 fact-check build, VM-measured), boundaries at 1:23 / 3:01 / 4:26. Chapter titles are the build's HEADERS list, the Ep4/Ep5/Ep6 convention.)
+**FACT-CHECK FIX + CAPITALIZATION PASS — Dec 7, 2026:** two narration lines corrected (beat 1: the Aug 2015 announcer was the Consumer Electronics Association, renamed CTA that November; HDR10 is the MANDATORY baseline of Ultra HD Blu-ray — every HDR disc carries it, every player plays it) by single-sentence splices, ASR-verified; subtitles regenerated in all 8 languages. Full capitalization sweep of all on-screen text (Context.md standard 17); chapter titles now Title Case and beats 2–4 start later (above). **The staged upload https://youtu.be/eVJuI_VH1RE is the PRE-FIX cut** — after the owner's clean rebuild, a corrected upload replaces it and the old staging is deleted. (The text overlap the owner spotted at ~3:18–3:20 of this staging was traced to overlapping annotation draw windows in this episode's beat-3 clips — fixed at the source in this same pass; see the manifest.) Corrected finals ≈ 338.3 s.
 - **Facebook caption (use verbatim, with the YouTube URL filled in):**
 ```
 What is HDR10 and HDR10+? — Episode 18 of Color, Hues, And Other Sorcery is live.
@@ -1235,7 +1239,7 @@ Episode 17 — What is HLOG? — previous episode: <Ep17 Reel URL, filled in at 
 
 **Launch order for this launch (cadence split, Dec 4, 2026):** YouTube publishes when ready — stage as Unlisted (from the Mac landscape final, once the owner's Mac build lands), flip to Public on the owner's go, with the playlist append and the Ep17 chain edits at the flip. The feed launch follows on Wed Feb 17, 2027: Facebook first (Page post + profile share), then Shorts / TikTok / Reels when online, **LinkedIn last**.
 
-- ☐ **YouTube (landscape)** — package prepared Dec 6, 2026 (this instance, both assets, all 8 Studio subtitle tracks). Stage as UNLISTED, verify, flip to Public on the owner's go; append to playlist PLWO5bX6m1JgA at END, order verified Ep1 → Ep18; Ep17 chain edits at the flip (below). Title/description/chapters exact as above; audience Not made for kids; AI disclosure Yes; custom thumbnail `publishing/assets/ep18-youtube-thumbnail.png`; end screen → series playlist (switches to Ep19 at Ep19's publish). Upload copy: the Mac landscape final, `episodes/ep18-hdr10-hdr10plus/out/ep18-hdr10-hdr10plus-episode-landscape-with-intro-outro.mp4` (≈329.4 s expected, Mac build pending). URL: 
+- ☑ **YouTube (landscape) — STAGED (pre-fix cut) Dec 7, 2026**: https://youtu.be/eVJuI_VH1RE — Unlisted, 5:29, full package verified (title/description/chapters exact as above; 15 tags; category Science & Technology; audience Not made for kids; AI disclosure Yes; custom thumbnail `publishing/assets/ep18-youtube-thumbnail.png`; end screen → series playlist; all 8 subtitle tracks published with PLAIN French/Spanish labels and the pt-BR/pt-PT split; NOT added to any playlist). **This upload is the PRE-FIX cut** — it predates the Dec 7, 2026 fact-check corrections to beat 1. After the owner's clean rebuild of the corrected episode, stage a replacement upload with the same package, verify it, and delete/supersede this one; flip to Public only on the owner's go; append to playlist PLWO5bX6m1JgA at END, order verified Ep1 → Ep18; Ep17 chain edits at the flip (below). URL: https://youtu.be/eVJuI_VH1RE (pre-fix staging; replacement pending the rebuild)
 - ☐ **Facebook — Page post (portrait — Reels / native video)** — at the Wed Feb 17, 2027 feed launch: NEW Reel via the Reel creator, as the Page, public, AI-content label ON, caption verbatim as above with the YouTube URL filled in, cover = `publishing/assets/ep18-reel-cover-introcard.png` — wait at least 1 minute after the cover upload before publishing; verify on the Page's Reels grid. URL: 
 - ☐ **Cross-link chain (STANDING)** — at the YouTube publish: add "▶ Next episode: What is HDR10 and HDR10+? — <Ep18 URL>" to Ep17's YouTube description, and re-point Ep17's end screen from the series playlist to Ep18. At the Feb 17 feed launch: append the final line "Episode 18 — What is HDR10 and HDR10+? — is out now: <Ep18 Reel URL>" to Ep17's Reel caption. (Ep18's own caption and description already carry their Previous lines, above.)
 - ☐ **Series TOC post — patch the link (STANDING)** — at the Feb 17 feed launch: edit the Page's intro post (https://www.facebook.com/share/p/1NJmG2RgFc/) to replace Ep18's entry with its Reel link.
@@ -1265,10 +1269,10 @@ Episode 17 — What is HLOG? — previous episode: <Ep17 Reel URL, filled in at 
 Episode 19 of Color, Hues, And Other Sorcery, a series explaining the complicated science of color.
 
 0:00 Intro
-0:10 PQ, plus intent
-1:14 Trims
-2:30 The open rival
-3:41 A product, not just a format
+0:10 PQ, Plus Intent
+1:20 Trims
+2:36 The Open Rival
+3:58 A Product, Not Just a Format
 
 ▶ Previous episode: What is HDR10 and HDR10+? — <Ep18 URL, filled in at staging>
 
@@ -1276,7 +1280,8 @@ Episode 19 of Color, Hues, And Other Sorcery, a series explaining the complicate
 
 #ColorScience #ComputerGraphics #ColorTheory
 ```
-  (Chapter list also lives in `episodes/ep19-dolby-vision/chapters.md` — UPDATED Dec 6, 2026 after the beat-3 narration fix (the HDR10+ cross-reference splice shortened beat 3 by 2.20 s): timestamps = 10 s intro card + cumulative segment durations 64.37 / 76.50 / 70.91 / 53.12 (VM test build, measured), boundaries at 1:14 / 2:30 / 3:41. Chapter titles are the build's HEADERS list, the Ep4/Ep5/Ep6 convention.)
+  (Chapter list also lives in `episodes/ep19-dolby-vision/chapters.md` — UPDATED Dec 6, 2026 after the beat-3 narration fix (the HDR10+ cross-reference splice shortened beat 3 by 2.20 s): timestamps = 10 s intro card + cumulative segment durations 70.18 / 76.50 / 82.01 / 53.12 (Dec 7, 2026 fact-check build, VM-measured), boundaries at 1:20 / 2:36 / 3:58. Chapter titles are the build's HEADERS list, the Ep4/Ep5/Ep6 convention.)
+**FACT-CHECK FIX + CAPITALIZATION PASS — Dec 7, 2026:** two narration lines corrected (beat 1 — the WRONG one: the early dual-layer profiles paired an SDR base layer with the enhancement layer; the HDR10 base layer belongs to Profile 7 / Ultra HD Blu-ray; beat 3: HDR10+ metadata is MEASURED from the picture, not colourist-authored like Dolby's trims) by single-sentence splices, ASR-verified; subtitles regenerated in all 8 languages. Full capitalization sweep of all on-screen text (Context.md standard 17); chapter titles now Title Case and beats 2–4 start later (above). The old staging https://youtu.be/nYvyz2gLxtU is already superseded; the corrected cut stages fresh after the owner's clean rebuild (Previous → the corrected Ep18 URL), and the old staging is deleted once the new one verifies. Corrected finals ≈ 298.7 s.
 - **Facebook caption (use verbatim, with the YouTube URL filled in):**
 ```
 What is Dolby Vision? — Episode 19 of Color, Hues, And Other Sorcery is live.

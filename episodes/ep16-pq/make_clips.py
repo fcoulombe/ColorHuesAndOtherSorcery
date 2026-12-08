@@ -26,7 +26,7 @@ from the ASR sentence anchors in timings.json:
   Beat 4 — mastering badges (1,000 / 4,000 / 10,000 nits) pin onto the
   content and a display tone maps a 4,000-nit master down to its own
   peak over the same ruler; a format list shows one empty greyed
-  slot where a PQ format would sit, stamped "does not exist"; a
+  slot where a PQ format would sit, stamped "Does not exist"; a
   pipeline draws linear render -> tone map -> a shader block stamped
   "PQ encode — written by hand", and the finished frame exits with
   the swapchain colour-space tag clipped on.
@@ -168,7 +168,7 @@ def beat1(t):
     draw_u = clamp(t / max(0.1, A[2]))
     xe = rx0 + (rx1 - rx0) * ease_out(draw_u)
     dr.line([rx0, ry, xe, ry], fill=FG, width=4)
-    text_a(im, (rx0, ry - 64), "code value", f_sm, MUT, ease_out(draw_u))
+    text_a(im, (rx0, ry - 64), "Code Value", f_sm, MUT, ease_out(draw_u))
     text_a(im, (rx0, ry + 44), "0", f_lab, FG, ease_out(draw_u))
     if draw_u > 0.9:
         text_a(im, (rx1 - 12, ry + 44), "1", f_lab, FG, ease((draw_u - 0.9) / 0.1))
@@ -204,7 +204,7 @@ def beat1(t):
             la = ease((t - A[5]) / 0.8)
             dr.line([rx0, ry + 26, rx0 + (rx1 - rx0) * la, ry + 26], fill=GOLD, width=3)
             if la > 0.95:
-                text_a(im, (W / 2, ry + 116), "absolute — the same light on every display",
+                text_a(im, (W / 2, ry + 116), "Absolute — the same light on every display",
                        f_lab, FG, ease((t - A[5] - 0.4) / 0.6), anchor="mm")
     # gamma inset (sentences 7-8): same code, sliding nit labels
     if t >= A[6]:
@@ -224,7 +224,7 @@ def beat1(t):
                [i / 24 for i in range(25)]]
         dr.line(pts, fill=gcol, width=3)
         dr.line([gx0, gy0, gx0 + gw, gy0], fill=mcol, width=2)
-        text_a(im, (box[0] + 20, box[1] + 14), "gamma — relative", f_sm, tcol, ga)
+        text_a(im, (box[0] + 20, box[1] + 14), "Gamma — relative", f_sm, tcol, ga)
         # marker at code 0.5 riding the curve; its nit label slides
         mx = gx0 + gw * 0.5; my = gy0 - gh * (0.5 ** 2.2)
         dr.ellipse([mx - 6, my - 6, mx + 6, my + 6], fill=tcol)
@@ -236,11 +236,11 @@ def beat1(t):
         ang = -2.4 + (peak - 100.0) / 300.0 * 3.6
         dr.line([cx, cy, cx + cr * 0.78 * math.cos(ang),
                  cy + cr * 0.78 * math.sin(ang)], fill=tcol, width=3)
-        text_a(im, (cx, cy + cr + 8), "display peak", f_tick, mcol, ga, anchor="mm")
+        text_a(im, (cx, cy + cr + 8), "Display Peak", f_tick, mcol, ga, anchor="mm")
         if t >= A[8]:
             text_a(im, (760, 560), "PQ is not a shape. It is a scale —",
                    f_lab, FG, ease((t - A[8]) / 0.7))
-            text_a(im, (760, 600), "the numbers are the light itself.",
+            text_a(im, (760, 600), "The numbers are the light itself.",
                    f_lab, FG, ease((t - A[9]) / 0.7) if t >= A[9] else 0.0)
     return im
 
@@ -270,8 +270,8 @@ def beat2(t):
         for lum, lab in [(0.01, "0.01"), (1, "1"), (100, "100"), (10000, "10,000")]:
             dr.line([X(lum), py, X(lum), py + 8], fill=EDGE, width=2)
             text_a(im, (X(lum), py + 14), lab, f_tick, MUT, anchor="mm")
-        text_a(im, (px + pw / 2, py + 48), "luminance (nits, log scale)", f_sm, MUT, anchor="mm")
-        text_a(im, (px, py - ph - 40), "smallest visible step", f_sm, MUT)
+        text_a(im, (px + pw / 2, py + 48), "Luminance (Nits, Log Scale)", f_sm, MUT, anchor="mm")
+        text_a(im, (px, py - ph - 40), "Smallest Visible Step", f_sm, MUT)
         du = clamp((t - A[0]) / max(0.1, A[2] - A[0]))
         n = max(2, int(97 * du))
         pts = []
@@ -290,7 +290,7 @@ def beat2(t):
             for k, v in enumerate((52, 66)):
                 dr.rounded_rectangle([bx - 64 + k * 68, 210, bx + k * 68, 262], 6,
                                      fill=mix(BG, (v, v, v), pa))
-            text_a(im, (bx - 64, 176), "dark greys — a whisper apart",
+            text_a(im, (bx - 64, 176), "Dark greys — a whisper apart",
                    f_sm, FG, pa)
             # bright pair: gap grows during the sentence until it shows
             gx = X(3000.0)
@@ -301,7 +301,7 @@ def beat2(t):
                 dr.rounded_rectangle([gx - 96 + k * 68, 210, gx - 32 + k * 68, 262], 6,
                                      fill=mix(BG, (v, v, v), pa))
             if gu > 0.85:
-                text_a(im, (gx - 96, 176), "bright whites — a far bigger gap",
+                text_a(im, (gx - 96, 176), "Bright whites — a far bigger gap",
                        f_sm, FG, ease((gu - 0.85) / 0.15))
         if t >= A[3]:
             text_a(im, (px, 84), "Barten model — just-noticeable differences",
@@ -333,7 +333,7 @@ def beat2(t):
         if i in (0, 5, 11):
             text_a(im, ((x0 + x1) / 2, by + 12), f"{fmt_nits(lum1)}",
                    f_tick, MUT, anchor="mm")
-    text_a(im, (bx0, by + 44), "code steps (equal) → luminance (growing)", f_sm, MUT,
+    text_a(im, (bx0, by + 44), "Code Steps (Equal) → Luminance (Growing)", f_sm, MUT,
            ease((t - A[5]) / 0.7) if t >= A[5] else 0.0)
     if t >= A[6]:
         text_a(im, (bx0, 620), "10 bits of PQ — steps at the threshold, almost none wasted",
@@ -343,7 +343,7 @@ def beat2(t):
         pa = ease((t - A[7]) / 0.7)
         box = (928, 148, 1252, 502)
         panel_box(dr, box)
-        text_a(im, (box[0] + 18, box[1] + 14), "power curve", f_sm, FG, pa)
+        text_a(im, (box[0] + 18, box[1] + 14), "Power Curve", f_sm, FG, pa)
         # gradient with a flashing band
         gx0, gx1, gy, gh = box[0] + 18, box[2] - 18, box[1] + 62, 90
         arr = np.zeros((gh, gx1 - gx0, 3), np.float32)
@@ -358,17 +358,17 @@ def beat2(t):
         gim.putalpha(gim.split()[3].point(lambda v: int(v * pa)))
         im.alpha_composite(gim, (gx0, gy))
         dr.rounded_rectangle([gx0 - 2, gy - 2, gx1 + 2, gy + gh + 2], 6, outline=EDGE, width=2)
-        text_a(im, (box[0] + 18, gy + gh + 14), "too fine here — wasted", f_sm, MUT, pa)
-        text_a(im, (box[0] + 18, gy + gh + 44), "too coarse there — banding", f_sm, RED, pa)
+        text_a(im, (box[0] + 18, gy + gh + 14), "Too fine here — wasted", f_sm, MUT, pa)
+        text_a(im, (box[0] + 18, gy + gh + 44), "Too coarse there — banding", f_sm, RED, pa)
         # bit counters
         cnt = min(15, 10 + int((t - A[7]) * 1.4))
-        text_a(im, (box[0] + 18, box[3] - 82), f"power curve: {cnt} bits", f_lab,
+        text_a(im, (box[0] + 18, box[3] - 82), f"Power Curve: {cnt} bits", f_lab,
                RED if cnt >= 15 else FG, pa)
         text_a(im, (box[0] + 18, box[3] - 48), "PQ: 10 bits", f_lab, GREEN, pa)
         text_a(im, (110, 160), "10 bits of PQ ≈ 15 bits of power curve", f_lab, FG,
                ease((t - A[7] - 0.5) / 0.7) if t > A[7] + 0.5 else 0.0)
     if t >= A[8]:
-        text_a(im, (W / 2, 668), "the curve is the eye, drawn as a function",
+        text_a(im, (W / 2, 668), "The curve is the eye, drawn as a function",
                f_lab, FG, ease((t - A[8]) / 0.8), anchor="mm")
     return im
 
@@ -395,12 +395,12 @@ def beat3(t):
         text_a(im, (px - 14 - tw(f_tick, lab), Y(lum) - 9), lab, f_tick, MUT)
     dr.line([px, py, px + pw, py], fill=EDGE, width=2)
     dr.line([px, py, px, py - ph], fill=EDGE, width=2)
-    text_a(im, (px + pw / 2, py + 36), "code value", f_sm, MUT, anchor="mm")
-    text_a(im, (px, py - ph - 38), "luminance (nits, log scale)", f_sm, MUT)
+    text_a(im, (px + pw / 2, py + 36), "Code Value", f_sm, MUT, anchor="mm")
+    text_a(im, (px, py - ph - 38), "Luminance (Nits, Log Scale)", f_sm, MUT)
     # ghost gamma (power law to the same peak)
     gpts = [(X(i / 48), Y(10000.0 * (i / 48) ** 2.2)) for i in range(49)]
     dr.line(gpts, fill=(96, 96, 104), width=2)
-    text_a(im, (X(0.52), Y(10000.0 * 0.52 ** 2.2) - 28), "power law", f_sm,
+    text_a(im, (X(0.52), Y(10000.0 * 0.52 ** 2.2) - 28), "Power Law", f_sm,
            (150, 150, 156))
     # formula panel (sentences 3-4): shown, never spoken
     if t >= A[2]:
@@ -420,9 +420,9 @@ def beat3(t):
             text_a(im, (box[0] + 18, yy), txt, fnt, col, fa)
             yy += 32 if fnt is f_monob else 26
         if t >= A[3]:
-            text_a(im, (box[0] + 18, box[3] - 76), "forwards: code -> nits", f_sm, CYAN,
+            text_a(im, (box[0] + 18, box[3] - 76), "Forwards: code -> nits", f_sm, CYAN,
                    ease((t - A[3]) / 0.6))
-            text_a(im, (box[0] + 18, box[3] - 44), "backwards: nits -> code (encode)",
+            text_a(im, (box[0] + 18, box[3] - 44), "Backwards: nits -> code (encode)",
                    f_sm, GOLD, ease((t - A[3]) / 0.6))
     # highlight headroom shading (sentence 8 region, drawn under curve)
     if t >= A[7]:
@@ -432,7 +432,7 @@ def beat3(t):
         shade.putalpha(shade.split()[3].point(lambda v: int(26 * ha)))
         im.alpha_composite(shade, (int(x0), py - ph))
         dr = ImageDraw.Draw(im)
-        text_a(im, ((x0 + X(1.0)) / 2, py - 24), "highlight headroom", f_sm,
+        text_a(im, ((x0 + X(1.0)) / 2, py - 24), "Highlight Headroom", f_sm,
                GOLD, ha, anchor="mm")
     # PQ curve draws itself (sentences 3-5)
     if t >= A[2]:
@@ -441,7 +441,7 @@ def beat3(t):
         pts = [(X(i / 96), Y(pq_eotf(i / 96))) for i in range(n)]
         if len(pts) > 1: dr.line(pts, fill=CYAN, width=4)
         if t >= A[4]:
-            text_a(im, (px + 8, Y(30)), "steep where the eye is sensitive", f_sm, FG,
+            text_a(im, (px + 8, Y(30)), "Steep where the eye is sensitive", f_sm, FG,
                    ease((t - A[4]) / 0.7))
     # markers (sentences 6, 7, 8)
     marks = [(5, 0.50, "code 0.50", f"≈ {fmt_nits(pq_eotf(0.50))} nits"),
@@ -464,7 +464,7 @@ def beat3(t):
                 text_a(im, (lx, y - 34), clab, f_sm, FG, ma)
                 text_a(im, (lx, y - 6), llab, f_lab, GOLD, ma)
     if t >= A[8]:
-        text_a(im, (W / 2, 668), "every code value is an address on that scale",
+        text_a(im, (W / 2, 668), "Every code value is an address on that scale",
                f_lab, FG, ease((t - A[8]) / 0.8), anchor="mm")
     return im
 
@@ -487,8 +487,8 @@ def beat4(t):
                 ba = ease((t - st) / 0.5)
                 dr.rounded_rectangle([bx, 120, bx + 300, 176], 10,
                                      fill=mix(BG, PANEL, ba), outline=mix(BG, GOLD, ba), width=2)
-                text_a(im, (bx + 150, 148), f"master: {lab}", f_lab, FG, ba, anchor="mm")
-        text_a(im, (110, 84), "the peak of a master is a real number", f_big, FG,
+                text_a(im, (bx + 150, 148), f"Master: {lab}", f_lab, FG, ba, anchor="mm")
+        text_a(im, (110, 84), "The peak of a master is a real number", f_big, FG,
                ease(t / 0.8))
         # tone map: 4,000-nit master bar -> display peak over one ruler
         if t >= A[2]:
@@ -499,26 +499,26 @@ def beat4(t):
                 x = rx0 + (rx1 - rx0) * c
                 dr.line([x, ry - 10, x, ry + 10], fill=FG, width=2)
                 text_a(im, (x, ry + 18), f"{fmt_nits(pq_eotf(c))}", f_tick, MUT, ta, anchor="mm")
-            text_a(im, (rx0, ry + 48), "the same ruler, read by both sides", f_sm, MUT, ta)
+            text_a(im, (rx0, ry + 48), "The same ruler, read by both sides", f_sm, MUT, ta)
             # master bar (to the 4,000-nit code) and display bar (800 nits)
             mc = pq_encode(4000.0); dc = pq_encode(800.0)
             shrink = clamp((t - A[2] - 0.6) / max(0.1, (A[3] - A[2]) * 0.8)) if t > A[2] + 0.6 else 0.0
             mx = rx0 + (rx1 - rx0) * mc
             dr.rectangle([rx0, ry - 64, mx, ry - 40], fill=mix(BG, GOLD, ta))
-            text_a(im, (rx0, ry - 96), "master — 4,000 nits", f_sm, FG, ta)
+            text_a(im, (rx0, ry - 96), "Master — 4,000 nits", f_sm, FG, ta)
             dx = rx0 + (rx1 - rx0) * dc
             cur = mx + (dx - mx) * ease(shrink)
             dr.rectangle([rx0, ry - 30, cur, ry - 8], fill=mix(BG, CYAN, ta))
             if shrink > 0.05:
-                text_a(im, (rx0, ry - 132), "display tone maps it down to its own peak — 800 nits",
+                text_a(im, (rx0, ry - 132), "Display tone maps it down to its own peak — 800 nits",
                        f_sm, FG, ta * ease(shrink))
         if t >= A[3]:
-            text_a(im, (W / 2, 470), "and one last, practical fact…", f_lab, MUT,
+            text_a(im, (W / 2, 470), "And one last, practical fact…", f_lab, MUT,
                    ease((t - A[3]) / 0.7), anchor="mm")
         return im
 
     # ---- format list with the missing PQ slot (sentences 5-6) ----
-    text_a(im, (110, 84), "no hardware encodes PQ for you", f_big, FG,
+    text_a(im, (110, 84), "No hardware encodes PQ for you", f_big, FG,
            ease((t - A[4]) / 0.7))
     rows = [("RGBA16F — texture format", True), ("RGB10A2 — texture format", True),
             ("BC6H — texture format", True), ("PQ — texture format", False),
@@ -535,18 +535,18 @@ def beat4(t):
             text_a(im, (130, y + 12), lab, f_sm, (120, 120, 126))
             if t >= A[5]:
                 sa = ease((t - A[5]) / 0.5)
-                text_a(im, (640, y + 12), "does not exist", f_lab, RED, sa)
+                text_a(im, (640, y + 12), "Does not exist", f_lab, RED, sa)
     # ---- pipeline (sentences 7-9) ----
     if t >= A[6]:
         pa = ease((t - A[6]) / 0.8)
-        blocks = [("linear render", 110, CYAN), ("tone map", 400, CYAN),
-                  ("PQ encode", 690, GOLD), ("finished frame", 1010, GREEN)]
+        blocks = [("Linear Render", 110, CYAN), ("Tone Map", 400, CYAN),
+                  ("PQ encode", 690, GOLD), ("Finished Frame", 1010, GREEN)]
         py = 520
         for i, (lab, bx, col) in enumerate(blocks):
             panel_box(dr, (bx, py, bx + 240, py + 84))
             text_a(im, (bx + 120, py + 16), lab, f_sm, FG, pa, anchor="mm")
             if lab == "PQ encode":
-                text_a(im, (bx + 120, py + 46), "by hand — in the shader", f_tick,
+                text_a(im, (bx + 120, py + 46), "By hand — in the shader", f_tick,
                        GOLD, pa, anchor="mm")
             if i < 3:
                 arrow(dr, (bx + 244, py + 42), (blocks[i + 1][1] - 6, py + 42), MUT, 3)
@@ -561,10 +561,10 @@ def beat4(t):
                                  fill=mix(BG, (30, 30, 40), ta), outline=mix(BG, CYAN, ta), width=2)
             text_a(im, (1057, py - 36), "VK_COLOR_SPACE_HDR10_ST2084_EXT",
                    F(FR, 16), FG, ta, anchor="mm")
-            text_a(im, (880, py - 88), "the swapchain only labels the result", f_sm,
+            text_a(im, (880, py - 88), "The swapchain only labels the result", f_sm,
                    MUT, ta)
     if t >= A[8]:
-        text_a(im, (W / 2, 668), "a delivery encoding — spent at the boundary, and nowhere else",
+        text_a(im, (W / 2, 668), "A delivery encoding — spent at the boundary, and nowhere else",
                f_lab, FG, ease((t - A[8]) / 0.8), anchor="mm")
     return im
 
