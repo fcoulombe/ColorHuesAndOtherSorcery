@@ -278,7 +278,7 @@ def loop_fc(clip, target, slowed=1.0, out="v"):
 # ---------- topic headers ----------
 from PIL import Image as _Image, ImageDraw as _ImageDraw, ImageFont as _ImageFont  # noqa: E402
 
-HEADERS = ["When do you use an sRGB texture?",
+HEADERS = ["When Do You Use an sRGB Texture?",
            "sRGB Texture Sampling", "sRGB Framebuffer Blending"]
 HDR_DIR = os.path.join(HERE, "headers")
 os.makedirs(HDR_DIR, exist_ok=True)

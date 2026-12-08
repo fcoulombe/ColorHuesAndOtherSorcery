@@ -18,10 +18,10 @@ os.makedirs(PANELS, exist_ok=True)
 W, H = 720, 1280
 
 TITLES = [
-    "Not just a texture",
-    "The conversion object",
-    "The catch: immutable samplers",
-    "The other catch: no sRGB decode",
+    "Not Just a Texture",
+    "The Conversion Object",
+    "The Catch: Immutable Samplers",
+    "The Other Catch: No sRGB Decode",
 ]
 NARR = [
     "In the last episode, we took YCbCr apart: luma and colour difference, the conversion matrix, full and narrow range, chroma subsampling, and the plane layout. Now the practical question. A video decoder, or a camera, hands you a frame, and it does not arrive as one tidy R G B texture. It arrives as planes: a full-resolution luma plane, with smaller chroma planes beside it, maybe in separate memory entirely. Your shader wants one texture it can sample and get colour. Something has to gather the planes, rebuild the missing chroma samples, and run the conversion matrix, on every sample, before your shader sees a single value. You could write all of that yourself, in every shader that touches video. Or the hardware can do it, the way it does for s R G B. That is what a YCbCr texture is.",

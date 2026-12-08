@@ -270,10 +270,10 @@ def frame2(t):
         dr.line([xx, 822, xx, 834], fill=AXIS, width=2)
         dr.text((xx - 8, 838), str(i), font=F(FR, 20), fill=MUT)
     # zone labels from frame 1 (standard 12)
-    dr.text((x0, 906), "▼ shadows crushed → flat black", font=F(FB, 25),
+    dr.text((x0, 906), "▼ Shadows crushed → flat black", font=F(FB, 25),
             fill=RED)
     dr.text((x0, 950), "Mid-tones compressed", font=F(FB, 25), fill=ACC_TXT)
-    dr.text((x0, 994), "▲ highlights clipped → flat white", font=F(FB, 25),
+    dr.text((x0, 994), "▲ Highlights clipped → flat white", font=F(FB, 25),
             fill=RED)
     return im
 

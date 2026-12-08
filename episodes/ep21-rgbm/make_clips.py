@@ -13,7 +13,7 @@ from the ASR sentence anchors in timings.json:
   one multiply flashes, and the brightness bar springs back.
   Beat 2 — RGBE and RGBM format cards side by side (the E tile flips
   to M); the decode formula "colour = stored x (alpha x max)" as
-  on-screen text; a "maximum range" slider sweeping up (ceiling rises,
+  on-screen text; a "Maximum range" slider sweeping up (ceiling rises,
   a smooth dark ramp breaks into bands) and back down (bands melt,
   bright values clip); a hue strip whose brightness sweeps while its
   hue never moves.
@@ -24,9 +24,9 @@ from the ASR sentence anchors in timings.json:
   the wrong one stamped as the price of the trick; a mip pyramid
   inherits the same error.
   Beat 4 — three scene cards build up (baked lightmap, reflection
-  probe, phone HDR bloom), each stamped "eight-bit textures only";
+  probe, phone HDR bloom), each stamped "Eight-bit textures only";
   an RGBM texel stays lit beside a half-float texel and a BC6H block
-  greyed out behind a "not available here" bar.
+  greyed out behind a "Not available here" bar.
 
 PIL + numpy + stdlib only (the Mac build must run this).
 """
@@ -157,7 +157,7 @@ def beat1(t):
         im.alpha_composite(gim, (110, 150))
         dr = ImageDraw.Draw(im)
         dr.rounded_rectangle([108, 148, 732, 452], 8, outline=EDGE, width=2)
-        text_a(im, (110, 466), "a lightmap / reflection probe", f_sm, MUT, ga)
+        text_a(im, (110, 466), "A lightmap / reflection probe", f_sm, MUT, ga)
         if t >= A[1]:
             ra = ease((t - A[1]) / 0.6)
             # gold readouts sit on the bright window: dark stroke for legibility
@@ -171,20 +171,20 @@ def beat1(t):
                       edge=mix(BG, EDGE, wa))
             text_a(im, (980, 196), "8-bit texture", f_lab, FG, wa, anchor="mm")
             text_a(im, (980, 240), "256 steps per channel", f_sm, MUT, wa, anchor="mm")
-            text_a(im, (980, 300), "stops at 1.0", f_big, RED, wa, anchor="mm")
+            text_a(im, (980, 300), "Stops at 1.0", f_big, RED, wa, anchor="mm")
             if t >= A[3]:
-                text_a(im, (980, 372), "everything brighter clips", f_sm, FG,
+                text_a(im, (980, 372), "Everything brighter clips", f_sm, FG,
                        ease((t - A[3]) / 0.6), anchor="mm")
                 dr.rectangle([880, 396, 1080, 428], fill=(255, 255, 255))
                 text_a(im, (980, 412), "clipped", f_tick, (20, 20, 20),
                        ease((t - A[3]) / 0.6), anchor="mm")
         if t >= A[4]:
-            text_a(im, (W / 2, 560), "the trick: smuggle the brightness through anyway",
+            text_a(im, (W / 2, 560), "The trick: smuggle the brightness through anyway",
                    f_lab, FG, ease((t - A[4]) / 0.7), anchor="mm")
         return im
 
     if t < A[8]:
-        text_a(im, (110, 84), "divide by one shared multiplier", f_big, FG,
+        text_a(im, (110, 84), "Divide by one shared multiplier", f_big, FG,
                ease((t - A[5]) / 0.7))
         bx0, bx1, by = 110, 900, 240
         du = ease((t - A[5]) / max(0.1, (A[7] - A[5]) * 0.9))
@@ -196,7 +196,7 @@ def beat1(t):
         text_a(im, (bx0, by - 44), f"brightness: {val:.1f}", f_lab, FG)
         text_a(im, (bx1 + 20, by - 2), "÷ M", f_big, CYAN, ease((t - A[5]) / 0.5))
         if t >= A[6]:
-            text_a(im, (bx0, by + 44), "pulled down into the range an 8-bit texture can hold",
+            text_a(im, (bx0, by + 44), "Pulled down into the range an 8-bit texture can hold",
                    f_sm, MUT, ease((t - A[6]) / 0.6))
         labels = [("R", (200, 60, 50)), ("G", (60, 170, 80)),
                   ("B", (70, 110, 220)), ("A", (40, 40, 48))]
@@ -223,11 +223,11 @@ def beat1(t):
         else:
             text_a(im, (ax + twd / 2, ty + 76), "M = 8", f_lab, GOLD, anchor="mm")
         if t >= A[7]:
-            text_a(im, (150, 640), "the multiplier itself goes into alpha — the channel you were not using",
+            text_a(im, (150, 640), "The multiplier itself goes into alpha — the channel you were not using",
                    f_sm, FG, ease((t - A[7]) / 0.6))
         return im
 
-    text_a(im, (110, 84), "at sampling: read M back out, multiply once", f_big, FG,
+    text_a(im, (110, 84), "At sampling: read M back out, multiply once", f_big, FG,
            ease((t - A[8]) / 0.7))
     labels = [("R", (200, 60, 50)), ("G", (60, 170, 80)),
               ("B", (70, 110, 220)), ("A", (40, 40, 48))]
@@ -242,7 +242,7 @@ def beat1(t):
         else:
             text_a(im, (x + twd / 2, ty + 104), "M = 8", f_lab, GOLD, anchor="mm")
     flash = 0.5 + 0.5 * math.sin(t * 5.0)
-    text_a(im, (W / 2, 400), "stored × M  →  original brightness restored",
+    text_a(im, (W / 2, 400), "Stored × M  →  original brightness restored",
            f_lab, mix(FG, GOLD, flash * 0.5), anchor="mm")
     bx0, bx1, by = 110, 1170, 500
     bu = ease((t - A[8]) / max(0.1, (A[9] - A[8]) * 0.9))
@@ -252,7 +252,7 @@ def beat1(t):
     dr.rectangle([bx0, by, bx0 + (bx1 - bx0) * frac, by + 24], fill=GOLD)
     text_a(im, (bx0, by - 44), f"brightness: {val:.1f}", f_lab, FG)
     if t >= A[9]:
-        text_a(im, (W / 2, 620), "four eight-bit channels, carrying light far beyond one",
+        text_a(im, (W / 2, 620), "Four eight-bit channels, carrying light far beyond one",
                f_lab, FG, ease((t - A[9]) / 0.7), anchor="mm")
     return im
 
@@ -279,13 +279,13 @@ def beat2(t):
     f_lab = F(FB, 26); f_sm = F(FR, 21); f_big = F(FB, 34); f_tick = F(FR, 19)
 
     if t < A[3]:
-        text_a(im, (110, 84), "the idea is older than it sounds", f_big, FG,
+        text_a(im, (110, 84), "The idea is older than it sounds", f_big, FG,
                ease(t / 0.8))
-        _format_card(dr, im, 110, 170, "three colour bytes + shared exponent",
+        _format_card(dr, im, 110, 170, "Three colour bytes + shared exponent",
                      "E", (120, 90, 30), "RGBE — Radiance")
         flip = ease((t - A[2]) / 0.8) if t >= A[2] else 0.0
         fourth = "M" if flip > 0.5 else "E"
-        _format_card(dr, im, 680, 170, "three colour bytes + shared multiplier",
+        _format_card(dr, im, 680, 170, "Three colour bytes + shared multiplier",
                      fourth, mix((120, 90, 30), (30, 110, 130), flip), "RGBM")
         arrow(dr, (608, 275), (672, 275), GOLD, 4, 14)
         if t >= A[1]:
@@ -299,20 +299,20 @@ def beat2(t):
         return im
 
     if t < A[5]:
-        text_a(im, (110, 110), "stored = true colour ÷ multiplier", f_lab, FG,
+        text_a(im, (110, 110), "Stored = true colour ÷ multiplier", f_lab, FG,
                ease((t - A[3]) / 0.6))
-        text_a(im, (110, 158), "alpha holds the multiplier itself, scaled against a maximum you choose",
+        text_a(im, (110, 158), "Alpha holds the multiplier itself, scaled against a maximum you choose",
                f_sm, MUT, ease((t - A[3]) / 0.6))
         if t >= A[4]:
             fa = ease((t - A[4]) / 0.7)
             panel_box(dr, (190, 300, 1090, 430))
-            text_a(im, (W / 2, 348), "decode is one multiply:", f_lab, MUT, fa, anchor="mm")
-            text_a(im, (W / 2, 398), "colour = stored × (alpha × max)", F(FB, 38),
+            text_a(im, (W / 2, 348), "Decode is one multiply:", f_lab, MUT, fa, anchor="mm")
+            text_a(im, (W / 2, 398), "Colour = stored × (alpha × max)", F(FB, 38),
                    GOLD, fa, anchor="mm")
         return im
 
     if t < A[8]:
-        text_a(im, (110, 84), "the maximum is a dial", f_big, FG,
+        text_a(im, (110, 84), "The maximum is a dial", f_big, FG,
                ease((t - A[5]) / 0.6))
         if t < A[6]:
             su = 0.35
@@ -325,11 +325,11 @@ def beat2(t):
         dr.line([sx0, sy, sx1, sy], fill=EDGE, width=5)
         kx = sx0 + (sx1 - sx0) * su
         dr.ellipse([kx - 16, sy - 16, kx + 16, sy + 16], fill=GOLD, outline=FG, width=2)
-        text_a(im, (sx0, sy - 58), "maximum range", f_lab, FG)
+        text_a(im, (sx0, sy - 58), "Maximum range", f_lab, FG)
         text_a(im, (900, sy - 16), f"max = {maxv:.0f}", f_big, GOLD)
         cy = 470 - 170 * su
         dr.line([110, cy, 760, cy], fill=CYAN, width=3)
-        text_a(im, (770, cy - 12), "brightest storable light", f_sm, CYAN)
+        text_a(im, (770, cy - 12), "Brightest storable light", f_sm, CYAN)
         rx0, ry0, rw, rh = 110, 500, 650, 110
         steps = max(3, int(26 - 20 * su))
         arr = np.zeros((rh, rw, 3), np.float32)
@@ -346,15 +346,15 @@ def beat2(t):
             text_a(im, (rx0, ry0 + rh + 16), "256 steps stretched wide — dark gradients break into bands",
                    f_sm, RED, ease((su - 0.7) / 0.3))
         elif su < 0.25:
-            text_a(im, (rx0, ry0 + rh + 16), "steps stay fine — but bright values clip sooner",
+            text_a(im, (rx0, ry0 + rh + 16), "Steps stay fine — but bright values clip sooner",
                    f_sm, FG, ease((0.25 - su) / 0.25))
             dr.rectangle([rx0 + rw - 60, ry0 - 34, rx0 + rw, ry0 - 6], fill=(255, 255, 255))
             text_a(im, (rx0 + rw - 30, ry0 - 20), "clip", f_tick, (20, 20, 20), anchor="mm")
         else:
-            text_a(im, (rx0, ry0 + rh + 16), "a smooth dark gradient", f_sm, MUT)
+            text_a(im, (rx0, ry0 + rh + 16), "A smooth dark gradient", f_sm, MUT)
         return im
 
-    text_a(im, (110, 110), "one shared number — proportions never change", f_big, FG,
+    text_a(im, (110, 110), "One shared number — proportions never change", f_big, FG,
            ease((t - A[8]) / 0.7))
     hx0, hy0, hw, hh = 110, 300, 1060, 150
     sweep = 0.35 + 0.65 * (0.5 + 0.5 * math.sin((t - A[8]) * 1.4))
@@ -368,13 +368,13 @@ def beat2(t):
     dr = ImageDraw.Draw(im)
     dr.rounded_rectangle([hx0 - 2, hy0 - 2, hx0 + hw + 2, hy0 + hh + 2], 6,
                          outline=EDGE, width=2)
-    text_a(im, (hx0, hy0 + hh + 24), f"multiplier sweeping — brightness {sweep:.2f}x, hue fixed",
+    text_a(im, (hx0, hy0 + hh + 24), f"Multiplier sweeping — brightness {sweep:.2f}x, hue fixed",
            f_sm, MUT)
     if t >= A[9]:
-        text_a(im, (110, 580), "the brightness is compressed.", f_lab, FG,
+        text_a(im, (110, 580), "The brightness is compressed.", f_lab, FG,
                ease((t - A[9]) / 0.6))
     if t >= A[10]:
-        text_a(im, (640, 580), "the hue is untouched.", f_lab, GOLD,
+        text_a(im, (640, 580), "The hue is untouched.", f_lab, GOLD,
                ease((t - A[10]) / 0.6))
     return im
 
@@ -411,43 +411,43 @@ def beat3(t):
     dr = ImageDraw.Draw(im)
     f_lab = F(FB, 26); f_sm = F(FR, 21); f_big = F(FB, 32); f_tick = F(FR, 19)
 
-    text_a(im, (110, 72), "two neighbouring texels", f_big, FG, ease(t / 0.7))
-    _texel_card(dr, im, 110, 120, "bright texel", A_ST, A_M, A_TRUE, ease(t / 0.7))
-    _texel_card(dr, im, 840, 120, "dark texel", B_ST, B_M, B_TRUE,
+    text_a(im, (110, 72), "Two neighbouring texels", f_big, FG, ease(t / 0.7))
+    _texel_card(dr, im, 110, 120, "Bright texel", A_ST, A_M, A_TRUE, ease(t / 0.7))
+    _texel_card(dr, im, 840, 120, "Dark texel", B_ST, B_M, B_TRUE,
                 ease((t - A[1]) / 0.7) if t >= A[1] else 0.0)
     if t >= A[2]:
         ka = ease((t - A[2]) / 0.6)
         dr.rounded_rectangle([590, 170, 690, 270], 10, outline=mix(BG, CYAN, ka), width=3)
-        text_a(im, (640, 150), "bilinear sample", f_sm, CYAN, ka, anchor="mm")
-        text_a(im, (640, 292), "on the edge", f_tick, MUT, ka, anchor="mm")
+        text_a(im, (640, 150), "Bilinear sample", f_sm, CYAN, ka, anchor="mm")
+        text_a(im, (640, 292), "On the edge", f_tick, MUT, ka, anchor="mm")
 
     if t < A[3]:
         if t >= A[2]:
-            text_a(im, (W / 2, 420), "the hardware averages the stored values — colours and multipliers, separately",
+            text_a(im, (W / 2, 420), "The hardware averages the stored values — colours and multipliers, separately",
                    f_lab, FG, ease((t - A[2]) / 0.7), anchor="mm")
         return im
 
     if t < A[7]:
         hy = 345
-        text_a(im, (110, hy), "hardware: average stored, then decode", f_lab, RED,
+        text_a(im, (110, hy), "Hardware: average stored, then decode", f_lab, RED,
                ease((t - A[3]) / 0.6))
         text_a(im, (110, hy + 44),
                "avg stored (0.600, 0.175, 0.088)  x  avg M 4.5  →", f_sm, FG,
                ease((t - A[3]) / 0.6))
-        _chip(dr, im, 1080, hy + 62, WRONG, "fringe pixel", RED,
+        _chip(dr, im, 1080, hy + 62, WRONG, "Fringe pixel", RED,
               ease((t - A[4]) / 0.6) if t >= A[4] else 0.0)
         if t >= A[5]:
             cy2 = 545
-            text_a(im, (110, cy2), "correct: decode first, then average the light", f_lab, GREEN,
+            text_a(im, (110, cy2), "Correct: decode first, then average the light", f_lab, GREEN,
                    ease((t - A[5]) / 0.6))
             text_a(im, (110, cy2 + 44),
                    "avg of the two true lights  →", f_sm, FG,
                    ease((t - A[5]) / 0.6))
-            _chip(dr, im, 1080, cy2 + 62, RIGHT, "true in-between", GREEN,
+            _chip(dr, im, 1080, cy2 + 62, RIGHT, "True in-between", GREEN,
                   ease((t - A[6]) / 0.6) if t >= A[6] else 0.0)
         return im
 
-    text_a(im, (110, 360), "it shows where brightness changes fastest — high-contrast edges",
+    text_a(im, (110, 360), "It shows where brightness changes fastest — high-contrast edges",
            f_lab, FG, ease((t - A[7]) / 0.6))
     ey = 420
     dr.rectangle([110, ey, 500, ey + 90], fill=disp_col(A_TRUE))
@@ -456,7 +456,7 @@ def beat3(t):
     text_a(im, (305, ey + 104), "bright", f_sm, FG, anchor="mm")
     text_a(im, (530, ey + 104), "fringe", f_sm, RED, anchor="mm")
     text_a(im, (755, ey + 104), "dark", f_sm, FG, anchor="mm")
-    text_a(im, (990, ey + 10), "too bright, or too dark —", f_sm, FG,
+    text_a(im, (990, ey + 10), "Too bright, or too dark —", f_sm, FG,
            ease((t - A[7]) / 0.6))
     text_a(im, (990, ey + 42), "never the true in-between", f_sm, FG,
            ease((t - A[7]) / 0.6))
@@ -467,14 +467,14 @@ def beat3(t):
             half = s // 2
             dr.rectangle([x, my + 64 - s, x + half, my + 64], fill=disp_col(A_TRUE))
             dr.rectangle([x + half, my + 64 - s, x + s, my + 64], fill=disp_col(WRONG))
-        text_a(im, (mx, my - 28), "mipmaps inherit the error", f_sm, RED,
+        text_a(im, (mx, my - 28), "Mipmaps inherit the error", f_sm, RED,
                ease((t - A[8]) / 0.6))
-        text_a(im, (110, 570), "the data is soft — lightmaps, probes, gentle gradients",
+        text_a(im, (110, 570), "The data is soft — lightmaps, probes, gentle gradients",
                f_sm, FG, ease((t - A[8]) / 0.6))
         text_a(im, (110, 604), "which is why the flaw is survivable",
                f_sm, FG, ease((t - A[8]) / 0.6))
     if t >= A[10]:
-        text_a(im, (W / 2, 680), "you are filtering numbers that are not light — and the edges know",
+        text_a(im, (W / 2, 680), "You are filtering numbers that are not light — and the edges know",
                f_lab, GOLD, ease((t - A[10]) / 0.7), anchor="mm")
     return im
 
@@ -488,12 +488,12 @@ def beat4(t):
     f_lab = F(FB, 26); f_sm = F(FR, 21); f_big = F(FB, 32); f_tick = F(FR, 19)
 
     if t < A[5]:
-        text_a(im, (110, 84), "wherever the data is HDR and the hardware budget is not",
+        text_a(im, (110, 84), "Wherever the data is HDR and the hardware budget is not",
                f_big, FG, ease(t / 0.8))
         cards = [
-            (A[2], "lightmaps", "baked lighting with real range"),
-            (A[3], "light + reflection probes", "the same reason"),
-            (A[4], "mobile HDR", "phones and tablets"),
+            (A[2], "lightmaps", "Baked lighting with real range"),
+            (A[3], "Light + reflection probes", "The same reason"),
+            (A[4], "Mobile HDR", "Phones and tablets"),
         ]
         for i, (st, name, sub) in enumerate(cards):
             if t < st:
@@ -531,7 +531,7 @@ def beat4(t):
             text_a(im, (x + 170, 440), sub, f_tick, MUT, ca, anchor="mm")
             dr.rounded_rectangle([x + 40, 486, x + 300, 522], 8,
                                  outline=mix(BG, RED, ca), width=2)
-            text_a(im, (x + 170, 504), "eight-bit textures only", f_sm, RED, ca,
+            text_a(im, (x + 170, 504), "Eight-bit textures only", f_sm, RED, ca,
                    anchor="mm")
         if t >= A[4]:
             text_a(im, (110, 580), "GPUs lacked half-float textures — or charged too much for them —", f_sm, FG,
@@ -543,16 +543,16 @@ def beat4(t):
     text_a(im, (110, 84), "RGBM's place in the family", f_big, FG,
            ease((t - A[5]) / 0.6))
     panel_box(dr, (110, 170, 500, 420), fill=PANEL, edge=GOLD, width=3)
-    text_a(im, (305, 190), "RGBM texel", f_lab, FG, anchor="mm")
+    text_a(im, (305, 190), "RGBM Texel", f_lab, FG, anchor="mm")
     for i, (lab, col) in enumerate([("R", (200, 60, 50)), ("G", (60, 170, 80)),
                                     ("B", (70, 110, 220)), ("M", (30, 110, 130))]):
         bx = 130 + i * 92
         dr.rounded_rectangle([bx, 210, bx + 82, 300], 8, fill=col)
         text_a(im, (bx + 41, 255), lab, F(FB, 28), FG, anchor="mm")
-    text_a(im, (130, 336), "an ordinary 8-bit texture + alpha", f_sm, MUT)
+    text_a(im, (130, 336), "An ordinary 8-bit texture + alpha", f_sm, MUT)
     text_a(im, (130, 366), "HDR-ness is a convention:", f_tick, GOLD)
-    text_a(im, (130, 390), "encoder + one shader multiply", f_tick, GOLD)
-    for i, name in enumerate(("half-float texel", "BC6H block")):
+    text_a(im, (130, 390), "Encoder + one shader multiply", f_tick, GOLD)
+    for i, name in enumerate(("Half-float texel", "BC6H block")):
         x = 560 + i * 330
         panel_box(dr, (x, 170, x + 300, 420), fill=(16, 16, 18), edge=(52, 52, 56))
         text_a(im, (x + 150, 255), name, f_lab, (120, 120, 126), anchor="mm")
@@ -560,12 +560,12 @@ def beat4(t):
         ga = ease((t - A[6]) / 0.7)
         dr.rounded_rectangle([560, 268, 1220, 322], 8, fill=mix(BG, (40, 16, 14), ga),
                              outline=mix(BG, RED, ga), width=2)
-        text_a(im, (890, 295), "not available here", f_lab, RED, ga, anchor="mm")
+        text_a(im, (890, 295), "Not available here", f_lab, RED, ga, anchor="mm")
     if t >= A[7]:
-        text_a(im, (110, 480), "the hardware understands none of it — it sees an ordinary texture and an alpha channel",
+        text_a(im, (110, 480), "The hardware understands none of it — it sees an ordinary texture and an alpha channel",
                f_sm, FG, ease((t - A[7]) / 0.6))
     if t >= A[8]:
-        text_a(im, (110, 540), "when the hardware offers you real HDR storage, you take it",
+        text_a(im, (110, 540), "When the hardware offers you real HDR storage, you take it",
                f_lab, FG, ease((t - A[8]) / 0.6))
     if t >= A[9]:
         text_a(im, (W / 2, 640), "RGBM is the trick you keep for when it does not",

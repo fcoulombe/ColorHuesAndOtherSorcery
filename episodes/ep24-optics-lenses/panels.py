@@ -30,7 +30,7 @@ def F(p, s):
 
 
 TITLES = [
-    "Lenses bend light",
+    "Lenses Bend Light",
     "Luminance",
     "Candela",
     "Exposure",

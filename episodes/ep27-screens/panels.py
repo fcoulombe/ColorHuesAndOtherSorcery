@@ -15,7 +15,7 @@ os.makedirs(PANELS, exist_ok=True)
 W, H = 720, 1280
 
 TITLES = [
-    "A grid of pixels — one family name",
+    "A Grid of Pixels — One Family Name",
     "LCD",
     "Mini LED",
     "QLED",

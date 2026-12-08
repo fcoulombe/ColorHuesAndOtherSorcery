@@ -9,8 +9,8 @@ CARD = (18,18,25); LINE = (70,70,85)
 cover = Image.open(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "cover-page-image.png")).convert("RGB")
 
 DURS = [27.339, 28.904, 44.478, 32.566, 25.200, 32.504]
-TITLES = ["A color model is math", "RGB Color Model", "Many kinds of models",
-          "Color Depth", "Quantization: the staircase", "Banding: when steps show"]
+TITLES = ["A Color Model Is Math", "RGB Color Model", "Many Kinds of Models",
+          "Color Depth", "Quantization: The Staircase", "Banding: When Steps Show"]
 NARR = [
  "A color model is a mathematical way to write a color down. Instead of pointing at a color, you describe it with a short list of numbers, called a tuple: three numbers, or sometimes four. That is all a model is. A recipe for turning a color into numbers, and numbers back into a color. And the model alone is not absolute. Those numbers do not name one exact real color until a color space maps them to one.",
  "The model behind every screen is R G B: red, green, and blue, the three additive primaries of light. Every color is just a mix: how much red, how much green, how much blue. All zero is black. All maximum is white. Red is the long wavelength primary, green sits in the middle of the spectrum, and blue is the short wavelength end. Three numbers, millions of colors.",

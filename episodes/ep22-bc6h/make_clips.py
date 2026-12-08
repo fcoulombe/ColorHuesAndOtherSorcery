@@ -20,7 +20,7 @@ from the ASR sentence anchors in timings.json:
   Beat 3 — a reflective sphere samples an environment map of a bright
   sky while the size readout ticks down from the half-float cost to
   the BC6H cost; HDR lightmap and HDR source texture cards join,
-  stamped "linear light, compressed"; an alpha slot slides in beside
+  stamped "Linear light, compressed"; an alpha slot slides in beside
   the BC6H block and is crossed out, and a BC7 card takes the alpha
   instead.
   Beat 4 — the two-column comparison with Episode 20's RGBM builds
@@ -153,10 +153,10 @@ def beat1(t):
     f_lab = F(FB, 26); f_sm = F(FR, 21); f_big = F(FB, 32); f_tick = F(FR, 19)
     f_mono = F(FR, 20)
 
-    text_a(im, (110, 84), "the same HDR texture, two very different prices",
+    text_a(im, (110, 84), "The same HDR texture, two very different prices",
            f_big, FG, ease(t / 0.8))
     # ---- two copies of the texture, priced (sentences 1-2) ----
-    panels = [(110, 150, "half float", "8 bytes per pixel"),
+    panels = [(110, 150, "Half float", "8 bytes per pixel"),
               (690, 150, "BC6H", "1 byte per pixel")]
     for i, (x0, y0, name, price) in enumerate(panels):
         st = 0.0 if i == 0 else A[1]
@@ -189,12 +189,12 @@ def beat1(t):
         hx, hy = x0 + 3 * bw, y0 + 2 * bh
         dr.rectangle([hx, hy, hx + bw, hy + bh], outline=GOLD, width=4)
         if t >= A[3]:
-            text_a(im, (690, 452), "stored in 4x4 blocks",
+            text_a(im, (690, 452), "Stored in 4x4 blocks",
                    f_lab, FG, ease((t - A[3]) / 0.6))
             text_a(im, (690, 488), "128 bits per block = 8 bits per pixel",
                    f_sm, CYAN, ease((t - A[3]) / 0.6))
     if t >= A[4]:
-        text_a(im, (110, 452), "the difference is what those bits mean",
+        text_a(im, (110, 452), "The difference is what those bits mean",
                f_lab, FG, ease((t - A[4]) / 0.6))
     # ---- the straight value ramp + API spellings (sentence 6) ----
     if t >= A[5]:
@@ -209,7 +209,7 @@ def beat1(t):
             dr.line([x, ry, x, ry - hgt], fill=mix(BG, CYAN, ra), width=3)
         dr.line([rx0, ry - 14, rx0 + (rx1 - rx0) * ra, ry - 14 - 46 * ra],
                 fill=mix(BG, GOLD, ra), width=3)
-        text_a(im, (rx0, ry - 108), "linear values — a straight ramp, no curve",
+        text_a(im, (rx0, ry - 108), "Linear values — a straight ramp, no curve",
                f_sm, FG, ra)
         text_a(im, (rx0, ry + 14), "0", f_tick, MUT, ra)
         _lab = "65,504"
@@ -218,8 +218,8 @@ def beat1(t):
         text_a(im, (760, 662), "VK_FORMAT_BC6H_SFLOAT_BLOCK", f_mono, FG, ra)
     # ---- the two modes (sentences 7-9) ----
     if t >= A[6]:
-        modes = [(7, "unsigned half", "0 … 65,504"),
-                 (8, "signed half", "-65,504 … 65,504")]
+        modes = [(7, "Unsigned half", "0 … 65,504"),
+                 (8, "Signed half", "-65,504 … 65,504")]
         for si, name, rng in modes:
             if t < A[si]: continue
             ma = ease((t - A[si]) / 0.6)
@@ -245,7 +245,7 @@ def beat2(t):
     dr = ImageDraw.Draw(im)
     f_lab = F(FB, 26); f_sm = F(FR, 21); f_big = F(FB, 32); f_tick = F(FR, 19)
 
-    text_a(im, (110, 84), "sixteen HDR pixels in 128 bits", f_big, FG,
+    text_a(im, (110, 84), "Sixteen HDR pixels in 128 bits", f_big, FG,
            ease(t / 0.8))
     # ---- the magnified block ----
     bx, by, cs = 130, 170, 104   # cell size; block spans 416 px
@@ -292,7 +292,7 @@ def beat2(t):
     if part:
         ex = bx + 4 * cs * pu; ey = by + 4 * cs * pu
         dr.line([bx, by, ex, ey], fill=FG, width=4)
-    text_a(im, (bx, by + 4 * cs + 16), "one 4x4 block, magnified", f_sm, MUT,
+    text_a(im, (bx, by + 4 * cs + 16), "One 4x4 block, magnified", f_sm, MUT,
            ease((t - A[1]) / 0.6) if t >= A[1] else 0.0)
     # ---- the gradient bar with endpoints (sentences 4-5) ----
     if t >= A[3]:
@@ -306,9 +306,9 @@ def beat2(t):
                              fill=mix(BG, E0, ga), outline=mix(BG, EDGE, ga), width=2)
         dr.rounded_rectangle([gx1 + 6, gy - 6, gx1 + 58, gy + 50], 8,
                              fill=mix(BG, E1, ga), outline=mix(BG, EDGE, ga), width=2)
-        text_a(im, (gx0 - 58, gy + 58), "endpoint A", f_tick, MUT, ga)
-        text_a(im, (gx1 - 20, gy + 58), "endpoint B", f_tick, MUT, ga)
-        text_a(im, (gx0 - 58, gy - 44), "endpoints + per-pixel indices", f_lab,
+        text_a(im, (gx0 - 58, gy + 58), "Endpoint A", f_tick, MUT, ga)
+        text_a(im, (gx1 - 20, gy + 58), "Endpoint B", f_tick, MUT, ga)
+        text_a(im, (gx0 - 58, gy - 44), "Endpoints + per-pixel indices", f_lab,
                FG, ga)
         # a travelling read head: pixel index -> blend point (sentence 5)
         if t >= A[4]:
@@ -316,7 +316,7 @@ def beat2(t):
             hx = gx0 + (gx1 - gx0) * hu
             dr.line([hx, gy - 18, hx, gy + 62], fill=FG, width=3)
             lx = min(max(hx, gx0 + 185), gx1 - 185)
-            text_a(im, (lx, gy + 92), "read a pixel: blend by its index",
+            text_a(im, (lx, gy + 92), "Read a pixel: blend by its index",
                    f_sm, FG, ease((t - A[4]) / 0.5), anchor="mm")
     # ---- the partition's second gradient (sentence 6) ----
     if part:
@@ -331,12 +331,12 @@ def beat2(t):
         dr.rounded_rectangle([gx1 + 6, gy - 6, gx1 + 58, gy + 50], 8,
                              fill=mix(BG, E3, ga), outline=mix(BG, EDGE, ga), width=2)
         text_a(im, (gx0 - 58, gy - 44),
-               "partitions: two regions, two gradients", f_lab, FG, ga)
+               "Partitions: two regions, two gradients", f_lab, FG, ga)
         text_a(im, (gx0 - 58, gy + 62),
-               "a hard edge stays hard — no smearing", f_sm, GREEN, ga)
+               "A hard edge stays hard — no smearing", f_sm, GREEN, ga)
     # ---- lossy, but precise (sentence 7) ----
     if t >= A[6]:
-        text_a(im, (640, 596), "lossy — but the endpoints are half floats,",
+        text_a(im, (640, 596), "Lossy — but the endpoints are half floats,",
                f_lab, FG, ease((t - A[6]) / 0.6))
         text_a(im, (640, 632), "so the recipe is a precise one", f_lab, FG,
                ease((t - A[6] - 0.4) / 0.6) if t > A[6] + 0.4 else 0.0)
@@ -345,10 +345,10 @@ def beat2(t):
         da = ease((t - A[7]) / 0.7)
         panel_box(dr, (130, 636, 570, 686), fill=mix(BG, PANEL, da),
                   edge=mix(BG, GREEN, da))
-        text_a(im, (150, 652), "decode: texture unit, at sampling — free",
+        text_a(im, (150, 652), "Decode: texture unit, at sampling — free",
                f_tick, FG, da)
     if t >= A[8]:
-        text_a(im, (640, 678), "filtering averages decoded, linear light",
+        text_a(im, (640, 678), "Filtering averages decoded, linear light",
                f_sm, CYAN, ease((t - A[8]) / 0.6))
     return im
 
@@ -361,7 +361,7 @@ def beat3(t):
     dr = ImageDraw.Draw(im)
     f_lab = F(FB, 26); f_sm = F(FR, 21); f_big = F(FB, 32); f_tick = F(FR, 19)
 
-    text_a(im, (110, 84), "the standard compressed home for HDR data",
+    text_a(im, (110, 84), "The standard compressed home for HDR data",
            f_big, FG, ease(t / 0.8))
     # ---- environment map + reflective sphere (sentences 1-2) ----
     ex, ey = 110, 150
@@ -369,7 +369,7 @@ def beat3(t):
     im.alpha_composite(env, (ex, ey))
     dr = ImageDraw.Draw(im)
     dr.rounded_rectangle([ex, ey, ex + 520, ey + 300], 8, outline=EDGE, width=2)
-    text_a(im, (ex, ey + 312), "environment map — sky, highlights, sun discs",
+    text_a(im, (ex, ey + 312), "Environment map — sky, highlights, sun discs",
            f_sm, FG, ease((t - A[1]) / 0.6) if t >= A[1] else ease(t / 0.8))
     # sampling rays travel map -> sphere
     sx, sy, sr = 880, 300, 118
@@ -392,7 +392,7 @@ def beat3(t):
     im.alpha_composite(sph, (sx - sr, sy - sr))
     dr = ImageDraw.Draw(im)
     dr.ellipse([sx - sr, sy - sr, sx + sr, sy + sr], outline=EDGE, width=2)
-    text_a(im, (sx, sy + sr + 16), "sampled from every reflective surface",
+    text_a(im, (sx, sy + sr + 16), "Sampled from every reflective surface",
            f_sm, FG, ease((t - A[1]) / 0.6) if t >= A[1] else 0.0, anchor="mm")
     # the size readout ticks down (sentence 2)
     if t >= A[1]:
@@ -404,17 +404,17 @@ def beat3(t):
                GREEN if du > 0.98 else FG, ease((t - A[1]) / 0.4))
         if du > 0.5:
             text_a(im, (ex + 300, ey + 352),
-                   "bandwidth saving matters as much as memory", f_tick, MUT,
+                   "Bandwidth saving matters as much as memory", f_tick, MUT,
                    ease((du - 0.5) / 0.5))
     # ---- two more cards (sentence 3) ----
     if t >= A[2]:
         ca = ease((t - A[2]) / 0.7)
-        for i, name in enumerate(("HDR lightmap", "HDR source texture")):
+        for i, name in enumerate(("HDR Lightmap", "HDR Source Texture")):
             x0 = 110 + i * 300; y0 = 556
             panel_box(dr, (x0, y0, x0 + 280, y0 + 92), fill=mix(BG, PANEL, ca),
                       edge=mix(BG, EDGE, ca))
             text_a(im, (x0 + 18, y0 + 16), name, F(FB, 23), FG, ca)
-            text_a(im, (x0 + 18, y0 + 52), "linear light, compressed", f_tick,
+            text_a(im, (x0 + 18, y0 + 52), "Linear light, compressed", f_tick,
                    GREEN, ca)
     # ---- the missing alpha (sentences 4-6) ----
     if t >= A[3]:
@@ -436,18 +436,18 @@ def beat3(t):
         dr.line([ax - 6, by + 60, ax + 60, by - 6], fill=mix(BG, RED, aa), width=4)
         text_a(im, (bx, by + 66), "BC6H is colour only",
                f_lab, FG, aa)
-        text_a(im, (bx, by + 100), "no alpha channel", f_sm, FG, aa)
+        text_a(im, (bx, by + 100), "No alpha channel", f_sm, FG, aa)
         if t >= A[5]:
             ba = ease((t - A[5]) / 0.7)
             text_a(im, (bx, by + 128),
-                   "alpha belongs to BC7 — the family's eight-bit member",
+                   "Alpha belongs to BC7 — the family's eight-bit member",
                    f_tick, FG, ba)
             text_a(im, (bx, by + 154),
                    "HDR that truly needs alpha: plain half float",
                    f_tick, MUT, ba)
     # ---- closing line (sentences 7-8) ----
     if t >= A[7]:
-        text_a(im, (110, 690), "you compress, you sample, you get light",
+        text_a(im, (110, 690), "You compress, you sample, you get light",
                f_lab, GREEN, ease((t - A[7]) / 0.7))
     return im
 
@@ -460,7 +460,7 @@ def beat4(t):
     dr = ImageDraw.Draw(im)
     f_lab = F(FB, 26); f_sm = F(FR, 21); f_big = F(FB, 32); f_tick = F(FR, 19)
 
-    text_a(im, (110, 84), "the same problem — HDR data, limited bits",
+    text_a(im, (110, 84), "The same problem — HDR data, limited bits",
            f_big, FG, ease(t / 0.8))
     # ---- column headers (sentence 2) ----
     cols = [(110, "BC6H", CYAN), (670, "RGBM", GOLD)]
@@ -470,15 +470,15 @@ def beat4(t):
             dr.rectangle([x0, 140, x0 + 500, 148], fill=mix(BG, col, ha))
             text_a(im, (x0, 160), name, f_big, FG, ha)
     # ---- rows ----
-    left = ["hardware decompresses at sampling",
-            "filtering averages decoded light",
-            "nothing in your shader",
-            "linear light from the start —",
+    left = ["Hardware decompresses at sampling",
+            "Filtering averages decoded light",
+            "Nothing in your shader",
+            "Linear light from the start —",
             ]
     left2 = [None, None, None, "no dial to tune, no decode to write"]
-    right = ["an ordinary eight-bit texture",
-             "multiplier parked in alpha",
-             "one multiply in your shader —"]
+    right = ["An ordinary eight-bit texture",
+             "Multiplier parked in alpha",
+             "One multiply in your shader —"]
     right2 = [None, None, "filtering runs on encoded values"]
     # row timing: left rows 1-3 at sentence 3, left row 4 at sentence 4,
     # right rows at sentence 5
@@ -501,19 +501,19 @@ def beat4(t):
                 text_a(im, (x0 + 18, y + 19), rows[ri], f_sm, FG, ra)
     # ---- the verdict (sentences 6-7) ----
     if t >= A[5]:
-        text_a(im, (110, 540), "one is compression", f_big, GREEN,
+        text_a(im, (110, 540), "One is compression", f_big, GREEN,
                ease((t - A[5]) / 0.6))
     if t >= A[6]:
-        text_a(im, (670, 540), "the other is a trick", f_big, GOLD,
+        text_a(im, (670, 540), "The other is a trick", f_big, GOLD,
                ease((t - A[6]) / 0.6))
     # ---- platform strip (sentence 8) ----
     if t >= A[7]:
         pa = ease((t - A[7]) / 0.7)
         dr.line([110, 616, 1170, 616], fill=mix(BG, EDGE, pa), width=2)
-        t1 = "desktop and console — BC6H is there"
+        t1 = "Desktop and console — BC6H is there"
         text_a(im, (110, 632), t1, f_sm, FG, pa)
         text_a(im, (110 + tw(f_sm, t1) + 16, 630), "✓", f_lab, GREEN, pa)
-        t2 = "eight-bit-only hardware — RGBM, the trick stays"
+        t2 = "Eight-bit-only hardware — RGBM, the trick stays"
         text_a(im, (110, 664), t2, f_sm, FG, pa)
     return im
 

@@ -256,3 +256,8 @@ Dec 1, 2026 — owner Mac rebuild verified: finals fresh 19:33 EST, 7 subtitle s
 ## Dec 6, 2026 — Folder renamed
 
 Folder renamed ep23-optics-lenses → ep24-optics-lenses so the folder slug matches the episode number (Ep24), per the owner's Dec 6, 2026 decision. In-folder slug references (build/subtitle/timing scripts, subtitle filenames, out/ cut names) updated to match; earlier entries in this manifest keep the old slug as written.
+
+
+## Capitalization pass — Dec 7, 2026
+
+Series-wide on-screen-text capitalization audit (files/doc-review/capitalization-audit-series-2026-12-07.md): 2 defective strings corrected in this episode's sources (Title Case for titles/headers/diagram titles, sentence case for sentence-style labels, canonical forms). Text-only change — no layout, timing, narration or audio changes. Rebuild pending (unpublished episode — source fix + rebuild only).

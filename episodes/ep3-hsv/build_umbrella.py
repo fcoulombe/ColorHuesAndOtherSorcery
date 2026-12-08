@@ -166,7 +166,7 @@ def loop_fc(clip, target, slowed=1.0, out="v"):
 from PIL import Image as _Image, ImageDraw as _ImageDraw, ImageFont as _ImageFont  # noqa: E402
 
 HEADERS = panels.TITLES
-LIGHTNESS_TITLE = "What is Lightness?"
+LIGHTNESS_TITLE = "What Is Lightness?"
 LIGHTNESS_FRAC = 28.0 / 77.0
 HDR_DIR = os.path.join(HERE, "headers")
 os.makedirs(HDR_DIR, exist_ok=True)
@@ -263,7 +263,7 @@ for beat in range(1, NBEATS + 1):
     # Portrait: blurred-pad full frame + PERSISTENT subsection banner
     # at the top of the frame (Ep2-style, Nov 28, 2026). The banner
     # fades in and stays for the whole beat; on beat 4 it is replaced
-    # mid-beat by "What is Lightness?" at its word-share start, which
+    # mid-beat by "What Is Lightness?" at its word-share start, which
     # then persists to the beat's end. No baked title remains in the
     # clip, so nothing is duplicated.
     fontsdir = os.path.abspath(os.path.join(

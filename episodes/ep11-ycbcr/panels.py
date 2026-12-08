@@ -16,9 +16,9 @@ os.makedirs(PANELS, exist_ok=True)
 W, H = 720, 1280
 
 TITLES = [
-    "Y'CbCr family",
-    "Television roots",
-    "The remap is the saving",
+    "Y′CbCr Family",
+    "Television Roots",
+    "The Remap Is the Saving",
 ]
 NARR = [
     "R G B stores brightness three times, once in every channel. For video, that is wasteful. Y C b C r is a family of color spaces used across video and photo pipelines, in jay-peg, em-peg, D V B, and Blu-ray. It separates brightness from color, into one brightness channel and two color channels. Once they are separate, the color can be stored more cheaply, and the picture still looks right.",

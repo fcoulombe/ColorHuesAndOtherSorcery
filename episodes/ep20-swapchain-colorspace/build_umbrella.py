@@ -278,8 +278,8 @@ def loop_fc(clip, target, slowed=1.0, out="v"):
 # ---------- topic headers ----------
 from PIL import Image as _Image, ImageDraw as _ImageDraw, ImageFont as _ImageFont  # noqa: E402
 
-HEADERS = ["A label, not a conversion", "The menu of meanings",
-           "The HDR signals", "The negotiation"]
+HEADERS = ["A Label, Not a Conversion", "The Menu of Meanings",
+           "The HDR Signals", "The Negotiation"]
 HDR_DIR = os.path.join(HERE, "headers")
 os.makedirs(HDR_DIR, exist_ok=True)
 _FB = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"

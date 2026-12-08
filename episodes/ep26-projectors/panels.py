@@ -29,12 +29,12 @@ def F(p, s):
 
 
 TITLES = [
-    "A projector throws light",
+    "A Projector Throws Light",
     "DLP",
     "3LCD",
     "LCoS",
-    "Light sources",
-    "White vs colour brightness",
+    "Light Sources",
+    "White vs Colour Brightness",
 ]
 NARR = [
     "A projector does the opposite of a television. Instead of building the picture on its own screen, it throws light across the room onto a blank one, and the picture forms there. Two questions decide the color you get. First, how is the picture made, inside the imaging chip? And second, where does the color come from, from the light source? Chip first, lamp second. Those two choices explain almost everything that follows.",

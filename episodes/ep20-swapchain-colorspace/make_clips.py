@@ -26,7 +26,7 @@ from the ASR sentence anchors in timings.json:
   map, encode, scale) lighting step by step with the declaration
   stamped LAST; the failure case closes it: the tag says PQ, the
   upstream steps stay dark, and the display decodes a washed-out
-  picture, stamped "exactly as instructed".
+  picture, stamped "Exactly as instructed".
   Beat 4 — the application queries the surface
   (vkGetPhysicalDeviceSurfaceFormatsKHR) and a list of (format,
   colorSpace) pairs comes back; the same VK_FORMAT_B8G8R8A8_UNORM row
@@ -224,14 +224,14 @@ def beat1(t):
         app = (60, 250, 300, 460); dsp = (980, 250, 1220, 460)
         panel_box(dr, app); panel_box(dr, dsp)
         text_a(im, (180, 330), "APPLICATION", f_lab, FG, anchor="mm")
-        text_a(im, (180, 366), "renders + encodes", f_sm, MUT, anchor="mm")
+        text_a(im, (180, 366), "Renders + encodes", f_sm, MUT, anchor="mm")
         text_a(im, (1100, 318), "PRESENTATION",
                fit_font("PRESENTATION", FB, 26, 216), FG, anchor="mm")
         text_a(im, (1100, 352), "ENGINE / DISPLAY",
                fit_font("ENGINE / DISPLAY", FB, 26, 216), FG, anchor="mm")
         # interpretation dials inside the display block: they turn as
         # the image arrives and the display reads the tag
-        dial_lab = ["primaries", "white point", "transfer"]
+        dial_lab = ["primaries", "White point", "transfer"]
         dial_rot = ease(trav) * 2.2
         for i, lab in enumerate(dial_lab):
             cx, cy = 1030 + i * 72, 420
@@ -256,27 +256,27 @@ def beat1(t):
             dr.line([x, 356, x + 13, 356], fill=mix(BG, MUT, 0.5), width=2)
         if t >= A[2]:
             a = ease((t - A[2]) / 0.7)
-            text_a(im, (W / 2, 560), "pixels are just numbers — the meaning travels with the image",
+            text_a(im, (W / 2, 560), "Pixels are just numbers — the meaning travels with the image",
                    f_lab, FG, a, anchor="mm")
         if t >= A[4]:
             a = ease((t - A[4]) / 0.7)
-            text_a(im, (W / 2, 606), "in Vulkan, as a declaration", f_sm, MUT, a, anchor="mm")
+            text_a(im, (W / 2, 606), "In Vulkan, as a declaration", f_sm, MUT, a, anchor="mm")
     elif t < A[11]:
         # ---- parked centre: the surface format tag, enlarged ----
         a_in = ease((t - A[6]) / 0.6)
         paste_alpha(im, pic_layer(170, 113, "pq"), 555, 150, a_in)
         dr.rounded_rectangle([552, 147, 725, 266], 6, outline=FG, width=2)
-        text_a(im, (640, 128), "the swapchain image", f_sm, MUT, a_in, anchor="mm")
+        text_a(im, (640, 128), "The swapchain image", f_sm, MUT, a_in, anchor="mm")
         # the tag: two halves
         fmt_lit = t >= A[7]; cs_lit = t >= A[8]
         tb = (240, 330, 1040, 420)
         tag_shape(dr, tb, (26, 26, 34), GOLD)
         dr.line([640, tb[1] + 8, 640, tb[3] - 8], fill=EDGE, width=2)
         text_a(im, (440, 356), "format", f_tag, FG, anchor="mm")
-        text_a(im, (440, 388), "how the bits are stored", f_sm,
+        text_a(im, (440, 388), "How the bits are stored", f_sm,
                FG if fmt_lit else MUT, anchor="mm")
-        text_a(im, (840, 356), "color space", f_tag, FG, anchor="mm")
-        text_a(im, (840, 388), "what the values mean", f_sm,
+        text_a(im, (840, 356), "Color space", f_tag, FG, anchor="mm")
+        text_a(im, (840, 388), "What the values mean", f_sm,
                FG if cs_lit else MUT, anchor="mm")
         if fmt_lit:
             hl = (250, 340, 630, 410)
@@ -285,7 +285,7 @@ def beat1(t):
             hl = (650, 340, 1030, 410)
             dr.rounded_rectangle(hl, 8, outline=GREEN, width=3)
             # the three fields unfold
-            fields = ["primaries", "white point", "transfer function"]
+            fields = ["primaries", "White point", "Transfer function"]
             for i, fd in enumerate(fields):
                 fa = ease((t - A[8] - i * 0.55) / 0.6) if t >= A[8] + i * 0.55 else 0.0
                 if fa <= 0: continue
@@ -306,8 +306,8 @@ def beat1(t):
             gd.line([596, 552, 684, 640], fill=RED + (255,), width=7)
             gd.line([596, 640, 684, 552], fill=RED + (255,), width=7)
             paste_alpha(im, layer, 0, 0, ga)
-            text_a(im, (W / 2, 668), "it converts nothing — the encoding is the application's job, in its shaders",
-                   fit_font("it converts nothing — the encoding is the application's job, in its shaders",
+            text_a(im, (W / 2, 668), "It converts nothing — the encoding is the application's job, in its shaders",
+                   fit_font("It converts nothing — the encoding is the application's job, in its shaders",
                             FR, 21, 1100), FG, ga, anchor="mm")
     else:
         # ---- callback inset: input tag mirrored by the output tag ----
@@ -315,22 +315,22 @@ def beat1(t):
         y = 300
         # pipeline spine
         dr.line([120, y + 60, 1160, y + 60], fill=EDGE, width=3)
-        for x, lab in [(150, "input"), (640, "the pipeline"), (1130, "output")]:
+        for x, lab in [(150, "input"), (640, "The pipeline"), (1130, "output")]:
             text_a(im, (x, y - 66), lab, f_sm, MUT, a, anchor="mm")
         panel_box(dr, (90, y, 430, y + 120))
-        text_a(im, (260, y + 26), "sRGB texture", f_lab, FG, a, anchor="mm")
-        text_a(im, (260, y + 62), "declares how incoming values", f_sm, MUT, a, anchor="mm")
+        text_a(im, (260, y + 26), "sRGB Texture", f_lab, FG, a, anchor="mm")
+        text_a(im, (260, y + 62), "Declares how incoming values", f_sm, MUT, a, anchor="mm")
         text_a(im, (260, y + 90), "get decoded", f_sm, MUT, a, anchor="mm")
         panel_box(dr, (850, y, 1190, y + 120))
-        text_a(im, (1020, y + 26), "swapchain color space",
-               fit_font("swapchain color space", FB, 26, 316), FG, a, anchor="mm")
-        text_a(im, (1020, y + 62), "declares how outgoing values", f_sm, MUT, a, anchor="mm")
+        text_a(im, (1020, y + 26), "Swapchain color space",
+               fit_font("Swapchain color space", FB, 26, 316), FG, a, anchor="mm")
+        text_a(im, (1020, y + 62), "Declares how outgoing values", f_sm, MUT, a, anchor="mm")
         text_a(im, (1020, y + 90), "will be read", f_sm, MUT, a, anchor="mm")
         arrow(dr, (440, y + 60), (560, y + 60), MUT, 3)
         arrow(dr, (720, y + 60), (840, y + 60), MUT, 3)
         dr.rounded_rectangle([565, y + 28, 715, y + 92], 10, fill=PANEL, outline=EDGE, width=2)
         gear(dr, 640, y + 60, 22, (110, 110, 118), rot=t * 0.7)
-        text_a(im, (W / 2, 560), "the texture story, mirrored", f_big, FG, a, anchor="mm")
+        text_a(im, (W / 2, 560), "The texture story, mirrored", f_big, FG, a, anchor="mm")
     return im
 
 # ==================================================================
@@ -338,11 +338,11 @@ def beat1(t):
 # ==================================================================
 # (sentence index at which the group appears, [(enum, gloss), ...])
 MENU = [
-    (1, [("VK_COLOR_SPACE_SRGB_NONLINEAR_KHR", "base Vulkan — the default")]),
+    (1, [("VK_COLOR_SPACE_SRGB_NONLINEAR_KHR", "Base Vulkan — the default")]),
     (3, [("VK_COLOR_SPACE_DISPLAY_P3_NONLINEAR_EXT", "Display P3 — nonlinear"),
          ("VK_COLOR_SPACE_DISPLAY_P3_LINEAR_EXT", "Display P3 — linear")]),
-    (5, [("VK_COLOR_SPACE_EXTENDED_SRGB_LINEAR_EXT", "extended sRGB — linear (scRGB)"),
-         ("VK_COLOR_SPACE_EXTENDED_SRGB_NONLINEAR_EXT", "extended sRGB — nonlinear")]),
+    (5, [("VK_COLOR_SPACE_EXTENDED_SRGB_LINEAR_EXT", "Extended sRGB — linear (scRGB)"),
+         ("VK_COLOR_SPACE_EXTENDED_SRGB_NONLINEAR_EXT", "Extended sRGB — nonlinear")]),
     (7, [("VK_COLOR_SPACE_BT709_LINEAR_EXT", "BT.709 — linear"),
          ("VK_COLOR_SPACE_BT709_NONLINEAR_EXT", "BT.709 — nonlinear")]),
     (8, [("VK_COLOR_SPACE_BT2020_LINEAR_EXT", "BT.2020 — linear only")]),
@@ -360,11 +360,11 @@ def beat2(t):
     # the swapchain image the tags clip onto (top left)
     paste_alpha(im, pic_layer(150, 100, "pq"), 64, 96, 1.0)
     dr.rounded_rectangle([61, 93, 217, 199], 6, outline=FG, width=2)
-    text_a(im, (64, 64), "one swapchain image — many possible declarations", f_lab, FG)
+    text_a(im, (64, 64), "One swapchain image — many possible declarations", f_lab, FG)
     if t >= A[2]:
         a = ease((t - A[2]) / 0.7)
-        text_a(im, (1050, 130), "the menu", F(FB, 30), FG, a, anchor="mm")
-        text_a(im, (1050, 168), "opened by the extension", f_sm, MUT, a, anchor="mm")
+        text_a(im, (1050, 130), "The menu", F(FB, 30), FG, a, anchor="mm")
+        text_a(im, (1050, 168), "Opened by the extension", f_sm, MUT, a, anchor="mm")
 
     rows = []  # flattened (appear_sentence, enum, gloss)
     for si, grp in MENU:
@@ -387,7 +387,7 @@ def beat2(t):
         text_a(im, (824 + xoff, y + 6), gloss, f_sm, MUT, u)
         if blank and t >= A[11]:
             ba = ease((t - A[11]) / 0.7)
-            text_a(im, (box[0] + 40, y + 6), "(blank — no interpretation promised)",
+            text_a(im, (box[0] + 40, y + 6), "(Blank — no interpretation promised)",
                    f_sm, FG, ba)
 
     # extended sRGB value axis (sentences 6-7): stretches past both ends
@@ -425,7 +425,7 @@ def beat3(t):
         kind = "pq" if t < A[2] else "hlg"
         paste_alpha(im, pic_layer(460, 307, kind), 410, 120, 1.0)
         dr.rounded_rectangle([406, 116, 874, 431], 8, outline=FG, width=3)
-        text_a(im, (640, 84), "one finished frame", f_lab, FG, anchor="mm")
+        text_a(im, (640, 84), "One finished frame", f_lab, FG, anchor="mm")
         enum = ("VK_COLOR_SPACE_HDR10_ST2084_EXT" if t < A[2]
                 else "VK_COLOR_SPACE_HDR10_HLG_EXT")
         tag_t = A[1] if t < A[2] else A[2]
@@ -447,7 +447,7 @@ def beat3(t):
                 bx = 150 + i * 340
                 panel_box(dr, (bx, 556, bx + 320, 612), fill=(26, 26, 34))
                 text_a(im, (bx + 160, 584), fd, f_sm, FG, fa, anchor="mm")
-            text_a(im, (640, 447), "the display decodes:", f_sm, MUT, ta, anchor="mm")
+            text_a(im, (640, 447), "The display decodes:", f_sm, MUT, ta, anchor="mm")
     elif t < A[5]:
         # ---- the promise ----
         a = ease((t - A[3]) / 0.7)
@@ -455,7 +455,7 @@ def beat3(t):
         tag_shape(dr, tb, (26, 26, 34), GOLD)
         text_a(im, (tb[0] + 44, 272), "VK_COLOR_SPACE_HDR10_ST2084_EXT",
                fit_font("VK_COLOR_SPACE_HDR10_ST2084_EXT", FB, 24, 620), FG, a)
-        text_a(im, (W / 2, 400), "choosing one does not make anything HDR", f_big, FG, a, anchor="mm")
+        text_a(im, (W / 2, 400), "Choosing one does not make anything HDR", f_big, FG, a, anchor="mm")
         if t >= A[4]:
             a2 = ease((t - A[4]) / 0.7)
             # a promise stamp
@@ -463,8 +463,8 @@ def beat3(t):
             text_a(im, (640, 503), "IT MAKES A PROMISE", F(FB, 28), FG, a2, anchor="mm")
     else:
         # ---- the upstream pipeline; the tag stamped last ----
-        steps = ["render in linear", "tone map", "encode PQ / HLG",
-                 "scale to brightness"]
+        steps = ["Render in linear", "Tone map", "Encode PQ / HLG",
+                 "Scale to brightness"]
         bx0, bw, by = 60, 215, 210
         fail = t >= A[8]
         for i, name in enumerate(steps):
@@ -499,11 +499,11 @@ def beat3(t):
                                  outline=GREEN + (255,), width=4)
             paste_alpha(im, layer, 0, 0, stamp)
             text_a(im, (cx, cy), "STAMPED LAST", F(FB, 24), FG, stamp, anchor="mm")
-        text_a(im, (W / 2, 150), "the declaration is the last step of an HDR pipeline",
+        text_a(im, (W / 2, 150), "The declaration is the last step of an HDR pipeline",
                f_lab, FG, ease((t - A[5]) / 0.7) if t >= A[5] else 0.0, anchor="mm")
         if fail:
             tag_shape(dr, tb, (26, 26, 34), GOLD)
-            text_a(im, ((tb[0] + tb[2]) // 2, by + 48), "declared: PQ",
+            text_a(im, ((tb[0] + tb[2]) // 2, by + 48), "Declared: PQ",
                    f_lab, FG, anchor="mm")
         # the decoded picture below
         if fail:
@@ -511,13 +511,13 @@ def beat3(t):
             paste_alpha(im, pic_layer(380, 253, "flat"), 450, 380, fa)
             dr.rounded_rectangle([446, 376, 834, 637], 8, outline=RED, width=3)
             dr.rounded_rectangle([492, 566, 788, 618], 8, fill=(20, 20, 27), outline=RED, width=2)
-            text_a(im, (640, 592), "exactly as instructed",
-                   fit_font("exactly as instructed", FB, 26, 280), FG, fa, anchor="mm")
-            text_a(im, (640, 350), "declared PQ — never encoded as PQ", f_sm, FG, fa, anchor="mm")
+            text_a(im, (640, 592), "Exactly as instructed",
+                   fit_font("Exactly as instructed", FB, 26, 280), FG, fa, anchor="mm")
+            text_a(im, (640, 350), "Declared PQ — never encoded as PQ", f_sm, FG, fa, anchor="mm")
         else:
             paste_alpha(im, pic_layer(380, 253, "pq"), 450, 380, 0.95)
             dr.rounded_rectangle([446, 376, 834, 637], 8, outline=EDGE, width=2)
-            text_a(im, (640, 350), "the display decodes the picture you promised", f_sm, MUT,
+            text_a(im, (640, 350), "The display decodes the picture you promised", f_sm, MUT,
                    ease((t - A[6]) / 0.7) if t >= A[6] else 0.0, anchor="mm")
     return im
 
@@ -541,7 +541,7 @@ def beat4(t):
     # ---- the query (sentences 1-2) ----
     panel_box(dr, (50, 120, 300, 210))
     text_a(im, (175, 152), "APPLICATION", f_lab, FG, anchor="mm")
-    text_a(im, (175, 182), "asks the surface", f_sm, MUT, anchor="mm")
+    text_a(im, (175, 182), "Asks the surface", f_sm, MUT, anchor="mm")
     if t >= A[1]:
         qa = ease((t - A[1]) / 0.7)
         qx = 330 + ease((t - A[1]) / max(0.1, A[2] - A[1])) * 180
@@ -554,7 +554,7 @@ def beat4(t):
     # ---- the list of pairs ----
     lx, ly, lw = 330, 226, 900
     panel_box(dr, (lx, ly, lx + lw, ly + 226))
-    text_a(im, (lx + 20, ly + 14), "VkSurfaceFormatKHR — the pairs on offer", f_lab, FG)
+    text_a(im, (lx + 20, ly + 14), "VkSurfaceFormatKHR — The Pairs on Offer", f_lab, FG)
     hdr_on = t >= A[6]
     rows = PAIRS_LAPTOP + ([PAIR_HDR] if hdr_on else [])
     for ri, (fmt, cs) in enumerate(rows):
@@ -576,10 +576,10 @@ def beat4(t):
                mix(BG, FG, ra))
     if t >= A[2] and t < A[3]:
         a = ease((t - A[2]) / 0.6)
-        text_a(im, (lx + lw / 2, ly + 248), "your pick has to be on the list", f_lab, FG, a, anchor="mm")
+        text_a(im, (lx + lw / 2, ly + 248), "Your pick has to be on the list", f_lab, FG, a, anchor="mm")
     if A[4] <= t < A[5]:
         a = ease((t - A[4]) / 0.6)
-        text_a(im, (lx + lw / 2, ly + 248), "the pair is the contract", f_big, FG, a, anchor="mm")
+        text_a(im, (lx + lw / 2, ly + 248), "The pair is the contract", f_big, FG, a, anchor="mm")
 
     # ---- the display path chain (sentence 6 on) ----
     if t >= A[5]:
@@ -595,14 +595,14 @@ def beat4(t):
             text_a(im, (x + 105, by + 37), name, f_lab, FG, ca, anchor="mm")
             if i < 4:
                 arrow(dr, (x + 214, by + 37), (x + 234, by + 37), MUT, 3, 8)
-        text_a(im, (60, 486), "the whole display path decides the list", f_sm, MUT, ca)
+        text_a(im, (60, 486), "The whole display path decides the list", f_sm, MUT, ca)
         if hdr_on:
             ha = ease((t - A[6]) / 0.6)
-            text_a(im, (1005, 498), "…and the PQ pair appears", f_sm, FG, ha, anchor="mm")
+            text_a(im, (1005, 498), "…And the PQ pair appears", f_sm, FG, ha, anchor="mm")
     if A[7] <= t < A[8]:
         a = ease((t - A[7]) / 0.6)
-        text_a(im, (W / 2, 640), "a negotiation with the display path — not a setting you flip",
-               fit_font("a negotiation with the display path — not a setting you flip", FB, 25, 1100),
+        text_a(im, (W / 2, 640), "A negotiation with the display path — not a setting you flip",
+               fit_font("A negotiation with the display path — not a setting you flip", FB, 25, 1100),
                FG, a, anchor="mm")
 
     # ---- the metadata envelope (sentence 9) ----
@@ -617,10 +617,10 @@ def beat4(t):
         text_a(im, (ex + 170, ey - 11), "VK_EXT_hdr_metadata — mastering display metadata, in its own extension",
                fit_font("VK_EXT_hdr_metadata — mastering display metadata, in its own extension",
                         FR, 20, 760), FG, a)
-        text_a(im, (60, ey - 52), "a companion rides separately:", f_sm, MUT, a)
+        text_a(im, (60, ey - 52), "A companion rides separately:", f_sm, MUT, a)
     if t >= A[9]:
         a = ease((t - A[9]) / 0.8)
-        text_a(im, (W / 2, 84), "the color space says what the pixels mean", f_big, FG, a, anchor="mm")
+        text_a(im, (W / 2, 84), "The color space says what the pixels mean", f_big, FG, a, anchor="mm")
     return im
 
 if __name__ == "__main__":

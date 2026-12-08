@@ -142,3 +142,8 @@ thumbnail, 15 tags, Science & Technology, AI disclosure Yes,
 all 8 subtitle tracks live in the CC menu; full metadata
 standard verified on the public page. Feed launch stays
 Wed Jan 13, 2027.
+
+
+## Capitalization pass — Dec 7, 2026
+
+Series-wide on-screen-text capitalization audit (files/doc-review/capitalization-audit-series-2026-12-07.md): 35 defective strings corrected in this episode's sources (Title Case for titles/headers/diagram titles, sentence case for sentence-style labels, canonical forms). Text-only change — no layout, timing, narration or audio changes. Rebuild pending; re-upload of the published episode is HELD (owner decision Dec 7, 2026 — fix everything, do not re-upload yet).

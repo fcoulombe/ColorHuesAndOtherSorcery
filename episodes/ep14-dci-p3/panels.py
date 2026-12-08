@@ -21,9 +21,9 @@ W, H = 720, 1280
 # preserved in-folder as beat5-yardstick.bak.*.
 TITLES = [
     "DCI-P3",
-    "Pointer's gamut",
+    "Pointer's Gamut",
     "Display P3",
-    "Same triangle, different white",
+    "Same Triangle, Different White",
 ]
 NARR = [
     "D C I P three is a color gamut born in the cinema. It was introduced in two thousand five by Digital Cinema Initiatives, as part of the D C D M specification that defines how movies are packaged for theatrical distribution. On the chromaticity diagram, its triangle reaches well past s R G B.",

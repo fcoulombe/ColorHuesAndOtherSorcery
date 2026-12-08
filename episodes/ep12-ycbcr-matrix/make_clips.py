@@ -381,7 +381,7 @@ def _b1i_inverse(dr, t, W, H):
     dr.rounded_rectangle([px0, py0, px0 + pw_, py0 + ph_], radius=10,
                          fill=_mix((22, 22, 28), BG, 1 - a),
                          outline=_mix(LINE, BG, 1 - a), width=2)
-    dr.text((px0 + 16, py0 + 11), "The way back — the inverse",
+    dr.text((px0 + 16, py0 + 11), "The Way Back — The Inverse",
             font=F(FB, title_fs), fill=_mix(FG, BG, 1 - a))
     # output labels (the RGB column the inverse produces)
     for r, (lab, col) in enumerate([("R′", RED), ("G′", GRN),
@@ -425,7 +425,7 @@ def _b1i_scene2(dr, im, t, W, H):
     fills with its SYMBOLIC K-form (Wikipedia's construction —
     the entries as fractions of the constants) under the line
     'KR + KG + KB = 1 · set by the primaries'; at S7 the entries
-    flip to the BT.601 numbers as the 'BT.601 matrix' label lands;
+    flip to the BT.601 numbers as the 'BT.601 Matrix' label lands;
     at S8 the sample pixel flows through, the outputs take their
     values, and the inverse matrix makes its cameo — the settled
     frame the old beat 1 then points into."""
@@ -525,7 +525,7 @@ def _b1i_scene2(dr, im, t, W, H):
                         font=fnt, fill=_mix(base, BG, 1 - na))
     # ---- the construction line (S6): the constants sum to 1 and
     #      come from the primaries — it holds the label slot until
-    #      'BT.601 matrix' takes it over at S7
+    #      'BT.601 Matrix' takes it over at S7
     a_sum = _hl(t, T["s6"] + 1.35, T["s7"], fade=0.4)
     if a_sum > 0:
         _b1i_formula(dr, mx, my - int(cs * 0.42),
@@ -536,7 +536,7 @@ def _b1i_scene2(dr, im, t, W, H):
                      a_sum)
     a_lab = _hl(t, T["s7"], fade=0.5)
     if a_lab > 0:
-        dr.text((mx, my - int(cs * 0.42)), "BT.601 matrix",
+        dr.text((mx, my - int(cs * 0.42)), "BT.601 Matrix",
                 font=F(FB, W * (0.020 if not port else 0.024)),
                 fill=_mix(MUT, BG, 1 - a_lab))
     # ---- '=' and the output column
@@ -1176,7 +1176,7 @@ def _b3_page(dr, im, t, W, H):
             base = ACC_TXT if r == 0 else FG
             dr.text((x + (cs - tw) / 2, y + cs * 0.32), s, font=fnt,
                     fill=_mix(base, (255, 255, 255), e_row[r]))
-    dr.text((mx, my - int(cs * 0.42)), "BT.601 matrix", font=F(FB, W * 0.020), fill=MUT)
+    dr.text((mx, my - int(cs * 0.42)), "BT.601 Matrix", font=F(FB, W * 0.020), fill=MUT)
     # output vector at its final values, from frame 1
     ox = mx + 3 * cs + int(W * 0.045)
     dr.text((ox - int(W * 0.035), my + cs), "=", font=F(FB, W * 0.034),
@@ -1193,7 +1193,7 @@ def _b3_page(dr, im, t, W, H):
                 fill=_mix(FG, (255, 255, 255), e_out))
         dr.text((ox + cs + 8, y + cs * 0.30), lab, font=F(FB, W * 0.020), fill=col)
     yb = int(H * 0.82)
-    dr.text((int(W * 0.07), yb), "Back again: the inverse matrix",
+    dr.text((int(W * 0.07), yb), "Back Again: The Inverse Matrix",
             font=F(FB, W * 0.023), fill=_mix(FG, (255, 255, 255), e_c1))
     dr.text((int(W * 0.07), yb + int(H * 0.06)),
             "Coefficients come from the primaries — 601 · 709 · 2020 must match",
@@ -1356,8 +1356,8 @@ def _b3_deriv(dr, im, t, W, H):
     a_cap = _hl(t, 36.55, fade=0.4)
     if a_cap > 0:
         cc = _mix(MUT, BG, 1 - a_cap)
-        s = ("the shares of luminance — primaries + D65"
-             if port else "each primary's share of luminance")
+        s = ("The shares of luminance — primaries + D65"
+             if port else "Each primary's share of luminance")
         dr.text(cap_xy, s, font=F(FR, int(W * (0.020 if port
                                                else 0.0145))),
                 fill=cc, anchor="la")
@@ -1372,7 +1372,7 @@ def _b3_deriv(dr, im, t, W, H):
     # ---- the BT.709 matrix generates from the weights
     a_mlab = _hl(t, 36.7, fade=0.3)
     if a_mlab > 0:
-        dr.text(mlab_xy, "BT.709 matrix",
+        dr.text(mlab_xy, "BT.709 Matrix",
                 font=F(FB, int(W * (0.022 if port else 0.015))),
                 fill=_mix(MUT, BG, 1 - a_mlab), anchor="la")
     row_lab = [("Y'", FG), ("Cb", BLU), ("Cr", RED)]
@@ -1404,7 +1404,7 @@ def _b3_deriv(dr, im, t, W, H):
         a = _hl(t, 30.2, fade=0.8)
         if a > 0:
             mx2, my2, mc = 1052, gy, 52
-            dr.text((mx2 + 1.5 * mc, my2 - 30), "BT.601 matrix",
+            dr.text((mx2 + 1.5 * mc, my2 - 30), "BT.601 Matrix",
                     font=F(FB, int(W * 0.014)),
                     fill=_mix(MUT, BG, 1 - a), anchor="ma")
             for r in range(3):
@@ -1431,7 +1431,7 @@ def _b3_deriv(dr, im, t, W, H):
         u = ease((t - 39.0) / 0.5)
         col = tuple(int(round(ok_c[i] + (bad_c[i] - ok_c[i]) * u))
                     for i in range(3))
-        lab = "decoded with 601" if u >= 0.5 else "decoded with 709"
+        lab = "Decoded with 601" if u >= 0.5 else "Decoded with 709"
         val = fmt(DEMO_BAD if u >= 0.5 else DEMO_OK)
         dr.text(demo_lab_xy, lab, font=fs_dl,
                 fill=_mix(FG, BG, 1 - a), anchor="la")
@@ -1441,8 +1441,8 @@ def _b3_deriv(dr, im, t, W, H):
                 fill=_mix(MUT, BG, 1 - a), anchor="la")
     else:
         for (pxx, lab, col, val) in (
-                (demo_xy[0], "decoded with 709", ok_c, fmt(DEMO_OK)),
-                (demo_xy[0] + 350, "decoded with 601", bad_c,
+                (demo_xy[0], "Decoded with 709", ok_c, fmt(DEMO_OK)),
+                (demo_xy[0] + 350, "Decoded with 601", bad_c,
                  fmt(DEMO_BAD))):
             dr.text((pxx, demo_xy[1] - 28), lab, font=fs_dl,
                     fill=_mix(FG, BG, 1 - a), anchor="la")
@@ -1617,9 +1617,9 @@ _B5_CHR_IMG = {m: Image.fromarray(
 _B5_Y = _B5_ENC[:, :, 0]
 _B5_EDGE = (np.abs(np.diff(_B5_Y, axis=0, prepend=_B5_Y[:1])) > 0.22) | \
            (np.abs(np.diff(_B5_Y, axis=1, prepend=_B5_Y[:, :1])) > 0.22)
-_B5_MODES = {0: ("4:4:4", "full colour at every pixel", 32),
-             1: ("4:2:2", "half the horizontal colour resolution", 16),
-             2: ("4:2:0", "a quarter of the colour samples", 8)}
+_B5_MODES = {0: ("4:4:4", "Full colour at every pixel", 32),
+             1: ("4:2:2", "Half the horizontal colour resolution", 16),
+             2: ("4:2:0", "A quarter of the colour samples", 8)}
 
 
 def _b5_sampled(mode, r, c):
@@ -1718,15 +1718,15 @@ def _b5_siting(dr, t, xy, sz, W, port, a):
             dr.line([x0, ly, x0 + sgn * 6, ly - 3], fill=dc, width=2)
             dr.line([x0, ly, x0 + sgn * 6, ly + 3], fill=dc, width=2)
     if port:
-        rows = [(12, "video", fs_n, a_vid), (31, "left edge,", fs_d, a_vid),
+        rows = [(12, "video", fs_n, a_vid), (31, "Left edge,", fs_d, a_vid),
                 (48, "halfway down", fs_d, a_vid),
-                (72, "JPEG", fs_n, a_jpg), (91, "dead centre", fs_d, a_jpg),
+                (72, "JPEG", fs_n, a_jpg), (91, "Dead centre", fs_d, a_jpg),
                 (114, "½ sample apart", F(FB, 13), a_dim)]
     else:
         rows = [(34, "video", fs_n, a_vid),
-                (60, "left edge, halfway down", fs_d, a_vid),
+                (60, "Left edge, halfway down", fs_d, a_vid),
                 (98, "JPEG", fs_n, a_jpg),
-                (124, "dead centre", fs_d, a_jpg),
+                (124, "Dead centre", fs_d, a_jpg),
                 (156, "½ sample apart", F(FB, 16), a_dim)]
     for dy, txt, fnt, al in rows:
         if al > 0.01:
@@ -1863,16 +1863,16 @@ def b5(dr, im, t, W, H):
                     bc = _mix(ACC, BG, 1 - a_blk * pulse)
                     dr.rectangle([grd_xy[0], grd_xy[1], grd_xy[0] + 4 * cw_,
                                   grd_xy[1] + 2 * ch_], outline=bc, width=3)
-                    dr.text(block_cap_xy, "the 4 × 2 block the notation counts",
+                    dr.text(block_cap_xy, "The 4 × 2 block the notation counts",
                             font=F(FR, W * (0.018 if port else 0.012)),
                             fill=_mix(MUT, BG, 1 - a_blk))
     # ---- the mode line: J:a:b + what it means + the sample count
     lab, desc, cnt = _B5_MODES[cur]
     if t >= T["close"]:
-        dtxt = "the edges stay sharp — they live in the luma"
+        dtxt = "The edges stay sharp — they live in the luma"
         dcol = MUT
     elif t >= T["name"]:
-        dtxt = "colour fringing — colour off the edges it belongs to"
+        dtxt = "Colour fringing — colour off the edges it belongs to"
         dcol = FG
     else:
         dtxt = "%s · %d chroma samples per 32 pixels" % (desc, cnt)

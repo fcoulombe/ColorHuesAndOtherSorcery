@@ -37,7 +37,7 @@ states that SDR uses the gamma curve / BT.1886.
   - Beat → clip assignment: identity (1→1 … 4→4). text-baked: no
     (all text is programmatic PIL, re-renderable per language).
 - `audio/beatN.mp3` — TTS narration, Helio (avocado_v2:MAI_03), via
-  `tts speak --voice avocado_v2:MAI_03`. Raw durations:
+  `/opt/hatch/bin/tts speak --voice avocado_v2:MAI_03`. Raw durations:
   25.97 / 24.17 / 29.47 / 26.40 s. Regenerable from script.md.
 - Series assets (shared, in `../../episode/`): sting/outro MP4s (48k
   versions), cover `../../cover-page-image.png`.
@@ -82,7 +82,7 @@ file's last cue ends at 00:01:55,300 = the plain episode duration.
 
 ## Mac sync
 SYNCED Nov 26, 2026 — the parent re-ran this sync once the Mac was reachable; every file listed below was written and byte-confirmed. (Original attempt during production failed because the device service was unreachable — device-database pool timeout; one retry made per the owner's sync policy, then parked.) Files synced to
-`<local-mirror>/episodes/ep13-sdr/` (all <50 MB,
+`/Users/fcoulombe/src/ColorScienceBook/episodes/ep13-sdr/` (all <50 MB,
 intermediates excluded): script.md, script.fr/es/it/pt/zh/pa.md,
 panels.py, make_clips.py, build.py, make_subtitles.py, finish_build.py,
 finish_titles.py, manifest.md, clips/beat1–4.mp4, audio/beat1–4.mp3,
@@ -384,3 +384,13 @@ Episode 7 launched Dec 2, 2026 (~16:48–17:00 EST) — the series is now 7 of 1
 All 8 manual subtitle tracks for this episode are now published in YouTube Studio (verified Dec 2, 2026, ~17:38 EST): English (Studio SRT) + French, Spanish, Italian, Portuguese (BR), Chinese (Simplified), Punjabi, Hindi — all on the intro-offset Studio timing. The Hindi track was newly created for Ep7 (script.hi.md + subtitles/ep13-sdr.hi.srt in this folder). Automatic tracks were left untouched. Dubs are still NOT recorded for Ep7 — that remains the open translation item for this episode.
 
 The series playlist PLWO5bX6m1JgA was switched to manual order and verified Ep1 → Ep7 on the public page (Dec 2, 2026); Play all starts at Ep1. Note: the playlist still contains a hidden "[Deleted video]" entry (the deleted first Ep5 upload) — invisible publicly, removal is the owner's call.
+
+
+---
+
+Dec 2, 2026 (Portuguese split into two tracks — owner decision): Portuguese is now TWO separate subtitle/script tracks, pt-BR and pt-PT. Audit of this episode's existing Portuguese: EUROPEAN, not Brazilian as previously recorded in this manifest and the checklist (evidence: "ecrã", "função por troços", enclisis throughout). The existing files were renamed script.pt-pt.md and subtitles/ep13-sdr.pt-pt.srt; a new Brazilian variant was created by register adaptation (sentence segmentation and cue timestamps preserved exactly): script.pt-br.md and subtitles/ep13-sdr.pt-br.srt (49 cues), plus the Studio-timing file ~/workspace/ep7-publish/subtitles-studio/sdr.pt-br.studio.srt staged for upload as "Portuguese (Brazil)". The Studio file of the existing track was renamed sdr.pt-pt.studio.srt. CONSEQUENCE: the Portuguese track published in YouTube Studio on Dec 2, 2026 and recorded above as "Portuguese (BR)" is European text — if it was uploaded under the Brazil label, the Studio-side fix (delete + re-add under the correct labels using the two staged files) is pending a browser session. Pipeline updated: make_subtitles.py now carries PT_BR + PT_PT (verified by a test regeneration — all other languages byte-identical), and join_umbrella.py embeds 8 mov_text streams in future builds.
+
+
+## Capitalization pass — Dec 7, 2026
+
+Series-wide on-screen-text capitalization audit (files/doc-review/capitalization-audit-series-2026-12-07.md): 6 defective strings corrected in this episode's sources (Title Case for titles/headers/diagram titles, sentence case for sentence-style labels, canonical forms). Text-only change — no layout, timing, narration or audio changes. Rebuild pending; re-upload of the published episode is HELD (owner decision Dec 7, 2026 — fix everything, do not re-upload yet).

@@ -149,8 +149,8 @@ def loop_fc(clip, target, slowed=1.0, out="v"):
 
 # ---------- topic headers (v2 visual standard) ----------
 from PIL import Image as _Image, ImageDraw as _ImageDraw, ImageFont as _ImageFont  # noqa: E402
-HEADERS = ["LMS", "LMS at work \u2014 chromatic adaptation", "CIE 1931 XYZ",
-           "Mixing in XYZ \u2014 and its flaw", "Pantone", "Eye, math, and ink"]
+HEADERS = ["LMS", "LMS at Work \u2014 Chromatic Adaptation", "CIE 1931 XYZ",
+           "Mixing in XYZ \u2014 and Its Flaw", "Pantone", "Eye, Math, and Ink"]
 HDR_DIR = os.path.join(HERE, "headers")
 os.makedirs(HDR_DIR, exist_ok=True)
 _FB = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"

@@ -18,10 +18,10 @@ os.makedirs(PANELS, exist_ok=True)
 W, H = 720, 1280
 
 TITLES = [
-    'A format built for HDR',
-    'How the block works',
-    'Where BC6H lives',
-    'Compression, or a trick',
+    'A Format Built for HDR',
+    'How the Block Works',
+    'Where BC6H Lives',
+    'Compression, or a Trick',
 ]
 NARR = [
     'When HDR data deserves better than a trick, it gets a format of its own. B C six H is block compression built for HDR, from the same B P T C family as B C seven. Like every block format, it does not store pixels one by one. It stores the texture in four-by-four blocks, and each block costs a hundred and twenty-eight bits — eight bits per pixel, exactly what an ordinary eight-bit texture costs. The difference is what those bits mean. B C six H stores linear values across the half-float range: real light, from zero up to the top of half float, no transfer curve, no encoding trick. It comes in two modes. Unsigned half, for light and colour, which never go below zero. And signed half, for data that can. Either way, what comes out of the sampler is light, ready for the pipeline.',

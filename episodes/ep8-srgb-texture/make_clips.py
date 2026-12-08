@@ -231,9 +231,9 @@ def _sph_layers():
 
 def _b1_pipe_frame(t, A):
     im = Image.new("RGBA", (W, H), BG + (255,))
-    boxes = [(60, "sRGB TEXTURE", "sample: decode to linear", CYAN),
-             (470, "LINEAR SPACE", "shading · lighting · blending", GOLD),
-             (880, "sRGB FRAMEBUFFER", "write: encode back to sRGB", CYAN)]
+    boxes = [(60, "sRGB TEXTURE", "Sample: decode to linear", CYAN),
+             (470, "LINEAR SPACE", "Shading · lighting · blending", GOLD),
+             (880, "sRGB FRAMEBUFFER", "Write: encode back to sRGB", CYAN)]
     cues = [A["pipe"], A["pipe"] + 2.0, A["pipe"] + 1.0]
     alphas = []
     for i, (x0, title, sub, oc) in enumerate(boxes):
@@ -255,7 +255,7 @@ def _b1_pipe_frame(t, A):
                alpha=max(alphas[i], alphas[i + 1]))
     la = ease((t - A["light"]) / 0.8)
     if la > 0:
-        txt = "light does not add up in encoded values"
+        txt = "Light does not add up in encoded values"
         tw = _scratch.textlength(txt, font=F(FR, 22))
         text_a(im, ((W - tw) / 2, 520), txt, F(FR, 22), MUT, alpha=la)
     return im
@@ -286,18 +286,18 @@ def _b1_sphere_frame(t, A):
         text_a(im, (tx, 354), tag, tf, FG, alpha=ca)
     ra = ease((t - A["cont"] - 0.3) / 0.8)
     if ra > 0:
-        txt = "halfway point · 0.50 linear → 188"
+        txt = "Halfway point · 0.50 linear → 188"
         tw = _scratch.textlength(txt, font=F(FR, 21))
         text_a(im, (320 - tw / 2, 622), txt, F(FR, 21), FG, alpha=ra)
     ga = ease((t - A["gam"]) / 0.8)
     if ga > 0:
-        txt = "same point · 0.21 linear → 128"
+        txt = "Same point · 0.21 linear → 128"
         tw = _scratch.textlength(txt, font=F(FR, 21))
         text_a(im, (960 - tw / 2, 622), txt, F(FR, 21), FG, alpha=ga)
     ha = ease((t - A["gam"] - 1.2) / 0.9)
     if ha > 0:
         paste_alpha(im, S["band188"], 960 - 230, 140, ha)
-        txt = "half (188) lands here instead"
+        txt = "Half (188) lands here instead"
         tw = _scratch.textlength(txt, font=F(FR, 21))
         text_a(im, (960 - tw / 2, 656), txt, F(FR, 21), FG, alpha=ha)
     return im
@@ -371,9 +371,9 @@ def _b1_static():
     # other): checker patch left, averaged swatch right, values below
     for (py0, title, lab) in (
             (222, "Filtered in linear — correct",
-             "black 0 · white 1 → 0.5 linear → ≈ 188"),
+             "Black 0 · white 1 → 0.5 linear → ≈ 188"),
             (380, "Filtered in gamma space — too dark",
-             "codes averaged → 128 · only ≈ 0.21 linear")):
+             "Codes averaged → 128 · only ≈ 0.21 linear")):
         dr.rectangle([660, py0, 1190, py0 + 108], outline=(108, 108, 116), width=2)
         text_a(im, (660, py0 - 28), title, F(FB, 22), FG)
         text_a(im, (862, py0 + 28), "→", F(FB, 30), MUT)
@@ -381,11 +381,11 @@ def _b1_static():
     # rule panels (two sub-lines each, sized to fit the panel)
     for (rx0, title, s1, s2) in (
             (90, "COLOR textures → sRGB view",
-             "albedo · diffuse · photos",
-             "authored in sRGB, decoded once, on sampling"),
+             "Albedo · diffuse · photos",
+             "Authored in sRGB, decoded once, on sampling"),
             (660, "DATA textures → plain view",
-             "normal · roughness · metalness · masks",
-             "an sRGB view would corrupt the data")):
+             "Normal · roughness · metalness · masks",
+             "An sRGB view would corrupt the data")):
         dr.rounded_rectangle([rx0, 540, rx0 + 530, 652], 14,
                              fill=(22, 22, 28), outline=(108, 108, 116), width=2)
         text_a(im, (rx0 + 22, 554), title, F(FB, 24), FG)
@@ -475,7 +475,7 @@ def _b1_api_layers():
         bd = ImageDraw.Draw(bar)
         bd.rounded_rectangle([1, 1, 1058, 66], 14, fill=(22, 22, 28, 255),
                              outline=GOLD + (255,), width=3)
-        txt = "fixed-function hardware — the exact conversion, for free"
+        txt = "Fixed-function hardware — the exact conversion, for free"
         fnt = F(FB, 26)
         tw = _scratch.textlength(txt, font=fnt)
         bd.text(((1060 - tw) / 2, 20), txt, font=fnt, fill=FG + (255,))
@@ -576,7 +576,7 @@ def _b1_mip_layers():
                               (26, 26, 34), CYAN, FG),
             "gen": chip_layer("2 · generate mipmaps", F(FB, 21),
                               (26, 26, 34), GOLD, FG),
-            "nod": chip_layer("no decode — average the codes", F(FB, 21),
+            "nod": chip_layer("No decode — average the codes", F(FB, 21),
                               (26, 26, 34), RED, FG),
         }
     return _B1_MIP
@@ -633,10 +633,10 @@ def _b1_mip_scene(s):
     im.alpha_composite(L["l0d"] if s >= 1.6 else L["l0"], (70, 150))
     cb = clamp((s - 1.45) / 0.3)
     if cb < 1:
-        text_a(im, (70, 312), "level 0 · codes 0 / 255", F(FR, 19), MUT,
+        text_a(im, (70, 312), "Level 0 · codes 0 / 255", F(FR, 19), MUT,
                alpha=1 - cb)
     if cb > 0:
-        text_a(im, (70, 312), "level 0 · linear 0 / 1", F(FR, 19), FG,
+        text_a(im, (70, 312), "Level 0 · linear 0 / 1", F(FR, 19), FG,
                alpha=cb)
     chain(150, [L["l1c"], L["l2c"], L["l3c"]],
           ["level 1 · 0.5", "level 2 · 0.5", "level 3 · 0.5"],
@@ -647,12 +647,12 @@ def _b1_mip_scene(s):
     if na > 0:
         paste_alpha(im, L["nod"], 70, 436, na)
     im.alpha_composite(L["l0"], (70, 494))
-    text_a(im, (70, 656), "level 0 · codes 0 / 255", F(FR, 19), MUT)
+    text_a(im, (70, 656), "Level 0 · codes 0 / 255", F(FR, 19), MUT)
     chain(494, [L["l1w"], L["l2w"], L["l3w"]],
           ["level 1 · 128", "level 2 · 128", "level 3 · 128"],
           [(1.6, 2.8), (3.4, 4.4), (5.0, 5.8), (6.4, 7.6)],
           L["l1w"], "128", (245, 245, 245),
-          "only ≈ 0.21 linear — too dark", (6.4, 7.6))
+          "Only ≈ 0.21 linear — too dark", (6.4, 7.6))
     return im
 
 
@@ -845,7 +845,7 @@ def b3(t):
         by += 80
     # ---- bottom panels ----
     for (rx0, title, l1, l2) in (
-            (90, "Swapchains & targets", "created plain in every API —",
+            (90, "Swapchains & targets", "Created plain in every API —",
              "rendered through an sRGB view"),
             (660, "MSAA resolve", "Averages in linear too, on an sRGB view —",
              "edges against bright backgrounds stay clean")):

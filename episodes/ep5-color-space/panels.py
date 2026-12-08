@@ -23,7 +23,7 @@ W,H=720,1280; BG=(16,16,20); FG=(240,240,235); MUT=(170,170,165); ACC=(255,128,0
 ACC_TXT = (255, 255, 255)  # in-episode text is white (owner, Nov 29, 2026: orange text removed); ACC stays for shapes only
 FD="/usr/share/fonts/truetype/dejavu"; FB=f"{FD}/DejaVuSans-Bold.ttf"; FR=f"{FD}/DejaVuSans.ttf"
 def F(p,s): return ImageFont.truetype(p,s)
-TITLES=["Model vs space","Color Gamut","The chromaticity diagram","Primary Colors","Remapping is geometry","White points: white is a definition","Transfer function"]
+TITLES=["Model vs Space","Color Gamut","The Chromaticity Diagram","Primary Colors","Remapping Is Geometry","White Points: White Is a Definition","Transfer Function"]
 NARR=[
 "A color model is just an idea: a way to write a color as a tuple of numbers. Three numbers for R G B. But numbers alone do not tell a screen what to show. A color space pins that model down. It defines the exact primaries, and the exact white, so the same numbers mean the same color on a real device, every time. Some spaces are even physical: a book of printed swatches, each with a name and a number, that you match by eye.",
 "Once a space is defined, it can only reach some colors, not all of them. That reachable set is its gamut. For a three primary system, we draw the gamut as a triangle. Every point inside the triangle is a color the space can reproduce, by mixing its three primaries in different amounts. Every point outside is out of reach. Two coordinates are enough to locate any color the triangle contains: its x and y on the diagram.",
@@ -212,9 +212,9 @@ def p3(im,dr):
     # locus (owner correction).
     dr=chroma(im,dr)
     dr.text((48,596),"Curved edge:",font=F(FR,20),fill=MUT)
-    dr.text((48,622),"spectral locus",font=F(FB,21),fill=FG)
+    dr.text((48,622),"Spectral locus",font=F(FB,21),fill=FG)
     dr.text((48,672),"Straight edge:",font=F(FR,20),fill=MUT)
-    dr.text((48,698),"line of purples",font=F(FB,21),fill=(200,120,255))
+    dr.text((48,698),"Line of purples",font=F(FB,21),fill=(200,120,255))
     dr.text((48,FOOT1),"Plotted from matching experiments in 1931",font=F(FR,24),fill=FG)
     dr.text((48,FOOT2),"All visible colors \u2014 no triangle fills it",font=F(FR,24),fill=ACC_TXT)
 def p4(im,dr):
@@ -250,7 +250,7 @@ def p6(im,dr):
     # (accompaniment rework): the OETF note now names the process
     # the card's new sensor sequence shows — light into charge
     # (electrons in the wells), charge out as byte values.
-    panels6=[("OETF",0.45,("Camera:","light \u2192 charge \u2192 bytes")),("EOTF",2.2,("Display:","signal \u2192 light")),("OOTF",1.15,("Scene light \u2192","displayed light"))]
+    panels6=[("OETF",0.45,("Camera:","Light \u2192 charge \u2192 bytes")),("EOTF",2.2,("Display:","Signal \u2192 light")),("OOTF",1.15,("Scene light \u2192","displayed light"))]
     for k,(lab,g,note) in enumerate(panels6):
         x0=24+k*232; y0=600; cw,ch=208,158
         dr.text((x0,y0-34),lab,font=F(FB,30),fill=ACC_TXT)

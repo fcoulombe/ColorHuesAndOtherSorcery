@@ -53,20 +53,20 @@ HEADER_DUR = 3.6
 CHIP_DUR = 5.8
 
 EP_LABEL = "EPISODE 1"
-EP_TITLE = "Colors are complicated"
+EP_TITLE = "Colors Are Complicated"
 UNIT = ""  # was "BEAT" — planning language must never render on screen (owner, Nov 26, 2026)
 # Beat -> header. Manuscript sub-section names (Intro tab, per
 # series-episode-map.md) are used verbatim where the beat starts that
 # sub-section; other beats carry a plain content title (see docstring).
 HEADERS = [
-    "It started with a question about sRGB",  # opening anecdote — no sub-section
+    "It Started With a Question About sRGB",  # opening anecdote — no sub-section
     "Color",  # manuscript sub-section
     None,  # was "Real World Application" (manuscript sub-section) — removed by
            # owner ruling Nov 27, 2026: meaningless to a viewer; beat opens bare
-    "Everyone thinks they understand color",  # continues Real World Application
-    "Everything reads color differently",  # continues Real World Application
+    "Everyone Thinks They Understand Color",  # continues Real World Application
+    "Everything Reads Color Differently",  # continues Real World Application
     "The Dress: Perception",  # manuscript sub-section
-    "How color actually works",  # closing — no sub-section
+    "How Color Actually Works",  # closing — no sub-section
 ]
 # Narration (display spelling) — only used to time support chips by word share.
 NARRATION = [

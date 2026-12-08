@@ -18,10 +18,10 @@ os.makedirs(PANELS, exist_ok=True)
 W, H = 720, 1280
 
 TITLES = [
-    "HDR in an eight-bit texture",
-    "The shared multiplier",
-    "Filtering the wrong numbers",
-    "Where it earns its keep",
+    "HDR in an Eight-Bit Texture",
+    "The Shared Multiplier",
+    "Filtering the Wrong Numbers",
+    "Where It Earns Its Keep",
 ]
 NARR = [
     'Here is a familiar problem. You have HDR data — a lightmap, a reflection probe, something with real brightness in it, values well past one. And the hardware in front of you offers you an ordinary eight-bit texture and nothing else: no half floats, no HDR block compression. Eight bits per channel stops at one. Everything brighter clips. The trick this episode is named after is a way of smuggling that brightness through anyway. You divide the colour by a single multiplier before you store it, which pulls the values down into the range an eight-bit texture can hold. And the multiplier itself goes into the one channel you were not using: alpha. At sampling, the shader reads the multiplier back out of alpha and multiplies once, and the original brightness is restored. Four eight-bit channels, carrying light far beyond one.',

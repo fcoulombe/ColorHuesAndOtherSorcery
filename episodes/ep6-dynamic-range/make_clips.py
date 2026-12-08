@@ -315,7 +315,7 @@ def frame2(t):
     bx = lambda sv: x0 + w * sv / 14.0
     dr.line([bx(0), 616, bx(2.5), 616], fill=RED, width=5)
     dr.text((x0, 628), "SHADOWS CRUSHED", font=F(FB, 23), fill=RED)
-    dr.text((x0, 656), "→ flat black", font=F(FR, 23), fill=RED)
+    dr.text((x0, 656), "→ Flat black", font=F(FR, 23), fill=RED)
     ct = "MID-TONES COMPRESSED"
     tw = dr.textlength(ct, font=F(FB, 23))
     dr.line([bx(2.5), 616, bx(11.5), 616], fill=ACC, width=5)
@@ -324,7 +324,7 @@ def frame2(t):
     ht = "HIGHLIGHTS CLIPPED"
     tw = dr.textlength(ht, font=F(FB, 23))
     dr.text((x1 - tw, 628), ht, font=F(FB, 23), fill=RED)
-    ht2 = "→ flat white"
+    ht2 = "→ Flat white"
     tw = dr.textlength(ht2, font=F(FR, 23))
     dr.text((x1 - tw, 656), ht2, font=F(FR, 23), fill=RED)
     return im

@@ -155,3 +155,8 @@ tab itself.
   Y′CbCr matrix?", hue 72.6°; settled card frame-checked in the final.
 - The Mac deliverable is the owner's rebuild from the synced inputs
   (build_all.py ep12-ycbcr-matrix).
+
+
+## Capitalization pass — Dec 7, 2026
+
+Series-wide on-screen-text capitalization audit (files/doc-review/capitalization-audit-series-2026-12-07.md): 22 defective strings corrected in this episode's sources (Title Case for titles/headers/diagram titles, sentence case for sentence-style labels, canonical forms). Text-only change — no layout, timing, narration or audio changes. Count includes the portrait split-label completion “left edge,” → “Left edge,” (the landscape form was on the audit list). Rebuild pending; re-upload of the published episode is HELD (owner decision Dec 7, 2026 — fix everything, do not re-upload yet).

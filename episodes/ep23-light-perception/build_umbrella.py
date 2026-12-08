@@ -118,7 +118,7 @@ def loop_fc(clip, target, slowed=1.0, out="v"):
     parts.append(f"{cur}setpts=PTS-STARTPTS[{out}]")
     return ";".join(parts)
 from PIL import Image as _I, ImageDraw as _D, ImageFont as _F
-HEADERS=["The Human Visual System","Rods \u2014 night vision","Cones \u2014 daylight detail","LMS \u2014 your input color space","Light","Color Temperature","Contrast"]
+HEADERS=["The Human Visual System","Rods \u2014 Night Vision","Cones \u2014 Daylight Detail","LMS \u2014 Your Input Color Space","Light","Color Temperature","Contrast"]
 HDR_DIR=os.path.join(HERE,"headers"); os.makedirs(HDR_DIR,exist_ok=True)
 _FB="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 def make_header(W,H,text,out):

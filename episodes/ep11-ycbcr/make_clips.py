@@ -510,7 +510,7 @@ def _save_p1(dr, im, t, W, H):
                 fill=_mix(BG, MUT, a))
     a = _hl(t, S["s3"], fade=0.6)
     if a > 0:
-        txt = "the same brightness, stored three times — the redundancy"
+        txt = "The same brightness, stored three times — the redundancy"
         fnt = F(FB, W * (0.020 if port else 0.023))
         twd = dr.textlength(txt, font=fnt)
         dr.text(((W - twd) / 2, line_y), txt, font=fnt,
@@ -545,14 +545,14 @@ def _save_p2(dr, im, t, W, H):
                 font=F(FB, W * 0.019), fill=_mix(BG, FG, a))
     a1 = _hl(t, S["s6"], fade=0.6)
     if a1 > 0:
-        txt = "brightness once — the colour channels carry only differences"
+        txt = "Brightness once — the colour channels carry only differences"
         fnt = F(FR, W * (0.019 if port else 0.021))
         twd = dr.textlength(txt, font=fnt)
         dr.text(((W - twd) / 2, line1_y), txt, font=fnt,
                 fill=_mix(BG, MUT, a1))
     a2 = _hl(t, S["s7"], fade=0.6)
     if a2 > 0:
-        txt = "the losses hide in fine colour detail — and the saturated corners"
+        txt = "The losses hide in fine colour detail — and the saturated corners"
         fnt = F(FB, W * (0.019 if port else 0.021))
         twd = dr.textlength(txt, font=fnt)
         dr.text(((W - twd) / 2, line2_y), txt, font=fnt,
@@ -571,11 +571,11 @@ def _save_p3(dr, im, t, W, H):
         pos = [(64, 200), (464, 200), (864, 200)]
         line_y = 545
     for (tile, lab), (x, y) in zip(
-            [(PHOTO, "the photo"), (RT_IMG, "back to RGB"),
-             (DIFF_IMG, "the difference ×4")], pos):
+            [(PHOTO, "The photo"), (RT_IMG, "Back to RGB"),
+             (DIFF_IMG, "The difference ×4")], pos):
         im.paste(tile.resize((tw, th)), (x, y))
         dr.text((x + 4, y - 38), lab, font=F(FB, W * 0.021), fill=FG)
-    txt = "the difference lives only on the colour edges"
+    txt = "The difference lives only on the colour edges"
     fnt = F(FB, W * (0.020 if port else 0.023))
     twd = dr.textlength(txt, font=fnt)
     dr.text(((W - twd) / 2, line_y), txt, font=fnt, fill=FG)
@@ -930,8 +930,8 @@ def _b3_deriv(dr, im, t, W, H):
     a_cap = _hl(t, 36.55, fade=0.4)
     if a_cap > 0:
         cc = _mix(MUT, BG, 1 - a_cap)
-        s = ("the shares of luminance — primaries + D65"
-             if port else "each primary's share of luminance")
+        s = ("The shares of luminance — primaries + D65"
+             if port else "Each primary's share of luminance")
         dr.text(cap_xy, s, font=F(FR, int(W * (0.020 if port
                                                else 0.0145))),
                 fill=cc, anchor="la")
@@ -1005,7 +1005,7 @@ def _b3_deriv(dr, im, t, W, H):
         u = ease((t - 39.0) / 0.5)
         col = tuple(int(round(ok_c[i] + (bad_c[i] - ok_c[i]) * u))
                     for i in range(3))
-        lab = "decoded with 601" if u >= 0.5 else "decoded with 709"
+        lab = "Decoded with 601" if u >= 0.5 else "Decoded with 709"
         val = fmt(DEMO_BAD if u >= 0.5 else DEMO_OK)
         dr.text(demo_lab_xy, lab, font=fs_dl,
                 fill=_mix(FG, BG, 1 - a), anchor="la")
@@ -1015,8 +1015,8 @@ def _b3_deriv(dr, im, t, W, H):
                 fill=_mix(MUT, BG, 1 - a), anchor="la")
     else:
         for (pxx, lab, col, val) in (
-                (demo_xy[0], "decoded with 709", ok_c, fmt(DEMO_OK)),
-                (demo_xy[0] + 350, "decoded with 601", bad_c,
+                (demo_xy[0], "Decoded with 709", ok_c, fmt(DEMO_OK)),
+                (demo_xy[0] + 350, "Decoded with 601", bad_c,
                  fmt(DEMO_BAD))):
             dr.text((pxx, demo_xy[1] - 28), lab, font=fs_dl,
                     fill=_mix(FG, BG, 1 - a), anchor="la")
@@ -1191,9 +1191,9 @@ _B5_CHR_IMG = {m: Image.fromarray(
 _B5_Y = _B5_ENC[:, :, 0]
 _B5_EDGE = (np.abs(np.diff(_B5_Y, axis=0, prepend=_B5_Y[:1])) > 0.22) | \
            (np.abs(np.diff(_B5_Y, axis=1, prepend=_B5_Y[:, :1])) > 0.22)
-_B5_MODES = {0: ("4:4:4", "full colour at every pixel", 32),
-             1: ("4:2:2", "half the horizontal colour resolution", 16),
-             2: ("4:2:0", "a quarter of the colour samples", 8)}
+_B5_MODES = {0: ("4:4:4", "Full colour at every pixel", 32),
+             1: ("4:2:2", "Half the horizontal colour resolution", 16),
+             2: ("4:2:0", "A quarter of the colour samples", 8)}
 
 
 def _b5_sampled(mode, r, c):
@@ -1292,15 +1292,15 @@ def _b5_siting(dr, t, xy, sz, W, port, a):
             dr.line([x0, ly, x0 + sgn * 6, ly - 3], fill=dc, width=2)
             dr.line([x0, ly, x0 + sgn * 6, ly + 3], fill=dc, width=2)
     if port:
-        rows = [(12, "video", fs_n, a_vid), (31, "left edge,", fs_d, a_vid),
+        rows = [(12, "video", fs_n, a_vid), (31, "Left edge,", fs_d, a_vid),
                 (48, "halfway down", fs_d, a_vid),
-                (72, "JPEG", fs_n, a_jpg), (91, "dead centre", fs_d, a_jpg),
+                (72, "JPEG", fs_n, a_jpg), (91, "Dead centre", fs_d, a_jpg),
                 (114, "½ sample apart", F(FB, 13), a_dim)]
     else:
         rows = [(34, "video", fs_n, a_vid),
-                (60, "left edge, halfway down", fs_d, a_vid),
+                (60, "Left edge, halfway down", fs_d, a_vid),
                 (98, "JPEG", fs_n, a_jpg),
-                (124, "dead centre", fs_d, a_jpg),
+                (124, "Dead centre", fs_d, a_jpg),
                 (156, "½ sample apart", F(FB, 16), a_dim)]
     for dy, txt, fnt, al in rows:
         if al > 0.01:
@@ -1437,16 +1437,16 @@ def b5(dr, im, t, W, H):
                     bc = _mix(ACC, BG, 1 - a_blk * pulse)
                     dr.rectangle([grd_xy[0], grd_xy[1], grd_xy[0] + 4 * cw_,
                                   grd_xy[1] + 2 * ch_], outline=bc, width=3)
-                    dr.text(block_cap_xy, "the 4 × 2 block the notation counts",
+                    dr.text(block_cap_xy, "The 4 × 2 block the notation counts",
                             font=F(FR, W * (0.018 if port else 0.012)),
                             fill=_mix(MUT, BG, 1 - a_blk))
     # ---- the mode line: J:a:b + what it means + the sample count
     lab, desc, cnt = _B5_MODES[cur]
     if t >= T["close"]:
-        dtxt = "the edges stay sharp — they live in the luma"
+        dtxt = "The edges stay sharp — they live in the luma"
         dcol = MUT
     elif t >= T["name"]:
-        dtxt = "colour fringing — colour off the edges it belongs to"
+        dtxt = "Colour fringing — colour off the edges it belongs to"
         dcol = FG
     else:
         dtxt = "%s · %d chroma samples per 32 pixels" % (desc, cnt)
@@ -1622,7 +1622,7 @@ def b_orig(dr, im, t, W, H):
              (sx, sy))
     dr.rectangle([sx, sy, sx + sw, sy + sh], outline=(200, 200, 205),
                  width=3)
-    lab = "the broadcast picture"
+    lab = "The broadcast picture"
     tw_ = dr.textlength(lab, font=fnt)
     dr.rectangle([sx + 6, sy + sh - fnt.size - 16, sx + tw_ + 16,
                   sy + sh - 6], fill=(8, 8, 10))
@@ -1640,13 +1640,13 @@ def b_orig(dr, im, t, W, H):
 
     bw_screen = YIMG if split > 0.55 else NOISE_IMG
     bw_sub = None if port else (
-        "already in millions of homes" if t > 8.52 else "")
+        "Already in millions of homes" if t > 8.52 else "")
     if port:
-        tv(tx, ty1, SCENE, "colour set", None)
-        tv(370, ty2, bw_screen, "black-and-white set", None)
+        tv(tx, ty1, SCENE, "Colour set", None)
+        tv(370, ty2, bw_screen, "Black-and-white set", None)
     else:
-        tv(tx, ty1, SCENE, "colour set", "new — few homes")
-        tv(tx, ty2, bw_screen, "black-and-white set", bw_sub)
+        tv(tx, ty1, SCENE, "Colour set", "New — few homes")
+        tv(tx, ty2, bw_screen, "Black-and-white set", bw_sub)
 
     # ---- before the split: direct broadcast links
     if split < 0.95:
@@ -1674,7 +1674,7 @@ def b_orig(dr, im, t, W, H):
         dr.rectangle([lx0, by, grow, by + bh], outline=(200, 200, 205),
                      width=2)
         blab = ("Y′ — brightness alone" if digi > 0.5
-                else "brightness — one signal")
+                else "Brightness — one signal")
         dr.text((lx0, by - fnt.size - 12), blab, font=fnt, fill=FG)
         cstrip = (_pix(COLOUR_STRIP, t, 45.18, 48.5) if digi > 0
                   else COLOUR_STRIP)
@@ -1682,7 +1682,7 @@ def b_orig(dr, im, t, W, H):
         dr.rectangle([lx0, cy, grow, cy + ch], outline=(200, 200, 205),
                      width=2)
         clab = ("Cb · Cr — colour" if digi > 0.5
-                else "colour — a narrower signal")
+                else "Colour — a narrower signal")
         dr.text((lx0, cy + ch + 8), clab, font=fnt, fill=FG)
         for yy in (by + bh // 2, cy + ch // 2):       # flowing dashes
             off = int(t * 110) % 52
@@ -1712,8 +1712,8 @@ def b_orig(dr, im, t, W, H):
         u = ease((t - 28.55) / 1.6) * (1.0 - ease((t - 37.51) / 0.8))
         if u > 0.02:
             dr.text((zx0, zy - fnt.size - 12),
-                    "one television channel" if port else
-                    "one television channel — colour gets the scraps",
+                    "One television channel" if port else
+                    "One television channel — colour gets the scraps",
                     font=fnt, fill=_mix(BG, FG, u))
             bw_ = int((zx1 - zx0) * 0.78)
             dr.rectangle([zx0, zy, zx0 + bw_, zb],
@@ -1744,7 +1744,7 @@ def b_orig(dr, im, t, W, H):
                 cx_ += cw_ + 22
     if t > 49.02:
         u = ease((t - 49.02) / 0.8)
-        txt = "the same split, digitised — that is Y′CbCr"
+        txt = "The same split, digitised — that is Y′CbCr"
         tw2 = dr.textlength(txt, font=F(FB, lab_s * 1.1))
         dr.text(((W - tw2) / 2, zc + 4), txt, font=F(FB, lab_s * 1.1),
                 fill=_mix(BG, FG, u))

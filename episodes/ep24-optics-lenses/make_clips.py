@@ -124,7 +124,7 @@ def base2():
         dr.line([250, y0, ex, ey + dy * 0.45], fill=GOLD, width=4)
     dr.ellipse([ex - 55, ey - 38, ex + 55, ey + 38], outline=FG, width=4)
     dr.ellipse([ex - 16, ey - 16, ex + 16, ey + 16], fill=CYAN)
-    dr.text((990, 430), "your eye", font=F(FR, 26), fill=MUT)
+    dr.text((990, 430), "Your eye", font=F(FR, 26), fill=MUT)
     dr.text((90, 120), "LUMINANCE  =  luminous intensity  /  unit area", font=F(FB, 36), fill=ACC_TXT)
     dr.text((90, 175), "Light in a given direction  ·  per solid angle", font=F(FR, 28), fill=FG)
     dr.text((90, 580), "Passes through · emitted · reflected", font=F(FR, 28), fill=MUT)

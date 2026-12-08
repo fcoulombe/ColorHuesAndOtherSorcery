@@ -312,7 +312,7 @@ def b1(dr, t, T):
 def b2(dr, t, T):
     w = WIN[2]
     # all text present from frame 1
-    dr.text((770, 150), "Pointer's gamut", font=F(FB, 46), fill=FG)
+    dr.text((770, 150), "Pointer's Gamut", font=F(FB, 46), fill=FG)
     dr.text((770, 215), "Measured surface colors · 1980", font=F(FR, 27), fill=MUT)
     dr.text((770, 255), "47.9% of the CIE 1931 xy diagram", font=F(FR, 27), fill=MUT)
     dr.text((770, 345), "sRGB", font=F(FB, 32), fill=(255, 210, 60))
@@ -327,9 +327,9 @@ def b2(dr, t, T):
         draw_poly(dr, PTR, P, (245, 245, 250), 4, frac=f_reg)
     if f_reg >= 1.0:
         lx, ly = P(0.30, 0.30)
-        dr.text((lx + 2, ly + 2), "Pointer's gamut", font=F(FB, 22),
+        dr.text((lx + 2, ly + 2), "Pointer's Gamut", font=F(FB, 22),
                 fill=(24, 24, 30))
-        dr.text((lx, ly), "Pointer's gamut", font=F(FB, 22), fill=FG)
+        dr.text((lx, ly), "Pointer's Gamut", font=F(FB, 22), fill=FG)
     # demonstration 2: the grades — one triangle per grade sentence
     grades = [(SRGB, (255, 210, 60), "69.4%", 345, w[5]),
               (P3, (255, 255, 255), "86.9%", 397, w[6]),
@@ -375,7 +375,7 @@ def b3(dr, t, T):
     # cinema screen (left) — present from frame 1
     dr.rounded_rectangle([70, 170, 520, 470], 10, outline=FG, width=4)
     dr.rectangle([70, 470, 520, 486], fill=(90, 90, 96))
-    dr.text((150, 505), "Cinema screen", font=F(FB, 28), fill=FG)
+    dr.text((150, 505), "Cinema Screen", font=F(FB, 28), fill=FG)
     dr.text((150, 545), "DCI-P3 · dark theater", font=F(FR, 24), fill=MUT)
     # demonstration: the cinema triangle draws on, then travels across
     mini_tri(dr, 295, 320, 105, (255, 255, 255), frac=min(1, t / 2.5))

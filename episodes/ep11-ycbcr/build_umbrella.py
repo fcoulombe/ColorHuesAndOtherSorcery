@@ -273,7 +273,7 @@ def loop_fc(clip, target, slowed=1.0, out="v"):
 # Rendered programmatically here, so headers re-render per language.
 from PIL import Image as _Image, ImageDraw as _ImageDraw, ImageFont as _ImageFont  # noqa: E402
 
-HEADERS = ["Y'CbCr family", "Television roots", "The remap is the saving"]
+HEADERS = ["Y′CbCr Family", "Television Roots", "The Remap Is the Saving"]
 HDR_DIR = os.path.join(HERE, "headers")
 os.makedirs(HDR_DIR, exist_ok=True)
 _FB = ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if os.path.exists("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf") else os.path.expanduser("~/Library/Fonts/DejaVuSans-Bold.ttf"))

@@ -295,7 +295,7 @@ def b2(dr, t, T):
     w = WIN[2]
     dr.text((36, 160), "CIE 1931 chromaticity — x →, y ↑", font=F(FR, 20), fill=MUT)
     # all text present from frame 1
-    dr.text((36, 990), "Pointer's gamut", font=F(FB, 34), fill=FG)
+    dr.text((36, 990), "Pointer's Gamut", font=F(FB, 34), fill=FG)
     dr.text((36, 1042), "Measured surface colors · 1980", font=F(FR, 23), fill=MUT)
     dr.text((36, 1078), "47.9% of the CIE 1931 xy diagram", font=F(FR, 23), fill=MUT)
     # the measured region draws on across windows 3–4
@@ -318,9 +318,9 @@ def b2(dr, t, T):
             dr.text((nx, gy + 2), fig, font=F(FR, 23), fill=fc)
     if f_reg >= 1.0:
         lx, ly = P(0.30, 0.30)
-        dr.text((lx + 2, ly + 2), "Pointer's gamut", font=F(FB, 20),
+        dr.text((lx + 2, ly + 2), "Pointer's Gamut", font=F(FB, 20),
                 fill=(24, 24, 30))
-        dr.text((lx, ly), "Pointer's gamut", font=F(FB, 20), fill=FG)
+        dr.text((lx, ly), "Pointer's Gamut", font=F(FB, 20), fill=FG)
 
 
 def mini_tri(dr, cx, cy, s, col, frac=1.0):
@@ -350,7 +350,7 @@ def b3(dr, t, T):
     # cinema screen (top) — present from frame 1
     dr.rounded_rectangle([110, 200, 610, 500], 10, outline=FG, width=4)
     dr.rectangle([110, 500, 610, 516], fill=(90, 90, 96))
-    dr.text((180, 535), "Cinema screen", font=F(FB, 28), fill=FG)
+    dr.text((180, 535), "Cinema Screen", font=F(FB, 28), fill=FG)
     dr.text((180, 575), "DCI-P3 · dark theater", font=F(FR, 24), fill=MUT)
     # demonstration: the cinema triangle draws on, then travels down
     mini_tri(dr, 360, 350, 105, (255, 255, 255), frac=min(1, t / 2.5))

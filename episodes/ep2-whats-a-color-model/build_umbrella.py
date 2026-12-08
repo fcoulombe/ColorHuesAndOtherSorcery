@@ -281,7 +281,7 @@ print("portrait done", dur(port))
 # ---------- episode title card (2.5s, silent, stereo 48k) ----------
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 EP_LABEL = ""  # no episode numbering in the episode itself (owner, Nov 26, 2026)
-EP_TITLE = "What is a Color Model?"
+EP_TITLE = "What Is a Color Model?"
 COVER = os.path.join(HERE, "..", "..", "cover-page-image.png")
 FB_T = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 FR_T = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"

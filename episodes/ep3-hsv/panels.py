@@ -39,11 +39,11 @@ def F(p, s):
 # beat; its timed title lives in make_clips.py's b4, not here.)
 TITLES = [
     "HSV / HSL",
-    "What is a Hue?",
-    "What is Saturation?",
+    "What Is a Hue?",
+    "What Is Saturation?",
     "Value vs Lightness",
     "HSV / HSL Geometries",
-    "HSV \u2014 the same colors, human coordinates",
+    "HSV \u2014 The Same Colors, Human Coordinates",
 ]
 NARR = [
     "Last time, R G B wrote every color as three numbers: how much red, green, and blue. That cube is perfect for machines. But it is not how people talk. Nobody describes a paint as sixty percent red and twenty percent green. We say: it is a deep orange, quite vivid, fairly dark. H S V and H S L are two models that rearrange the exact same colors, in words closer to how we see them.",

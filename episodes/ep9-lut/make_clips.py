@@ -7,7 +7,7 @@ from the ASR sentence anchors in timings.json:
 
   Beat 1 — a pixel stream enters a MATH block (matrix + curve visibly
   working per pixel, cost counter climbing), then a TABLE block whose
-  grid is filled ahead of time ("computed once") and afterwards costs
+  grid is filled ahead of time ("Computed once") and afterwards costs
   one read per pixel; the scene widens into the film DI chain (film
   strip -> scanner -> grading screen -> printer) with one .cube file
   travelling it, every machine's picture taking the same graded look
@@ -19,12 +19,12 @@ from the ASR sentence anchors in timings.json:
   input colour glowing inside one cell; a magnified cell shows the
   TRILINEAR blend of its 8 corners happening, then the TETRAHEDRAL
   blend of 4; a flat log frame enters the cube and a graded frame
-  exits into a display outline ("input: 10-bit log").
+  exits into a display outline ("Input: 10-bit log").
   Beat 3 — a two-column ledger, MATH vs TABLE, building in sync with
   the narration: exact smooth curve, a live gamma slider, a zero
   memory gauge | a transform chain collapsing into one cube and one
   read, a GPU sampling the cube as a 3D texture past 60 fps, a
-  monitor's own controller cube, and three "no formula" feeders
+  monitor's own controller cube, and three "No formula" feeders
   (measured data, film stock, a colourist's grade).
   Beat 4 — one .cube file travels: colourist panel -> film set
   (recorded feed stays log-flat, the monitor blooms into the show
@@ -275,7 +275,7 @@ def beat1(t):
         mb = (math_x, 210, math_x + 430, 500)
         panel_box(dr, mb)
         text_a(im, (mb[0] + 24, mb[1] + 18), "MATH", f_lab, FG, main_a)
-        text_a(im, (mb[0] + 24, mb[1] + 54), "per pixel, every frame", f_sm, MUT, main_a)
+        text_a(im, (mb[0] + 24, mb[1] + 54), "Per pixel, every frame", f_sm, MUT, main_a)
         # matrix grid inside
         gx, gy = mb[0] + 36, mb[1] + 108
         for r in range(3):
@@ -310,7 +310,7 @@ def beat1(t):
             tb = (tx, 210, tx + 460, 500)
             panel_box(dr, tb)
             text_a(im, (tb[0] + 24, tb[1] + 18), "TABLE", f_lab, FG, tb_in * main_a)
-            text_a(im, (tb[0] + 24, tb[1] + 54), "answers written down", f_sm, MUT, tb_in * main_a)
+            text_a(im, (tb[0] + 24, tb[1] + 54), "Answers written down", f_sm, MUT, tb_in * main_a)
             # grid fills during sentence 4 ("compute the transform once")
             fill_u = clamp((t - A[3]) / max(0.1, (A[4] - A[3]) * 0.95)) if t >= A[3] else 0.0
             cols, rows = 10, 5
@@ -327,9 +327,9 @@ def beat1(t):
                 else:
                     dr.rounded_rectangle([x, y, x + cw2, y + ch2], 5, outline=EDGE)
             if t >= A[3]:
-                text_a(im, (tb[0] + 24, tb[3] + 16), "computed once", f_cnt, GREEN, main_a)
+                text_a(im, (tb[0] + 24, tb[3] + 16), "Computed once", f_cnt, GREEN, main_a)
             if t >= A[4]:
-                text_a(im, (tb[0] + 24, tb[3] + 58), "operations per pixel: 1 read", f_sm, GREEN, main_a)
+                text_a(im, (tb[0] + 24, tb[3] + 58), "Operations per pixel: 1 read", f_sm, GREEN, main_a)
             # pixel stream through TABLE (from sentence 5)
             if t >= A[4]:
                 for x, col, k in stream_pixels(t - A[4], tx - 60, 1210, 580, 430, t0=0.0):
@@ -345,8 +345,8 @@ def beat1(t):
         # headline text (sentence 3)
         if A[2] <= t < A[6]:
             a = ease((t - A[2]) / 0.8)
-            text_a(im, (W / 2, 96), "lookup table (LUT)", f_big, FG, a, anchor="mm")
-            text_a(im, (W / 2, 140), "compute once  →  read per pixel", f_lab, CYAN, a, anchor="mm")
+            text_a(im, (W / 2, 96), "Lookup table (LUT)", f_big, FG, a, anchor="mm")
+            text_a(im, (W / 2, 140), "Compute once  →  read per pixel", f_lab, CYAN, a, anchor="mm")
     # ---- Phase C: DI chain (sentences 7-9) ----
     if di > 0.01:
         stations = [("FILM", "flat"), ("SCANNER", "flat"), ("GRADING", "graded"),
@@ -371,11 +371,11 @@ def beat1(t):
         dr.rounded_rectangle([fx + 8, 168, fx + 92, 224], 8, fill=(30, 30, 40),
                              outline=GOLD, width=2)
         text_a(im, (fx + 50, 196), ".cube", F(FB, 22), GOLD, di, anchor="mm")
-        text_a(im, (W / 2, 96), "the digital intermediate chain", f_big, FG, di, anchor="mm")
+        text_a(im, (W / 2, 96), "The digital intermediate chain", f_big, FG, di, anchor="mm")
         if t >= A[8]:
             a = ease((t - A[8]) / 0.8)
-            text_a(im, (250, 540), "memory — spent once", f_lab, GREEN, a)
-            text_a(im, (700, 540), "arithmetic — spent on every pixel", f_lab, RED, a)
+            text_a(im, (250, 540), "Memory — spent once", f_lab, GREEN, a)
+            text_a(im, (700, 540), "Arithmetic — spent on every pixel", f_lab, RED, a)
     return im
 
 # ==================================================================
@@ -402,7 +402,7 @@ def beat2(t):
         n = max(2, int(49 * draw_u))
         pts = [(px + pw * (i / 48), py + ph - ph * srgb_curve(i / 48)) for i in range(n)]
         if len(pts) > 1: dr.line(pts, fill=GOLD, width=4)
-        text_a(im, (px, py - 44), "one channel's curve", f_lab, FG, a_out)
+        text_a(im, (px, py - 44), "One channel's curve", f_lab, FG, a_out)
         # samples freeze in (sentence 2)
         if t >= A[1]:
             fu = ease((t - A[1]) / 1.0)
@@ -423,7 +423,7 @@ def beat2(t):
                     aa = fu if ci / 16 <= draw_u + 0.001 else 0.25
                     dr.rounded_rectangle([x, y, x + 26, y + 44], 4,
                                          fill=mix(PANEL, cellc, fu))
-                text_a(im, (706, y + 52), "stored outputs", f_sm, MUT, fu) if ri == 0 else None
+                text_a(im, (706, y + 52), "Stored outputs", f_sm, MUT, fu) if ri == 0 else None
             # a channel value travels its row (sentence 3)
             if t >= A[2]:
                 u = 0.62
@@ -449,7 +449,7 @@ def beat2(t):
             xx = (706, 600)
             dr.line([xx[0] - 15, xx[1] - 15, xx[0] + 15, xx[1] + 15], fill=RED, width=6)
             dr.line([xx[0] - 15, xx[1] + 15, xx[0] + 15, xx[1] - 15], fill=RED, width=6)
-            text_a(im, (xx[0] + 28, xx[1] - 13), "one list per channel is not enough", f_sm, FG, fu)
+            text_a(im, (xx[0] + 28, xx[1] - 13), "One list per channel is not enough", f_sm, FG, fu)
         return im
 
     # ---------- 3D phase (sentences 5-9) ----------
@@ -489,7 +489,7 @@ def beat2(t):
         dr.ellipse([px_ - pulse - 4, py_ - pulse - 4, px_ + pulse + 4, py_ + pulse + 4],
                    outline=FG, width=3)
         dr.ellipse([px_ - 4, py_ - 4, px_ + 4, py_ + 4], fill=FG)
-        text_a(im, (px_ + 18, py_ - 34), "your colour", f_sm, FG)
+        text_a(im, (px_ + 18, py_ - 34), "Your colour", f_sm, FG)
     # ---------- magnified cell (sentence 8) ----------
     if A[7] <= t < A[8]:
         co = (880.0, 470.0)
@@ -520,7 +520,7 @@ def beat2(t):
             dr.ellipse([pxx - 7, pyy - 7, pxx + 7, pyy + 7], fill=FG)
             dr.rounded_rectangle([1030, 540, 1130, 592], 8, fill=tuple(int(v) for v in blend), outline=FG, width=2)
             text_a(im, (1080, 522), "output", f_sm, MUT, anchor="mm")
-            text_a(im, (880, 176), "the cell, magnified", f_lab, FG)
+            text_a(im, (880, 176), "The cell, magnified", f_lab, FG)
             text_a(im, (826, 628 - 40), "TRILINEAR — blend of the 8 corners", f_sm, GOLD, anchor="mm")
         else:
             # Kuhn tetrahedron for fr sorted descending: axes order x>=z>=y here
@@ -545,20 +545,20 @@ def beat2(t):
                               for i in range(4)) for ch in range(3))
             dr.rounded_rectangle([1030, 540, 1130, 592], 8, fill=tuple(int(v) for v in blend), outline=FG, width=2)
             text_a(im, (1080, 522), "output", f_sm, MUT, anchor="mm")
-            text_a(im, (880, 176), "the cell, magnified", f_lab, FG)
+            text_a(im, (880, 176), "The cell, magnified", f_lab, FG)
             text_a(im, (826, 628 - 40), "TETRAHEDRAL — blend of 4", f_sm, GOLD, anchor="mm")
         EX, EY, EZ = EXs, EYs, EZs
     # ---------- log in, display out (sentence 9) ----------
     if t >= A[8]:
         u = ease((t - A[8]) / 1.0)
         paste_alpha(im, pic_layer(200, 133, "flat"), 60, 250, u)
-        text_a(im, (60, 396), "log image in", f_sm, MUT, u)
+        text_a(im, (60, 396), "Log image in", f_sm, MUT, u)
         arrow(dr, (268, 316), (330, 316), MUT, 3)
         arrow(dr, (700, 316), (772, 316), MUT, 3)
         paste_alpha(im, pic_layer(200, 133, "graded"), 790, 250, u)
         dr.rounded_rectangle([782, 242, 1006, 398], 8, outline=FG, width=3)
-        text_a(im, (790, 396), "display buffer", f_sm, MUT, u)
-        text_a(im, (86, 596), "input: 10-bit log", f_lab, CYAN, u)
+        text_a(im, (790, 396), "Display buffer", f_sm, MUT, u)
+        text_a(im, (86, 596), "Input: 10-bit log", f_lab, CYAN, u)
     return im
 
 def mini_lattice(dr, o, n, s, dot=5, alpha=1.0, cell=None):
@@ -585,7 +585,7 @@ def beat3(t):
     text_a(im, (700, 148), "TABLE", f_big, GOLD, ha)
     dr.line([640, 150, 640, 692], fill=EDGE, width=2)
     if t < A[1]:
-        text_a(im, (W / 2, 668), "why not LUT everything — or nothing?", f_lab, FG,
+        text_a(im, (W / 2, 668), "Why not LUT everything — or nothing?", f_lab, FG,
                ease(t / 0.8), anchor="mm")
 
     # ---------- MATH column ----------
@@ -604,7 +604,7 @@ def beat3(t):
         if len(pts) > 1: dr.line(pts, fill=CYAN, width=4)
         dr.line([px, py + ph, px + pw, py + ph], fill=EDGE, width=2)
         dr.line([px, py + ph, px, py], fill=EDGE, width=2)
-        text_a(im, (70, 440), "exact — no interpolation, no banding", f_ent, FG,
+        text_a(im, (70, 440), "Exact — no interpolation, no banding", f_ent, FG,
                ease((t - A[1]) / 0.6))
         # slider (sentence 3)
         if t >= A[2]:
@@ -615,13 +615,13 @@ def beat3(t):
             kx = 100 + ku * 470
             dr.ellipse([kx - 13, sy - 13, kx + 13, sy + 13], fill=FG)
             text_a(im, (100, sy + 20), f"gamma γ = {gamma:.1f} — change one number", f_sm, MUT, sa)
-            text_a(im, (70, 538), "parametric — updates live", f_ent, FG, sa)
+            text_a(im, (70, 538), "Parametric — updates live", f_ent, FG, sa)
     # memory gauge (sentence 4)
     if t >= A[3]:
         ga = ease((t - A[3]) / 0.6)
         dr.rounded_rectangle([70, 588, 600, 620], 6, outline=EDGE, width=2)
         text_a(im, (88, 593), "memory: 0", f_sm, FG, ga)
-        text_a(im, (70, 632), "no memory", f_ent, FG, ga)
+        text_a(im, (70, 632), "No memory", f_ent, FG, ga)
 
     # ---------- TABLE column ----------
     # speed burst (sentence 5): pixels race through a small table grid
@@ -636,11 +636,11 @@ def beat3(t):
                                          4, fill=mix(PANEL, col, ga))
             for x, col, k in stream_pixels(t - A[4], 690, 1210, 348, 620, size=20, gap=56):
                 dr.rounded_rectangle([x - 10, 338, x + 10, 358], 4, fill=grade(col), outline=EDGE)
-            text_a(im, (700, 372), "one read", f_lab, GREEN, ga)
+            text_a(im, (700, 372), "One read", f_lab, GREEN, ga)
     # chain collapse (sentence 6)
     if t >= A[5]:
         cu = clamp((t - A[5]) / max(0.1, (A[6] - A[5]) * 0.8))
-        blocks = [("matrix", 706), ("curve", 852), ("tone map", 998)]
+        blocks = [("matrix", 706), ("curve", 852), ("Tone map", 998)]
         for name, bx in blocks:
             shrink = ease(cu)
             cx = bx + 60 + (950 - (bx + 60)) * shrink
@@ -657,11 +657,11 @@ def beat3(t):
             ca = ease((cu - 0.55) / 0.45)
             mini_lattice(dr, (905.0, 478.0), 4, 0.52, dot=5, alpha=ca)
             if t < A[6]:
-                text_a(im, (700, 372), "the whole chain — one read", f_lab, GREEN, ca)
+                text_a(im, (700, 372), "The whole chain — one read", f_lab, GREEN, ca)
     # GPU + display controller (sentence 7)
     if t >= A[6]:
         ga = ease((t - A[6]) / 0.6)
-        text_a(im, (700, 512 - 30), "interpolation free in hardware", f_ent, FG, ga)
+        text_a(im, (700, 512 - 30), "Interpolation free in hardware", f_ent, FG, ga)
         panel_box(dr, (700, 522, 1210, 600))
         dr.rounded_rectangle([724, 542, 844, 580], 6, fill=(36, 36, 46), outline=CYAN, width=2)
         text_a(im, (784, 561), "GPU", f_lab, FG, ga, anchor="mm")
@@ -671,7 +671,7 @@ def beat3(t):
         mx, my = 724, 622
         dr.rounded_rectangle([mx, my, mx + 108, my + 56], 5, outline=FG, width=2)
         mini_lattice(dr, (mx + 62.0, my + 44.0), 3, 0.13, dot=2, alpha=ga)
-        text_a(im, (mx + 124, my + 14), "display controller — its own LUT", f_sm, MUT, ga)
+        text_a(im, (mx + 124, my + 14), "Display controller — its own LUT", f_sm, MUT, ga)
     # no-formula feeders (sentence 8)
     if t >= A[7]:
         fa = ease((t - A[7]) / 0.7)
@@ -682,7 +682,7 @@ def beat3(t):
                 col = STREAM_COLS[(r * 4 + c) % len(STREAM_COLS)]
                 dr.rectangle([706 + c * 26, 216 + r * 26, 706 + c * 26 + 22, 216 + r * 26 + 22],
                              fill=mix(BG, col, fa))
-        text_a(im, (706, 300), "measured data", f_sm, FG, fa)
+        text_a(im, (706, 300), "Measured data", f_sm, FG, fa)
         # film strip
         fx = 880
         dr.rectangle([fx, 216, fx + 92, 292], fill=mix(BG, (70, 60, 50), fa), outline=EDGE)
@@ -690,16 +690,16 @@ def beat3(t):
             dr.rectangle([fx + 8, 224 + i * 17, fx + 20, 224 + i * 17 + 10], fill=mix(BG, FG, fa))
             dr.rectangle([fx + 30, 224 + i * 17, fx + 84, 224 + i * 17 + 10],
                          fill=mix(BG, grade(STREAM_COLS[i]), fa))
-        text_a(im, (fx, 300), "film stock", f_sm, FG, fa)
+        text_a(im, (fx, 300), "Film stock", f_sm, FG, fa)
         # colourist wheels
         for i, cc in enumerate([(226, 120, 90), (110, 210, 120), (90, 150, 240)]):
             cx = 1042 + i * 52
             dr.ellipse([cx - 22, 232, cx + 22, 276], outline=mix(BG, cc, fa), width=5)
             dr.ellipse([cx - 4, 250, cx + 4, 258], fill=mix(BG, FG, fa))
-        text_a(im, (1036, 300), "a colourist's grade", f_sm, FG, fa)
+        text_a(im, (1036, 300), "A colourist's grade", f_sm, FG, fa)
         for x0 in (758, 926, 1094):
             arrow(dr, (x0, 330), (cube_c[0], 396), mix(BG, GOLD, fa), 2, 8)
-        text_a(im, (950, 340), "no formula", F(FB, 23), GOLD, fa, anchor="mm")
+        text_a(im, (950, 340), "No formula", F(FB, 23), GOLD, fa, anchor="mm")
     return im
 
 # ==================================================================
@@ -733,7 +733,7 @@ def beat4(t):
         a = scene_alpha(A[0], A[2] - 0.2 if t > A[2] - 0.65 else None)
         layer = _scene_layer(); d2 = ImageDraw.Draw(layer)
         panel_box(d2, (80, 190, 540, 480))
-        text_a(layer, (104, 214), "the colourist's panel", f_lab, FG, a)
+        text_a(layer, (104, 214), "The colourist's panel", f_lab, FG, a)
         for i, cc in enumerate([(226, 120, 90), (110, 210, 120), (90, 150, 240)]):
             cx = 170 + i * 130
             d2.ellipse([cx - 46, 268, cx + 46, 360], outline=cc, width=7)
@@ -752,12 +752,12 @@ def beat4(t):
             d2.rounded_rectangle([fx + 84, 292, fx + 210, 368], 6, outline=MUT, width=2)
             d2.line([fx + 84, 292, fx + 147, 338], fill=MUT, width=2)
             d2.line([fx + 210, 292, fx + 147, 338], fill=MUT, width=2)
-            text_a(im, (W / 2, 560), "the look itself — in a file you can email", f_lab, FG, fa, anchor="mm")
+            text_a(im, (W / 2, 560), "The look itself — in a file you can email", f_lab, FG, fa, anchor="mm")
     # ---- S3: film emulation + show grade ----
     if A[2] <= t < A[3]:
         a = scene_alpha(A[2], A[3] - 0.2 if t > A[3] - 0.65 else None)
-        for (x, lab, kind) in [(150, "film stock emulation", "graded"),
-                               (760, "a show's signature grade", "graded")]:
+        for (x, lab, kind) in [(150, "Film stock emulation", "graded"),
+                               (760, "A show's signature grade", "graded")]:
             paste_alpha(im, pic_layer(380, 253, kind if t > A[2] + 0.7 else "flat"), x, 210, a)
             dr.rounded_rectangle([x - 4, 206, x + 384, 467], 8, outline=EDGE, width=2)
             text_a(im, (x + 190, 486), lab, f_lab, FG, a, anchor="mm")
@@ -768,13 +768,13 @@ def beat4(t):
         layer = _scene_layer(); d2 = ImageDraw.Draw(layer)
         d2.rounded_rectangle([90, 300, 220, 390], 10, fill=PANEL, outline=EDGE, width=2)
         d2.polygon([(220, 318), (268, 336), (220, 354)], fill=EDGE)
-        text_a(layer, (90, 262), "camera — shoots log", f_sm, MUT, a)
+        text_a(layer, (90, 262), "Camera — shoots log", f_sm, MUT, a)
         paste_alpha(im, layer, 0, 0, a)
         paste_alpha(im, pic_layer(300, 200, "flat"), 320, 226, a)
-        text_a(im, (320, 444), "recorded: the negative stays flexible", f_sm, MUT, a)
+        text_a(im, (320, 444), "Recorded: the negative stays flexible", f_sm, MUT, a)
         dr.rounded_rectangle([742, 196, 1150, 468], 10, outline=FG, width=3)
         paste_alpha(im, pic_layer(392, 261, "graded"), 750, 204, a)
-        text_a(im, (750, 486), "monitor — the show LUT applied", f_lab, FG, a)
+        text_a(im, (750, 486), "Monitor — the show LUT applied", f_lab, FG, a)
         _file_icon(im, 690, 330, 0.85, a)
     # ---- S5: game level ----
     if A[4] <= t < A[5]:
@@ -798,7 +798,7 @@ def beat4(t):
                          outline=mix(BG, EDGE, a), width=2)
         fy = 90 + drop * 130
         _file_icon(im, 640, fy, 1.0, a)
-        text_a(im, (W / 2, 540), "one texture — the mood of a whole level", f_lab, FG, a * drop, anchor="mm")
+        text_a(im, (W / 2, 540), "One texture — the mood of a whole level", f_lab, FG, a * drop, anchor="mm")
     # ---- S6: preset ----
     if A[5] <= t < A[6]:
         a = scene_alpha(A[5], A[6] - 0.2 if t > A[6] - 0.65 else None)
@@ -807,7 +807,7 @@ def beat4(t):
         paste_alpha(im, pic_layer(460, 307, "graded"), 410, 190, a * u)
         dr.rounded_rectangle([406, 186, 874, 501], 8, outline=EDGE, width=2)
         _file_icon(im, 640, 130, 0.85, a)
-        text_a(im, (W / 2, 540), "photographers call it a preset", f_lab, FG, a, anchor="mm")
+        text_a(im, (W / 2, 540), "Photographers call it a preset", f_lab, FG, a, anchor="mm")
     # ---- limits: the cube centre stage (S7..S12) ----
     if t >= A[6]:
         o = (545.0, 470.0)
@@ -824,23 +824,23 @@ def beat4(t):
             jig = math.sin((t - A[7]) * 10) * 14 * max(0.0, 1 - (t - A[7]) / 2.2)
             kx = 470 + jig
             dr.ellipse([kx - 13, sy - 13, kx + 13, sy + 13], fill=FG)
-            text_a(im, (380, sy + 24), "adjust it? it stays frozen", f_sm, FG, sa)
+            text_a(im, (380, sy + 24), "Adjust it? it stays frozen", f_sm, FG, sa)
             bu = clamp((t - A[7] - 1.2) / 2.0)
             if bu > 0:
                 mini_lattice(dr, (985.0, 452.0), 5, 0.6, dot=5, alpha=bu * ca)
-                text_a(im, (985, 560), "change the grade — bake a new one", f_sm, GOLD, bu, anchor="mm")
-            text_a(im, (150, 120), "a snapshot, not the transform", f_lab, FG, sa)
+                text_a(im, (985, 560), "Change the grade — bake a new one", f_sm, GOLD, bu, anchor="mm")
+            text_a(im, (150, 120), "A snapshot, not the transform", f_lab, FG, sa)
         # S9: it cannot see the picture
         if A[8] <= t < A[9]:
             sa = ease((t - A[8]) / 0.6)
-            text_a(im, (150, 120), "it cannot look at the picture", f_lab, FG, sa)
+            text_a(im, (150, 120), "It cannot look at the picture", f_lab, FG, sa)
             paste_alpha(im, pic_layer(300, 200, "graded"), 830, 220, sa)
             for i, (pxx, pyy) in enumerate([(880, 270), (1010, 330), (920, 390)]):
                 col = STREAM_COLS[i + 1]
                 dr.ellipse([pxx - 9, pyy - 9, pxx + 9, pyy + 9], fill=col, outline=FG, width=2)
                 arrow(dr, (pxx - 14, pyy), (660, 330 + i * 30), CYAN, 2, 7)
                 dr.rounded_rectangle([560, 316 + i * 30, 596, 352 + i * 30], 5, fill=grade(col))
-            text_a(im, (980, 444), "same colour in — same colour out", f_sm, MUT, sa, anchor="mm")
+            text_a(im, (980, 444), "Same colour in — same colour out", f_sm, MUT, sa, anchor="mm")
         # S10: banding
         if A[9] <= t < A[10]:
             sa = ease((t - A[9]) / 0.5)
@@ -853,7 +853,7 @@ def beat4(t):
             arr[..., 0] = q * 0.9 + 0.05; arr[..., 1] = q * 0.75 + 0.08; arr[..., 2] = 1 - q * 0.55
             paste_alpha(im, arr_to_img(arr).convert("RGBA"), gx0, gy, sa)
             dr.rounded_rectangle([gx0 - 3, gy - 3, gx1 + 3, gy + gh + 3], 6, outline=EDGE, width=2)
-            text_a(im, (130, 230), "make the lattice coarse…", f_lab, FG, sa)
+            text_a(im, (130, 230), "Make the lattice coarse…", f_lab, FG, sa)
             text_a(im, (130, 444), "…and the gaps show up as banding", f_lab, RED, sa)
         # S11: outside the cube
         if A[10] <= t < A[11]:
@@ -866,15 +866,15 @@ def beat4(t):
             if fly >= 1.0:
                 px_ = 390 + math.sin(t * 6) * 3  # stopped at the wall, pulsing
             dr.ellipse([px_ - 11, py_ - 11, px_ + 11, py_ + 11], fill=(240, 60, 200), outline=FG, width=2)
-            text_a(im, (90, 200), "a colour outside the cube's range", f_lab, FG, sa)
-            text_a(im, (90, 560), "no answer waiting", f_lab, RED, sa)
+            text_a(im, (90, 200), "A colour outside the cube's range", f_lab, FG, sa)
+            text_a(im, (90, 560), "No answer waiting", f_lab, RED, sa)
         # S12: engineering and art
         if t >= A[11]:
             sa = ease((t - A[11]) / 0.8)
             _file_icon(im, 640, 320, 1.5, sa)
             text_a(im, (250, 320), "engineering", f_big, CYAN, sa, anchor="mm")
             text_a(im, (1030, 320), "art", f_big, GOLD, sa, anchor="mm")
-            text_a(im, (W / 2, 470), "in the same small file", f_lab, FG, sa, anchor="mm")
+            text_a(im, (W / 2, 470), "In the same small file", f_lab, FG, sa, anchor="mm")
     return im
 
 if __name__ == "__main__":

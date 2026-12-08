@@ -29,15 +29,15 @@ HEADER_DUR = 3.6
 CHIP_DUR = 4.6
 
 EP_LABEL = "EPISODE 2"
-EP_TITLE = "What is a Color Model?"
+EP_TITLE = "What Is a Color Model?"
 UNIT = ""  # was "CHAPTER" — planning language must never render on screen (owner, Nov 26, 2026)
 HEADERS = [
-    "A color model is math",
+    "A Color Model Is Math",
     "RGB Color Model",
-    "Many kinds of models",
+    "Many Kinds of Models",
     "Color Depth",
-    "Quantization: the staircase",
-    "Banding: when steps show",
+    "Quantization: The Staircase",
+    "Banding: When Steps Show",
 ]
 # Timed MID-BEAT sub-section titles (sub-section title audit, Nov 27,
 # 2026): chapter 3 contains three manuscript sub-sections that start

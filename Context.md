@@ -257,6 +257,15 @@ undecided; the videos are the live production track.
     printed document stays faithful to the original — e.g. Ep8 beat 1's
     ITU document cover masthead ("RECOMMENDATIONS",
     "RADIOCOMMUNICATION SECTOR") keeps its all-caps.
+    AMENDMENT (owner, Dec 7, 2026): titles, headers and diagram titles
+    use Title Case; sentence case applies to sentence-style
+    labels/annotations; canonical forms take a space after "Rec."
+    (Rec. 709 / Rec. 2020 / Rec. 2100) and Y′CbCr carries the prime
+    (′) in display titles. A series-wide audit
+    (files/doc-review/capitalization-audit-series-2026-12-07.md) found
+    423 defective strings; corrections were applied to the Ep1–14 and
+    Ep20–28 sources on Dec 7, 2026 (Ep15–19 covered by the parallel
+    HDR pass). Published-episode re-uploads are HELD by owner decision.
 12. No progressive reveal (Nov 26, 2026): information-dense pages (spec
     cards, summaries, diagrams the viewer must read) appear whole from
     the first frame; a highlight may follow the narration, but content

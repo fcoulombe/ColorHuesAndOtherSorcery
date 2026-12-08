@@ -428,7 +428,7 @@ def frame(st, port, t):
         im = Image.blend(ab.convert("RGB"), c.convert("RGB"), u).convert("RGBA")
     else:
         im = ab
-    ov = header("What is a Color Space?", t, st.W, st.H)
+    ov = header("What Is a Color Space?", t, st.W, st.H)
     if ov: im = Image.alpha_composite(im, ov)
     return im.convert("RGB")
 

@@ -278,7 +278,7 @@ def loop_fc(clip, target, slowed=1.0, out="v"):
 # ---------- topic headers ----------
 from PIL import Image as _Image, ImageDraw as _ImageDraw, ImageFont as _ImageFont  # noqa: E402
 
-HEADERS = ['A format built for HDR', 'How the block works', 'Where BC6H lives', 'Compression, or a trick']
+HEADERS = ['A Format Built for HDR', 'How the Block Works', 'Where BC6H Lives', 'Compression, or a Trick']
 HDR_DIR = os.path.join(HERE, "headers")
 os.makedirs(HDR_DIR, exist_ok=True)
 _FB = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"

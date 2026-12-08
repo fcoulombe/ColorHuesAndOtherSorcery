@@ -18,7 +18,7 @@ os.makedirs(PANELS, exist_ok=True)
 W, H = 720, 1280
 
 TITLES = [
-    "When do you use an sRGB texture?",
+    "When Do You Use an sRGB Texture?",
     "sRGB Texture Sampling",
     "sRGB Framebuffer Blending",
 ]

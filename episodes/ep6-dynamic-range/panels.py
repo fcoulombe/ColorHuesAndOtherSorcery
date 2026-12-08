@@ -33,13 +33,13 @@ def F(p, s):
 
 
 TITLES = [
-    "Dynamic range: count in stops",
-    "The squeeze",
-    "Gamma: a deliberate bend",
-    "Why gamma works: your eyes",
-    "BT.1886: gamma as transfer function",
-    "Tone mapping",
-    "The toe and the shoulder",
+    "Dynamic Range: Count in Stops",
+    "The Squeeze",
+    "Gamma: A Deliberate Bend",
+    "Why Gamma Works: Your Eyes",
+    "BT.1886: Gamma as Transfer Function",
+    "Tone Mapping",
+    "The Toe and the Shoulder",
 ]
 NARR = [
     "Dynamic range is a ratio: the largest value a system can handle, divided by the smallest. For light, we usually count it in stops. One stop is a doubling of light. Two stops, four times as much. Ten stops, about a thousand times. A real scene at sunset can hold fourteen stops or more, from deep shadow to the bright sky. That gap, between the brightest and the darkest, is the range everything else has to fit.",

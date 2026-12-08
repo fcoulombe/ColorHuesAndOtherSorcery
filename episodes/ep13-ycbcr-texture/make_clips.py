@@ -296,10 +296,10 @@ def lerp(a, b, u):
 
 # ============================ BEAT 1 ==============================
 # Not just a texture: frame -> planes -> sampler -> one RGB texture.
-_SRC = block_layer(240, 230, "VIDEO DECODER", "or camera", CYAN,
+_SRC = block_layer(240, 230, "VIDEO DECODER", "Or camera", CYAN,
                    title_size=22)
-_SAMP = block_layer(230, 230, "SAMPLER", "conversion in hardware", CYAN)
-_SHAD = block_layer(230, 230, "SHADER", "wants one texture", GOLD)
+_SAMP = block_layer(230, 230, "SAMPLER", "Conversion in hardware", CYAN)
+_SHAD = block_layer(230, 230, "SHADER", "Wants one texture", GOLD)
 _PHOTO_BIG = photo_img(320, 213)
 _Y_BIG = y_img(320, 213)
 _CB_BIG = cb_img(160, 107, smooth=False)
@@ -317,7 +317,7 @@ def _ghost_shader():
         for c in range(3):
             x, y = 96 + c * 15, 14 + r * 15
             dr.rectangle([x, y, x + 9, y + 9], fill=MUT + (255,))
-    dr.text((16, 40), "matrix by hand", font=F(FR, 13), fill=MUT + (255,))
+    dr.text((16, 40), "Matrix by hand", font=F(FR, 13), fill=MUT + (255,))
     return im
 
 _GHOST = _ghost_shader()
@@ -347,7 +347,7 @@ def beat1(t):
                 _Y_BIG.resize((yw, yh), Image.BICUBIC)
             paste_alpha(im, framed(yimg, 0, 0),
                         lerp(400, 575, conv), lerp(130, 240, conv), ya)
-            label(im, (400, 356), "luma plane — full resolution", 19, MUT,
+            label(im, (400, 356), "Luma plane — full resolution", 19, MUT,
                   alpha=lab_a)
         for img0, img1, x0, ty, lab in (
                 (_CB_BIG, _CB_SM, 400, 300, "Cb"),
@@ -364,7 +364,7 @@ def beat1(t):
                 paste_alpha(im, framed(p1, 0, 0), cx, cy,
                             ease(clamp((conv - 0.45) / 0.55)) * ya)
             label(im, (x0 + 4, 546), lab, 19, FG, bold=True, alpha=lab_a)
-        label(im, (400, 572), "chroma planes — smaller, separate memory",
+        label(im, (400, 572), "Chroma planes — smaller, separate memory",
               19, MUT, alpha=lab_a)
     # shader block (S5) and sampler block (S6)
     paste_alpha(im, _SHAD, 990, 240, ap(t, a[4], a[4] + 1.2))
@@ -393,7 +393,7 @@ def beat1(t):
     if g > 0.01:
         for gx in (300, 490, 680):
             paste_alpha(im, _GHOST, gx, 566, 0.55 * g)
-        label(im, (565, 652), "…or the same work by hand, in every shader",
+        label(im, (565, 652), "…Or the same work by hand, in every shader",
               19, MUT, alpha=g, anchor="mm")
     if t > a[7]:
         pu = 0.5 + 0.5 * math.sin(t * 2.6)
@@ -403,7 +403,7 @@ def beat1(t):
     # the name rises under the sampler as it is spoken (ASR onset).
     su = ap(t, SRGB_ON_B1, SRGB_ON_B1 + 0.35)
     if su > 0:
-        paste_alpha(im, _name_chip("sRGB", "done in hardware", GOLD),
+        paste_alpha(im, _name_chip("sRGB", "Done in hardware", GOLD),
                     745, 486 + int(10 * (1.0 - su)), su)
     # final pulse along the hardware path (S9)
     if t > a[8]:
@@ -476,7 +476,7 @@ def beat2(t):
     paste_alpha(im, panel, 43, 83, pa)
     label(im, (70, 104), "VkSamplerYcbcrConversion", 29, FG, bold=True,
           alpha=pa)
-    label(im, (70, 142), "one object — every decoding mode", 19, GOLD,
+    label(im, (70, 142), "One object — every decoding mode", 19, GOLD,
           alpha=ap(t, a[9], a[9] + 0.8))
     rows_y = [176, 246, 316, 386, 456, 526, 596]
     starts = [a[2], a[4], a[5], a[6], a[7], a[7] + 5.83, a[8]]
@@ -622,7 +622,7 @@ def beat2(t):
         if fu > 0:
             paste_alpha(im, framed(_DEC[nxt], 0, 0), 846, 316, va * fu)
         shown = nxt if fu > 0.5 else cur
-        label(im, (846, 528), "decoded RGB", 19, FG, bold=True, alpha=va)
+        label(im, (846, 528), "Decoded RGB", 19, FG, bold=True, alpha=va)
         if t > a[4]:
             label(im, (846, 554), f"matrix: BT.{shown}", 18, GOLD,
                   alpha=va)
@@ -688,7 +688,7 @@ def _layout(im, x, y, w, alpha, lock_u, chips, samp_xy=None):
     dr.text((sx + (sw - tw) / 2, sy + 22), "SAMPLER", font=f,
             fill=FG + (255,))
     f2 = F(FR, 17)
-    s2 = "immutable sampler"
+    s2 = "Immutable sampler"
     tw = dr.textlength(s2, font=f2)
     dr.text((sx + (sw - tw) / 2, sy + 62), s2, font=f2, fill=MUT + (255,))
     if chips:
@@ -738,16 +738,16 @@ def beat3(t):
                 ["model: BT.709", "range: narrow"]
                 if t > a[11] else None, samp_xy if slide < 1 else None)
         if slide >= 1 and t < a[13]:
-            label(im, (640, 580), "fixed when the layout is created", 19,
+            label(im, (640, 580), "Fixed when the layout is created", 19,
                   GOLD, alpha=b, anchor="mm")
         # swap attempt bounces off the locked slot
         g = ap(t, a[8] + 6.6, a[8] + 7.4) * (1 - ap(t, a[9] - 0.4, a[9] + 0.8))
         if 0 < g and t < a[13]:
             gx = 1130 - 174 * ease_out(ap(t, a[8] + 6.6, a[8] + 9.4)) \
                 + 174 * ap(t, a[8] + 9.8, a[9] + 0.6)
-            ghost = block_layer(220, 110, "SAMPLER", "a different one", EDGE)
+            ghost = block_layer(220, 110, "SAMPLER", "A different one", EDGE)
             paste_alpha(im, ghost, gx, 330, 0.5 * g)
-            label(im, (gx + 110, 462), "cannot swap at bind time", 16, MUT,
+            label(im, (gx + 110, 462), "Cannot swap at bind time", 16, MUT,
                   alpha=g * ap(t, a[8] + 8.6, a[8] + 9.4), anchor="mm")
         # second layout = second mode
         l2 = ap(t, a[13], a[13] + 1.2)
@@ -767,8 +767,8 @@ def beat3(t):
 # The other catch: no sRGB decode. Top: planes -> sampler -> RGB,
 # then a gap on the way into linear rendering, bridged by a
 # hand-written shader block. Bottom: Metal / Direct3D contrast cards.
-_SAMP4 = block_layer(240, 140, "SAMPLER", "conversion object", CYAN)
-_LIN = block_layer(290, 140, "LINEAR RENDERING", "lighting · blending · compositing",
+_SAMP4 = block_layer(240, 140, "SAMPLER", "Conversion object", CYAN)
+_LIN = block_layer(290, 140, "LINEAR RENDERING", "Lighting · blending · compositing",
                    GOLD, title_size=23, sub_size=16)
 _MINI_Y4 = y_img(120, 80)
 _MINI_CB4 = cb_img(60, 40)
@@ -781,24 +781,24 @@ def _card_metal():
     dr.rounded_rectangle([3, 3, 565, 245], 14, fill=PANEL + (255,),
                          outline=EDGE + (255,), width=2)
     dr.text((24, 18), "METAL", font=F(FB, 23), fill=FG + (255,))
-    s = "no conversion object"
+    s = "No conversion object"
     dr.text((565 - 24 - dr.textlength(s, font=F(FR, 17)), 22), s,
             font=F(FR, 17), fill=MUT + (255,))
     im.alpha_composite(framed(_MINI_Y4, 0, 0), (24, 66))
     im.alpha_composite(framed(_MINI_CB4, 0, 0), (154, 66))
     im.alpha_composite(framed(_MINI_CR4, 0, 0), (154, 112))
-    dr.text((26, 152), "plane textures", font=F(FR, 16), fill=MUT + (255,))
+    dr.text((26, 152), "Plane textures", font=F(FR, 16), fill=MUT + (255,))
     dr.polygon([(238, 100), (258, 108), (238, 116)], fill=MUT + (255,))
     dr.rounded_rectangle([272, 62, 430, 158], 10, fill=(26, 26, 34, 255),
                          outline=EDGE + (255,), width=2)
-    dr.text((288, 76), "fragment shader", font=F(FB, 17), fill=FG + (255,))
+    dr.text((288, 76), "Fragment shader", font=F(FB, 17), fill=FG + (255,))
     for r in range(3):
         for c in range(3):
             x, y = 292 + c * 16, 106 + r * 16
             dr.rectangle([x, y, x + 10, y + 10], fill=GOLD + (255,))
     dr.text((356, 106), "matrix", font=F(FR, 15), fill=MUT + (255,))
-    dr.text((356, 126), "by hand", font=F(FR, 15), fill=MUT + (255,))
-    dr.text((24, 192), "two plane textures from the camera frame;",
+    dr.text((356, 126), "By hand", font=F(FR, 15), fill=MUT + (255,))
+    dr.text((24, 192), "Two plane textures from the camera frame;",
             font=F(FR, 16), fill=MUT + (255,))
     dr.text((24, 214), "the conversion matrix, written by hand",
             font=F(FR, 16), fill=MUT + (255,))
@@ -810,10 +810,10 @@ def _card_d3d():
     dr.rounded_rectangle([3, 3, 565, 245], 14, fill=PANEL + (255,),
                          outline=EDGE + (255,), width=2)
     dr.text((24, 18), "Direct3D", font=F(FB, 23), fill=FG + (255,))
-    s = "no sampler object"
+    s = "No sampler object"
     dr.text((565 - 24 - dr.textlength(s, font=F(FR, 17)), 22), s,
             font=F(FR, 17), fill=MUT + (255,))
-    for j, lab in enumerate(("plane 0 view", "plane 1 view")):
+    for j, lab in enumerate(("Plane 0 view", "Plane 1 view")):
         chip = _chip(lab, EDGE, FG, 16)
         im.alpha_composite(chip, (24, 66 + j * 46))
     dr.polygon([(196, 100), (216, 108), (196, 116)], fill=MUT + (255,))
@@ -824,14 +824,14 @@ def _card_d3d():
         for c in range(3):
             x, y = 250 + c * 16, 106 + r * 16
             dr.rectangle([x, y, x + 10, y + 10], fill=GOLD + (255,))
-    dr.text((300, 118), "by hand", font=F(FR, 15), fill=MUT + (255,))
+    dr.text((300, 118), "By hand", font=F(FR, 15), fill=MUT + (255,))
     dr.text((386, 96), "or", font=F(FR, 17), fill=MUT + (255,))
     dr.rounded_rectangle([416, 62, 548, 158], 10, fill=(26, 26, 34, 255),
                          outline=EDGE + (255,), width=2)
     dr.text((430, 76), "VIDEO", font=F(FB, 16), fill=FG + (255,))
     dr.text((430, 98), "PROCESSOR", font=F(FB, 15), fill=FG + (255,))
-    dr.text((430, 126), "separate pass", font=F(FR, 14), fill=MUT + (255,))
-    dr.text((24, 192), "per-plane views plus shader conversion,",
+    dr.text((430, 126), "Separate pass", font=F(FR, 14), fill=MUT + (255,))
+    dr.text((24, 192), "Per-plane views plus shader conversion,",
             font=F(FR, 16), fill=MUT + (255,))
     dr.text((24, 214), "or the video processor converts the whole frame",
             font=F(FR, 16), fill=MUT + (255,))
@@ -852,7 +852,7 @@ def _shader_block():
         for k in range(3):
             dr.line([16, 48 + k * 16, 90 - k * 18, 48 + k * 16],
                     fill=MUT + (255,), width=4)
-        dr.text((16, 84), "decode by hand", font=F(FR, 14),
+        dr.text((16, 84), "Decode by hand", font=F(FR, 14),
                 fill=MUT + (255,))
         _SHADER_BLOCK = im
     return _SHADER_BLOCK
@@ -865,7 +865,7 @@ def beat4(t):
     paste_alpha(im, framed(_MINI_Y4, 0, 0), 56, 140, ap(t, 0, 0.8))
     paste_alpha(im, framed(_MINI_CB4, 0, 0), 186, 140, ap(t, 0, 0.8))
     paste_alpha(im, framed(_MINI_CR4, 0, 0), 186, 186, ap(t, 0, 0.8))
-    label(im, (56, 232), "frame planes", 17, MUT, alpha=ap(t, 0, 0.8))
+    label(im, (56, 232), "Frame planes", 17, MUT, alpha=ap(t, 0, 0.8))
     paste_alpha(im, _SAMP4, 300, 130, ap(t, 0, 0.8))
     paste_alpha(im, _LIN, 940, 130, ap(t, a[3], a[3] + 1.0))
     # path + gap ledges
@@ -875,7 +875,7 @@ def beat4(t):
                          outline=EDGE + (255,), width=2)
     dr.rounded_rectangle([806, 186, 842, 214], 4, fill=PANEL + (255,),
                          outline=EDGE + (255,), width=2)
-    chip = _chip("no sRGB decode here", RED, (255, 170, 160), 18)
+    chip = _chip("No sRGB decode here", RED, (255, 170, 160), 18)
     paste_alpha(im, chip, 648, 108, ap(t, a[1], a[1] + 0.7))
     # travelling RGB value: stops at the gap until the bridge lands
     bridged = ap(t, a[4] + 0.6, a[4] + 2.2)
@@ -899,7 +899,7 @@ def beat4(t):
             u = k / 24
             pts.append((gx + u * gw, gy + gh - (u ** (1 / expo)) * gh))
         dr.line(pts, fill=FG + (int(255 * ca),), width=3)
-        lab = "still nonlinear" if expo > 1.6 else "decoded — by hand"
+        lab = "Still nonlinear" if expo > 1.6 else "Decoded — by hand"
         label(im, (gx, gy + gh + 10), lab, 17, MUT if expo > 1.6 else GOLD,
               alpha=ca)
     # the hand-written shader block drops into the gap

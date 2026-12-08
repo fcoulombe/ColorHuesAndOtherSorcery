@@ -21,10 +21,10 @@ def F(p, s): return ImageFont.truetype(p, s)
 
 TITLES = [
     "ITU-R Recommendations",
-    "One picture: the triangle",
-    "Rec.601 and Rec.709",
-    "Rec.2020 and Rec.2100",
-    "BT.1886 — the SDR display curve",
+    "One Picture: The Triangle",
+    "Rec. 601 and Rec. 709",
+    "Rec. 2020 and Rec. 2100",
+    "BT.1886 — The SDR Display Curve",
 ]
 NARR = [
     "You've probably heard these names: Rec. seven oh nine, Rec. twenty twenty, S T twenty eighty-four. But what are they? Documents — and the two recommendations share an author, the I T U: the International Telecommunication Union, the United Nations agency for communication technology. Its radiocommunication sector, the I T U R, publishes Recommendations: formal documents, each with a series and a number, defining how broadcasting is supposed to work. The B T series is the television series. Rec. seven oh nine, Recommendation B T seven oh nine, is the document that fixed the colors of H D T V. Rec. twenty twenty is its successor for ultra high definition, with a far wider gamut. So a B T number is not a color space by itself: it is the address of the document that defines one. And these documents are not loose suggestions: they pin down the numbers everyone must agree on, so a program made anywhere plays correctly everywhere.",
@@ -74,7 +74,7 @@ DISPLAY = [t.replace("Seven oh nine", "709").replace("HD R", "HDR")
 for i in range(len(TITLES)):
     im = Image.new("RGB", (W, H), BG); dr = ImageDraw.Draw(im)
     dr.text((36, 34), "COLOR, HUES, AND OTHER SORCERY", font=F(FB, 25), fill=ACC_TXT)
-    dr.text((36, 72), "Episode 14 · BT Standards", font=F(FR, 24), fill=MUT)
+    dr.text((36, 72), "Episode 10 · BT Standards", font=F(FR, 24), fill=MUT)
     dr.text((24, 108), TITLES[i], font=F(FB, 32), fill=FG)
     im.save(os.path.join(PANELS, f"beat{i+1}.png"))
 print("frames done")

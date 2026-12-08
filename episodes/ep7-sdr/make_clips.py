@@ -257,7 +257,7 @@ def _badge_layer():
                          [(255, 80, 70), (90, 255, 120), (90, 140, 255)]):
         px, py = M(x, y)
         dr.ellipse([px - 5, py - 5, px + 5, py + 5], fill=c + (255,))
-    dr.text((142, 26), "Rec.709 / sRGB", font=F(FB, 25), fill=CYAN + (255,))
+    dr.text((142, 26), "Rec. 709 / sRGB", font=F(FB, 25), fill=CYAN + (255,))
     dr.text((142, 62), "Colour gamut", font=F(FR, 21), fill=MUT + (255,))
     return lay
 
@@ -689,7 +689,7 @@ def _b4_base():
     jx, jy = PX(0.04045), PY(0.04045)
     dr.ellipse([jx - 7, jy - 7, jx + 7, jy + 7], fill=GOLD, outline=FG, width=2)
     dr.line([jx + 8, jy - 4, 196, 428], fill=GOLD, width=2)
-    text_a(im, (150, 392), "join point", F(FB, 21), GOLD)
+    text_a(im, (150, 392), "Join point", F(FB, 21), GOLD)
     text_a(im, (150, 418), "V = 0.04045", F(FR, 21), FG)
     text_a(im, (430, 232), "sRGB curve", F(FB, 28), ACC_TXT)
     dr.line([540, 266, 594, 290], fill=ACC, width=2)
@@ -701,7 +701,7 @@ def _b4_base():
     dr.rounded_rectangle([ix0, iy0, ix1, iy1], 14, fill=(22, 22, 28),
                          outline=(108, 108, 116), width=2)
     text_a(im, (ix0 + 22, iy0 + 14), "Near black, magnified", F(FB, 24), FG)
-    text_a(im, (ix0 + 22, iy0 + 46), "encoding: linear light → sRGB value",
+    text_a(im, (ix0 + 22, iy0 + 46), "Encoding: linear light → sRGB value",
            F(FR, 19), MUT)
     gx0, gy0, gx1, gy1 = 762, 252, 1168, 348
     lmax2, vmax2 = 0.01, 0.13
@@ -720,11 +720,11 @@ def _b4_base():
                fill=GOLD, outline=FG, width=2)
     _tw = _scratch.textlength("0.0031308", font=F(FB, 19))
     text_a(im, (tx - _tw / 2, gy1 + 5), "0.0031308", F(FB, 19), GOLD)
-    text_a(im, (880, 258), "linear toe", F(FB, 20), (255, 150, 140))
+    text_a(im, (880, 258), "Linear toe", F(FB, 20), (255, 150, 140))
     dr.line([872, 284, 838, 322], fill=(255, 150, 140), width=2)
-    text_a(im, (985, 300), "pure γ rears up", F(FR, 20), MUT)
+    text_a(im, (985, 300), "Pure γ rears up", F(FR, 20), MUT)
     text_a(im, (ix0 + 22, iy1 - 26),
-           "the toe is straight — the power curve is not", F(FR, 19), MUT)
+           "The toe is straight — the power curve is not", F(FR, 19), MUT)
     # ---- darkest-20 code steps ----
     sx0, sy0, sx1, sy1 = 730, 415, 1200, 505
     dr.rounded_rectangle([sx0, sy0, sx1, sy1], 14, fill=(22, 22, 28),

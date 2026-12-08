@@ -523,7 +523,7 @@ def draw_b4_flaw(W, H, t, switch, t_eye, t_fixlabel, t_fix, fix_dur=2.6):
         if land else "Equal steps in XYZ numbers",
         f_lab, FG)
     if not land:
-        txt(mx, lab1_y + 38, "every step: X +0.042 · Y +0.092 · Z −0.028",
+        txt(mx, lab1_y + 38, "Every step: X +0.042 · Y +0.092 · Z −0.028",
             F(FR, 19), MUT)
     u_r = ease((t - (switch + 0.2)) / 1.2)
     dr.line([x0, track_y, x0 + (x1 - x0) * u_r, track_y],
@@ -941,10 +941,10 @@ def draw_b5(W, H, t):
         dr.text((952, 440), f"{cnt:,}", font=F(FB, 76), fill=ACC_TXT)
         dr.text((952, 532), "Colors in the library", font=F(FR, 26),
                 fill=FG)
-        dr.text((952, 570), "one ink formula each", font=F(FR, 25),
+        dr.text((952, 570), "One ink formula each", font=F(FR, 25),
                 fill=MUT)
     else:
         dr.text((36, 1130), f"{cnt:,} colors", font=F(FB, 44), fill=ACC_TXT)
-        dr.text((36, 1188), "one ink formula each", font=F(FR, 28),
+        dr.text((36, 1188), "One ink formula each", font=F(FR, 28),
                 fill=MUT)
     return im

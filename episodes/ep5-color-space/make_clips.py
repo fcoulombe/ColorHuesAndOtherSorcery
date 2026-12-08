@@ -738,7 +738,7 @@ def _slug(t):
     elif abs(T - 5000) < 80:
         lab, lc = "D50 · warmer", FG
     else:
-        lab, lc = "black body", MUT
+        lab, lc = "Black body", MUT
     txt = f"{int(round(T / 10.0) * 10)} K"
     f = F(FB, 58)
     dr.text((1200 - dr.textlength(txt, font=f), 110), txt,
@@ -806,7 +806,7 @@ def _wp_diagram(t):
                        outline=(200, 200, 205), width=2)
             dr.text((760, 170), f"{int(round(T / 10.0) * 10)} K",
                     font=F(FB, 52), fill=ACC_TXT)
-            dr.text((760, 240), "a black body, heated",
+            dr.text((760, 240), "A black body, heated",
                     font=F(FR, 27), fill=MUT)
         else:
             u = ease(min(1, (t - 25.3) / 1.55))
@@ -882,7 +882,7 @@ def _sensor(lt):
     im = Image.new("RGB", (W, H), BG)
     dr = ImageDraw.Draw(im, "RGBA")
     dr.text((70, 58), "In the camera — the OETF", font=F(FB, 27), fill=FG)
-    dr.text((70, 120), "scene light", font=F(FR, 22), fill=MUT)
+    dr.text((70, 120), "Scene light", font=F(FR, 22), fill=MUT)
     dr.text((120, 424), "sensor", font=F(FR, 22), fill=MUT)
     dr.line([196, 435, 282, 435], fill=MUT, width=3)
     dr.polygon([(282, 435), (268, 428), (268, 442)], fill=MUT)
@@ -948,8 +948,8 @@ def _sensor(lt):
                 width=3)
         dr.line([ox, oy, ox + sw + 16, oy], fill=(120, 120, 130),
                 width=3)
-        dr.text((ox, 230), "picture signal", font=F(FB, 24), fill=FG)
-        dr.text((ox, 262), "charge → code", font=F(FR, 19), fill=MUT)
+        dr.text((ox, 230), "Picture signal", font=F(FB, 24), fill=FG)
+        dr.text((ox, 262), "Charge → code", font=F(FR, 19), fill=MUT)
         pts = []
         for k in range(steps):
             pts.append((ox + k * sw / steps, oy - k * sh / steps))

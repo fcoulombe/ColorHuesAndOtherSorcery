@@ -273,8 +273,8 @@ def loop_fc(clip, target, slowed=1.0, out="v"):
 # Rendered programmatically here, so headers re-render per language.
 from PIL import Image as _Image, ImageDraw as _ImageDraw, ImageFont as _ImageFont  # noqa: E402
 
-HEADERS = ["How a projector makes colour", "DLP", "3LCD", "LCoS",
-           "Light sources", "White vs colour brightness"]
+HEADERS = ["How a Projector Makes Colour", "DLP", "3LCD", "LCoS",
+           "Light Sources", "White vs Colour Brightness"]
 HDR_DIR = os.path.join(HERE, "headers")
 os.makedirs(HDR_DIR, exist_ok=True)
 _FB = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -310,12 +310,12 @@ print("headers done")
 # word share of the spoken narration (the series' caption-timing
 # basis): (beat, title, slug, words before its first sentence,
 # total words in the beat). Titles are the manuscript sub-section
-# names (source.md ### headings; "RGB laser" trims "### RGB laser /
+# names (source.md ### headings; "RGB Laser" trims "### RGB laser /
 # pure laser", the same minor-trim precedent as DLP/LCoS).
 MID_TITLES = [
     (5, "LED", "led", 28, 90),
-    (5, "Laser-phosphor", "laser-phosphor", 45, 90),
-    (5, "RGB laser", "rgb-laser", 65, 90),
+    (5, "Laser-Phosphor", "laser-phosphor", 45, 90),
+    (5, "RGB Laser", "rgb-laser", 65, 90),
 ]
 TITLE_DUR = 3.6  # seconds on screen (Ep1 timed-header standard)
 

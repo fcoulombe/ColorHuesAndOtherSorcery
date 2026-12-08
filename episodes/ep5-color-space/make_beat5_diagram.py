@@ -147,7 +147,7 @@ def phase_ab(t):
         else:
             dr.text((760, 180), "Bigger gamut", font=F(FB, 40), fill=ACC_TXT)
         if t > 17:
-            dr.text((760, 250), "stretched \u00b7 rotated \u00b7 sheared", font=F(FR, 27), fill=FG)
+            dr.text((760, 250), "Stretched \u00b7 rotated \u00b7 sheared", font=F(FR, 27), fill=FG)
         if t > 24:
             dr.text((760, 300), "Between RGB spaces, that move", font=F(FR, 27), fill=MUT)
             dr.text((760, 338), "is a 3\u00d73 matrix", font=F(FR, 27), fill=MUT)

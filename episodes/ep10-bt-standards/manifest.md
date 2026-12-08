@@ -455,3 +455,8 @@ Portuguese is a single unsplit track; no pt-PT variant exists).
 DdlrbbwvyFU was then deleted and its "[Deleted video]" playlist
 placeholder removed. yDMaPeUc9-k is the current Ep10. Feed launch
 stays Wed Dec 23, 2026.
+
+
+## Capitalization pass — Dec 7, 2026
+
+Series-wide on-screen-text capitalization audit (files/doc-review/capitalization-audit-series-2026-12-07.md): 21 defective strings corrected in this episode's sources (Title Case for titles/headers/diagram titles, sentence case for sentence-style labels, canonical forms). Text-only change — no layout, timing, narration or audio changes. Also fixed: the legacy panel-still label “Episode 14 · BT Standards” → “Episode 10 · BT Standards” (wrong episode number). Rebuild pending; re-upload of the published episode is HELD (owner decision Dec 7, 2026 — fix everything, do not re-upload yet).

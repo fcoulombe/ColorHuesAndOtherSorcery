@@ -182,7 +182,7 @@ def b4(t):
         dr.rectangle([470,y+6,470+target*420,y+44],fill=c)
         dr.text((910,y+8),f"{target:.2f}",font=F(FB,30),fill=FG)
     if t>4:
-        dr.text((400,560),"\u2192  maps to  R G B",font=F(FB,34),fill=ACC_TXT)
+        dr.text((400,560),"\u2192  Maps to  R G B",font=F(FB,34),fill=ACC_TXT)
         for i,(lab,c,v) in enumerate(vals):
             x=400+i*240; hgt=v*ease((t-4)/2)*90
             dr.rectangle([x,690-hgt,x+110,690],fill=c)

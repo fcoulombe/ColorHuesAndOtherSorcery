@@ -15,9 +15,9 @@ FD = "/usr/share/fonts/truetype/dejavu"; FB = f"{FD}/DejaVuSans-Bold.ttf"; FR = 
 def F(p, s): return ImageFont.truetype(p, s)
 TITLES = [
     "The Human Visual System",
-    "Rods \u2014 night vision",
-    "Cones \u2014 daylight detail",
-    "LMS \u2014 your input color space",
+    "Rods \u2014 Night Vision",
+    "Cones \u2014 Daylight Detail",
+    "LMS \u2014 Your Input Color Space",
     "Light",
     "Color Temperature",
     "Contrast",

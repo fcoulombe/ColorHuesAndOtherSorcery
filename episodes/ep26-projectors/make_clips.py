@@ -246,7 +246,7 @@ def b5(dr, W, H, t):
     dr.text((x0, y0+chh+12), "Lamp hours →", font=F(FR, 23), fill=MUT)
     # gamut bars for the four sources — final widths from frame 1
     # (was a staggered grow-in)
-    rows = [("UHP lamp", 0.45, MUT), ("LED", 0.62, GRN), ("Laser-phosphor ≈ DCI-P3", 0.78, ACC), ("RGB laser → Rec.2020", 1.0, (0, 220, 255))]
+    rows = [("UHP lamp", 0.45, MUT), ("LED", 0.62, GRN), ("Laser-phosphor ≈ DCI-P3", 0.78, ACC), ("RGB laser → Rec. 2020", 1.0, (0, 220, 255))]
     by = y0+chh+(56 if land else 70)
     bx = x0 if land else x0
     bw = 620 if land else 430

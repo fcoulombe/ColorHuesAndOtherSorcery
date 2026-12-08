@@ -27,13 +27,13 @@ def F(p, s):
 
 
 TITLES = [
-    "The question",
-    "So what are colors anyway?",
-    "Five years of color hell",
-    "The paradox",
-    "Everything reads it differently",
-    "The dress: it ends in a brain",
-    "The promise",
+    "The Question",
+    "So What Are Colors Anyway?",
+    "Five Years of Color Hell",
+    "The Paradox",
+    "Everything Reads It Differently",
+    "The Dress: It Ends in a Brain",
+    "The Promise",
 ]
 NARR = [
     "\"s R G B. That thing is pretty straightforward, right?\" That is the question that got me into this mess. I asked it to the head of lookdev at the VFX studio I was working at. He just stared back at me, shell-shocked. You could tell he had one too many color battle scars. And that picked my interest.",

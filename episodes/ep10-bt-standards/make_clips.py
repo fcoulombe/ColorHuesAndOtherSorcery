@@ -136,7 +136,7 @@ def render(idx,draw_fn,base=None):
 def b1(dr,t):
     dr.text((60,120),"BT  =  BROADCAST TELEVISION",font=F(FB,46),fill=ACC_TXT)
     dr.text((60,185),"ITU-R Recommendations — one shared specification",font=F(FR,28),fill=FG)
-    items=[("RESOLUTION","how many pixels"),("FRAME RATE","how many pictures / second"),("COLOR PRIMARIES","which red, green, blue"),("TRANSFER FUNCTION","how light becomes a signal")]
+    items=[("RESOLUTION","How many pixels"),("FRAME RATE","How many pictures / second"),("COLOR PRIMARIES","Which red, green, blue"),("TRANSFER FUNCTION","How light becomes a signal")]
     for i,(a,bb) in enumerate(items):
         if t<1.2+i*1.6: break
         y=260+i*105; dr.rounded_rectangle([60,y,900,y+84],12,outline=ACC,width=3)
@@ -204,12 +204,12 @@ def b3n(dr,t):
     # cards
     if u>=0.30:
         lines=[("720 × 486 / 576 lines",FG,24),("Interlaced · 25 / 29.97 fps",FG,24),("8-bit · standard definition",MUT,24)] if u>=0.44 else []
-        card(dr,800,304,440,146,"Rec.601 — 1982",(255,210,60),lines,slide=min(1,(u-0.30)/0.06))
+        card(dr,800,304,440,146,"Rec. 601 — 1982",(255,210,60),lines,slide=min(1,(u-0.30)/0.06))
     if u>=0.58:
         lines=[]
         if u>=0.74: lines=[("1920 × 1080 · 16:9",FG,24),("Progressive · 24–60 fps",FG,24)]
         if u>=0.86: lines=lines+[("sRGB: same primaries + white point",(90,255,140),24)]
-        card(dr,800,458,440,146,"Rec.709 — 1990s",(0,220,255),lines,slide=min(1,(u-0.58)/0.06))
+        card(dr,800,458,440,146,"Rec. 709 — 1990s",(0,220,255),lines,slide=min(1,(u-0.58)/0.06))
     timeline(dr,t,"601" if 0.30<=u<0.58 else ("709" if u>=0.58 else ""))
 render_pipe(3,b3n,D3+0.15,base=BASE)
 D4=seg_dur(4)
@@ -219,7 +219,7 @@ def b4n(dr,t):
     # (no package pills here — beat 3 established them; the right column
     # carries the dimmed earlier cards instead)
     # dimmed earlier cards
-    for j,(lab,sub) in enumerate([("Rec.601 — SD","1982"),("Rec.709 — HD","1990s")]):
+    for j,(lab,sub) in enumerate([("Rec. 601 — SD","1982"),("Rec. 709 — HD","1990s")]):
         y=150+j*58
         dr.rounded_rectangle([800,y,1240,y+50],10,fill=(20,20,25),outline=(90,90,100),width=2)
         dr.text((818,y+13),f"{lab}   ·   {sub}",font=F(FR,21),fill=(150,150,158))
@@ -236,7 +236,7 @@ def b4n(dr,t):
         lines=[]
         if u>=0.24: lines=[("3840 × 2160 · 7680 × 4320",FG,24),("Progressive only · up to 120 fps",FG,24),("10 / 12-bit",FG,24)]
         if u>=0.44: lines=lines+[("Primaries on the spectral locus",ACC_TXT,24)]
-        card(dr,800,268,440,178,"Rec.2020 — 2012",ACC,lines,slide=min(1,(u-0.05)/0.06),ttxt=ACC_TXT)
+        card(dr,800,268,440,178,"Rec. 2020 — 2012",ACC,lines,slide=min(1,(u-0.05)/0.06),ttxt=ACC_TXT)
     # Rec.2100 name chip (Dec 5, 2026): the narration names Rec.2100 at
     # 21.0 s but its card does not land until u 0.58 (~29.2 s) — only the
     # timeline's bare "2100" is on screen at the mention. The chip holds
@@ -247,7 +247,7 @@ def b4n(dr,t):
     name_chip(dr,800,452,440,"Rec.2100","HDR television",(90,255,140),_a)
     if u>=0.58:
         lines=[("Same gamut · same frame rates",FG,24),("Brightness redefined: PQ · HLG",FG,24),("HDR television",MUT,24)] if u>=0.72 else []
-        card(dr,800,452,440,160,"Rec.2100 — 2016",(90,255,140),lines,slide=min(1,(u-0.58)/0.06))
+        card(dr,800,452,440,160,"Rec. 2100 — 2016",(90,255,140),lines,slide=min(1,(u-0.58)/0.06))
         if u>=0.72:
             # brightness gradient bar inside the 2100 card's foot:
             # the one axis this generation redefines
@@ -270,7 +270,7 @@ def b5n(dr,t):
     # under the BT.1886 column for the first sentence (out before s2).
     _a=ease((t-0.67)/0.35)
     if t>5.9: _a=min(_a,1-ease((t-5.9)/0.6))
-    name_chip(dr,850,612,370,"Rec.709","the HDTV standard",(0,220,255),_a)
+    name_chip(dr,850,612,370,"Rec.709","The HDTV standard",(0,220,255),_a)
     lines5=[("Reference display curve",FG,27,0.16),("For SDR — the display side",FG,27,0.22),
             ("γ ≈ 2.4",ACC_TXT,30,0.30),("With a black-level offset",FG,27,0.38),
             ("The CRT studio monitor's",MUT,25,0.62),("Response, written down",MUT,25,0.68)]

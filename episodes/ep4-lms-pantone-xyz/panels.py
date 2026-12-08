@@ -31,12 +31,12 @@ def F(p, s):
 
 
 TITLES = [
-    "LMS: the eye itself",
-    "LMS at work",
-    "CIE 1931 XYZ: the standard observer",
-    "Mixing on a line — and the flaw",
-    "Pantone: the physical library",
-    "Recap: eye, math, ink",
+    "LMS: The Eye Itself",
+    "LMS at Work",
+    "CIE 1931 XYZ: The Standard Observer",
+    "Mixing on a Line — and the Flaw",
+    "Pantone: The Physical Library",
+    "Recap: Eye, Math, Ink",
 ]
 NARR = [
     "Start with the eye itself. The L M S color model describes color the way your retina detects it. Inside your eye sit three types of cone cells, and each type responds most strongly to a different part of the spectrum. One peaks at long wavelengths, one at medium, and one at short \u2014 L, M, and S. So in this model, any color is just three numbers: how hard each of your three cone types is firing.",

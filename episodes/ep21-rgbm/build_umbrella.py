@@ -278,8 +278,8 @@ def loop_fc(clip, target, slowed=1.0, out="v"):
 # ---------- topic headers ----------
 from PIL import Image as _Image, ImageDraw as _ImageDraw, ImageFont as _ImageFont  # noqa: E402
 
-HEADERS = ["HDR in an eight-bit texture", "The shared multiplier",
-           "Filtering the wrong numbers", "Where it earns its keep"]
+HEADERS = ["HDR in an Eight-Bit Texture", "The Shared Multiplier",
+           "Filtering the Wrong Numbers", "Where It Earns Its Keep"]
 HDR_DIR = os.path.join(HERE, "headers")
 os.makedirs(HDR_DIR, exist_ok=True)
 _FB = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"

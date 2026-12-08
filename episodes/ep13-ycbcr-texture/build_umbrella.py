@@ -278,8 +278,8 @@ def loop_fc(clip, target, slowed=1.0, out="v"):
 # ---------- topic headers ----------
 from PIL import Image as _Image, ImageDraw as _ImageDraw, ImageFont as _ImageFont  # noqa: E402
 
-HEADERS = ["Not just a texture", "The conversion object",
-           "The catch: immutable samplers", "The other catch: no sRGB decode"]
+HEADERS = ["Not Just a Texture", "The Conversion Object",
+           "The Catch: Immutable Samplers", "The Other Catch: No sRGB Decode"]
 HDR_DIR = os.path.join(HERE, "headers")
 os.makedirs(HDR_DIR, exist_ok=True)
 _FB = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"

@@ -871,12 +871,12 @@ def b4(dr, im, t):
     # at y=90 inside the header band — moved to y=122 to clear it)
     dr.text((110, 122), "Lightness = perception of luminance, judged against its surroundings",
             font=F(FR, 25), fill=FG)
-    # the "What is Lightness?" sub-section starts mid-beat, at the
+    # the "What Is Lightness?" sub-section starts mid-beat, at the
     # sentence "H S L calls it lightness instead." — word 29 of 77 in
     # the narration, so its title is timed by word share (audit fix,
     # Nov 27, 2026; the beat itself opens on Value, which has no
     # manuscript sub-section, and carries a plain content title)
-    ov = header_at("What is Lightness?", t, SEG_DUR[4] * 28.0 / 77.0)
+    ov = header_at("What Is Lightness?", t, SEG_DUR[4] * 28.0 / 77.0)
     if ov is not None:
         im.paste(ov, (0, 0), ov)
 
@@ -1050,14 +1050,14 @@ def b5(dr, im, t):
         _arrow(dr, (cx, top), (sx2, sy2), _fc((255, 255, 255), a_cyl))
         dr.text((cx + R + 24, top - 14), "Saturation:", font=F(FB, 25),
                 fill=_fc(FG, a_cyl))
-        dr.text((cx + R + 24, top + 18), "grey centre \u2192 vivid edge",
+        dr.text((cx + R + 24, top + 18), "Grey centre \u2192 vivid edge",
                 font=F(FR, 22), fill=_fc(MUT, a_cyl))
         vx = cx - R - 36
         _arrow(dr, (vx, _B5_BASE), (vx, top), _fc((255, 255, 255), a_cyl))
         dr.text((vx - 16, (top + _B5_BASE) / 2 - 18), "Value:",
                 font=F(FB, 25), fill=_fc(FG, a_cyl), anchor="rm")
         dr.text((vx - 16, (top + _B5_BASE) / 2 + 12),
-                "black base \u2192 bright rim", font=F(FR, 22),
+                "Black base \u2192 bright rim", font=F(FR, 22),
                 fill=_fc(MUT, a_cyl), anchor="rm")
     # ---- bright rim (cylinder + cone) ----
     if a_rim > 0.02:
@@ -1151,5 +1151,5 @@ def b6(dr, im, t):
     dr.text((70, 640), "Same colors — human coordinates", font=F(FB, 34), fill=ACC_TXT)
 
 
-render(6, b6, "HSV — the same colors, human coordinates")
+render(6, b6, "HSV — The Same Colors, Human Coordinates")
 print("all animated clips done")

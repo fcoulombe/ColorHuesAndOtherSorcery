@@ -16,11 +16,11 @@ os.makedirs(PANELS, exist_ok=True)
 W, H = 720, 1280
 
 TITLES = [
-    "The conversion is a matrix",
-    "Conversion sRGB to Y'CbCr",
-    "Range — full vs TV",
-    "Chroma subsampling",
-    "Plane layout",
+    "The Conversion Is a Matrix",
+    "Conversion sRGB to Y′CbCr",
+    "Range — Full vs TV",
+    "Chroma Subsampling",
+    "Plane Layout",
 ]
 NARR = [
     "Last time, we split the picture: one brightness channel, and two colour channels carrying only the differences. But how do you actually compute Y C b C r from an R G B pixel? You multiply the pixel by a matrix: three formulas, one for each output. The top one adds the three channels in proportion, and that gives luma. The other two take one channel, subtract the luma, and scale what is left: blue minus brightness gives C b, red minus brightness gives C r. Two constants from the standard's primaries set every number in the grid. For six oh one, it looks like this. Nine numbers: that is the whole conversion.",

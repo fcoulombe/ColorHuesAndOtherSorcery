@@ -155,3 +155,8 @@ append-at-END, public order verified Ep1 → Ep9 with Ep9 last;
 Ep8's description gained its Next line and Ep8's end screen
 re-pointed to Ep9; all 8 subtitle tracks published and present in
 the CC menu). Feed launch stays Wed Dec 16, 2026.
+
+
+## Capitalization pass — Dec 7, 2026
+
+Series-wide on-screen-text capitalization audit (files/doc-review/capitalization-audit-series-2026-12-07.md): 52 defective strings corrected in this episode's sources (Title Case for titles/headers/diagram titles, sentence case for sentence-style labels, canonical forms). Text-only change — no layout, timing, narration or audio changes. Rebuild pending; re-upload of the published episode is HELD (owner decision Dec 7, 2026 — fix everything, do not re-upload yet).

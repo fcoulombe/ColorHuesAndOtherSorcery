@@ -194,7 +194,7 @@ def frame_a(u):
     if a2 > 0:
         dr.text((620, 356), "ITU-R publishes Recommendations:", font=F(FB, 27),
                 fill=blend(BG, FG, a2))
-        dr.text((620, 396), "formal documents — each one a series + a number",
+        dr.text((620, 396), "Formal documents — each one a series + a number",
                 font=F(FR, 22), fill=blend(BG, MUT, a2))
     # series shelf
     dr.text((90, 548), "RECOMMENDATION SERIES", font=F(FR, 19), fill=MUT)
@@ -237,9 +237,9 @@ def frame_a(u):
 # seconds / segment (73.478 s); the fade-in is 0.35 s.
 
 NAME_CHIPS = [
-    (0.0278, "Rec.709", "high-definition television", CYAN),
-    (0.0512, "Rec.2020", "ultra high definition · wide gamut", ACC),
-    (0.0710, "ST 2084", "the PQ transfer function", (150, 150, 160)),
+    (0.0278, "Rec. 709", "High-definition television", CYAN),
+    (0.0512, "Rec. 2020", "Ultra high definition · wide gamut", ACC),
+    (0.0710, "ST 2084", "The PQ transfer function", (150, 150, 160)),
 ]
 CHIPS_OUT = (0.150, 0.171)  # fade out 11.0 s -> 12.6 s
 
@@ -286,7 +286,7 @@ def frame_b(u):
     dr = ImageDraw.Draw(im)
     # BT.709 card + triangle
     a1 = ease((u - 0.543) / 0.045)
-    doc_card(dr, 60, 105, a1, "BT.709", CYAN, "HDTV", "high-definition television", True)
+    doc_card(dr, 60, 105, a1, "BT.709", CYAN, "HDTV", "High-definition television", True)
     draw_tri(dr, T709, (255, 255, 255), 5, frac=ease((u - 0.578) / 0.052))
     if u > 0.630:
         text_outlined(dr, (852, 428), "BT.709", F(FB, 24), FG)
@@ -296,7 +296,7 @@ def frame_b(u):
         text_outlined(dr, (px - 54, py - 12), "D65", F(FB, 20), FG)
     # BT.2020 card + triangle
     a2 = ease((u - 0.649) / 0.045)
-    doc_card(dr, 60, 315, a2, "BT.2020", ACC, "UHDTV", "ultra high definition · wide gamut", True, ncol=ACC_TXT)
+    doc_card(dr, 60, 315, a2, "BT.2020", ACC, "UHDTV", "Ultra high definition · wide gamut", True, ncol=ACC_TXT)
     draw_tri(dr, T2020, CYAN, 5, frac=ease((u - 0.680) / 0.059))
     if u > 0.739:
         text_outlined(dr, (742, 128), "BT.2020", F(FB, 24), CYAN)

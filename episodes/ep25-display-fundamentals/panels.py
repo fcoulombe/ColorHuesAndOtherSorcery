@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PANELS = os.path.join(HERE, "panels")
 os.makedirs(PANELS, exist_ok=True)
 W, H = 720, 1280
-TITLES = ["Contrast Ratio", "TV / CRT tube", "Projectors", "Screens", "The pattern"]
+TITLES = ["Contrast Ratio", "TV / CRT Tube", "Projectors", "Screens", "The Pattern"]
 NARR = [
     "More often than not, color reaches your eyes through a display. So displays are where this series lands. And the first number that defines a display is its contrast ratio: the brightest white it can produce, divided by the darkest black it can produce. A ratio of one thousand to one means white is a thousand times brighter than black. Push that to a million to one, and the same grey ramp shows steps you could not see before. If that sounds familiar, it should: contrast ratio is a close cousin of the dynamic range we met a few episodes ago.",
     "The original display was the C R T: a cathode ray tube. Inside a vacuum tube, an electron gun fires a beam that sweeps across a phosphor screen, painting the picture one scanline at a time. It earned its reputation honestly: excellent, near-perfect blacks, excellent colour, and no fixed native resolution, because the beam paints whatever it is fed. But the tube was huge and heavy, the picture was dim, its maximum resolution was limited, and the technology has been discontinued. A brilliant start, with nowhere to grow.",

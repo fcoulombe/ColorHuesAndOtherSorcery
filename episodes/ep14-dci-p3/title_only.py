@@ -27,7 +27,7 @@ def dur(path):
 
 # ---------- episode title card (2.5s, silent, stereo 48k) ----------
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance  # noqa: E402
-EP_LABEL = "EPISODE 15"
+EP_LABEL = "EPISODE 14"
 EP_TITLE = "What is DCI-P3?"
 COVER = os.path.join(HERE, "..", "..", "cover-page-image.png")
 FB_T = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"

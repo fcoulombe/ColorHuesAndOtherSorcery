@@ -18,10 +18,10 @@ os.makedirs(PANELS, exist_ok=True)
 W, H = 720, 1280
 
 TITLES = [
-    "A label, not a conversion",
-    "The menu of meanings",
-    "The HDR signals",
-    "The negotiation",
+    "A Label, Not a Conversion",
+    "The Menu of Meanings",
+    "The HDR Signals",
+    "The Negotiation",
 ]
 NARR = [
     "The last episodes took H D R apart — P Q, H L G, Dolby Vision — and left one question hanging. Your pipeline now finishes with pixels encoded for H D R — how does the display know that is what they are? Pixels are just numbers. Nothing in an eight bit value says s R G B, P Q, or linear light. The meaning has to travel with the image — in Vulkan, as a declaration. Creating a swapchain, you choose a surface format: a pixel format, and beside it, a color space. The format says how the bits are stored. The color space says what the values mean: which primaries, which white point, which transfer function the presentation engine assumes. And notice what it does not do: it converts nothing. The encoding is the application's job, in its shaders. The declaration just tells the other side how to read what you wrote. It mirrors the texture story: an s R G B texture declares how incoming values get decoded; this declares how outgoing values will be read.",

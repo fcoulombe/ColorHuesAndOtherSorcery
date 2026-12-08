@@ -31,12 +31,12 @@ def F(p, s):
 
 
 TITLES = [
-    "Subtractive colour",
-    "One layer of paint",
-    "Mixing layers",
+    "Subtractive Colour",
+    "One Layer of Paint",
+    "Mixing Layers",
     "Kubelka–Munk",
     "CMYK",
-    "Cyan, magenta, yellow, black",
+    "Cyan, Magenta, Yellow, Black",
 ]
 NARR = [
     "Paint is subtractive. A screen makes color by adding light. Paint does the opposite: it takes light away. White light falls on a layer of paint, a partially absorbing medium, and the layer filters it. Some wavelengths are swallowed. What reaches your eye is only what is left. That filtering is the essential principle behind dyes and pigments: in printing, photography, and painting.",

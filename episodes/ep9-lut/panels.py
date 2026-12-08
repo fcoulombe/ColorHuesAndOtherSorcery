@@ -18,10 +18,10 @@ os.makedirs(PANELS, exist_ok=True)
 W, H = 720, 1280
 
 TITLES = [
-    "Compute it once, look it up forever",
-    "One dimension, then three",
-    "Table or math?",
-    "The look in a file",
+    "Compute It Once, Look It Up Forever",
+    "One Dimension, Then Three",
+    "Table or Math?",
+    "The Look in a File",
 ]
 NARR = [
     "Every colour transform you have met so far is math. A matrix multiplies the colour; a curve bends each channel — and a renderer does that arithmetic for every pixel, every frame. A lookup table — a lut — asks a different question: why compute the same answers forever? Compute the transform once, ahead of time, for a spread of input colours, and write the answers down. After that, a pixel is not calculated. It is looked up. The idea comes from film. In the digital intermediate chain — film scanned, graded on a computer, printed back to film — the lut was how the grade travelled: one table telling every machine in the chain what the colourist's choices did to the picture. The trade is as old as computing itself: memory, spent once, buys back arithmetic spent on every pixel, forever.",
