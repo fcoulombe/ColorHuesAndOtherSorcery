@@ -300,3 +300,30 @@ Folder renamed ep16-swapchain-colorspace → ep20-swapchain-colorspace so the fo
 ## Capitalization pass — Dec 7, 2026
 
 Series-wide on-screen-text capitalization audit (files/doc-review/capitalization-audit-series-2026-12-07.md): 48 defective strings corrected in this episode's sources (Title Case for titles/headers/diagram titles, sentence case for sentence-style labels, canonical forms). Text-only change — no layout, timing, narration or audio changes. Rebuild pending (unpublished episode — source fix + rebuild only).
+
+## Dec 9, 2026 — menu panel fix (owner-approved via main chat)
+
+The beat-2 menu annotated VK_COLOR_SPACE_BT2020_LINEAR_EXT as
+"BT.2020 — linear only" and omitted the two HDR10 declarations.
+Fixed in make_clips.py: the BT2020 gloss is now "BT.2020 — linear",
+and two rows follow it immediately — VK_COLOR_SPACE_HDR10_ST2084_EXT
+("Rec.2100 — PQ") and VK_COLOR_SPACE_HDR10_HLG_EXT ("Rec.2100 —
+HLG") — sliding in with the BT.2020 sentence (group 8). The menu now
+has 13 rows; row pitch tightened 34 → 30 px (y0 212, box 28) so the
+last row clears the scRGB axis caption. Beat-2 clip re-rendered on
+the VM (82.47 s, unchanged duration) and frame-verified at t=56 s
+(new rows in, Adobe not yet) and t=80 s (full menu, no overlap with
+the axis). Front-running check: PQ / HLG / HDR10 / Rec.2100 all
+shipped in Ep16–18 — naming them is fine. FLAGGED, not changed:
+beat-2 narration still says "B T twenty twenty is linear only …
+a working space, not a delivery encoding" — the sentence is about
+the BT2020_LINEAR enum specifically and beat 3 covers the HDR10
+pair in full, but the phrasing sits in tension with the fixed
+panel; owner's call whether to splice it. Full rebuild on the Mac
+ran Dec 9, 2026 (SUMMARY OK; finals 317.60 / 317.70 s; the fix
+confirmed in the final's own menu frame) and the episode was
+RE-STAGED Unlisted the same day: https://youtu.be/K0FyxOSgSv0
+(full package verified — title/description exact, 15 tags, custom
+thumbnail, end screen → series playlist, 8 subtitle tracks with
+plain French/Spanish labels, NOT in playlist). The Dec 8 staging
+ueqVTpBPNSw was deleted Dec 9, 2026 after the replacement verified.

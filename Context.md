@@ -1215,3 +1215,5 @@ cross-reference audit found NO numbered references in Ep20–28
 narration (relative references only — Display's "next episode /
 next-but-one" still land on Projectors / Screens), so no
 re-records were needed; Ep20's staging (ueqVTpBPNSw) stands.
+(Superseded Dec 9, 2026: Ep20 was re-staged with the menu fix as
+K0FyxOSgSv0 and ueqVTpBPNSw was deleted — see the Ep20 manifest.)

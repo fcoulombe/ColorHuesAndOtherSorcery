@@ -345,7 +345,9 @@ MENU = [
          ("VK_COLOR_SPACE_EXTENDED_SRGB_NONLINEAR_EXT", "Extended sRGB — nonlinear")]),
     (7, [("VK_COLOR_SPACE_BT709_LINEAR_EXT", "BT.709 — linear"),
          ("VK_COLOR_SPACE_BT709_NONLINEAR_EXT", "BT.709 — nonlinear")]),
-    (8, [("VK_COLOR_SPACE_BT2020_LINEAR_EXT", "BT.2020 — linear only")]),
+    (8, [("VK_COLOR_SPACE_BT2020_LINEAR_EXT", "BT.2020 — linear"),
+         ("VK_COLOR_SPACE_HDR10_ST2084_EXT", "Rec.2100 — PQ"),
+         ("VK_COLOR_SPACE_HDR10_HLG_EXT", "Rec.2100 — HLG")]),
     (9, [("VK_COLOR_SPACE_ADOBERGB_LINEAR_EXT", "Adobe RGB — linear"),
          ("VK_COLOR_SPACE_ADOBERGB_NONLINEAR_EXT", "Adobe RGB — nonlinear")]),
     (10, [("VK_COLOR_SPACE_PASS_THROUGH_EXT", "pass-through")]),
@@ -370,7 +372,7 @@ def beat2(t):
     for si, grp in MENU:
         for e, g in grp:
             rows.append((si, e, g))
-    y0, rh = 216, 34
+    y0, rh = 212, 30
     for ri, (si, enum, gloss) in enumerate(rows):
         if t < A[si]:
             continue
@@ -378,16 +380,16 @@ def beat2(t):
         y = y0 + ri * rh
         xoff = int((1 - u) * 320)
         blank = enum.startswith("VK_COLOR_SPACE_PASS_THROUGH")
-        box = (64 + xoff, y, 800 + xoff, y + 32)
+        box = (64 + xoff, y, 800 + xoff, y + 28)
         tag_shape(dr, box, (26, 26, 34), GOLD if si == 1 else EDGE, notch=12)
         if not blank:
-            text_a(im, (box[0] + 40, y + 6),
+            text_a(im, (box[0] + 40, y + 5),
                    enum, fit_font(enum, FR, 18, 700), FG, u)
         # gloss to the right of the tag
-        text_a(im, (824 + xoff, y + 6), gloss, f_sm, MUT, u)
+        text_a(im, (824 + xoff, y + 5), gloss, f_sm, MUT, u)
         if blank and t >= A[11]:
             ba = ease((t - A[11]) / 0.7)
-            text_a(im, (box[0] + 40, y + 6), "(Blank — no interpretation promised)",
+            text_a(im, (box[0] + 40, y + 5), "(Blank — no interpretation promised)",
                    f_sm, FG, ba)
 
     # extended sRGB value axis (sentences 6-7): stretches past both ends
