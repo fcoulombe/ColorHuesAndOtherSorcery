@@ -142,3 +142,27 @@ out/ empty):
   rebuild owns the deliverable finals:
   `python3 clean_all.py ep21-h273-cicp` then the PATH-prefixed
   `build_all.py ep21-h273-cicp`.
+
+## Dec 9, 2026 — intro card title on one line (owner direction)
+
+The intro card wrapped the title as "What is H.273" / "/ CICP?"
+(landscape) and "What is H.273 /" / "CICP?" (portrait). Owner:
+"Let's not split h273 and cicp on 2 lines." Fix in the shared
+generator (build-tools/make_intro_cards.py): a ONE_LINE_TITLES set
+(ep21-h273-cicp only) makes overlay_png size the title with
+fit_wrap(max_lines=1) instead of the title-first fit_title policy —
+landscape lands at 40 px in the 488 px column, portrait at ~50 px
+centred, both verified on the regenerated cards' settled frames.
+No other episode's card changes. Outro cards carry no episode
+title — untouched. Publishing assets regenerated from the new
+cards (ep21-youtube-thumbnail.png, ep21-reel-cover-introcard.png).
+Rebuild ran on the owner's Mac Dec 9, 2026 (SUMMARY OK; finals
+240.27 s; the one-line title confirmed in the final's own card
+frame) and the episode was RE-STAGED Unlisted the same day:
+https://youtu.be/Dk4OG-gGGK8 (full package verified — title/
+description exact with Previous → Ep20 K0FyxOSgSv0, 15 tags, new
+one-line thumbnail, end screen → series playlist, 8 subtitle
+tracks with plain French/Spanish labels, NOT in playlist). The
+Dec 8 staging f7TJLkQMzWY was deleted Dec 9, 2026 after the
+replacement verified, and Ep22's staged description Previous line
+was re-pointed to the new URL.

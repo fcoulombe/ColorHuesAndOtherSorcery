@@ -1385,7 +1385,7 @@ Episode 19 — What is Dolby Vision? — previous episode: <Ep19 Reel URL, fille
 
 ## Episode 21: What is H.273 / CICP?
 
-**STATUS: STAGED UNLISTED Dec 8, 2026 — https://youtu.be/f7TJLkQMzWY (full package verified; not in the playlist; publish go pending the owner's word).**
+**STATUS: RE-STAGED UNLISTED Dec 9, 2026 — https://youtu.be/Dk4OG-gGGK8 (the one-line intro-card cut; full package verified; not in the playlist; publish go pending the owner's word). The Dec 8 staging f7TJLkQMzWY was DELETED Dec 9, 2026 after this replacement verified.**
 
 - **Title:** What is H.273 / CICP?
 - **Description:**
@@ -1444,7 +1444,7 @@ Episode 22 of Color, Hues, And Other Sorcery, a series explaining the complicate
 2:24 Filtering the wrong numbers
 3:38 Where it earns its keep
 
-▶ Previous episode: What is H.273 / CICP? — https://youtu.be/f7TJLkQMzWY
+▶ Previous episode: What is H.273 / CICP? — https://youtu.be/Dk4OG-gGGK8
 
 © 2026 François Coulombe — all rights reserved.
 

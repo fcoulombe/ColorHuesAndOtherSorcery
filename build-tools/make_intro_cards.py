@@ -326,7 +326,16 @@ def fit_title(draw, text, path, start, maxw, y0, y_limit, lead2, parity):
     return f2, lines2, lead2
 
 
-def overlay_png(path, W, H, label, title):
+# Owner, Dec 9, 2026: these episodes' titles must render on ONE line
+# on the intro card (Ep21's "What is H.273 / CICP?" wrapped after
+# "H.273", splitting H.273 from CICP). For slugs in this set,
+# overlay_png sizes the title with fit_wrap(max_lines=1) — the
+# largest size whose single line fits the column — instead of the
+# title-first fit_title policy. Every other episode is untouched.
+ONE_LINE_TITLES = {"ep21-h273-cicp"}
+
+
+def overlay_png(path, W, H, label, title, one_line=False):
     from PIL import Image, ImageDraw, ImageFont
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     dr = ImageDraw.Draw(im)
@@ -344,9 +353,13 @@ def overlay_png(path, W, H, label, title):
         # fit_title: parity with the acrostic (cap 32 px, glyph top
         # y=315) is the floor — long titles get a 3-line rescue block
         # ending by y=305 instead of shrinking below the branding.
-        f_title, title_lines, lead = fit_title(
-            dr, title, FB, 60, maxw, y0=140, y_limit=305, lead2=10,
-            parity=44)
+        if one_line:
+            f_title = fit_wrap(dr, title, FB, 60, maxw, max_lines=1)
+            title_lines, lead = [title], 10
+        else:
+            f_title, title_lines, lead = fit_title(
+                dr, title, FB, 60, maxw, y0=140, y_limit=305, lead2=10,
+                parity=44)
         y = 140
         for ln in title_lines:
             dr.text((x0, y), ln, font=f_title, fill=WHITE + (255,))
@@ -367,9 +380,13 @@ def overlay_png(path, W, H, label, title):
         # rescue block ending by y=619; the composed block (title +
         # acrostic + credit, all in the sting below) still ends at
         # ~899, inside the safe zone.
-        f_title, title_lines, lead = fit_title(
-            dr, title, FB, 60, 620, y0=468, y_limit=619, lead2=8,
-            parity=40)
+        if one_line:
+            f_title = fit_wrap(dr, title, FB, 60, 620, max_lines=1)
+            title_lines, lead = [title], 8
+        else:
+            f_title, title_lines, lead = fit_title(
+                dr, title, FB, 60, 620, y0=468, y_limit=619, lead2=8,
+                parity=40)
         y = 468
         for ln in title_lines:
             tw = dr.textlength(ln, font=f_title)
@@ -381,7 +398,8 @@ def overlay_png(path, W, H, label, title):
 def make_card(ep_dir, orient, label, title, hue=0.0, out_path=None):
     W, H = (1280, 720) if orient == "landscape" else (720, 1280)
     png = os.path.join(ep_dir, f".intro-overlay-{orient}.png")
-    overlay_png(png, W, H, label, title)
+    overlay_png(png, W, H, label, title,
+                one_line=os.path.basename(ep_dir) in ONE_LINE_TITLES)
     out = out_path or os.path.join(
         ep_dir, "intro-card.mp4" if orient == "landscape"
         else "intro-card-portrait.mp4")
