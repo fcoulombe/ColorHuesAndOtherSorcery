@@ -394,6 +394,34 @@ undecided; the videos are the live production track.
     zero timing overlaps — the mux path is clean and no
     upload-copy change is needed.)
 
+## Platform safe zones
+
+- LinkedIn (Dec 10, 2026): the mobile full-screen video feed cover-fits
+  9:16 to taller phone screens (centre 82% of width visible at 19.5:9,
+  80% at 20:9) plus header/right-rail/bottom-text overlays. Feed copies
+  use a padded master, FITTED PER EPISODE (owner decision Dec 12, 2026
+  — readability first, superseding the fixed 78%): measure the
+  episode's widest diagram/text ink, use the largest scale that keeps
+  it inside the 80% window (78% is the floor), rendered on a 1080×1920
+  canvas (top offset 180 px) with lanczos scaling + a mild unsharp
+  pass, CRF 16. Series masters unchanged; full standard in
+  publishing/linkedin-plan.md.
+- Facebook Reels (Dec 10, 2026): same cover-fit clipping, confirmed by
+  the owner's screenshot of the Ep8 Reel. Measured on that screenshot
+  (fiducial: the beat header's orange underline, 92 px wide in the
+  source, 171 px on screen): in the Page view ~90% of the width
+  survives (source window ≈ x 36–684); the full-screen feed worst case
+  is the same 80–82% as LinkedIn. The SAME padded master (78%, centred,
+  120 px top offset) therefore serves both platforms — verified on a
+  padded Ep8 copy (title, pipeline boxes and sampling diagram fully
+  visible under both the 90% and 80% windows). Facebook difference: its
+  caption block (Page name + caption) overlays the video from ~79.5%
+  of frame height, lower than LinkedIn's — burned captions (bottom
+  edge 67% padded) clear it, but diagram-internal bottom lines
+  (Ep12 warning line, Ep14 spec block, Ep15 PQ line) land at 79–86%
+  padded and can sit behind that block; a deeper-lift FB variant
+  (75% scale, 30 px top offset, content ends at 77%) exists if wanted.
+
 ## Content rules
 
 - NEVER name Framestore or Maxime Masse. The approved wording is "the head of
