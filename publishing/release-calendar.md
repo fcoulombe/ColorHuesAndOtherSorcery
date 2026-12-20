@@ -82,5 +82,9 @@ URLs; their description chains re-point at the pending re-stage.
 
 **Decision D addendum (Dec 20, 2026):** DCI-P3 (Ep14) closes the
 SDR section instead of heading HDR — P3 is a gamut, not an HDR
-format; the HDR section is Ep15–19. Flat order and all feed slots
-unchanged.
+format. Flat order and all feed slots unchanged.
+
+**Decision E addendum (Dec 20, 2026):** Swapchain (Ep20) and HDR
+Color Data (Ep21) are full HDR-section members — the HDR section
+is Ep15–21 and the Codecs section starts at RGBM (Ep22). Flat
+order and all feed slots unchanged.
