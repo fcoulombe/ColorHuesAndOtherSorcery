@@ -79,3 +79,8 @@ May 26; Ep33 CICP Wed Jun 2; Ep34 Light Wed Jun 9; Ep35–Ep39 one
 per Wednesday Jun 16 – Jul 14. YouTube when ready, per episode.
 The staged Unlisted uploads for RGBM, BC6H and CICP keep their
 URLs; their description chains re-point at the pending re-stage.
+
+**Decision D addendum (Dec 20, 2026):** DCI-P3 (Ep14) closes the
+SDR section instead of heading HDR — P3 is a gamut, not an HDR
+format; the HDR section is Ep15–19. Flat order and all feed slots
+unchanged.

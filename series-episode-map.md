@@ -11,7 +11,10 @@ plus the master playlist; BC6H is cross-listed in the HDR playlist
 (playlist property only — its home section is Codecs). Ep20 Swapchain is
 the bridge into the Codecs section. A reshuffle = edit sections.json,
 regenerate cards for renumbered episodes, fix chains/records, rebuild
-those episodes — no folder ever renames again.
+those episodes — no folder ever renames again. **Decision D (Dec 20,
+2026):** DCI-P3 closes the SDR section (Ep14) instead of heading HDR —
+P3 is a gamut, not an HDR format; the HDR section is Ep15–19. Flat
+order unchanged.
 
 ## Section 1 · Color Fundamentals
 
@@ -31,15 +34,15 @@ those episodes — no folder ever renames again.
 - **11 · 2.5 — What is Y′CbCr?** (`ycbcr`) — produced
 - **12 · 2.6 — What is Y′CbCr Matrix?** (`ycbcr-matrix`) — produced
 - **13 · 2.7 — What is Y′CbCr Texture?** (`ycbcr-texture`) — produced
+- **14 · 2.8 — What is DCI-P3?** (`dci-p3`) — produced
 
 ## Section 3 · HDR
 
-- **14 · 3.1 — What is DCI-P3?** (`dci-p3`) — produced
-- **15 · 3.2 — What is HDR?** (`hdr`) — produced
-- **16 · 3.3 — What is PQ?** (`pq`) — produced
-- **17 · 3.4 — What is HLOG?** (`hlog`) — produced
-- **18 · 3.5 — What is HDR10 and HDR10+?** (`hdr10-hdr10plus`) — produced
-- **19 · 3.6 — What is Dolby Vision?** (`dolby-vision`) — produced
+- **15 · 3.1 — What is HDR?** (`hdr`) — produced
+- **16 · 3.2 — What is PQ?** (`pq`) — produced
+- **17 · 3.3 — What is HLOG?** (`hlog`) — produced
+- **18 · 3.4 — What is HDR10 and HDR10+?** (`hdr10-hdr10plus`) — produced
+- **19 · 3.5 — What is Dolby Vision?** (`dolby-vision`) — produced
 
 ## Section 4 · Image and Video Codecs
 

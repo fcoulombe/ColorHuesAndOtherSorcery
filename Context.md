@@ -496,7 +496,7 @@ undecided; the videos are the live production track.
 
 Folders under `episodes/`, map in `series-episode-map.md`:
 
-**Sections refactor (Dec 20, 2026):** the series is now grouped into sections — Color Fundamentals (1–6), SDR (7–13), HDR (14–19), Image and Video Codecs (20–33; Ep20 Swapchain is the bridge, and BC6H's home is Codecs, cross-listed in the HDR playlist), Light/Optics/Perception (34–35), Displays and Projectors (36–38), Paint (39) — with Rainbow (40) as the finale outside the sections. `build-tools/sections.json` is the single source of truth for the order; episode folders are numberless slugs and episode numbers are derived from the flat order there. The series is now 40 episodes: HDR Color Data was inserted at Ep21, the codec block Ep24–Ep32 was commissioned, and CICP moved into the Codecs section at Ep33.
+**Sections refactor (Dec 20, 2026):** the series is now grouped into sections — Color Fundamentals (1–6), SDR (7–14), HDR (15–19), Image and Video Codecs (20–33; Ep20 Swapchain is the bridge, and BC6H's home is Codecs, cross-listed in the HDR playlist), Light/Optics/Perception (34–35), Displays and Projectors (36–38), Paint (39) — with Rainbow (40) as the finale outside the sections. `build-tools/sections.json` is the single source of truth for the order; episode folders are numberless slugs and episode numbers are derived from the flat order there. The series is now 40 episodes: HDR Color Data was inserted at Ep21, the codec block Ep24–Ep32 was commissioned, and CICP moved into the Codecs section at Ep33. Decision D (Dec 20, 2026): DCI-P3 (Ep14) closes the SDR section instead of heading HDR — P3 is a gamut, not an HDR format; flat order unchanged.
 
 | # | Folder | Topic |
 |---|--------|-------|
