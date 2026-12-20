@@ -15,7 +15,9 @@ into `out/`), `manifest.md` (inputs, prompts, assignments, known issues).
 
 Series order (folder names match the episode numbers —
 30-episode order: Ep11 split Dec 4, 2026; HDR10/HDR10+ insertion
-and the folder rename pass Dec 6, 2026):
+and the folder rename pass Dec 6, 2026; CICP moved up to 21 on
+Dec 8, 2026 and back to 29 on Dec 19, 2026, folders renamed to
+match both times):
 1. `ep1-intro/` — Intro: Colors are complicated (series opener)
 2. `ep2-whats-a-color-model/` — What's a Color Model (Color Fundamental arc)
 3. `ep3-hsv/` — What is a Color Model? HSV
@@ -44,7 +46,7 @@ and the folder rename pass Dec 6, 2026):
 26. `ep26-projectors/` — Projectors Technology
 27. `ep27-screens/` — Screens Technology
 28. `ep28-paint/` — How does paint work? (paint tab has no paint-specific research — built only from its subtractive-mixing material; see its source.md)
-29. `ep29-h273-cicp/` — H.273 / CICP (planned — folder does not exist yet)
+29. `ep29-h273-cicp/` — What is H.273 / CICP? (produced Dec 8, 2026; moved here from Ep21 Dec 19, 2026)
 30. `ep30-rainbow/` — What is a rainbow? (script draft only — folder does not exist yet; series finale)
 
 Shared series assets stay in `../episode/` (sting MP4s, dub track) and

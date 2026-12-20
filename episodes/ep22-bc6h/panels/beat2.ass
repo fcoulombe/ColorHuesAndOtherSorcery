@@ -1,0 +1,59 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 89 858 l 631 858 b 638 858 645 864 645 872 l 645 961 b 645 969 638 975 631 975 l 89 975 b 82 975 75 969 75 961 l 75 872 b 75 864 82 858 89 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:02.96,Cap,,0,0,0,,How do you fit sixteen HDR\Npixels into a hundred
+Dialogue: 0,0:00:02.96,0:00:05.57,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 135 910 l 585 910 b 593 910 599 916 599 924 l 599 961 b 599 969 593 975 585 975 l 135 975 b 127 975 121 969 121 961 l 121 924 b 121 916 127 910 135 910{\p0}
+Dialogue: 1,0:00:02.96,0:00:05.57,Cap,,0,0,0,,and twenty-eight bits?
+Dialogue: 0,0:00:05.57,0:00:07.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 77 858 l 643 858 b 651 858 657 864 657 872 l 657 961 b 657 969 651 975 643 975 l 77 975 b 69 975 63 969 63 961 l 63 872 b 63 864 69 858 77 858{\p0}
+Dialogue: 1,0:00:05.57,0:00:07.91,Cap,,0,0,0,,The block does not store the\Npixels.
+Dialogue: 0,0:00:07.91,0:00:11.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 57 858 l 663 858 b 671 858 677 864 677 872 l 677 961 b 677 969 671 975 663 975 l 57 975 b 49 975 43 969 43 961 l 43 872 b 43 864 49 858 57 858{\p0}
+Dialogue: 1,0:00:07.91,0:00:11.00,Cap,,0,0,0,,It stores a recipe for rebuilding\Nthem.
+Dialogue: 0,0:00:11.00,0:00:13.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 47 910 l 673 910 b 681 910 687 916 687 924 l 687 961 b 687 969 681 975 673 975 l 47 975 b 39 975 33 969 33 961 l 33 924 b 33 916 39 910 47 910{\p0}
+Dialogue: 1,0:00:11.00,0:00:13.11,Cap,,0,0,0,,Each block carries endpoints —
+Dialogue: 0,0:00:13.11,0:00:17.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 58 858 l 662 858 b 670 858 676 864 676 872 l 676 961 b 676 969 670 975 662 975 l 58 975 b 50 975 44 969 44 961 l 44 872 b 44 864 50 858 58 858{\p0}
+Dialogue: 1,0:00:13.11,0:00:17.24,Cap,,0,0,0,,a pair of half-float colours that\Nanchor a little gradient —
+Dialogue: 0,0:00:17.24,0:00:18.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 166 910 l 554 910 b 561 910 568 916 568 924 l 568 961 b 568 969 561 975 554 975 l 166 975 b 159 975 152 969 152 961 l 152 924 b 152 916 159 910 166 910{\p0}
+Dialogue: 1,0:00:17.24,0:00:18.89,Cap,,0,0,0,,and for every pixel,
+Dialogue: 0,0:00:18.89,0:00:23.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 34 858 l 686 858 b 694 858 700 864 700 872 l 700 961 b 700 969 694 975 686 975 l 34 975 b 26 975 20 969 20 961 l 20 872 b 20 864 26 858 34 858{\p0}
+Dialogue: 1,0:00:18.89,0:00:23.48,Cap,,0,0,0,,a small index saying where along\Nthat gradient it sits.
+Dialogue: 0,0:00:23.48,0:00:24.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 230 910 l 490 910 b 498 910 504 916 504 924 l 504 961 b 504 969 498 975 490 975 l 230 975 b 222 975 216 969 216 961 l 216 924 b 216 916 222 910 230 910{\p0}
+Dialogue: 1,0:00:23.48,0:00:24.17,Cap,,0,0,0,,Read a pixel,
+Dialogue: 0,0:00:24.17,0:00:28.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 689 858 695 864 695 872 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 872 b 25 864 31 858 39 858{\p0}
+Dialogue: 1,0:00:24.17,0:00:28.89,Cap,,0,0,0,,and the hardware blends the\Nendpoints by that pixel's weight.
+Dialogue: 0,0:00:28.89,0:00:31.30,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 97 858 l 623 858 b 631 858 637 864 637 872 l 637 961 b 637 969 631 975 623 975 l 97 975 b 89 975 83 969 83 961 l 83 872 b 83 864 89 858 97 858{\p0}
+Dialogue: 1,0:00:28.89,0:00:31.30,Cap,,0,0,0,,One gradient is not always\Nenough,
+Dialogue: 0,0:00:31.30,0:00:34.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 132 858 l 588 858 b 596 858 602 864 602 872 l 602 961 b 602 969 596 975 588 975 l 132 975 b 124 975 118 969 118 961 l 118 872 b 118 864 124 858 132 858{\p0}
+Dialogue: 1,0:00:31.30,0:00:34.54,Cap,,0,0,0,,so blocks can split into\Npartitions:
+Dialogue: 0,0:00:34.54,0:00:36.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 82 858 l 638 858 b 646 858 652 864 652 872 l 652 961 b 652 969 646 975 638 975 l 82 975 b 74 975 68 969 68 961 l 68 872 b 68 864 74 858 82 858{\p0}
+Dialogue: 1,0:00:34.54,0:00:36.85,Cap,,0,0,0,,two regions inside the same\Nblock,
+Dialogue: 0,0:00:36.85,0:00:39.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 76 910 l 644 910 b 652 910 658 916 658 924 l 658 961 b 658 969 652 975 644 975 l 76 975 b 68 975 62 969 62 961 l 62 924 b 62 916 68 910 76 910{\p0}
+Dialogue: 1,0:00:36.85,0:00:39.00,Cap,,0,0,0,,each with its own endpoints,
+Dialogue: 0,0:00:39.00,0:00:42.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 858 l 671 858 b 679 858 685 864 685 872 l 685 961 b 685 969 679 975 671 975 l 49 975 b 41 975 35 969 35 961 l 35 872 b 35 864 41 858 49 858{\p0}
+Dialogue: 1,0:00:39.00,0:00:42.78,Cap,,0,0,0,,so a hard edge running through\Nthe block stays hard instead of
+Dialogue: 0,0:00:42.78,0:00:45.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 92 910 l 628 910 b 636 910 642 916 642 924 l 642 961 b 642 969 636 975 628 975 l 92 975 b 84 975 78 969 78 961 l 78 924 b 78 916 84 910 92 910{\p0}
+Dialogue: 1,0:00:42.78,0:00:45.22,Cap,,0,0,0,,smearing into the gradient.
+Dialogue: 0,0:00:45.22,0:00:46.63,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 237 910 l 483 910 b 491 910 497 916 497 924 l 497 961 b 497 969 491 975 483 975 l 237 975 b 229 975 223 969 223 961 l 223 924 b 223 916 229 910 237 910{\p0}
+Dialogue: 1,0:00:45.22,0:00:46.63,Cap,,0,0,0,,It is lossy —
+Dialogue: 0,0:00:46.63,0:00:51.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 57 858 l 663 858 b 671 858 677 864 677 872 l 677 961 b 677 969 671 975 663 975 l 57 975 b 49 975 43 969 43 961 l 43 872 b 43 864 49 858 57 858{\p0}
+Dialogue: 1,0:00:46.63,0:00:51.02,Cap,,0,0,0,,sixteen arbitrary pixels will not\Nsurvive the trip exactly —
+Dialogue: 0,0:00:51.02,0:00:56.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 689 858 695 864 695 872 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 872 b 25 864 31 858 39 858{\p0}
+Dialogue: 1,0:00:51.02,0:00:56.85,Cap,,0,0,0,,but the endpoints are half floats,\Nso the recipe is a precise one,
+Dialogue: 0,0:00:56.85,0:00:59.56,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 81 858 l 639 858 b 647 858 653 864 653 872 l 653 961 b 653 969 647 975 639 975 l 81 975 b 73 975 67 969 67 961 l 67 872 b 67 864 73 858 81 858{\p0}
+Dialogue: 1,0:00:56.85,0:00:59.56,Cap,,0,0,0,,and in practice the quality is\Nhigh.
+Dialogue: 0,0:00:59.56,0:01:04.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 687 858 694 864 694 872 l 694 961 b 694 969 687 975 680 975 l 40 975 b 33 975 26 969 26 961 l 26 872 b 26 864 33 858 40 858{\p0}
+Dialogue: 1,0:00:59.56,0:01:04.26,Cap,,0,0,0,,And the decode costs you\Nnothing: like every block format,
+Dialogue: 0,0:01:04.26,0:01:08.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 47 858 l 673 858 b 681 858 687 864 687 872 l 687 961 b 687 969 681 975 673 975 l 47 975 b 39 975 33 969 33 961 l 33 872 b 33 864 39 858 47 858{\p0}
+Dialogue: 1,0:01:04.26,0:01:08.70,Cap,,0,0,0,,it happens in the texture unit, at\Nsampling, for free.
+Dialogue: 0,0:01:08.70,0:01:11.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 120 858 l 600 858 b 607 858 614 864 614 872 l 614 961 b 614 969 607 975 600 975 l 120 975 b 113 975 106 969 106 961 l 106 872 b 106 864 113 858 120 858{\p0}
+Dialogue: 1,0:01:08.70,0:01:11.91,Cap,,0,0,0,,What the filter averages\Nafterwards is decoded,
+Dialogue: 0,0:01:11.91,0:01:15.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 689 858 695 864 695 872 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 872 b 25 864 31 858 39 858{\p0}
+Dialogue: 1,0:01:11.91,0:01:15.35,Cap,,0,0,0,,linear light — so filtering is right,\Ntoo.

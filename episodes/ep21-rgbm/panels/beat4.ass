@@ -1,0 +1,49 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 63 858 l 657 858 b 665 858 671 864 671 872 l 671 961 b 671 969 665 975 657 975 l 63 975 b 55 975 49 969 49 961 l 49 872 b 49 864 55 858 63 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:04.22,Cap,,0,0,0,,So where does RGBM actually\Nget used?
+Dialogue: 0,0:00:04.22,0:00:09.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 64 858 l 656 858 b 664 858 670 864 670 872 l 670 961 b 670 969 664 975 656 975 l 64 975 b 56 975 50 969 50 961 l 50 872 b 50 864 56 858 64 858{\p0}
+Dialogue: 1,0:00:04.22,0:00:09.11,Cap,,0,0,0,,Wherever the data is HDR and\Nthe hardware budget is not.
+Dialogue: 0,0:00:09.11,0:00:11.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 910 l 671 910 b 679 910 685 916 685 924 l 685 961 b 685 969 679 975 671 975 l 49 975 b 41 975 35 969 35 961 l 35 924 b 35 916 41 910 49 910{\p0}
+Dialogue: 1,0:00:09.11,0:00:11.48,Cap,,0,0,0,,Lightmaps are the classic case:
+Dialogue: 0,0:00:11.48,0:00:14.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 44 858 l 676 858 b 684 858 690 864 690 872 l 690 961 b 690 969 684 975 676 975 l 44 975 b 36 975 30 969 30 961 l 30 872 b 30 864 36 858 44 858{\p0}
+Dialogue: 1,0:00:11.48,0:00:14.26,Cap,,0,0,0,,baked lighting with real range in\Nit,
+Dialogue: 0,0:00:14.26,0:00:18.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 63 858 l 657 858 b 665 858 671 864 671 872 l 671 961 b 671 969 665 975 657 975 l 63 975 b 55 975 49 969 49 961 l 49 872 b 49 864 55 858 63 858{\p0}
+Dialogue: 1,0:00:14.26,0:00:18.26,Cap,,0,0,0,,shipped to machines that may\Nonly have eight-bit textures.
+Dialogue: 0,0:00:18.26,0:00:19.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 231 910 l 489 910 b 497 910 503 916 503 924 l 503 961 b 503 969 497 975 489 975 l 231 975 b 223 975 217 969 217 961 l 217 924 b 217 916 223 910 231 910{\p0}
+Dialogue: 1,0:00:18.26,0:00:19.20,Cap,,0,0,0,,Light probes
+Dialogue: 0,0:00:19.20,0:00:22.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 858 l 674 858 b 681 858 688 864 688 872 l 688 961 b 688 969 681 975 674 975 l 46 975 b 39 975 32 969 32 961 l 32 872 b 32 864 39 858 46 858{\p0}
+Dialogue: 1,0:00:19.20,0:00:22.70,Cap,,0,0,0,,and reflection probes travel in it\Nfor the same reason.
+Dialogue: 0,0:00:22.70,0:00:26.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 697 858 704 864 704 872 l 704 961 b 704 969 697 975 690 975 l 30 975 b 23 975 16 969 16 961 l 16 872 b 16 864 23 858 30 858{\p0}
+Dialogue: 1,0:00:22.70,0:00:26.09,Cap,,0,0,0,,And it had a long career in mobile\NHDR,
+Dialogue: 0,0:00:26.09,0:00:31.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 44 858 l 676 858 b 684 858 690 864 690 872 l 690 961 b 690 969 684 975 676 975 l 44 975 b 36 975 30 969 30 961 l 30 872 b 30 864 36 858 44 858{\p0}
+Dialogue: 1,0:00:26.09,0:00:31.22,Cap,,0,0,0,,on phones and tablets whose\NGPUs lacked half-float textures,
+Dialogue: 0,0:00:31.22,0:00:33.63,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 59 910 l 661 910 b 669 910 675 916 675 924 l 675 961 b 675 969 669 975 661 975 l 59 975 b 51 975 45 969 45 961 l 45 924 b 45 916 51 910 59 910{\p0}
+Dialogue: 1,0:00:31.22,0:00:33.63,Cap,,0,0,0,,or charged too much for them,
+Dialogue: 0,0:00:33.63,0:00:37.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 140 858 l 580 858 b 588 858 594 864 594 872 l 594 961 b 594 969 588 975 580 975 l 140 975 b 132 975 126 969 126 961 l 126 872 b 126 864 132 858 140 858{\p0}
+Dialogue: 1,0:00:33.63,0:00:37.50,Cap,,0,0,0,,and had no HDR block\Ncompression at all.
+Dialogue: 0,0:00:37.50,0:00:41.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 88 858 l 632 858 b 640 858 646 864 646 872 l 646 961 b 646 969 640 975 632 975 l 88 975 b 80 975 74 969 74 961 l 74 872 b 74 864 80 858 88 858{\p0}
+Dialogue: 1,0:00:37.50,0:00:41.00,Cap,,0,0,0,,That is RGBM's place in the\Nfamily.
+Dialogue: 0,0:00:41.00,0:00:44.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 63 858 l 657 858 b 665 858 671 864 671 872 l 671 961 b 671 969 665 975 657 975 l 63 975 b 55 975 49 969 49 961 l 49 872 b 49 864 55 858 63 858{\p0}
+Dialogue: 1,0:00:41.00,0:00:44.35,Cap,,0,0,0,,It is not a format the hardware\Nunderstands —
+Dialogue: 0,0:00:44.35,0:00:47.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 59 858 l 661 858 b 669 858 675 864 675 872 l 675 961 b 675 969 669 975 661 975 l 59 975 b 51 975 45 969 45 961 l 45 872 b 45 864 51 858 59 858{\p0}
+Dialogue: 1,0:00:44.35,0:00:47.24,Cap,,0,0,0,,the hardware sees an ordinary\Neight-bit texture
+Dialogue: 0,0:00:47.24,0:00:49.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 141 910 l 579 910 b 587 910 593 916 593 924 l 593 961 b 593 969 587 975 579 975 l 141 975 b 133 975 127 969 127 961 l 127 924 b 127 916 133 910 141 910{\p0}
+Dialogue: 1,0:00:47.24,0:00:49.39,Cap,,0,0,0,,and an alpha channel.
+Dialogue: 0,0:00:49.39,0:00:54.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 34 858 l 686 858 b 694 858 700 864 700 872 l 700 961 b 700 969 694 975 686 975 l 34 975 b 26 975 20 969 20 961 l 20 872 b 20 864 26 858 34 858{\p0}
+Dialogue: 1,0:00:49.39,0:00:54.33,Cap,,0,0,0,,The HDR-ness lives entirely in a\Nconvention between the encoder
+Dialogue: 0,0:00:54.33,0:00:57.56,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 910 l 677 910 b 684 910 691 916 691 924 l 691 961 b 691 969 684 975 677 975 l 43 975 b 36 975 29 969 29 961 l 29 924 b 29 916 36 910 43 910{\p0}
+Dialogue: 1,0:00:54.33,0:00:57.56,Cap,,0,0,0,,and one multiply in your shader.
+Dialogue: 0,0:00:57.56,0:01:02.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 60 858 l 660 858 b 668 858 674 864 674 872 l 674 961 b 674 969 668 975 660 975 l 60 975 b 52 975 46 969 46 961 l 46 872 b 46 864 52 858 60 858{\p0}
+Dialogue: 1,0:00:57.56,0:01:02.46,Cap,,0,0,0,,When the hardware offers you\Nreal HDR storage, you take it.
+Dialogue: 0,0:01:02.46,0:01:05.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 61 858 l 659 858 b 667 858 673 864 673 872 l 673 961 b 673 969 667 975 659 975 l 61 975 b 53 975 47 969 47 961 l 47 872 b 47 864 53 858 61 858{\p0}
+Dialogue: 1,0:01:02.46,0:01:05.78,Cap,,0,0,0,,RGBM is the trick you keep for\Nwhen it does not.

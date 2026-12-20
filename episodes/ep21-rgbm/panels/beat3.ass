@@ -1,0 +1,55 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 70 858 l 650 858 b 658 858 664 864 664 872 l 664 961 b 664 969 658 975 650 975 l 70 975 b 62 975 56 969 56 961 l 56 872 b 56 864 62 858 70 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:04.09,Cap,,0,0,0,,Now the honest flaw, and it is\Nbuilt into the trick.
+Dialogue: 0,0:00:04.09,0:00:07.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 676 858 682 864 682 872 l 682 961 b 682 969 676 975 668 975 l 52 975 b 44 975 38 969 38 961 l 38 872 b 38 864 44 858 52 858{\p0}
+Dialogue: 1,0:00:04.09,0:00:07.96,Cap,,0,0,0,,Texture filtering does not know\Nany of this is happening.
+Dialogue: 0,0:00:07.96,0:00:11.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 68 858 l 652 858 b 659 858 666 864 666 872 l 666 961 b 666 969 659 975 652 975 l 68 975 b 61 975 54 969 54 961 l 54 872 b 54 864 61 858 68 858{\p0}
+Dialogue: 1,0:00:07.96,0:00:11.35,Cap,,0,0,0,,When the hardware bilinearly\Nfilters the texture,
+Dialogue: 0,0:00:11.35,0:00:13.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 68 910 l 652 910 b 660 910 666 916 666 924 l 666 961 b 666 969 660 975 652 975 l 68 975 b 60 975 54 969 54 961 l 54 924 b 54 916 60 910 68 910{\p0}
+Dialogue: 1,0:00:11.35,0:00:13.61,Cap,,0,0,0,,it averages the stored values:
+Dialogue: 0,0:00:13.61,0:00:18.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 858 l 678 858 b 686 858 692 864 692 872 l 692 961 b 692 969 686 975 678 975 l 42 975 b 34 975 28 969 28 961 l 28 872 b 28 864 34 858 42 858{\p0}
+Dialogue: 1,0:00:13.61,0:00:18.04,Cap,,0,0,0,,the encoded colours and the\Nencoded multipliers, separately.
+Dialogue: 0,0:00:18.04,0:00:22.57,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 858 l 691 858 b 699 858 705 864 705 872 l 705 961 b 705 969 699 975 691 975 l 29 975 b 21 975 15 969 15 961 l 15 872 b 15 864 21 858 29 858{\p0}
+Dialogue: 1,0:00:18.04,0:00:22.57,Cap,,0,0,0,,But the average of two encoded\Ncolours is not the encoding of the
+Dialogue: 0,0:00:22.57,0:00:24.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 220 910 l 500 910 b 507 910 514 916 514 924 l 514 961 b 514 969 507 975 500 975 l 220 975 b 213 975 206 969 206 961 l 206 924 b 206 916 213 910 220 910{\p0}
+Dialogue: 1,0:00:22.57,0:00:24.17,Cap,,0,0,0,,average light.
+Dialogue: 0,0:00:24.17,0:00:28.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 61 858 l 659 858 b 667 858 673 864 673 872 l 673 961 b 673 969 667 975 659 975 l 61 975 b 53 975 47 969 47 961 l 47 872 b 47 864 53 858 61 858{\p0}
+Dialogue: 1,0:00:24.17,0:00:28.04,Cap,,0,0,0,,Two neighbouring texels with\Ndifferent multipliers decode to
+Dialogue: 0,0:00:28.04,0:00:29.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 83 910 l 637 910 b 644 910 651 916 651 924 l 651 961 b 651 969 644 975 637 975 l 83 975 b 76 975 69 969 69 961 l 69 924 b 69 916 76 910 83 910{\p0}
+Dialogue: 1,0:00:28.04,0:00:29.89,Cap,,0,0,0,,very different brightnesses,
+Dialogue: 0,0:00:29.89,0:00:33.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 56 858 l 664 858 b 672 858 678 864 678 872 l 678 961 b 678 969 672 975 664 975 l 56 975 b 48 975 42 969 42 961 l 42 872 b 42 864 48 858 56 858{\p0}
+Dialogue: 1,0:00:29.89,0:00:33.50,Cap,,0,0,0,,and averaging them before the\Ndecode lands somewhere
+Dialogue: 0,0:00:33.50,0:00:35.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 214 910 l 506 910 b 513 910 520 916 520 924 l 520 961 b 520 969 513 975 506 975 l 214 975 b 207 975 200 969 200 961 l 200 924 b 200 916 207 910 214 910{\p0}
+Dialogue: 1,0:00:33.50,0:00:35.28,Cap,,0,0,0,,that is neither.
+Dialogue: 0,0:00:35.28,0:00:36.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 151 910 l 569 910 b 577 910 583 916 583 924 l 583 961 b 583 969 577 975 569 975 l 151 975 b 143 975 137 969 137 961 l 137 924 b 137 916 143 910 151 910{\p0}
+Dialogue: 1,0:00:35.28,0:00:36.85,Cap,,0,0,0,,Where does it show?
+Dialogue: 0,0:00:36.85,0:00:40.06,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 71 858 l 649 858 b 657 858 663 864 663 872 l 663 961 b 663 969 657 975 649 975 l 71 975 b 63 975 57 969 57 961 l 57 872 b 57 864 63 858 71 858{\p0}
+Dialogue: 1,0:00:36.85,0:00:40.06,Cap,,0,0,0,,Exactly where the brightness\Nchanges fastest:
+Dialogue: 0,0:00:40.06,0:00:42.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 149 910 l 571 910 b 579 910 585 916 585 924 l 585 961 b 585 969 579 975 571 975 l 149 975 b 141 975 135 969 135 961 l 135 924 b 135 916 141 910 149 910{\p0}
+Dialogue: 1,0:00:40.06,0:00:42.15,Cap,,0,0,0,,high-contrast edges.
+Dialogue: 0,0:00:42.15,0:00:46.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 28 858 l 692 858 b 699 858 706 864 706 872 l 706 961 b 706 969 699 975 692 975 l 28 975 b 21 975 14 969 14 961 l 14 872 b 14 864 21 858 28 858{\p0}
+Dialogue: 1,0:00:42.15,0:00:46.48,Cap,,0,0,0,,A bright lightmap texel beside a\Ndark one bleeds the wrong colour
+Dialogue: 0,0:00:46.48,0:00:49.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 858 l 671 858 b 679 858 685 864 685 872 l 685 961 b 685 969 679 975 671 975 l 49 975 b 41 975 35 969 35 961 l 35 872 b 35 864 41 858 49 858{\p0}
+Dialogue: 1,0:00:46.48,0:00:49.54,Cap,,0,0,0,,across the boundary — a fringe\Nthat is too bright,
+Dialogue: 0,0:00:49.54,0:00:51.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 114 910 l 606 910 b 614 910 620 916 620 924 l 620 961 b 620 969 614 975 606 975 l 114 975 b 106 975 100 969 100 961 l 100 924 b 100 916 106 910 114 910{\p0}
+Dialogue: 1,0:00:49.54,0:00:51.87,Cap,,0,0,0,,or a halo that is too dark,
+Dialogue: 0,0:00:51.87,0:00:56.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 61 858 l 659 858 b 666 858 673 864 673 872 l 673 961 b 673 969 666 975 659 975 l 61 975 b 54 975 47 969 47 961 l 47 872 b 47 864 54 858 61 858{\p0}
+Dialogue: 1,0:00:51.87,0:00:56.46,Cap,,0,0,0,,and mipmaps inherit the same\Nerror at every level.
+Dialogue: 0,0:00:56.46,0:01:02.37,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 34 858 l 686 858 b 694 858 700 864 700 872 l 700 961 b 700 969 694 975 686 975 l 34 975 b 26 975 20 969 20 961 l 20 872 b 20 864 26 858 34 858{\p0}
+Dialogue: 1,0:00:56.46,0:01:02.37,Cap,,0,0,0,,The data RGBM usually carries is\Nsoft — lightmaps, probes,
+Dialogue: 0,0:01:02.37,0:01:06.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 688 858 694 864 694 872 l 694 961 b 694 969 688 975 680 975 l 40 975 b 32 975 26 969 26 961 l 26 872 b 26 864 32 858 40 858{\p0}
+Dialogue: 1,0:01:02.37,0:01:06.41,Cap,,0,0,0,,gentle gradients — which is why\Nthe flaw is survivable.
+Dialogue: 0,0:01:06.41,0:01:09.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 128 910 l 592 910 b 600 910 606 916 606 924 l 606 961 b 606 969 600 975 592 975 l 128 975 b 120 975 114 969 114 961 l 114 924 b 114 916 120 910 128 910{\p0}
+Dialogue: 1,0:01:06.41,0:01:09.02,Cap,,0,0,0,,But it never goes away.
+Dialogue: 0,0:01:09.02,0:01:13.56,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 858 l 691 858 b 698 858 705 864 705 872 l 705 961 b 705 969 698 975 691 975 l 29 975 b 22 975 15 969 15 961 l 15 872 b 15 864 22 858 29 858{\p0}
+Dialogue: 1,0:01:09.02,0:01:13.56,Cap,,0,0,0,,You are filtering numbers that are\Nnot light, and the edges know.

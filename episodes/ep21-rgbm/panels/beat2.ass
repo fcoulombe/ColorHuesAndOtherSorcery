@@ -1,0 +1,63 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 45 910 l 675 910 b 683 910 689 916 689 924 l 689 961 b 689 969 683 975 675 975 l 45 975 b 37 975 31 969 31 961 l 31 924 b 31 916 37 910 45 910{\p0}
+Dialogue: 1,0:00:00.00,0:00:02.44,Cap,,0,0,0,,The idea is older than it sounds.
+Dialogue: 0,0:00:02.44,0:00:07.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 34 858 l 686 858 b 693 858 700 864 700 872 l 700 961 b 700 969 693 975 686 975 l 34 975 b 27 975 20 969 20 961 l 20 872 b 20 864 27 858 34 858{\p0}
+Dialogue: 1,0:00:02.44,0:00:07.41,Cap,,0,0,0,,The Radiance image format did it\Nfirst, with RGBE:
+Dialogue: 0,0:00:07.41,0:00:09.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 96 858 l 624 858 b 632 858 638 864 638 872 l 638 961 b 638 969 632 975 624 975 l 96 975 b 88 975 82 969 82 961 l 82 872 b 82 864 88 858 96 858{\p0}
+Dialogue: 1,0:00:07.41,0:00:09.24,Cap,,0,0,0,,three eight-bit channels of\Ncolour,
+Dialogue: 0,0:00:09.24,0:00:13.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 74 858 l 646 858 b 654 858 660 864 660 872 l 660 961 b 660 969 654 975 646 975 l 74 975 b 66 975 60 969 60 961 l 60 872 b 60 864 66 858 74 858{\p0}
+Dialogue: 1,0:00:09.24,0:00:13.09,Cap,,0,0,0,,and the fourth byte holding a\Nshared exponent —
+Dialogue: 0,0:00:13.09,0:00:14.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 146 910 l 574 910 b 582 910 588 916 588 924 l 588 961 b 588 969 582 975 574 975 l 146 975 b 138 975 132 969 132 961 l 132 924 b 132 916 138 910 146 910{\p0}
+Dialogue: 1,0:00:13.09,0:00:14.61,Cap,,0,0,0,,a single power of two
+Dialogue: 0,0:00:14.61,0:00:18.93,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 71 858 l 649 858 b 657 858 663 864 663 872 l 663 961 b 663 969 657 975 649 975 l 71 975 b 63 975 57 969 57 961 l 57 872 b 57 864 63 858 71 858{\p0}
+Dialogue: 1,0:00:14.61,0:00:18.93,Cap,,0,0,0,,that scales all three channels\Nback up at decode.
+Dialogue: 0,0:00:18.93,0:00:20.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 129 910 l 591 910 b 599 910 605 916 605 924 l 605 961 b 605 969 599 975 591 975 l 129 975 b 121 975 115 969 115 961 l 115 924 b 115 916 121 910 129 910{\p0}
+Dialogue: 1,0:00:18.93,0:00:20.70,Cap,,0,0,0,,RGBM keeps the shape
+Dialogue: 0,0:00:20.70,0:00:23.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 67 858 l 653 858 b 661 858 667 864 667 872 l 667 961 b 667 969 661 975 653 975 l 67 975 b 59 975 53 969 53 961 l 53 872 b 53 864 59 858 67 858{\p0}
+Dialogue: 1,0:00:20.70,0:00:23.89,Cap,,0,0,0,,and swaps the exponent for a\Nmultiplier.
+Dialogue: 0,0:00:23.89,0:00:28.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 41 858 l 679 858 b 687 858 693 864 693 872 l 693 961 b 693 969 687 975 679 975 l 41 975 b 33 975 27 969 27 961 l 27 872 b 27 864 33 858 41 858{\p0}
+Dialogue: 1,0:00:23.89,0:00:28.09,Cap,,0,0,0,,The stored colour is the true\Ncolour divided by that multiplier,
+Dialogue: 0,0:00:28.09,0:00:30.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 68 858 l 652 858 b 660 858 666 864 666 872 l 666 961 b 666 969 660 975 652 975 l 68 975 b 60 975 54 969 54 961 l 54 872 b 54 864 60 858 68 858{\p0}
+Dialogue: 1,0:00:28.09,0:00:30.72,Cap,,0,0,0,,and alpha holds the multiplier\Nitself,
+Dialogue: 0,0:00:30.72,0:00:33.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 55 858 l 665 858 b 672 858 679 864 679 872 l 679 961 b 679 969 672 975 665 975 l 55 975 b 48 975 41 969 41 961 l 41 872 b 41 864 48 858 55 858{\p0}
+Dialogue: 1,0:00:30.72,0:00:33.91,Cap,,0,0,0,,scaled against a maximum you\Nchoose.
+Dialogue: 0,0:00:33.91,0:00:36.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 126 910 l 594 910 b 602 910 608 916 608 924 l 608 961 b 608 969 602 975 594 975 l 126 975 b 118 975 112 969 112 961 l 112 924 b 112 916 118 910 126 910{\p0}
+Dialogue: 1,0:00:33.91,0:00:36.39,Cap,,0,0,0,,Decode is one multiply:
+Dialogue: 0,0:00:36.39,0:00:39.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 82 858 l 638 858 b 646 858 652 864 652 872 l 652 961 b 652 969 646 975 638 975 l 82 975 b 74 975 68 969 68 961 l 68 872 b 68 864 74 858 82 858{\p0}
+Dialogue: 1,0:00:36.39,0:00:39.89,Cap,,0,0,0,,colour out equals the stored\Ncolour times alpha times
+Dialogue: 0,0:00:39.89,0:00:41.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 208 910 l 512 910 b 519 910 526 916 526 924 l 526 961 b 526 969 519 975 512 975 l 208 975 b 201 975 194 969 194 961 l 194 924 b 194 916 201 910 208 910{\p0}
+Dialogue: 1,0:00:39.89,0:00:41.28,Cap,,0,0,0,,that maximum.
+Dialogue: 0,0:00:41.28,0:00:43.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 93 910 l 627 910 b 634 910 641 916 641 924 l 641 961 b 641 969 634 975 627 975 l 93 975 b 86 975 79 969 79 961 l 79 924 b 79 916 86 910 93 910{\p0}
+Dialogue: 1,0:00:41.28,0:00:43.41,Cap,,0,0,0,,And the maximum is a dial.
+Dialogue: 0,0:00:43.41,0:00:46.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 69 858 l 651 858 b 659 858 665 864 665 872 l 665 961 b 665 969 659 975 651 975 l 69 975 b 61 975 55 969 55 961 l 55 872 b 55 864 61 858 69 858{\p0}
+Dialogue: 1,0:00:43.41,0:00:46.02,Cap,,0,0,0,,Turn it up and the texture can\Nhold brighter light —
+Dialogue: 0,0:00:46.02,0:00:47.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 99 910 l 621 910 b 628 910 635 916 635 924 l 635 961 b 635 969 628 975 621 975 l 99 975 b 92 975 85 969 85 961 l 85 924 b 85 916 92 910 99 910{\p0}
+Dialogue: 1,0:00:46.02,0:00:47.33,Cap,,0,0,0,,but the same two hundred
+Dialogue: 0,0:00:47.33,0:00:51.76,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 58 858 l 662 858 b 670 858 676 864 676 872 l 676 961 b 676 969 670 975 662 975 l 58 975 b 50 975 44 969 44 961 l 44 872 b 44 864 50 858 58 858{\p0}
+Dialogue: 1,0:00:47.33,0:00:51.76,Cap,,0,0,0,,and fifty-six steps now stretch\Nacross a wider range,
+Dialogue: 0,0:00:51.76,0:00:55.76,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 858 l 687 858 b 695 858 701 864 701 872 l 701 961 b 701 969 695 975 687 975 l 33 975 b 25 975 19 969 19 961 l 19 872 b 19 864 25 858 33 858{\p0}
+Dialogue: 1,0:00:51.76,0:00:55.76,Cap,,0,0,0,,and smooth dark gradients break\Ninto bands.
+Dialogue: 0,0:00:55.76,0:00:58.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 50 858 l 670 858 b 678 858 684 864 684 872 l 684 961 b 684 969 678 975 670 975 l 50 975 b 42 975 36 969 36 961 l 36 872 b 36 864 42 858 50 858{\p0}
+Dialogue: 1,0:00:55.76,0:00:58.15,Cap,,0,0,0,,Turn it down and the steps stay\Nfine,
+Dialogue: 0,0:00:58.15,0:01:00.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 72 910 l 648 910 b 656 910 662 916 662 924 l 662 961 b 662 969 656 975 648 975 l 72 975 b 64 975 58 969 58 961 l 58 924 b 58 916 64 910 72 910{\p0}
+Dialogue: 1,0:00:58.15,0:01:00.94,Cap,,0,0,0,,but bright values clip sooner.
+Dialogue: 0,0:01:00.94,0:01:02.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 858 l 683 858 b 691 858 697 864 697 872 l 697 961 b 697 969 691 975 683 975 l 37 975 b 29 975 23 969 23 961 l 23 872 b 23 864 29 858 37 858{\p0}
+Dialogue: 1,0:01:00.94,0:01:02.72,Cap,,0,0,0,,One more thing the sharing buys\Nyou:
+Dialogue: 0,0:01:02.72,0:01:07.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 58 858 l 662 858 b 670 858 676 864 676 872 l 676 961 b 676 969 670 975 662 975 l 58 975 b 50 975 44 969 44 961 l 44 872 b 44 864 50 858 58 858{\p0}
+Dialogue: 1,0:01:02.72,0:01:07.24,Cap,,0,0,0,,because all three channels are\Ndivided by the same number,
+Dialogue: 0,0:01:07.24,0:01:09.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 47 910 l 673 910 b 681 910 687 916 687 924 l 687 961 b 687 969 681 975 673 975 l 47 975 b 39 975 33 969 33 961 l 33 924 b 33 916 39 910 47 910{\p0}
+Dialogue: 1,0:01:07.24,0:01:09.59,Cap,,0,0,0,,their proportions never change.
+Dialogue: 0,0:01:09.59,0:01:11.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 53 910 l 667 910 b 674 910 681 916 681 924 l 681 961 b 681 969 674 975 667 975 l 53 975 b 46 975 39 969 39 961 l 39 924 b 39 916 46 910 53 910{\p0}
+Dialogue: 1,0:01:09.59,0:01:11.44,Cap,,0,0,0,,The brightness is compressed.
+Dialogue: 0,0:01:11.44,0:01:13.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 137 910 l 583 910 b 591 910 597 916 597 924 l 597 961 b 597 969 591 975 583 975 l 137 975 b 129 975 123 969 123 961 l 123 924 b 123 916 129 910 137 910{\p0}
+Dialogue: 1,0:01:11.44,0:01:13.04,Cap,,0,0,0,,The hue is untouched.

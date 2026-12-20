@@ -1,0 +1,29 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 79 858 l 641 858 b 648 858 655 864 655 872 l 655 961 b 655 969 648 975 641 975 l 79 975 b 72 975 65 969 65 961 l 65 872 b 65 864 72 858 79 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:04.04,Cap,,0,0,0,,A light has a color, and color\Ntemperature names it.
+Dialogue: 0,0:00:04.04,0:00:07.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 78 858 l 642 858 b 650 858 656 864 656 872 l 656 961 b 656 969 650 975 642 975 l 78 975 b 70 975 64 969 64 961 l 64 872 b 64 864 70 858 78 858{\p0}
+Dialogue: 1,0:00:04.04,0:00:07.26,Cap,,0,0,0,,Imagine an ideal black body,\Nopaque and non-reflective,
+Dialogue: 0,0:00:07.26,0:00:08.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 244 910 l 476 910 b 484 910 490 916 490 924 l 490 961 b 490 969 484 975 476 975 l 244 975 b 236 975 230 969 230 961 l 230 924 b 230 916 236 910 244 910{\p0}
+Dialogue: 1,0:00:07.26,0:00:08.48,Cap,,0,0,0,,and heat it.
+Dialogue: 0,0:00:08.48,0:00:09.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 270 910 l 450 910 b 457 910 464 916 464 924 l 464 961 b 464 969 457 975 450 975 l 270 975 b 263 975 256 969 256 961 l 256 924 b 256 916 263 910 270 910{\p0}
+Dialogue: 1,0:00:08.48,0:00:09.28,Cap,,0,0,0,,It glows,
+Dialogue: 0,0:00:09.28,0:00:13.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 858 l 687 858 b 695 858 701 864 701 872 l 701 961 b 701 969 695 975 687 975 l 33 975 b 25 975 19 969 19 961 l 19 872 b 19 864 25 858 33 858{\p0}
+Dialogue: 1,0:00:09.28,0:00:13.72,Cap,,0,0,0,,and the color of the glow\Ndepends only on its temperature.
+Dialogue: 0,0:00:13.72,0:00:18.56,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 56 858 l 664 858 b 672 858 678 864 678 872 l 678 961 b 678 969 672 975 664 975 l 56 975 b 48 975 42 969 42 961 l 42 872 b 42 864 48 858 56 858{\p0}
+Dialogue: 1,0:00:13.72,0:00:18.56,Cap,,0,0,0,,Match a light to the black body\Nwhose glow looks the same,
+Dialogue: 0,0:00:18.56,0:00:22.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 858 l 689 858 b 697 858 703 864 703 872 l 703 961 b 703 969 697 975 689 975 l 31 975 b 23 975 17 969 17 961 l 17 872 b 17 864 23 858 31 858{\p0}
+Dialogue: 1,0:00:18.56,0:00:22.20,Cap,,0,0,0,,and that temperature, in kelvin, is\Nits color temperature.
+Dialogue: 0,0:00:22.20,0:00:26.64,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 41 858 l 679 858 b 687 858 693 864 693 872 l 693 961 b 693 969 687 975 679 975 l 41 975 b 33 975 27 969 27 961 l 27 872 b 27 864 33 858 41 858{\p0}
+Dialogue: 1,0:00:22.20,0:00:26.64,Cap,,0,0,0,,Heat it more and the glow shifts,\Nfrom red, through white,
+Dialogue: 0,0:00:26.64,0:00:27.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 232 910 l 488 910 b 496 910 502 916 502 924 l 502 961 b 502 969 496 975 488 975 l 232 975 b 224 975 218 969 218 961 l 218 924 b 218 916 224 910 232 910{\p0}
+Dialogue: 1,0:00:26.64,0:00:27.44,Cap,,0,0,0,,toward blue.

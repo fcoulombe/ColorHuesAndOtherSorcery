@@ -245,6 +245,18 @@ undecided; the videos are the live production track.
    concept (colorist suites, holographic eyes, light laboratories) rather
    than plain or abstract filler. Balance: never more obscure than the
    concept needs — the scene must still SHOW the concept, just beautifully.
+   AMENDMENT (owner, Dec 14, 2026 — "You should do this more often", on
+   approving the Ep20 proof shot): cinematic footage FIRST. Flat PIL
+   diagrams alone read as cheap ("looks like something that was done by
+   someone who can't draw", on Ep20's Numbers Fly test). Where a beat's
+   subject allows, lead with generated cinematic footage in the Ep1
+   register (dark suite, photographic, concept-true, no people, no
+   readable text), with programmatic overlays carrying the information;
+   reserve pure diagrams for genuinely diagrammatic subjects (structs,
+   matrices, curves, formulas, comparison tables). Ep20 beat 1 is the
+   reference implementation (grading suite, landscape dissolving into a
+   digit-stream, re-forming on a reference display; tag/dial overlays);
+   Numbers Fly's token diagram is superseded.
 10. Programmatic diagram clips render at 30 fps. (The old 15 fps renders,
     upconverted by frame duplication, made Ep7 beat 1's travelling pulse
     judder visibly; Ep7 was re-rendered at 30 fps Nov 26, 2026. Episodes
@@ -506,15 +518,15 @@ Folders under `episodes/`, map in `series-episode-map.md`:
 | 18 | ep18-hdr10-hdr10plus | What is HDR10 and HDR10+? (NEW — inserted Dec 6, 2026, owner decision, before Dolby Vision; PRODUCED Dec 6, 2026 to build-ready from the owner-approved script draft — Rueful Umbrella, ASR timings, 8 subtitle tracks, name chips for ST 2084 / ST 2086 / MaxCLL / MaxFALL / ST 2094-40 + shown-only CTA-861.3; test segments VM-verified 64.97 / 97.37 / 85.73 / 64.47 s, expected final ≈329.4 s; finals come from the owner's Mac clean build) |
 | 19 | ep19-dolby-vision | What is Dolby Vision? (PRODUCED Dec 4, 2026; was Ep19, then Ep18 in the Dec 6 swapchain move — renumbered to Ep19 Dec 6, 2026 in the HDR10/HDR10+ insertion) |
 | 20 | ep20-swapchain-colorspace | What is VK_EXT_swapchain_colorspace? (PRODUCED Dec 4, 2026; was Ep16, then Ep19 — renumbered to Ep20 Dec 6, 2026 in the HDR10/HDR10+ insertion) |
-| 21 | ep21-h273-cicp | What is H.273 / CICP? (MOVED UP Dec 8, 2026 from Ep29 — owner decision: it extends Ep20's label thesis; PRODUCED Dec 8, 2026 from Ep10's held beat 6 material) |
-| 22 | ep22-rgbm | What is RGBM? (PRODUCED Dec 4, 2026; was Ep21 — renumbered Dec 8, 2026 in the CICP move) |
-| 23 | ep23-bc6h | What is BC6H? (PRODUCED Dec 4, 2026; was Ep22 — renumbered Dec 8, 2026 in the CICP move) |
-| 24 | ep24-light-perception | What is Light and Perception? (was Ep23 — renumbered Dec 8, 2026 in the CICP move) |
-| 25 | ep25-optics-lenses | What is Optic and Lenses? (was Ep24 — renumbered Dec 8, 2026 in the CICP move) |
-| 26 | ep26-display-fundamentals | Display Fundamentals (was Ep25 — renumbered Dec 8, 2026 in the CICP move) |
-| 27 | ep27-projectors | Projectors Technology (was Ep26 — renumbered Dec 8, 2026 in the CICP move) |
-| 28 | ep28-screens | Screens Technology (was Ep27 — renumbered Dec 8, 2026 in the CICP move) |
-| 29 | ep29-paint | How does paint work? (was Ep28 — renumbered Dec 8, 2026 in the CICP move) |
+| 21 | ep21-rgbm | What is RGBM? (PRODUCED Dec 4, 2026; was Ep22 — renumbered Dec 19, 2026 in the CICP move back) |
+| 22 | ep22-bc6h | What is BC6H? (PRODUCED Dec 4, 2026; was Ep23 — renumbered Dec 19, 2026 in the CICP move back) |
+| 23 | ep23-light-perception | What is Light and Perception? (was Ep24 — renumbered Dec 19, 2026 in the CICP move back) |
+| 24 | ep24-optics-lenses | What is Optic and Lenses? (was Ep25 — renumbered Dec 19, 2026 in the CICP move back) |
+| 25 | ep25-display-fundamentals | Display Fundamentals (was Ep26 — renumbered Dec 19, 2026 in the CICP move back) |
+| 26 | ep26-projectors | Projectors Technology (was Ep27 — renumbered Dec 19, 2026 in the CICP move back) |
+| 27 | ep27-screens | Screens Technology (was Ep28 — renumbered Dec 19, 2026 in the CICP move back) |
+| 28 | ep28-paint | How does paint work? (was Ep29 — renumbered Dec 19, 2026 in the CICP move back) |
+| 29 | ep29-h273-cicp | What is H.273 / CICP? (MOVED BACK Dec 19, 2026 from Ep21 — owner decision: the episode is codec/format-specific and belongs towards the end, after the codecs material, immediately before the rainbow finale; this reverses the Dec 8, 2026 move up. PRODUCED Dec 8, 2026 from Ep10's held beat 6 material; beat-4 unspecified-default line corrected by splice Dec 19, 2026 — players guess by size: BT.601 for SD, BT.709 for HD) |
 | 30 | ep30-rainbow | What is a rainbow? (ADDED Dec 4, 2026 — series finale; script draft in doc-review, not yet produced, no folder yet; was Ep29 — renumbered Dec 6, 2026) |
 
 Swapchain move (owner, Dec 6, 2026): VK_EXT_swapchain_colorspace
@@ -1245,3 +1257,46 @@ next-but-one" still land on Projectors / Screens), so no
 re-records were needed; Ep20's staging (ueqVTpBPNSw) stands.
 (Superseded Dec 9, 2026: Ep20 was re-staged with the menu fix as
 K0FyxOSgSv0 and ueqVTpBPNSw was deleted — see the Ep20 manifest.)
+
+CICP move REVERSED (owner, Dec 19, 2026): H.273 / CICP moved from
+Episode 21 back to Episode 29, immediately before the rainbow
+finale — the owner judged the episode specific to video codecs and
+formats, so it belongs towards the end of the series, after the
+codecs material, rather than inside the HDR block; the Dec 8
+rationale (it extends Ep20's label thesis) was reconsidered, the
+Vulkan enums being whole colour spaces rather than the three-number
+triple. RGBM -> 21, BC6H -> 22, Light -> 23, Optics -> 24,
+Display -> 25, Projectors -> 26, Screens -> 27, Paint -> 28;
+rainbow stays 30. The 9 produced folders were renamed to match
+(ep22-rgbm -> ep21-rgbm, ep23-bc6h -> ep22-bc6h,
+ep24-light-perception -> ep23-light-perception,
+ep25-optics-lenses -> ep24-optics-lenses,
+ep26-display-fundamentals -> ep25-display-fundamentals,
+ep27-projectors -> ep26-projectors, ep28-screens -> ep27-screens,
+ep29-paint -> ep28-paint, ep21-h273-cicp -> ep29-h273-cicp),
+cards/outros regenerated at the new positional hues (RGBM 230.2°,
+BC6H 7.7°, Light 145.2°, Optics 282.7°, Display 60.2°,
+Projectors 197.7°, Screens 335.2°, Paint 112.7°, CICP 250.2°) and
+the four drawn "Episode N" corner labels updated (Light 23,
+Optics 24, Projectors 26, Paint 28). All nine episodes rebuilt on
+the VM (owner away from his Mac; VM builds authorized for now).
+The same pass spliced a corrected beat-4 line into CICP
+(single-sentence splice, Rueful Umbrella; pre-fix take kept as
+audio-umbrella/beat4-pre-default-fix.bak.mp3): the old line
+claimed a player handed no label "assumes BT.709"; the verified
+convention is resolution-based — BT.601 for standard definition,
+BT.709 for high definition (FFmpeg and mpv both resolve
+unspecified this way; H.273 itself defines no default). A BT.601
+name chip was added at the new spoken mention (series chip rule).
+Spoken cross-reference audit for this move: ONE positional
+reference breaks — CICP beat 1's "The last episode showed the
+display being told, live, at the swapchain" (its new predecessor
+is Paint, Ep28; swapchain is Ep20) — flagged to the owner,
+NOT rewritten. Display's "the next episode goes deep on
+projectors" still lands correctly (Display 25 -> Projectors 26).
+Staged-chain fallout (action deferred to the already-pending
+re-stage): the staged Unlisted descriptions for Ep20–23 carry the
+old chain — Ep20's Next names CICP (now Ep29; its next is RGBM),
+BC6H's Previous names CICP, and the staged CICP upload
+(youtu.be/Dk4OG-gGGK8) is now Ep29, so its chain position is
+wrong until re-staged. No uploads were touched or deleted.

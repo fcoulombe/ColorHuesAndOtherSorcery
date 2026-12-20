@@ -85,6 +85,11 @@ TITLES = {
 # through ep27-paint -> ep28-paint); the reserved finales became
 # ep29-h273-cicp / ep30-rainbow. Slug prefixes and public numbers
 # now agree, superseding the Nov 28 note above.
+# CICP MOVES (owner): H.273/CICP moved up to Episode 21 on Dec 8,
+# 2026, then back to Episode 29 on Dec 19, 2026 (folders renamed
+# both times). This ORDER/TITLES data was never updated for the
+# Dec 8 move, so it already carried the restored Dec 19 order;
+# folder slugs and this list agree again as of the Dec 19 rename.
 ORDER = [
     "ep1-intro", "ep2-whats-a-color-model", "ep3-hsv",
     "ep4-lms-pantone-xyz", "ep5-color-space", "ep6-dynamic-range",

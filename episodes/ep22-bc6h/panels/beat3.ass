@@ -1,0 +1,51 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 858 l 683 858 b 691 858 697 864 697 872 l 697 961 b 697 969 691 975 683 975 l 37 975 b 29 975 23 969 23 961 l 23 872 b 23 864 29 858 37 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:04.35,Cap,,0,0,0,,This is the standard compressed\Nhome for HDR data on desktop
+Dialogue: 0,0:00:04.35,0:00:05.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 228 910 l 492 910 b 500 910 506 916 506 924 l 506 961 b 506 969 500 975 492 975 l 228 975 b 220 975 214 969 214 961 l 214 924 b 214 916 220 910 228 910{\p0}
+Dialogue: 1,0:00:04.35,0:00:05.87,Cap,,0,0,0,,and console.
+Dialogue: 0,0:00:05.87,0:00:08.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 100 858 l 620 858 b 628 858 634 864 634 872 l 634 961 b 634 969 628 975 620 975 l 100 975 b 92 975 86 969 86 961 l 86 872 b 86 864 92 858 100 858{\p0}
+Dialogue: 1,0:00:05.87,0:00:08.59,Cap,,0,0,0,,Environment maps are the\Nheadline use:
+Dialogue: 0,0:00:08.59,0:00:11.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 75 858 l 645 858 b 653 858 659 864 659 872 l 659 961 b 659 969 653 975 645 975 l 75 975 b 67 975 61 969 61 961 l 61 872 b 61 864 67 858 75 858{\p0}
+Dialogue: 1,0:00:08.59,0:00:11.67,Cap,,0,0,0,,a captured sky or a rendered\Nsurrounding,
+Dialogue: 0,0:00:11.67,0:00:13.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 85 910 l 635 910 b 643 910 649 916 649 924 l 649 961 b 649 969 643 975 635 975 l 85 975 b 77 975 71 969 71 961 l 71 924 b 71 916 77 910 85 910{\p0}
+Dialogue: 1,0:00:11.67,0:00:13.41,Cap,,0,0,0,,all highlights and sun discs,
+Dialogue: 0,0:00:13.41,0:00:18.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 858 l 682 858 b 690 858 696 864 696 872 l 696 961 b 696 969 690 975 682 975 l 38 975 b 30 975 24 969 24 961 l 24 872 b 24 864 30 858 38 858{\p0}
+Dialogue: 1,0:00:13.41,0:00:18.39,Cap,,0,0,0,,stored at a byte per pixel instead\Nof the eight bytes per pixel an
+Dialogue: 0,0:00:18.39,0:00:20.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 688 858 695 864 695 872 l 695 961 b 695 969 688 975 681 975 l 39 975 b 32 975 25 969 25 961 l 25 872 b 25 864 32 858 39 858{\p0}
+Dialogue: 1,0:00:18.39,0:00:20.87,Cap,,0,0,0,,uncompressed half-float texture\Nwould cost —
+Dialogue: 0,0:00:20.87,0:00:25.37,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 65 858 l 655 858 b 662 858 669 864 669 872 l 669 961 b 669 969 662 975 655 975 l 65 975 b 58 975 51 969 51 961 l 51 872 b 51 864 58 858 65 858{\p0}
+Dialogue: 1,0:00:20.87,0:00:25.37,Cap,,0,0,0,,and sampled constantly, from\Nevery reflective surface,
+Dialogue: 0,0:00:25.37,0:00:28.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 858 l 683 858 b 691 858 697 864 697 872 l 697 961 b 697 969 691 975 683 975 l 37 975 b 29 975 23 969 23 961 l 23 872 b 23 864 29 858 37 858{\p0}
+Dialogue: 1,0:00:25.37,0:00:28.87,Cap,,0,0,0,,so the bandwidth saving matters\Nas much as the memory.
+Dialogue: 0,0:00:28.87,0:00:34.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 689 858 695 864 695 872 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 872 b 25 864 31 858 39 858{\p0}
+Dialogue: 1,0:00:28.87,0:00:34.46,Cap,,0,0,0,,HDR lightmaps live here too, and\NHDR source textures generally:
+Dialogue: 0,0:00:34.46,0:00:38.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 858 l 674 858 b 682 858 688 864 688 872 l 688 961 b 688 969 682 975 674 975 l 46 975 b 38 975 32 969 32 961 l 32 872 b 32 864 38 858 46 858{\p0}
+Dialogue: 1,0:00:34.46,0:00:38.59,Cap,,0,0,0,,anything authored in linear light\Nthat has to ship in a game
+Dialogue: 0,0:00:38.59,0:00:40.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 185 910 l 535 910 b 543 910 549 916 549 924 l 549 961 b 549 969 543 975 535 975 l 185 975 b 177 975 171 969 171 961 l 171 924 b 171 916 177 910 185 910{\p0}
+Dialogue: 1,0:00:38.59,0:00:40.20,Cap,,0,0,0,,or an application.
+Dialogue: 0,0:00:40.20,0:00:44.37,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 858 l 689 858 b 697 858 703 864 703 872 l 703 961 b 703 969 697 975 689 975 l 31 975 b 23 975 17 969 17 961 l 17 872 b 17 864 23 858 31 858{\p0}
+Dialogue: 1,0:00:40.20,0:00:44.37,Cap,,0,0,0,,One absence to know: there is no\Nalpha channel.
+Dialogue: 0,0:00:44.37,0:00:47.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 156 910 l 564 910 b 571 910 578 916 578 924 l 578 961 b 578 969 571 975 564 975 l 156 975 b 149 975 142 969 142 961 l 142 924 b 142 916 149 910 156 910{\p0}
+Dialogue: 1,0:00:44.37,0:00:47.22,Cap,,0,0,0,,BC6H is colour only.
+Dialogue: 0,0:00:47.22,0:00:51.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 105 858 l 615 858 b 622 858 629 864 629 872 l 629 961 b 629 969 622 975 615 975 l 105 975 b 98 975 91 969 91 961 l 91 872 b 91 864 98 858 105 858{\p0}
+Dialogue: 1,0:00:47.22,0:00:51.65,Cap,,0,0,0,,Alpha belongs to BC7, the\Nfamily's LDR member,
+Dialogue: 0,0:00:51.65,0:00:56.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 693 858 699 864 699 872 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 872 b 21 864 27 858 35 858{\p0}
+Dialogue: 1,0:00:51.65,0:00:56.39,Cap,,0,0,0,,and HDR data that truly needs an\Nalpha channel goes elsewhere —
+Dialogue: 0,0:00:56.39,0:00:59.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 134 910 l 586 910 b 594 910 600 916 600 924 l 600 961 b 600 969 594 975 586 975 l 134 975 b 126 975 120 969 120 961 l 120 924 b 120 916 126 910 134 910{\p0}
+Dialogue: 1,0:00:56.39,0:00:59.11,Cap,,0,0,0,,usually plain half float.
+Dialogue: 0,0:00:59.11,0:01:00.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 141 910 l 579 910 b 587 910 593 916 593 924 l 593 961 b 593 969 587 975 579 975 l 141 975 b 133 975 127 969 127 961 l 127 924 b 127 916 133 910 141 910{\p0}
+Dialogue: 1,0:00:59.11,0:01:00.26,Cap,,0,0,0,,Within its job, though,
+Dialogue: 0,0:01:00.26,0:01:04.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 102 858 l 618 858 b 626 858 632 864 632 872 l 632 961 b 632 969 626 975 618 975 l 102 975 b 94 975 88 969 88 961 l 88 872 b 88 864 94 858 102 858{\p0}
+Dialogue: 1,0:01:00.26,0:01:04.78,Cap,,0,0,0,,nothing about BC6H is a\Ncompromise you manage.
+Dialogue: 0,0:01:04.78,0:01:07.37,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 858 l 674 858 b 682 858 688 864 688 872 l 688 961 b 688 969 682 975 674 975 l 46 975 b 38 975 32 969 32 961 l 32 872 b 32 864 38 858 46 858{\p0}
+Dialogue: 1,0:01:04.78,0:01:07.37,Cap,,0,0,0,,You compress, you sample, you\Nget light.

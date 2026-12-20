@@ -1,0 +1,49 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 68 858 l 652 858 b 660 858 666 864 666 872 l 666 961 b 666 969 660 975 652 975 l 68 975 b 60 975 54 969 54 961 l 54 872 b 54 864 60 858 68 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:03.74,Cap,,0,0,0,,Which brings the comparison\Nthis pair of episodes is really
+Dialogue: 0,0:00:03.74,0:00:05.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 290 910 l 430 910 b 438 910 444 916 444 924 l 444 961 b 444 969 438 975 430 975 l 290 975 b 282 975 276 969 276 961 l 276 924 b 276 916 282 910 290 910{\p0}
+Dialogue: 1,0:00:03.74,0:00:05.09,Cap,,0,0,0,,about.
+Dialogue: 0,0:00:05.09,0:00:10.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 688 858 694 864 694 872 l 694 961 b 694 969 688 975 680 975 l 40 975 b 32 975 26 969 26 961 l 26 872 b 26 864 32 858 40 858{\p0}
+Dialogue: 1,0:00:05.09,0:00:10.94,Cap,,0,0,0,,BC6H and RGBM solve the same\Nproblem — HDR data,
+Dialogue: 0,0:00:10.94,0:00:14.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 82 858 l 638 858 b 646 858 652 864 652 872 l 652 961 b 652 969 646 975 638 975 l 82 975 b 74 975 68 969 68 961 l 68 872 b 68 864 74 858 82 858{\p0}
+Dialogue: 1,0:00:10.94,0:00:14.20,Cap,,0,0,0,,limited bits — from opposite\Nends.
+Dialogue: 0,0:00:14.20,0:00:18.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 106 858 l 614 858 b 622 858 628 864 628 872 l 628 961 b 628 969 622 975 614 975 l 106 975 b 98 975 92 969 92 961 l 92 872 b 92 864 98 858 106 858{\p0}
+Dialogue: 1,0:00:14.20,0:00:18.61,Cap,,0,0,0,,BC6H is a real format: the\Nhardware knows it,
+Dialogue: 0,0:00:18.61,0:00:20.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 69 910 l 651 910 b 659 910 665 916 665 924 l 665 961 b 665 969 659 975 651 975 l 69 975 b 61 975 55 969 55 961 l 55 924 b 55 916 61 910 69 910{\p0}
+Dialogue: 1,0:00:18.61,0:00:20.59,Cap,,0,0,0,,decompresses it at sampling,
+Dialogue: 0,0:00:20.59,0:00:22.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 122 858 l 598 858 b 606 858 612 864 612 872 l 612 961 b 612 969 606 975 598 975 l 122 975 b 114 975 108 969 108 961 l 108 872 b 108 864 114 858 122 858{\p0}
+Dialogue: 1,0:00:20.59,0:00:22.80,Cap,,0,0,0,,filters the decoded light\Ncorrectly,
+Dialogue: 0,0:00:22.80,0:00:25.93,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 910 l 684 910 b 692 910 698 916 698 924 l 698 961 b 698 969 692 975 684 975 l 36 975 b 28 975 22 969 22 961 l 22 924 b 22 916 28 910 36 910{\p0}
+Dialogue: 1,0:00:22.80,0:00:25.93,Cap,,0,0,0,,and asks nothing of your shader.
+Dialogue: 0,0:00:25.93,0:00:28.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 858 l 689 858 b 697 858 703 864 703 872 l 703 961 b 703 969 697 975 689 975 l 31 975 b 23 975 17 969 17 961 l 17 872 b 17 864 23 858 31 858{\p0}
+Dialogue: 1,0:00:25.93,0:00:28.50,Cap,,0,0,0,,Its values are linear light from the\Nstart;
+Dialogue: 0,0:00:28.50,0:00:33.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 68 858 l 652 858 b 660 858 666 864 666 872 l 666 961 b 666 969 660 975 652 975 l 68 975 b 60 975 54 969 54 961 l 54 872 b 54 864 60 858 68 858{\p0}
+Dialogue: 1,0:00:28.50,0:00:33.83,Cap,,0,0,0,,there is no dial to tune and no\Ndecode to write.
+Dialogue: 0,0:00:33.83,0:00:37.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 50 858 l 670 858 b 677 858 684 864 684 872 l 684 961 b 684 969 677 975 670 975 l 50 975 b 43 975 36 969 36 961 l 36 872 b 36 864 43 858 50 858{\p0}
+Dialogue: 1,0:00:33.83,0:00:37.89,Cap,,0,0,0,,RGBM is what you reach for\Nwhen none of that is on offer —
+Dialogue: 0,0:00:37.89,0:00:41.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 688 858 694 864 694 872 l 694 961 b 694 969 688 975 680 975 l 40 975 b 32 975 26 969 26 961 l 26 872 b 26 864 32 858 40 858{\p0}
+Dialogue: 1,0:00:37.89,0:00:41.20,Cap,,0,0,0,,when the hardware gives you an\Nordinary eight-bit texture
+Dialogue: 0,0:00:41.20,0:00:44.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 858 l 687 858 b 695 858 701 864 701 872 l 701 961 b 701 969 695 975 687 975 l 33 975 b 25 975 19 969 19 961 l 19 872 b 19 864 25 858 33 858{\p0}
+Dialogue: 1,0:00:41.20,0:00:44.20,Cap,,0,0,0,,and an alpha channel and wishes\Nyou luck.
+Dialogue: 0,0:00:44.20,0:00:45.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 155 910 l 565 910 b 573 910 579 916 579 924 l 579 961 b 579 969 573 975 565 975 l 155 975 b 147 975 141 969 141 961 l 141 924 b 141 916 147 910 155 910{\p0}
+Dialogue: 1,0:00:44.20,0:00:45.87,Cap,,0,0,0,,One is compression.
+Dialogue: 0,0:00:45.87,0:00:47.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 166 910 l 554 910 b 562 910 568 916 568 924 l 568 961 b 568 969 562 975 554 975 l 166 975 b 158 975 152 969 152 961 l 152 924 b 152 916 158 910 166 910{\p0}
+Dialogue: 1,0:00:45.87,0:00:47.98,Cap,,0,0,0,,The other is a trick.
+Dialogue: 0,0:00:47.98,0:00:53.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 858 l 674 858 b 682 858 688 864 688 872 l 688 961 b 688 969 682 975 674 975 l 46 975 b 38 975 32 969 32 961 l 32 872 b 32 864 38 858 46 858{\p0}
+Dialogue: 1,0:00:47.98,0:00:53.46,Cap,,0,0,0,,If your platform has BC6H, and\Non desktop and console it does,
+Dialogue: 0,0:00:53.46,0:00:55.37,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 199 910 l 521 910 b 529 910 535 916 535 924 l 535 961 b 535 969 529 975 521 975 l 199 975 b 191 975 185 969 185 961 l 185 924 b 185 916 191 910 199 910{\p0}
+Dialogue: 1,0:00:53.46,0:00:55.37,Cap,,0,0,0,,the trick retires:
+Dialogue: 0,0:00:55.37,0:00:58.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 858 l 691 858 b 699 858 705 864 705 872 l 705 961 b 705 969 699 975 691 975 l 29 975 b 21 975 15 969 15 961 l 15 872 b 15 864 21 858 29 858{\p0}
+Dialogue: 1,0:00:55.37,0:00:58.59,Cap,,0,0,0,,your HDR textures live in a format\Nthat treats them
+Dialogue: 0,0:00:58.59,0:01:00.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 87 910 l 633 910 b 641 910 647 916 647 924 l 647 961 b 647 969 641 975 633 975 l 87 975 b 79 975 73 969 73 961 l 73 924 b 73 916 79 910 87 910{\p0}
+Dialogue: 1,0:00:58.59,0:01:00.39,Cap,,0,0,0,,as light all the way through.

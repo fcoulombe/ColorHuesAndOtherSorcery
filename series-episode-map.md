@@ -101,6 +101,23 @@ added the same day (script draft in doc-review/). The series is
 now 29 episodes. The Google Doc's tags were NOT renumbered for
 this either.
 
+**CICP move reversed (Dec 19, 2026, owner decision):** Episode 21,
+"What is H.273 / CICP?", moved back to Episode 29, immediately
+before the rainbow finale — the episode is specific to video
+codecs and formats, so it belongs towards the end of the series,
+after the codecs material, rather than inside the HDR block; this
+reverses the Dec 8, 2026 move up. Episodes 22–29 (RGBM, BC6H,
+Light and Perception, Optics and Lenses, Display Fundamentals,
+Projectors, Screens, Paint) each shifted down one number to
+21–28. Folder slugs were renamed to match the same day (full
+old → new mapping in Context.md), intro/outro cards regenerated
+at the new numbers' golden-angle hues, and the nine episodes
+rebuilt. The same pass spliced a corrected beat-4 line into the
+CICP episode (unspecified defaults are resolution-based: BT.601
+for SD, BT.709 for HD — H.273 itself defines no default). The
+Google Doc carries no Episode tags for these episodes, so no
+Doc tags change.
+
 1. **Colors are complicated** (Intro tab) — BUILT (7-beat version Nov 25)
    Color · Real World Application · The Dress: Perception
 2. **What is a Color Model? RGB and CMKY** [sic] (Color Fundamental) — BUILT as "What is a Color Model?"
@@ -141,23 +158,23 @@ this either.
     PQ base + dynamic per-scene metadata and colourist trims · HDR10+ as the open rival · the licensed, certified ecosystem
 20. **What is VK_EXT_swapchain_colorspace?** — PRODUCED Dec 4, 2026 (folder ep20-swapchain-colorspace; renamed from ep16-swapchain-colorspace Dec 6, 2026 to match the episode number) — **was 16, then 19** (moved after Dolby Vision Dec 6, 2026; renumbered to 20 by the HDR10/HDR10+ insertion)
     The swapchain colour space as signalling, not conversion: VkColorSpaceKHR paired with the surface format · the menu of meanings · the HDR signals (PQ, HLG) · negotiating with the surface
-21. **What is H.273 / CICP?** — PRODUCED Dec 8, 2026 (folder ep21-h273-cicp) — **was 29** (moved up Dec 8, 2026, owner decision: it extends Ep20's label thesis)
-    The dictionary for labeling pictures: three code points (primaries / transfer / matrix) riding in streams and files (H.264/H.265 VUI, MP4 colr/nclx, AV1, PNG cICP) · the range flag · 2 = unspecified, and what breaks when the label is wrong or missing
-22. **What is RGBM?** — PRODUCED Dec 4, 2026 (folder ep22-rgbm; renamed from ep21-rgbm Dec 8, 2026 to match the episode number) — **was 21** (renumbered Dec 8, 2026 in the CICP move)
+21. **What is RGBM?** — PRODUCED Dec 4, 2026 (folder ep21-rgbm; renamed from ep22-rgbm Dec 19, 2026 to match the episode number) — **was 22** (renumbered Dec 19, 2026 in the CICP move back; before that it was 21 until the Dec 8, 2026 CICP move)
     HDR in an eight-bit texture: divide by a shared multiplier, park it in alpha · filtering the encoded values · lightmaps, probes, mobile HDR
-23. **What is BC6H?** — PRODUCED Dec 4, 2026 (folder ep23-bc6h; renamed from ep22-bc6h Dec 8, 2026 to match the episode number) — **was 22** (renumbered Dec 8, 2026 in the CICP move)
+22. **What is BC6H?** — PRODUCED Dec 4, 2026 (folder ep22-bc6h; renamed from ep23-bc6h Dec 19, 2026 to match the episode number) — **was 23** (renumbered Dec 19, 2026 in the CICP move back)
     The block-compression format built for HDR: linear half-float-range values in 4×4 blocks · environment maps and HDR lightmaps · no alpha (that is BC7)
-24. **What is Light and Perception?** (Color Fundamental) — TEXT — **was 23** (renumbered Dec 8, 2026 in the CICP move)
+23. **What is Light and Perception?** (Color Fundamental) — TEXT — **was 24** (renumbered Dec 19, 2026 in the CICP move back)
     The Human Visual System · Light · Color Temperature · Contrast
-25. **What is Optic and Lenses?** (Camera tab) — TEXT — **was 24** (renumbered Dec 8, 2026 in the CICP move)
+24. **What is Optic and Lenses?** (Camera tab) — TEXT — **was 25** (renumbered Dec 19, 2026 in the CICP move back)
     Luminance · Candela · Exposure · F-Number · Exposure Range (link only) · White Balance
-26. **Display Fundamentals** (Displays tab) — TEXT — **was 25** (renumbered Dec 8, 2026 in the CICP move)
+25. **Display Fundamentals** (Displays tab) — TEXT — **was 26** (renumbered Dec 19, 2026 in the CICP move back)
     Contrast Ratio · TV/CRT tube · Projectors (chip + light source) · Screens (IPS/VA bare)
-27. **Projectors Technology** (Displays tab) — TEXT — **was 26** (renumbered Dec 8, 2026 in the CICP move)
+26. **Projectors Technology** (Displays tab) — TEXT — **was 27** (renumbered Dec 19, 2026 in the CICP move back)
     By imaging chip: DLP · 3LCD/LCD · LCoS — By light source: UHP lamp · LED · Laser-phosphor · RGB laser · RGBW / white-vs-colour brightness note
-28. **Screens Technology** (Displays tab) — TEXT — **was 27** (renumbered Dec 8, 2026 in the CICP move)
+27. **Screens Technology** (Displays tab) — TEXT — **was 28** (renumbered Dec 19, 2026 in the CICP move back)
     LCD/LED-LCD · Mini-LED · QLED · OLED · MicroLED · Plasma (historic) · IPS/VA (bare headings, no text)
-29. **How does paint work?** (Paint tab) — TEXT, source-quality problem — **was 28** (renumbered Dec 8, 2026 in the CICP move)
+28. **How does paint work?** (Paint tab) — TEXT, source-quality problem — **was 29** (renumbered Dec 19, 2026 in the CICP move back)
+29. **What is H.273 / CICP?** — PRODUCED Dec 8, 2026 (folder ep29-h273-cicp; renamed from ep21-h273-cicp Dec 19, 2026 to match the episode number) — **was 21** (moved back Dec 19, 2026, owner decision: the episode is codec/format-specific and belongs towards the end, after the codecs material, immediately before the rainbow finale; this reverses the Dec 8, 2026 move up)
+    The dictionary for labeling pictures: three code points (primaries / transfer / matrix) riding in streams and files (H.264/H.265 VUI, MP4 colr/nclx, AV1, PNG cICP) · the range flag · 2 = unspecified, and what breaks when the label is wrong or missing
     No paint-specific research in the tab; the paint-relevant material is the subtractive cluster: Subtractive Color (dyes/pigments/painting, Kubelka–Munk) · CMYK · Cyan · Magenta · Yellow · Black. The rest of the tab duplicates the general survey from Episodes 1–29.
 30. **What is a rainbow?** — SCRIPT DRAFT Dec 4, 2026 (doc-review/) — not yet produced; series finale (owner decision Dec 4, 2026) — **was 29** (renumbered Dec 6, 2026)
     How rainbows work, explained by animating light: refraction and dispersion in raindrops · the 42° primary bow · the 51° secondary bow with reversed colours
