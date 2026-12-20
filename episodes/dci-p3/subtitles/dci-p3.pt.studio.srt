@@ -1,0 +1,151 @@
+1
+00:00:10,000 --> 00:00:14,543
+DCI-P3 é uma gama de cores nascida no cinema.
+
+2
+00:00:14,543 --> 00:00:18,582
+Foi introduzido em 2005 pela Digital Cinema Initiatives,
+
+3
+00:00:18,582 --> 00:00:22,115
+como parte da especificação DCDM que define
+
+4
+00:00:22,115 --> 00:00:26,658
+como os filmes são empacotados para distribuição em salas.
+
+5
+00:00:26,658 --> 00:00:32,211
+No diagrama de cromaticidade, seu triângulo vai muito além do sRGB.
+
+6
+00:00:32,211 --> 00:00:37,277
+Por que o triângulo do P3 tem exatamente esse tamanho?
+
+7
+00:00:37,277 --> 00:00:40,317
+Ele não foi escolhido ao acaso.
+
+8
+00:00:40,317 --> 00:00:47,409
+Em 1980, Michael Pointer mediu as cores que as superfícies reais refletem — tintas,
+
+9
+00:00:47,409 --> 00:00:50,955
+tecidos, pele, folhas — sob luz difusa.
+
+10
+00:00:50,955 --> 00:00:58,048
+Esse conjunto medido, a gama de Pointer, preenche 47,9% do diagrama xy CIE 1931.
+
+11
+00:00:58,048 --> 00:01:05,140
+E desde então, é a régua pela qual cada espaço de cor é avaliado:
+
+12
+00:01:05,140 --> 00:01:10,207
+quanto da gama de Pointer o seu triângulo consegue cobrir?
+
+13
+00:01:10,207 --> 00:01:12,740
+O sRGB cobre 69,4% dela.
+
+14
+00:01:12,740 --> 00:01:14,766
+O P3 cobre 86,9%.
+
+15
+00:01:14,766 --> 00:01:17,299
+O Rec. 2020 cobre 99,9%.
+
+16
+00:01:17,299 --> 00:01:23,378
+Então, quando este episódio chama o P3 de régua da gama ampla,
+
+17
+00:01:23,378 --> 00:01:26,418
+ele se apoia em uma medição.
+
+18
+00:01:26,418 --> 00:01:30,323
+Display P3 pega nesses mesmos primários e os reempacota
+
+19
+00:01:30,323 --> 00:01:33,361
+como um espaço de exibição RGB comum.
+
+20
+00:01:33,361 --> 00:01:39,870
+O ponto branco passa para D65, o branco padrão das telas do dia a dia,
+
+21
+00:01:39,870 --> 00:01:44,209
+e a curva de transferência é a familiar curva sRGB.
+
+22
+00:01:44,209 --> 00:01:48,982
+A Apple o introduziu em 2015, no iMac e no iPhone,
+
+23
+00:01:48,982 --> 00:01:52,887
+e ele está descrito no documento SMPTE EG 432-1.
+
+24
+00:01:52,887 --> 00:02:00,264
+Quando um telefone ou monitor se gaba de P3 hoje, é deste P3 que ele está falando.
+
+25
+00:02:00,264 --> 00:02:06,170
+Desenhe os dois espaços, e os dois triângulos caem exatamente um sobre o outro —
+
+26
+00:02:06,170 --> 00:02:07,744
+mesmos primários, mesmo contorno.
+
+27
+00:02:07,744 --> 00:02:10,500
+As diferenças reais se escondem nos detalhes.
+
+28
+00:02:10,500 --> 00:02:12,075
+Primeiro, o ponto branco.
+
+29
+00:02:12,075 --> 00:02:15,619
+O DCI-P3 mira em um branco de sala especial,
+
+30
+00:02:15,619 --> 00:02:21,918
+visivelmente mais verde que a luz do dia, enquanto o Display P3 usa o simples D65.
+
+31
+00:02:21,918 --> 00:02:23,099
+Segundo, a transferência.
+
+32
+00:02:23,099 --> 00:02:27,036
+A versão de cinema é um gama puro de 2,6,
+
+33
+00:02:27,036 --> 00:02:31,367
+masterizada para uma sala escura a 48 candelas por metro quadrado,
+
+34
+00:02:31,367 --> 00:02:36,485
+e os filmes viajam dentro de um DCP como X′Y′Z′ de 12 bits.
+
+35
+00:02:36,485 --> 00:02:41,997
+O Display P3 funciona no brilho normal de uma tela, com a curva sRGB.
+
+36
+00:02:41,997 --> 00:02:49,084
+Confunda os dois — faça a gradação em um, exiba como o outro — e os brancos mudam,
+
+37
+00:02:49,084 --> 00:02:51,840
+e os tons médios mudam de contraste.
+
+38
+00:02:51,840 --> 00:02:55,777
+É o mesmo P3, e não é a mesma imagem.

@@ -1,0 +1,183 @@
+1
+00:00:10,000 --> 00:00:13,507
+DCI-P3 is a color gamut born in the cinema.
+
+2
+00:00:13,507 --> 00:00:17,404
+It was introduced in two thousand five by Digital Cinema
+
+3
+00:00:17,404 --> 00:00:20,131
+Initiatives, as part of the DCDM specification
+
+4
+00:00:20,131 --> 00:00:23,249
+that defines how movies are packaged for theatrical
+
+5
+00:00:23,249 --> 00:00:28,314
+distribution.
+
+6
+00:00:28,314 --> 00:00:32,211
+On the chromaticity diagram, its triangle reaches well past sRGB.
+
+7
+00:00:32,211 --> 00:00:36,248
+Why is P3's triangle exactly that size?
+
+8
+00:00:36,248 --> 00:00:39,708
+It was not picked at random.
+
+9
+00:00:39,708 --> 00:00:44,321
+In nineteen eighty, Michael Pointer measured the colors
+
+10
+00:00:44,321 --> 00:00:50,088
+that real surfaces reflect — paints, fabrics, skin, leaves —
+
+11
+00:00:50,088 --> 00:00:51,818
+under diffuse light.
+
+12
+00:00:51,818 --> 00:00:54,701
+That measured set, Pointer's gamut,
+
+13
+00:00:54,701 --> 00:00:59,891
+fills 47.9% of the CIE 1931 x y diagram.
+
+14
+00:00:59,891 --> 00:01:01,621
+And ever since,
+
+15
+00:01:01,621 --> 00:01:07,388
+it is the yardstick every color space gets graded against:
+
+16
+00:01:07,388 --> 00:01:12,578
+how much of Pointer's gamut can your triangle cover?
+
+17
+00:01:12,578 --> 00:01:14,308
+sRGB covers 69.4%.
+
+18
+00:01:14,308 --> 00:01:16,038
+P3 covers 86.9%.
+
+19
+00:01:16,038 --> 00:01:18,345
+Rec. 2020 covers 99.9%.
+
+20
+00:01:18,345 --> 00:01:23,535
+So when this episode calls P3 the wide-gamut yardstick,
+
+21
+00:01:23,535 --> 00:01:26,418
+it stands on a measurement.
+
+22
+00:01:26,418 --> 00:01:30,534
+Display P3 takes those same primaries and repackages them
+
+23
+00:01:30,534 --> 00:01:33,279
+as an ordinary RGB display space.
+
+24
+00:01:33,279 --> 00:01:36,023
+The white point moves to D65,
+
+25
+00:01:36,023 --> 00:01:38,767
+the standard white of everyday screens,
+
+26
+00:01:38,767 --> 00:01:42,884
+and the transfer curve is the familiar sRGB curve.
+
+27
+00:01:42,884 --> 00:01:46,085
+Apple introduced it in two thousand fifteen,
+
+28
+00:01:46,085 --> 00:01:48,830
+on the iMac and the iPhone,
+
+29
+00:01:48,830 --> 00:01:52,946
+and it is written down as SMPTE EG 432-1.
+
+30
+00:01:52,946 --> 00:01:57,520
+When a phone or a monitor brags about P3 today,
+
+31
+00:01:57,520 --> 00:02:00,264
+this is the P3 it means.
+
+32
+00:02:00,264 --> 00:02:01,640
+Plot both spaces,
+
+33
+00:02:01,640 --> 00:02:07,146
+and the two triangles land exactly on top of each other —
+
+34
+00:02:07,146 --> 00:02:08,981
+same primaries, same outline.
+
+35
+00:02:08,981 --> 00:02:12,651
+The real differences hide in the fine print.
+
+36
+00:02:12,651 --> 00:02:14,486
+First, the white point.
+
+37
+00:02:14,486 --> 00:02:17,698
+DCI-P3 aims at a special theater white,
+
+38
+00:02:17,698 --> 00:02:22,286
+noticeably greener than daylight, while Display P3 uses plain D65.
+
+39
+00:02:22,286 --> 00:02:23,662
+Second, the transfer.
+
+40
+00:02:23,662 --> 00:02:27,791
+The cinema version is a pure gamma of 2.6,
+
+41
+00:02:27,791 --> 00:02:31,461
+mastered for a dark room at 48 cd/m²,
+
+42
+00:02:31,461 --> 00:02:35,590
+and films travel inside a DCP as 12-bit X′Y′Z′.
+
+43
+00:02:35,590 --> 00:02:40,178
+Display P3 runs at screen brightness, on the sRGB curve.
+
+44
+00:02:40,178 --> 00:02:46,143
+Confuse the two — grade in one, show it as the other —
+
+45
+00:02:46,143 --> 00:02:50,272
+and the whites shift, and the midtones change contrast.
+
+46
+00:02:50,272 --> 00:02:55,777
+It is the same P3, and it is not the same picture.

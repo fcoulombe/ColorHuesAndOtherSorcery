@@ -18,7 +18,7 @@ full clean before a from-scratch build.
 
 Usage (same episode selection as build_all.py):
   python3 clean_all.py                     # all episodes
-  python3 clean_all.py ep24-optics-lenses   # one episode
+  python3 clean_all.py optics-lenses   # one episode
   python3 clean_all.py ep3 ep5 ep16        # several, by number or folder name
   python3 clean_all.py --from ep7          # from this episode onward
   python3 clean_all.py --dry-run ep8       # show what would be deleted
@@ -29,29 +29,32 @@ Typical rebuild:
   PATH=/opt/homebrew/opt/ffmpeg-full/bin:$PATH python3 build_all.py ep3 ep4 ep5
 """
 import glob
+import json
 import os
 import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 EPS = os.path.join(ROOT, "episodes")
 
-# Final series order (owner, Dec 4, 2026: Ep11 split + rainbow
-# finale, 29 episodes) -- same list as build_all.py. Episodes 16-21,
-# 28 and 29 are drafts/planned only (no folders yet); all_slugs()
-# filters by os.path.isdir.
-# FOLDER RENAME (owner, Dec 6, 2026): produced folders renamed to
-# match episode numbers (see the note in build_all.py); the reserved
-# finales are now ep29-h273-cicp / ep30-rainbow.
-CANONICAL = [
-    "ep1-intro", "ep2-whats-a-color-model", "ep3-hsv", "ep4-lms-pantone-xyz",
-    "ep5-color-space", "ep6-dynamic-range", "ep7-sdr", "ep8-srgb-texture",
-    "ep9-lut", "ep10-bt-standards", "ep11-ycbcr", "ep12-ycbcr-matrix",
-    "ep13-ycbcr-texture", "ep14-dci-p3", "ep15-hdr",
-    "ep16-pq", "ep17-hlog", "ep18-hdr10-hdr10plus", "ep19-dolby-vision", "ep20-swapchain-colorspace",
-    "ep21-rgbm", "ep22-bc6h", "ep23-light-perception",
-    "ep24-optics-lenses", "ep25-display-fundamentals", "ep26-projectors",
-    "ep27-screens", "ep28-paint", "ep29-h273-cicp", "ep30-rainbow",
-]
+# Canonical series order -- DERIVED from build-tools/sections.json
+# since the sections refactor (owner decisions, Dec 20, 2026): the
+# series is grouped into sections, episode folders are NUMBERLESS
+# slugs, and the flat episode number is simply the position in the
+# concatenated sections (+ finale). sections.json is the single
+# source of truth -- a reshuffle edits that file only; nothing here
+# (or anywhere else) keeps a hard-coded numbered order any more.
+def _load_canonical():
+    path = os.path.join(ROOT, "build-tools", "sections.json")
+    with open(path) as f:
+        data = json.load(f)
+    slugs = [e["slug"] for sec in data["sections"] for e in sec["episodes"]]
+    fin = data.get("finale")
+    if fin:
+        slugs.append(fin["slug"])
+    return slugs
+
+
+CANONICAL = _load_canonical()
 
 
 def all_slugs():
@@ -61,10 +64,14 @@ def all_slugs():
 def resolve(arg, slugs):
     if arg in slugs:
         return arg
+    # epN = the flat episode number, resolved through the
+    # sections.json-derived CANONICAL order (slugs carry no numbers
+    # since the Dec 20, 2026 sections refactor).
     if arg.startswith("ep") and arg[2:].isdigit():
         n = int(arg[2:])
-        for s in slugs:
-            if int(s.split("-")[0][2:]) == n:
+        if 1 <= n <= len(CANONICAL):
+            s = CANONICAL[n - 1]
+            if s in slugs:
                 return s
     return None
 

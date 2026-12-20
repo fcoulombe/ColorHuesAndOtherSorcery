@@ -1,0 +1,155 @@
+1
+00:00:10,000 --> 00:00:14,243
+RGB stores brightness three times, once in every channel.
+
+2
+00:00:14,243 --> 00:00:16,600
+For video, that is wasteful.
+
+3
+00:00:16,600 --> 00:00:21,314
+Y′CbCr is a family of color spaces used across video
+
+4
+00:00:21,314 --> 00:00:25,557
+and photo pipelines, in JPEG, MPEG, DVB, and Blu-ray.
+
+5
+00:00:25,557 --> 00:00:27,914
+It separates brightness from color,
+
+6
+00:00:27,914 --> 00:00:31,686
+into one brightness channel and two color channels.
+
+7
+00:00:31,686 --> 00:00:36,871
+Once they are separate, the color can be stored more cheaply,
+
+8
+00:00:36,871 --> 00:00:39,700
+and the picture still looks right.
+
+9
+00:00:39,700 --> 00:00:42,758
+Y′CbCr was not invented for computers.
+
+10
+00:00:42,758 --> 00:00:47,855
+It was invented for television, and television had a problem.
+
+11
+00:00:47,855 --> 00:00:52,443
+Millions of black-and-white sets were already in people's homes,
+
+12
+00:00:52,443 --> 00:00:57,030
+and colour broadcasts still had to work on them.
+
+13
+00:00:57,030 --> 00:01:00,598
+So engineers split the picture in two:
+
+14
+00:01:00,598 --> 00:01:03,147
+one signal carrying brightness alone,
+
+15
+00:01:03,147 --> 00:01:07,734
+which the old sets could show, and a second,
+
+16
+00:01:07,734 --> 00:01:11,302
+much narrower signal carrying only the colour.
+
+17
+00:01:11,302 --> 00:01:12,831
+Airwaves were precious,
+
+18
+00:01:12,831 --> 00:01:18,438
+and the eye cares far more about brightness detail than colour
+
+19
+00:01:18,438 --> 00:01:21,496
+detail, so colour got the scraps.
+
+20
+00:01:21,496 --> 00:01:24,045
+PAL called its split YUV.
+
+21
+00:01:24,045 --> 00:01:26,083
+NTSC called its YIQ.
+
+22
+00:01:26,083 --> 00:01:30,671
+When video went digital, that same split was digitised.
+
+23
+00:01:30,671 --> 00:01:32,200
+That is Y′CbCr.
+
+24
+00:01:32,200 --> 00:01:35,524
+So why does the remap save anything?
+
+25
+00:01:35,524 --> 00:01:39,322
+In RGB, the three channels are strongly correlated:
+
+26
+00:01:39,322 --> 00:01:44,545
+most of what green says, red and blue are already saying.
+
+27
+00:01:44,545 --> 00:01:46,919
+Brightness is stored three times,
+
+28
+00:01:46,919 --> 00:01:49,767
+and that repetition is the redundancy.
+
+29
+00:01:49,767 --> 00:01:52,616
+The remap spends the bits unevenly.
+
+30
+00:01:52,616 --> 00:01:57,364
+Brightness is concentrated into the Y′ once, at full precision,
+
+31
+00:01:57,364 --> 00:02:03,062
+and Cb and Cr carry only what is left: the colour differences.
+
+32
+00:02:03,062 --> 00:02:06,385
+Colour detail is where the savings hide.
+
+33
+00:02:06,385 --> 00:02:09,709
+The eye cannot separate fine colour detail,
+
+34
+00:02:09,709 --> 00:02:14,457
+or the extreme saturated corners RGB was spending codes on.
+
+35
+00:02:14,457 --> 00:02:16,356
+Convert back to RGB,
+
+36
+00:02:16,356 --> 00:02:21,579
+and the round trip shows its cost in one place only:
+
+37
+00:02:21,579 --> 00:02:23,478
+the edges between colours.
+
+38
+00:02:23,478 --> 00:02:26,802
+Twenty-four bits per pixel become about twelve.
+
+39
+00:02:26,802 --> 00:02:30,600
+Next time, we take the conversion itself apart.

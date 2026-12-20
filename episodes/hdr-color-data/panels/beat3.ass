@@ -1,0 +1,71 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:06.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 77 858 l 643 858 b 651 858 657 864 657 872 l 657 961 b 657 969 651 975 643 975 l 77 975 b 69 975 63 969 63 961 l 63 872 b 63 864 69 858 77 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:06.39,Cap,,0,0,0,,On the GPU, it is a first-class\Ntexture format — RGBA16F,
+Dialogue: 0,0:00:06.39,0:00:08.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 59 910 l 661 910 b 669 910 675 916 675 924 l 675 961 b 675 969 669 975 661 975 l 59 975 b 51 975 45 969 45 961 l 45 924 b 45 916 51 910 59 910{\p0}
+Dialogue: 1,0:00:06.39,0:00:08.72,Cap,,0,0,0,,four half channels — sampled,
+Dialogue: 0,0:00:08.72,0:00:12.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 48 858 l 672 858 b 680 858 686 864 686 872 l 686 961 b 686 969 680 975 672 975 l 48 975 b 40 975 34 969 34 961 l 34 872 b 34 864 40 858 48 858{\p0}
+Dialogue: 1,0:00:08.72,0:00:12.02,Cap,,0,0,0,,filtered and blended natively by\Nthe hardware.
+Dialogue: 0,0:00:12.02,0:00:16.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 68 858 l 652 858 b 660 858 666 864 666 872 l 666 961 b 666 969 660 975 652 975 l 68 975 b 60 975 54 969 54 961 l 54 872 b 54 864 60 858 68 858{\p0}
+Dialogue: 1,0:00:12.02,0:00:16.24,Cap,,0,0,0,,Render into it, and brightness\Npiles up far past one,
+Dialogue: 0,0:00:16.24,0:00:18.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 105 910 l 615 910 b 623 910 629 916 629 924 l 629 961 b 629 969 623 975 615 975 l 105 975 b 97 975 91 969 91 961 l 91 924 b 91 916 97 910 105 910{\p0}
+Dialogue: 1,0:00:16.24,0:00:18.04,Cap,,0,0,0,,waiting for tone mapping.
+Dialogue: 0,0:00:18.04,0:00:22.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 107 858 l 613 858 b 621 858 627 864 627 872 l 627 961 b 627 969 621 975 613 975 l 107 975 b 99 975 93 969 93 961 l 93 872 b 93 864 99 858 107 858{\p0}
+Dialogue: 1,0:00:18.04,0:00:22.28,Cap,,0,0,0,,It is also the scRGB of the\Nswapchain episode:
+Dialogue: 0,0:00:22.28,0:00:26.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 858 l 677 858 b 685 858 691 864 691 872 l 691 961 b 691 969 685 975 677 975 l 43 975 b 35 975 29 969 29 961 l 29 872 b 29 864 35 858 43 858{\p0}
+Dialogue: 1,0:00:22.28,0:00:26.41,Cap,,0,0,0,,floating point, linear, below zero\Nand above one.
+Dialogue: 0,0:00:26.41,0:00:30.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 67 858 l 653 858 b 661 858 667 864 667 872 l 667 961 b 667 969 661 975 653 975 l 67 975 b 59 975 53 969 53 961 l 53 872 b 53 864 59 858 67 858{\p0}
+Dialogue: 1,0:00:26.41,0:00:30.80,Cap,,0,0,0,,On disk, half float has a home\Nthat was designed around it:
+Dialogue: 0,0:00:30.80,0:00:32.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 254 910 l 466 910 b 474 910 480 916 480 924 l 480 961 b 480 969 474 975 466 975 l 254 975 b 246 975 240 969 240 961 l 240 924 b 240 916 246 910 254 910{\p0}
+Dialogue: 1,0:00:30.80,0:00:32.52,Cap,,0,0,0,,OpenEXR.
+Dialogue: 0,0:00:32.52,0:00:36.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 689 858 695 864 695 872 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 872 b 25 864 31 858 39 858{\p0}
+Dialogue: 1,0:00:32.52,0:00:36.15,Cap,,0,0,0,,Industrial Light and Magic built\Nthe format for movie production,
+Dialogue: 0,0:00:36.15,0:00:40.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 693 858 699 864 699 872 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 872 b 21 864 27 858 35 858{\p0}
+Dialogue: 1,0:00:36.15,0:00:40.61,Cap,,0,0,0,,and released it as open source in\N2003.
+Dialogue: 0,0:00:40.61,0:00:43.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 675 858 682 864 682 872 l 682 961 b 682 969 675 975 668 975 l 52 975 b 45 975 38 969 38 961 l 38 872 b 38 864 45 858 52 858{\p0}
+Dialogue: 1,0:00:40.61,0:00:43.78,Cap,,0,0,0,,Half is a native pixel type in the\Nformat,
+Dialogue: 0,0:00:43.78,0:00:47.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 32 858 l 688 858 b 696 858 702 864 702 872 l 702 961 b 702 969 696 975 688 975 l 32 975 b 24 975 18 969 18 961 l 18 872 b 18 864 24 858 32 858{\p0}
+Dialogue: 1,0:00:43.78,0:00:47.28,Cap,,0,0,0,,next to thirty-two-bit float for the\Nchannels that need more,
+Dialogue: 0,0:00:47.28,0:00:48.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 251 910 l 469 910 b 477 910 483 916 483 924 l 483 961 b 483 969 477 975 469 975 l 251 975 b 243 975 237 969 237 961 l 237 924 b 237 916 243 910 251 910{\p0}
+Dialogue: 1,0:00:47.28,0:00:48.67,Cap,,0,0,0,,like depth.
+Dialogue: 0,0:00:48.67,0:00:51.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 64 858 l 656 858 b 663 858 670 864 670 872 l 670 961 b 670 969 663 975 656 975 l 64 975 b 57 975 50 969 50 961 l 50 872 b 50 864 57 858 64 858{\p0}
+Dialogue: 1,0:00:48.67,0:00:51.87,Cap,,0,0,0,,And a file is not limited to four\Nchannels:
+Dialogue: 0,0:00:51.87,0:00:55.56,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 58 858 l 662 858 b 670 858 676 864 676 872 l 676 961 b 676 969 670 975 662 975 l 58 975 b 50 975 44 969 44 961 l 44 872 b 44 864 50 858 58 858{\p0}
+Dialogue: 1,0:00:51.87,0:00:55.56,Cap,,0,0,0,,it carries as many named\Nchannels as the work needs —
+Dialogue: 0,0:00:55.56,0:00:57.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 910 l 682 910 b 689 910 696 916 696 924 l 696 961 b 696 969 689 975 682 975 l 38 975 b 31 975 24 969 24 961 l 24 924 b 24 916 31 910 38 910{\p0}
+Dialogue: 1,0:00:55.56,0:00:57.91,Cap,,0,0,0,,depth, motion vectors, mattes —
+Dialogue: 0,0:00:57.91,0:01:01.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 858 l 674 858 b 682 858 688 864 688 872 l 688 961 b 688 969 682 975 674 975 l 46 975 b 38 975 32 969 32 961 l 32 872 b 32 864 38 858 46 858{\p0}
+Dialogue: 1,0:00:57.91,0:01:01.39,Cap,,0,0,0,,with compression that is mostly\Nlossless.
+Dialogue: 0,0:01:01.39,0:01:05.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 45 858 l 675 858 b 683 858 689 864 689 872 l 689 961 b 689 969 683 975 675 975 l 45 975 b 37 975 31 969 31 961 l 31 872 b 31 864 37 858 45 858{\p0}
+Dialogue: 1,0:01:01.39,0:01:05.33,Cap,,0,0,0,,Why build a file format around a\Nsixteen-bit float?
+Dialogue: 0,0:01:05.33,0:01:08.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 48 858 l 672 858 b 680 858 686 864 686 872 l 686 961 b 686 969 680 975 672 975 l 48 975 b 40 975 34 969 34 961 l 34 872 b 34 864 40 858 48 858{\p0}
+Dialogue: 1,0:01:05.33,0:01:08.54,Cap,,0,0,0,,Because film needed both ends\Nat once:
+Dialogue: 0,0:01:08.54,0:01:11.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 64 858 l 656 858 b 664 858 670 864 670 872 l 670 961 b 670 969 664 975 656 975 l 64 975 b 56 975 50 969 50 961 l 50 872 b 50 864 56 858 64 858{\p0}
+Dialogue: 1,0:01:08.54,0:01:11.20,Cap,,0,0,0,,the range of scanned film and\Nrendered light,
+Dialogue: 0,0:01:11.20,0:01:14.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 69 858 l 651 858 b 659 858 665 864 665 872 l 665 961 b 665 969 659 975 651 975 l 69 975 b 61 975 55 969 55 961 l 55 872 b 55 864 61 858 69 858{\p0}
+Dialogue: 1,0:01:11.20,0:01:14.74,Cap,,0,0,0,,with fine steps where the eye\Nlooks for them.
+Dialogue: 0,0:01:14.74,0:01:19.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 47 858 l 673 858 b 681 858 687 864 687 872 l 687 961 b 687 969 681 975 673 975 l 47 975 b 39 975 33 969 33 961 l 33 872 b 33 864 39 858 47 858{\p0}
+Dialogue: 1,0:01:14.74,0:01:19.65,Cap,,0,0,0,,It became the standard HDR file\Nof film and visual effects —
+Dialogue: 0,0:01:19.65,0:01:24.13,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 57 858 l 663 858 b 670 858 677 864 677 872 l 677 961 b 677 969 670 975 663 975 l 57 975 b 50 975 43 969 43 961 l 43 872 b 43 864 50 858 57 858{\p0}
+Dialogue: 1,0:01:19.65,0:01:24.13,Cap,,0,0,0,,and it is where ACES keeps its\Nproduction images: half floats,
+Dialogue: 0,0:01:24.13,0:01:26.30,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 237 910 l 483 910 b 490 910 497 916 497 924 l 497 961 b 497 969 490 975 483 975 l 237 975 b 230 975 223 969 223 961 l 223 924 b 223 916 230 910 237 910{\p0}
+Dialogue: 1,0:01:24.13,0:01:26.30,Cap,,0,0,0,,in EXR files.
+Dialogue: 0,0:01:26.30,0:01:30.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 72 858 l 648 858 b 656 858 662 864 662 872 l 662 961 b 662 969 656 975 648 975 l 72 975 b 64 975 58 969 58 961 l 58 872 b 58 864 64 858 72 858{\p0}
+Dialogue: 1,0:01:26.30,0:01:30.54,Cap,,0,0,0,,The instinct is older than half\Nfloat, though: years earlier,
+Dialogue: 0,0:01:30.54,0:01:34.76,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 858 l 684 858 b 692 858 698 864 698 872 l 698 961 b 698 969 692 975 684 975 l 36 975 b 28 975 22 969 22 961 l 22 872 b 22 864 28 858 36 858{\p0}
+Dialogue: 1,0:01:30.54,0:01:34.76,Cap,,0,0,0,,the Radiance format was already\Nsharing one exponent across
+Dialogue: 0,0:01:34.76,0:01:36.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 136 910 l 584 910 b 592 910 598 916 598 924 l 598 961 b 598 969 592 975 584 975 l 136 975 b 128 975 122 969 122 961 l 122 924 b 122 916 128 910 136 910{\p0}
+Dialogue: 1,0:01:34.76,0:01:36.78,Cap,,0,0,0,,three colour channels.
+Dialogue: 0,0:01:36.78,0:01:38.30,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 134 910 l 586 910 b 594 910 600 916 600 924 l 600 961 b 600 969 594 975 586 975 l 134 975 b 126 975 120 969 120 961 l 120 924 b 120 916 126 910 134 910{\p0}
+Dialogue: 1,0:01:36.78,0:01:38.30,Cap,,0,0,0,,Remember that shape.
+Dialogue: 0,0:01:38.30,0:01:39.13,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 211 910 l 509 910 b 517 910 523 916 523 924 l 523 961 b 523 969 517 975 509 975 l 211 975 b 203 975 197 969 197 961 l 197 924 b 197 916 203 910 211 910{\p0}
+Dialogue: 1,0:01:38.30,0:01:39.13,Cap,,0,0,0,,It comes back.

@@ -39,6 +39,41 @@ portrait intro-card thumbnail.
 Format per post: native video upload (the episode's portrait cut),
 short professional hook, YouTube + Facebook Reel links in the post body.
 
+LINKEDIN SAFE-ZONE STANDARD (Dec 10, 2026, owner defect report on the
+live Ep3 post): LinkedIn's mobile full-screen video feed COVER-FITS a
+9:16 video to the phone screen, which is taller than 9:16 — a 19.5:9
+phone shows the centre 82% of the width, a 20:9 phone the centre 80% —
+cropping the sides, and overlays a header (top ~11% of height), a
+right reaction rail and the author/post text (bottom ~13%). Our
+portrait diagrams span the full 720 width (Ep3 ink runs x=32→705,
+some frames edge to edge), so the crop cut diagram text mid-word.
+In-feed inline play is NOT cropped; the loss is in the full-screen
+feed. LinkedIn copies therefore get a padded master — any cover-crop
+then eats only padding, and the content also clears the header and
+bottom-text overlays. Frame-verified on Ep3 (simulated 20:9 crop:
+current master loses "Peo—" / "—achine coordinates"; padded master
+keeps every label). The series masters are unchanged; the pad is a
+post-prep derivation (ffmpeg scale+pad, audio copied), and the same
+copy serves Facebook Reels (same crop geometry — see Context.md,
+"Platform safe zones").
+
+RECIPE — PER-EPISODE FIT (owner decision Dec 12, 2026, superseding
+the fixed 78% below): the owner found the fixed 78% pad's text "kinda
+hard to read" and approved tailoring the pad per episode —
+readability first. For each episode: (1) measure the widest diagram/
+text ink across the portrait body (photographic full-bleed frames
+excluded); (2) use the LARGEST scale that keeps that ink inside the
+80% window (x 72–648 on a 720 canvas) with a few px of margin, with
+78% as the floor for edge-to-edge episodes; (3) render on a
+1080×1920 canvas (geometry ×1.5, top offset 180 px) with lanczos
+scaling and a mild unsharp pass, CRF 16, so the platform transcode
+gets a high-res master. Worked example — Ep3: widest ink x 23–703 →
+83% fit (content 896×1592 at offset 88,180 on the 1080 canvas);
+measured +38% small-print sharpness at phone-display size vs the
+fixed 78% pad. Fixed-78% reference (still the floor): content
+562×999 at offset 79,120 on 720×1280 —
+ffmpeg: -vf "scale=562:999,pad=720:1280:79:120:black".
+
 ## Launch post (draft, owner to edit/approve)
 
 I've spent my career as a graphics engineer — games, film, VFX, aerospace,
@@ -99,15 +134,15 @@ Facebook: https://www.facebook.com/reel/2539335256553330
 YouTube channel: https://www.youtube.com/channel/UCFpOE1dInU0ZuboeaW1r-zQ
 
 ### Ep3 — What is a Color Model? HSV
-STATUS Dec 2, 2026: NOT posted. The draft saved earlier on Dec 2
-(portrait cut + portrait intro-card thumbnail, exact text below) was
-DISCARDED Dec 2 in the process of reposting Ep2 (LinkedIn keeps one
-draft per browser; the owner was informed beforehand). Ep3 remains
-unposted; its draft text, video and thumbnail are all preserved on
-our side if a new draft is wanted. Per the Dec 2, 2026 format
-decision (see top of this plan), Ep3 will post in PORTRAIT — its
-portrait cut and portrait intro-card thumbnail are the preserved
-files.
+STATUS: POSTED Dec 10, 2026 (owner's go that morning) —
+https://www.linkedin.com/feed/update/urn:li:ugcPost:7536801236574949378/
+Native PORTRAIT video (the Dec 7, 2026 capitalization-rebuild final
+from the Mac, 197.33 s) with the portrait intro-card thumbnail;
+text verbatim as below; duplicate check passed first (only the Ep1
+launch post and the Ep2 portrait post existed). History: the draft
+saved Dec 2, 2026 was DISCARDED Dec 2 in the process of reposting
+Ep2 (LinkedIn keeps one draft per browser; the owner was informed
+beforehand); the post stayed unposted until the owner's Dec 10 go.
 HSV feels intuitive — hue, saturation, value — which is exactly why it's
 dangerous. It's a reshaped RGB cube, not a perceptual space: equal steps
 in "value" are wildly unequal to the eye. Great picker UI, terrible
@@ -118,6 +153,13 @@ Facebook: https://www.facebook.com/reel/2173790600012348
 YouTube channel: https://www.youtube.com/channel/UCFpOE1dInU0ZuboeaW1r-zQ
 
 ### Ep4 — What is a Color Model? LMS, Pantones, LUV, XYZ
+STATUS: POSTED Dec 13, 2026 (owner's go that evening) —
+https://www.linkedin.com/posts/francoiscoulombe_your-eyes-dont-see-rgb-three-cone-types-ugcPost-7538068555259486208-_H1r
+Native PORTRAIT video — the FITTED padded copy (80% fit on a 1080×1920
+canvas, per the Dec 12, 2026 per-episode recipe; the owner vetted the
+file first) with the portrait intro-card thumbnail; text verbatim as
+below; playback and profile Activity placement verified after posting.
+(LinkedIn renders the three links as lnkd.in short links — standard.)
 Your eyes don't see RGB — three cone types (LMS) do the seeing, and CIE
 XYZ was built to match them. That's also why Pantone exists: when color
 has to be communicated exactly, "looks blue to me" doesn't scale, and a
@@ -148,10 +190,47 @@ Episode 6: https://youtu.be/4c-PfuIss3o
 Facebook: https://www.facebook.com/reel/2564070840728503
 YouTube channel: https://www.youtube.com/channel/UCFpOE1dInU0ZuboeaW1r-zQ
 
+## "How I built this" post — announcing the public repo (DRAFT)
+
+Status Dec 3, 2026: repo is LIVE — commit 14aea5f72dddcdb8a5c723c6d5a698889e3d8a76,
+"Publish the Color, Hues, And Other Sorcery build source" (817 files, verified).
+The announcement was planned to ride with this post, not before — so this
+draft is ready to post whenever the owner approves it. Format: text + repo
+link (LinkedIn renders the repo preview); no video attached.
+
+Last week I posted about Color, Hues, And Other Sorcery, my mini-series on
+the science of color for computer graphics. The most common question I got
+wasn't about color — it was about how the show is made. So here it is,
+all of it:
+
+The full build source is now public:
+https://github.com/fcoulombe/ColorHuesAndOtherSorcery
+
+What's in there: the complete pipeline. Every diagram in every episode is
+generated programmatically in Python and animated — no stock footage, no
+keyframing by hand. The music is synthesized in code. Subtitles and
+translations for seven languages are generated from the same scripts. I
+write the manuscript; the build turns it into an episode in two aspect
+ratios, with narration, dubs and subtitles.
+
+It's also set up so anyone can bring their own LLM: the repo ships with
+the agent context (AGENTS.md) and a config stub for any OpenAI-compatible
+endpoint. Every AI step in the pipeline is file-in, file-out, so the model
+is interchangeable — use ChatGPT, Claude, a local model, whatever you like.
+
+Two honest caveats: the narration voices are a proprietary TTS catalog, so
+the audio isn't in the repo — a fresh clone rebuilds every visual and
+subtitle but needs locally recorded takes for a finished episode. And as I
+said when I launched the show, these were made using LLMs: corrections are
+genuinely welcome, and now you can file them against the actual code.
+
+Licences: MIT for the code, CC BY 4.0 for the scripts and text. The show
+name and cover art stay mine.
+
+Seven episodes are out now, a new one every week.
+Playlist: https://www.youtube.com/playlist?list=PLWO5bX6m1JgA
+
 ## Later
 
-- Standalone "how I built the pipeline" post once the series has
-  traction on LinkedIn (production workflow: manuscript → programmatic
-  visuals → synthesized music → AI narration/dubs → frame-by-frame QC).
 - From Ep7 on, the LinkedIn post ships in the normal launch sequence
   (LinkedIn stays last, per the settled order).

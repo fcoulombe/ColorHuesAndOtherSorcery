@@ -1,0 +1,315 @@
+1
+00:00:00,000 --> 00:00:04,652
+Comece com a textura comum em que todas as imagens viveram até agora.
+
+2
+00:00:04,652 --> 00:00:08,444
+Oito bits por canal: duzentos e cinquenta e seis passos,
+
+3
+00:00:08,444 --> 00:00:11,478
+distribuídos de maneira uniforme entre zero e um.
+
+4
+00:00:11,478 --> 00:00:14,130
+Para uma imagem finalizada, isso é mais do que suficiente.
+
+5
+00:00:14,130 --> 00:00:17,783
+Para a própria luz, ela falha nas duas pontas.
+
+6
+00:00:17,783 --> 00:00:20,761
+No topo, a luz não para em um.
+
+7
+00:00:20,761 --> 00:00:26,584
+Em um pipeline linear, um é apenas o brilho que você escolheu chamar de referência —
+
+8
+00:00:26,584 --> 00:00:29,859
+um disco solar pode ficar mil vezes mais alto.
+
+9
+00:00:29,859 --> 00:00:34,652
+Uma textura de inteiros corta tudo isso para o mesmo valor plano.
+
+10
+00:00:34,652 --> 00:00:38,856
+Na parte de baixo, o espaçamento uniforme se esgota: nas sombras,
+
+11
+00:00:38,856 --> 00:00:43,442
+cada passo é uma fração grande da luz que realmente está ali,
+
+12
+00:00:43,442 --> 00:00:46,500
+e os gradientes suaves se quebram em faixas.
+
+13
+00:00:46,500 --> 00:00:51,585
+Mais bits inteiros só movem a parede: os passos continuam uniformes,
+
+14
+00:00:51,585 --> 00:00:55,283
+desperdiçados nos valores enormes e famintos nos minúsculos.
+
+15
+00:00:55,283 --> 00:01:00,298
+O que a luz precisa é de um passo que cresça junto com o valor que ele mede:
+
+16
+00:01:00,298 --> 00:01:01,413
+uma precisão que flutua.
+
+17
+00:01:02,143 --> 00:01:05,817
+Então pegue dezesseis bits e gaste-os de um jeito diferente.
+
+18
+00:01:05,817 --> 00:01:09,698
+Um bit guarda o sinal, cinco bits guardam um expoente —
+
+19
+00:01:09,698 --> 00:01:15,342
+uma potência de dois que escala todo o resto — e dez bits guardam a mantissa,
+
+20
+00:01:15,342 --> 00:01:16,752
+os dígitos do valor.
+
+21
+00:01:16,752 --> 00:01:21,722
+Isso é um meio flutuante: o membro de dezesseis bits da família de ponto flutuante
+
+22
+00:01:21,722 --> 00:01:25,034
+que seus shaders já usam em trinta e dois bits.
+
+23
+00:01:25,034 --> 00:01:26,963
+O expoente compra a faixa:
+
+24
+00:01:26,963 --> 00:01:31,591
+de quase zero até sessenta e cinco mil quinhentos e quatro —
+
+25
+00:01:31,591 --> 00:01:33,904
+cerca de trinta pontos de luz.
+
+26
+00:01:33,904 --> 00:01:41,061
+A mantissa define o preço: mil e vinte e quatro passos dentro de cada duplicação,
+
+27
+00:01:41,061 --> 00:01:42,969
+aproximadamente três dígitos decimais.
+
+28
+00:01:42,969 --> 00:01:47,578
+Mas os passos não são uniformes — e essa é a troca certa para a luz.
+
+29
+00:01:47,578 --> 00:01:51,285
+Dobre o valor e o passo dobra junto com ele —
+
+30
+00:01:51,285 --> 00:01:56,677
+a distância entre vizinhos nunca passa de cerca de um décimo de por cento do próprio
+
+31
+00:01:56,677 --> 00:01:57,013
+valor.
+
+32
+00:01:57,013 --> 00:02:01,360
+Passos finos nas sombras, onde seu olho conta cada um deles.
+
+33
+00:02:01,360 --> 00:02:06,252
+Passos grossos nas altas luzes, onde um décimo de por cento é invisível.
+
+34
+00:02:06,252 --> 00:02:10,028
+A luz é medida em proporções — pontos, duplicações —
+
+35
+00:02:10,028 --> 00:02:13,426
+e a precisão desse número funciona do mesmo jeito.
+
+36
+00:02:14,152 --> 00:02:20,163
+Na GPU, ele é um formato de textura de primeira classe — RGBA16F,
+
+37
+00:02:20,163 --> 00:02:23,400
+quatro canais de meio flutuante — amostrado,
+
+38
+00:02:23,400 --> 00:02:26,174
+filtrado e misturado nativamente pelo hardware.
+
+39
+00:02:26,174 --> 00:02:30,314
+Renderize nele, e o brilho se acumula muito além de um,
+
+40
+00:02:30,314 --> 00:02:32,195
+esperando o mapeamento de tons.
+
+41
+00:02:32,195 --> 00:02:37,481
+Ele também é o scRGB do episódio do swapchain: ponto flutuante, linear,
+
+42
+00:02:37,481 --> 00:02:40,565
+abaixo de zero e acima de um.
+
+43
+00:02:40,565 --> 00:02:46,674
+Em disco, o meio flutuante tem um lar que foi projetado em torno dele: OpenEXR.
+
+44
+00:02:46,674 --> 00:02:52,066
+A Industrial Light and Magic criou o formato para a produção de cinema e o lançou
+
+45
+00:02:52,066 --> 00:02:54,761
+como código aberto em dois mil e três.
+
+46
+00:02:54,761 --> 00:02:57,718
+O meio flutuante é um tipo de pixel nativo no formato,
+
+47
+00:02:57,718 --> 00:03:02,020
+ao lado do flutuante de trinta e dois bits para os canais que precisam de mais,
+
+48
+00:03:02,020 --> 00:03:02,826
+como a profundidade.
+
+49
+00:03:02,826 --> 00:03:06,192
+E um arquivo não fica limitado a quatro canais:
+
+50
+00:03:06,192 --> 00:03:09,933
+ele carrega quantos canais nomeados o trabalho precisar — profundidade,
+
+51
+00:03:09,933 --> 00:03:15,543
+vetores de movimento, mattes — com uma compressão que é na maior parte sem perdas.
+
+52
+00:03:15,543 --> 00:03:19,478
+Por que criar um formato de arquivo em torno de um flutuante de dezesseis bits?
+
+53
+00:03:19,478 --> 00:03:22,840
+Porque o cinema precisava das duas pontas ao mesmo tempo:
+
+54
+00:03:22,840 --> 00:03:25,866
+a faixa do filme escaneado e da luz renderizada,
+
+55
+00:03:25,866 --> 00:03:28,891
+com passos finos onde o olho procura por eles.
+
+56
+00:03:28,891 --> 00:03:35,059
+Ele se tornou o formato de arquivo HDR padrão do cinema e dos efeitos visuais —
+
+57
+00:03:35,059 --> 00:03:40,456
+e é onde ACES guarda suas imagens de produção: meios flutuantes, em arquivos EXR.
+
+58
+00:03:40,456 --> 00:03:45,486
+O instinto é mais antigo que o meio flutuante, porém: anos antes,
+
+59
+00:03:45,486 --> 00:03:50,935
+o formato Radiance já compartilhava um único expoente entre três canais de cor.
+
+60
+00:03:50,935 --> 00:03:52,456
+Guarde essa forma.
+
+61
+00:03:52,456 --> 00:03:53,282
+Ela volta.
+
+62
+00:03:54,017 --> 00:03:55,539
+Nada disso é de graça.
+
+63
+00:03:55,539 --> 00:04:00,014
+Quatro canais com dois bytes cada um são oito bytes por pixel —
+
+64
+00:04:00,014 --> 00:04:02,767
+o dobro da textura comum de oito bits,
+
+65
+00:04:02,767 --> 00:04:07,930
+e um único quadro 4K ocupa cerca de sessenta e seis megabytes antes dos mipmaps.
+
+66
+00:04:07,930 --> 00:04:12,137
+Pior: as texturas não são apenas armazenadas; elas são amostradas, constantemente,
+
+67
+00:04:12,137 --> 00:04:16,343
+então a conta de largura de banda vence a cada quadro.
+
+68
+00:04:16,343 --> 00:04:19,974
+E o hardware nem sempre esteve disposto a pagar.
+
+69
+00:04:19,974 --> 00:04:20,778
+GPUs antigas
+
+70
+00:04:20,778 --> 00:04:26,001
+e de dispositivos móveis não tinham texturas de meio flutuante de jeito nenhum,
+
+71
+00:04:26,001 --> 00:04:28,010
+ou armazenavam mas não filtravam,
+
+72
+00:04:28,010 --> 00:04:31,626
+ou cobravam tanto que o orçamento estourava mesmo assim.
+
+73
+00:04:31,626 --> 00:04:35,387
+É nessa lacuna que vive o resto desta família.
+
+74
+00:04:35,387 --> 00:04:40,251
+Onde o meio flutuante é oferecido, ele é simplesmente a resposta — luz,
+
+75
+00:04:40,251 --> 00:04:42,495
+armazenada como luz, nada para decodificar.
+
+76
+00:04:42,495 --> 00:04:44,145
+Onde ele não é —
+
+77
+00:04:44,145 --> 00:04:50,081
+onde tudo que o hardware oferece é uma textura comum de oito bits e um canal alfa —
+
+78
+00:04:50,081 --> 00:04:52,060
+você contrabandeia a faixa no lugar.
+
+79
+00:04:52,060 --> 00:04:54,952
+E é aí que entra o RGBM.

@@ -73,7 +73,7 @@ GREY = (190, 190, 200)
 # Episodes 1-6 (published) are unmoved.
 # FOLDER RENAME + NEW EPISODE 10 (owner, Dec 3, 2026): the episode
 # folders were renamed to match the episode numbers (old -> new:
-# ep13-sdr -> ep7-sdr, ep18-srgb-hardware -> ep8-srgb-texture,
+# ep13-sdr -> sdr, ep18-srgb-hardware -> srgb-texture,
 # ep14-ycbcr -> ep10-ycbcr, ep15-dci-p3 -> ep12-dci-p3,
 # ep16-hdr -> ep13-hdr, ep7-light-perception -> ep20-light-perception,
 # ep8-bt-standards -> ep9-bt-standards,
@@ -81,7 +81,7 @@ GREY = (190, 190, 200)
 # ep10-display-fundamentals -> ep22-display-fundamentals,
 # ep11-projectors -> ep23-projectors, ep12-screens -> ep24-screens,
 # ep17-paint -> ep25-paint), and a NEW Episode 10 was inserted:
-# ep11-ycbcr-texture, "What is a YCbCr texture?" (planned, not yet
+# ycbcr-texture, "What is a YCbCr texture?" (planned, not yet
 # produced -- it is listed here so positions and hues are correct;
 # its folder does not exist yet). The series is now 19 episodes.
 # DCI-P3..Paint shifted to 11-19 and their hues follow the new
@@ -107,11 +107,11 @@ GREY = (190, 190, 200)
 # Display(22)=7.7, Projectors(23)=145.2, Screens(24)=282.7,
 # Paint(25)=60.2.
 # LUT INSERTION + RENAME PASS (owner, Dec 3, 2026): a NEW Episode 9,
-# "What is a LUT?" (ep9-lut, script draft only, no folder yet), was
+# "What is a LUT?" (lut, script draft only, no folder yet), was
 # inserted right after the sRGB texture episode; everything from the
 # old Episode 9 on shifted +1 and the produced folders were renamed
-# to match (ep9-bt-standards -> ep10-bt-standards, ep10-ycbcr ->
-# ep11-ycbcr, ep11-ycbcr-texture -> ep12-ycbcr-texture, ep12-dci-p3
+# to match (ep9-bt-standards -> bt-standards, ep10-ycbcr ->
+# ycbcr, ycbcr-texture -> ep12-ycbcr-texture, ep12-dci-p3
 # -> ep13-dci-p3, ep13-hdr -> ep14-hdr, ep20-light-perception ->
 # ep21-light-perception, ep21-optics-lenses -> ep22-optics-lenses,
 # ep22-display-fundamentals -> ep23-display-fundamentals,
@@ -125,9 +125,9 @@ GREY = (190, 190, 200)
 # Projectors(24)=282.7, Screens(25)=60.2, Paint(26)=197.7,
 # H.273(27)=335.2.
 # EP11 SPLIT + RAINBOW FINALE (owner, Dec 4, 2026): the combined
-# Y'CbCr episode split into Episode 11 "What is YCbCr?" (ep11-ycbcr,
+# Y'CbCr episode split into Episode 11 "What is YCbCr?" (ycbcr,
 # hue unchanged 295.1) and Episode 12 "What is YCbCr matrix?"
-# (ep12-ycbcr-matrix); the texture episode became Episode 13 and
+# (ycbcr-matrix); the texture episode became Episode 13 and
 # everything after shifted +1; a new finale, Episode 29 "What is a
 # rainbow?" (ep29-rainbow, draft only), was appended. The series is
 # now 29 episodes; renumbered hues: matrix(12)=72.6, texture(13)=
@@ -142,7 +142,7 @@ GREY = (190, 190, 200)
 # 40.1, Dolby Vision(18)=177.6, swapchain(19)=315.1. P3(14) and
 # HDR(15) unmoved; folder slugs unchanged (number is presentation).
 # HDR10/HDR10+ INSERTION (owner, Dec 6, 2026): a NEW Episode 18,
-# "What is HDR10 and HDR10+?" (ep18-hdr10-hdr10plus), was inserted
+# "What is HDR10 and HDR10+?" (hdr10-hdr10plus), was inserted
 # BEFORE Dolby Vision; Dolby Vision -> 19, swapchain -> 20, and
 # everything after shifted +1 (RGBM 21, BC6H 22, Light 23,
 # Optics 24, Display 25, Projectors 26, Screens 27, Paint 28,
@@ -153,10 +153,10 @@ GREY = (190, 190, 200)
 # Paint(28)=112.7, H.273(29)=250.2, Rainbow(30)=27.7.
 # FOLDER RENAME (owner, Dec 6, 2026): the 11 produced folders whose
 # slugs still carried pre-renumber numbers were renamed to match
-# their episode numbers (ep17-pq -> ep16-pq, ep18-hlog -> ep17-hlog,
-# ep16-swapchain-colorspace -> ep20-swapchain-colorspace, and so on
-# through ep27-paint -> ep28-paint); the reserved finales became
-# ep29-h273-cicp / ep30-rainbow. Hues are positional, so no hue
+# their episode numbers (ep17-pq -> pq, ep18-hlog -> hlog,
+# ep16-swapchain-colorspace -> swapchain-colorspace, and so on
+# through ep27-paint -> paint); the reserved finales became
+# h273-cicp / rainbow. Hues are positional, so no hue
 # changed -- only the slug strings did.
 # CICP MOVE (owner, Dec 8, 2026): H.273 / CICP moved from Episode 29
 # to Episode 21, immediately after swapchain (the label episode it
@@ -175,17 +175,22 @@ GREY = (190, 190, 200)
 # Light(23)=145.2, Optics(24)=282.7, Display(25)=60.2,
 # Projectors(26)=197.7, Screens(27)=335.2, Paint(28)=112.7,
 # CICP(29)=250.2, Rainbow(30)=27.7.
-_EPISODE_ORDER = [
-    "ep1-intro", "ep2-whats-a-color-model", "ep3-hsv",
-    "ep4-lms-pantone-xyz", "ep5-color-space", "ep6-dynamic-range",
-    "ep7-sdr", "ep8-srgb-texture", "ep9-lut", "ep10-bt-standards",
-    "ep11-ycbcr", "ep12-ycbcr-matrix", "ep13-ycbcr-texture",
-    "ep14-dci-p3", "ep15-hdr", "ep16-pq",
-    "ep17-hlog", "ep18-hdr10-hdr10plus", "ep19-dolby-vision", "ep20-swapchain-colorspace", "ep21-rgbm",
-    "ep22-bc6h", "ep23-light-perception",
-    "ep24-optics-lenses", "ep25-display-fundamentals", "ep26-projectors",
-    "ep27-screens", "ep28-paint", "ep29-h273-cicp", "ep30-rainbow",
-]
+# SECTIONS REFACTOR (Dec 20, 2026): the order is DERIVED from
+# build-tools/sections.json -- the single source of truth. Flat
+# episode number = position in the concatenated sections (+ finale),
+# so hues follow any future reshuffle automatically.
+def _load_episode_order():
+    import json as _json
+    with open(os.path.join(HERE, "sections.json")) as _f:
+        _data = _json.load(_f)
+    _slugs = [e["slug"] for _sec in _data["sections"]
+              for e in _sec["episodes"]]
+    if _data.get("finale"):
+        _slugs.append(_data["finale"]["slug"])
+    return _slugs
+
+
+_EPISODE_ORDER = _load_episode_order()
 EPISODE_HUES = {
     slug: round((n * 137.508) % 360.0, 1)
     for n, slug in enumerate(_EPISODE_ORDER)
@@ -341,7 +346,7 @@ def fit_title(draw, text, path, start, maxw, y0, y_limit, lead2, parity):
 # overlay_png sizes the title with fit_wrap(max_lines=1) — the
 # largest size whose single line fits the column — instead of the
 # title-first fit_title policy. Every other episode is untouched.
-ONE_LINE_TITLES = {"ep29-h273-cicp"}
+ONE_LINE_TITLES = {"h273-cicp"}
 
 
 def overlay_png(path, W, H, label, title, one_line=False):

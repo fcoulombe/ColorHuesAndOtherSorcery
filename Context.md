@@ -496,38 +496,50 @@ undecided; the videos are the live production track.
 
 Folders under `episodes/`, map in `series-episode-map.md`:
 
+**Sections refactor (Dec 20, 2026):** the series is now grouped into sections — Color Fundamentals (1–6), SDR (7–13), HDR (14–19), Image and Video Codecs (20–33; Ep20 Swapchain is the bridge, and BC6H's home is Codecs, cross-listed in the HDR playlist), Light/Optics/Perception (34–35), Displays and Projectors (36–38), Paint (39) — with Rainbow (40) as the finale outside the sections. `build-tools/sections.json` is the single source of truth for the order; episode folders are numberless slugs and episode numbers are derived from the flat order there. The series is now 40 episodes: HDR Color Data was inserted at Ep21, the codec block Ep24–Ep32 was commissioned, and CICP moved into the Codecs section at Ep33.
+
 | # | Folder | Topic |
 |---|--------|-------|
-| 1 | ep1-intro | Colors are complicated (Intro) |
-| 2 | ep2-whats-a-color-model | What is a Color Model? RGB and CMYK |
-| 3 | ep3-hsv | HSV / HSL |
-| 4 | ep4-lms-pantone-xyz | LMS, Pantone, LUV, XYZ |
-| 5 | ep5-color-space | What is a Color Space? |
-| 6 | ep6-dynamic-range | What is Dynamic Range? |
-| 7 | ep7-sdr | What is SDR? |
-| 8 | ep8-srgb-texture | What is an sRGB Texture? |
-| 9 | ep9-lut | What is a LUT? (PRODUCED Dec 3, 2026 — finals 307.37 s landscape / 307.43 s portrait, 8 subtitle streams, −15.93/−15.95 LUFS; joins bed-carried — landscape zero-clean, portrait one residual 4.12 ms run at join 3; book-section draft for the SDR tab still unapproved — the manuscript has no LUT coverage and was NOT touched) |
-| 10 | ep10-bt-standards | What is ITU Recommendations BT Standards? (Rec.601/709/2020/2100…) (Dec 3, 2026: beat 1 re-opened naming Rec.709/Rec.2020/ST 2084 up front + re-recorded, subtitles ported to ASR timing, beat 6 moved out to Ep27 — now 5 beats, 250.9 s plain) |
-| 11 | ep11-ycbcr | What is Y′CbCr? (RESTRUCTURED Dec 4, 2026, later pass: the weighted-sum beat left — its "why" folded into Ep12's matrix-beat opening — and the NEW closing beat "The remap is the saving" took its place; finals 157.63 s. SPLIT Dec 4, 2026: part 1 of the former combined Y'CbCr episode — the model + a NEW origins beat on the analog-TV roots; 3 beats. The combined episode was REWORKED Dec 3, 2026, owner review: beat 3 gained the primaries→weights→BT.709-matrix derivation animation, beat 5 is now a live subsampling demonstration, whole-episode portrait layout audit fixed banner/caption collisions in beats 1/2/4/5/6, beat 6 chips are flat channel colours, and the beat 4→5 'robotic' join was fixed at the source — plains now assemble by decode+concat-filter instead of stream-copy, and the room-tone bed is in the rebuilt segments; combined finals were 262.20 s after the Dec 4 chroma-offset addition, −15.9 LUFS) |
-| 12 | ep12-ycbcr-matrix | What is Y′CbCr Matrix? (FOLD Dec 4, 2026, later pass: beat 1 re-recorded with a new opening passage carrying the weighted-sum "why" — weights follow the eye's sensitivity — ahead of the matrix; plane-layout Y′ cells flattened to one uniform grey (168); finals 216.23 s. SPLIT Dec 4, 2026: part 2 of the former combined episode — its beats 3–6 renumbered 1–4: conversion matrix, range, chroma subsampling + chroma sample offset, plane layout) |
-| 13 | ep13-ycbcr-texture | What is Y′CbCr Texture? (PRODUCED Dec 3, 2026) |
-| 14 | ep14-dci-p3 | What is DCI-P3? |
-| 15 | ep15-hdr | What is HDR? |
-| 16 | ep16-pq | What is PQ? (PRODUCED Dec 4, 2026; was Ep17 — moved up Dec 6, 2026 in the swapchain move) |
-| 17 | ep17-hlog | What is HLOG? (PRODUCED Dec 4, 2026; was Ep18 — moved up Dec 6, 2026) |
-| 18 | ep18-hdr10-hdr10plus | What is HDR10 and HDR10+? (NEW — inserted Dec 6, 2026, owner decision, before Dolby Vision; PRODUCED Dec 6, 2026 to build-ready from the owner-approved script draft — Rueful Umbrella, ASR timings, 8 subtitle tracks, name chips for ST 2084 / ST 2086 / MaxCLL / MaxFALL / ST 2094-40 + shown-only CTA-861.3; test segments VM-verified 64.97 / 97.37 / 85.73 / 64.47 s, expected final ≈329.4 s; finals come from the owner's Mac clean build) |
-| 19 | ep19-dolby-vision | What is Dolby Vision? (PRODUCED Dec 4, 2026; was Ep19, then Ep18 in the Dec 6 swapchain move — renumbered to Ep19 Dec 6, 2026 in the HDR10/HDR10+ insertion) |
-| 20 | ep20-swapchain-colorspace | What is VK_EXT_swapchain_colorspace? (PRODUCED Dec 4, 2026; was Ep16, then Ep19 — renumbered to Ep20 Dec 6, 2026 in the HDR10/HDR10+ insertion) |
-| 21 | ep21-rgbm | What is RGBM? (PRODUCED Dec 4, 2026; was Ep22 — renumbered Dec 19, 2026 in the CICP move back) |
-| 22 | ep22-bc6h | What is BC6H? (PRODUCED Dec 4, 2026; was Ep23 — renumbered Dec 19, 2026 in the CICP move back) |
-| 23 | ep23-light-perception | What is Light and Perception? (was Ep24 — renumbered Dec 19, 2026 in the CICP move back) |
-| 24 | ep24-optics-lenses | What is Optic and Lenses? (was Ep25 — renumbered Dec 19, 2026 in the CICP move back) |
-| 25 | ep25-display-fundamentals | Display Fundamentals (was Ep26 — renumbered Dec 19, 2026 in the CICP move back) |
-| 26 | ep26-projectors | Projectors Technology (was Ep27 — renumbered Dec 19, 2026 in the CICP move back) |
-| 27 | ep27-screens | Screens Technology (was Ep28 — renumbered Dec 19, 2026 in the CICP move back) |
-| 28 | ep28-paint | How does paint work? (was Ep29 — renumbered Dec 19, 2026 in the CICP move back) |
-| 29 | ep29-h273-cicp | What is H.273 / CICP? (MOVED BACK Dec 19, 2026 from Ep21 — owner decision: the episode is codec/format-specific and belongs towards the end, after the codecs material, immediately before the rainbow finale; this reverses the Dec 8, 2026 move up. PRODUCED Dec 8, 2026 from Ep10's held beat 6 material; beat-4 unspecified-default line corrected by splice Dec 19, 2026 — players guess by size: BT.601 for SD, BT.709 for HD) |
-| 30 | ep30-rainbow | What is a rainbow? (ADDED Dec 4, 2026 — series finale; script draft in doc-review, not yet produced, no folder yet; was Ep29 — renumbered Dec 6, 2026) |
+| 1 | intro | Colors are complicated (Intro) |
+| 2 | whats-a-color-model | What is a Color Model? RGB and CMYK |
+| 3 | hsv | HSV / HSL |
+| 4 | lms-pantone-xyz | LMS, Pantone, LUV, XYZ |
+| 5 | color-space | What is a Color Space? |
+| 6 | dynamic-range | What is Dynamic Range? |
+| 7 | sdr | What is SDR? |
+| 8 | srgb-texture | What is an sRGB Texture? |
+| 9 | lut | What is a LUT? (PRODUCED Dec 3, 2026 — finals 307.37 s landscape / 307.43 s portrait, 8 subtitle streams, −15.93/−15.95 LUFS; joins bed-carried — landscape zero-clean, portrait one residual 4.12 ms run at join 3; book-section draft for the SDR tab still unapproved — the manuscript has no LUT coverage and was NOT touched) |
+| 10 | bt-standards | What is ITU Recommendations BT Standards? (Rec.601/709/2020/2100…) (Dec 3, 2026: beat 1 re-opened naming Rec.709/Rec.2020/ST 2084 up front + re-recorded, subtitles ported to ASR timing, beat 6 moved out to Ep27 — now 5 beats, 250.9 s plain) |
+| 11 | ycbcr | What is Y′CbCr? (RESTRUCTURED Dec 4, 2026, later pass: the weighted-sum beat left — its "why" folded into Ep12's matrix-beat opening — and the NEW closing beat "The remap is the saving" took its place; finals 157.63 s. SPLIT Dec 4, 2026: part 1 of the former combined Y'CbCr episode — the model + a NEW origins beat on the analog-TV roots; 3 beats. The combined episode was REWORKED Dec 3, 2026, owner review: beat 3 gained the primaries→weights→BT.709-matrix derivation animation, beat 5 is now a live subsampling demonstration, whole-episode portrait layout audit fixed banner/caption collisions in beats 1/2/4/5/6, beat 6 chips are flat channel colours, and the beat 4→5 'robotic' join was fixed at the source — plains now assemble by decode+concat-filter instead of stream-copy, and the room-tone bed is in the rebuilt segments; combined finals were 262.20 s after the Dec 4 chroma-offset addition, −15.9 LUFS) |
+| 12 | ycbcr-matrix | What is Y′CbCr Matrix? (FOLD Dec 4, 2026, later pass: beat 1 re-recorded with a new opening passage carrying the weighted-sum "why" — weights follow the eye's sensitivity — ahead of the matrix; plane-layout Y′ cells flattened to one uniform grey (168); finals 216.23 s. SPLIT Dec 4, 2026: part 2 of the former combined episode — its beats 3–6 renumbered 1–4: conversion matrix, range, chroma subsampling + chroma sample offset, plane layout) |
+| 13 | ycbcr-texture | What is Y′CbCr Texture? (PRODUCED Dec 3, 2026) |
+| 14 | dci-p3 | What is DCI-P3? |
+| 15 | hdr | What is HDR? |
+| 16 | pq | What is PQ? (PRODUCED Dec 4, 2026; was Ep17 — moved up Dec 6, 2026 in the swapchain move) |
+| 17 | hlog | What is HLOG? (PRODUCED Dec 4, 2026; was Ep18 — moved up Dec 6, 2026) |
+| 18 | hdr10-hdr10plus | What is HDR10 and HDR10+? (NEW — inserted Dec 6, 2026, owner decision, before Dolby Vision; PRODUCED Dec 6, 2026 to build-ready from the owner-approved script draft — Rueful Umbrella, ASR timings, 8 subtitle tracks, name chips for ST 2084 / ST 2086 / MaxCLL / MaxFALL / ST 2094-40 + shown-only CTA-861.3; test segments VM-verified 64.97 / 97.37 / 85.73 / 64.47 s, expected final ≈329.4 s; finals come from the owner's Mac clean build) |
+| 19 | dolby-vision | What is Dolby Vision? (PRODUCED Dec 4, 2026; was Ep19, then Ep18 in the Dec 6 swapchain move — renumbered to Ep19 Dec 6, 2026 in the HDR10/HDR10+ insertion) |
+| 20 | swapchain-colorspace | What is VK_EXT_swapchain_colorspace? (PRODUCED Dec 4, 2026; was Ep16, then Ep19 — renumbered to Ep20 Dec 6, 2026 in the HDR10/HDR10+ insertion; YouTube LIVE Dec 20, 2026 — https://youtu.be/jn9Xdd9bGQo, master playlist position 20) |
+| 21 | hdr-color-data | What is HDR Color Data? (NEW — produced Dec 20, 2026; finals 312.33 s landscape / 312.38 s portrait; owner-approved "very good"; claim-by-claim fact audit commissioned for his vetting) |
+| 22 | rgbm | What is RGBM? (PRODUCED Dec 4, 2026; was Ep22 — renumbered Dec 19, 2026 in the CICP move back; Renumbered Dec 20, 2026 in the sections refactor (was Ep21); folder now `rgbm`; cards regenerated at hue 7.7°.) |
+| 23 | bc6h | What is BC6H? (PRODUCED Dec 4, 2026; was Ep23 — renumbered Dec 19, 2026 in the CICP move back; Renumbered Dec 20, 2026 in the sections refactor (was Ep22); folder now `bc6h`; cards regenerated at hue 145.2°.) |
+| 24 | image-codec-fundamentals | Image Codec Fundamentals (PLANNED — commissioned Dec 20, 2026, owner Decision B; script draft in doc-review; no folder yet) |
+| 25 | tga-jpeg-png | TGA/JPEG/PNG (PLANNED — commissioned Dec 20, 2026, owner Decision B; script draft in doc-review; no folder yet) |
+| 26 | hardware-image-codecs | Hardware Image Codecs (DXT/ASTC) (PLANNED — commissioned Dec 20, 2026, owner Decision B; script draft in doc-review; no folder yet) |
+| 27 | bc7 | BC7 (PLANNED — commissioned Dec 20, 2026, owner Decision B; script draft in doc-review; no folder yet) |
+| 28 | video-codec-fundamentals | Video Codec Fundamentals (PLANNED — commissioned Dec 20, 2026, owner Decision B; script draft in doc-review; no folder yet) |
+| 29 | h264 | H.264 (PLANNED — commissioned Dec 20, 2026, owner Decision B; script draft in doc-review; no folder yet) |
+| 30 | h265 | H.265 (PLANNED — commissioned Dec 20, 2026, owner Decision B; script draft in doc-review; no folder yet) |
+| 31 | vp9-and-family | VP9 and Family (PLANNED — commissioned Dec 20, 2026, owner Decision B; script draft in doc-review; no folder yet) |
+| 32 | av1 | AV1 (PLANNED — commissioned Dec 20, 2026, owner Decision B; script draft in doc-review; no folder yet) |
+| 33 | h273-cicp | What is H.273 / CICP? (MOVED BACK Dec 19, 2026 from Ep21 — owner decision: the episode is codec/format-specific and belongs towards the end, after the codecs material, immediately before the rainbow finale; this reverses the Dec 8, 2026 move up. PRODUCED Dec 8, 2026 from Ep10's held beat 6 material; beat-4 unspecified-default line corrected by splice Dec 19, 2026 — players guess by size: BT.601 for SD, BT.709 for HD; Renumbered Dec 20, 2026 in the sections refactor (was Ep29); folder now `h273-cicp`; cards regenerated at hue 80.3°.) |
+| 34 | light-perception | What is Light and Perception? (was Ep24 — renumbered Dec 19, 2026 in the CICP move back; Renumbered Dec 20, 2026 in the sections refactor (was Ep23); folder now `light-perception`; cards regenerated at hue 217.8°.) |
+| 35 | optics-lenses | What is Optic and Lenses? (was Ep25 — renumbered Dec 19, 2026 in the CICP move back; Renumbered Dec 20, 2026 in the sections refactor (was Ep24); folder now `optics-lenses`; cards regenerated at hue 355.3°.) |
+| 36 | display-fundamentals | Display Fundamentals (was Ep26 — renumbered Dec 19, 2026 in the CICP move back; Renumbered Dec 20, 2026 in the sections refactor (was Ep25); folder now `display-fundamentals`; cards regenerated at hue 132.8°.) |
+| 37 | projectors | Projectors Technology (was Ep27 — renumbered Dec 19, 2026 in the CICP move back; Renumbered Dec 20, 2026 in the sections refactor (was Ep26); folder now `projectors`; cards regenerated at hue 270.3°.) |
+| 38 | screens | Screens Technology (was Ep28 — renumbered Dec 19, 2026 in the CICP move back; Renumbered Dec 20, 2026 in the sections refactor (was Ep27); folder now `screens`; cards regenerated at hue 47.8°.) |
+| 39 | paint | How does paint work? (was Ep29 — renumbered Dec 19, 2026 in the CICP move back; Renumbered Dec 20, 2026 in the sections refactor (was Ep28); folder now `paint`; cards regenerated at hue 185.3°.) |
+| 40 | rainbow | What is a rainbow? (ADDED Dec 4, 2026 — series finale; script draft in doc-review, not yet produced, no folder yet; was Ep29 — renumbered Dec 6, 2026; Renumbered Dec 20, 2026 in the sections refactor (was Ep30); slug now `rainbow` (no folder yet).) |
 
 Swapchain move (owner, Dec 6, 2026): VK_EXT_swapchain_colorspace
 moved from Episode 16 to Episode 19, after PQ (now 16), HLOG (now
@@ -552,7 +564,7 @@ entries of Dec 6, 2026. The owner's Mac rebuild (clean_all +
 build_all for both slugs) produces the finals.
 
 HDR10/HDR10+ insertion (owner, Dec 6, 2026): a NEW Episode 18,
-"What is HDR10 and HDR10+?" (folder ep18-hdr10-hdr10plus), was
+"What is HDR10 and HDR10+?" (folder hdr10-hdr10plus), was
 inserted BEFORE Dolby Vision — the owner judged the series was
 missing a dedicated HDR10/HDR10+ episode (they were only surveyed
 in Ep15's beat 5 and Ep18's rival beat). Dolby Vision → 19,
@@ -580,7 +592,7 @@ briefly" was wrong. RESOLVED Dec 6, 2026: the owner approved the
 proposed fix and it was applied the same day — beat 3 now reads
 "H D R ten plus — last episode's subject — does a similar job on
 the same P Q base" (single-sentence splice in the take, all 7
-subtitle languages updated; see ep19-dolby-vision/manifest.md). Checked
+subtitle languages updated; see dolby-vision/manifest.md). Checked
 and still correct: Dolby Vision beat 1 ("the H D R episode",
 "the P Q episode"), PQ's closing ("The swapchain colour space,
 when we get to it" — swapchain is still ahead of PQ), HLOG's
@@ -634,7 +646,7 @@ the SDR tab's API section).
 
 Folder rename + new Episode 10 (owner, Dec 3, 2026): the episode
 folders were renamed to match the episode numbers — ep13-sdr →
-ep7-sdr, ep18-srgb-hardware → ep8-srgb-texture, ep14-ycbcr →
+sdr, ep18-srgb-hardware → srgb-texture, ep14-ycbcr →
 ep10-ycbcr, ep15-dci-p3 → ep12-dci-p3, ep16-hdr → ep13-hdr,
 ep7-light-perception → ep20-light-perception, ep8-bt-standards →
 ep9-bt-standards, ep9-optics-lenses → ep21-optics-lenses,
@@ -647,10 +659,10 @@ the new slug). A NEW Episode 10, "What is a YCbCr texture?" (sampler
 YCbCr conversion in graphics APIs — VK_KHR_sampler_ycbcr_conversion
 and its Metal/Direct3D counterparts), was decided the same day; it was
 PRODUCED the same day (Dec 3, 2026, built + VM-verified; see the
-episode manifest) in folder ep11-ycbcr-texture. A later owner decision
+episode manifest) in folder ycbcr-texture. A later owner decision
 the same day moved BT Standards to Episode 9, making YCbCr Episode 10
 and this episode Episode 11 (card hue 295.1°); its folder rename to
-ep11-ycbcr-texture rides the single rename pass. Ep9's content is unchanged — the owner ruled it
+ycbcr-texture rides the single rename pass. Ep9's content is unchanged — the owner ruled it
 fine as-is; the new episode is new material, not a split of Ep9. The
 series is now 19 episodes; DCI-P3..Paint shifted to 11–19 and their
 card hues follow the new numbers. Earlier dated entries in this file
@@ -668,7 +680,7 @@ awaiting the owner's approval, with no folders yet (their slugs and
 golden-angle hues are reserved in build_all.py, clean_all.py,
 make_intro_cards.py and gen_dashboard.py). Folder renames in this
 pass: ep9-ycbcr → ep10-ycbcr, ep10-ycbcr-texture →
-ep11-ycbcr-texture, ep11-dci-p3 → ep12-dci-p3, ep12-hdr → ep13-hdr,
+ycbcr-texture, ep11-dci-p3 → ep12-dci-p3, ep12-hdr → ep13-hdr,
 ep14-bt-standards → ep9-bt-standards, ep13-light-perception →
 ep20-light-perception, ep15-optics-lenses → ep21-optics-lenses,
 ep16-display-fundamentals → ep22-display-fundamentals,
@@ -693,14 +705,14 @@ Episode 9, "What is a LUT?", was inserted immediately after "What is
 an sRGB texture?" — the owner flagged LUTs as a missing episode, and
 the manuscript has NO LUT coverage at all, so a book-section draft
 for the SDR tab was drafted alongside the episode script draft
-(both in doc-review/: ep9-lut-script-draft-2026-12-03.md and
-ep9-lut-book-section-draft-2026-12-03.md — drafts only, awaiting the
+(both in doc-review/: lut-script-draft-2026-12-03.md and
+lut-book-section-draft-2026-12-03.md — drafts only, awaiting the
 owner's approval; the Google Doc is untouched). Everything from the
 old Episode 9 on shifted +1, and the rename pass renamed the
 produced folders in all three trees (VM, GitHub staging, Mac —
 renamed in place after the owner's ep10-ycbcr Mac build finished):
-ep9-bt-standards → ep10-bt-standards, ep10-ycbcr → ep11-ycbcr,
-ep11-ycbcr-texture → ep12-ycbcr-texture, ep12-dci-p3 → ep13-dci-p3,
+ep9-bt-standards → bt-standards, ep10-ycbcr → ycbcr,
+ycbcr-texture → ep12-ycbcr-texture, ep12-dci-p3 → ep13-dci-p3,
 ep13-hdr → ep14-hdr, ep20-light-perception → ep21-light-perception,
 ep21-optics-lenses → ep22-optics-lenses, ep22-display-fundamentals →
 ep23-display-fundamentals, ep23-projectors → ep24-projectors,
@@ -712,7 +724,7 @@ HLOG → ep17, Dolby Vision → ep18, the YCbCr-texture script/book
 drafts → ep12) and their internal episode references renumbered;
 the RGBM/BC6H drafts are now Episodes 19/20, and the H.273/CICP
 episode (Ep10's former beat 6, material held in
-episodes/ep10-bt-standards/held-beat6-h273.md) is now Episode 27.
+episodes/bt-standards/held-beat6-h273.md) is now Episode 27.
 Card hues follow the new numbers (golden angle): LUT(9)=20.1°,
 BT(10)=157.6°, YCbCr(11)=295.1°, YCbCr texture(12)=72.6°,
 DCI-P3(13)=210.1°, HDR(14)=347.6°, Light(21)=230.2°,
@@ -733,17 +745,17 @@ launch (recorded as pending in publishing-checklist.md).
 Ep11 split + rename pass 3 to 29 episodes (owner decisions, Dec 4,
 2026; pass executed the same day): the combined "What is Y'CbCr /
 YUV?" episode split in two — Episode 11, "What is Y′CbCr?"
-(ep11-ycbcr, hue unchanged 295.1°), keeps the model beats (old beats
+(ycbcr, hue unchanged 295.1°), keeps the model beats (old beats
 1–2) plus a NEW origins beat written and recorded for the split (the
 analog-TV roots: black-and-white compatibility and scarce bandwidth
 forced the luminance/chrominance split; PAL's YUV, NTSC's YIQ;
 digital Y′CbCr is that split digitised); Episode 12, "What is Y′CbCr
-matrix?" (new folder ep12-ycbcr-matrix), takes the old beats 3–6
+matrix?" (new folder ycbcr-matrix), takes the old beats 3–6
 (conversion matrix, range, chroma subsampling with the Dec 4
 chroma-offset passage, plane layout) renumbered 1–4 with takes,
 clips and timings intact. The YCbCr texture episode became Episode
 13 and everything after it shifted +1: ep12-ycbcr-texture →
-ep13-ycbcr-texture, ep13-dci-p3 → ep14-dci-p3, ep14-hdr → ep15-hdr,
+ycbcr-texture, ep13-dci-p3 → dci-p3, ep14-hdr → hdr,
 ep21-light-perception → ep22-light-perception, ep22-optics-lenses →
 ep23-optics-lenses, ep23-display-fundamentals →
 ep24-display-fundamentals, ep24-projectors → ep25-projectors,
@@ -878,7 +890,7 @@ is orange and the label is true there. All sting assets in `episode/`,
 all 34 intro cards and all 34 outro cards were regenerated from the
 variant; verified on Ep1/Ep2/Ep3/Ep7 portrait cards (centre tile orange /
 teal / magenta / green, no label, title block still ends at y=897;
-grabs in episodes/ep1-intro/verify-labelgone/).
+grabs in episodes/intro/verify-labelgone/).
 
 Verification for every output: video duration == audio duration, stereo
 48 kHz, no silent windows (check audio energy per ~20 s window), frame-grab
@@ -966,14 +978,14 @@ Reel, Ep1's burned portrait captions sat at the very bottom of the
 edge 29 px above the frame bottom), exactly where Reels / TikTok /
 Shorts park their UI (Page name, description, "AI content" label, search
 pill) — the owner: "Can't read subtitles." Ep1 PILOT fix, in
-episodes/ep1-intro/panels.py only: CAP_MARGIN_V 54 → 330 and the Cap
+episodes/intro/panels.py only: CAP_MARGIN_V 54 → 330 and the Cap
 style's MarginV 54 → 330. The two values must stay EQUAL — write_ass
 derives the backing-box geometry from CAP_MARGIN_V, and the dialogue
 events carry zero margins so the style's MarginV positions the text.
 This .ass feeds only the portrait build, so landscape placement is
 untouched; font, box style and sentence-aware splitting are unchanged —
 position only. Verified on test renders of beats 1–3 through the real
-portrait build path (episodes/ep1-intro/verify-cappos/): caption glyph
+portrait build path (episodes/intro/verify-cappos/): caption glyph
 bottoms now sit 333–339 px above the frame bottom, the box bottom at
 ~305 px, so the whole box clears the bottom-300 px social UI zone while
 staying in the lower third, just under the clip window. STATUS: Ep1
@@ -1000,7 +1012,7 @@ STANDARD: on the portrait intro card the ENTIRE title block —
 acrostic, credit and episode title — ends at or above y=920, i.e.
 at least 360 px above the frame bottom, clear of the bottom-350 px
 social UI zone. Verified on Ep1's regenerated card
-(episodes/ep1-intro/verify-introcard/): acrostic 548–801, rule
+(episodes/intro/verify-introcard/): acrostic 548–801, rule
 806–809, credit 825–851, title 871–905. Cards are STATIC inputs —
 build_all.py never regenerates them; join_umbrella.py just reads
 intro-card*.mp4 — so Episodes 2–17 still hold old-layout portrait
@@ -1034,8 +1046,8 @@ master as before); the four intro sting videos were re-encoded from
 the new frames with each file's original audio stream-copied.
 Pre-change builders + stings + Ep1 cards are backed up under
 build-tools/pre-titlefirst-backup/. STATUS: Ep1 pilot ONLY — only
-ep1-intro's cards were regenerated (verify grabs:
-episodes/ep1-intro/verify-introcard-v2/); Episodes 2–17 still hold
+intro's cards were regenerated (verify grabs:
+episodes/intro/verify-introcard-v2/); Episodes 2–17 still hold
 title-last cards, and the outro assets/builders still carry the
 previous layout (an approved rollout would regenerate all cards and
 mirror the outro builders). Series rollout PENDING OWNER APPROVAL.
@@ -1086,7 +1098,7 @@ Demo strawman assignment: even spacing by episode order,
 hue(n) = (n-1) * 360/17 ≈ 21.2° steps. Demo renders (Ep1 portrait
 at +90/+180/+270 beside the orange original, Ep1 landscape at
 +180, and a 17-episode contact strip) live in
-episodes/ep1-intro/verify-huedemo/. PRODUCTION CARDS UNCHANGED by
+episodes/intro/verify-huedemo/. PRODUCTION CARDS UNCHANGED by
 the demo — every production card stays as-is until the owner rules
 on the system; note the table ships live in the tool, so any future
 make_intro_cards.py run regenerates cards WITH the hues.
@@ -1105,7 +1117,7 @@ tool path (pre-change tool backed up in
 build-tools/pre-golden-backup/). Verified: every card is 10.00 s;
 every portrait block still ends at y=897; every settled portrait
 frame is PIXEL-IDENTICAL to the owner-approved golden-angle demo
-render in episodes/ep1-intro/verify-huedemo-golden/cards/ (so the
+render in episodes/intro/verify-huedemo-golden/cards/ (so the
 demo note's measured landed hues stand: Ep2 teal 165.9°, Ep3
 magenta-purple 301.5°, Ep14 red-orange 18.2°, etc.).
 make_infographic.py imports EPISODE_HUES and picks the golden
@@ -1189,7 +1201,7 @@ orange "vs" between the HSV/HSL profiles is now drawn centred at
 between them x=555, vertical centre y=380); the old (470, 330)
 top-left draw landed its visual centre around (494, 350). Verified
 from a rendered beat-4 frame (measurement in
-episodes/ep3-hsv/verify-persistent-titles/).
+episodes/hsv/verify-persistent-titles/).
 
 ## State as of Nov 26, 2026
 
@@ -1236,7 +1248,7 @@ episodes/ep3-hsv/verify-persistent-titles/).
   re-create every episode from scratch. Keep that true — when you change a
   step, change the script, not just the output.
 
-- EP3 BUILD FIX (Nov 28, 2026): Ep3's build_umbrella.py landscape header chain (from the persistent-title rollout) consumed filter label [lv] but loop_fc() was called without out="lv", so it emitted [v] — unlinked pad + duplicate label, ffmpeg exit 234 on every landscape beat; the owner's full build failed at Ep3 seg1. Fixed at the source (loop_fc(clip, d, out="lv")), verified by running the episode's real build_umbrella.py end-to-end on the VM (plains 179.33/179.35 s, headers verified in frames, grabs in episodes/ep3-hsv/verify-ep3fix/), synced byte-verified. Lesson: rollout test harnesses must execute the shipped build script's literal filter strings, not a parallel replica chain — the replica wired [lv] correctly and masked the bug. Details in episodes/ep3-hsv/manifest.md.
+- EP3 BUILD FIX (Nov 28, 2026): Ep3's build_umbrella.py landscape header chain (from the persistent-title rollout) consumed filter label [lv] but loop_fc() was called without out="lv", so it emitted [v] — unlinked pad + duplicate label, ffmpeg exit 234 on every landscape beat; the owner's full build failed at Ep3 seg1. Fixed at the source (loop_fc(clip, d, out="lv")), verified by running the episode's real build_umbrella.py end-to-end on the VM (plains 179.33/179.35 s, headers verified in frames, grabs in episodes/hsv/verify-ep3fix/), synced byte-verified. Lesson: rollout test harnesses must execute the shipped build script's literal filter strings, not a parallel replica chain — the replica wired [lv] correctly and masked the bug. Details in episodes/hsv/manifest.md.
 
 CICP move (owner, Dec 8, 2026): H.273 / CICP moved from Episode 29
 to Episode 21, immediately after swapchain — the swapchain episode's
@@ -1257,6 +1269,15 @@ next-but-one" still land on Projectors / Screens), so no
 re-records were needed; Ep20's staging (ueqVTpBPNSw) stands.
 (Superseded Dec 9, 2026: Ep20 was re-staged with the menu fix as
 K0FyxOSgSv0 and ueqVTpBPNSw was deleted — see the Ep20 manifest.)
+(Superseded again Dec 20, 2026: the staged upload was replaced with
+the fixed cut as jn9Xdd9bGQo, 326.23 s, at the owner's request so he
+can verify the fix; K0FyxOSgSv0 was deleted — never link it. Ep19's
+live description has no Next line, so no chain repair was needed.)
+(Published the same day: the owner approved the fixed cut on sight
+of the re-upload and ordered it published — Ep20 is YouTube LIVE at
+jn9Xdd9bGQo, appended to the master playlist at position 20, and
+Ep19's description gained its Next line. The Mar 3, 2027 feed slot
+stands.)
 
 CICP move REVERSED (owner, Dec 19, 2026): H.273 / CICP moved from
 Episode 21 back to Episode 29, immediately before the rainbow
@@ -1268,12 +1289,12 @@ Vulkan enums being whole colour spaces rather than the three-number
 triple. RGBM -> 21, BC6H -> 22, Light -> 23, Optics -> 24,
 Display -> 25, Projectors -> 26, Screens -> 27, Paint -> 28;
 rainbow stays 30. The 9 produced folders were renamed to match
-(ep22-rgbm -> ep21-rgbm, ep23-bc6h -> ep22-bc6h,
-ep24-light-perception -> ep23-light-perception,
-ep25-optics-lenses -> ep24-optics-lenses,
-ep26-display-fundamentals -> ep25-display-fundamentals,
-ep27-projectors -> ep26-projectors, ep28-screens -> ep27-screens,
-ep29-paint -> ep28-paint, ep21-h273-cicp -> ep29-h273-cicp),
+(ep22-rgbm -> rgbm, ep23-bc6h -> bc6h,
+ep24-light-perception -> light-perception,
+ep25-optics-lenses -> optics-lenses,
+ep26-display-fundamentals -> display-fundamentals,
+ep27-projectors -> projectors, ep28-screens -> screens,
+ep29-paint -> paint, ep21-h273-cicp -> h273-cicp),
 cards/outros regenerated at the new positional hues (RGBM 230.2°,
 BC6H 7.7°, Light 145.2°, Optics 282.7°, Display 60.2°,
 Projectors 197.7°, Screens 335.2°, Paint 112.7°, CICP 250.2°) and

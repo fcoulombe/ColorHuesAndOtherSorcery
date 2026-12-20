@@ -1,0 +1,287 @@
+1
+00:00:10,000 --> 00:00:12,603
+Un modello di colore è solo un'idea:
+
+2
+00:00:12,603 --> 00:00:16,693
+un modo per scrivere un colore come una tupla di numeri.
+
+3
+00:00:16,693 --> 00:00:18,180
+Tre numeri per RGB.
+
+4
+00:00:18,180 --> 00:00:22,642
+Ma i numeri da soli non dicono a uno schermo cosa mostrare.
+
+5
+00:00:22,642 --> 00:00:24,873
+Uno spazio colore fissa quel modello.
+
+6
+00:00:24,873 --> 00:00:27,848
+Definisce i primari esatti, e il bianco esatto,
+
+7
+00:00:27,848 --> 00:00:32,681
+così che gli stessi numeri significhino lo stesso colore su un dispositivo reale,
+
+8
+00:00:32,681 --> 00:00:33,425
+ogni volta.
+
+9
+00:00:33,425 --> 00:00:37,143
+Alcuni spazi sono persino fisici: un libro di campioni stampati,
+
+10
+00:00:37,143 --> 00:00:41,233
+ciascuno con un nome e un numero, che abbini a occhio.
+
+11
+00:00:41,233 --> 00:00:46,275
+Una volta definito uno spazio, può raggiungere solo alcuni colori, non tutti.
+
+12
+00:00:46,275 --> 00:00:48,796
+Quell'insieme raggiungibile è il suo gamut.
+
+13
+00:00:48,796 --> 00:00:53,839
+Per un sistema a tre primari, disegniamo il gamut come un triangolo.
+
+14
+00:00:53,839 --> 00:00:59,301
+Ogni punto dentro il triangolo è un colore che lo spazio può riprodurre,
+
+15
+00:00:59,301 --> 00:01:02,662
+mescolando i suoi tre primari in quantità diverse.
+
+16
+00:01:02,662 --> 00:01:04,763
+Ogni punto fuori è irraggiungibile.
+
+17
+00:01:04,763 --> 00:01:08,965
+Due coordinate bastano per localizzare qualsiasi colore contenuto nel triangolo:
+
+18
+00:01:08,965 --> 00:01:12,746
+la sua x e la sua y sul diagramma.
+
+19
+00:01:12,746 --> 00:01:16,881
+Ora incontra la mappa sotto ogni gamut: il diagramma di cromaticità.
+
+20
+00:01:16,881 --> 00:01:22,518
+Ogni colore che un occhio umano può vedere ha il suo posto su di esso,
+
+21
+00:01:22,518 --> 00:01:26,653
+fissato da due coordinate: la sua x e la sua y.
+
+22
+00:01:26,653 --> 00:01:30,787
+Tracciali tutti, e riempiono quella strana forma a corno da scarpe.
+
+23
+00:01:30,787 --> 00:01:34,922
+Il suo bordo curvo è il luogo spettrale: luce spettrale pura,
+
+24
+00:01:34,922 --> 00:01:36,801
+una lunghezza d'onda alla volta.
+
+25
+00:01:36,801 --> 00:01:41,311
+Il bordo dritto è la linea dei viola: le due estremità mescolate,
+
+26
+00:01:41,311 --> 00:01:43,942
+che nessuna singola lunghezza d'onda può produrre.
+
+27
+00:01:43,942 --> 00:01:47,700
+Ogni triangolo di gamut vive dentro questo corno da scarpe,
+
+28
+00:01:47,700 --> 00:01:49,580
+e nessuno potrà mai riempirlo.
+
+29
+00:01:49,580 --> 00:01:54,056
+I primari sono gli ingredienti: le tre luci, o coloranti,
+
+30
+00:01:54,056 --> 00:01:57,190
+da cui si mescola tutto il resto.
+
+31
+00:01:57,190 --> 00:02:00,323
+Cambia un primario, e cambi l'intero triangolo.
+
+32
+00:02:00,323 --> 00:02:07,486
+sRGB e Adobe RGB usano lo stesso modello RGB, e condividono i primari rosso e blu.
+
+33
+00:02:07,486 --> 00:02:12,410
+Ma Adobe RGB sceglie un primario verde più verde, più saturo.
+
+34
+00:02:12,410 --> 00:02:16,439
+Quell'unico angolo si allunga verso l'esterno, il triangolo cresce,
+
+35
+00:02:16,439 --> 00:02:20,468
+e lo spazio può riprodurre verdi e ciani vividi
+
+36
+00:02:20,468 --> 00:02:23,154
+che sRGB semplicemente non può raggiungere.
+
+37
+00:02:23,154 --> 00:02:28,003
+Spostare un colore da uno spazio colore a un altro suona astratto,
+
+38
+00:02:28,003 --> 00:02:29,620
+ma immaginalo come geometria.
+
+39
+00:02:29,620 --> 00:02:35,681
+Un colore è un punto in uno spazio tridimensionale, e un gamut è un volume:
+
+40
+00:02:35,681 --> 00:02:40,127
+in un diagramma di cromaticità, la sua ombra è un triangolo.
+
+41
+00:02:40,127 --> 00:02:44,976
+La rimappatura solleva l'intero volume e lo trasporta nel nuovo spazio: allungato,
+
+42
+00:02:44,976 --> 00:02:45,784
+ruotato, deformato.
+
+43
+00:02:45,784 --> 00:02:50,634
+Tra due spazi RGB, quel movimento è una matrice tre per tre.
+
+44
+00:02:50,634 --> 00:02:55,887
+I punti che cadono fuori dal nuovo volume non hanno casa: vengono tagliati,
+
+45
+00:02:55,887 --> 00:02:57,100
+o ricompressi all'interno.
+
+46
+00:02:57,100 --> 00:03:01,545
+E c'è un problema quando il nuovo gamut è più grande.
+
+47
+00:03:01,545 --> 00:03:05,990
+I tuoi valori di codice sono una griglia: a otto bit,
+
+48
+00:03:05,990 --> 00:03:07,607
+duecentocinquantasei passi per asse.
+
+49
+00:03:07,607 --> 00:03:13,264
+Distendi quella griglia su un volume più grande, e ogni passo copre più colore.
+
+50
+00:03:13,264 --> 00:03:18,922
+I colori dello spazio più piccolo finiscono per usare solo una frazione dei codici:
+
+51
+00:03:18,922 --> 00:03:22,559
+effettivamente meno bit per colore, una quantizzazione più grossolana,
+
+52
+00:03:22,559 --> 00:03:25,388
+un banding più vicino di quanto pensi.
+
+53
+00:03:25,388 --> 00:03:30,237
+Ecco perché le conversioni verso un gamut ampio appartengono ai sedici bit,
+
+54
+00:03:30,237 --> 00:03:31,854
+o alla virgola mobile.
+
+55
+00:03:31,854 --> 00:03:35,404
+Il bianco sembra ovvio, finché non devi definirlo.
+
+56
+00:03:35,404 --> 00:03:42,061
+In uno spazio colore, il bianco è un punto scelto, non un fatto della natura.
+
+57
+00:03:42,061 --> 00:03:47,386
+D65 significa un bianco come la luce diurna media, a seimilacinquecento kelvin.
+
+58
+00:03:47,386 --> 00:03:50,493
+D50 è più caldo, a cinquemila kelvin.
+
+59
+00:03:50,493 --> 00:03:53,156
+Quei numeri sono temperature di colore:
+
+60
+00:03:53,156 --> 00:03:57,594
+il colore di un corpo nero riscaldato fino a brillare.
+
+61
+00:03:57,594 --> 00:04:00,257
+Scegli la luce diurna come bianco,
+
+62
+00:04:00,257 --> 00:04:04,695
+poi correggi una foto scattata sotto una luce interna arancione,
+
+63
+00:04:04,695 --> 00:04:06,913
+e l'intera immagine ti combatte.
+
+64
+00:04:06,913 --> 00:04:08,689
+Bianco sbagliato, colori sbagliati.
+
+65
+00:04:08,689 --> 00:04:13,545
+Infine, uno spazio ha bisogno di una funzione di trasferimento:
+
+66
+00:04:13,545 --> 00:04:17,429
+come la luce diventa un segnale, e viceversa.
+
+67
+00:04:17,429 --> 00:04:21,314
+Nella fotocamera, l'OETF, la funzione di trasferimento optoelettronica,
+
+68
+00:04:21,314 --> 00:04:25,684
+trasforma la luce della scena in un segnale immagine.
+
+69
+00:04:25,684 --> 00:04:31,511
+Nello schermo, l'EOTF fa l'inverso, trasformando il segnale di nuovo in luce.
+
+70
+00:04:31,511 --> 00:04:37,824
+Unisci le due e ottieni l'OOTF, dalla luce della scena alla luce visualizzata,
+
+71
+00:04:37,824 --> 00:04:40,737
+di solito non lineare per progetto.
+
+72
+00:04:40,737 --> 00:04:44,622
+La prossima volta, approfondiremo le funzioni di trasferimento.

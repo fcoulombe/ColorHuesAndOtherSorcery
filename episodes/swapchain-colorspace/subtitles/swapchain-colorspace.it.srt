@@ -1,0 +1,299 @@
+1
+00:00:00,000 --> 00:00:05,864
+Negli ultimi episodi abbiamo smontato l'HDR — PQ, HLG, il Dolby Vision —
+
+2
+00:00:05,864 --> 00:00:09,022
+e una domanda è rimasta in sospeso.
+
+3
+00:00:09,022 --> 00:00:13,174
+La tua pipeline ora finisce con pixel codificati per l'HDR —
+
+4
+00:00:13,174 --> 00:00:17,326
+come fa il display a sapere che è quello che sono?
+
+5
+00:00:17,326 --> 00:00:19,043
+I pixel sono solo numeri.
+
+6
+00:00:19,043 --> 00:00:25,478
+Niente in un valore a otto bit dice sRGB, PQ o luce lineare.
+
+7
+00:00:25,478 --> 00:00:30,783
+Il significato deve viaggiare con l'immagine — in Vulkan, come una dichiarazione.
+
+8
+00:00:30,783 --> 00:00:36,784
+Creando uno swapchain, scegli un formato di superficie: un formato di pixel e,
+
+9
+00:00:36,784 --> 00:00:38,630
+accanto, uno spazio colore.
+
+10
+00:00:38,630 --> 00:00:41,435
+Il formato dice come sono memorizzati i bit.
+
+11
+00:00:41,435 --> 00:00:45,537
+Lo spazio colore dice cosa significano i valori: quali primari,
+
+12
+00:00:45,537 --> 00:00:47,178
+quale punto di bianco,
+
+13
+00:00:47,178 --> 00:00:50,870
+quale funzione di trasferimento presuppone il motore di presentazione.
+
+14
+00:00:50,870 --> 00:00:55,217
+E nota cosa non fa: non converte nulla.
+
+15
+00:00:55,217 --> 00:00:59,283
+La codifica è compito dell'applicazione, nei suoi shader.
+
+16
+00:00:59,283 --> 00:01:04,565
+La dichiarazione dice solo all'altro lato come leggere ciò che hai scritto.
+
+17
+00:01:04,565 --> 00:01:06,669
+Rispecchia la storia delle texture:
+
+18
+00:01:06,669 --> 00:01:11,299
+una texture sRGB dichiara come vengono decodificati i valori in entrata;
+
+19
+00:01:11,299 --> 00:01:15,087
+questa dichiara come saranno letti i valori in uscita.
+
+20
+00:01:15,835 --> 00:01:17,357
+Parti dal valore predefinito.
+
+21
+00:01:17,357 --> 00:01:23,648
+Il Vulkan di base conosce esattamente uno spazio colore: l'sRGB non lineare,
+
+22
+00:01:23,648 --> 00:01:26,270
+l'sRGB di tutta la serie.
+
+23
+00:01:26,270 --> 00:01:28,509
+L'estensione apre il menu.
+
+24
+00:01:28,509 --> 00:01:34,485
+Display P3 esiste in due forme: non lineare, con la sua curva di trasferimento,
+
+25
+00:01:34,485 --> 00:01:37,900
+e lineare, gli stessi ampi primari a nudo.
+
+26
+00:01:37,900 --> 00:01:41,248
+L'sRGB esteso è quello interessante.
+
+27
+00:01:41,248 --> 00:01:47,267
+La sua forma lineare è scRGB: primari sRGB, virgola mobile, nessuna curva,
+
+28
+00:01:47,267 --> 00:01:54,792
+valori sotto zero e sopra uno — uno spazio di lavoro lineare ad ampia gamma.
+
+29
+00:01:54,792 --> 00:02:00,270
+La sua forma non lineare mantiene la codifica scRGB sullo stesso intervallo.
+
+30
+00:02:00,270 --> 00:02:05,292
+BT.709 esiste come coppia, lineare e non lineare.
+
+31
+00:02:05,292 --> 00:02:11,128
+La voce BT.2020 è solo lineare: l'intero ampio gamut degli episodi HDR,
+
+32
+00:02:11,128 --> 00:02:17,937
+senza curva di trasferimento — uno spazio di lavoro, non una codifica di consegna;
+
+33
+00:02:17,937 --> 00:02:26,205
+le sue forme non lineari sono voci separate nel menu — PQ e HLG, sotto Rec. 2100.
+
+34
+00:02:26,205 --> 00:02:30,683
+Adobe RGB ha la sua coppia lineare e non lineare.
+
+35
+00:02:30,683 --> 00:02:36,270
+E alla fine del menu, il pass-through: valori usati esattamente così come sono.
+
+36
+00:02:36,270 --> 00:02:39,695
+Nessun primario, nessuna curva, nessuna interpretazione promessa —
+
+37
+00:02:39,695 --> 00:02:46,118
+quello è tra te e il display, e il motore di presentazione non si intromette.
+
+38
+00:02:46,850 --> 00:02:50,867
+Due valori esistono solo per segnalare l'HDR —
+
+39
+00:02:50,867 --> 00:02:56,893
+le due codifiche che hai già incontrato, con le etichette del nome.
+
+40
+00:02:56,893 --> 00:03:00,839
+HDR10, ST 2084 significa: primari 2020,
+
+41
+00:03:00,839 --> 00:03:07,415
+punto di bianco D65 e la funzione di trasferimento PQ.
+
+42
+00:03:07,415 --> 00:03:11,622
+HDR10, HLG sostituisce la curva con la hybrid log gamma,
+
+43
+00:03:11,622 --> 00:03:15,828
+per gli stessi primari e lo stesso punto di bianco.
+
+44
+00:03:15,828 --> 00:03:17,915
+Ora la parte che conta.
+
+45
+00:03:17,915 --> 00:03:22,350
+Scegliere uno di questi non rende nulla HDR.
+
+46
+00:03:22,350 --> 00:03:24,176
+Fa una promessa.
+
+47
+00:03:24,176 --> 00:03:30,199
+Tutto ciò che sta a monte dello swapchain deve mantenerla: renderizzare in lineare,
+
+48
+00:03:30,199 --> 00:03:33,905
+mappare i toni nella codifica PQ o HLG,
+
+49
+00:03:33,905 --> 00:03:37,611
+scalare alla luminosità che quella codifica si aspetta.
+
+50
+00:03:37,611 --> 00:03:41,634
+La dichiarazione è l'ultimo passo di una pipeline HDR,
+
+51
+00:03:41,634 --> 00:03:44,763
+non un interruttore che ne crea una.
+
+52
+00:03:44,763 --> 00:03:47,659
+Se sbagli la metà a monte —
+
+53
+00:03:47,659 --> 00:03:53,038
+dichiarare PQ su pixel che non sono mai stati codificati come PQ —
+
+54
+00:03:53,038 --> 00:03:55,520
+il display decodificherà fedelmente l'immagine sbagliata,
+
+55
+00:03:55,520 --> 00:03:58,002
+esattamente come gli è stato detto.
+
+56
+00:03:58,727 --> 00:04:01,314
+E non puoi semplicemente scegliere.
+
+57
+00:04:01,314 --> 00:04:05,951
+Prima che esista qualsiasi swapchain, chiedi alla superficie cosa supporta:
+
+58
+00:04:05,951 --> 00:04:09,662
+un elenco di coppie, formato più spazio colore.
+
+59
+00:04:09,662 --> 00:04:11,923
+La tua scelta deve esserci.
+
+60
+00:04:11,923 --> 00:04:17,360
+Lo stesso formato può comparire più volte — lo stesso formato a otto bit,
+
+61
+00:04:17,360 --> 00:04:21,244
+una volta come sRGB, una volta come Display P3 —
+
+62
+00:04:21,244 --> 00:04:23,575
+perché il formato è solo memorizzazione.
+
+63
+00:04:23,575 --> 00:04:25,770
+La coppia è il contratto.
+
+64
+00:04:25,770 --> 00:04:31,119
+Ciò che l'elenco contiene dipende dall'intero percorso di visualizzazione: la GPU,
+
+65
+00:04:31,119 --> 00:04:35,010
+il driver, il compositor, il cavo, il pannello.
+
+66
+00:04:35,010 --> 00:04:40,127
+Lo schermo di un laptop può non offrire nulla oltre l'sRGB;
+
+67
+00:04:40,127 --> 00:04:44,314
+collega un televisore HDR e la coppia PQ appare.
+
+68
+00:04:44,314 --> 00:04:46,243
+Quindi l'uscita in ampio gamut
+
+69
+00:04:46,243 --> 00:04:50,487
+e in HDR è una negoziazione con il percorso di visualizzazione,
+
+70
+00:04:50,487 --> 00:04:52,031
+non un'impostazione da attivare.
+
+71
+00:04:52,031 --> 00:04:56,779
+Un compagno viaggia separatamente: i metadati del display di mastering —
+
+72
+00:04:56,779 --> 00:05:01,527
+luminosità di picco, gamut di mastering — viaggiano nella loro estensione,
+
+73
+00:05:01,527 --> 00:05:04,118
+non nel valore dello spazio colore.
+
+74
+00:05:04,118 --> 00:05:07,184
+Lo spazio colore dice cosa significano i pixel.
+
+75
+00:05:07,184 --> 00:05:08,901
+Tutto il resto dipende da te.

@@ -5,7 +5,7 @@ FB = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 FR = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 def F(p, s): return ImageFont.truetype(p, s)
 INK = (240,240,245); MUT = (190,190,200); ACC = (255,178,110); CARD = (18,18,25); LINE = (70,70,85)
-cover = Image.open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "cover-page-image.png")).convert("RGB")
+cover = Image.open("/home/hatch/workspace/goals/color-science-book-for-computer-graphics/files/cover-page-image.png").convert("RGB")
 
 DURS = [27.339, 28.904, 30.433, 32.566, 25.200, 32.504]
 TITLES = ["A color model is math", "RGB: three primaries", "Additive vs subtractive",

@@ -14,7 +14,7 @@ import subprocess
 import sys
 
 VOICE = "avocado_v2:vd2_somber_umbrella"
-TTS = os.environ.get("CHAOS_TTS_BIN", "tts")  # external TTS CLI; voice synthesis is not part of this repo
+TTS = "/opt/hatch/bin/tts"
 
 
 def natural_key(name):

@@ -17,7 +17,7 @@ W,H = 720,1280; FPS, DUR = 30, 6.0; N = int(FPS*DUR)
 OUT = "/tmp/outro_frames_p"; os.makedirs(OUT, exist_ok=True)
 random.seed(42); BLACK=(8,8,10)
 def ease(t): return 1-(1-t)**3
-raw = Image.open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "cover-art-video.png")).convert("RGB")
+raw = Image.open("/home/hatch/workspace/goals/color-science-book-for-computer-graphics/files/cover-art-video.png").convert("RGB")
 art = raw.resize((400,400))
 _bg = raw.resize((1280,1280)).crop((280,0,1000,1280)).filter(ImageFilter.GaussianBlur(8))
 BG = ImageEnhance.Brightness(_bg).enhance(0.38)

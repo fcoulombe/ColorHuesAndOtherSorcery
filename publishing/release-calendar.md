@@ -18,12 +18,15 @@ Series restructured Dec 4, 2026 (owner decisions): the combined Y'CbCr episode s
 | Wed Feb 10, 2027 | Ep17 — What is HLOG? | **YouTube LIVE Dec 8, 2026 — https://youtu.be/kzpy06zX-CM** (corrected cut, 274.17 s; playlist position 17). Feed launch stays Wed Feb 10, 2027. |
 | Wed Feb 17, 2027 | Ep18 — What is HDR10 and HDR10+? | **YouTube LIVE Dec 8, 2026 — https://youtu.be/4tG-GDHuD4o** (corrected cut, 338.23 s; playlist position 18). Feed launch stays Wed Feb 17, 2027. |
 | Wed Feb 24, 2027 | Ep19 — What is Dolby Vision? | **YouTube LIVE Dec 8, 2026 — https://youtu.be/2UHbJlfDoiQ** (corrected cut, 298.70 s; playlist position 19). Feed launch stays Wed Feb 24, 2027. |
-| Wed Mar 3, 2027 | Ep20 — What is VK_EXT_swapchain_colorspace? | Produced Dec 4, 2026 (folder ep20-swapchain-colorspace; finals 317.60/317.70 s after the Dec 6 line fixes). **Renumbered Dec 6, 2026** (was Ep16 → Ep19 in the swapchain move → Ep20 in the HDR10/HDR10+ insertion); cards regenerated at hue 92.7°; Mac rebuild + re-stage pending (Dec 6 staging SUPERSEDED-PENDING). YouTube when ready. |
-| Wed Mar 10, 2027 | Ep21 — What is RGBM? | Produced Dec 4, 2026 (folder ep21-rgbm; 291.60 s). **Renumbered Dec 19, 2026** (was Ep22; Ep21 before the Dec 8, 2026 CICP move); cards regenerated at hue 230.2°; rebuilt on the VM Dec 19, 2026. **YouTube STAGED UNLISTED Dec 8, 2026: https://youtu.be/vBZ7LjtRebE** (staged as Ep22 — its description's Previous chain re-points at the pending re-stage; publish on the owner's go). |
-| Wed Mar 17, 2027 | Ep22 — What is BC6H? | Produced Dec 4, 2026 (folder ep22-bc6h; 283.83 s). **Renumbered Dec 19, 2026** (was Ep23); cards regenerated at hue 7.7°; rebuilt on the VM Dec 19, 2026. **YouTube STAGED UNLISTED Dec 8, 2026: https://youtu.be/nrawLfzXbLs** (staged as Ep23 — its description's Previous chain re-points at the pending re-stage; publish on the owner's go). |
-| Wed Mar 24, 2027 | Ep23 — What is Light and Perception? | Produced (folder ep23-light-perception; 230.33 s). **Renumbered Dec 19, 2026** (was Ep24); cards regenerated at hue 145.2°; rebuilt on the VM Dec 19, 2026. Not yet staged. |
-| Wed Mar 31 – May 5, 2027 | Ep24 — What is Optic and Lenses? → Ep29 — What is H.273 / CICP? | Already produced; one per Wednesday (Optics Mar 31, Display Apr 7, Projectors Apr 14, Screens Apr 21, Paint Apr 28, CICP May 5). All renumbered Dec 19, 2026 (each −1 from the Dec 8 positions; CICP 21 → 29) with cards regenerated at their new hues; rebuilt on the VM Dec 19, 2026. CICP (now Ep29) is **YouTube STAGED UNLISTED: https://youtu.be/Dk4OG-gGGK8** (staged as Ep21 on Dec 9, 2026 — its chain position is wrong until the pending re-stage; publish on the owner's go). |
-| (finale) | Ep30 — What is a rainbow? | Script draft prepared Dec 4, 2026 (files/doc-review/); not yet produced. Series finale. Renumbered from Ep29 Dec 6, 2026. |
+| Wed Mar 3, 2027 | Ep20 — What is VK_EXT_swapchain_colorspace? | Produced Dec 4, 2026 (folder swapchain-colorspace; finals 317.60/317.70 s after the Dec 6 line fixes). **Renumbered Dec 6, 2026** (was Ep16 → Ep19 in the swapchain move → Ep20 in the HDR10/HDR10+ insertion); cards regenerated at hue 92.7°; Mac rebuild + re-stage pending (Dec 6 staging SUPERSEDED-PENDING). YouTube when ready. |
+| Wed Mar 10, 2027 | Ep21 — What is HDR Color Data? | NEW episode produced Dec 20, 2026 (folder hdr-color-data; finals 312.33/312.38 s; owner-approved the same day; claim-by-claim fact audit commissioned for his vetting). Inserted at Ep21 in the Dec 20, 2026 sections refactor. Not yet staged. YouTube when ready. |
+| Wed Mar 17, 2027 | Ep22 — What is RGBM? | Produced Dec 4, 2026 (folder rgbm; 291.60 s). **Renumbered Dec 20, 2026 in the sections refactor (was Ep21); cards regenerated at hue 7.7°; rebuilt on the VM Dec 20, 2026.** **YouTube STAGED UNLISTED Dec 8, 2026: https://youtu.be/vBZ7LjtRebE** (staged as Ep22 — its description chains re-point at the pending re-stage; Previous becomes Ep21 HDR Color Data; publish on the owner's go). |
+| Wed Mar 24, 2027 | Ep23 — What is BC6H? | Produced Dec 4, 2026 (folder bc6h; 283.83 s). **Renumbered Dec 20, 2026 in the sections refactor (was Ep22); cards regenerated at hue 145.2°; rebuilt on the VM Dec 20, 2026.** **YouTube STAGED UNLISTED Dec 8, 2026: https://youtu.be/nrawLfzXbLs** (staged as Ep23 — its description chains re-point at the pending re-stage; publish on the owner's go). |
+| Wed Mar 31 – May 26, 2027 | Ep24–Ep32 — the codec block | NEW episodes commissioned Dec 20, 2026 (owner Decision B): Image Codec Fundamentals, TGA/JPEG/PNG, Hardware Image Codecs (DXT/ASTC), BC7, Video Codec Fundamentals, H.264, H.265, VP9 and Family, AV1. Script drafts in files/doc-review/. Feed slots follow production, one per Wednesday in flat order (Mar 31, Apr 7, Apr 14, Apr 21, Apr 28, May 5, May 12, May 19, May 26 if produced in order). |
+| Wed Jun 2, 2027 | Ep33 — What is H.273 / CICP? | Produced (folder h273-cicp; 247.33 s after the Dec 20, 2026 beat-1 splice). Moved into the Codecs section Dec 20, 2026 (owner Decision A; was Ep29); cards regenerated at hue 80.3°; rebuilt on the VM Dec 20, 2026. **YouTube STAGED UNLISTED https://youtu.be/Dk4OG-gGGK8** (chain re-points at the pending re-stage; Previous becomes Ep32 AV1). Feed date follows the codec block. |
+| Wed Jun 9, 2027 | Ep34 — What is Light and Perception? | Produced (folder light-perception; 230.33 s). Renumbered Dec 20, 2026 (was Ep23); cards at hue 217.8°; rebuilt on the VM Dec 20, 2026. Not yet staged. |
+| Wed Jun 16 – Jul 14, 2027 | Ep35 — What is Optic and Lenses? → Ep39 — How does paint work? | Already produced; one per Wednesday (Optics Jun 16, Display Jun 23, Projectors Jun 30, Screens Jul 7, Paint Jul 14). All renumbered Dec 20, 2026 in the sections refactor (were Ep24–Ep28) with cards regenerated at their new hues (355.3° / 132.8° / 270.3° / 47.8° / 185.3°); rebuilt on the VM Dec 20, 2026. |
+| (finale) | Ep40 — What is a rainbow? | Script draft prepared Dec 4, 2026 (files/doc-review/); not yet produced. Series finale. Renumbered from Ep30 in the Dec 20, 2026 sections refactor. |
 
 Related standing dates: LinkedIn catch-up posts Ep4 Tue Dec 8, Ep5 Thu Dec 10, Ep6 Tue Dec 15, 2026 (then LinkedIn runs in sync with the Wednesday launches, last in sequence). TikTok show-account setup Mon Dec 28, 2026 — TikTok posting joins the circuit from Ep11's launch (Dec 30) onward. Instagram show account still pending the owner's choice (rebrand @mr.frankyc vs fresh account) — Reels/Threads join once it exists.
 
@@ -57,3 +60,22 @@ Paint Wed Apr 28; Ep29 CICP Wed May 5. YouTube when ready, per
 episode. The staged Unlisted uploads for RGBM, BC6H and CICP keep
 their URLs; their description chains re-point at the pending
 re-stage.
+
+**Updated Dec 20, 2026 (owner decisions A/B/C — the sections refactor):**
+the series is now grouped into sections (Color Fundamentals, SDR,
+HDR, Image and Video Codecs, Light/Optics/Perception, Displays and
+Projectors, Paint, plus the Rainbow finale outside the sections),
+with `build-tools/sections.json` as the single source of truth for
+the order and episode folders renamed to NUMBERLESS slugs — numbers
+are derived from the flat order and no folder ever renames again.
+A NEW episode, "What is HDR Color Data?", was produced Dec 20, 2026
+and inserted at Ep21; a nine-episode codec block (Ep24–Ep32) was
+commissioned (Decision B), taking the series to 40 episodes; and
+H.273 / CICP moved into the Codecs section at Ep33 (Decision A).
+Feed slots are re-derived from Ep21 on (Ep11–Ep20 rows above are
+unchanged): Ep21 HDR Color Data Wed Mar 10, 2027; Ep22 RGBM Wed
+Mar 17; Ep23 BC6H Wed Mar 24; Ep24–Ep32 one per Wednesday Mar 31 –
+May 26; Ep33 CICP Wed Jun 2; Ep34 Light Wed Jun 9; Ep35–Ep39 one
+per Wednesday Jun 16 – Jul 14. YouTube when ready, per episode.
+The staged Unlisted uploads for RGBM, BC6H and CICP keep their
+URLs; their description chains re-point at the pending re-stage.

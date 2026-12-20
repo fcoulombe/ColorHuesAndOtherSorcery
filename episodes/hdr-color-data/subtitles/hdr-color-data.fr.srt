@@ -1,0 +1,331 @@
+1
+00:00:00,000 --> 00:00:04,652
+Commencez par la texture ordinaire dans laquelle chaque image a vécu jusqu'ici.
+
+2
+00:00:04,652 --> 00:00:08,748
+Huit bits par canal : deux cent cinquante-six pas,
+
+3
+00:00:08,748 --> 00:00:11,478
+répartis uniformément entre zéro et un.
+
+4
+00:00:11,478 --> 00:00:14,130
+Pour une image terminée, c'est largement suffisant.
+
+5
+00:00:14,130 --> 00:00:17,783
+Pour la lumière elle-même, cela échoue aux deux extrémités.
+
+6
+00:00:17,783 --> 00:00:20,761
+En haut, la lumière ne s'arrête pas à un.
+
+7
+00:00:20,761 --> 00:00:22,161
+Dans un pipeline linéaire,
+
+8
+00:00:22,161 --> 00:00:26,360
+un n'est que la luminosité que vous avez choisi d'appeler référence —
+
+9
+00:00:26,360 --> 00:00:29,859
+un disque solaire peut se situer mille fois plus haut.
+
+10
+00:00:29,859 --> 00:00:34,652
+Une texture en nombres entiers écrête tout cela à la même valeur plate.
+
+11
+00:00:34,652 --> 00:00:38,460
+En bas, l'espacement uniforme s'épuise : dans les ombres,
+
+12
+00:00:38,460 --> 00:00:43,115
+chaque pas représente une grande fraction de la lumière réellement présente,
+
+13
+00:00:43,115 --> 00:00:46,500
+et les dégradés doux se brisent en bandes.
+
+14
+00:00:46,500 --> 00:00:51,567
+Plus de bits entiers ne font que déplacer le mur : les pas restent uniformes,
+
+15
+00:00:51,567 --> 00:00:55,283
+gaspillés sur les valeurs énormes et affamés sur les toutes petites.
+
+16
+00:00:55,283 --> 00:01:00,245
+Ce qu'il faut à la lumière, c'est un pas qui grandit avec la valeur qu'il mesure :
+
+17
+00:01:00,245 --> 00:01:01,413
+une précision qui flotte.
+
+18
+00:01:02,143 --> 00:01:05,817
+Prenez donc seize bits et dépensez-les autrement.
+
+19
+00:01:05,817 --> 00:01:09,355
+Un bit contient le signe, cinq bits contiennent un exposant —
+
+20
+00:01:09,355 --> 00:01:13,215
+une puissance de deux qui met tout le reste à l'échelle —
+
+21
+00:01:13,215 --> 00:01:16,752
+et dix bits contiennent la mantisse, les chiffres de la valeur.
+
+22
+00:01:16,752 --> 00:01:22,023
+C'est un demi-flottant : le membre à seize bits de la famille des flottants
+
+23
+00:01:22,023 --> 00:01:25,034
+que vos shaders utilisent déjà à trente-deux bits.
+
+24
+00:01:25,034 --> 00:01:27,252
+L'exposant achète la plage :
+
+25
+00:01:27,252 --> 00:01:31,687
+de presque zéro jusqu'à soixante-cinq mille cinq cent quatre —
+
+26
+00:01:31,687 --> 00:01:33,904
+environ trente stops de lumière.
+
+27
+00:01:33,904 --> 00:01:36,767
+La mantisse fixe le prix :
+
+28
+00:01:36,767 --> 00:01:40,584
+mille vingt-quatre pas à l'intérieur de chaque doublement,
+
+29
+00:01:40,584 --> 00:01:42,969
+soit environ trois chiffres décimaux.
+
+30
+00:01:42,969 --> 00:01:47,578
+Mais les pas ne sont pas uniformes — et c'est le bon compromis pour la lumière.
+
+31
+00:01:47,578 --> 00:01:51,207
+Doublez la valeur et le pas double avec elle —
+
+32
+00:01:51,207 --> 00:01:56,651
+l'écart entre voisins ne dépasse jamais environ un dixième de pour cent de la valeur
+
+33
+00:01:56,651 --> 00:01:57,013
+elle-même.
+
+34
+00:01:57,013 --> 00:02:01,360
+Des pas fins dans les ombres, là où votre œil compte chacun d'eux.
+
+35
+00:02:01,360 --> 00:02:03,501
+Des pas grossiers dans les hautes lumières,
+
+36
+00:02:03,501 --> 00:02:06,252
+là où un dixième de pour cent est invisible.
+
+37
+00:02:06,252 --> 00:02:09,669
+La lumière se mesure en rapports — stops, doublements —
+
+38
+00:02:09,669 --> 00:02:13,426
+et la précision de ce nombre fonctionne de la même façon.
+
+39
+00:02:14,152 --> 00:02:20,163
+Sur le GPU, c'est un format de texture de premier ordre — RGBA16F,
+
+40
+00:02:20,163 --> 00:02:22,937
+quatre canaux en demi-flottants — échantillonné,
+
+41
+00:02:22,937 --> 00:02:26,174
+filtré et mélangé nativement par le matériel.
+
+42
+00:02:26,174 --> 00:02:30,188
+Rendez dedans, et la luminosité s'accumule bien au-delà de un,
+
+43
+00:02:30,188 --> 00:02:32,195
+en attendant le tone mapping.
+
+44
+00:02:32,195 --> 00:02:37,217
+C'est aussi le scRGB de l'épisode sur le swapchain : flottant, linéaire,
+
+45
+00:02:37,217 --> 00:02:40,565
+en dessous de zéro et au-dessus de un.
+
+46
+00:02:40,565 --> 00:02:46,674
+Sur disque, le demi-flottant a un foyer qui a été conçu autour de lui : OpenEXR.
+
+47
+00:02:46,674 --> 00:02:51,085
+Industrial Light and Magic a créé le format pour la production cinématographique,
+
+48
+00:02:51,085 --> 00:02:54,761
+et l'a publié en open source en deux mille trois.
+
+49
+00:02:54,761 --> 00:02:57,930
+Le demi-flottant est un type de pixel natif dans le format,
+
+50
+00:02:57,930 --> 00:03:01,962
+à côté du flottant de trente-deux bits pour les canaux qui en demandent plus,
+
+51
+00:03:01,962 --> 00:03:02,826
+comme la profondeur.
+
+52
+00:03:02,826 --> 00:03:06,607
+Et un fichier ne se limite pas à quatre canaux :
+
+53
+00:03:06,607 --> 00:03:11,075
+il transporte autant de canaux nommés que le travail en exige — profondeur,
+
+54
+00:03:11,075 --> 00:03:15,543
+vecteurs de mouvement, mattes — avec une compression le plus souvent sans perte.
+
+55
+00:03:15,543 --> 00:03:19,478
+Pourquoi construire un format de fichier autour d'un flottant de seize bits ?
+
+56
+00:03:19,478 --> 00:03:23,302
+Parce que le cinéma avait besoin des deux extrémités à la fois :
+
+57
+00:03:23,302 --> 00:03:26,244
+la plage du film scanné et de la lumière rendue,
+
+58
+00:03:26,244 --> 00:03:28,891
+avec des pas fins là où l'œil les cherche.
+
+59
+00:03:28,891 --> 00:03:34,674
+Il est devenu le format de fichier HDR standard du cinéma et des effets visuels —
+
+60
+00:03:34,674 --> 00:03:39,011
+et c'est là qu'ACES conserve ses images de production : des demi-flottants,
+
+61
+00:03:39,011 --> 00:03:40,456
+dans des fichiers EXR.
+
+62
+00:03:40,456 --> 00:03:45,696
+L'instinct est toutefois plus ancien que le demi-flottant : des années plus tôt,
+
+63
+00:03:45,696 --> 00:03:50,935
+le format Radiance partageait déjà un seul exposant entre trois canaux de couleur.
+
+64
+00:03:50,935 --> 00:03:52,456
+Retenez cette forme.
+
+65
+00:03:52,456 --> 00:03:53,282
+Elle revient.
+
+66
+00:03:54,017 --> 00:03:55,539
+Rien de tout cela n'est gratuit.
+
+67
+00:03:55,539 --> 00:04:00,045
+Quatre canaux à deux octets chacun font huit octets par pixel —
+
+68
+00:04:00,045 --> 00:04:03,425
+le double de la texture ordinaire de huit bits,
+
+69
+00:04:03,425 --> 00:04:07,930
+et une seule image 4K représente environ soixante-six mégaoctets avant les mipmaps.
+
+70
+00:04:07,930 --> 00:04:11,969
+Pire, les textures ne sont pas seulement stockées ; elles sont échantillonnées,
+
+71
+00:04:11,969 --> 00:04:16,343
+constamment, alors la facture de bande passante arrive à échéance à chaque image.
+
+72
+00:04:16,343 --> 00:04:19,974
+Et le matériel n'a pas toujours été disposé à payer.
+
+73
+00:04:19,974 --> 00:04:21,528
+Les GPU plus anciens
+
+74
+00:04:21,528 --> 00:04:25,412
+et mobiles n'avaient tout simplement pas de textures en demi-flottants,
+
+75
+00:04:25,412 --> 00:04:28,131
+ou les stockaient sans pouvoir les filtrer,
+
+76
+00:04:28,131 --> 00:04:31,626
+ou facturaient tellement que le budget craquait quand même.
+
+77
+00:04:31,626 --> 00:04:35,387
+C'est dans cet écart que vit le reste de cette famille.
+
+78
+00:04:35,387 --> 00:04:39,096
+Là où le demi-flottant est proposé, c'est tout simplement la réponse —
+
+79
+00:04:39,096 --> 00:04:42,495
+de la lumière, stockée comme de la lumière, rien à décoder.
+
+80
+00:04:42,495 --> 00:04:44,257
+Là où il ne l'est pas —
+
+81
+00:04:44,257 --> 00:04:48,285
+là où tout ce que le matériel vous donne est une texture ordinaire de huit bits
+
+82
+00:04:48,285 --> 00:04:52,060
+et un canal alpha — vous faites passer la plage en contrebande à la place.
+
+83
+00:04:52,060 --> 00:04:54,952
+Et c'est là qu'intervient RGBM.

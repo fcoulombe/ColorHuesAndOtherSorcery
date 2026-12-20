@@ -1,0 +1,155 @@
+1
+00:00:10,000 --> 00:00:13,998
+DCI-P3 est un gamut de couleurs né au cinéma.
+
+2
+00:00:13,998 --> 00:00:18,440
+Il a été introduit en 2005 par Digital Cinema Initiatives,
+
+3
+00:00:18,440 --> 00:00:21,550
+dans le cadre de la spécification DCDM
+
+4
+00:00:21,550 --> 00:00:26,880
+qui définit comment les films sont conditionnés pour la distribution en salles.
+
+5
+00:00:26,880 --> 00:00:32,211
+Sur le diagramme de chromaticité, son triangle s'étend bien au-delà de sRGB.
+
+6
+00:00:32,211 --> 00:00:36,728
+Pourquoi le triangle de P3 a-t-il exactement cette taille?
+
+7
+00:00:36,728 --> 00:00:40,242
+Il n'a pas été choisi au hasard.
+
+8
+00:00:40,242 --> 00:00:47,268
+En 1980, Michael Pointer a mesuré les couleurs que les surfaces réelles reflètent —
+
+9
+00:00:47,268 --> 00:00:51,786
+peintures, tissus, peau, feuilles — sous une lumière diffuse.
+
+10
+00:00:51,786 --> 00:00:59,314
+Cet ensemble mesuré, le gamut de Pointer, remplit 47,9 % du diagramme xy CIE 1931.
+
+11
+00:00:59,314 --> 00:01:05,338
+Et depuis, c'est l'étalon auquel chaque espace de couleur est noté :
+
+12
+00:01:05,338 --> 00:01:10,357
+quelle part du gamut de Pointer votre triangle peut-il couvrir?
+
+13
+00:01:10,357 --> 00:01:12,866
+sRGB en couvre 69,4 %.
+
+14
+00:01:12,866 --> 00:01:15,376
+P3 en couvre 86,9 %.
+
+15
+00:01:15,376 --> 00:01:18,889
+Le Rec. 2020 en couvre 99,9 %.
+
+16
+00:01:18,889 --> 00:01:23,908
+Alors quand cet épisode appelle P3 l'étalon du large gamut,
+
+17
+00:01:23,908 --> 00:01:26,418
+il s'appuie sur une mesure.
+
+18
+00:01:26,418 --> 00:01:29,162
+Display P3 reprend ces mêmes primaires
+
+19
+00:01:29,162 --> 00:01:33,279
+et les reconditionne en un espace d'affichage RGB ordinaire.
+
+20
+00:01:33,279 --> 00:01:39,225
+Le point blanc passe à D65, le blanc standard des écrans du quotidien,
+
+21
+00:01:39,225 --> 00:01:43,798
+et la courbe de transfert est la familière courbe sRGB.
+
+22
+00:01:43,798 --> 00:01:47,915
+Apple l'a introduit en 2015, sur l'iMac et l'iPhone,
+
+23
+00:01:47,915 --> 00:01:52,489
+et il est décrit dans le document SMPTE EG 432-1.
+
+24
+00:01:52,489 --> 00:01:57,520
+Quand un téléphone ou un moniteur se vante de P3 aujourd'hui,
+
+25
+00:01:57,520 --> 00:02:00,264
+c'est de ce P3-là qu'il s'agit.
+
+26
+00:02:00,264 --> 00:02:05,349
+Tracez les deux espaces, et les deux triangles se superposent exactement —
+
+27
+00:02:05,349 --> 00:02:07,044
+mêmes primaires, même contour.
+
+28
+00:02:07,044 --> 00:02:10,434
+Les vraies différences se cachent dans les détails.
+
+29
+00:02:10,434 --> 00:02:12,129
+D'abord, le point blanc.
+
+30
+00:02:12,129 --> 00:02:18,486
+DCI-P3 vise un blanc de salle spécial, nettement plus vert que la lumière du jour,
+
+31
+00:02:18,486 --> 00:02:21,876
+tandis que Display P3 utilise le simple D65.
+
+32
+00:02:21,876 --> 00:02:23,147
+Ensuite, le transfert.
+
+33
+00:02:23,147 --> 00:02:26,961
+La version cinéma est un gamma pur de 2,6,
+
+34
+00:02:26,961 --> 00:02:31,622
+masterisée pour une salle obscure à 48 candelas par mètre carré,
+
+35
+00:02:31,622 --> 00:02:36,284
+et les films voyagent dans un DCP en X′Y′Z′ 12 bits.
+
+36
+00:02:36,284 --> 00:02:41,793
+Display P3 fonctionne à la luminosité normale d'un écran, avec la courbe sRGB.
+
+37
+00:02:41,793 --> 00:02:46,454
+Confondez les deux — étalonnez dans l'un, affichez-le comme l'autre —
+
+38
+00:02:46,454 --> 00:02:51,116
+et les blancs dérivent, et les tons moyens changent de contraste.
+
+39
+00:02:51,116 --> 00:02:55,777
+C'est le même P3, et ce n'est pas la même image.

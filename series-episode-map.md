@@ -1,3 +1,92 @@
+# Series episode map — section-structured index
+
+**Sections refactor (Dec 20, 2026, owner decisions A/B/C):** the series is
+grouped into sections, each with its own sub-index; episode folders are
+**numberless slugs** (`episodes/<slug>/`). The single source of truth for
+the order is `build-tools/sections.json` — `build_all.py`, `clean_all.py`,
+`gen_dashboard.py` and the card hues all derive from it. Flat episode
+numbers below are DERIVED (position in the concatenated sections, finale
+last) and remain the conversational reference. One playlist per section
+plus the master playlist; BC6H is cross-listed in the HDR playlist
+(playlist property only — its home section is Codecs). Ep20 Swapchain is
+the bridge into the Codecs section. A reshuffle = edit sections.json,
+regenerate cards for renumbered episodes, fix chains/records, rebuild
+those episodes — no folder ever renames again.
+
+## Section 1 · Color Fundamentals
+
+- **1 · 1.1 — Colors Are Complicated** (`intro`) — produced
+- **2 · 1.2 — What is a Color Model?** (`whats-a-color-model`) — produced
+- **3 · 1.3 — What is a Color Model? HSV** (`hsv`) — produced
+- **4 · 1.4 — What is a Color Model? LMS, Pantones, LUV, XYZ** (`lms-pantone-xyz`) — produced
+- **5 · 1.5 — What is a Color Space?** (`color-space`) — produced
+- **6 · 1.6 — What is Dynamic Range?** (`dynamic-range`) — produced
+
+## Section 2 · SDR
+
+- **7 · 2.1 — What is SDR?** (`sdr`) — produced
+- **8 · 2.2 — What is an sRGB Texture?** (`srgb-texture`) — produced
+- **9 · 2.3 — What is a LUT?** (`lut`) — produced
+- **10 · 2.4 — What is ITU Recommendations BT Standards?** (`bt-standards`) — produced
+- **11 · 2.5 — What is Y′CbCr?** (`ycbcr`) — produced
+- **12 · 2.6 — What is Y′CbCr Matrix?** (`ycbcr-matrix`) — produced
+- **13 · 2.7 — What is Y′CbCr Texture?** (`ycbcr-texture`) — produced
+
+## Section 3 · HDR
+
+- **14 · 3.1 — What is DCI-P3?** (`dci-p3`) — produced
+- **15 · 3.2 — What is HDR?** (`hdr`) — produced
+- **16 · 3.3 — What is PQ?** (`pq`) — produced
+- **17 · 3.4 — What is HLOG?** (`hlog`) — produced
+- **18 · 3.5 — What is HDR10 and HDR10+?** (`hdr10-hdr10plus`) — produced
+- **19 · 3.6 — What is Dolby Vision?** (`dolby-vision`) — produced
+
+## Section 4 · Image and Video Codecs
+
+- **20 · 4.1 — What is VK_EXT_swapchain_colorspace?** (`swapchain-colorspace`) — produced
+- **21 · 4.2 — What is HDR Color Data?** (`hdr-color-data`) — produced
+- **22 · 4.3 — What is RGBM?** (`rgbm`) — produced
+- **23 · 4.4 — What is BC6H?** (`bc6h`) — produced — cross-listed in the HDR playlist
+- **24 · 4.5 — Image Codec Fundamentals** (`image-codec-fundamentals`) — planned
+- **25 · 4.6 — TGA/JPEG/PNG** (`tga-jpeg-png`) — planned
+- **26 · 4.7 — Hardware Image Codecs (DXT/ASTC)** (`hardware-image-codecs`) — planned
+- **27 · 4.8 — BC7** (`bc7`) — planned
+- **28 · 4.9 — Video Codec Fundamentals** (`video-codec-fundamentals`) — planned
+- **29 · 4.10 — H.264** (`h264`) — planned
+- **30 · 4.11 — H.265** (`h265`) — planned
+- **31 · 4.12 — VP9 and Family** (`vp9-and-family`) — planned
+- **32 · 4.13 — AV1** (`av1`) — planned
+- **33 · 4.14 — What is H.273 / CICP?** (`h273-cicp`) — produced
+
+## Section 5 · Light, Optics and Perception
+
+- **34 · 5.1 — What is Light and Perception?** (`light-perception`) — produced
+- **35 · 5.2 — What is Optic and Lenses?** (`optics-lenses`) — produced
+
+## Section 6 · Displays and Projectors
+
+- **36 · 6.1 — Display Fundamentals** (`display-fundamentals`) — produced
+- **37 · 6.2 — Projectors Technology** (`projectors`) — produced
+- **38 · 6.3 — Screens Technology** (`screens`) — produced
+
+## Section 7 · Paint
+
+- **39 · 7.1 — How does paint work?** (`paint`) — produced
+
+## Finale (outside the sections)
+
+- **40 · Finale — What is a rainbow?** (`rainbow`) — script-drafted
+
+---
+
+# Pre-refactor record (kept for provenance)
+
+Everything below this line is the historical log as it stood before the
+Dec 20, 2026 sections refactor, in the Dec 19, 2026 numbering (30 episodes,
+RGBM 21 … CICP 29, Rainbow 30). The per-episode production notes remain
+valid — identify episodes by TITLE, not by the numbers below. The current
+index is the section-structured list above.
+
 # Series episode map — from the Google Doc's "Episode N" tags
 
 Snapshot read Nov 25, 2026, ~18:28 EST, while the author was still editing

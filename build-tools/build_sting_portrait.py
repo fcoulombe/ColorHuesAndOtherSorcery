@@ -4,7 +4,7 @@ W,H = 720,1280; FPS, DUR = 30, 6.0; N = int(FPS*DUR)
 OUT = "/tmp/sting_frames_p"; os.makedirs(OUT, exist_ok=True)
 random.seed(42); BLACK=(8,8,10)
 def ease(t): return 1-(1-t)**3
-raw = Image.open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "cover-art-video.png")).convert("RGB")
+raw = Image.open("/home/hatch/workspace/goals/color-science-book-for-computer-graphics/files/cover-art-video.png").convert("RGB")
 # SOCIAL SAFE ZONE layout (Nov 27, 2026): on Reels/TikTok/Shorts the
 # bottom ~350 px of the 720x1280 frame sit under the player UI, so the
 # whole title block must end by y=920.

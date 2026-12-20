@@ -1,0 +1,33 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.32,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 858 l 689 858 b 697 858 703 864 703 872 l 703 961 b 703 969 697 975 689 975 l 31 975 b 23 975 17 969 17 961 l 17 872 b 17 864 23 858 31 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:03.32,Cap,,0,0,0,,HLG, Hybrid Log-Gamma, takes a\Ndifferent road.
+Dialogue: 0,0:00:03.32,0:00:07.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 59 858 l 661 858 b 669 858 675 864 675 872 l 675 961 b 675 969 669 975 661 975 l 59 975 b 51 975 45 969 45 961 l 45 872 b 45 864 51 858 59 858{\p0}
+Dialogue: 1,0:00:03.32,0:00:07.59,Cap,,0,0,0,,It was developed jointly by the\NBBC and NHK.
+Dialogue: 0,0:00:07.59,0:00:12.34,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 64 858 l 656 858 b 664 858 670 864 670 872 l 670 961 b 670 969 664 975 656 975 l 64 975 b 56 975 50 969 50 961 l 50 872 b 50 864 56 858 64 858{\p0}
+Dialogue: 1,0:00:07.59,0:00:12.34,Cap,,0,0,0,,In the shadows it behaves like\Nthe familiar gamma curve.
+Dialogue: 0,0:00:12.34,0:00:16.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 48 858 l 672 858 b 680 858 686 864 686 872 l 686 961 b 686 969 680 975 672 975 l 48 975 b 40 975 34 969 34 961 l 34 872 b 34 864 40 858 48 858{\p0}
+Dialogue: 1,0:00:12.34,0:00:16.61,Cap,,0,0,0,,In the highlights it switches to a\Nlogarithmic curve,
+Dialogue: 0,0:00:16.61,0:00:20.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 45 858 l 675 858 b 682 858 689 864 689 872 l 689 961 b 689 969 682 975 675 975 l 45 975 b 38 975 31 969 31 961 l 31 872 b 31 864 38 858 45 858{\p0}
+Dialogue: 1,0:00:16.61,0:00:20.41,Cap,,0,0,0,,which is where the hybrid name\Ncomes from.
+Dialogue: 0,0:00:20.41,0:00:24.68,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 693 858 699 864 699 872 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 872 b 21 864 27 858 35 858{\p0}
+Dialogue: 1,0:00:20.41,0:00:24.68,Cap,,0,0,0,,Because the shadow half follows\Nthe familiar gamma curve,
+Dialogue: 0,0:00:24.68,0:00:28.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 858 l 678 858 b 686 858 692 864 692 872 l 692 961 b 692 969 686 975 678 975 l 42 975 b 34 975 28 969 28 961 l 28 872 b 28 864 34 858 42 858{\p0}
+Dialogue: 1,0:00:24.68,0:00:28.00,Cap,,0,0,0,,HLG is backward compatible: an\NSDR display
+Dialogue: 0,0:00:28.00,0:00:32.75,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 68 858 l 652 858 b 660 858 666 864 666 872 l 666 961 b 666 969 660 975 652 975 l 68 975 b 60 975 54 969 54 961 l 54 872 b 54 864 60 858 68 858{\p0}
+Dialogue: 1,0:00:28.00,0:00:32.75,Cap,,0,0,0,,that can handle the Rec.2020\Ncontainer can still show a
+Dialogue: 0,0:00:32.75,0:00:33.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 173 910 l 547 910 b 555 910 561 916 561 924 l 561 961 b 561 969 555 975 547 975 l 173 975 b 165 975 159 969 159 961 l 159 924 b 159 916 165 910 173 910{\p0}
+Dialogue: 1,0:00:32.75,0:00:33.70,Cap,,0,0,0,,watchable picture.
+Dialogue: 0,0:00:33.70,0:00:37.97,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 57 858 l 663 858 b 671 858 677 864 677 872 l 677 961 b 677 969 671 975 663 975 l 57 975 b 49 975 43 969 43 961 l 43 872 b 43 864 49 858 57 858{\p0}
+Dialogue: 1,0:00:33.70,0:00:37.97,Cap,,0,0,0,,The HLG format itself pairs\NBT.2020 primaries with ten-bit
+Dialogue: 0,0:00:37.97,0:00:38.45,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 289 910 l 431 910 b 438 910 445 916 445 924 l 445 961 b 445 969 438 975 431 975 l 289 975 b 282 975 275 969 275 961 l 275 924 b 275 916 282 910 289 910{\p0}
+Dialogue: 1,0:00:37.97,0:00:38.45,Cap,,0,0,0,,depth.

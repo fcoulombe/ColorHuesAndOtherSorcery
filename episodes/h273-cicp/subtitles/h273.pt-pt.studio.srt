@@ -1,0 +1,207 @@
+1
+00:00:10,000 --> 00:00:13,478
+Até aqui, cada episódio tratou de significado.
+
+2
+00:00:13,478 --> 00:00:15,978
+As primárias dizem o que são as cores.
+
+3
+00:00:15,978 --> 00:00:19,826
+Uma função de transferência diz como a luz se tornou números.
+
+4
+00:00:19,826 --> 00:00:22,891
+Uma matriz diz como esses números se misturam.
+
+5
+00:00:22,891 --> 00:00:28,532
+Mas uma imagem que viaja — um ficheiro de vídeo, um stream, uma fotografia —
+
+6
+00:00:28,532 --> 00:00:30,413
+é só números numa caixa.
+
+7
+00:00:30,413 --> 00:00:35,652
+Nada na caixa diz quais primárias, qual curva, qual matriz.
+
+8
+00:00:35,652 --> 00:00:42,022
+O episódio do swapchain mostrou o ecrã a ser informado ao vivo, no swapchain.
+
+9
+00:00:42,022 --> 00:00:44,609
+Os ficheiros não podem negociar.
+
+10
+00:00:44,609 --> 00:00:48,101
+Então o significado tem de ser escrito uma vez,
+
+11
+00:00:48,101 --> 00:00:52,370
+numa forma que cada leitor do planeta leia da mesma maneira.
+
+12
+00:00:52,370 --> 00:01:00,196
+Essa forma é um dicionário de números, e chama-se H.273 — CICP.
+
+13
+00:01:00,196 --> 00:01:03,674
+Erre a adivinhação, e a imagem reproduz-se na mesma.
+
+14
+00:01:03,674 --> 00:01:07,737
+Só se reproduz mal: o vermelho errado, o brilho errado,
+
+15
+00:01:07,737 --> 00:01:10,174
+e nenhum erro em lado nenhum.
+
+16
+00:01:10,174 --> 00:01:11,478
+Os números estavam certos.
+
+17
+00:01:11,478 --> 00:01:13,435
+Faltava o rótulo.
+
+18
+00:01:14,222 --> 00:01:19,188
+H.273 não é uma forma de fazer imagens de maneira nenhuma:
+
+19
+00:01:19,188 --> 00:01:21,896
+é o dicionário para as rotular.
+
+20
+00:01:21,896 --> 00:01:27,265
+Dá um número a cada escolha de cor — três números, a viajar juntos.
+
+21
+00:01:27,265 --> 00:01:38,374
+O primeiro nomeia as primárias: 1 é BT.709, 9 é BT.2020, 12 é Display P3.
+
+22
+00:01:38,374 --> 00:01:48,613
+O segundo nomeia a transferência: 13 é sRGB, 16 é PQ, 18 é HLG.
+
+23
+00:01:48,613 --> 00:01:55,396
+O terceiro nomeia a matriz: 1 para BT.709, 9 para BT.2020 —
+
+24
+00:01:55,396 --> 00:02:00,483
+e 0 quando não há matriz nenhuma, RGB puro.
+
+25
+00:02:00,483 --> 00:02:05,548
+Junte os três e uma pipeline de cor inteira cabe em três dígitos.
+
+26
+00:02:05,548 --> 00:02:09,418
+9, 16, 9 é HDR10.
+
+27
+00:02:09,418 --> 00:02:12,831
+1, 13, 0 é sRGB.
+
+28
+00:02:13,566 --> 00:02:17,392
+Esses três números viajam dentro do stream e do ficheiro.
+
+29
+00:02:17,392 --> 00:02:22,170
+Em H.264 e H.265, ficam no VUI —
+
+30
+00:02:22,170 --> 00:02:28,740
+a informação de usabilidade de vídeo escondida no cabeçalho do stream.
+
+31
+00:02:28,740 --> 00:02:35,653
+Num MP4, ficam na caixa colr, na forma chamada nclx.
+
+32
+00:02:35,653 --> 00:02:43,290
+O AV1 carrega-os na sua configuração de cor, e até um PNG pode carregá-los agora,
+
+33
+00:02:43,290 --> 00:02:45,327
+num chunk chamado cICP.
+
+34
+00:02:45,327 --> 00:02:50,339
+Um quarto valor acompanha-os: uma flag de gama completa ou limitada,
+
+35
+00:02:50,339 --> 00:02:56,262
+porque os mesmos números podem cobrir a escala inteira ou ficar dentro dela.
+
+36
+00:02:56,262 --> 00:03:00,631
+E depois há o valor que causa todos os problemas: 2.
+
+37
+00:03:00,631 --> 00:03:04,609
+Nas três tabelas, 2 significa não especificado.
+
+38
+00:03:04,609 --> 00:03:05,609
+Nenhum rótulo.
+
+39
+00:03:06,337 --> 00:03:10,446
+Não especificado é onde as imagens vão ser mal interpretadas.
+
+40
+00:03:10,446 --> 00:03:18,442
+Um leitor sem rótulo faz o que os leitores sempre fizeram: adivinha pelo tamanho —
+
+41
+00:03:18,442 --> 00:03:23,772
+BT.601 para a definição standard, BT.709 para a alta definição.
+
+42
+00:03:23,772 --> 00:03:27,809
+Mostre-lhe números BT.2020 e ele reproduz-los na mesma —
+
+43
+00:03:27,809 --> 00:03:32,294
+através das primárias erradas, da curva errada, da matriz errada.
+
+44
+00:03:32,294 --> 00:03:35,750
+O HDR chega plano e lavado.
+
+45
+00:03:35,750 --> 00:03:38,359
+A cor saturada cai apagada.
+
+46
+00:03:38,359 --> 00:03:39,533
+Nada se parte.
+
+47
+00:03:39,533 --> 00:03:45,207
+A imagem está apenas errada em silêncio, e o ficheiro não se pode defender.
+
+48
+00:03:45,207 --> 00:03:48,380
+É por isso que três números pequenos importam.
+
+49
+00:03:48,380 --> 00:03:52,641
+Não convertem nada — a lição do swapchain, um nível abaixo.
+
+50
+00:03:52,641 --> 00:03:54,272
+Testemunham.
+
+51
+00:03:54,272 --> 00:03:57,880
+9, 16, 9: isto é o que sou.
+
+52
+00:03:57,880 --> 00:03:59,967
+Mostra-me como eu devia parecer.

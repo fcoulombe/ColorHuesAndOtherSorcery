@@ -1,0 +1,147 @@
+1
+00:00:10,000 --> 00:00:14,569
+L'RGB memorizza la luminosità tre volte, una per ogni canale.
+
+2
+00:00:14,569 --> 00:00:17,311
+Per il video, è uno spreco.
+
+3
+00:00:17,311 --> 00:00:23,251
+Y′CbCr è una famiglia di spazi colore usati nelle pipeline video e fotografiche,
+
+4
+00:00:23,251 --> 00:00:25,992
+in JPEG, MPEG, DVB e Blu-ray.
+
+5
+00:00:25,992 --> 00:00:32,846
+Separa la luminosità dal colore, in un canale di luminosità e due canali di colore.
+
+6
+00:00:32,846 --> 00:00:37,872
+Una volta separati, il colore può essere memorizzato a minor costo,
+
+7
+00:00:37,872 --> 00:00:39,700
+e l'immagine resta corretta.
+
+8
+00:00:39,700 --> 00:00:42,906
+Y′CbCr non è stato inventato per i computer.
+
+9
+00:00:42,906 --> 00:00:47,715
+È stato inventato per la televisione, e la televisione aveva un problema.
+
+10
+00:00:47,715 --> 00:00:52,124
+Milioni di apparecchi in bianco e nero erano già nelle case,
+
+11
+00:00:52,124 --> 00:00:56,933
+e le nuove trasmissioni a colori dovevano comunque funzionare su di essi.
+
+12
+00:00:56,933 --> 00:01:00,139
+Così gli ingegneri hanno diviso l'immagine in due:
+
+13
+00:01:00,139 --> 00:01:02,944
+un segnale che portava solo la luminosità,
+
+14
+00:01:02,944 --> 00:01:08,154
+che i vecchi apparecchi potevano mostrare, e un secondo segnale, molto più stretto,
+
+15
+00:01:08,154 --> 00:01:10,158
+che portava solo il colore.
+
+16
+00:01:10,158 --> 00:01:12,162
+Le onde radio erano preziose,
+
+17
+00:01:12,162 --> 00:01:17,773
+e l'occhio tiene molto più ai dettagli di luminosità che ai dettagli di colore,
+
+18
+00:01:17,773 --> 00:01:20,578
+quindi il colore ha avuto gli scarti.
+
+19
+00:01:20,578 --> 00:01:23,784
+Il PAL ha chiamato la sua divisione YUV.
+
+20
+00:01:23,784 --> 00:01:26,189
+L'NTSC ha chiamato la sua YIQ.
+
+21
+00:01:26,189 --> 00:01:30,998
+Quando il video è diventato digitale, quella stessa divisione è stata digitalizzata.
+
+22
+00:01:30,998 --> 00:01:32,200
+Quello è Y′CbCr.
+
+23
+00:01:32,200 --> 00:01:35,400
+Allora, perché questa rimappatura permette un simile risparmio?
+
+24
+00:01:35,400 --> 00:01:41,400
+In RGB, i tre canali sono fortemente correlati: quasi tutto ciò che dice il verde,
+
+25
+00:01:41,400 --> 00:01:45,000
+il rosso e il blu lo stanno già dicendo.
+
+26
+00:01:45,000 --> 00:01:49,800
+La luminosità viene memorizzata tre volte, e quella ripetizione è la ridondanza.
+
+27
+00:01:49,800 --> 00:01:53,000
+La rimappatura spende i bit in modo diseguale.
+
+28
+00:01:53,000 --> 00:01:58,200
+La luminosità viene concentrata nella Y primo, una sola volta, a piena precisione,
+
+29
+00:01:58,200 --> 00:02:03,400
+e Cb e Cr portano solo ciò che resta: le differenze di colore.
+
+30
+00:02:03,400 --> 00:02:07,400
+È nel dettaglio del colore che si nasconde il risparmio.
+
+31
+00:02:07,400 --> 00:02:11,000
+L'occhio non può separare il dettaglio fine del colore,
+
+32
+00:02:11,000 --> 00:02:15,800
+né gli angoli estremi saturi su cui l'RGB spendeva i suoi codici.
+
+33
+00:02:15,800 --> 00:02:17,000
+Riconverti in RGB,
+
+34
+00:02:17,000 --> 00:02:23,000
+e il viaggio di andata e ritorno mostra il suo costo in un solo punto:
+
+35
+00:02:23,000 --> 00:02:25,000
+i bordi tra i colori.
+
+36
+00:02:25,000 --> 00:02:27,800
+Ventiquattro bit per pixel diventano circa dodici.
+
+37
+00:02:27,800 --> 00:02:30,600
+La prossima volta, smonteremo la conversione stessa.

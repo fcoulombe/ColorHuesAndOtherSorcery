@@ -8,7 +8,7 @@ For each episode folder under episodes/, runs in order:
 
 Usage:
   python3 build_all.py                     # all episodes, in order
-  python3 build_all.py ep24-optics-lenses   # one episode
+  python3 build_all.py optics-lenses   # one episode
   python3 build_all.py ep3 ep5 ep16        # several, by number or folder name
   python3 build_all.py --from ep7          # from this episode onward
   python3 build_all.py --collect-only      # skip building; just collect finals
@@ -67,56 +67,31 @@ def collect(slug):
     return len(names)
 
 
-# Canonical series order -- 29-episode order (owner, Dec 4, 2026):
-# the combined Y'CbCr episode SPLIT in two -- Episode 11 "What is
-# YCbCr?" (ep11-ycbcr: the model + a new origins beat) and Episode 12
-# "What is YCbCr matrix?" (ep12-ycbcr-matrix: matrix + variations) --
-# the texture episode became Episode 13, everything after it shifted
-# +1 (the six HDR-arc drafts are Episodes 16-21), and a new finale,
-# Episode 29 "What is a rainbow?" (ep29-rainbow, draft in doc-review),
-# was appended after H.273/CICP (Episode 28). Rename pass 3 moved the
-# produced folders to match. Draft-only episodes have no folders yet,
-# and all_slugs() filters CANONICAL by os.path.isdir, so they join
-# the build automatically once produced.
-# HDR10/HDR10+ INSERTION (owner, Dec 6, 2026): a NEW Episode 18,
-# "What is HDR10 and HDR10+?" (ep18-hdr10-hdr10plus), inserted BEFORE
-# Dolby Vision; Dolby Vision -> 19, swapchain -> 20, everything
-# after +1, rainbow finale -> 30. The series is now 30 episodes.
-# FOLDER RENAME (owner, Dec 6, 2026): the 11 produced folders whose
-# slugs still carried pre-renumber numbers were renamed to match
-# their episode numbers -- ep17-pq -> ep16-pq, ep18-hlog ->
-# ep17-hlog, ep16-swapchain-colorspace -> ep20-swapchain-colorspace,
-# ep20-rgbm -> ep21-rgbm, ep21-bc6h -> ep22-bc6h,
-# ep22-light-perception -> ep23-light-perception, ep23-optics-lenses
-# -> ep24-optics-lenses, ep24-display-fundamentals ->
-# ep25-display-fundamentals, ep25-projectors -> ep26-projectors,
-# ep26-screens -> ep27-screens, ep27-paint -> ep28-paint -- and the
-# reserved slugs for the unproduced finales became ep29-h273-cicp
-# and ep30-rainbow. Slug prefixes and episode numbers now agree
-# series-wide.
-# CICP MOVE (owner, Dec 8, 2026): H.273/CICP moved up to Episode 21
-# (folders renamed to match). CICP MOVE REVERSED (owner, Dec 19,
-# 2026): H.273/CICP moved back to Episode 29, before the rainbow
-# finale; RGBM -> 21, BC6H -> 22, Light -> 23, Optics -> 24,
-# Display -> 25, Projectors -> 26, Screens -> 27, Paint -> 28.
-# Folders renamed to match the same day (ep21-h273-cicp ->
-# ep29-h273-cicp, ep22-rgbm -> ep21-rgbm, and so on).
-CANONICAL = [
-    "ep1-intro", "ep2-whats-a-color-model", "ep3-hsv", "ep4-lms-pantone-xyz",
-    "ep5-color-space", "ep6-dynamic-range", "ep7-sdr", "ep8-srgb-texture",
-    "ep9-lut", "ep10-bt-standards", "ep11-ycbcr", "ep12-ycbcr-matrix",
-    "ep13-ycbcr-texture", "ep14-dci-p3", "ep15-hdr",
-    "ep16-pq", "ep17-hlog", "ep18-hdr10-hdr10plus", "ep19-dolby-vision", "ep20-swapchain-colorspace",
-    "ep21-rgbm", "ep22-bc6h", "ep23-light-perception",
-    "ep24-optics-lenses", "ep25-display-fundamentals", "ep26-projectors",
-    "ep27-screens", "ep28-paint", "ep29-h273-cicp", "ep30-rainbow",
-]
+# Canonical series order -- DERIVED from build-tools/sections.json
+# since the sections refactor (owner decisions, Dec 20, 2026): the
+# series is grouped into sections, episode folders are NUMBERLESS
+# slugs, and the flat episode number is simply the position in the
+# concatenated sections (+ finale). sections.json is the single
+# source of truth -- a reshuffle edits that file only; nothing here
+# (or anywhere else) keeps a hard-coded numbered order any more.
+def _load_canonical():
+    path = os.path.join(ROOT, "build-tools", "sections.json")
+    with open(path) as f:
+        data = json.load(f)
+    slugs = [e["slug"] for sec in data["sections"] for e in sec["episodes"]]
+    fin = data.get("finale")
+    if fin:
+        slugs.append(fin["slug"])
+    return slugs
+
+
+CANONICAL = _load_canonical()
 
 
 def all_slugs():
     # Canonical episodes only (fix, Nov 27, 2026): build_all used to scan
     # episodes/ for any "ep*" folder, so stray scratch copies
-    # (ep1-intro-swap, ep1-intro-frbuild) were picked up as episodes and
+    # (intro-swap, intro-frbuild) were picked up as episodes and
     # failed the run. Only the canonical series ever builds now.
     return [s for s in CANONICAL if os.path.isdir(os.path.join(EPS, s))]
 
@@ -124,10 +99,14 @@ def all_slugs():
 def resolve(arg, slugs):
     if arg in slugs:
         return arg
+    # epN = the flat episode number, resolved through the
+    # sections.json-derived CANONICAL order (slugs carry no numbers
+    # since the Dec 20, 2026 sections refactor).
     if arg.startswith("ep") and arg[2:].isdigit():
         n = int(arg[2:])
-        for s in slugs:
-            if int(s.split("-")[0][2:]) == n:
+        if 1 <= n <= len(CANONICAL):
+            s = CANONICAL[n - 1]
+            if s in slugs:
                 return s
     return None
 

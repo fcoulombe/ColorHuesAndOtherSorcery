@@ -1,0 +1,363 @@
+1
+00:00:10,000 --> 00:00:14,969
+Dans l'épisode précédent, nous avons démonté la fonction de transfert sRGB :
+
+2
+00:00:14,969 --> 00:00:19,109
+la courbe de puissance, le pied linéaire, les constantes exactes.
+
+3
+00:00:19,109 --> 00:00:21,652
+Alors, quand l'utilise-t-on en pratique ?
+
+4
+00:00:21,652 --> 00:00:23,174
+La règle est courte.
+
+5
+00:00:23,174 --> 00:00:25,560
+Quand vous voulez rendre dans l'espace linéaire,
+
+6
+00:00:25,560 --> 00:00:30,671
+vous utilisez des textures sRGB à l'entrée et un framebuffer sRGB à la sortie —
+
+7
+00:00:30,671 --> 00:00:33,398
+et il vous faut habituellement les deux :
+
+8
+00:00:33,398 --> 00:00:38,169
+la vue de la texture décode vos couleurs en linéaire à mesure qu'elles sont
+
+9
+00:00:38,169 --> 00:00:38,510
+échantillonnées,
+
+10
+00:00:38,510 --> 00:00:42,599
+la vue du framebuffer encode l'image finie à mesure qu'elle est écrite,
+
+11
+00:00:42,599 --> 00:00:46,348
+et tout ce qui se trouve entre les deux reste linéaire.
+
+12
+00:00:46,348 --> 00:00:51,585
+Et vous voulez l'espace linéaire dès l'instant où vous commencez à faire le moindre
+
+13
+00:00:51,585 --> 00:00:53,455
+ombrage 3D, la moindre illumination,
+
+14
+00:00:53,455 --> 00:00:57,196
+parce que la lumière ne s'additionne pas en valeurs encodées.
+
+15
+00:00:57,196 --> 00:01:00,065
+Prenez une sphère éclairée par une seule lumière.
+
+16
+00:01:00,065 --> 00:01:03,504
+Ombrée en lumière linéaire, sa luminosité décroît en douceur,
+
+17
+00:01:03,504 --> 00:01:08,089
+et là où la surface s'est détournée de la lumière à moitié,
+
+18
+00:01:08,089 --> 00:01:10,000
+l'ombrage est exactement la moitié.
+
+19
+00:01:10,000 --> 00:01:13,654
+Faites le même calcul dans l'espace gamma, sur les valeurs encodées,
+
+20
+00:01:13,654 --> 00:01:18,637
+et à ce même point de mi-course la sphère n'est pas moitié aussi lumineuse —
+
+21
+00:01:18,637 --> 00:01:20,630
+elle tombe à près d'un cinquième.
+
+22
+00:01:20,630 --> 00:01:21,804
+La décroissance ment.
+
+23
+00:01:22,871 --> 00:01:25,436
+Rien de tout cela n'est que de la théorie.
+
+24
+00:01:25,436 --> 00:01:30,456
+Les GPU modernes implémentent la courbe sRGB dans le matériel,
+
+25
+00:01:30,456 --> 00:01:36,480
+et chaque API graphique l'expose à travers des formats de pixel sRGB.
+
+26
+00:01:36,480 --> 00:01:41,023
+Ces formats existent pour que vous n'ayez jamais à écrire la conversion à la main.
+
+27
+00:01:41,023 --> 00:01:45,769
+Sinon, il faut écrire cette fonction par morceaux dans le code du shader,
+
+28
+00:01:45,769 --> 00:01:50,880
+à chaque lecture de texture et à chaque sortie : cela coûte des instructions,
+
+29
+00:01:50,880 --> 00:01:54,165
+et les conversions écrites à la main trichent habituellement,
+
+30
+00:01:54,165 --> 00:01:57,816
+remplaçant la vraie fonction par une simple courbe de puissance,
+
+31
+00:01:57,816 --> 00:02:00,371
+deux virgule deux ou deux virgule quatre.
+
+32
+00:02:00,371 --> 00:02:05,741
+Ce n'est pas la fonction sRGB exacte, et elle dérive près du noir,
+
+33
+00:02:05,741 --> 00:02:09,458
+exactement là où le pied linéaire fait son travail.
+
+34
+00:02:09,458 --> 00:02:14,045
+La voie matérielle fait la vraie conversion, exactement, et gratuitement.
+
+35
+00:02:14,045 --> 00:02:16,993
+Et dans la plupart des API,
+
+36
+00:02:16,993 --> 00:02:21,414
+sRGB n'est pas vraiment une propriété de l'image elle-même.
+
+37
+00:02:21,414 --> 00:02:24,857
+L'image est créée dans un format simple,
+
+38
+00:02:24,857 --> 00:02:29,284
+et ses octets sont des valeurs sRGB encodées ordinaires.
+
+39
+00:02:29,284 --> 00:02:34,664
+La conversion vit dans la vue : échantillonnez à travers une vue sRGB,
+
+40
+00:02:34,664 --> 00:02:38,388
+et le matériel décode chaque texel en lumière linéaire,
+
+41
+00:02:38,388 --> 00:02:41,284
+avant que la valeur atteigne votre shader.
+
+42
+00:02:41,284 --> 00:02:45,110
+Ce décodage est aussi ce qui rend le filtrage correct.
+
+43
+00:02:45,110 --> 00:02:50,400
+Le filtrage bilinéaire, trilinéaire et anisotrope moyenne les texels voisins,
+
+44
+00:02:50,400 --> 00:02:54,632
+et une moyenne ne fonctionne qu'en lumière linéaire.
+
+45
+00:02:54,632 --> 00:02:59,475
+Filtrez plutôt les valeurs encodées, et les moyennes sortent fausses :
+
+46
+00:02:59,475 --> 00:03:03,436
+les bords et les dégradés deviennent visiblement trop sombres.
+
+47
+00:03:03,436 --> 00:03:08,241
+C'est l'un des bogues de couleur les plus courants en graphisme temps réel.
+
+48
+00:03:08,241 --> 00:03:13,944
+Donc la règle : les textures de couleur, albedo, cartes diffuses, photos,
+
+49
+00:03:13,944 --> 00:03:19,172
+sont créées en sRGB et échantillonnées à travers une vue sRGB,
+
+50
+00:03:19,172 --> 00:03:22,023
+décodées exactement une fois, à l'échantillonnage.
+
+51
+00:03:22,023 --> 00:03:23,936
+Les textures de données ne sont pas des couleurs.
+
+52
+00:03:23,936 --> 00:03:27,041
+Cartes de normales, rugosité, métallicité, masques :
+
+53
+00:03:27,041 --> 00:03:30,588
+celles-ci sont échantillonnées à travers des vues simples.
+
+54
+00:03:30,588 --> 00:03:33,545
+Faites-en passer une à travers une vue sRGB,
+
+55
+00:03:33,545 --> 00:03:37,241
+et le matériel la décodera obligeamment, et corrompra vos données.
+
+56
+00:03:38,112 --> 00:03:42,742
+La même astuce attend à l'autre bout du pipeline : le framebuffer.
+
+57
+00:03:42,742 --> 00:03:45,960
+Et là aussi, c'est la vue qui fait le travail.
+
+58
+00:03:45,960 --> 00:03:48,299
+La plupart des images de framebuffer
+
+59
+00:03:48,299 --> 00:03:53,366
+et de swapchain sont créées dans un format simple, dans Vulkan, dans Metal,
+
+60
+00:03:53,366 --> 00:03:57,264
+dans Direct3D également, et rendues à travers une vue sRGB.
+
+61
+00:03:57,264 --> 00:03:59,460
+Là où l'image est créée mutable,
+
+62
+00:03:59,460 --> 00:04:03,119
+les mêmes octets peuvent aussi porter une vue simple :
+
+63
+00:04:03,119 --> 00:04:06,413
+choisissez la vue sRGB et la conversion est active,
+
+64
+00:04:06,413 --> 00:04:09,340
+choisissez la vue simple et elle est inactive.
+
+65
+00:04:09,340 --> 00:04:15,796
+Rendez à travers la vue sRGB, et chaque calcul d'ombrage reste en lumière linéaire ;
+
+66
+00:04:15,796 --> 00:04:20,960
+le matériel encode chaque couleur finie en sRGB au moment de l'écrire.
+
+67
+00:04:20,960 --> 00:04:23,569
+C'est au mélange que cela compte le plus.
+
+68
+00:04:23,569 --> 00:04:26,954
+Quand un fragment translucide atterrit sur la cible,
+
+69
+00:04:26,954 --> 00:04:32,878
+le GPU décode le pixel stocké en linéaire, le mélange avec la couleur entrante,
+
+70
+00:04:32,878 --> 00:04:35,416
+et ré-encode le résultat à l'écriture.
+
+71
+00:04:35,416 --> 00:04:38,373
+Le mélange lui-même se fait dans l'espace linéaire,
+
+72
+00:04:38,373 --> 00:04:42,438
+là où additionner et moyenner la lumière a vraiment un sens.
+
+73
+00:04:42,438 --> 00:04:44,441
+Mélangez plutôt dans l'espace encodé,
+
+74
+00:04:44,441 --> 00:04:47,246
+et les chevauchements translucides sortent trop sombres,
+
+75
+00:04:47,246 --> 00:04:50,851
+avec une frange visible là où ils se rejoignent.
+
+76
+00:04:50,851 --> 00:04:55,994
+La résolution multisample suit la même règle : sur une vue sRGB,
+
+77
+00:04:55,994 --> 00:04:58,137
+elle moyenne aussi en linéaire,
+
+78
+00:04:58,137 --> 00:05:02,851
+et c'est pourquoi les bords sur fond clair cessent de s'assombrir.
+
+79
+00:05:02,851 --> 00:05:05,742
+Le compute est la brèche dans ce système.
+
+80
+00:05:05,742 --> 00:05:08,995
+Un shader de compute n'écrit pas à travers une vue :
+
+81
+00:05:08,995 --> 00:05:11,064
+il écrit dans une image de stockage,
+
+82
+00:05:11,064 --> 00:05:14,612
+et les écritures en image de stockage ne font aucune conversion sRGB.
+
+83
+00:05:14,612 --> 00:05:16,709
+Donc un passage de compute
+
+84
+00:05:16,709 --> 00:05:21,323
+qui produit une couleur affichable tend à contourner entièrement la conversion
+
+85
+00:05:21,323 --> 00:05:21,742
+matérielle.
+
+86
+00:05:21,742 --> 00:05:25,679
+Il doit soit effectuer l'encodage sRGB lui-même, à la main,
+
+87
+00:05:25,679 --> 00:05:29,617
+avec le coût et le risque d'approximation vus plus tôt,
+
+88
+00:05:29,617 --> 00:05:33,160
+soit passer son résultat linéaire à un passage ultérieur
+
+89
+00:05:33,160 --> 00:05:35,916
+qui écrit à travers une vue sRGB.
+
+90
+00:05:35,916 --> 00:05:38,525
+Tout le reste est du matériel à fonction fixe.
+
+91
+00:05:38,525 --> 00:05:40,873
+La conversion ne coûte rien.

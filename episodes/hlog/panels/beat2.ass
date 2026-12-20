@@ -1,0 +1,51 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 127 910 l 593 910 b 601 910 607 916 607 924 l 607 961 b 607 969 601 975 593 975 l 127 975 b 119 975 113 969 113 961 l 113 924 b 113 916 119 910 127 910{\p0}
+Dialogue: 1,0:00:00.00,0:00:02.09,Cap,,0,0,0,,The name is the recipe.
+Dialogue: 0,0:00:02.09,0:00:04.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 98 910 l 622 910 b 630 910 636 916 636 924 l 636 961 b 636 969 630 975 622 975 l 98 975 b 90 975 84 969 84 961 l 84 924 b 84 916 90 910 98 910{\p0}
+Dialogue: 1,0:00:02.09,0:00:04.91,Cap,,0,0,0,,Hybrid: two curves in one.
+Dialogue: 0,0:00:04.91,0:00:09.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 32 858 l 688 858 b 696 858 702 864 702 872 l 702 961 b 702 969 696 975 688 975 l 32 975 b 24 975 18 969 18 961 l 18 872 b 18 864 24 858 32 858{\p0}
+Dialogue: 1,0:00:04.91,0:00:09.17,Cap,,0,0,0,,The lower half of the signal\Nfollows the familiar gamma curve
+Dialogue: 0,0:00:09.17,0:00:12.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 89 858 l 631 858 b 639 858 645 864 645 872 l 645 961 b 645 969 639 975 631 975 l 89 975 b 81 975 75 969 75 961 l 75 872 b 75 864 81 858 89 858{\p0}
+Dialogue: 1,0:00:09.17,0:00:12.72,Cap,,0,0,0,,— the same shape SDR has\Nalways used,
+Dialogue: 0,0:00:12.72,0:00:16.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 858 l 684 858 b 691 858 698 864 698 872 l 698 961 b 698 969 691 975 684 975 l 36 975 b 29 975 22 969 22 961 l 22 872 b 22 864 29 858 36 858{\p0}
+Dialogue: 1,0:00:12.72,0:00:16.72,Cap,,0,0,0,,the shape every ordinary display\Nalready speaks.
+Dialogue: 0,0:00:16.72,0:00:20.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 32 858 l 688 858 b 696 858 702 864 702 872 l 702 961 b 702 969 696 975 688 975 l 32 975 b 24 975 18 969 18 961 l 18 872 b 18 864 24 858 32 858{\p0}
+Dialogue: 1,0:00:16.72,0:00:20.24,Cap,,0,0,0,,Then, at a knee about halfway up\Nthe signal,
+Dialogue: 0,0:00:20.24,0:00:23.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 107 858 l 613 858 b 620 858 627 864 627 872 l 627 961 b 627 969 620 975 613 975 l 107 975 b 100 975 93 969 93 961 l 93 872 b 93 864 100 858 107 858{\p0}
+Dialogue: 1,0:00:20.24,0:00:23.11,Cap,,0,0,0,,the curve hands over to a\Nlogarithm.
+Dialogue: 0,0:00:23.11,0:00:25.30,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 148 910 l 572 910 b 580 910 586 916 586 924 l 586 961 b 586 969 580 975 572 975 l 148 975 b 140 975 134 969 134 961 l 134 924 b 134 916 140 910 148 910{\p0}
+Dialogue: 1,0:00:23.11,0:00:25.30,Cap,,0,0,0,,The bright half is log:
+Dialogue: 0,0:00:25.30,0:00:28.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 858 l 671 858 b 679 858 685 864 685 872 l 685 961 b 685 969 679 975 671 975 l 49 975 b 41 975 35 969 35 961 l 35 872 b 35 864 41 858 49 858{\p0}
+Dialogue: 1,0:00:25.30,0:00:28.61,Cap,,0,0,0,,each doubling of light takes the\Nsame step of signal,
+Dialogue: 0,0:00:28.61,0:00:33.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 675 858 682 864 682 872 l 682 961 b 682 969 675 975 668 975 l 52 975 b 45 975 38 969 38 961 l 38 872 b 38 864 45 858 52 858{\p0}
+Dialogue: 1,0:00:28.61,0:00:33.04,Cap,,0,0,0,,so a large highlight range\Ncompresses into the top half of
+Dialogue: 0,0:00:33.04,0:00:35.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 910 l 690 910 b 698 910 704 916 704 924 l 704 961 b 704 969 698 975 690 975 l 30 975 b 22 975 16 969 16 961 l 16 924 b 16 916 22 910 30 910{\p0}
+Dialogue: 1,0:00:33.04,0:00:35.41,Cap,,0,0,0,,the code space without crushing.
+Dialogue: 0,0:00:35.41,0:00:38.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 111 910 l 609 910 b 617 910 623 916 623 924 l 623 961 b 623 969 617 975 609 975 l 111 975 b 103 975 97 969 97 961 l 97 924 b 97 916 103 910 111 910{\p0}
+Dialogue: 1,0:00:35.41,0:00:38.28,Cap,,0,0,0,,Gamma where SDR lives.
+Dialogue: 0,0:00:38.28,0:00:41.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 910 l 684 910 b 691 910 698 916 698 924 l 698 961 b 698 969 691 975 684 975 l 36 975 b 29 975 22 969 22 961 l 22 924 b 22 916 29 910 36 910{\p0}
+Dialogue: 1,0:00:38.28,0:00:41.35,Cap,,0,0,0,,Log where the HDR headroom is.
+Dialogue: 0,0:00:41.35,0:00:41.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 313 910 l 407 910 b 415 910 421 916 421 924 l 421 961 b 421 969 415 975 407 975 l 313 975 b 305 975 299 969 299 961 l 299 924 b 299 916 305 910 313 910{\p0}
+Dialogue: 1,0:00:41.35,0:00:41.74,Cap,,0,0,0,,And
+Dialogue: 0,0:00:41.74,0:00:46.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 32 858 l 688 858 b 696 858 702 864 702 872 l 702 961 b 702 969 696 975 688 975 l 32 975 b 24 975 18 969 18 961 l 18 872 b 18 864 24 858 32 858{\p0}
+Dialogue: 1,0:00:41.74,0:00:46.33,Cap,,0,0,0,,because the dark half follows the\Nsame kind of gamma curve SDR
+Dialogue: 0,0:00:46.33,0:00:49.76,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 57 858 l 663 858 b 670 858 677 864 677 872 l 677 961 b 677 969 670 975 663 975 l 57 975 b 50 975 43 969 43 961 l 43 872 b 43 864 50 858 57 858{\p0}
+Dialogue: 1,0:00:46.33,0:00:49.76,Cap,,0,0,0,,cameras have always used, an\NSDR display
+Dialogue: 0,0:00:49.76,0:00:54.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 676 858 682 864 682 872 l 682 961 b 682 969 676 975 668 975 l 52 975 b 44 975 38 969 38 961 l 38 872 b 38 864 44 858 52 858{\p0}
+Dialogue: 1,0:00:49.76,0:00:54.46,Cap,,0,0,0,,that understands the Rec.2020\Ncontainer can still show a
+Dialogue: 0,0:00:54.46,0:00:58.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 59 858 l 661 858 b 668 858 675 864 675 872 l 675 961 b 675 969 668 975 661 975 l 59 975 b 52 975 45 969 45 961 l 45 872 b 45 864 52 858 59 858{\p0}
+Dialogue: 1,0:00:54.46,0:00:58.50,Cap,,0,0,0,,watchable picture: it reads the\Nsignal as an ordinary picture,
+Dialogue: 0,0:00:58.50,0:01:02.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 858 l 671 858 b 679 858 685 864 685 872 l 685 961 b 685 969 679 975 671 975 l 49 975 b 41 975 35 969 35 961 l 35 872 b 35 864 41 858 49 858{\p0}
+Dialogue: 1,0:00:58.50,0:01:02.50,Cap,,0,0,0,,with the highlights compressed\Nby the log segment instead of
+Dialogue: 0,0:01:02.50,0:01:03.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 274 910 l 446 910 b 454 910 460 916 460 924 l 460 961 b 460 969 454 975 446 975 l 274 975 b 266 975 260 969 260 961 l 260 924 b 260 916 266 910 274 910{\p0}
+Dialogue: 1,0:01:02.50,0:01:03.00,Cap,,0,0,0,,clipped.

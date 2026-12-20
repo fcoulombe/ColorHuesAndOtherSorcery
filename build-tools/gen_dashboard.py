@@ -6,6 +6,7 @@ and writes a single self-contained HTML page (auto-refreshes every 60s when open
 Run after any milestone, or on a timer. Output: files/dashboard.html
 """
 import html
+import json
 import os
 import subprocess
 import time
@@ -15,41 +16,42 @@ EPS = os.path.join(BASE, "episodes")
 OUT = os.path.join(BASE, "dashboard.html")
 
 TITLES = {
-    "ep1-intro": "Colors are complicated",
-    "ep2-whats-a-color-model": "What is a Color Model?",
-    "ep3-hsv": "Color Models: HSV",
-    "ep4-lms-pantone-xyz": "LMS, Pantones, LUV, XYZ",
-    "ep5-color-space": "What is a Color Space?",
-    "ep6-dynamic-range": "What is Dynamic Range?",
-    "ep7-sdr": "SDR",
-    "ep8-srgb-texture": "What is an sRGB texture?",
-    "ep9-lut": "What is a LUT?",
-    "ep10-bt-standards": "ITU BT Standards",
-    "ep11-ycbcr": "What is YCbCr?",
-    "ep12-ycbcr-matrix": "What is YCbCr matrix?",
-    "ep13-ycbcr-texture": "What is a YCbCr texture?",
-    "ep14-dci-p3": "DCI-P3",
-    "ep15-hdr": "HDR",
-    "ep20-swapchain-colorspace": "VK_EXT_swapchain_colorspace",
-    "ep16-pq": "What is PQ?",
-    "ep17-hlog": "What is HLOG?",
-    "ep19-dolby-vision": "What is Dolby Vision?",
-    "ep21-rgbm": "What is RGBM?",
-    "ep22-bc6h": "What is BC6H?",
-    "ep23-light-perception": "What is Light and Perception?",
-    "ep24-optics-lenses": "What is Optic and Lenses?",
-    "ep25-display-fundamentals": "Display Fundamentals",
-    "ep26-projectors": "Projectors",
-    "ep27-screens": "Screens",
-    "ep28-paint": "Paint",
-    "ep29-h273-cicp": "H.273 / CICP",
-    "ep30-rainbow": "What is a rainbow?",
+    "intro": "Colors are complicated",
+    "whats-a-color-model": "What is a Color Model?",
+    "hsv": "Color Models: HSV",
+    "lms-pantone-xyz": "LMS, Pantones, LUV, XYZ",
+    "color-space": "What is a Color Space?",
+    "dynamic-range": "What is Dynamic Range?",
+    "sdr": "SDR",
+    "srgb-texture": "What is an sRGB texture?",
+    "lut": "What is a LUT?",
+    "bt-standards": "ITU BT Standards",
+    "ycbcr": "What is YCbCr?",
+    "ycbcr-matrix": "What is YCbCr matrix?",
+    "ycbcr-texture": "What is a YCbCr texture?",
+    "dci-p3": "DCI-P3",
+    "hdr": "HDR",
+    "swapchain-colorspace": "VK_EXT_swapchain_colorspace",
+    "hdr-color-data": "What is HDR Color Data?",
+    "pq": "What is PQ?",
+    "hlog": "What is HLOG?",
+    "dolby-vision": "What is Dolby Vision?",
+    "rgbm": "What is RGBM?",
+    "bc6h": "What is BC6H?",
+    "light-perception": "What is Light and Perception?",
+    "optics-lenses": "What is Optic and Lenses?",
+    "display-fundamentals": "Display Fundamentals",
+    "projectors": "Projectors",
+    "screens": "Screens",
+    "paint": "Paint",
+    "h273-cicp": "H.273 / CICP",
+    "rainbow": "What is a rainbow?",
 }
 
 # Canonical series order + public episode numbers (owner reorder,
 # Nov 28, 2026: old 13-16 moved to positions 7-10, old 7-12 shifted
 # to 11-16; Dec 1, 2026: Ep7 split -- its beats 5-6 became the new
-# Episode 8, ep8-srgb-texture, and old 8-17 shifted to 9-18).
+# Episode 8, srgb-texture, and old 8-17 shifted to 9-18).
 # Folder slugs keep their original numbers -- the slug is identity,
 # the position here is the episode's public number, so the
 # dashboard's Ep column and row order come from this map, NOT from
@@ -65,54 +67,66 @@ TITLES = {
 # Ep26 (ep26-h273-cicp, H.273 / CICP) was added later on Dec 3, 2026:
 # Ep9's former beat 6, moved out to shorten Ep9; planned, no folder.
 # LUT INSERTION (owner, Dec 3, 2026, later still): a NEW Episode 9,
-# "What is a LUT?" (ep9-lut, script draft only, no folder yet), was
+# "What is a LUT?" (lut, script draft only, no folder yet), was
 # inserted after the sRGB texture episode; everything from the old
 # Episode 9 on shifted +1 and the produced folders were renamed to
 # match, so H.273/CICP is now Episode 27 (ep27-h273-cicp) and the
 # series is 27 episodes.
 # EP11 SPLIT + RAINBOW (owner, Dec 4, 2026): the Y'CbCr episode
 # split into Episodes 11 (What is YCbCr?) and 12 (What is YCbCr
-# matrix?, ep12-ycbcr-matrix); texture -> 13, everything after +1;
+# matrix?, ycbcr-matrix); texture -> 13, everything after +1;
 # Episode 29 "What is a rainbow?" appended as the finale. 29 episodes.
 # HDR10/HDR10+ INSERTION (owner, Dec 6, 2026): a NEW Episode 18,
-# "What is HDR10 and HDR10+?" (ep18-hdr10-hdr10plus), inserted BEFORE
+# "What is HDR10 and HDR10+?" (hdr10-hdr10plus), inserted BEFORE
 # Dolby Vision; Dolby Vision -> 19, swapchain -> 20, everything
 # after +1, rainbow -> 30. The series is now 30 episodes.
 # FOLDER RENAME (owner, Dec 6, 2026): the 11 produced folders whose
 # slugs still carried pre-renumber numbers were renamed to match
-# their episode numbers (ep17-pq -> ep16-pq, ep18-hlog -> ep17-hlog,
-# ep16-swapchain-colorspace -> ep20-swapchain-colorspace, and so on
-# through ep27-paint -> ep28-paint); the reserved finales became
-# ep29-h273-cicp / ep30-rainbow. Slug prefixes and public numbers
+# their episode numbers (ep17-pq -> pq, ep18-hlog -> hlog,
+# ep16-swapchain-colorspace -> swapchain-colorspace, and so on
+# through ep27-paint -> paint); the reserved finales became
+# h273-cicp / rainbow. Slug prefixes and public numbers
 # now agree, superseding the Nov 28 note above.
 # CICP MOVES (owner): H.273/CICP moved up to Episode 21 on Dec 8,
 # 2026, then back to Episode 29 on Dec 19, 2026 (folders renamed
 # both times). This ORDER/TITLES data was never updated for the
 # Dec 8 move, so it already carried the restored Dec 19 order;
 # folder slugs and this list agree again as of the Dec 19 rename.
-ORDER = [
-    "ep1-intro", "ep2-whats-a-color-model", "ep3-hsv",
-    "ep4-lms-pantone-xyz", "ep5-color-space", "ep6-dynamic-range",
-    "ep7-sdr", "ep8-srgb-texture", "ep9-lut", "ep10-bt-standards",
-    "ep11-ycbcr", "ep12-ycbcr-matrix", "ep13-ycbcr-texture",
-    "ep14-dci-p3", "ep15-hdr", "ep16-pq",
-    "ep17-hlog", "ep18-hdr10-hdr10plus", "ep19-dolby-vision", "ep20-swapchain-colorspace", "ep21-rgbm",
-    "ep22-bc6h", "ep23-light-perception", "ep24-optics-lenses",
-    "ep25-display-fundamentals", "ep26-projectors", "ep27-screens",
-    "ep28-paint", "ep29-h273-cicp", "ep30-rainbow",
-]
+# ORDER / EPNUM / SECTIONS are DERIVED from build-tools/sections.json
+# (sections refactor, Dec 20, 2026) -- the single source of truth.
+# Flat episode number = position in the concatenated sections (+
+# finale); SUBIDX is the per-section sub-index ("4.3"). Folder slugs
+# are numberless; the historical comment block above records how the
+# order evolved before the refactor.
+def _load_sections():
+    with open(os.path.join(BASE, "build-tools", "sections.json")) as f:
+        return json.load(f)
+
+
+_SECTIONS_DATA = _load_sections()
+SECTIONS = [(sec["name"], [e["slug"] for e in sec["episodes"]])
+            for sec in _SECTIONS_DATA["sections"]]
+ORDER = [s for _name, slugs in SECTIONS for s in slugs]
+if _SECTIONS_DATA.get("finale"):
+    ORDER.append(_SECTIONS_DATA["finale"]["slug"])
 EPNUM = {slug: i + 1 for i, slug in enumerate(ORDER)}
+SUBIDX = {}
+for _i, (_name, _slugs) in enumerate(SECTIONS, 1):
+    for _j, _s in enumerate(_slugs, 1):
+        SUBIDX[_s] = f"{_i}.{_j}"
+if _SECTIONS_DATA.get("finale"):
+    SUBIDX[_SECTIONS_DATA["finale"]["slug"]] = "Finale"
 
 # Notes on the PREVIOUS (Helio-narrated) versions, delivered Nov 25–26, 2026.
 # The episode table now tracks the CURRENT pass (Rueful Umbrella re-voice +
 # CHAOS branding); these notes are history, not current status.
 NOTES = {
-    "ep1-intro": ("", "Helio version: retrofit verified (headers + on-screen text, durations unchanged). On the Mac, its landscape finals are .part-aa/.part-ab pairs; the plain .mp4 names there are the pre-retrofit versions."),
-    "ep2-whats-a-color-model": ("", "Helio version: retrofit complete + clip-order defect fixed by renumbering; frame-checked on the assembled files."),
-    "ep3-hsv": ("", "Helio version: visual rework complete (animated HSV cylinder, headers, portrait titles). QA pass."),
-    "ep4-lms-pantone-xyz": ("", "Helio version: rework complete (real animation, missing second halves depicted). QA pass."),
-    "ep5-color-space": ("", "Helio version: QA accuracy fix in (Adobe RGB green primary 0.21, 0.71)."),
-    "ep6-dynamic-range": ("", "Helio version: QA fixes in (stops/squeeze visuals, header chips offset)."),
+    "intro": ("", "Helio version: retrofit verified (headers + on-screen text, durations unchanged). On the Mac, its landscape finals are .part-aa/.part-ab pairs; the plain .mp4 names there are the pre-retrofit versions."),
+    "whats-a-color-model": ("", "Helio version: retrofit complete + clip-order defect fixed by renumbering; frame-checked on the assembled files."),
+    "hsv": ("", "Helio version: visual rework complete (animated HSV cylinder, headers, portrait titles). QA pass."),
+    "lms-pantone-xyz": ("", "Helio version: rework complete (real animation, missing second halves depicted). QA pass."),
+    "color-space": ("", "Helio version: QA accuracy fix in (Adobe RGB green primary 0.21, 0.71)."),
+    "dynamic-range": ("", "Helio version: QA fixes in (stops/squeeze visuals, header chips offset)."),
 }
 
 # Episodes whose NEW (Umbrella + CHAOS) versions have been verified AND synced
@@ -130,7 +144,7 @@ REVOICE_EPOCH = datetime(2026, 11, 26, 9, 36, tzinfo=timezone.utc).timestamp()
 def work_rows():
     rows = []
     # --- Ep1 voice audition (British narrator) ---
-    ep1 = os.path.join(EPS, "ep1-intro")
+    ep1 = os.path.join(EPS, "intro")
     n_audio = len([f for f in listdir_safe(os.path.join(ep1, "audio-british"))
                    if f.endswith(".mp3")])
     ob = listdir_safe(os.path.join(ep1, "out-british"))
@@ -262,7 +276,7 @@ def episode_row(slug, folder):
     subs_done = new_subs >= 7
     # Ep1's Helio audio/ keeps the unsplit beat2.mp3 alongside the beat2a/2b
     # split the build actually uses, so its effective segment count is 8, not 9.
-    expected = 8 if slug == "ep1-intro" else audio
+    expected = 8 if slug == "intro" else audio
     narr_done = umb > 0 and expected > 0 and umb >= expected
 
     if slug in NEW_DELIVERED:
@@ -295,7 +309,7 @@ def episode_row(slug, folder):
         for c, ok in chips)
     note = NOTES.get(slug, ("", ""))[1]
     return f"""<tr class="{cls}">
-<td class="ep">EP{EPNUM.get(slug, "?")}</td>
+<td class="ep">EP{EPNUM.get(slug, "?")} · {SUBIDX.get(slug, "")}</td>
 <td class="title">{html.escape(TITLES.get(slug, slug))}<div class="note">{html.escape(note)}</div></td>
 <td><span class="stage {cls}">{stage}</span></td>
 <td class="chips">{chip_html}</td>
@@ -305,10 +319,34 @@ def episode_row(slug, folder):
 
 
 def main():
-    slugs = sorted(
-        [d for d in listdir_safe(EPS) if d.startswith("ep")],
-        key=lambda s: ORDER.index(s) if s in EPNUM else 99)
-    rows = "\n".join(episode_row(s, os.path.join(EPS, s)) for s in slugs)
+    on_disk = [d for d in listdir_safe(EPS)
+               if os.path.isdir(os.path.join(EPS, d))]
+    slugs = [s for s in ORDER if s in on_disk]
+    slugs += sorted(d for d in on_disk if d not in EPNUM)
+    groups = []
+    for name, sec_slugs in SECTIONS:
+        body = [episode_row(s, os.path.join(EPS, s))
+                for s in sec_slugs if s in on_disk]
+        planned = [f"EP{EPNUM[s]} {TITLES.get(s, s)} (planned)"
+                   for s in sec_slugs if s not in on_disk]
+        if planned:
+            body.append(
+                '<tr class="prep"><td></td><td class="title">'
+                + html.escape(" · ".join(planned))
+                + '</td><td colspan="4"></td></tr>')
+        if body:
+            groups.append(
+                f'<tr class="sechead"><td colspan="6">{html.escape(name)}</td></tr>')
+            groups.extend(body)
+    fin = _SECTIONS_DATA.get("finale")
+    if fin and fin["slug"] in on_disk:
+        groups.append('<tr class="sechead"><td colspan="6">Finale</td></tr>')
+        groups.append(episode_row(fin["slug"],
+                                  os.path.join(EPS, fin["slug"])))
+    for s in slugs:
+        if s not in SUBIDX:  # stray folders not in the index
+            groups.append(episode_row(s, os.path.join(EPS, s)))
+    rows = "\n".join(groups)
     work = work_rows()
     try:
         ps = subprocess.run(["bash", "-c",

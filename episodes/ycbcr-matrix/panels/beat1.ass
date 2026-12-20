@@ -1,0 +1,39 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 63 858 l 657 858 b 665 858 671 864 671 872 l 671 961 b 671 969 665 975 657 975 l 63 975 b 55 975 49 969 49 961 l 49 872 b 49 864 55 858 63 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:04.04,Cap,,0,0,0,,Last time, we split the picture:\None brightness channel,
+Dialogue: 0,0:00:04.04,0:00:07.62,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 858 l 691 858 b 699 858 705 864 705 872 l 705 961 b 705 969 699 975 691 975 l 29 975 b 21 975 15 969 15 961 l 15 872 b 15 864 21 858 29 858{\p0}
+Dialogue: 1,0:00:04.04,0:00:07.62,Cap,,0,0,0,,and two colour channels carrying\Nonly the differences.
+Dialogue: 0,0:00:07.62,0:00:12.56,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 858 l 689 858 b 696 858 703 864 703 872 l 703 961 b 703 969 696 975 689 975 l 31 975 b 24 975 17 969 17 961 l 17 872 b 17 864 24 858 31 858{\p0}
+Dialogue: 1,0:00:07.62,0:00:12.56,Cap,,0,0,0,,But how do you actually compute\NY′CbCr from an RGB pixel?
+Dialogue: 0,0:00:12.56,0:00:16.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 100 858 l 620 858 b 628 858 634 864 634 872 l 634 961 b 634 969 628 975 620 975 l 100 975 b 92 975 86 969 86 961 l 86 872 b 86 864 92 858 100 858{\p0}
+Dialogue: 1,0:00:12.56,0:00:16.59,Cap,,0,0,0,,You multiply the pixel by a\Nmatrix: three formulas,
+Dialogue: 0,0:00:16.59,0:00:18.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 156 910 l 564 910 b 572 910 578 916 578 924 l 578 961 b 578 969 572 975 564 975 l 156 975 b 148 975 142 969 142 961 l 142 924 b 142 916 148 910 156 910{\p0}
+Dialogue: 1,0:00:16.59,0:00:18.39,Cap,,0,0,0,,one for each output.
+Dialogue: 0,0:00:18.39,0:00:22.42,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 93 858 l 627 858 b 635 858 641 864 641 872 l 641 961 b 641 969 635 975 627 975 l 93 975 b 85 975 79 969 79 961 l 79 872 b 79 864 85 858 93 858{\p0}
+Dialogue: 1,0:00:18.39,0:00:22.42,Cap,,0,0,0,,The top one adds the three\Nchannels in proportion,
+Dialogue: 0,0:00:22.42,0:00:24.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 158 910 l 562 910 b 570 910 576 916 576 924 l 576 961 b 576 969 570 975 562 975 l 158 975 b 150 975 144 969 144 961 l 144 924 b 144 916 150 910 158 910{\p0}
+Dialogue: 1,0:00:22.42,0:00:24.22,Cap,,0,0,0,,and that gives luma.
+Dialogue: 0,0:00:24.22,0:00:28.25,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 41 858 l 679 858 b 687 858 693 864 693 872 l 693 961 b 693 969 687 975 679 975 l 41 975 b 33 975 27 969 27 961 l 27 872 b 27 864 33 858 41 858{\p0}
+Dialogue: 1,0:00:24.22,0:00:28.25,Cap,,0,0,0,,The other two take one channel,\Nsubtract the luma,
+Dialogue: 0,0:00:28.25,0:00:32.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 32 858 l 688 858 b 695 858 702 864 702 872 l 702 961 b 702 969 695 975 688 975 l 32 975 b 25 975 18 969 18 961 l 18 872 b 18 864 25 858 32 858{\p0}
+Dialogue: 1,0:00:28.25,0:00:32.74,Cap,,0,0,0,,and scale what is left: blue minus\Nbrightness gives Cb,
+Dialogue: 0,0:00:32.74,0:00:34.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 58 910 l 662 910 b 670 910 676 916 676 924 l 676 961 b 676 969 670 975 662 975 l 58 975 b 50 975 44 969 44 961 l 44 924 b 44 916 50 910 58 910{\p0}
+Dialogue: 1,0:00:32.74,0:00:34.98,Cap,,0,0,0,,red minus brightness gives Cr.
+Dialogue: 0,0:00:34.98,0:00:38.57,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 58 858 l 662 858 b 670 858 676 864 676 872 l 676 961 b 676 969 670 975 662 975 l 58 975 b 50 975 44 969 44 961 l 44 872 b 44 864 50 858 58 858{\p0}
+Dialogue: 1,0:00:34.98,0:00:38.57,Cap,,0,0,0,,Two constants from the\Nstandard's primaries set every
+Dialogue: 0,0:00:38.57,0:00:40.36,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 169 910 l 551 910 b 559 910 565 916 565 924 l 565 961 b 565 969 559 975 551 975 l 169 975 b 161 975 155 969 155 961 l 155 924 b 155 916 161 910 169 910{\p0}
+Dialogue: 1,0:00:38.57,0:00:40.36,Cap,,0,0,0,,number in the grid.
+Dialogue: 0,0:00:40.36,0:00:43.95,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 910 l 668 910 b 676 910 682 916 682 924 l 682 961 b 682 969 676 975 668 975 l 52 975 b 44 975 38 969 38 961 l 38 924 b 38 916 44 910 52 910{\p0}
+Dialogue: 1,0:00:40.36,0:00:43.95,Cap,,0,0,0,,For six oh one, it looks like this.
+Dialogue: 0,0:00:43.95,0:00:47.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 47 858 l 673 858 b 681 858 687 864 687 872 l 687 961 b 687 969 681 975 673 975 l 47 975 b 39 975 33 969 33 961 l 33 872 b 33 864 39 858 47 858{\p0}
+Dialogue: 1,0:00:43.95,0:00:47.09,Cap,,0,0,0,,Nine numbers: that is the whole\Nconversion.

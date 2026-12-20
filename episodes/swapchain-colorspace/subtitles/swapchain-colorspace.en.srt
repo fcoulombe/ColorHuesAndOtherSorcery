@@ -1,0 +1,339 @@
+1
+00:00:00,000 --> 00:00:06,326
+The last episodes took HDR apart — PQ, HLG, Dolby Vision —
+
+2
+00:00:06,326 --> 00:00:09,022
+and left one question hanging.
+
+3
+00:00:09,022 --> 00:00:13,696
+Your pipeline now finishes with pixels encoded for HDR —
+
+4
+00:00:13,696 --> 00:00:17,326
+how does the display know that is what they are?
+
+5
+00:00:17,326 --> 00:00:19,043
+Pixels are just numbers.
+
+6
+00:00:19,043 --> 00:00:25,478
+Nothing in an eight bit value says sRGB, PQ, or linear light.
+
+7
+00:00:25,478 --> 00:00:28,978
+The meaning has to travel with the image — in Vulkan,
+
+8
+00:00:28,978 --> 00:00:30,783
+as a declaration.
+
+9
+00:00:30,783 --> 00:00:34,413
+Creating a swapchain, you choose a surface format:
+
+10
+00:00:34,413 --> 00:00:38,630
+a pixel format, and beside it, a color space.
+
+11
+00:00:38,630 --> 00:00:41,435
+The format says how the bits are stored.
+
+12
+00:00:41,435 --> 00:00:45,630
+The color space says what the values mean: which primaries,
+
+13
+00:00:45,630 --> 00:00:46,957
+which white point,
+
+14
+00:00:46,957 --> 00:00:50,870
+which transfer function the presentation engine assumes.
+
+15
+00:00:50,870 --> 00:00:55,217
+And notice what it does not do: it converts nothing.
+
+16
+00:00:55,217 --> 00:00:59,283
+The encoding is the application's job, in its shaders.
+
+17
+00:00:59,283 --> 00:01:03,500
+The declaration just tells the other side how to read what you
+
+18
+00:01:03,500 --> 00:01:04,565
+wrote.
+
+19
+00:01:04,565 --> 00:01:06,630
+It mirrors the texture story:
+
+20
+00:01:06,630 --> 00:01:11,935
+an sRGB texture declares how incoming values get decoded;
+
+21
+00:01:11,935 --> 00:01:15,087
+this declares how outgoing values will be read.
+
+22
+00:01:15,835 --> 00:01:17,357
+Start with the default.
+
+23
+00:01:17,357 --> 00:01:23,357
+Base Vulkan knows exactly one color space: sRGB nonlinear,
+
+24
+00:01:23,357 --> 00:01:26,270
+the sRGB of the whole series.
+
+25
+00:01:26,270 --> 00:01:28,509
+The extension opens the menu.
+
+26
+00:01:28,509 --> 00:01:32,118
+Display P3 comes in two forms: nonlinear,
+
+27
+00:01:32,118 --> 00:01:35,118
+with its own transfer curve, and linear,
+
+28
+00:01:35,118 --> 00:01:37,900
+the same wide primaries bare.
+
+29
+00:01:37,900 --> 00:01:41,248
+Extended sRGB is the interesting one.
+
+30
+00:01:41,248 --> 00:01:47,509
+Its linear form is scRGB: sRGB primaries, floating point,
+
+31
+00:01:47,509 --> 00:01:51,552
+no curve, values below zero and above one —
+
+32
+00:01:51,552 --> 00:01:54,792
+a linear wide range working space.
+
+33
+00:01:54,792 --> 00:01:59,205
+Its nonlinear form keeps the scRGB encoding over the same
+
+34
+00:01:59,205 --> 00:02:00,270
+range.
+
+35
+00:02:00,270 --> 00:02:05,292
+BT.709 comes as a pair, linear and nonlinear.
+
+36
+00:02:05,292 --> 00:02:09,183
+The BT.2020 entry is linear only:
+
+37
+00:02:09,183 --> 00:02:14,726
+the full wide gamut from the HDR episodes, no transfer curve —
+
+38
+00:02:14,726 --> 00:02:18,118
+a working space, not a delivery encoding;
+
+39
+00:02:18,118 --> 00:02:21,661
+its nonlinear forms are separate entries on the menu —
+
+40
+00:02:21,661 --> 00:02:26,205
+PQ and HLG, under Rec. 2100.
+
+41
+00:02:26,205 --> 00:02:30,683
+Adobe RGB gets its own linear and nonlinear pair.
+
+42
+00:02:30,683 --> 00:02:33,748
+And at the end of the menu, pass through:
+
+43
+00:02:33,748 --> 00:02:36,270
+values used exactly as is.
+
+44
+00:02:36,270 --> 00:02:40,444
+No primaries, no curve, no interpretation promised —
+
+45
+00:02:40,444 --> 00:02:42,922
+that one is between you and the display,
+
+46
+00:02:42,922 --> 00:02:46,118
+and the presentation engine keeps its hands off.
+
+47
+00:02:46,850 --> 00:02:50,980
+Two values exist purely to signal HDR —
+
+48
+00:02:50,980 --> 00:02:56,893
+the two encodings you have already met, wearing name tags.
+
+49
+00:02:56,893 --> 00:03:03,567
+HDR10, ST 2084 means: 2020 primaries, D65 white point,
+
+50
+00:03:03,567 --> 00:03:07,415
+and the PQ transfer function.
+
+51
+00:03:07,415 --> 00:03:12,807
+HDR10, HLG swaps in the hybrid log gamma curve,
+
+52
+00:03:12,807 --> 00:03:15,828
+for the same primaries and white point.
+
+53
+00:03:15,828 --> 00:03:17,915
+Now the part that matters.
+
+54
+00:03:17,915 --> 00:03:22,350
+Choosing one of these does not make anything HDR.
+
+55
+00:03:22,350 --> 00:03:24,176
+It makes a promise.
+
+56
+00:03:24,176 --> 00:03:27,959
+Everything upstream of the swapchain has to keep it:
+
+57
+00:03:27,959 --> 00:03:33,763
+render in linear, tone map into the PQ or the HLG encoding,
+
+58
+00:03:33,763 --> 00:03:37,611
+scale to the brightness that encoding expects.
+
+59
+00:03:37,611 --> 00:03:42,111
+The declaration is the last step of an HDR pipeline,
+
+60
+00:03:42,111 --> 00:03:44,763
+not a switch that creates one.
+
+61
+00:03:44,763 --> 00:03:46,959
+Get the upstream half wrong —
+
+62
+00:03:46,959 --> 00:03:51,959
+declare PQ over pixels that were never encoded as PQ —
+
+63
+00:03:51,959 --> 00:03:56,046
+and the display will faithfully decode the wrong picture,
+
+64
+00:03:56,046 --> 00:03:58,002
+exactly as instructed.
+
+65
+00:03:58,727 --> 00:04:01,314
+And you do not get to simply choose.
+
+66
+00:04:01,314 --> 00:04:06,184
+Before any swapchain exists, you ask the surface what it supports:
+
+67
+00:04:06,184 --> 00:04:09,662
+a list of pairs, format plus color space.
+
+68
+00:04:09,662 --> 00:04:11,923
+Your pick has to be on it.
+
+69
+00:04:11,923 --> 00:04:14,749
+The same format can appear several times —
+
+70
+00:04:14,749 --> 00:04:20,749
+the same eight bit format, once as sRGB, once as Display P3 —
+
+71
+00:04:20,749 --> 00:04:23,575
+because the format is only storage.
+
+72
+00:04:23,575 --> 00:04:25,770
+The pair is the contract.
+
+73
+00:04:25,770 --> 00:04:29,292
+What the list contains depends on the whole display path:
+
+74
+00:04:29,292 --> 00:04:35,010
+the GPU, the driver, the compositor, the cable, the panel.
+
+75
+00:04:35,010 --> 00:04:39,357
+A laptop screen may offer nothing past sRGB;
+
+76
+00:04:39,357 --> 00:04:44,314
+plug in an HDR television and the PQ pair appears.
+
+77
+00:04:44,314 --> 00:04:45,401
+So wide gamut
+
+78
+00:04:45,401 --> 00:04:50,097
+and HDR output are a negotiation with the display path,
+
+79
+00:04:50,097 --> 00:04:52,031
+not a setting you flip.
+
+80
+00:04:52,031 --> 00:04:54,379
+One companion rides separately:
+
+81
+00:04:54,379 --> 00:04:58,010
+the mastering display metadata — peak brightness,
+
+82
+00:04:58,010 --> 00:05:01,249
+mastering gamut — travels in its own extension,
+
+83
+00:05:01,249 --> 00:05:04,118
+not in the color space value.
+
+84
+00:05:04,118 --> 00:05:07,184
+The color space says what the pixels mean.
+
+85
+00:05:07,184 --> 00:05:08,901
+Everything else is up to you.

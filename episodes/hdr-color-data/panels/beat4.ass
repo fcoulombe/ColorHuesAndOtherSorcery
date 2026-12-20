@@ -1,0 +1,49 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 187 910 l 533 910 b 541 910 547 916 547 924 l 547 961 b 547 969 541 975 533 975 l 187 975 b 179 975 173 969 173 961 l 173 924 b 173 916 179 910 187 910{\p0}
+Dialogue: 1,0:00:00.00,0:00:01.52,Cap,,0,0,0,,None of it is free.
+Dialogue: 0,0:00:01.52,0:00:05.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 61 858 l 659 858 b 667 858 673 864 673 872 l 673 961 b 673 969 667 975 659 975 l 61 975 b 53 975 47 969 47 961 l 47 872 b 47 864 53 858 61 858{\p0}
+Dialogue: 1,0:00:01.52,0:00:05.65,Cap,,0,0,0,,Four channels at two bytes\Napiece is eight bytes a pixel —
+Dialogue: 0,0:00:05.65,0:00:08.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 89 858 l 631 858 b 639 858 645 864 645 872 l 645 961 b 645 969 639 975 631 975 l 89 975 b 81 975 75 969 75 961 l 75 872 b 75 864 81 858 89 858{\p0}
+Dialogue: 1,0:00:05.65,0:00:08.26,Cap,,0,0,0,,twice the ordinary eight-bit\Ntexture,
+Dialogue: 0,0:00:08.26,0:00:12.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 71 858 l 649 858 b 656 858 663 864 663 872 l 663 961 b 663 969 656 975 649 975 l 71 975 b 64 975 57 969 57 961 l 57 872 b 57 864 64 858 71 858{\p0}
+Dialogue: 1,0:00:08.26,0:00:12.52,Cap,,0,0,0,,and one 4K frame runs about\Nsixty-six megabytes before
+Dialogue: 0,0:00:12.52,0:00:13.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 257 910 l 463 910 b 471 910 477 916 477 924 l 477 961 b 477 969 471 975 463 975 l 257 975 b 249 975 243 969 243 961 l 243 924 b 243 916 249 910 257 910{\p0}
+Dialogue: 1,0:00:12.52,0:00:13.91,Cap,,0,0,0,,mipmaps.
+Dialogue: 0,0:00:13.91,0:00:17.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 86 858 l 634 858 b 642 858 648 864 648 872 l 648 961 b 648 969 642 975 634 975 l 86 975 b 78 975 72 969 72 961 l 72 872 b 72 864 78 858 86 858{\p0}
+Dialogue: 1,0:00:13.91,0:00:17.72,Cap,,0,0,0,,Worse, textures are not just\Nstored; they are sampled,
+Dialogue: 0,0:00:17.72,0:00:22.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 689 858 695 864 695 872 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 872 b 25 864 31 858 39 858{\p0}
+Dialogue: 1,0:00:17.72,0:00:22.33,Cap,,0,0,0,,constantly, so the bandwidth bill\Ncomes due every frame.
+Dialogue: 0,0:00:22.33,0:00:25.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 32 858 l 688 858 b 696 858 702 864 702 872 l 702 961 b 702 969 696 975 688 975 l 32 975 b 24 975 18 969 18 961 l 18 872 b 18 864 24 858 32 858{\p0}
+Dialogue: 1,0:00:22.33,0:00:25.96,Cap,,0,0,0,,And the hardware has not always\Nbeen willing to pay.
+Dialogue: 0,0:00:25.96,0:00:31.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 61 858 l 659 858 b 667 858 673 864 673 872 l 673 961 b 673 969 667 975 659 975 l 61 975 b 53 975 47 969 47 961 l 47 872 b 47 864 53 858 61 858{\p0}
+Dialogue: 1,0:00:25.96,0:00:31.02,Cap,,0,0,0,,Older and mobile GPUs lacked\Nhalf-float textures outright,
+Dialogue: 0,0:00:31.02,0:00:33.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 858 l 684 858 b 692 858 698 864 698 872 l 698 961 b 698 969 692 975 684 975 l 36 975 b 28 975 22 969 22 961 l 22 872 b 22 864 28 858 36 858{\p0}
+Dialogue: 1,0:00:31.02,0:00:33.70,Cap,,0,0,0,,or would store them but not filter\Nthem,
+Dialogue: 0,0:00:33.70,0:00:37.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 81 858 l 639 858 b 647 858 653 864 653 872 l 653 961 b 653 969 647 975 639 975 l 81 975 b 73 975 67 969 67 961 l 67 872 b 67 864 73 858 81 858{\p0}
+Dialogue: 1,0:00:33.70,0:00:37.61,Cap,,0,0,0,,or charged so much that the\Nbudget broke anyway.
+Dialogue: 0,0:00:37.61,0:00:41.37,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 858 l 684 858 b 692 858 698 864 698 872 l 698 961 b 698 969 692 975 684 975 l 36 975 b 28 975 22 969 22 961 l 22 872 b 22 864 28 858 36 858{\p0}
+Dialogue: 1,0:00:37.61,0:00:41.37,Cap,,0,0,0,,That gap is where the rest of this\Nfamily lives.
+Dialogue: 0,0:00:41.37,0:00:45.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 676 858 682 864 682 872 l 682 961 b 682 969 676 975 668 975 l 52 975 b 44 975 38 969 38 961 l 38 872 b 38 864 44 858 52 858{\p0}
+Dialogue: 1,0:00:41.37,0:00:45.70,Cap,,0,0,0,,Where half float is on offer, it is\Nsimply the answer — light,
+Dialogue: 0,0:00:45.70,0:00:48.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 106 858 l 614 858 b 621 858 628 864 628 872 l 628 961 b 628 969 621 975 614 975 l 106 975 b 99 975 92 969 92 961 l 92 872 b 92 864 99 858 106 858{\p0}
+Dialogue: 1,0:00:45.70,0:00:48.48,Cap,,0,0,0,,stored as light, nothing to\Ndecode.
+Dialogue: 0,0:00:48.48,0:00:49.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 188 910 l 532 910 b 540 910 546 916 546 924 l 546 961 b 546 969 540 975 532 975 l 188 975 b 180 975 174 969 174 961 l 174 924 b 174 916 180 910 188 910{\p0}
+Dialogue: 1,0:00:48.48,0:00:49.83,Cap,,0,0,0,,Where it is not —
+Dialogue: 0,0:00:49.83,0:00:53.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 34 858 l 686 858 b 693 858 700 864 700 872 l 700 961 b 700 969 693 975 686 975 l 34 975 b 27 975 20 969 20 961 l 20 872 b 20 864 27 858 34 858{\p0}
+Dialogue: 1,0:00:49.83,0:00:53.46,Cap,,0,0,0,,where all the hardware gives you\Nis an ordinary eight-bit texture
+Dialogue: 0,0:00:53.46,0:00:55.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 122 910 l 598 910 b 606 910 612 916 612 924 l 612 961 b 612 969 606 975 598 975 l 122 975 b 114 975 108 969 108 961 l 108 924 b 108 916 114 910 122 910{\p0}
+Dialogue: 1,0:00:53.46,0:00:55.24,Cap,,0,0,0,,and an alpha channel —
+Dialogue: 0,0:00:55.24,0:00:58.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 50 858 l 670 858 b 678 858 684 864 684 872 l 684 961 b 684 969 678 975 670 975 l 50 975 b 42 975 36 969 36 961 l 36 872 b 36 864 42 858 50 858{\p0}
+Dialogue: 1,0:00:55.24,0:00:58.04,Cap,,0,0,0,,you smuggle the range through\Ninstead.
+Dialogue: 0,0:00:58.04,0:01:00.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 858 l 671 858 b 679 858 685 864 685 872 l 685 961 b 685 969 679 975 671 975 l 49 975 b 41 975 35 969 35 961 l 35 872 b 35 864 41 858 49 858{\p0}
+Dialogue: 1,0:00:58.04,0:01:00.94,Cap,,0,0,0,,And that is where RGBM comes\Nin.

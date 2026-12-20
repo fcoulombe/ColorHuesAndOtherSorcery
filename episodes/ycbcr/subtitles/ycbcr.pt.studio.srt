@@ -1,0 +1,139 @@
+1
+00:00:10,000 --> 00:00:14,667
+O RGB guarda o brilho três vezes, uma em cada canal.
+
+2
+00:00:14,667 --> 00:00:17,213
+Para vídeo, isso é um desperdício.
+
+3
+00:00:17,213 --> 00:00:23,577
+Y′CbCr é uma família de espaços de cor usados nas cadeias de vídeo e fotografia,
+
+4
+00:00:23,577 --> 00:00:26,123
+em JPEG, MPEG, DVB e Blu-ray.
+
+5
+00:00:26,123 --> 00:00:32,487
+Ele separa o brilho da cor, num canal de brilho e dois canais de cor.
+
+6
+00:00:32,487 --> 00:00:37,579
+Depois de separados, a cor pode ser guardada de forma mais barata,
+
+7
+00:00:37,579 --> 00:00:39,700
+e a imagem continua correta.
+
+8
+00:00:39,700 --> 00:00:42,811
+O Y′CbCr não foi inventado para os computadores.
+
+9
+00:00:42,811 --> 00:00:47,089
+Foi inventado para a televisão, e a televisão tinha um problema.
+
+10
+00:00:47,089 --> 00:00:52,144
+Milhões de aparelhos a preto e branco já estavam nas casas das pessoas,
+
+11
+00:00:52,144 --> 00:00:56,422
+e as novas emissões a cores ainda tinham de funcionar neles.
+
+12
+00:00:56,422 --> 00:00:59,922
+Por isso, os engenheiros dividiram a imagem em duas:
+
+13
+00:00:59,922 --> 00:01:04,978
+um sinal que transportava apenas o brilho, que os aparelhos antigos podiam mostrar,
+
+14
+00:01:04,978 --> 00:01:09,644
+e um segundo sinal, muito mais estreito, que transportava apenas a cor.
+
+15
+00:01:09,644 --> 00:01:11,200
+As ondas eram preciosas,
+
+16
+00:01:11,200 --> 00:01:18,200
+e o olho preocupa-se muito mais com o detalhe de brilho do que com o detalhe de cor,
+
+17
+00:01:18,200 --> 00:01:21,311
+por isso a cor ficou com as sobras.
+
+18
+00:01:21,311 --> 00:01:24,033
+O PAL chamou à sua divisão YUV.
+
+19
+00:01:24,033 --> 00:01:26,367
+O NTSC chamou à sua YIQ.
+
+20
+00:01:26,367 --> 00:01:30,644
+Quando o vídeo se tornou digital, essa mesma divisão foi digitalizada.
+
+21
+00:01:30,644 --> 00:01:32,200
+Isso é o Y′CbCr.
+
+22
+00:01:32,200 --> 00:01:35,336
+Então, porque é que esta remapeação poupa tanto?
+
+23
+00:01:35,336 --> 00:01:38,471
+Em RGB, os três canais estão fortemente correlacionados:
+
+24
+00:01:38,471 --> 00:01:45,134
+quase tudo o que o verde diz, o vermelho e o azul já o estão a dizer.
+
+25
+00:01:45,134 --> 00:01:49,838
+O brilho é guardado três vezes, e essa repetição é a redundância.
+
+26
+00:01:49,838 --> 00:01:52,973
+A remapeação gasta os bits de forma desigual.
+
+27
+00:01:52,973 --> 00:01:58,068
+O brilho é concentrado no Y prima, uma só vez, com precisão total,
+
+28
+00:01:58,068 --> 00:02:03,164
+e Cb e Cr transportam apenas o que resta: as diferenças de cor.
+
+29
+00:02:03,164 --> 00:02:07,083
+É no detalhe da cor que se esconde a poupança.
+
+30
+00:02:07,083 --> 00:02:11,003
+O olho não consegue separar o detalhe fino da cor,
+
+31
+00:02:11,003 --> 00:02:14,922
+nem os cantos extremos saturados onde o RGB gastava códigos.
+
+32
+00:02:14,922 --> 00:02:21,585
+Converta de volta para RGB, e a ida e volta mostra o seu custo num só lugar:
+
+33
+00:02:21,585 --> 00:02:23,545
+as fronteiras entre as cores.
+
+34
+00:02:23,545 --> 00:02:27,464
+Vinte e quatro bits por pixel tornam-se cerca de doze.
+
+35
+00:02:27,464 --> 00:02:30,600
+Da próxima vez, vamos desmontar a própria conversão.
