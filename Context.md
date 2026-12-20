@@ -325,14 +325,14 @@ undecided; the videos are the live production track.
     different element and is untouched.
 14. No orange text inside episodes (owner ruling, Nov 29, 2026):
     episode typography is white; orange survives only in the
-    logo/cover artwork and intro/outro cards, and in data-coloured
+    logo/cover artwork and intro/outro cards, and in data-colored
     diagram elements/labels. The series orange accent (255, 128, 0)
     must not be used as a text fill in panels, clips, headers or
     overlays — mastheads, headings, annotations, footers and readouts
     are white (255, 255, 255). Orange diagram elements (curves,
-    markers, accent bars/rules, colour bars) are unchanged, and a
-    label whose colour matches the data element it annotates keeps
-    that colour. Applied to Ep1–4 and Ep7–17 on Nov 29, 2026 (ACC_TXT
+    markers, accent bars/rules, color bars) are unchanged, and a
+    label whose color matches the data element it annotates keeps
+    that color. Applied to Ep1–4 and Ep7–17 on Nov 29, 2026 (ACC_TXT
     pattern at text call sites); Ep5 and Ep6 follow in a separate
     pass because other work was editing those episodes at the time.
 15. The spectral locus stands alone (owner ruling, Nov 29, 2026;
@@ -510,7 +510,7 @@ Folders under `episodes/`, map in `series-episode-map.md`:
 | 8 | srgb-texture | What is an sRGB Texture? |
 | 9 | lut | What is a LUT? (PRODUCED Dec 3, 2026 — finals 307.37 s landscape / 307.43 s portrait, 8 subtitle streams, −15.93/−15.95 LUFS; joins bed-carried — landscape zero-clean, portrait one residual 4.12 ms run at join 3; book-section draft for the SDR tab still unapproved — the manuscript has no LUT coverage and was NOT touched) |
 | 10 | bt-standards | What is ITU Recommendations BT Standards? (Rec.601/709/2020/2100…) (Dec 3, 2026: beat 1 re-opened naming Rec.709/Rec.2020/ST 2084 up front + re-recorded, subtitles ported to ASR timing, beat 6 moved out to Ep27 — now 5 beats, 250.9 s plain) |
-| 11 | ycbcr | What is Y′CbCr? (RESTRUCTURED Dec 4, 2026, later pass: the weighted-sum beat left — its "why" folded into Ep12's matrix-beat opening — and the NEW closing beat "The remap is the saving" took its place; finals 157.63 s. SPLIT Dec 4, 2026: part 1 of the former combined Y'CbCr episode — the model + a NEW origins beat on the analog-TV roots; 3 beats. The combined episode was REWORKED Dec 3, 2026, owner review: beat 3 gained the primaries→weights→BT.709-matrix derivation animation, beat 5 is now a live subsampling demonstration, whole-episode portrait layout audit fixed banner/caption collisions in beats 1/2/4/5/6, beat 6 chips are flat channel colours, and the beat 4→5 'robotic' join was fixed at the source — plains now assemble by decode+concat-filter instead of stream-copy, and the room-tone bed is in the rebuilt segments; combined finals were 262.20 s after the Dec 4 chroma-offset addition, −15.9 LUFS) |
+| 11 | ycbcr | What is Y′CbCr? (RESTRUCTURED Dec 4, 2026, later pass: the weighted-sum beat left — its "why" folded into Ep12's matrix-beat opening — and the NEW closing beat "The remap is the saving" took its place; finals 157.63 s. SPLIT Dec 4, 2026: part 1 of the former combined Y'CbCr episode — the model + a NEW origins beat on the analog-TV roots; 3 beats. The combined episode was REWORKED Dec 3, 2026, owner review: beat 3 gained the primaries→weights→BT.709-matrix derivation animation, beat 5 is now a live subsampling demonstration, whole-episode portrait layout audit fixed banner/caption collisions in beats 1/2/4/5/6, beat 6 chips are flat channel colors, and the beat 4→5 'robotic' join was fixed at the source — plains now assemble by decode+concat-filter instead of stream-copy, and the room-tone bed is in the rebuilt segments; combined finals were 262.20 s after the Dec 4 chroma-offset addition, −15.9 LUFS) |
 | 12 | ycbcr-matrix | What is Y′CbCr Matrix? (FOLD Dec 4, 2026, later pass: beat 1 re-recorded with a new opening passage carrying the weighted-sum "why" — weights follow the eye's sensitivity — ahead of the matrix; plane-layout Y′ cells flattened to one uniform grey (168); finals 216.23 s. SPLIT Dec 4, 2026: part 2 of the former combined episode — its beats 3–6 renumbered 1–4: conversion matrix, range, chroma subsampling + chroma sample offset, plane layout) |
 | 13 | ycbcr-texture | What is Y′CbCr Texture? (PRODUCED Dec 3, 2026) |
 | 14 | dci-p3 | What is DCI-P3? |
@@ -550,7 +550,7 @@ Dolby Vision 177.6°, swapchain 315.1°) and the four episodes
 re-joined. The pre-move reference audit flagged narration
 cross-references that break under the new order (swapchain beats
 1–3's "last episode" framing, PQ's "Two episodes back" opener and
-its closing "swapchain colour space from the last episode") —
+its closing "swapchain color space from the last episode") —
 flagged to the owner Dec 6, 2026. RESOLVED the same day: the owner
 approved the proposed fixes ("Fix the five lines as proposed") and
 all five lines were rewritten minimally, re-recorded as
@@ -558,7 +558,7 @@ single-sentence splices (Rueful Umbrella, Ep15 precedent), and
 verified by ASR in the takes and the rebuilt test segments —
 swapchain beats 1–3 now anchor on "the last episodes" / "the H D R
 episodes" / "you have already met", PQ opens "One episode back" and
-closes with "The swapchain colour space, when we get to it". All 7
+closes with "The swapchain color space, when we get to it". All 7
 subtitle languages updated; see the two episodes' manifest.md
 entries of Dec 6, 2026. The owner's Mac rebuild (clean_all +
 build_all for both slugs) produces the finals.
@@ -594,7 +594,7 @@ proposed fix and it was applied the same day — beat 3 now reads
 the same P Q base" (single-sentence splice in the take, all 7
 subtitle languages updated; see dolby-vision/manifest.md). Checked
 and still correct: Dolby Vision beat 1 ("the H D R episode",
-"the P Q episode"), PQ's closing ("The swapchain colour space,
+"the P Q episode"), PQ's closing ("The swapchain color space,
 when we get to it" — swapchain is still ahead of PQ), HLOG's
 opener ("Last episode took apart P Q" — PQ still immediately
 precedes HLOG) and closing (no forward reference), swapchain
@@ -873,7 +873,7 @@ from existing finals without rebuilding.
 Shared assets in `episode/`: series-intro-sting.mp4 / -portrait,
 series-outro-sting.mp4 / -portrait, their `-48k` variants, and
 dub-intro-melodica.wav. Cover art: `cover-page-image.png` (4096×4096 square,
-concentric colour tiles, orange centre "RGB: 255, 128, 0").
+concentric color tiles, orange centre "RGB: 255, 128, 0").
 
 Nov 28, 2026 — the video pipeline does NOT use the master cover art: the
 sting builders (build_sting_* / build_outro_*, incl. the colors-are-hard
@@ -1285,7 +1285,7 @@ finale — the owner judged the episode specific to video codecs and
 formats, so it belongs towards the end of the series, after the
 codecs material, rather than inside the HDR block; the Dec 8
 rationale (it extends Ep20's label thesis) was reconsidered, the
-Vulkan enums being whole colour spaces rather than the three-number
+Vulkan enums being whole color spaces rather than the three-number
 triple. RGBM -> 21, BC6H -> 22, Light -> 23, Optics -> 24,
 Display -> 25, Projectors -> 26, Screens -> 27, Paint -> 28;
 rainbow stays 30. The 9 produced folders were renamed to match

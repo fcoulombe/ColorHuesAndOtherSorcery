@@ -231,7 +231,7 @@ Doc tags change.
 8. **What is an sRGB Texture?** (split from Ep 7, Dec 1, 2026; renamed Dec 2, 2026) — BUILT as ep8-srgb-texture (folder renamed Dec 3, 2026)
    when to use sRGB textures and framebuffers (the linear-rendering rule, lit-sphere proof; beat added Dec 2, 2026) · sRGB texture sampling (views, linear filtering) · sRGB framebuffer/swapchain blending (linear blending, MSAA resolve, compute bypass)
 9. **What is a LUT?** — PRODUCED Dec 3, 2026 from the approved script draft (doc-review/ep9-lut-script-draft-2026-12-03.md, used verbatim): finals 307.37 s landscape / 307.43 s portrait, 8 subtitle streams (no Hindi), −15.93/−15.95 LUFS; no manuscript coverage exists (a book-section draft for the SDR tab rides with the script draft — still unapproved, manuscript untouched)
-   Lookup tables for colour: precompute a transform once, then each pixel is a table read · 1D LUTs per channel (transfer functions) · 3D LUTs as a lattice over RGB, with interpolation · the math-vs-table trade-offs · LUTs as creative artifacts (grades, film emulation, show LUTs, game looks) · the limits (frozen snapshot, lattice precision)
+   Lookup tables for color: precompute a transform once, then each pixel is a table read · 1D LUTs per channel (transfer functions) · 3D LUTs as a lattice over RGB, with interpolation · the math-vs-table trade-offs · LUTs as creative artifacts (grades, film emulation, show LUTs, game looks) · the limits (frozen snapshot, lattice precision)
 10. **What is ITU Recommendations BT Standards?** (Color Fundamental) — TEXT — **was 8** (moved to 9 on Dec 3, 2026, right after the sRGB texture episode; shifted to 10 by the LUT insertion later the same day)
     Rec.601 · Rec.709 · Rec.2020 · Rec.2100 · BT.1886/Gamma · H.273/CICP
 11. **What is Y′CbCr?** (Y'CbCr tab) — PRODUCED (split Dec 4, 2026; folder ep11-ycbcr; restructured Dec 4, 2026 — weighted-sum beat folded into Ep12's opening, new closing beat "The remap is the saving"; finals 157.63 s) — **was 14** (as the combined episode)
@@ -251,9 +251,9 @@ Doc tags change.
 18. **What is HDR10 and HDR10+?** — NEW (inserted Dec 6, 2026, owner decision; folder ep18-hdr10-hdr10plus) — production is a separate task; folder holds the card-identity placeholder + generated cards for now
     Owner's shape (Dec 6, 2026): a quick history of HDR10 and HDR10+ · the metadata (static: ST 2086 / MaxCLL / MaxFALL) and how it integrates into the tone-mapping calculation · dynamic metadata (HDR10+, scene by scene)
 19. **What is Dolby Vision?** — PRODUCED Dec 4, 2026 (folder ep19-dolby-vision) — **was 19, then 18** (swapchain move Dec 6, 2026; renumbered back to 19 by the HDR10/HDR10+ insertion, Dec 6, 2026)
-    PQ base + dynamic per-scene metadata and colourist trims · HDR10+ as the open rival · the licensed, certified ecosystem
+    PQ base + dynamic per-scene metadata and colorist trims · HDR10+ as the open rival · the licensed, certified ecosystem
 20. **What is VK_EXT_swapchain_colorspace?** — PRODUCED Dec 4, 2026 (folder ep20-swapchain-colorspace; renamed from ep16-swapchain-colorspace Dec 6, 2026 to match the episode number) — **was 16, then 19** (moved after Dolby Vision Dec 6, 2026; renumbered to 20 by the HDR10/HDR10+ insertion)
-    The swapchain colour space as signalling, not conversion: VkColorSpaceKHR paired with the surface format · the menu of meanings · the HDR signals (PQ, HLG) · negotiating with the surface
+    The swapchain color space as signalling, not conversion: VkColorSpaceKHR paired with the surface format · the menu of meanings · the HDR signals (PQ, HLG) · negotiating with the surface
 21. **What is RGBM?** — PRODUCED Dec 4, 2026 (folder ep21-rgbm; renamed from ep22-rgbm Dec 19, 2026 to match the episode number) — **was 22** (renumbered Dec 19, 2026 in the CICP move back; before that it was 21 until the Dec 8, 2026 CICP move)
     HDR in an eight-bit texture: divide by a shared multiplier, park it in alpha · filtering the encoded values · lightmaps, probes, mobile HDR
 22. **What is BC6H?** — PRODUCED Dec 4, 2026 (folder ep22-bc6h; renamed from ep23-bc6h Dec 19, 2026 to match the episode number) — **was 23** (renumbered Dec 19, 2026 in the CICP move back)
@@ -265,7 +265,7 @@ Doc tags change.
 25. **Display Fundamentals** (Displays tab) — TEXT — **was 26** (renumbered Dec 19, 2026 in the CICP move back)
     Contrast Ratio · TV/CRT tube · Projectors (chip + light source) · Screens (IPS/VA bare)
 26. **Projectors Technology** (Displays tab) — TEXT — **was 27** (renumbered Dec 19, 2026 in the CICP move back)
-    By imaging chip: DLP · 3LCD/LCD · LCoS — By light source: UHP lamp · LED · Laser-phosphor · RGB laser · RGBW / white-vs-colour brightness note
+    By imaging chip: DLP · 3LCD/LCD · LCoS — By light source: UHP lamp · LED · Laser-phosphor · RGB laser · RGBW / white-vs-color brightness note
 27. **Screens Technology** (Displays tab) — TEXT — **was 28** (renumbered Dec 19, 2026 in the CICP move back)
     LCD/LED-LCD · Mini-LED · QLED · OLED · MicroLED · Plasma (historic) · IPS/VA (bare headings, no text)
 28. **How does paint work?** (Paint tab) — TEXT, source-quality problem — **was 29** (renumbered Dec 19, 2026 in the CICP move back)
@@ -273,7 +273,7 @@ Doc tags change.
     The dictionary for labeling pictures: three code points (primaries / transfer / matrix) riding in streams and files (H.264/H.265 VUI, MP4 colr/nclx, AV1, PNG cICP) · the range flag · 2 = unspecified, and what breaks when the label is wrong or missing
     No paint-specific research in the tab; the paint-relevant material is the subtractive cluster: Subtractive Color (dyes/pigments/painting, Kubelka–Munk) · CMYK · Cyan · Magenta · Yellow · Black. The rest of the tab duplicates the general survey from Episodes 1–29.
 30. **What is a rainbow?** — SCRIPT DRAFT Dec 4, 2026 (doc-review/) — not yet produced; series finale (owner decision Dec 4, 2026) — **was 29** (renumbered Dec 6, 2026)
-    How rainbows work, explained by animating light: refraction and dispersion in raindrops · the 42° primary bow · the 51° secondary bow with reversed colours
+    How rainbows work, explained by animating light: refraction and dispersion in raindrops · the 42° primary bow · the 51° secondary bow with reversed colors
 
 Open structural notes (author's call, not yet raised as tasks):
 - Transfer Function sits in both Ep 5 (subheading) and Ep 6 (title) — overlap.
