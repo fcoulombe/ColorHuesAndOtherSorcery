@@ -25,8 +25,8 @@ Series restructured Dec 4, 2026 (owner decisions): the combined Y'CbCr episode s
 | Wed Mar 31 – May 26, 2027 | Ep24–Ep32 — the codec block | NEW episodes commissioned Dec 20, 2026 (owner Decision B): Image Codec Fundamentals, TGA/JPEG/PNG, Hardware Image Codecs (DXT/ASTC), BC7, Video Codec Fundamentals, H.264, H.265, VP9 and Family, AV1. Script drafts in files/doc-review/. Feed slots follow production, one per Wednesday in flat order (Mar 31, Apr 7, Apr 14, Apr 21, Apr 28, May 5, May 12, May 19, May 26 if produced in order). |
 | Wed Jun 2, 2027 | Ep33 — What is H.273 / CICP? | Produced (folder h273-cicp; 247.33 s after the Dec 20, 2026 beat-1 splice). Moved into the Codecs section Dec 20, 2026 (owner Decision A; was Ep29); cards regenerated at hue 80.3°; rebuilt on the VM Dec 20, 2026. **YouTube STAGED UNLISTED https://youtu.be/Dk4OG-gGGK8** (chain re-points at the pending re-stage; Previous becomes Ep32 AV1). Feed date follows the codec block. |
 | Wed Jun 9, 2027 | Ep34 — What is Light and Perception? | Produced (folder light-perception; 230.33 s). Renumbered Dec 20, 2026 (was Ep23); cards at hue 217.8°; rebuilt on the VM Dec 20, 2026. Not yet staged. |
-| Wed Jun 16 – Jul 14, 2027 | Ep35 — What is Optic and Lenses? → Ep39 — How does paint work? | Already produced; one per Wednesday (Optics Jun 16, Display Jun 23, Projectors Jun 30, Screens Jul 7, Paint Jul 14). All renumbered Dec 20, 2026 in the sections refactor (were Ep24–Ep28) with cards regenerated at their new hues (355.3° / 132.8° / 270.3° / 47.8° / 185.3°); rebuilt on the VM Dec 20, 2026. |
-| (finale) | Ep40 — What is a rainbow? | Script draft prepared Dec 4, 2026 (files/doc-review/); not yet produced. Series finale. Renumbered from Ep30 in the Dec 20, 2026 sections refactor. |
+| Wed Jun 16 – Jul 14, 2027 | Ep35 — What is Optic and Lenses? → Ep40 — How does paint work? | Already produced; one per Wednesday (Optics Jun 16, Display Jun 23, Projectors Jun 30, Screens Jul 7, Paint Jul 14). All renumbered Dec 20, 2026 in the sections refactor (were Ep24–Ep28) with cards regenerated at their new hues (355.3° / 132.8° / 270.3° / 47.8° / 185.3°); rebuilt on the VM Dec 20, 2026. Display, Projectors, Screens and Paint renumbered once more Dec 20, 2026 (Decision G, the Rainbow move) to Ep37–Ep40 — dates unchanged; their card hues re-derive from the new numbers at the next build. |
+| (no feed date) | Ep36 — What is a rainbow? | Script draft prepared Dec 4, 2026 (files/doc-review/); not yet produced. Moved into the Light, Optics and Perception section Dec 20, 2026 (owner Decision G) as its last episode — no longer the series finale; Paint (Ep40) now closes the series. Was Ep40 (Ep30 before the Dec 20, 2026 sections refactor). |
 
 Related standing dates: LinkedIn catch-up posts Ep4 Tue Dec 8, Ep5 Thu Dec 10, Ep6 Tue Dec 15, 2026 (then LinkedIn runs in sync with the Wednesday launches, last in sequence). TikTok show-account setup Mon Dec 28, 2026 — TikTok posting joins the circuit from Ep11's launch (Dec 30) onward. Instagram show account still pending the owner's choice (rebrand @mr.frankyc vs fresh account) — Reels/Threads join once it exists.
 
@@ -89,3 +89,11 @@ day):** Swapchain (Ep20) is a full HDR-section member and closes
 it — the HDR section is Ep15–20. HDR Color Data (Ep21) heads the
 Codecs section (Ep21–33): the episode goes into OpenEXR, a
 file-format topic. Flat order and all feed slots unchanged.
+
+**Decision G addendum (Dec 20, 2026):** Rainbow leaves the
+finale slot and joins the Light, Optics and Perception section
+as its last episode (Ep36). Display Fundamentals, Projectors
+and Screens renumber to Ep37–39 and Paint becomes the last
+episode of the series (Ep40); the Finale designation is gone.
+No feed dates changed — the Jun 16 – Jul 14, 2027 slots keep
+their dates under the new episode numbers.

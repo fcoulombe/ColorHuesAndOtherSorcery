@@ -5,8 +5,8 @@ grouped into sections, each with its own sub-index; episode folders are
 **numberless slugs** (`episodes/<slug>/`). The single source of truth for
 the order is `build-tools/sections.json` — `build_all.py`, `clean_all.py`,
 `gen_dashboard.py` and the card hues all derive from it. Flat episode
-numbers below are DERIVED (position in the concatenated sections, finale
-last) and remain the conversational reference. One playlist per section
+numbers below are DERIVED (position in the concatenated sections) and
+remain the conversational reference. One playlist per section
 plus the master playlist; BC6H is cross-listed in the HDR playlist
 (playlist property only — its home section is Codecs). A reshuffle = edit sections.json,
 regenerate cards for renumbered episodes, fix chains/records, rebuild
@@ -17,6 +17,11 @@ corrected the same day):** Swapchain (Ep20) is a full member of the
 HDR section and closes it — the HDR section is Ep15–20. HDR Color
 Data (Ep21) heads the Codecs section (Ep21–33) instead: the episode
 goes into OpenEXR, a file-format topic. Flat order unchanged.
+**Decision G (Dec 20, 2026):** Rainbow leaves the finale slot and
+joins the Light, Optics and Perception section as its last episode
+(Ep36); Display Fundamentals, Projectors and Screens shift to
+Ep37–39, Paint becomes the last episode of the series (Ep40), and
+the Finale designation is gone.
 
 ## Section 1 · Color Fundamentals
 
@@ -67,20 +72,17 @@ goes into OpenEXR, a file-format topic. Flat order unchanged.
 
 - **34 · 5.1 — What is Light and Perception?** (`light-perception`) — produced
 - **35 · 5.2 — What is Optic and Lenses?** (`optics-lenses`) — produced
+- **36 · 5.3 — What is a rainbow?** (`rainbow`) — script-drafted
 
 ## Section 6 · Displays and Projectors
 
-- **36 · 6.1 — Display Fundamentals** (`display-fundamentals`) — produced
-- **37 · 6.2 — Projectors Technology** (`projectors`) — produced
-- **38 · 6.3 — Screens Technology** (`screens`) — produced
+- **37 · 6.1 — Display Fundamentals** (`display-fundamentals`) — produced
+- **38 · 6.2 — Projectors Technology** (`projectors`) — produced
+- **39 · 6.3 — Screens Technology** (`screens`) — produced
 
 ## Section 7 · Paint
 
-- **39 · 7.1 — How does paint work?** (`paint`) — produced
-
-## Finale (outside the sections)
-
-- **40 · Finale — What is a rainbow?** (`rainbow`) — script-drafted
+- **40 · 7.1 — How does paint work?** (`paint`) — produced
 
 ---
 

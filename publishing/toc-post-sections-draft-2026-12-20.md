@@ -8,6 +8,7 @@ Assumptions in this draft:
 - Post-refactor numbering (40 episodes; HDR Color Data at 21; decisions A/B/C taken Dec 20, 2026).
 - Decision D (Dec 20, 2026): DCI-P3 (Ep14) closes the SDR section instead of heading HDR — P3 is a gamut, not an HDR format. Flat order unchanged.
 - Decision E (Dec 20, 2026, as corrected the same day): Swapchain (Ep20) is a full HDR-section member and closes it (HDR = Episodes 15–20); HDR Color Data (Ep21) heads the Codecs section (Episodes 21–33) — the episode goes into OpenEXR, a file-format topic. Flat order unchanged. NOTE: the LIVE post does not yet match this record — it needs a Chrome-session edit (Ep14 to SDR, Ep20 to HDR, Ep21 heading Codecs) on François's go.
+- Decision G (Dec 20, 2026): Rainbow leaves the finale slot and joins Light, Optics and Perception as its last episode (Ep36); Display/Projectors/Screens renumber to 37/38/39, Paint becomes the last episode at Ep40, and the "— Finale —" header is removed (8 section headers now). A parallel Chrome-session edit applies the same change to the live post.
 - H.273/CICP sits inside the Codecs section at 33 per Decision A. BC6H (23) has its home in the Codecs section and is cross-listed in the HDR playlist; the TOC lists it once, at its flat position.
 - The nine new codec episodes (24–32) are commissioned but unwritten — listed as coming soon with no durations.
 - Durations for Ep20+ are the current VM finals (Ep20 5:26 after the Dec 19 fix pass; CICP 4:07 after the Dec 20 splice). Ep21 HDR Color Data's duration is its verified Dec 20, 2026 final (312.33 s = 5:12).
@@ -72,14 +73,12 @@ Episode 33 — What is H.273 / CICP? (4:09) — coming soon
 — Light, Optics and Perception —
 Episode 34 — What is Light and Perception? (3:50) — coming soon
 Episode 35 — What is Optic and Lenses? (3:38) — coming soon
+Episode 36 — What is a rainbow? — coming soon
 
 — Displays and Projectors —
-Episode 36 — Display Fundamentals (3:29) — coming soon
-Episode 37 — Projectors Technology (3:25) — coming soon
-Episode 38 — Screens Technology (4:05) — coming soon
+Episode 37 — Display Fundamentals (3:29) — coming soon
+Episode 38 — Projectors Technology (3:25) — coming soon
+Episode 39 — Screens Technology (4:05) — coming soon
 
 — Paint —
-Episode 39 — How does paint work? (2:58) — coming soon
-
-— Finale —
-Episode 40 — What is a rainbow? — coming soon
+Episode 40 — How does paint work? (2:58) — coming soon
