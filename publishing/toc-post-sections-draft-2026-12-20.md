@@ -7,7 +7,7 @@ Edit route: website as the Page via Chrome extension (connector edit caps at 1,0
 Assumptions in this draft:
 - Post-refactor numbering (40 episodes; HDR Color Data at 21; decisions A/B/C taken Dec 20, 2026).
 - Decision D (Dec 20, 2026): DCI-P3 (Ep14) closes the SDR section instead of heading HDR — P3 is a gamut, not an HDR format. Flat order unchanged.
-- Decision E (Dec 20, 2026): Swapchain (Ep20) and HDR Color Data (Ep21) are full HDR-section members; the HDR section is Episodes 15–21 and the Codecs section starts at RGBM (Ep22). Flat order unchanged. NOTE: the LIVE post still shows the pre-D/D/E layout (Ep14 under HDR; Ep20/Ep21 under Codecs) — this file was updated ahead of the live-post edit, which needs François's go in a Chrome session.
+- Decision E (Dec 20, 2026, as corrected the same day): Swapchain (Ep20) is a full HDR-section member and closes it (HDR = Episodes 15–20); HDR Color Data (Ep21) heads the Codecs section (Episodes 21–33) — the episode goes into OpenEXR, a file-format topic. Flat order unchanged. NOTE: the LIVE post does not yet match this record — it needs a Chrome-session edit (Ep14 to SDR, Ep20 to HDR, Ep21 heading Codecs) on François's go.
 - H.273/CICP sits inside the Codecs section at 33 per Decision A. BC6H (23) has its home in the Codecs section and is cross-listed in the HDR playlist; the TOC lists it once, at its flat position.
 - The nine new codec episodes (24–32) are commissioned but unwritten — listed as coming soon with no durations.
 - Durations for Ep20+ are the current VM finals (Ep20 5:26 after the Dec 19 fix pass; CICP 4:07 after the Dec 20 splice). Ep21 HDR Color Data's duration is its verified Dec 20, 2026 final (312.33 s = 5:12).
@@ -53,9 +53,9 @@ Episode 17 — What is HLOG? (4:34) — https://youtu.be/kzpy06zX-CM
 Episode 18 — What is HDR10 and HDR10+? (5:38) — https://youtu.be/4tG-GDHuD4o
 Episode 19 — What is Dolby Vision? (4:59) — https://youtu.be/2UHbJlfDoiQ
 Episode 20 — What is VK_EXT_swapchain_colorspace? (5:26) — https://youtu.be/jn9Xdd9bGQo
-Episode 21 — What is HDR Color Data? (5:12) — coming soon
 
 — Image and Video Codecs —
+Episode 21 — What is HDR Color Data? (5:12) — coming soon
 Episode 22 — What is RGBM? (4:52) — coming soon
 Episode 23 — What is BC6H? (4:44) — coming soon
 Episode 24 — Image Codec Fundamentals — coming soon

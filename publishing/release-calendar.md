@@ -84,7 +84,8 @@ URLs; their description chains re-point at the pending re-stage.
 SDR section instead of heading HDR — P3 is a gamut, not an HDR
 format. Flat order and all feed slots unchanged.
 
-**Decision E addendum (Dec 20, 2026):** Swapchain (Ep20) and HDR
-Color Data (Ep21) are full HDR-section members — the HDR section
-is Ep15–21 and the Codecs section starts at RGBM (Ep22). Flat
-order and all feed slots unchanged.
+**Decision E addendum (Dec 20, 2026, as corrected the same
+day):** Swapchain (Ep20) is a full HDR-section member and closes
+it — the HDR section is Ep15–20. HDR Color Data (Ep21) heads the
+Codecs section (Ep21–33): the episode goes into OpenEXR, a
+file-format topic. Flat order and all feed slots unchanged.

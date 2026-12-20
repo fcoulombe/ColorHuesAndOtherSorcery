@@ -12,10 +12,11 @@ plus the master playlist; BC6H is cross-listed in the HDR playlist
 regenerate cards for renumbered episodes, fix chains/records, rebuild
 those episodes — no folder ever renames again. **Decision D (Dec 20,
 2026):** DCI-P3 closes the SDR section (Ep14) instead of heading HDR —
-P3 is a gamut, not an HDR format. **Decision E (Dec 20, 2026):**
-Swapchain (Ep20) and HDR Color Data (Ep21) are full members of the
-HDR section, not the head of Codecs — the HDR section is Ep15–21 and
-the Codecs section starts at RGBM (Ep22). Flat order unchanged.
+P3 is a gamut, not an HDR format. **Decision E (Dec 20, 2026, as
+corrected the same day):** Swapchain (Ep20) is a full member of the
+HDR section and closes it — the HDR section is Ep15–20. HDR Color
+Data (Ep21) heads the Codecs section (Ep21–33) instead: the episode
+goes into OpenEXR, a file-format topic. Flat order unchanged.
 
 ## Section 1 · Color Fundamentals
 
@@ -45,22 +46,22 @@ the Codecs section starts at RGBM (Ep22). Flat order unchanged.
 - **18 · 3.4 — What is HDR10 and HDR10+?** (`hdr10-hdr10plus`) — produced
 - **19 · 3.5 — What is Dolby Vision?** (`dolby-vision`) — produced
 - **20 · 3.6 — What is VK_EXT_swapchain_colorspace?** (`swapchain-colorspace`) — produced
-- **21 · 3.7 — What is HDR Color Data?** (`hdr-color-data`) — produced
 
 ## Section 4 · Image and Video Codecs
 
-- **22 · 4.1 — What is RGBM?** (`rgbm`) — produced
-- **23 · 4.2 — What is BC6H?** (`bc6h`) — produced — cross-listed in the HDR playlist
-- **24 · 4.3 — Image Codec Fundamentals** (`image-codec-fundamentals`) — planned
-- **25 · 4.4 — TGA/JPEG/PNG** (`tga-jpeg-png`) — planned
-- **26 · 4.5 — Hardware Image Codecs (DXT/ASTC)** (`hardware-image-codecs`) — planned
-- **27 · 4.6 — BC7** (`bc7`) — planned
-- **28 · 4.7 — Video Codec Fundamentals** (`video-codec-fundamentals`) — planned
-- **29 · 4.8 — H.264** (`h264`) — planned
-- **30 · 4.9 — H.265** (`h265`) — planned
-- **31 · 4.10 — VP9 and Family** (`vp9-and-family`) — planned
-- **32 · 4.11 — AV1** (`av1`) — planned
-- **33 · 4.12 — What is H.273 / CICP?** (`h273-cicp`) — produced
+- **21 · 4.1 — What is HDR Color Data?** (`hdr-color-data`) — produced
+- **22 · 4.2 — What is RGBM?** (`rgbm`) — produced
+- **23 · 4.3 — What is BC6H?** (`bc6h`) — produced — cross-listed in the HDR playlist
+- **24 · 4.4 — Image Codec Fundamentals** (`image-codec-fundamentals`) — planned
+- **25 · 4.5 — TGA/JPEG/PNG** (`tga-jpeg-png`) — planned
+- **26 · 4.6 — Hardware Image Codecs (DXT/ASTC)** (`hardware-image-codecs`) — planned
+- **27 · 4.7 — BC7** (`bc7`) — planned
+- **28 · 4.8 — Video Codec Fundamentals** (`video-codec-fundamentals`) — planned
+- **29 · 4.9 — H.264** (`h264`) — planned
+- **30 · 4.10 — H.265** (`h265`) — planned
+- **31 · 4.11 — VP9 and Family** (`vp9-and-family`) — planned
+- **32 · 4.12 — AV1** (`av1`) — planned
+- **33 · 4.13 — What is H.273 / CICP?** (`h273-cicp`) — produced
 
 ## Section 5 · Light, Optics and Perception
 
