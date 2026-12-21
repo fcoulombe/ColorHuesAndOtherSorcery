@@ -1,4 +1,4 @@
-# Episode 30 — What is QLED? — SCRIPT DRAFT (Dec 20, 2026)
+# Episode 26 — What is QLED? — SCRIPT DRAFT (Dec 20, 2026)
 
 DRAFT for the owner's approval. Not yet produced: no episode
 folder, no narration recorded, no clips built. Written Dec 20,
@@ -7,10 +7,10 @@ the sections refactor (decision R, Dec 20, 2026): the produced
 survey episodes stay as introductions, and each technology
 now gets a full episode of its own.
 
-Placement: Episode 30, in the Displays and Projectors section
-(Episodes 22–34), immediately after "What is LCD and Mini
-LED?" (Episode 29) and immediately before "What is OLED?"
-(Episode 31), which closes the emissive side of the section.
+Placement: Episode 26, in the Screens section
+(Episodes 22–30), immediately after "What is LCD and Mini
+LED?" (Episode 25) and immediately before "What is OLED?"
+(Episode 27).
 The Optics and Lenses section follows at Episode 44.
 
 What survives from the survey: the seed is the Screens
@@ -20,7 +20,7 @@ as pure red and green, wide gamut and high brightness with no
 burn-in, blacks still set by the backlight. That beat is
 recalled in ONE sentence at the top of beat 1 below and never
 re-explained; everything after it — what the dot physically
-is, the enhancement film as a built stack over Episode 29's
+is, the enhancement film as a built stack over Episode 25's
 backlight and panel, the 2013 / 2017 naming record, the
 electroluminescent display the name promises, and the
 Q D O L E D disentanglement — is new, written for this draft
@@ -29,12 +29,12 @@ reused beyond that one-breath recall; this episode is the
 deep-dive, not a repeat.
 
 Continuity: this episode teaches one label and the one layer
-under it. It builds directly on Episode 29: the liquid crystal
+under it. It builds directly on Episode 25: the liquid crystal
 panel, the blue L E D backlight and the Mini L E D local
-dimming backlight are Episode 29's subjects, referenced here
+dimming backlight are Episode 25's subjects, referenced here
 as the foundation and not re-taught. It does NOT teach OLED's
 mechanism, W R G B, or Q D O L E D's internals — those are
-Episode 31's. Q D O L E D is named here only as the thing
+Episode 27's. Q D O L E D is named here only as the thing
 Q L E D is not, in a single defining sentence, and parked for
 the next episode. The true emissive quantum dot display is
 taught only to the depth the disentanglement needs: current
@@ -270,3 +270,5 @@ Episode 29, which the brief forbids.
 Renumbering (Dec 21, 2026, 108-episode map): this episode's number is unchanged (30); stale in-text references were corrected by topic (the LCD and Mini LED episode is Episode 29, the QD-OLED mechanism is Episode 31's, Photography now runs from Episode 43, and the Optics and Lenses section follows this section at Episode 35). No teaching content, facts or hedges changed.
 
 Reference update (Dec 21, 2026, FINAL 108-episode map): this episode's number is unchanged (30); in-text references updated by topic for the final order (Light at Episodes 35–43, Optics and Lenses at 44–51, Cameras at 52–57). No teaching content, facts or hedges changed.
+
+Section split (Dec 21, 2026, 04:56 EST ruling): this episode moved from Episode 30 to Episode 26 — "Displays and Projectors" split into Screens (22–30) and Projectors (31–34), and this episode sits in Screens. In-text references updated by topic (LCD and Mini LED 29→25, OLED 31→27). No teaching content, facts or hedges changed.

@@ -1,4 +1,4 @@
-# Episode 25 — What is 3LCD? — SCRIPT DRAFT (Dec 20, 2026)
+# Episode 33 — What is 3LCD? — SCRIPT DRAFT (Dec 20, 2026)
 
 DRAFT for the owner's approval. Not yet produced: no episode
 folder, no narration recorded, no clips built. Written Dec 20,
@@ -6,9 +6,9 @@ folder, no narration recorded, no clips built. Written Dec 20,
 (decision R, Dec 20, 2026), as the deep-dive that follows the
 survey projector episode's three L C D beat.
 
-Placement: Episode 25, in the Displays and Projectors section,
-immediately after "What is DLP?" (Episode 24) and immediately
-before "What is LCoS?" (Episode 26). The Optics and Lenses
+Placement: Episode 33, in the Projectors section,
+immediately after "What is DLP?" (Episode 32) and immediately
+before "What is LCoS?" (Episode 34). The Optics and Lenses
 section does not start until Episode 44.
 
 What survives from the survey: the seed is the produced
@@ -27,8 +27,8 @@ the measurement behind them.
 
 Continuity: this episode teaches one projection design and one
 measurement. It does NOT teach L Co S's mechanism — that is
-Episode 26's subject, named only in the closing handoff line.
-It does not re-teach D L P's mechanism (Episode 24): the color
+Episode 34's subject, named only in the closing handoff line.
+It does not re-teach D L P's mechanism (Episode 32): the color
 wheel and its white segment are referenced only as the setup
 this episode's payoff answers, and three-chip D L P is named
 only to scope that payoff honestly. It agrees with the survey:
@@ -225,3 +225,7 @@ they are bookkeeping for production.
 Renumbering (Dec 21, 2026, 108-episode map): this episode moved from Episode 26 to Episode 25; in-text references updated by topic. No teaching content, facts or hedges changed.
 
 Reference update (Dec 21, 2026, FINAL 108-episode map): this episode's number is unchanged (25); in-text references updated by topic for the final order (Light at Episodes 35–43, Optics and Lenses at 44–51, Cameras at 52–57). No teaching content, facts or hedges changed.
+
+Renumbering (Dec 21, 2026, 04:46 EST rulings): this episode moved from Episode 25 to Episode 27 — the projector family now runs Projectors 25, DLP 26, 3LCD 27, LCoS 28, after Screens (23) and CRT (24). In-text references updated by topic (DLP 24→26, LCoS 26→28). The closing handoff still points to LCoS, which still follows. No teaching content, facts or hedges changed.
+
+Section split (Dec 21, 2026, 04:56 EST ruling): this episode moved from Episode 27 to Episode 33 — "Displays and Projectors" split into Screens (22–30) and Projectors (31–34), and this episode sits in Projectors. In-text references updated by topic (DLP 26→32, LCoS 28→34). The closing handoff still points to LCoS, which still follows. No teaching content, facts or hedges changed.

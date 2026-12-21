@@ -7,7 +7,7 @@ optics-light-split-plan-2026-12-20.md); the phenomena episodes
 moved to the Light section on Dec 21, 2026 (see Placement).
 
 Placement: Episode 39, fourth of the phenomena episodes in
-the Light section (35–43), after "What is Diffraction?"
+the Light and Perception section (35–43), after "What is Diffraction?"
 (38) and before "What is Polarization?" (40). Diffraction ended with waves
 reinforcing and cancelling across an opening; this episode
 names the mechanism and spends it on the thinnest structures
@@ -135,3 +135,5 @@ Renumbering (Dec 20, 2026, final 101-episode map): this episode moved from Episo
 Renumbering (Dec 21, 2026, 108-episode map): this episode moved from Episode 38 to Episode 104 and from Photography and Cameras to the Light section; placement prose rewritten and in-text references updated by topic. No teaching content, facts or hedges changed.
 
 Renumbering (Dec 21, 2026, FINAL 108-episode map): this episode moved from Episode 104 to Episode 39; in-text references updated by topic. No teaching content, facts or hedges changed.
+
+Section rename (Dec 21, 2026, 04:46 EST rulings): the Light section is renamed "Light and Perception"; current-state references in this draft updated. Episode numbers unchanged. No teaching content, facts or hedges changed.

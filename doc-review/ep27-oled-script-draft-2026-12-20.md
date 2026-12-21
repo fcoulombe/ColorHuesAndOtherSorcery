@@ -1,4 +1,4 @@
-# Episode 31 — What is OLED? — SCRIPT DRAFT (Dec 20, 2026)
+# Episode 27 — What is OLED? — SCRIPT DRAFT (Dec 20, 2026)
 
 DRAFT for the owner's approval. Not yet produced: no episode
 folder, no narration recorded, no clips built. Written Dec 20,
@@ -7,10 +7,10 @@ fifth beat: the produced Screens episode (episodes/screens)
 spent one beat on O L E D, and this episode is that beat grown
 to full size.
 
-Placement: Episode 31, in the Displays and Projectors section,
-immediately after "What is QLED?" (Episode 30) and immediately
-before "What is Plasma?" (Episode 32).
-Display Calibration (Episode 34) closes the section.
+Placement: Episode 27, in the Screens section,
+immediately after "What is QLED?" (Episode 26) and immediately
+before "What is Plasma?" (Episode 28).
+Display Calibration (Episode 30) closes the section.
 The Optics and Lenses section opens at Episode 44; nothing
 of it is taught here.
 
@@ -26,17 +26,17 @@ burn-in as differential aging rather than a scare word.
 
 Continuity: this episode teaches one panel family and its two
 television architectures. It does NOT re-teach L C D or Mini
-L E D (Episode 29 owns them; their shared backlight is only
+L E D (Episode 25 owns them; their shared backlight is only
 the contrast in beat 1) and it does not re-teach quantum dots
-themselves (Episode 30 owns the crystals; here they only
-change jobs). Episode 30 parked the Q L E D / Q D O L E D
+themselves (Episode 26 owns the crystals; here they only
+change jobs). Episode 26 parked the Q L E D / Q D O L E D
 disentanglement — dots purifying a backlight versus dots
 converting an emitter — and beat 3 cashes that parking in
-full. It teaches nothing of plasma or MicroLED: Episodes 32
-and 33 get one closing handoff line and no more — no gas
+full. It teaches nothing of plasma or MicroLED: Episodes 28
+and 29 get one closing handoff line and no more — no gas
 cells, no mass transfer. It agrees with the survey that A B L and the
 white subpixel's washout are O L E D's standing trade-offs,
-and with Episode 29 that L C D black is a backlight leaking
+and with Episode 25 that L C D black is a backlight leaking
 through shutters, which is the limit beat 1 answers.
 
 Spoken-text rules applied: plain speakable narration, series
@@ -281,3 +281,5 @@ production.
 Renumbering (Dec 21, 2026, 108-episode map): this episode's number is unchanged (31); stale in-text references were corrected by topic (the LCD episode is Episode 29, the QLED episode that parked the QD-OLED disentanglement is Episode 30, and the Optics and Lenses section opens at Episode 35). No teaching content, facts or hedges changed.
 
 Reference update (Dec 21, 2026, FINAL 108-episode map): this episode's number is unchanged (31); in-text references updated by topic for the final order (Light at Episodes 35–43, Optics and Lenses at 44–51, Cameras at 52–57). No teaching content, facts or hedges changed.
+
+Section split (Dec 21, 2026, 04:56 EST ruling): this episode moved from Episode 31 to Episode 27 — "Displays and Projectors" split into Screens (22–30) and Projectors (31–34), and this episode sits in Screens. In-text references updated by topic (LCD and Mini LED 29→25, QLED 30→26, Plasma 32→28, Display Calibration 34→30). No teaching content, facts or hedges changed.

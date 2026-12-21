@@ -21,7 +21,7 @@ ground up: shape, the two refractions, the focal point
 (introduced here; the measure itself is Episode 47's), and
 real versus virtual images. Nothing here repeats the
 survey's beats. Refraction is used as a tool and named, not
-taught — its own episode sits in the Light section (37).
+taught — its own episode sits in the Light and Perception section (37).
 
 Spoken-text rules applied: plain speakable narration, series
 tone. Numbers are written the way the narrator says them.
@@ -111,3 +111,5 @@ episodes, not six in one); the ball lens and Fresnel lens
 (curiosities from the same article, no camera payoff here).
 
 Renumbering (Dec 21, 2026, FINAL 108-episode map): this episode moved from Episode 36 to Episode 45; in-text references updated by topic. No teaching content, facts or hedges changed.
+
+Section rename (Dec 21, 2026, 04:46 EST rulings): the Light section is renamed "Light and Perception"; current-state references in this draft updated. Episode numbers unchanged. No teaching content, facts or hedges changed.

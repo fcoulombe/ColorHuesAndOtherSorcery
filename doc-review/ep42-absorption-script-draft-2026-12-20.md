@@ -8,7 +8,7 @@ Absorption were added to the Light section on Muse's
 recommendation, accepted by François, because they are what
 light simulation computes.
 
-Placement: Episode 42, eighth episode of the Light section
+Placement: Episode 42, eighth episode of the Light and Perception section
 (Episodes 35–43), which follows Displays and Projectors. It follows
 Episode 41, "What is Scattering?", and immediately precedes
 Episode 43, "What is a rainbow?", the section finale. Its closing beat
@@ -191,3 +191,5 @@ Renumbering (Dec 20, 2026, final 101-episode map): this episode moved from Episo
 Renumbering (Dec 21, 2026, 108-episode map): this episode moved from Episode 100 to Episode 107; the Light section now runs 100–108 with the five phenomena episodes (101–105) as its new section-mates, and the Paint section references moved with the downstream shift (74–79, Kubelka-Munk 79); placement prose rewritten and in-text references updated by topic. No teaching content, facts or hedges changed.
 
 Renumbering (Dec 21, 2026, FINAL 108-episode map): this episode moved from Episode 107 to Episode 42; the Light section now sits at Episodes 35–43, after Displays and Projectors — the Placement note's "which closes the series", "the series finale" and "hand the series to the rainbow" now read "which follows Displays and Projectors", "the section finale" and "hand the section to the rainbow". In-text references updated by topic. No teaching content, facts or hedges changed.
+
+Section rename (Dec 21, 2026, 04:46 EST rulings): the Light section is renamed "Light and Perception"; current-state references in this draft updated. Episode numbers unchanged. No teaching content, facts or hedges changed.

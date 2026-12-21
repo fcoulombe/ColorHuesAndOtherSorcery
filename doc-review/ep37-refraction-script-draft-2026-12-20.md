@@ -7,7 +7,7 @@ optics-light-split-plan-2026-12-20.md); the phenomena episodes
 moved to the Light section on Dec 21, 2026 (see Placement).
 
 Placement: Episode 37, second of the phenomena episodes in
-the Light section (35–43), immediately after "What is
+the Light and Perception section (35–43), immediately after "What is
 Reflection?" (36) and before "What is Diffraction?" (38). Reflection took the share
 of light that bounces off a surface; this episode takes the
 share that goes in — and bends.
@@ -21,7 +21,7 @@ here repeats Episode 44's content (lenses, photometry,
 exposure). Dispersion is set up as the prism's fan and named
 as the sorting a rainbow performs — a reference to rainbows
 as a phenomenon, not a promise: the Rainbow episode itself
-closes the Light section at Episode 43, and this draft makes no
+closes the Light and Perception section at Episode 43, and this draft makes no
 claim about it beyond the shared mechanism. Scattering and
 absorption are not taught here (they follow later in this
 section, Episodes 41–42).
@@ -131,3 +131,5 @@ Renumbering (Dec 20, 2026, final 101-episode map): this episode moved from Episo
 Renumbering (Dec 21, 2026, 108-episode map): this episode moved from Episode 36 to Episode 102 and from Photography and Cameras to the Light section; placement prose rewritten and in-text references updated by topic (the lens episodes are now behind it, in the Optics and Lenses section — beat 4's closing wording adjusted to match). No teaching content, facts or hedges changed.
 
 Renumbering (Dec 21, 2026, FINAL 108-episode map): this episode moved from Episode 102 to Episode 37 (Light section now at Episodes 35–43, beside Displays and Projectors). Two wording flips follow from the move: the placement note's Rainbow reference now reads "closes the Light section at Episode 43", and beat 4's closing line is restored to the future tense — "that is the toolkit the lens episodes will build on" — because the Optics and Lenses episodes (44–51) again follow this one. No teaching content, facts or hedges changed.
+
+Section rename (Dec 21, 2026, 04:46 EST rulings): the Light section is renamed "Light and Perception"; current-state references in this draft updated. Episode numbers unchanged. No teaching content, facts or hedges changed.

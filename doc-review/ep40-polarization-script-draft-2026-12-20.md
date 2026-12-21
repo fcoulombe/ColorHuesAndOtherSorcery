@@ -7,7 +7,7 @@ optics-light-split-plan-2026-12-20.md); the phenomena episodes
 moved to the Light section on Dec 21, 2026 (see Placement).
 
 Placement: Episode 40, fifth and last of the phenomena
-episodes in the Light section (35–43), after "What is
+episodes in the Light and Perception section (35–43), after "What is
 Interference?" (39) and immediately before "What is
 Scattering?" (41). The section then turns from what light
 does at surfaces to what air and matter do to it wholesale:
@@ -134,3 +134,5 @@ Renumbering (Dec 20, 2026, final 101-episode map): this episode moved from Episo
 Renumbering (Dec 21, 2026, 108-episode map): this episode moved from Episode 39 to Episode 105 and from Photography and Cameras to the Light section; placement prose rewritten (including beat 4's opening, which no longer frames displays as this section's start) and in-text references updated by topic. No teaching content, facts or hedges changed.
 
 Renumbering (Dec 21, 2026, FINAL 108-episode map): this episode moved from Episode 105 to Episode 40; the Light section now sits at Episodes 35–43, after Displays and Projectors — the Placement note's closing sequence now reads "scattering (41), absorption (42), and the rainbow (43) that closes the section". In-text references updated by topic. No teaching content, facts or hedges changed.
+
+Section rename (Dec 21, 2026, 04:46 EST rulings): the Light section is renamed "Light and Perception"; current-state references in this draft updated. Episode numbers unchanged. No teaching content, facts or hedges changed.

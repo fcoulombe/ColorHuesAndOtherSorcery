@@ -18,7 +18,7 @@ kept to one clear picture: spherical aberration and the two
 chromatic errors on and near the axis; coma, astigmatism,
 field curvature and distortion off it; then the fix arc.
 Diffraction is NOT here — it has its own episode in the
-Light section, and the F-Number episode's sharpness bargain
+Light and Perception section, and the F-Number episode's sharpness bargain
 (aberration wide open against diffraction stopped down)
 depends on this episode for the aberration side only.
 Episode 50 recalls beat 1's spherical aberration in one
@@ -141,3 +141,5 @@ vignetting (a light falloff, not an aberration of focus or
 geometry, and no episode in the section claims it).
 
 Renumbering (Dec 21, 2026, FINAL 108-episode map): this episode moved from Episode 39 to Episode 48; in-text references updated by topic. No teaching content, facts or hedges changed.
+
+Section rename (Dec 21, 2026, 04:46 EST rulings): the Light section is renamed "Light and Perception"; current-state references in this draft updated. Episode numbers unchanged. No teaching content, facts or hedges changed.

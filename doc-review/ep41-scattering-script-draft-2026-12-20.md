@@ -9,11 +9,11 @@ Diffraction; Scattering and Absorption were added on Muse's
 recommendation and accepted, and placed in the Light section
 because they are what light simulation computes.
 
-Placement: Episode 41, seventh episode of the Light section
+Placement: Episode 41, seventh episode of the Light and Perception section
 (Episodes 35–43), which follows Displays and Projectors. It follows
 Episode 40, "What is Polarization?", and precedes Episode
 42, "What is Absorption?", and Episode 43, "What is a
-rainbow?", the section finale. The Light section's
+rainbow?", the section finale. The Light and Perception section's
 role, per the owner's direction, is the bridge into 3D rendering
 and light simulation; this episode builds that bridge in its
 last beat, as a gesture, without promising any rendering
@@ -170,3 +170,5 @@ Renumbering (Dec 20, 2026, final 101-episode map): this episode moved from Episo
 Renumbering (Dec 21, 2026, 108-episode map): this episode moved from Episode 99 to Episode 106; the Light section now runs 100–108 with the five phenomena episodes (101–105) as its new section-mates; placement prose rewritten and in-text references updated by topic. No teaching content, facts or hedges changed.
 
 Renumbering (Dec 21, 2026, FINAL 108-episode map): this episode moved from Episode 106 to Episode 41; the Light section now sits at Episodes 35–43, after Displays and Projectors — the Placement note's "which closes the series" and "the series finale" (of Rainbow) now read "which follows Displays and Projectors" and "the section finale". In-text references updated by topic. No teaching content, facts or hedges changed.
+
+Section rename (Dec 21, 2026, 04:46 EST rulings): the Light section is renamed "Light and Perception"; current-state references in this draft updated. Episode numbers unchanged. No teaching content, facts or hedges changed.

@@ -5,7 +5,7 @@ narration recorded, no clips built. Written Dec 4, 2026 to the owner's
 direction of the same day: a new final episode for the series —
 "Explaining how rainbows work by animating light."
 
-Placement: Episode 43, closing the Light section (Episodes
+Placement: Episode 43, closing the Light and Perception section (Episodes
 35–43), after Episode 42 (Absorption); the Optics and Lenses
 section follows at Episode 44. (Provenance: written Dec 4, 2026
 as the series' final episode in the then 29-episode order — the
@@ -89,3 +89,5 @@ Renumbering (Dec 20, 2026, final 101-episode map): this episode moved from Episo
 Renumbering (Dec 21, 2026, 108-episode map): this episode moved from Episode 101 to Episode 108; in-text references updated by topic, and its finale framing stands — it is the finale again at 108, its closing line verbatim. No teaching content, facts or hedges changed.
 
 Renumbering (Dec 21, 2026, FINAL 108-episode map): this episode moved from Episode 108 to Episode 43 — the owner's fifth ruling moved the whole Light section up beside Displays and Projectors, so Rainbow now closes the Light section, not the series. Beat 4's close is rewritten to match (finale framing replaced by a section close handing to Optics and Lenses); the replacement wording is recorded in the pass report. The Dec 4, 2026 provenance notes above are unchanged. No facts or hedges changed.
+
+Section rename (Dec 21, 2026, 04:46 EST rulings): the Light section is renamed "Light and Perception"; current-state references in this draft updated. Episode numbers unchanged. No teaching content, facts or hedges changed.

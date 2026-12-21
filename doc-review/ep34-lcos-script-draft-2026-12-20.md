@@ -1,4 +1,4 @@
-# Episode 26 — What is LCoS? — SCRIPT DRAFT (Dec 20, 2026)
+# Episode 34 — What is LCoS? — SCRIPT DRAFT (Dec 20, 2026)
 
 DRAFT for the owner's approval. Not yet produced: no episode
 folder, no narration recorded, no clips built. Written Dec 20,
@@ -8,13 +8,13 @@ section's projector deep-dives, commissioned in the Dec 20,
 episodes stay as surveys, and the deep-dives are inserted
 after them.
 
-Placement: Episode 26, in the Displays and Projectors section
-(Episodes 22–34), immediately after "What is 3LCD?"
-(Episode 25) and immediately before "What is CRT?"
-(Episode 27). It closes the projector deep-dives: DLP
-(Episode 24), 3LCD (Episode 25), and now the reflective
-design the survey saved for last. CRT follows, and the
-Screens survey (Episode 28) after it.
+Placement: Episode 34, in the Projectors section
+(Episodes 31–34), immediately after "What is 3LCD?"
+(Episode 33). It closes the Projectors section:
+the Projectors survey (Episode 31), DLP (Episode 32),
+3LCD (Episode 33), and now the reflective design the
+survey saved for last. The Light and Perception section
+follows at Episode 35.
 
 What survives from the produced episode: the seed is the
 Projectors survey's beat 4 — "L Co S is the reflective
@@ -34,8 +34,8 @@ does NOT re-teach DLP's mirrors or 3LCD's transmissive panels
 beyond the one-line contrasts the argument needs (both were
 the two preceding deep-dives, and backward references to
 them are allowed and used). It does not explain the Screens
-episode that follows (Episode 27): the closing line gestures
-at the tube and teaches nothing of its mechanism. Cameras does not start until Episode 52; nothing here
+section that follows (Light and Perception, Episode 35): the closing line gestures
+at the light itself and teaches nothing of its mechanism. Cameras does not start until Episode 52; nothing here
 front-runs it. It agrees with
 the survey's standing claims — best native contrast of the
 three, costs more, usually less bright — and in each case
@@ -83,7 +83,7 @@ other are flagged in the Draft facts, not silently resolved.
 "Only two names still build this for the home. Sony calls its version S X R D, Silicon X-tal Reflective Display, introduced in two thousand and three at full H D, with four K panels a year later. J V C calls its version D I L A, Direct-drive Image Light Amplifier, developed in nineteen ninety-seven out of the Hughes light valve work — and J V C has been refining it since. Canon built them too, its X E E D line, mostly for installation and simulation, but model after model has quietly left production. The roll of the departed is longer still. Intel announced a big push into L Co S chips in two thousand and four, and cancelled it the same year, before a single television shipped. Philips tried, and left. A string of smaller makers chased the rear projection television that L Co S was first promised for, and vanished when flat panels killed rear projection; by twenty thirteen, no rear projection L Co S sets were made at all. The technology did not die. It retreated upmarket, to the one room where its one great gift, native black, is worth almost any price: the home theater."
 
 ## Beat 4 — The Bill, the Laser, and Where It Lives Now (clip: beat4.mp4)
-"The bill comes in four parts. The panels are costly to make, so an L Co S projector starts where D L P and three L C D leave off. Brightness per dollar runs lower, because the polarizers that make the contrast also throw light away. The panels are small — well under an inch across, even at four K — which demands expensive optics. And three panels must agree, pixel for pixel: let the red, green, and blue images drift apart by a fraction of a pixel, and the picture fringes. No three panel design escapes that convergence problem. The light feeding them has changed. L Co S began in the lamp era, and lamps served it for decades. The current Sony and J V C home cinema models run on laser phosphor instead: a blue laser exciting a phosphor, rated for some twenty thousand hours. Sony calls its version Z Phosphor; J V C calls its B L U Escent. The same silicon trick also lives small, in ferroelectric form, in viewfinders and near-eye displays. In the living room, its home is narrow and high: flagship home cinema, and simulators that prize its blacks. The projector deep-dives end here. Next, the tube that started it all: the cathode ray tube."
+"The bill comes in four parts. The panels are costly to make, so an L Co S projector starts where D L P and three L C D leave off. Brightness per dollar runs lower, because the polarizers that make the contrast also throw light away. The panels are small — well under an inch across, even at four K — which demands expensive optics. And three panels must agree, pixel for pixel: let the red, green, and blue images drift apart by a fraction of a pixel, and the picture fringes. No three panel design escapes that convergence problem. The light feeding them has changed. L Co S began in the lamp era, and lamps served it for decades. The current Sony and J V C home cinema models run on laser phosphor instead: a blue laser exciting a phosphor, rated for some twenty thousand hours. Sony calls its version Z Phosphor; J V C calls its B L U Escent. The same silicon trick also lives small, in ferroelectric form, in viewfinders and near-eye displays. In the living room, its home is narrow and high: flagship home cinema, and simulators that prize its blacks. The projector story ends here. Next, we leave the machines behind: the light itself, and how we perceive it."
 
 ---
 
@@ -350,3 +350,7 @@ production.
 Renumbering (Dec 21, 2026, 108-episode map): this episode moved from Episode 27 to Episode 26; in-text references updated by topic. Content fix: the closing handoff now points to CRT (Episode 27), which now follows, instead of the flat panels. No other teaching content, facts or hedges changed.
 
 Reference update (Dec 21, 2026, FINAL 108-episode map): this episode's number is unchanged (26); in-text references updated by topic for the final order (Light at Episodes 35–43, Optics and Lenses at 44–51, Cameras at 52–57). No teaching content, facts or hedges changed.
+
+Renumbering (Dec 21, 2026, 04:46 EST rulings): this episode moved from Episode 26 to Episode 28 — the projector family now runs Projectors 25, DLP 26, 3LCD 27, LCoS 28, after Screens (23) and CRT (24). Content fix: the closing handoff now points to the flat panels (LCD and Mini LED, Episode 29) instead of CRT, which now precedes the family at Episode 24; the placement and continuity context was rewritten to match. No other teaching content, facts or hedges changed.
+
+Section split (Dec 21, 2026, 04:56 EST ruling): this episode moved from Episode 28 to Episode 34 — "Displays and Projectors" split into Screens (22–30) and Projectors (31–34), and this episode now CLOSES the Projectors section. Content fix: the closing handoff now points to Light and Perception (Episode 35) instead of the flat panels, which now precede this episode in the Screens section; the placement and continuity context was rewritten to match. The new closing line reads: "The projector story ends here. Next, we leave the machines behind: the light itself, and how we perceive it." No other teaching content, facts or hedges changed.

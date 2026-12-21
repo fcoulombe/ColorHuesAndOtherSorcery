@@ -1,4 +1,4 @@
-# Episode 34 — What is Display Calibration? — SCRIPT DRAFT (Dec 20, 2026)
+# Episode 30 — What is Display Calibration? — SCRIPT DRAFT (Dec 20, 2026)
 
 DRAFT for the owner's approval. Not yet produced: no episode
 folder, no narration recorded, no clips built. Written Dec 20,
@@ -6,12 +6,12 @@ folder, no narration recorded, no clips built. Written Dec 20,
 section, commissioned the same evening the section was
 expanded (decisions R and S, Dec 20, 2026).
 
-Placement: Episode 34, closing the Displays and Projectors
-section (Episodes 22–34): Display Fundamentals (22), the
-Projectors survey (23), D L P (24), 3 L C D (25), L Co S (26),
-the C R T episode (27), the Screens survey (28), L C D and
-Mini L E D (29), Q L E D (30), O L E D (31), Plasma (32) and
-Micro L E D (33) precede it. The Light section
+Placement: Episode 30, closing the Screens
+section (Episodes 22–30): Display Fundamentals (22), the
+Screens survey (23), the C R T episode (24), L C D and
+Mini L E D (25), Q L E D (26), O L E D (27), Plasma (28) and
+Micro L E D (29) precede it. The Projectors section
+(Episodes 31–34) follows, and the Light and Perception section
 opens at Episode 35. Every technology in the
 section describes a way of making light; this episode is
 what you DO with any of them: make it tell the truth, and
@@ -21,9 +21,9 @@ What survives from earlier episodes: nothing verbatim. The
 section's own facts are gathered, not repeated: the contrast
 ratio and the no-free-lunch trade from Display Fundamentals
 (Episode 22), the white-brightness lesson from 3 L C D
-(Episode 25), the narrow emission spectra from Q L E D and
-O L E D (Episodes 30–31), and the brightness limiter from
-O L E D (Episode 31) are each recalled in a clause at most.
+(Episode 33), the narrow emission spectra from Q L E D and
+O L E D (Episodes 26–27), and the brightness limiter from
+O L E D (Episode 27) are each recalled in a clause at most.
 The lookup table is recalled from Episode 9 by topic, not
 re-taught.
 
@@ -265,3 +265,7 @@ itself states; they are bookkeeping for production.
 Renumbering (Dec 21, 2026, 108-episode map): this episode's number is unchanged (34); the section order in Placement and its in-text references were updated by topic (projector family 23–26, CRT 27, 3LCD now Episode 25, Photography now from Episode 43), and the closing handoff now points to the Optics and Lenses section that follows instead of Reflection. No other teaching content, facts or hedges changed.
 
 Reference update (Dec 21, 2026, FINAL 108-episode map): this episode's number is unchanged (34), but the section that follows Displays and Projectors changed again — the Placement note now opens the Light section at Episode 35 (not Optics and Lenses), and beat 4's closing handoff is rewritten to match: "Next, the light itself: what it is, and what the eye makes of it." (was: the lenses line, written when Optics followed Displays directly). The Cameras reference now reads Episode 52 onward. No teaching content, facts or hedges changed.
+
+Reference update (Dec 21, 2026, 04:46 EST rulings): this episode's number is unchanged (34); the section order in Placement was updated (Screens 23, CRT 24, Projectors 25, DLP 26, 3LCD 27, LCoS 28), the 3LCD reference now reads Episode 27, and the following section is named Light and Perception. No teaching content, facts or hedges changed.
+
+Section split (Dec 21, 2026, 04:56 EST ruling): this episode moved from Episode 34 to Episode 30 — "Displays and Projectors" split into Screens (22–30) and Projectors (31–34), and this episode now closes the SCREENS section. Placement prose and in-text references updated by topic (3LCD is now Episode 33, in the Projectors section; QLED 26, OLED 27). FLAGGED, NOT REWRITTEN: beat 4's closing line — "Next, the light itself: what it is, and what the eye makes of it." — now implies Light and Perception follows immediately, but the Projectors section (Episodes 31–34) comes between this episode and Light and Perception (35). The line was deliberately set in the Dec 21, 2026 final pass; whether to re-point it (e.g. to the projectors) or keep it as a two-section lookahead is the owner's call. No teaching content, facts or hedges changed.

@@ -1,4 +1,4 @@
-# Episode 24 — What is DLP? — SCRIPT DRAFT (Dec 20, 2026)
+# Episode 32 — What is DLP? — SCRIPT DRAFT (Dec 20, 2026)
 
 DRAFT for the owner's approval. Not yet produced: no episode
 folder, no narration recorded, no clips built. Written Dec 20,
@@ -7,10 +7,10 @@ commissioned with the section expansion (decision R, Dec 20,
 2026): the produced survey episodes stay as introductions, and
 each technology then gets its own episode.
 
-Placement: Episode 24, in the Displays and Projectors section
-(Episodes 22–34), immediately after "What is Projectors?"
-(Episode 23, the produced survey) and immediately before
-"What is 3LCD?" (Episode 25). It is the deep-dive the survey's
+Placement: Episode 32, in the Projectors section
+(Episodes 31–34), immediately after the Projectors survey
+(Episode 31, produced) and immediately before
+"What is 3LCD?" (Episode 33). It is the deep-dive the survey's
 second beat promised: that beat lined DLP up in a few lines;
 this episode takes the same machine apart.
 
@@ -24,17 +24,17 @@ weighted bit planes, the white segment's honest cost, pixel
 shifting, and the light sources as DLP actually uses them.
 The survey's beat 6 white-brightness warning is NOT repeated
 here: beat 3 sets the white segment up and stops, because
-Episode 25 teaches color brightness in full.
+Episode 33 teaches color brightness in full.
 
 Continuity: this episode teaches one imaging technology. It
 does NOT teach Color Light Output, the color-brightness
-measure, or 3LCD's mechanism — Episode 25 owns all three, and
+measure, or 3LCD's mechanism — Episode 33 owns all three, and
 beat 3 hands the white segment to it deliberately unfinished.
-It does not teach LCoS (Episode 26's subject, with its own
+It does not teach LCoS (Episode 34's subject, with its own
 deep-dive later in the section), and it teaches no optics
 or lens material: the lens is named only as the light's exit,
 never explained — the Optics and Lenses section does not
-start until Episode 44. It agrees with Episode 23 throughout:
+start until Episode 44. It agrees with Episode 31 throughout:
 chip
 first, lamp second; lamp, LED and laser as the source family;
 and the survey's laser-phosphor gamut and speckle lines are
@@ -167,7 +167,7 @@ each anchors:
   "the white number leaps — while saturated color gains
   nothing at all" is the qualitative half of this, and
   nothing more: the measured ratio and the color-brightness
-  comparison itself are Episode 25's teaching, withheld
+  comparison itself are Episode 33's teaching, withheld
   here on purpose (see withheld claims).
 - Laser-phosphor architecture, as documented across TI-
   ecosystem and manufacturer literature: a blue laser diode
@@ -257,7 +257,7 @@ role only, with its 1999 date, and no share number at all.
 Withheld claims, with reasons: (a) **The color-brightness
 measure and its numbers** — Color Light Output, the
 white-versus-color lumen comparison, and Powell's
-up-to-twice ratio: Episode 25's core teaching, set up by
+up-to-twice ratio: Episode 33's core teaching, set up by
 beat 3 and deliberately not taught here, per the
 commission's no-front-running rule. (b) **"35 trillion
 colors" for three-chip systems** — a DLP.com marketing
@@ -286,7 +286,7 @@ episode's history beat ends at the invention, and the
 printer is left out rather than narrated from a muddled
 line. (h) **Laser speckle, lamp aging curves and
 replacement costs** — speckle and lamp-versus-laser life
-were already spent in Episode 23's beat 5; repeating them
+were already spent in Episode 31's beat 5; repeating them
 here would repeat the survey, which the commission forbids.
 (i) **Stuck-mirror failure modes** (white dots, seal
 failure, the 2007–2013 glue issue in the DMD article) —
@@ -300,3 +300,7 @@ production.
 Renumbering (Dec 21, 2026, 108-episode map): this episode moved from Episode 25 to Episode 24; in-text references updated by topic. No teaching content, facts or hedges changed.
 
 Reference update (Dec 21, 2026, FINAL 108-episode map): this episode's number is unchanged (24); in-text references updated by topic for the final order (Light at Episodes 35–43, Optics and Lenses at 44–51, Cameras at 52–57). No teaching content, facts or hedges changed.
+
+Renumbering (Dec 21, 2026, 04:46 EST rulings): this episode moved from Episode 24 to Episode 26 — Screens (23) and CRT (24) now precede the Projectors survey (25), so the projector family runs 25–28. In-text references updated by topic (survey 23→25, 3LCD 25→27, LCoS 26→28). No teaching content, facts or hedges changed.
+
+Section split (Dec 21, 2026, 04:56 EST ruling): this episode moved from Episode 26 to Episode 32 — "Displays and Projectors" split into Screens (22–30) and Projectors (31–34), and this episode sits in Projectors. In-text references updated by topic (survey 25→31, 3LCD 27→33, LCoS 28→34). No teaching content, facts or hedges changed.

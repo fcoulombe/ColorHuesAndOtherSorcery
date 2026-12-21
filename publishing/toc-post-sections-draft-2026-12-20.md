@@ -52,6 +52,28 @@ intro text above the TOC is unchanged from the live post, and the
 Episode 1–21 lines below are byte-identical to the previous
 record.
 
+Update (Dec 21, 2026, 04:46 EST — two more owner rulings, applied
+to this record; the parent agent mirrors the live post to this
+state after this record lands): (1) Displays and Projectors
+internal reorder — Screens and CRT move BEFORE the projector
+family: Display Fundamentals 22, Screens 23, CRT 24, Projectors
+25, DLP 26, 3LCD 27, LCoS 28; Episodes 29–34 unchanged. (2) The
+Light section (35–43) is renamed **Light and Perception** —
+name only, episodes unchanged. Series total unchanged: 108
+episodes, 16 sections.
+
+Update (Dec 21, 2026, 04:56 EST — one more owner ruling,
+superseding the Displays half of the 04:46 EST update above;
+the parent agent mirrors the live post to this state after
+this record lands): "Displays and Projectors" splits into TWO
+sections, Screens first — Screens (22–30): Display
+Fundamentals 22, Screens 23, CRT 24, LCD and Mini LED 25,
+QLED 26, OLED 27, Plasma 28, MicroLED 29, Display Calibration
+30; Projectors (31–34): Projectors 31, DLP 32, 3LCD 33, LCoS
+34. The Light and Perception rename stands. Series total
+unchanged: 108 episodes, now 17 sections (17 section headers
+in the TOC below).
+
 ---
 
 Hi, my name is François.
@@ -94,22 +116,24 @@ Episode 19 — What is Dolby Vision? (4:59) — https://youtu.be/2UHbJlfDoiQ
 Episode 20 — What is VK_EXT_swapchain_colorspace? (5:26) — https://youtu.be/jn9Xdd9bGQo
 Episode 21 — What is HDR Color Data? (5:18) — https://youtu.be/S-3LopbcTQk
 
-— Displays and Projectors —
+— Screens —
 Episode 22 — Display Fundamentals (3:29) — coming soon
-Episode 23 — Projectors Technology (3:25) — coming soon
-Episode 24 — What is DLP? — coming soon
-Episode 25 — What is 3LCD? — coming soon
-Episode 26 — What is LCoS? — coming soon
-Episode 27 — What is CRT? — coming soon
-Episode 28 — Screens Technology (4:05) — coming soon
-Episode 29 — What is LCD and Mini LED? — coming soon
-Episode 30 — What is QLED? — coming soon
-Episode 31 — What is OLED? — coming soon
-Episode 32 — What is Plasma? — coming soon
-Episode 33 — What is MicroLED? — coming soon
-Episode 34 — What is Display Calibration? — coming soon
+Episode 23 — Screens Technology (4:05) — coming soon
+Episode 24 — What is CRT? — coming soon
+Episode 25 — What is LCD and Mini LED? — coming soon
+Episode 26 — What is QLED? — coming soon
+Episode 27 — What is OLED? — coming soon
+Episode 28 — What is Plasma? — coming soon
+Episode 29 — What is MicroLED? — coming soon
+Episode 30 — What is Display Calibration? — coming soon
 
-— Light —
+— Projectors —
+Episode 31 — Projectors Technology (3:25) — coming soon
+Episode 32 — What is DLP? — coming soon
+Episode 33 — What is 3LCD? — coming soon
+Episode 34 — What is LCoS? — coming soon
+
+— Light and Perception —
 Episode 35 — What is Light and Perception? (3:50) — coming soon
 Episode 36 — What is Reflection? — coming soon
 Episode 37 — What is Refraction? — coming soon

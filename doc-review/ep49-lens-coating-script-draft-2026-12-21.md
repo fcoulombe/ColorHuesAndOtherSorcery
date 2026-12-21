@@ -11,7 +11,7 @@ before "What is an Aspheric Lens?" (50).
 
 Continuity: two earlier episodes own this episode's physics,
 and this draft is written to agree with both. Reflection
-(Episode 36, Light section) establishes the four percent:
+(Episode 36, Light and Perception section) establishes the four percent:
 light meeting a bare glass surface head-on reflects about
 four percent of itself. Interference (Episode 39) teaches
 the coating's mechanism in full — the quarter-wave film, the
@@ -142,3 +142,5 @@ run in reverse — Episode 39's Morpho beat touches the
 natural version; the industrial mirror is withheld).
 
 Renumbering (Dec 21, 2026, FINAL 108-episode map): this episode moved from Episode 40 to Episode 49; the Optics and Lenses section now runs 44–51, AFTER the Light section — so this draft's references to Reflection (36) and Interference (39) FLIP from forward to backward: the continuity note now reads "two earlier episodes", beat 1's narration "an episode earlier in this series", beat 2's "it got an episode of its own earlier in this series... had their turn", and the header's "points back to Episode 39". In-text references updated by topic. No teaching content, facts or hedges changed.
+
+Section rename (Dec 21, 2026, 04:46 EST rulings): the Light section is renamed "Light and Perception"; current-state references in this draft updated. Episode numbers unchanged. No teaching content, facts or hedges changed.
