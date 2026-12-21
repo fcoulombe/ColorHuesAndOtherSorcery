@@ -58,7 +58,7 @@ Segments: 62.22 / 73.34 / 87.54 / 77.72 s; plain cuts 300.70 s
 landscape / 300.73 s portrait. Finals (with intro/outro), collected
 in files/out/:
 - hdr-color-data-episode-landscape-with-intro-outro.mp4 —
-  317.73 s, 24,407,538 bytes
+  317.73 s, 24,408,138 bytes
 - hdr-color-data-episode-portrait-native-with-intro-outro.mp4 —
   317.75 s, 17,664,721 bytes
 Exactly 8 embedded mov_text subtitle tracks in EACH final (English
@@ -77,3 +77,11 @@ OpenEXR sits at Ep51, so the handoff is positionally false. Flagged
 in the split-pass positional audit for the owner's decision; the
 proposed fix is a generic HDR section close with no next-episode
 content promised.
+
+## CARD NOTE (split pass, Dec 20, 2026)
+The intro card inherited from the combined production was missing
+the "Episode 21" label (the number lives only on the landscape
+card, by design). All four cards were regenerated at hue 230.2°
+with the standard generator call, verified from the rendered
+frames, and the episode was re-joined on the corrected cards;
+finals above are the re-joined ones.
