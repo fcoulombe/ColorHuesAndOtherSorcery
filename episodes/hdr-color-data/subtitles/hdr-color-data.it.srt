@@ -91,221 +91,225 @@ Questo è un mezzo float: il membro a sedici bit della famiglia dei float
 che i tuoi shader usano già a trentadue bit.
 
 24
-00:01:25,034 --> 00:01:26,698
+00:01:25,034 --> 00:01:26,702
 L'esponente compra l'intervallo:
 
 25
-00:01:26,698 --> 00:01:31,133
+00:01:26,702 --> 00:01:31,148
 da quasi zero fino a sessantacinquemila cinquecentoquattro —
 
 26
-00:01:31,133 --> 00:01:33,904
+00:01:31,148 --> 00:01:33,926
 circa trenta stop di luce.
 
 27
-00:01:33,904 --> 00:01:40,552
+00:01:33,926 --> 00:01:40,574
 La mantissa stabilisce il prezzo: mille ventiquattro passi dentro ogni raddoppio,
 
 28
-00:01:40,552 --> 00:01:42,969
+00:01:40,574 --> 00:01:42,991
 circa tre cifre decimali.
 
 29
-00:01:42,969 --> 00:01:47,578
+00:01:42,991 --> 00:01:47,556
 Ma i passi non sono uniformi — ed è il giusto compromesso per la luce.
 
 30
-00:01:47,578 --> 00:01:50,948
+00:01:47,556 --> 00:01:50,687
 Raddoppia il valore e il passo raddoppia con esso —
 
 31
-00:01:50,948 --> 00:01:56,340
-la distanza tra vicini non è mai più di circa un decimo dell'uno per cento del
+00:01:50,687 --> 00:01:52,878
+in tutto il suo intervallo di lavoro,
 
 32
-00:01:56,340 --> 00:01:57,013
-valore stesso.
+00:01:52,878 --> 00:01:57,887
+la distanza tra vicini non è mai più di circa un decimo dell'uno per cento del
 
 33
-00:01:57,013 --> 00:02:01,360
-Passi fini nelle ombre, dove il tuo occhio li conta uno per uno.
+00:01:57,887 --> 00:01:58,513
+valore stesso.
 
 34
-00:02:01,360 --> 00:02:06,252
-Passi grossolani nelle alte luci, dove un decimo dell'uno per cento è invisibile.
+00:01:58,513 --> 00:02:02,643
+Passi fini nelle ombre, dove il tuo occhio li conta uno per uno.
 
 35
-00:02:06,252 --> 00:02:09,839
-La luce si misura in rapporti — stop, raddoppi —
+00:02:02,643 --> 00:02:07,643
+Passi grossolani nelle alte luci, dove un decimo dell'uno per cento è invisibile.
 
 36
-00:02:09,839 --> 00:02:13,426
-e la precisione di questo numero funziona allo stesso modo.
+00:02:07,643 --> 00:02:11,187
+La luce si misura in rapporti — stop, raddoppi —
 
 37
-00:02:14,152 --> 00:02:20,163
-Sulla GPU, è un formato di texture di prima classe — RGBA16F,
+00:02:11,187 --> 00:02:14,730
+e la precisione di questo numero funziona allo stesso modo.
 
 38
-00:02:20,163 --> 00:02:23,670
-quattro canali a mezzi float — campionato,
+00:02:15,459 --> 00:02:21,427
+Sulla GPU, è un formato di texture di prima classe — RGBA16F,
 
 39
-00:02:23,670 --> 00:02:26,174
-filtrato e miscelato nativamente dall'hardware.
+00:02:21,427 --> 00:02:24,908
+quattro canali a mezzi float — campionato,
 
 40
-00:02:26,174 --> 00:02:30,424
-Renderizza al suo interno, e la luminosità si accumula ben oltre uno,
+00:02:24,908 --> 00:02:27,394
+filtrato e miscelato nativamente dall'hardware.
 
 41
-00:02:30,424 --> 00:02:32,195
-in attesa del tone mapping.
+00:02:27,394 --> 00:02:31,676
+Renderizza al suo interno, e la luminosità si accumula ben oltre uno,
 
 42
-00:02:32,195 --> 00:02:37,576
-È anche lo scRGB dell'episodio sulla swapchain: float, lineare,
+00:02:31,676 --> 00:02:33,459
+in attesa del tone mapping.
 
 43
-00:02:37,576 --> 00:02:40,565
-sotto zero e sopra uno.
+00:02:33,459 --> 00:02:38,980
+È anche lo scRGB dell'episodio sulla swapchain: float, lineare,
 
 44
-00:02:40,565 --> 00:02:46,674
-Su disco, il mezzo float ha una casa progettata intorno a esso: OpenEXR.
+00:02:38,980 --> 00:02:42,046
+sotto zero e sopra uno.
 
 45
-00:02:46,674 --> 00:02:51,295
-Industrial Light and Magic ha creato il formato per la produzione cinematografica
+00:02:42,046 --> 00:02:45,867
+Quel sotto zero non è un errore: in scRGB,
 
 46
-00:02:51,295 --> 00:02:54,761
-e lo ha rilasciato come open source nel duemilatre.
+00:02:45,867 --> 00:02:53,084
+un valore negativo è il modo in cui il formato chiama un colore più saturo dei suoi
 
 47
-00:02:54,761 --> 00:02:57,930
-Il mezzo float è un tipo di pixel nativo nel formato,
+00:02:53,084 --> 00:02:57,329
+stessi primari, quindi l'intervallo si allunga in entrambe le direzioni.
 
 48
-00:02:57,930 --> 00:03:01,962
-accanto al float a trentadue bit per i canali che ne richiedono di più,
+00:02:57,329 --> 00:03:02,742
+E poiché i valori sono lineari, l'aritmetica del rendering funziona e basta.
 
 49
-00:03:01,962 --> 00:03:02,826
-come la profondità.
+00:03:02,742 --> 00:03:07,931
+La luce si somma alla luce; un centinaio di lampade si accumula in un solo pixel;
 
 50
-00:03:02,826 --> 00:03:06,294
-E un file non è limitato a quattro canali:
+00:03:07,931 --> 00:03:10,850
+niente viene tagliato finché non sei tu a deciderlo.
 
 51
-00:03:06,294 --> 00:03:10,533
-trasporta tanti canali nominati quanti ne servono al lavoro — profondità,
+00:03:10,850 --> 00:03:13,263
+Esposizione, bloom, tone mapping —
 
 52
-00:03:10,533 --> 00:03:15,543
-vettori di movimento, matte — con una compressione per lo più senza perdite.
+00:03:13,263 --> 00:03:20,017
+l'intera catena di finitura HDR gira su numeri come questi, in buffer come questi,
 
 53
-00:03:15,543 --> 00:03:19,478
-Perché costruire un formato di file intorno a un float a sedici bit?
+00:03:20,017 --> 00:03:23,394
+prima che un display veda un valore.
 
 54
-00:03:19,478 --> 00:03:23,662
-Perché il cinema aveva bisogno di entrambe le estremità allo stesso tempo:
+00:03:23,394 --> 00:03:28,706
+È anche il motivo per cui la swapchain ha potuto offrire questo formato al display:
 
 55
-00:03:23,662 --> 00:03:26,451
-l'intervallo della pellicola scansionata e della luce renderizzata,
+00:03:28,706 --> 00:03:31,893
+ciò che il renderer ha prodotto è già ciò
 
 56
-00:03:26,451 --> 00:03:28,891
-con passi fini dove l'occhio li cerca.
+00:03:31,893 --> 00:03:34,372
+che la catena di visualizzazione si aspetta.
 
 57
-00:03:28,891 --> 00:03:34,674
-È diventato il formato di file HDR standard del cinema e degli effetti visivi —
+00:03:34,372 --> 00:03:38,981
+Il numero non è una codifica che l'hardware deve prima spacchettare.
 
 58
-00:03:34,674 --> 00:03:40,456
-ed è dove ACES conserva le sue immagini di produzione: mezzi float, in file EXR.
+00:03:38,981 --> 00:03:42,263
+È il modo proprio dell'hardware di tenere la luce.
 
 59
-00:03:40,456 --> 00:03:45,012
-L'istinto è più vecchio del mezzo float, però: anni prima,
-
-60
-00:03:45,012 --> 00:03:50,935
-il formato Radiance condivideva già un unico esponente tra tre canali di colore.
-
-61
-00:03:50,935 --> 00:03:52,456
-Ricorda quella forma.
-
-62
-00:03:52,456 --> 00:03:53,282
-Ritorna.
-
-63
-00:03:54,017 --> 00:03:55,539
+00:03:42,997 --> 00:03:44,519
 Niente di tutto questo è gratuito.
 
-64
-00:03:55,539 --> 00:04:00,186
+60
+00:03:44,519 --> 00:03:49,165
 Quattro canali da due byte ciascuno fanno otto byte per pixel —
 
-65
-00:04:00,186 --> 00:04:03,284
+61
+00:03:49,165 --> 00:03:52,263
 il doppio della normale texture a otto bit,
 
-66
-00:04:03,284 --> 00:04:07,930
+62
+00:03:52,263 --> 00:03:56,910
 e un singolo fotogramma 4K occupa circa sessantasei megabyte prima delle mipmap.
 
-67
-00:04:07,930 --> 00:04:11,588
+63
+00:03:56,910 --> 00:04:00,568
 Peggio, le texture non vengono solo memorizzate; vengono campionate, costantemente,
 
-68
-00:04:11,588 --> 00:04:16,343
+64
+00:04:00,568 --> 00:04:05,323
 quindi il conto della larghezza di banda arriva a scadenza a ogni fotogramma.
 
-69
-00:04:16,343 --> 00:04:19,974
+65
+00:04:05,323 --> 00:04:08,954
 E l'hardware non è sempre stato disposto a pagare.
 
-70
-00:04:19,974 --> 00:04:24,708
+66
+00:04:08,954 --> 00:04:13,643
 Le GPU più vecchie e mobili non avevano affatto texture a mezzi float,
 
-71
-00:04:24,708 --> 00:04:27,257
+67
+00:04:13,643 --> 00:04:16,168
 oppure le memorizzavano ma non le filtravano,
 
-72
-00:04:27,257 --> 00:04:31,626
+68
+00:04:16,168 --> 00:04:20,497
 oppure le facevano pagare così tanto che il budget si rompeva comunque.
 
-73
-00:04:31,626 --> 00:04:35,387
+69
+00:04:20,497 --> 00:04:24,301
 È in quel vuoto che vive il resto di questa famiglia.
 
-74
-00:04:35,387 --> 00:04:40,126
+70
+00:04:24,301 --> 00:04:28,953
 Dove il mezzo float è offerto, è semplicemente la risposta — luce,
 
-75
-00:04:40,126 --> 00:04:42,495
+71
+00:04:28,953 --> 00:04:31,280
 memorizzata come luce, niente da decodificare.
 
+72
+00:04:31,280 --> 00:04:32,120
+E su disco,
+
+73
+00:04:32,120 --> 00:04:36,040
+la luce memorizzata come luce ha ancora bisogno di un posto in cui vivere.
+
+74
+00:04:36,040 --> 00:04:41,415
+Un formato di lavoro non è un file: un file viene salvato, spedito e archiviato,
+
+75
+00:04:41,415 --> 00:04:46,432
+e anni dopo lo apriranno strumenti che non hanno mai incontrato il tuo renderer.
+
 76
-00:04:42,495 --> 00:04:48,175
-Dove non lo è — dove tutto ciò che l'hardware ti dà è una normale texture a otto bit
+00:04:46,432 --> 00:04:49,442
+Il mezzo float ha trovato quella casa presto —
 
 77
-00:04:48,175 --> 00:04:52,060
-e un canale alfa — fai passare l'intervallo di contrabbando al suo posto.
+00:04:49,442 --> 00:04:53,455
+un formato di file progettato intorno a esso fin dal primo byte,
 
 78
-00:04:52,060 --> 00:04:54,952
-Ed è lì che entra in scena RGBM.
+00:04:53,455 --> 00:04:55,127
+costruito dentro uno studio cinematografico.
+
+79
+00:04:55,127 --> 00:05:00,454
+Apre la prossima parte di questa serie, e il suo nome è OpenEXR.

@@ -279,7 +279,7 @@ def loop_fc(clip, target, slowed=1.0, out="v"):
 from PIL import Image as _Image, ImageDraw as _ImageDraw, ImageFont as _ImageFont  # noqa: E402
 
 HEADERS = ["The Wall at One", "Anatomy of a Half Float",
-           "Where Half Float Lives", "Eight Bytes a Pixel"]
+           "Half Float on the GPU", "Eight Bytes a Pixel"]
 HDR_DIR = os.path.join(HERE, "headers")
 os.makedirs(HDR_DIR, exist_ok=True)
 _FB = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -328,7 +328,7 @@ SEG_HDR_FILTER = ("[2:v]format=rgba,fade=t=in:st=0:d=0.3:alpha=1,"
 # trailing tails (ASR speech_end vs fitted take length) 0.61 s /
 # 0.46 s / 0.26 s for beats 1–3, so the pads below bring every join
 # to ~0.73 s of air. Beat 4 is last: no pad.
-TAIL_PAD = {1: 0.10, 2: 0.40, 3: 0.30}
+TAIL_PAD = {1: 0.10, 2: 0.43, 3: 0.32}
 
 seg_durs = {}
 for beat in range(1, NBEATS + 1):

@@ -68,6 +68,12 @@ Episode 30 — What is a rainbow? — coming soon
 
 (Episode list updated Dec 20, 2026 for the sections refactor and the Rainbow move, owner Decisions A–G: the current 40-episode order lives in `build-tools/sections.json` and in `publishing/toc-post-sections-draft-2026-12-20.md`, which is the record of the live TOC post. Per Decision G (Dec 20, 2026), Rainbow is no longer the finale: it is Episode 36, the last episode of the Light, Optics and Perception section; Display Fundamentals -> 37, Projectors -> 38, Screens -> 39, and Paint -> 40 closes the series. The Finale designation is gone.)
 
+(Episode list updated Dec 20, 2026 for the SPLIT PASS, owner Decisions F–O: the Ep21 split was produced — Episode A "What is HDR Color Data?" stays at Episode 21 and closes the HDR section; Episode B "What is OpenEXR?" is new at Episode 39 in Image Codecs, immediately before BC6H (40). The Codecs section split into Image Codecs (34–40) and Video Codecs (41–46, CICP last at 46). New sections: Alpha Compositing 22–27, Color in Software 28–33, Paint expanded to 53–58, Measurement 59–63, Filtering 64–68, Anti-Aliasing 69–73, Convolution 74–78. Series total: 78 episodes. The current order lives in `build-tools/sections.json`; the TOC record is `publishing/toc-post-sections-draft-2026-12-20.md`. RGBM -> 38, Light and Perception -> 47, Optic and Lenses -> 48, rainbow -> 49, Display Fundamentals -> 50, Projectors -> 51, Screens -> 52, Paint -> 53.)
+
+(Episode list corrected Dec 20, 2026 — FINAL ORDER RULING, publishing chat: Light/Optics/Perception (22–24) and Displays and Projectors (25–27) move immediately after HDR; Alpha Compositing 28–33, Color in Software 34–39, Image Codecs 40–46 (RGBM 44, OpenEXR 45, BC6H 46), Video Codecs 47–52 (CICP 52). Paint 53–58, Measurement 59–63, Filtering 64–68, Anti-Aliasing 69–73, Convolution 74–78 unchanged. This supersedes the numbering in the note above.)
+
+(Episode list corrected Dec 20, 2026 — FINAL ORDER, evening, plan of record doc-review/optics-light-split-plan-2026-12-20.md: Light/Optics/Perception splits — Displays and Projectors 22–24, Photography and Cameras 25–33 (Optics and Lenses 30), Alpha Compositing 34–39, Color in Software 40–45, Image Codecs 46–52 (RGBM 50, OpenEXR 51, BC6H 52), Video Codecs 53–58 (CICP 58), Paint 59–64, Measurement 65–69, Filtering 70–74, Anti-Aliasing 75–79, Convolution 80–84, Light 85–88 (Light and Perception 85, Rainbow 88). Series total: 88 episodes.)
+
 (Episode list updated Dec 4, 2026 to the 29-episode order: the combined Y'CbCr episode split into Episode 11 "What is Y′CbCr?" and Episode 12 "What is Y′CbCr matrix?", the texture episode became Episode 13, everything after shifted +1, H.273/CICP is Episode 28, and a new finale, Episode 29 "What is a rainbow?", closes the series. UPDATED Dec 6, 2026 for the swapchain move: VK_EXT_swapchain_colorspace is now Episode 19, after PQ (16), HLOG (17) and Dolby Vision (18) — the list above already reflects the NEW order, and the Dec 9 TOC rewrite must use it. UPDATED AGAIN Dec 6, 2026 for the HDR10/HDR10+ insertion: a NEW Episode 18, "What is HDR10 and HDR10+?", now sits before Dolby Vision (19); swapchain is Episode 20 and everything after shifted +1, rainbow finale is Episode 30 — **the Dec 9 TOC rewrite must use this NEW 30-episode order** (the list above already reflects it). PENDING: the live Facebook TOC post still shows the 25-episode list — it gets rewritten to this 30-episode list (with durations added beside each entry, per the owner's Dec 4, 2026 request) at the TOC's next pass, which rides with Ep8's launch on Dec 9, 2026. Do not patch the post separately.)
 ```
 
@@ -1390,16 +1396,16 @@ Episode 19 — What is Dolby Vision? — previous episode: <Ep19 Reel URL, fille
 
 ## Episode 21: What is HDR Color Data?
 
-**STATUS: PRODUCED Dec 20, 2026 on the VM (folder `hdr-color-data`; finals 312.33 s landscape / 312.38 s portrait, 8 subtitle tracks each); owner-approved the same day ("very good"). NEW episode inserted at Ep21 in the Dec 20, 2026 sections refactor. Not yet staged — publishing package to be assembled at staging.** Chain: Previous = Ep20 VK_EXT_swapchain_colorspace (LIVE https://youtu.be/jn9Xdd9bGQo, published Dec 20, 2026), Next = Ep22 RGBM (staged https://youtu.be/vBZ7LjtRebE). Feed slot: Wed Mar 10, 2027.
+**STATUS: PRODUCED Dec 20, 2026 on the VM (folder `hdr-color-data`) — Episode A of the Ep21 SPLIT (owner Decision F, produced the same day): finals 317.73 s landscape / 317.75 s portrait (verified), 8 subtitle tracks each; owner-approved material (the combined cut was approved "very good"); beat 2 carries the fact audit's corrected relative-step wording; beat 3 is the expanded "Half Float on the GPU"; the combined 312 s cut is retired to the episode folder's archive. Closes the HDR section. Not yet staged — publishing package to be assembled at staging.** Chain: Previous = Ep20 VK_EXT_swapchain_colorspace (LIVE https://youtu.be/jn9Xdd9bGQo, published Dec 20, 2026), Next = Ep22 Display Fundamentals (produced). Feed slot: Wed Mar 10, 2027.
 
-## Episode 22: What is RGBM?
+## Episode 50: What is RGBM?
 
-**STATUS: STAGED UNLISTED Dec 8, 2026 — https://youtu.be/vBZ7LjtRebE (full package verified; not in the playlist; publish go pending the owner's word).** **RENUMBERED Dec 19, 2026** (owner decision — the CICP move back): this section was Episode 22; RGBM is now Episode 21. The staged upload's URL is unchanged, but its description says "Episode 22" and its Previous line names CICP — both re-point at the pending re-stage (Previous becomes Ep20 swapchain, https://youtu.be/jn9Xdd9bGQo). The corrected package below already reflects the new number. **RENUMBERED Dec 20, 2026** (sections refactor): RGBM is now Episode 22; folder now `rgbm`; cards regenerated at hue 7.7°; rebuilt on the VM Dec 20, 2026. Chain corrected: Previous becomes Ep21 HDR Color Data (produced Dec 20, 2026, not yet staged), Next becomes Ep23 BC6H — the staged upload's description chains re-point at the pending re-stage.
+**STATUS: STAGED UNLISTED Dec 8, 2026 — https://youtu.be/vBZ7LjtRebE (full package verified; not in the playlist; publish go pending the owner's word).** **RENUMBERED Dec 19, 2026** (owner decision — the CICP move back): this section was Episode 22; RGBM is now Episode 21. The staged upload's URL is unchanged, but its description says "Episode 22" and its Previous line names CICP — both re-point at the pending re-stage (Previous becomes Ep20 swapchain, https://youtu.be/jn9Xdd9bGQo). The corrected package below already reflects the new number. **RENUMBERED Dec 20, 2026** (sections refactor): RGBM is now Episode 22; folder now `rgbm`; cards regenerated at hue 7.7°; rebuilt on the VM Dec 20, 2026. Chain corrected: Previous becomes Ep21 HDR Color Data (produced Dec 20, 2026, not yet staged), Next becomes Ep23 BC6H — the staged upload's description chains re-point at the pending re-stage. **RENUMBERED Dec 20, 2026 (split pass): RGBM is now Episode 38 (Image Codecs); cards regenerated at hue 47.8°. Chain corrected: Previous = Ep37 BC7 (planned), Next = Ep39 OpenEXR (produced Dec 20, 2026, not yet staged) — the staged upload's description chains re-point at the pending re-stage. Feed slot: Wed Jul 7, 2027.** **CORRECTED Dec 20, 2026 (final order ruling): RGBM is Episode 44; cards at hue 152.8°; Previous = Ep43 BC7 (planned), Next = Ep45 OpenEXR. Feed slot: Wed Aug 18, 2027.** **CORRECTED Dec 20, 2026 (final order, evening): RGBM is Episode 50; cards at hue 257.9°; Previous = Ep49 BC7 (planned), Next = Ep51 OpenEXR. Feed slot: Wed Sep 29, 2027.**
 
 - **Title:** What is RGBM?
 - **Description:**
 ```
-Episode 22 of Color, Hues, And Other Sorcery, a series explaining the complicated science of color.
+Episode 50 of Color, Hues, And Other Sorcery, a series explaining the complicated science of color.
 
 0:00 Intro
 0:10 HDR in an eight-bit texture
@@ -1407,7 +1413,7 @@ Episode 22 of Color, Hues, And Other Sorcery, a series explaining the complicate
 2:24 Filtering the wrong numbers
 3:38 Where it earns its keep
 
-▶ Previous episode: What is HDR Color Data? — <Ep21 URL, filled in at Ep21's publish>
+▶ Previous episode: BC7 — <Ep49 URL, filled in at Ep49's publish>
 
 © 2026 François Coulombe — all rights reserved.
 
@@ -1415,36 +1421,50 @@ Episode 22 of Color, Hues, And Other Sorcery, a series explaining the complicate
 ```
 - **Facebook caption (use verbatim, with the YouTube URL filled in):**
 ```
-What is RGBM? — Episode 22 of Color, Hues, And Other Sorcery is live.
+What is RGBM? — Episode 50 of Color, Hues, And Other Sorcery is live.
 HDR data, an ordinary eight-bit texture, and no half floats in sight: divide the color by a shared multiplier before you store it, hide the multiplier in the alpha channel, and one multiply in the shader restores brightness far past one. The idea is older than it sounds — Radiance's RGBE did it with a shared exponent — and the flaw is honest: filtering averages the encoded numbers, not the light, so high-contrast edges fringe. Lightmaps, probes and a long career in mobile HDR kept the trick employed.
 Watch it on YouTube: <YouTube URL>
 By François Coulombe.
-Episode 21 — What is HDR Color Data? — previous episode: <Ep21 Reel URL, filled in at the Mar 17 feed launch>
+Episode 49 — BC7 — previous episode: <Ep49 Reel URL, filled in at the Sep 29 feed launch>
 #ColorScience #ComputerGraphics #ColorTheory
 ```
-- **Captions / subtitles status:** all 8 Studio files PREPARED (EN `episodes/rgbm/subtitles/rgbm.en.studio.srt` from production; the 7 translated Studio files generated Dec 8, 2026 by the same +10 s intro shift, verified to reproduce the EN Studio file exactly from its plain SRT). HI ☐ — no Hindi track for Ep22.
-- **Hashtags / tags:** core tag set + Ep22-specific tags `rgbm, hdr encoding, rgbm encoding, lightmaps, mobile hdr`; hashtags as the description's last line; category Science & Technology; end screen → series playlist.
+- **Captions / subtitles status:** all 8 Studio files PREPARED (EN `episodes/rgbm/subtitles/rgbm.en.studio.srt` from production; the 7 translated Studio files generated Dec 8, 2026 by the same +10 s intro shift, verified to reproduce the EN Studio file exactly from its plain SRT). HI ☐ — no Hindi track for Ep50.
+- **Hashtags / tags:** core tag set + Ep50-specific tags `rgbm, hdr encoding, rgbm encoding, lightmaps, mobile hdr`; hashtags as the description's last line; category Science & Technology; end screen → series playlist.
 - **AI disclosure:** Yes — synthetic narration voice.
-- **Custom YouTube thumbnail:** `publishing/assets/ep22-youtube-thumbnail.png`. **Reel cover:** `publishing/assets/ep22-reel-cover-introcard.png`.
+- **Custom YouTube thumbnail:** `publishing/assets/ep50-youtube-thumbnail.png`. **Reel cover:** `publishing/assets/ep50-reel-cover-introcard.png`.
 
 ### CORE
 
-- ☐ **YouTube (landscape)** — stage as UNLISTED from the Mac final `episodes/rgbm/out/rgbm-episode-landscape-with-intro-outro.mp4` (291.60 s, Mac build Dec 8, 2026; VM rebuild at the new number Dec 19, 2026; rebuilt again on the VM Dec 20, 2026 in the sections refactor); flip to Public on the owner's go; playlist append at END; Ep21 chain edits at the flip. URL: 
-- ☐ **Facebook — Page post (portrait — Reels)** — at the Wed Mar 17, 2027 feed launch: caption verbatim as above, cover = `publishing/assets/ep22-reel-cover-introcard.png`, wait ≥1 min after cover upload. URL: 
-- ☐ **Cross-link chain (STANDING)** — at the YouTube publish: add the Next line to Ep21's description; re-point Ep21's end screen to Ep22. At the feed launch: "is out now" line on Ep21's Reel caption; TOC line swap.
+- ☐ **YouTube (landscape)** — stage as UNLISTED from the Mac final `episodes/rgbm/out/rgbm-episode-landscape-with-intro-outro.mp4` (291.60 s, Mac build Dec 8, 2026; VM rebuild at the new number Dec 19, 2026; rebuilt again on the VM Dec 20, 2026 in the sections refactor); flip to Public on the owner's go; playlist append at END; Ep49 chain edits at the flip. URL: 
+- ☐ **Facebook — Page post (portrait — Reels)** — at the Wed Sep 29, 2027 feed launch: caption verbatim as above, cover = `publishing/assets/ep50-reel-cover-introcard.png`, wait ≥1 min after cover upload. URL: 
+- ☐ **Cross-link chain (STANDING)** — at the YouTube publish: add the Next line to Ep49's description; re-point Ep49's end screen to Ep50. At the feed launch: "is out now" line on Ep49's Reel caption; TOC line swap.
 - ☐ **YouTube Shorts (portrait)** — URL: 
 - ☐ **TikTok (portrait, full episode)** — URL: 
 - ☐ **Instagram Reels (portrait)** — ☐ Threads cross-post. URL: 
 - ☐ **LinkedIn (native video + insight lines)** — LinkedIn last. URL: 
 
-## Episode 23: What is BC6H?
+## Episode 51: What is OpenEXR?
 
-**STATUS: STAGED UNLISTED Dec 8, 2026 — https://youtu.be/nrawLfzXbLs (full package verified; not in the playlist; publish go pending the owner's word).** **RENUMBERED Dec 19, 2026** (owner decision — the CICP move back): this section was Episode 23; BC6H is now Episode 22. The staged upload's URL is unchanged; its description's first line says "Episode 23" and re-points at the pending re-stage (its Previous line already names RGBM, https://youtu.be/vBZ7LjtRebE — still correct). The corrected package below already reflects the new number. **RENUMBERED Dec 20, 2026** (sections refactor): BC6H is now Episode 23; folder now `bc6h`; cards regenerated at hue 145.2°; rebuilt on the VM Dec 20, 2026. Chain corrected: Previous = Ep22 RGBM (staged https://youtu.be/vBZ7LjtRebE), Next = Ep24 Image Codec Fundamentals (planned) — the staged upload's description chains re-point at the pending re-stage.
+**STATUS: PRODUCED Dec 20, 2026 on the VM (Episode B of the Ep21 SPLIT, owner Decision F; folder `openexr`; finals 343.74 s landscape / 343.76 s portrait, 8 subtitle tracks each). Sits in Image Codecs immediately before BC6H (Decision H); cards at hue 35.4°. Not yet staged — publishing package to be assembled at staging.** Chain: Previous = Ep50 RGBM (staged https://youtu.be/vBZ7LjtRebE), Next = Ep52 BC6H (staged https://youtu.be/nrawLfzXbLs). Feed slot: Wed Oct 6, 2027.
+
+- **Title:** What is OpenEXR?
+- **Chapters:**
+```
+0:00 Intro
+0:10 A Format from a Film Studio
+1:19 As Many Channels as the Work Needs
+2:31 Scan Lines, Tiles, and Deep Pixels
+3:44 Squeezed Without Loss, and the Shape That Comes Back
+```
+
+## Episode 52: What is BC6H?
+
+**STATUS: STAGED UNLISTED Dec 8, 2026 — https://youtu.be/nrawLfzXbLs (full package verified; not in the playlist; publish go pending the owner's word).** **RENUMBERED Dec 19, 2026** (owner decision — the CICP move back): this section was Episode 23; BC6H is now Episode 22. The staged upload's URL is unchanged; its description's first line says "Episode 23" and re-points at the pending re-stage (its Previous line already names RGBM, https://youtu.be/vBZ7LjtRebE — still correct). The corrected package below already reflects the new number. **RENUMBERED Dec 20, 2026** (sections refactor): BC6H is now Episode 23; folder now `bc6h`; cards regenerated at hue 145.2°; rebuilt on the VM Dec 20, 2026. Chain corrected: Previous = Ep22 RGBM (staged https://youtu.be/vBZ7LjtRebE), Next = Ep24 Image Codec Fundamentals (planned) — the staged upload's description chains re-point at the pending re-stage. **RENUMBERED Dec 20, 2026 (split pass): BC6H is now Episode 40 (Image Codecs, cross-listed in the HDR playlist); cards regenerated at hue 322.8°. Chain corrected: Previous = Ep39 OpenEXR (produced Dec 20, 2026, not yet staged), Next = Ep41 Video Codec Fundamentals (planned) — the staged upload's description chains re-point at the pending re-stage. Feed slot: Wed Jul 21, 2027.** **CORRECTED Dec 20, 2026 (final order ruling): BC6H is Episode 46; cards at hue 67.9°; Previous = Ep45 OpenEXR, Next = Ep47 Video Codec Fundamentals (planned). Feed slot: Wed Sep 1, 2027.** **CORRECTED Dec 20, 2026 (final order, evening): BC6H is Episode 52; cards at hue 172.9°; Previous = Ep51 OpenEXR, Next = Ep53 Video Codec Fundamentals (planned). Feed slot: Wed Oct 13, 2027.**
 
 - **Title:** What is BC6H?
 - **Description:**
 ```
-Episode 23 of Color, Hues, And Other Sorcery, a series explaining the complicated science of color.
+Episode 52 of Color, Hues, And Other Sorcery, a series explaining the complicated science of color.
 
 0:00 Intro
 0:10 A format built for HDR
@@ -1460,35 +1480,35 @@ Episode 23 of Color, Hues, And Other Sorcery, a series explaining the complicate
 ```
 - **Facebook caption (use verbatim, with the YouTube URL filled in):**
 ```
-What is BC6H? — Episode 23 of Color, Hues, And Other Sorcery is live.
+What is BC6H? — Episode 52 of Color, Hues, And Other Sorcery is live.
 When HDR data deserves better than a trick, it gets a format of its own. BC6H is block compression built for HDR: 4×4 blocks at 128 bits — one byte per pixel, the price of an ordinary eight-bit texture — storing endpoints and indices that rebuild linear half-float light, with partitions so hard edges stay hard, and decode that happens in the texture unit for free. No alpha channel — that is BC7's job — but for environment maps and HDR lightmaps, nothing about it is a compromise you manage.
 Watch it on YouTube: <YouTube URL>
 By François Coulombe.
-Episode 22 — What is RGBM? — previous episode: <Ep22 Reel URL, filled in at the Mar 24 feed launch>
+Episode 51 — What is OpenEXR? — previous episode: <Ep51 Reel URL, filled in at the Oct 13 feed launch>
 #ColorScience #ComputerGraphics #ColorTheory
 ```
-- **Captions / subtitles status:** all 8 Studio files PREPARED (EN `episodes/bc6h/subtitles/bc6h.en.studio.srt` from production; the 7 translated Studio files generated Dec 8, 2026 by the same +10 s intro shift, verified byte-exact against the EN method). HI ☐ — no Hindi track for Ep23.
-- **Hashtags / tags:** core tag set + Ep23-specific tags `bc6h, texture compression, hdr textures, bptc, block compression`; hashtags as the description's last line; category Science & Technology; end screen → series playlist.
+- **Captions / subtitles status:** all 8 Studio files PREPARED (EN `episodes/bc6h/subtitles/bc6h.en.studio.srt` from production; the 7 translated Studio files generated Dec 8, 2026 by the same +10 s intro shift, verified byte-exact against the EN method). HI ☐ — no Hindi track for Ep52.
+- **Hashtags / tags:** core tag set + Ep52-specific tags `bc6h, texture compression, hdr textures, bptc, block compression`; hashtags as the description's last line; category Science & Technology; end screen → series playlist.
 - **AI disclosure:** Yes — synthetic narration voice.
-- **Custom YouTube thumbnail:** `publishing/assets/ep23-youtube-thumbnail.png`. **Reel cover:** `publishing/assets/ep23-reel-cover-introcard.png`.
+- **Custom YouTube thumbnail:** `publishing/assets/ep52-youtube-thumbnail.png`. **Reel cover:** `publishing/assets/ep52-reel-cover-introcard.png`.
 
 ### CORE
 
-- ☐ **YouTube (landscape)** — stage as UNLISTED from the Mac final `episodes/bc6h/out/bc6h-episode-landscape-with-intro-outro.mp4` (283.83 s, Mac build Dec 8, 2026; VM rebuild at the new number Dec 19, 2026; rebuilt again on the VM Dec 20, 2026 in the sections refactor); flip to Public on the owner's go; playlist append at END; Ep22 chain edits at the flip. URL: 
-- ☐ **Facebook — Page post (portrait — Reels)** — at the Wed Mar 24, 2027 feed launch: caption verbatim as above, cover = `publishing/assets/ep23-reel-cover-introcard.png`, wait ≥1 min after cover upload. URL: 
-- ☐ **Cross-link chain (STANDING)** — at the YouTube publish: add the Next line to Ep22's description; re-point Ep22's end screen to Ep23. At the feed launch: "is out now" line on Ep22's Reel caption; TOC line swap.
+- ☐ **YouTube (landscape)** — stage as UNLISTED from the Mac final `episodes/bc6h/out/bc6h-episode-landscape-with-intro-outro.mp4` (283.83 s, Mac build Dec 8, 2026; VM rebuild at the new number Dec 19, 2026; rebuilt again on the VM Dec 20, 2026 in the sections refactor); flip to Public on the owner's go; playlist append at END; Ep51 chain edits at the flip. URL: 
+- ☐ **Facebook — Page post (portrait — Reels)** — at the Wed Oct 13, 2027 feed launch: caption verbatim as above, cover = `publishing/assets/ep52-reel-cover-introcard.png`, wait ≥1 min after cover upload. URL: 
+- ☐ **Cross-link chain (STANDING)** — at the YouTube publish: add the Next line to Ep51's description; re-point Ep51's end screen to Ep52. At the feed launch: "is out now" line on Ep51's Reel caption; TOC line swap.
 - ☐ **YouTube Shorts (portrait)** — URL: 
 - ☐ **TikTok (portrait, full episode)** — URL: 
 - ☐ **Instagram Reels (portrait)** — ☐ Threads cross-post. URL: 
 - ☐ **LinkedIn (native video + insight lines)** — LinkedIn last. URL: 
-## Episode 33: What is H.273 / CICP?
+## Episode 58: What is H.273 / CICP?
 
-**STATUS: RE-STAGED UNLISTED Dec 9, 2026 — https://youtu.be/Dk4OG-gGGK8 (the one-line intro-card cut; full package verified; not in the playlist; publish go pending the owner's word). The Dec 8 staging f7TJLkQMzWY was DELETED Dec 9, 2026 after this replacement verified.** **RENUMBERED Dec 19, 2026** (owner decision — the CICP move back): this section was Episode 21; H.273 / CICP is now Episode 29, immediately before the Ep30 rainbow finale. The staged upload's URL is unchanged, but its description says "Episode 21", its Previous line names Ep20 swapchain, and its chain position is wrong — all re-point at the pending re-stage (Previous becomes Ep28 Paint, whose upload does not exist yet). The corrected package below already reflects the new number. The Dec 19 VM rebuild also spliced the corrected beat-4 unspecified-default line (BT.601 for SD, BT.709 for HD) into the episode, so the re-stage uploads the rebuilt cut. **RENUMBERED Dec 20, 2026** (sections refactor, owner Decision A): H.273 / CICP is now Episode 33, moved into the Image and Video Codecs section; folder now `h273-cicp`; cards regenerated at hue 80.3°; rebuilt on the VM Dec 20, 2026 (247.33 s after the Dec 20, 2026 beat-1 splice). Chain corrected: Previous becomes Ep32 AV1 (planned), Next = Ep34 Light and Perception — it no longer sits immediately before the rainbow finale. The staged upload's description chains re-point at the pending re-stage. **UPDATE Dec 20, 2026 (Decision G):** Rainbow is no longer the finale at all — it moved into the Light, Optics and Perception section as Ep36, and Paint (Ep40) closes the series; the chain above is unaffected.
+**STATUS: RE-STAGED UNLISTED Dec 9, 2026 — https://youtu.be/Dk4OG-gGGK8 (the one-line intro-card cut; full package verified; not in the playlist; publish go pending the owner's word). The Dec 8 staging f7TJLkQMzWY was DELETED Dec 9, 2026 after this replacement verified.** **RENUMBERED Dec 19, 2026** (owner decision — the CICP move back): this section was Episode 21; H.273 / CICP is now Episode 29, immediately before the Ep30 rainbow finale. The staged upload's URL is unchanged, but its description says "Episode 21", its Previous line names Ep20 swapchain, and its chain position is wrong — all re-point at the pending re-stage (Previous becomes Ep28 Paint, whose upload does not exist yet). The corrected package below already reflects the new number. The Dec 19 VM rebuild also spliced the corrected beat-4 unspecified-default line (BT.601 for SD, BT.709 for HD) into the episode, so the re-stage uploads the rebuilt cut. **RENUMBERED Dec 20, 2026** (sections refactor, owner Decision A): H.273 / CICP is now Episode 33, moved into the Image and Video Codecs section; folder now `h273-cicp`; cards regenerated at hue 80.3°; rebuilt on the VM Dec 20, 2026 (247.33 s after the Dec 20, 2026 beat-1 splice). Chain corrected: Previous becomes Ep32 AV1 (planned), Next = Ep34 Light and Perception — it no longer sits immediately before the rainbow finale. The staged upload's description chains re-point at the pending re-stage. **UPDATE Dec 20, 2026 (Decision G):** Rainbow is no longer the finale at all — it moved into the Light, Optics and Perception section as Ep36, and Paint (Ep40) closes the series; the chain above is unaffected. **RENUMBERED Dec 20, 2026 (split pass, Decision H): H.273 / CICP is now Episode 46 and CLOSES the Video Codecs section; cards regenerated at hue 67.9°. Chain corrected: Previous = Ep45 AV1 (planned), Next = Ep47 Light and Perception. Feed slot: Wed Sep 1, 2027.** **CORRECTED Dec 20, 2026 (final order ruling): CICP is Episode 52; cards at hue 172.9°; Previous = Ep51 AV1 (planned), Next = Ep53 How does paint work?. Feed slot: Wed Oct 13, 2027.** **CORRECTED Dec 20, 2026 (final order, evening): CICP is Episode 58; cards at hue 278.0°; Previous = Ep57 AV1 (planned), Next = Ep59 How does paint work?. Feed slot: Wed Nov 24, 2027.**
 
 - **Title:** What is H.273 / CICP?
 - **Description:**
 ```
-Episode 33 of Color, Hues, And Other Sorcery, a series explaining the complicated science of color.
+Episode 58 of Color, Hues, And Other Sorcery, a series explaining the complicated science of color.
 
 0:00 Intro
 0:10 The Labeling Problem
@@ -1496,7 +1516,7 @@ Episode 33 of Color, Hues, And Other Sorcery, a series explaining the complicate
 2:13 Where the Numbers Ride
 3:06 When the Label Is Wrong
 
-▶ Previous episode: AV1 — <Ep32 URL, filled in at Ep32's publish>
+▶ Previous episode: AV1 — <Ep57 URL, filled in at Ep57's publish>
 
 © 2026 François Coulombe — all rights reserved.
 
@@ -1504,24 +1524,24 @@ Episode 33 of Color, Hues, And Other Sorcery, a series explaining the complicate
 ```
 - **Facebook caption (use verbatim, with the YouTube URL filled in):**
 ```
-What is H.273 / CICP? — Episode 33 of Color, Hues, And Other Sorcery is live.
+What is H.273 / CICP? — Episode 58 of Color, Hues, And Other Sorcery is live.
 A video signal's pixels are just numbers — nothing in them says which primaries, which transfer function or which matrix they were encoded with. CICP is the label that travels with the signal: three code points from ITU-T H.273 naming the color primaries, the transfer characteristics and the matrix coefficients, so 9-16-9 reads as HDR10 everywhere, and 1-13-0 as sRGB. The numbers ride in the codec's VUI, the MP4 colr box, AV1's color_config and even a PNG chunk — and when the label is missing or wrong, players guess, and the picture pays.
 Watch it on YouTube: <YouTube URL>
 By François Coulombe.
-Episode 32 — AV1 — previous episode: <Ep32 Reel URL, filled in at the Jun 2 feed launch>
+Episode 57 — AV1 — previous episode: <Ep57 Reel URL, filled in at the Nov 24 feed launch>
 #ColorScience #ComputerGraphics #ColorTheory
 ```
-- **Captions / subtitles status:** all 8 Studio files PREPARED Dec 8, 2026 (upload and publish at staging): EN (`episodes/h273-cicp/subtitles/h273.en.studio.srt`, 61 cues) · FR · ES · IT · PT-BR · PT-PT · ZH · PA (`h273.<lang>.studio.srt`). HI ☐ — no Hindi track for Ep33.
-- **Hashtags / tags:** core tag set + Ep33-specific tags `h.273, cicp, iso/iec 23091-2, colour description information, codec metadata`; hashtags `#ColorScience #ComputerGraphics #ColorTheory` as the description's last line; category Science & Technology; title/description language English; end screen → series playlist (at 33 it sits inside the Codecs section; Next is Ep34 Light and Perception).
+- **Captions / subtitles status:** all 8 Studio files PREPARED Dec 8, 2026 (upload and publish at staging): EN (`episodes/h273-cicp/subtitles/h273.en.studio.srt`, 61 cues) · FR · ES · IT · PT-BR · PT-PT · ZH · PA (`h273.<lang>.studio.srt`). HI ☐ — no Hindi track for Ep58.
+- **Hashtags / tags:** core tag set + Ep58-specific tags `h.273, cicp, iso/iec 23091-2, colour description information, codec metadata`; hashtags `#ColorScience #ComputerGraphics #ColorTheory` as the description's last line; category Science & Technology; title/description language English; end screen → series playlist (at 58 it closes the Video Codecs section; Next is Ep59 How does paint work?).
 - **AI disclosure:** Yes — synthetic narration voice.
-- **Custom YouTube thumbnail:** `publishing/assets/ep33-youtube-thumbnail.png` (settled frame of the landscape card, hue 80.3°, regenerated Dec 20, 2026 in the sections refactor).
-- **Reel cover:** `publishing/assets/ep33-reel-cover-introcard.png`.
+- **Custom YouTube thumbnail:** `publishing/assets/ep58-youtube-thumbnail.png` (settled frame of the landscape card, hue 278.0°, regenerated Dec 20, 2026 in the split pass).
+- **Reel cover:** `publishing/assets/ep58-reel-cover-introcard.png`.
 
 ### CORE
 
-- ☐ **YouTube (landscape)** — stage as UNLISTED from the Mac final `episodes/h273-cicp/out/h273-cicp-episode-landscape-with-intro-outro.mp4` (240.27 s, Mac build Dec 8, 2026, SUMMARY 9/9 OK; VM rebuild at the new number with the beat-4 splice Dec 19, 2026; rebuilt again on the VM Dec 20, 2026 in the sections refactor with the beat-1 splice — 247.33 s, see the episode manifest); flip to Public on the owner's go; append to playlist PLWO5bX6m1JgA at END, order verified; Ep32 chain edits at the flip. URL: 
-- ☐ **Facebook — Page post (portrait — Reels)** — at the Wed Jun 2, 2027 feed launch (follows the codec block): caption verbatim as above, cover = `publishing/assets/ep33-reel-cover-introcard.png`, wait ≥1 min after cover upload. URL: 
-- ☐ **Cross-link chain (STANDING)** — at the YouTube publish: add "▶ Next episode: What is H.273 / CICP? — <Ep33 URL>" to Ep32's description; re-point Ep32's end screen to Ep33. At the feed launch: append the "is out now" line to Ep32's Reel caption; swap Ep33's TOC line to its Reel link.
+- ☐ **YouTube (landscape)** — stage as UNLISTED from the Mac final `episodes/h273-cicp/out/h273-cicp-episode-landscape-with-intro-outro.mp4` (240.27 s, Mac build Dec 8, 2026, SUMMARY 9/9 OK; VM rebuild at the new number with the beat-4 splice Dec 19, 2026; rebuilt again on the VM Dec 20, 2026 in the sections refactor with the beat-1 splice — 247.33 s, see the episode manifest); flip to Public on the owner's go; append to playlist PLWO5bX6m1JgA at END, order verified; Ep57 chain edits at the flip. URL: 
+- ☐ **Facebook — Page post (portrait — Reels)** — at the Wed Nov 24, 2027 feed launch: caption verbatim as above, cover = `publishing/assets/ep58-reel-cover-introcard.png`, wait ≥1 min after cover upload. URL: 
+- ☐ **Cross-link chain (STANDING)** — at the YouTube publish: add "▶ Next episode: What is H.273 / CICP? — <Ep58 URL>" to Ep57's description; re-point Ep57's end screen to Ep58. At the feed launch: append the "is out now" line to Ep57's Reel caption; swap Ep58's TOC line to its Reel link.
 - ☐ **YouTube Shorts (portrait)** — URL: 
 - ☐ **TikTok (portrait, full episode)** — URL: 
 - ☐ **Instagram Reels (portrait)** — ☐ Threads cross-post. URL: 

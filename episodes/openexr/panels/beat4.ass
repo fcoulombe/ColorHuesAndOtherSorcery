@@ -1,0 +1,73 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 858 l 683 858 b 690 858 697 864 697 872 l 697 961 b 697 969 690 975 683 975 l 37 975 b 30 975 23 969 23 961 l 23 872 b 23 864 30 858 37 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:04.61,Cap,,0,0,0,,Files this rich would be unusable\Nif they were also huge,
+Dialogue: 0,0:00:04.61,0:00:08.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 101 858 l 619 858 b 627 858 633 864 633 872 l 633 961 b 633 969 627 975 619 975 l 101 975 b 93 975 87 969 87 961 l 87 872 b 87 864 93 858 101 858{\p0}
+Dialogue: 1,0:00:04.61,0:00:08.11,Cap,,0,0,0,,so the format squeezes —\Ncarefully.
+Dialogue: 0,0:00:08.11,0:00:11.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 99 858 l 621 858 b 629 858 635 864 635 872 l 635 961 b 635 969 629 975 621 975 l 99 975 b 91 975 85 969 85 961 l 85 872 b 85 864 91 858 99 858{\p0}
+Dialogue: 1,0:00:08.11,0:00:11.15,Cap,,0,0,0,,Most of its compression is\Nlossless: decode,
+Dialogue: 0,0:00:11.15,0:00:14.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 54 858 l 666 858 b 673 858 680 864 680 872 l 680 961 b 680 969 673 975 666 975 l 54 975 b 47 975 40 969 40 961 l 40 872 b 40 864 47 858 54 858{\p0}
+Dialogue: 1,0:00:11.15,0:00:14.35,Cap,,0,0,0,,and every number comes back\Nexact.
+Dialogue: 0,0:00:14.35,0:00:19.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 858 l 691 858 b 699 858 705 864 705 872 l 705 961 b 705 969 699 975 691 975 l 29 975 b 21 975 15 969 15 961 l 15 872 b 15 864 21 858 29 858{\p0}
+Dialogue: 1,0:00:14.35,0:00:19.72,Cap,,0,0,0,,On grainy film scans the best of it\Nis a wavelet scheme called Piz,
+Dialogue: 0,0:00:19.72,0:00:22.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 47 858 l 673 858 b 681 858 687 864 687 872 l 687 961 b 687 969 681 975 673 975 l 47 975 b 39 975 33 969 33 961 l 33 872 b 33 864 39 858 47 858{\p0}
+Dialogue: 1,0:00:19.72,0:00:22.48,Cap,,0,0,0,,which can bring a photographic\Nframe down to between
+Dialogue: 0,0:00:22.48,0:00:26.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 45 858 l 675 858 b 683 858 689 864 689 872 l 689 961 b 689 969 683 975 675 975 l 45 975 b 37 975 31 969 31 961 l 31 872 b 31 864 37 858 45 858{\p0}
+Dialogue: 1,0:00:22.48,0:00:26.80,Cap,,0,0,0,,thirty-five and fifty-five percent\Nof its raw size.
+Dialogue: 0,0:00:26.80,0:00:30.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 51 858 l 669 858 b 677 858 683 864 683 872 l 683 961 b 683 969 677 975 669 975 l 51 975 b 43 975 37 969 37 961 l 37 872 b 37 864 43 858 51 858{\p0}
+Dialogue: 1,0:00:26.80,0:00:30.91,Cap,,0,0,0,,Zip compression works sixteen\Nscan lines at a time;
+Dialogue: 0,0:00:30.91,0:00:34.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 32 858 l 688 858 b 696 858 702 864 702 872 l 702 961 b 702 969 696 975 688 975 l 32 975 b 24 975 18 969 18 961 l 18 872 b 18 864 24 858 32 858{\p0}
+Dialogue: 1,0:00:30.91,0:00:34.50,Cap,,0,0,0,,plain run-length encoding serves\Nflat artwork.
+Dialogue: 0,0:00:34.50,0:00:39.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 62 858 l 658 858 b 665 858 672 864 672 872 l 672 961 b 672 969 665 975 658 975 l 62 975 b 55 975 48 969 48 961 l 48 872 b 48 864 55 858 62 858{\p0}
+Dialogue: 1,0:00:34.50,0:00:39.15,Cap,,0,0,0,,The lossy shelf is smaller, and\Nhonest about its trade.
+Dialogue: 0,0:00:39.15,0:00:44.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 55 858 l 665 858 b 673 858 679 864 679 872 l 679 961 b 679 969 673 975 665 975 l 55 975 b 47 975 41 969 41 961 l 41 872 b 41 864 47 858 55 858{\p0}
+Dialogue: 1,0:00:39.15,0:00:44.83,Cap,,0,0,0,,B44 packs half data to a fixed\Nforty-four percent of its size —
+Dialogue: 0,0:00:44.83,0:00:47.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 59 910 l 661 910 b 669 910 675 916 675 924 l 675 961 b 675 969 669 975 661 975 l 59 975 b 51 975 45 969 45 961 l 45 924 b 45 916 51 910 59 910{\p0}
+Dialogue: 1,0:00:44.83,0:00:47.11,Cap,,0,0,0,,the same size for every frame,
+Dialogue: 0,0:00:47.11,0:00:50.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 64 858 l 656 858 b 664 858 670 864 670 872 l 670 961 b 670 969 664 975 656 975 l 64 975 b 56 975 50 969 50 961 l 50 872 b 50 864 56 858 64 858{\p0}
+Dialogue: 1,0:00:47.11,0:00:50.74,Cap,,0,0,0,,which makes it fast enough to\Nplay back in real time.
+Dialogue: 0,0:00:50.74,0:00:55.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 47 858 l 673 858 b 681 858 687 864 687 872 l 687 961 b 687 969 681 975 673 975 l 47 975 b 39 975 33 969 33 961 l 33 872 b 33 864 39 858 47 858{\p0}
+Dialogue: 1,0:00:50.74,0:00:55.80,Cap,,0,0,0,,PXR24 trims thirty-two-bit float\Nchannels down to twenty-four
+Dialogue: 0,0:00:55.80,0:00:59.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 67 858 l 653 858 b 661 858 667 864 667 872 l 667 961 b 667 969 661 975 653 975 l 67 975 b 59 975 53 969 53 961 l 53 872 b 53 864 59 858 67 858{\p0}
+Dialogue: 1,0:00:55.80,0:00:59.46,Cap,,0,0,0,,bits, and leaves half channels\Nuntouched.
+Dialogue: 0,0:00:59.46,0:01:02.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 135 858 l 585 858 b 593 858 599 864 599 872 l 599 961 b 599 969 593 975 585 975 l 135 975 b 127 975 121 969 121 961 l 121 872 b 121 864 127 858 135 858{\p0}
+Dialogue: 1,0:00:59.46,0:01:02.98,Cap,,0,0,0,,And DreamWorks later\Ncontributed DWA,
+Dialogue: 0,0:01:02.98,0:01:06.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 69 858 l 651 858 b 659 858 665 864 665 872 l 665 961 b 665 969 659 975 651 975 l 69 975 b 61 975 55 969 55 961 l 55 872 b 55 864 61 858 69 858{\p0}
+Dialogue: 1,0:01:02.98,0:01:06.20,Cap,,0,0,0,,a lossy scheme with a quality\Ndial.
+Dialogue: 0,0:01:06.20,0:01:10.30,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 82 858 l 638 858 b 646 858 652 864 652 872 l 652 961 b 652 969 646 975 638 975 l 82 975 b 74 975 68 969 68 961 l 68 872 b 68 864 74 858 82 858{\p0}
+Dialogue: 1,0:01:06.20,0:01:10.30,Cap,,0,0,0,,On top of the format sits the\Nworking standard itself:
+Dialogue: 0,0:01:10.30,0:01:12.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 97 858 l 623 858 b 631 858 637 864 637 872 l 637 961 b 637 969 631 975 623 975 l 97 975 b 89 975 83 969 83 961 l 83 872 b 83 864 89 858 97 858{\p0}
+Dialogue: 1,0:01:10.30,0:01:12.20,Cap,,0,0,0,,ACES keeps its production\Nimages
+Dialogue: 0,0:01:12.20,0:01:18.30,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 53 858 l 667 858 b 674 858 681 864 681 872 l 681 961 b 681 969 674 975 667 975 l 53 975 b 46 975 39 969 39 961 l 39 872 b 39 864 46 858 53 858{\p0}
+Dialogue: 1,0:01:12.20,0:01:18.30,Cap,,0,0,0,,as half floats in EXR files — the\NACES container is this format,
+Dialogue: 0,0:01:18.30,0:01:20.25,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 156 910 l 564 910 b 572 910 578 916 578 924 l 578 961 b 578 969 572 975 564 975 l 156 975 b 148 975 142 969 142 961 l 142 924 b 142 916 148 910 156 910{\p0}
+Dialogue: 1,0:01:18.30,0:01:20.25,Cap,,0,0,0,,wearing a name tag.
+Dialogue: 0,0:01:20.25,0:01:25.30,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 75 858 l 645 858 b 653 858 659 864 659 872 l 659 961 b 659 969 653 975 645 975 l 75 975 b 67 975 61 969 61 961 l 61 872 b 61 864 67 858 75 858{\p0}
+Dialogue: 1,0:01:20.25,0:01:25.30,Cap,,0,0,0,,The instinct behind the next\Nepisode is older than all of it.
+Dialogue: 0,0:01:25.30,0:01:27.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 126 910 l 594 910 b 602 910 608 916 608 924 l 608 961 b 608 969 602 975 594 975 l 126 975 b 118 975 112 969 112 961 l 112 924 b 112 916 118 910 126 910{\p0}
+Dialogue: 1,0:01:25.30,0:01:27.91,Cap,,0,0,0,,Years before OpenEXR,
+Dialogue: 0,0:01:27.91,0:01:32.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 688 858 694 864 694 872 l 694 961 b 694 969 688 975 680 975 l 40 975 b 32 975 26 969 26 961 l 26 872 b 26 864 32 858 40 858{\p0}
+Dialogue: 1,0:01:27.91,0:01:32.11,Cap,,0,0,0,,the Radiance picture format was\Nalready sharing one exponent
+Dialogue: 0,0:01:32.11,0:01:34.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 78 910 l 642 910 b 650 910 656 916 656 924 l 656 961 b 656 969 650 975 642 975 l 78 975 b 70 975 64 969 64 961 l 64 924 b 64 916 70 910 78 910{\p0}
+Dialogue: 1,0:01:32.11,0:01:34.46,Cap,,0,0,0,,across three color channels.
+Dialogue: 0,0:01:34.46,0:01:35.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 134 910 l 586 910 b 594 910 600 916 600 924 l 600 961 b 600 969 594 975 586 975 l 134 975 b 126 975 120 969 120 961 l 120 924 b 120 916 126 910 134 910{\p0}
+Dialogue: 1,0:01:34.46,0:01:35.94,Cap,,0,0,0,,Remember that shape.
+Dialogue: 0,0:01:35.94,0:01:40.06,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 62 858 l 658 858 b 666 858 672 864 672 872 l 672 961 b 672 969 666 975 658 975 l 62 975 b 54 975 48 969 48 961 l 48 872 b 48 864 54 858 62 858{\p0}
+Dialogue: 1,0:01:35.94,0:01:40.06,Cap,,0,0,0,,It comes back — shrunk into a\NGPU texture.
+Dialogue: 0,0:01:40.06,0:01:44.13,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 858 l 689 858 b 697 858 703 864 703 872 l 703 961 b 703 969 697 975 689 975 l 31 975 b 23 975 17 969 17 961 l 17 872 b 17 864 23 858 31 858{\p0}
+Dialogue: 1,0:01:40.06,0:01:44.13,Cap,,0,0,0,,Where all the hardware gives you\Nis an ordinary eight-bit texture
+Dialogue: 0,0:01:44.13,0:01:45.30,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 141 910 l 579 910 b 587 910 593 916 593 924 l 593 961 b 593 969 587 975 579 975 l 141 975 b 133 975 127 969 127 961 l 127 924 b 127 916 133 910 141 910{\p0}
+Dialogue: 1,0:01:44.13,0:01:45.30,Cap,,0,0,0,,and an alpha channel,
+Dialogue: 0,0:01:45.30,0:01:49.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 50 858 l 670 858 b 678 858 684 864 684 872 l 684 961 b 684 969 678 975 670 975 l 50 975 b 42 975 36 969 36 961 l 36 872 b 36 864 42 858 50 858{\p0}
+Dialogue: 1,0:01:45.30,0:01:49.44,Cap,,0,0,0,,you smuggle the range through\Nin that shape instead.
+Dialogue: 0,0:01:49.44,0:01:52.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 858 l 671 858 b 679 858 685 864 685 872 l 685 961 b 685 969 679 975 671 975 l 49 975 b 41 975 35 969 35 961 l 35 872 b 35 864 41 858 49 858{\p0}
+Dialogue: 1,0:01:49.44,0:01:52.83,Cap,,0,0,0,,And that is where RGBM comes\Nin.

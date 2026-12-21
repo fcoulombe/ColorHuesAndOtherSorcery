@@ -19,14 +19,26 @@ Series restructured Dec 4, 2026 (owner decisions): the combined Y'CbCr episode s
 | Wed Feb 17, 2027 | Ep18 — What is HDR10 and HDR10+? | **YouTube LIVE Dec 8, 2026 — https://youtu.be/4tG-GDHuD4o** (corrected cut, 338.23 s; playlist position 18). Feed launch stays Wed Feb 17, 2027. |
 | Wed Feb 24, 2027 | Ep19 — What is Dolby Vision? | **YouTube LIVE Dec 8, 2026 — https://youtu.be/2UHbJlfDoiQ** (corrected cut, 298.70 s; playlist position 19). Feed launch stays Wed Feb 24, 2027. |
 | Wed Mar 3, 2027 | Ep20 — What is VK_EXT_swapchain_colorspace? | Produced Dec 4, 2026 (folder swapchain-colorspace; finals 317.60/317.70 s after the Dec 6 line fixes). **Renumbered Dec 6, 2026** (was Ep16 → Ep19 in the swapchain move → Ep20 in the HDR10/HDR10+ insertion); cards regenerated at hue 92.7°; Mac rebuild + re-stage pending (Dec 6 staging SUPERSEDED-PENDING). YouTube when ready. |
-| Wed Mar 10, 2027 | Ep21 — What is HDR Color Data? | NEW episode produced Dec 20, 2026 (folder hdr-color-data; finals 312.33/312.38 s; owner-approved the same day; claim-by-claim fact audit commissioned for his vetting). Inserted at Ep21 in the Dec 20, 2026 sections refactor. Not yet staged. YouTube when ready. |
-| Wed Mar 17, 2027 | Ep22 — What is RGBM? | Produced Dec 4, 2026 (folder rgbm; 291.60 s). **Renumbered Dec 20, 2026 in the sections refactor (was Ep21); cards regenerated at hue 7.7°; rebuilt on the VM Dec 20, 2026.** **YouTube STAGED UNLISTED Dec 8, 2026: https://youtu.be/vBZ7LjtRebE** (staged as Ep22 — its description chains re-point at the pending re-stage; Previous becomes Ep21 HDR Color Data; publish on the owner's go). |
-| Wed Mar 24, 2027 | Ep23 — What is BC6H? | Produced Dec 4, 2026 (folder bc6h; 283.83 s). **Renumbered Dec 20, 2026 in the sections refactor (was Ep22); cards regenerated at hue 145.2°; rebuilt on the VM Dec 20, 2026.** **YouTube STAGED UNLISTED Dec 8, 2026: https://youtu.be/nrawLfzXbLs** (staged as Ep23 — its description chains re-point at the pending re-stage; publish on the owner's go). |
-| Wed Mar 31 – May 26, 2027 | Ep24–Ep32 — the codec block | NEW episodes commissioned Dec 20, 2026 (owner Decision B): Image Codec Fundamentals, TGA/JPEG/PNG, Hardware Image Codecs (DXT/ASTC), BC7, Video Codec Fundamentals, H.264, H.265, VP9 and Family, AV1. Script drafts in files/doc-review/. Feed slots follow production, one per Wednesday in flat order (Mar 31, Apr 7, Apr 14, Apr 21, Apr 28, May 5, May 12, May 19, May 26 if produced in order). |
-| Wed Jun 2, 2027 | Ep33 — What is H.273 / CICP? | Produced (folder h273-cicp; 247.33 s after the Dec 20, 2026 beat-1 splice). Moved into the Codecs section Dec 20, 2026 (owner Decision A; was Ep29); cards regenerated at hue 80.3°; rebuilt on the VM Dec 20, 2026. **YouTube STAGED UNLISTED https://youtu.be/Dk4OG-gGGK8** (chain re-points at the pending re-stage; Previous becomes Ep32 AV1). Feed date follows the codec block. |
-| Wed Jun 9, 2027 | Ep34 — What is Light and Perception? | Produced (folder light-perception; 230.33 s). Renumbered Dec 20, 2026 (was Ep23); cards at hue 217.8°; rebuilt on the VM Dec 20, 2026. Not yet staged. |
-| Wed Jun 16 – Jul 14, 2027 | Ep35 — What is Optic and Lenses? → Ep40 — How does paint work? | Already produced; one per Wednesday (Optics Jun 16, Display Jun 23, Projectors Jun 30, Screens Jul 7, Paint Jul 14). All renumbered Dec 20, 2026 in the sections refactor (were Ep24–Ep28) with cards regenerated at their new hues (355.3° / 132.8° / 270.3° / 47.8° / 185.3°); rebuilt on the VM Dec 20, 2026. Display, Projectors, Screens and Paint renumbered once more Dec 20, 2026 (Decision G, the Rainbow move) to Ep37–Ep40 — dates unchanged; their card hues re-derive from the new numbers at the next build. |
-| (no feed date) | Ep36 — What is a rainbow? | Script draft prepared Dec 4, 2026 (files/doc-review/); not yet produced. Moved into the Light, Optics and Perception section Dec 20, 2026 (owner Decision G) as its last episode — no longer the series finale; Paint (Ep40) now closes the series. Was Ep40 (Ep30 before the Dec 20, 2026 sections refactor). |
+| Wed Mar 10, 2027 | Ep21 — What is HDR Color Data? | **SPLIT PRODUCED Dec 20, 2026 (owner Decision F):** the combined Ep21 was split; this slot now carries Episode A (folder hdr-color-data; finals 317.73/317.75 s (verified on the VM in the split pass); owner-approved material, beat 2 carries the fact audit's corrected wording). Not yet staged. YouTube when ready. |
+| Wed Mar 17, 2027 | Ep22 — Display Fundamentals | Produced (folder display-fundamentals; 209.20 s). **Heads Displays and Projectors at 22–24 under the FINAL ORDER (Dec 20, 2026, evening — plan of record: doc-review/optics-light-split-plan-2026-12-20.md);** renumbered in the split pass (was Ep37, then Ep50, then Ep25); cards regenerate at hue 7.7°. Not yet staged. |
+| Wed Mar 24, 2027 | Ep23 — Projectors Technology | Produced (folder projectors; 205.33 s). Renumbered in the split pass (was Ep38, then Ep51, then Ep26); cards regenerate at hue 145.2°. Not yet staged. |
+| Wed Mar 31, 2027 | Ep24 — Screens Technology | Produced (folder screens; 244.67 s). Renumbered in the split pass (was Ep39, then Ep52, then Ep27); cards regenerate at hue 282.7°. Not yet staged. |
+| Wed Apr 7 – Jun 2, 2027 | Ep25–Ep33 — Photography and Cameras | Section created Dec 20, 2026 (evening): What is Reflection?, What is Refraction?, What is Diffraction?, What is Interference?, What is Polarization?, **What is Optic and Lenses? (Ep30, Wed May 12, 2027 — PRODUCED, folder optics-lenses; 218.10 s; cards regenerate at hue 27.7°)**, What is Exposure?, What is F-Number?, What is White Balance?. The rest are planned; drafts not commissioned. |
+| Wed Jun 9 – Jul 14, 2027 | Ep34–Ep39 — Alpha Compositing | Section ruled Dec 20, 2026 (Decision I): What is Alpha?, What is Painter's Algorithm?, What is Porter-Duff?, What is Premultiplied Alpha?, What is Additive and Blend Modes?, What is Linear vs Gamma Blending?. Planned; drafts not commissioned. |
+| Wed Jul 21 – Aug 25, 2027 | Ep40–Ep45 — Color in Software | Section ruled Dec 20, 2026: What is OpenColorIO?, What is ACES?, What is Color in DaVinci Resolve?, What is Color in Blender?, What is Color in Unreal Engine?, What are ICC Profiles?. Planned; drafts not commissioned. |
+| Wed Sep 1 – Sep 22, 2027 | Ep46–Ep49 — Image Codecs (planned block) | Image Codec Fundamentals, TGA/JPEG/PNG, Hardware Image Codecs, BC7. Drafts written Dec 20, 2026; production on the owner's approval per episode. |
+| Wed Sep 29, 2027 | Ep50 — What is RGBM? | Produced Dec 4, 2026 (folder rgbm; 291.60 s). **Renumbered Dec 20, 2026 in the split pass (was Ep21, then Ep38, then Ep44); cards regenerate at hue 257.9°.** Staged unlisted https://youtu.be/vBZ7LjtRebE (pre-cinematic cut — will be replaced in the re-stage sequence). |
+| Wed Oct 6, 2027 | Ep51 — What is OpenEXR? | **NEW episode produced Dec 20, 2026 (Episode B of the Ep21 split; folder openexr; 343.74 s).** Immediately before BC6H per Decision H; cards at hue 35.4°. Not yet staged. |
+| Wed Oct 13, 2027 | Ep52 — What is BC6H? | Produced Dec 4, 2026 (folder bc6h; 283.83 s). **Renumbered Dec 20, 2026 in the split pass (was Ep22, then Ep39, then Ep46); cards regenerate at hue 172.9°.** Cross-listed in the HDR playlist. Staged unlisted https://youtu.be/nrawLfzXbLs (pre-cinematic cut — will be replaced in the re-stage sequence). |
+| Wed Oct 20 – Nov 17, 2027 | Ep53–Ep57 — Video Codecs (planned block) | Video Codec Fundamentals, H.264, H.265, VP9 and Family, AV1. Drafts written Dec 20, 2026; production on the owner's approval per episode. |
+| Wed Nov 24, 2027 | Ep58 — What is H.273 / CICP? | Produced (folder h273-cicp; 248.70 s Mac canonical after the Dec 20, 2026 splice rebuild). **Renumbered Dec 20, 2026 in the split pass (was Ep29, then Ep46, then Ep52); cards regenerate at hue 278.0°.** Closes Video Codecs. Staged unlisted https://youtu.be/Dk4OG-gGGK8 (pre-cinematic cut — will be replaced in the re-stage sequence). |
+| Wed Dec 1, 2027 | Ep59 — How does paint work? | Produced (folder paint; 177.83 s). Heads the expanded Paint section; renumbered in the split pass (was Ep40, then Ep53); cards regenerate at hue 55.5°. Not yet staged. |
+| Wed Dec 8, 2027 – Jan 5, 2028 | Ep60–Ep64 — Paint (new episodes) | What is CMYK?, What is the Difference Between Ink and Paint?, Why Does Paint Use Yellow Instead of Green?, What is RYB?, What is Kubelka-Munk?. Planned; drafts not commissioned. |
+| Wed Jan 12 – Feb 9, 2028 | Ep65–Ep69 — Measurement | What is Measurement?, What is PSNR?, What is Delta E?, What is Metamerism?, What is Gamut Coverage?. Drafts delivered Dec 20, 2026 and provisionally accepted; production on the owner's explicit go. |
+| Wed Feb 16 – Mar 15, 2028 | Ep70–Ep74 — Filtering | What is Point Sampling?, What is Bilinear Filtering?, What is Mipmapping?, What is Trilinear Filtering?, What is Anisotropic Filtering?. Planned; drafts not commissioned. |
+| Wed Mar 22 – Apr 19, 2028 | Ep75–Ep79 — Anti-Aliasing | What is Aliasing?, What is Supersampling?, What is MSAA?, What is FXAA?, What is TAA?. Planned; drafts not commissioned. |
+| Wed Apr 26 – May 24, 2028 | Ep80–Ep84 — Convolution | What is a Convolution Kernel?, What is Gaussian Blur?, What is Sharpening?, What is Edge Detection?, What is a Bilateral Filter?. Planned; drafts not commissioned. |
+| Wed May 31 – Jun 21, 2028 | Ep85–Ep88 — Light (closing section) | **What is Light and Perception? (Ep85, Wed May 31, 2028 — PRODUCED, folder light-perception; 230.33 s; cards regenerate at hue 30.7°)**, What is Scattering? (planned), What is Absorption? (planned), **What is a rainbow? (Ep88, Wed Jun 21, 2028 — script-drafted; closes the series, finale framing true again)**. |
 
 Related standing dates: LinkedIn catch-up posts Ep4 Tue Dec 8, Ep5 Thu Dec 10, Ep6 Tue Dec 15, 2026 (then LinkedIn runs in sync with the Wednesday launches, last in sequence). TikTok show-account setup Mon Dec 28, 2026 — TikTok posting joins the circuit from Ep11's launch (Dec 30) onward. Instagram show account still pending the owner's choice (rebrand @mr.frankyc vs fresh account) — Reels/Threads join once it exists.
 
@@ -97,3 +109,29 @@ and Screens renumber to Ep37–39 and Paint becomes the last
 episode of the series (Ep40); the Finale designation is gone.
 No feed dates changed — the Jun 16 – Jul 14, 2027 slots keep
 their dates under the new episode numbers.
+
+**Final order correction (Dec 20, 2026, publishing chat):** Light/Optics/Perception
+(22–24) and Displays and Projectors (25–27) move immediately after HDR,
+superseding the Alpha-after-HDR adjacency; Alpha Compositing takes 28–33,
+Color in Software 34–39, Image Codecs 40–46, Video Codecs 47–52. The
+produced Light/Optics/Displays episodes take the first feed slots after
+Ep21 (Mar 17 – Apr 21, 2027) in flat order; no published or launched
+episode's date changed, and the finale is unchanged (Ep78, Wed Apr 12,
+2028) because the series total is unchanged.
+
+**Split pass addendum (Dec 20, 2026 — Decisions F, H, I, J, K, L, M, N, O):**
+the Ep21 split was produced (Episode A keeps Ep21's slot and date;
+Episode B "What is OpenEXR?" is new at Ep39), the Codecs section
+split into Image Codecs (34–40) and Video Codecs (41–46), and the
+sections ruled the same day were folded in: Alpha Compositing
+(22–27), Color in Software (28–33), Paint expanded (53–58),
+Measurement (59–63), and Filtering / Anti-Aliasing / Convolution
+at the end of the series (64–68 / 69–73 / 74–78). Series total:
+78 episodes. Feed slots re-derived from Ep22 by the standing rule
+(one episode per Wednesday, flat order); no already-published or
+already-launched episode's date changed (Ep11–Ep21 rows above are
+untouched). **New series finale: Ep78 — What is a Bilateral
+Filter? — Wed Apr 12, 2028.**
+
+
+> **FINAL ORDER addendum (Dec 20, 2026, evening — plan of record: doc-review/optics-light-split-plan-2026-12-20.md):** rows from Ep22 above were re-derived for the FINAL 88-episode order (Light/Optics/Perception split; Photography and Cameras and Light sections created). The produced episodes landing in slots 22–24 (Display Fundamentals, Projectors, Screens — Mar 17 / Mar 24 / Mar 31, 2027) and 30 (Optics and Lenses — May 12, 2027, inside the Photography and Cameras block) take the feed slots derived from the one-episode-per-week rule anchored at Ep21 = Wed Mar 10, 2027; no already-published or already-launched episode's date changed. **New series finale: Ep88 — What is a rainbow? — Wed Jun 21, 2028.**

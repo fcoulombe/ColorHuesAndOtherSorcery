@@ -8,20 +8,32 @@ the order is `build-tools/sections.json` — `build_all.py`, `clean_all.py`,
 numbers below are DERIVED (position in the concatenated sections) and
 remain the conversational reference. One playlist per section
 plus the master playlist; BC6H is cross-listed in the HDR playlist
-(playlist property only — its home section is Codecs). A reshuffle = edit sections.json,
+(playlist property only — its home section is Image Codecs). A reshuffle = edit sections.json,
 regenerate cards for renumbered episodes, fix chains/records, rebuild
 those episodes — no folder ever renames again. **Decision D (Dec 20,
 2026):** DCI-P3 closes the SDR section (Ep14) instead of heading HDR —
 P3 is a gamut, not an HDR format. **Decision E (Dec 20, 2026, as
 corrected the same day):** Swapchain (Ep20) is a full member of the
-HDR section and closes it — the HDR section is Ep15–20. HDR Color
-Data (Ep21) heads the Codecs section (Ep21–33) instead: the episode
-goes into OpenEXR, a file-format topic. Flat order unchanged.
-**Decision G (Dec 20, 2026):** Rainbow leaves the finale slot and
-joins the Light, Optics and Perception section as its last episode
-(Ep36); Display Fundamentals, Projectors and Screens shift to
-Ep37–39, Paint becomes the last episode of the series (Ep40), and
-the Finale designation is gone.
+HDR section and closes the published HDR block. **Decision G (Dec 20,
+2026):** Rainbow joins the perception material at the end of the
+series (see the final order below). **Split pass (Dec 20, 2026 —
+Decisions F, H, I, J, K, L, M, N, O):** the Ep21 split was produced —
+Episode A "What is HDR Color Data?" closes HDR at Ep21, Episode B
+"What is OpenEXR?" is new in Image Codecs, immediately before BC6H;
+the Codecs section split into Image Codecs and Video Codecs (H); new
+sections ruled the same day: Alpha Compositing (I), Color in
+Software, Paint expanded to six episodes, Measurement (J), and
+Filtering / Anti-Aliasing / Convolution (O). **FINAL ORDER (Dec 20,
+2026, evening — plan of record: doc-review/optics-light-split-plan-
+2026-12-20.md):** Light/Optics/Perception SPLITS — Displays and
+Projectors at Ep22–24; a new Photography and Cameras section at
+Ep25–33 (Optics and Lenses at Ep30); Alpha Compositing Ep34–39;
+Color in Software Ep40–45; Image Codecs Ep46–52; Video Codecs
+Ep53–58; Paint Ep59–64; Measurement Ep65–69; Filtering Ep70–74;
+Anti-Aliasing Ep75–79; Convolution Ep80–84; and a new closing
+section, Light, at Ep85–88 (Light and Perception, Scattering,
+Absorption, Rainbow — Rainbow closes the series again). Series
+total: **88 episodes, 15 sections**.
 
 ## Section 1 · Color Fundamentals
 
@@ -51,39 +63,110 @@ the Finale designation is gone.
 - **18 · 3.4 — What is HDR10 and HDR10+?** (`hdr10-hdr10plus`) — produced
 - **19 · 3.5 — What is Dolby Vision?** (`dolby-vision`) — produced
 - **20 · 3.6 — What is VK_EXT_swapchain_colorspace?** (`swapchain-colorspace`) — produced
+- **21 · 3.7 — What is HDR Color Data?** (`hdr-color-data`) — produced — Episode A of the Ep21 split (Dec 20, 2026); closes the HDR section
 
-## Section 4 · Image and Video Codecs
+## Section 4 · Displays and Projectors
 
-- **21 · 4.1 — What is HDR Color Data?** (`hdr-color-data`) — produced
-- **22 · 4.2 — What is RGBM?** (`rgbm`) — produced
-- **23 · 4.3 — What is BC6H?** (`bc6h`) — produced — cross-listed in the HDR playlist
-- **24 · 4.4 — Image Codec Fundamentals** (`image-codec-fundamentals`) — planned
-- **25 · 4.5 — TGA/JPEG/PNG** (`tga-jpeg-png`) — planned
-- **26 · 4.6 — Hardware Image Codecs (DXT/ASTC)** (`hardware-image-codecs`) — planned
-- **27 · 4.7 — BC7** (`bc7`) — planned
-- **28 · 4.8 — Video Codec Fundamentals** (`video-codec-fundamentals`) — planned
-- **29 · 4.9 — H.264** (`h264`) — planned
-- **30 · 4.10 — H.265** (`h265`) — planned
-- **31 · 4.11 — VP9 and Family** (`vp9-and-family`) — planned
-- **32 · 4.12 — AV1** (`av1`) — planned
-- **33 · 4.13 — What is H.273 / CICP?** (`h273-cicp`) — produced
+- **22 · 4.1 — Display Fundamentals** (`display-fundamentals`) — produced
+- **23 · 4.2 — Projectors Technology** (`projectors`) — produced
+- **24 · 4.3 — Screens Technology** (`screens`) — produced
 
-## Section 5 · Light, Optics and Perception
+## Section 5 · Photography and Cameras
 
-- **34 · 5.1 — What is Light and Perception?** (`light-perception`) — produced
-- **35 · 5.2 — What is Optic and Lenses?** (`optics-lenses`) — produced
-- **36 · 5.3 — What is a rainbow?** (`rainbow`) — script-drafted
+- **25 · 5.1 — What is Reflection?** (`reflection`) — planned
+- **26 · 5.2 — What is Refraction?** (`refraction`) — planned
+- **27 · 5.3 — What is Diffraction?** (`diffraction`) — planned
+- **28 · 5.4 — What is Interference?** (`interference`) — planned
+- **29 · 5.5 — What is Polarization?** (`polarization`) — planned
+- **30 · 5.6 — What is Optic and Lenses?** (`optics-lenses`) — produced — sits in Photography and Cameras (split of Light/Optics/Perception, owner plan Dec 20, 2026)
+- **31 · 5.7 — What is Exposure?** (`exposure`) — planned
+- **32 · 5.8 — What is F-Number?** (`f-number`) — planned
+- **33 · 5.9 — What is White Balance?** (`white-balance`) — planned
 
-## Section 6 · Displays and Projectors
+## Section 6 · Alpha Compositing
 
-- **37 · 6.1 — Display Fundamentals** (`display-fundamentals`) — produced
-- **38 · 6.2 — Projectors Technology** (`projectors`) — produced
-- **39 · 6.3 — Screens Technology** (`screens`) — produced
+- **34 · 6.1 — What is Alpha?** (`alpha`) — planned
+- **35 · 6.2 — What is Painter's Algorithm?** (`painters-algorithm`) — planned
+- **36 · 6.3 — What is Porter-Duff?** (`porter-duff`) — planned — fuller working title: "Porter-Duff: Src-Over and Friends" (the episode title for now is the short form, owner's ruling Dec 20, 2026)
+- **37 · 6.4 — What is Premultiplied Alpha?** (`premultiplied-alpha`) — planned
+- **38 · 6.5 — What is Additive and Blend Modes?** (`additive-blend-modes`) — planned
+- **39 · 6.6 — What is Linear vs Gamma Blending?** (`linear-vs-gamma-blending`) — planned
 
-## Section 7 · Paint
+## Section 7 · Color in Software
 
-- **40 · 7.1 — How does paint work?** (`paint`) — produced
+- **40 · 7.1 — What is OpenColorIO?** (`opencolorio`) — planned
+- **41 · 7.2 — What is ACES?** (`aces`) — planned
+- **42 · 7.3 — What is Color in DaVinci Resolve?** (`davinci-resolve-color`) — planned
+- **43 · 7.4 — What is Color in Blender?** (`blender-color`) — planned
+- **44 · 7.5 — What is Color in Unreal Engine?** (`unreal-engine-color`) — planned
+- **45 · 7.6 — What are ICC Profiles?** (`icc-profiles`) — planned
 
+## Section 8 · Image Codecs
+
+- **46 · 8.1 — Image Codec Fundamentals** (`image-codec-fundamentals`) — planned
+- **47 · 8.2 — TGA/JPEG/PNG** (`tga-jpeg-png`) — planned
+- **48 · 8.3 — Hardware Image Codecs (DXT/ASTC)** (`hardware-image-codecs`) — planned
+- **49 · 8.4 — BC7** (`bc7`) — planned
+- **50 · 8.5 — What is RGBM?** (`rgbm`) — produced
+- **51 · 8.6 — What is OpenEXR?** (`openexr`) — produced — Episode B of the Ep21 split (Dec 20, 2026); immediately before BC6H per Decision H
+- **52 · 8.7 — What is BC6H?** (`bc6h`) — produced — cross-listed in the HDR playlist
+
+## Section 9 · Video Codecs
+
+- **53 · 9.1 — Video Codec Fundamentals** (`video-codec-fundamentals`) — planned
+- **54 · 9.2 — H.264** (`h264`) — planned
+- **55 · 9.3 — H.265** (`h265`) — planned
+- **56 · 9.4 — VP9 and Family** (`vp9-and-family`) — planned
+- **57 · 9.5 — AV1** (`av1`) — planned
+- **58 · 9.6 — What is H.273 / CICP?** (`h273-cicp`) — produced
+
+## Section 10 · Paint
+
+- **59 · 10.1 — How does paint work?** (`paint`) — produced
+- **60 · 10.2 — What is CMYK?** (`cmyk`) — planned
+- **61 · 10.3 — What is the Difference Between Ink and Paint?** (`ink-vs-paint`) — planned
+- **62 · 10.4 — Why Does Paint Use Yellow Instead of Green?** (`yellow-vs-green`) — planned
+- **63 · 10.5 — What is RYB?** (`ryb`) — planned
+- **64 · 10.6 — What is Kubelka-Munk?** (`kubelka-munk`) — planned
+
+## Section 11 · Measurement
+
+- **65 · 11.1 — What is Measurement?** (`measurement`) — planned
+- **66 · 11.2 — What is PSNR?** (`psnr`) — planned
+- **67 · 11.3 — What is Delta E?** (`delta-e`) — planned
+- **68 · 11.4 — What is Metamerism?** (`metamerism`) — planned
+- **69 · 11.5 — What is Gamut Coverage?** (`gamut-coverage`) — planned
+
+## Section 12 · Filtering
+
+- **70 · 12.1 — What is Point Sampling?** (`point-sampling`) — planned
+- **71 · 12.2 — What is Bilinear Filtering?** (`bilinear-filtering`) — planned
+- **72 · 12.3 — What is Mipmapping?** (`mipmapping`) — planned
+- **73 · 12.4 — What is Trilinear Filtering?** (`trilinear-filtering`) — planned
+- **74 · 12.5 — What is Anisotropic Filtering?** (`anisotropic-filtering`) — planned
+
+## Section 13 · Anti-Aliasing
+
+- **75 · 13.1 — What is Aliasing?** (`aliasing`) — planned
+- **76 · 13.2 — What is Supersampling?** (`supersampling`) — planned
+- **77 · 13.3 — What is MSAA?** (`msaa`) — planned
+- **78 · 13.4 — What is FXAA?** (`fxaa`) — planned
+- **79 · 13.5 — What is TAA?** (`taa`) — planned
+
+## Section 14 · Convolution
+
+- **80 · 14.1 — What is a Convolution Kernel?** (`convolution-kernel`) — planned
+- **81 · 14.2 — What is Gaussian Blur?** (`gaussian-blur`) — planned
+- **82 · 14.3 — What is Sharpening?** (`sharpening`) — planned
+- **83 · 14.4 — What is Edge Detection?** (`edge-detection`) — planned
+- **84 · 14.5 — What is a Bilateral Filter?** (`bilateral-filter`) — planned
+
+## Section 15 · Light
+
+- **85 · 15.1 — What is Light and Perception?** (`light-perception`) — produced — heads the closing Light section (split of Light/Optics/Perception, owner plan Dec 20, 2026)
+- **86 · 15.2 — What is Scattering?** (`scattering`) — planned
+- **87 · 15.3 — What is Absorption?** (`absorption`) — planned
+- **88 · 15.4 — What is a rainbow?** (`rainbow`) — script-drafted — closes the series at Ep88 (finale framing true again, owner plan Dec 20, 2026)
 ---
 
 # Pre-refactor record (kept for provenance)

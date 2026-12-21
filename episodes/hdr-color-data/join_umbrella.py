@@ -8,7 +8,7 @@ card anymore.
 
 Closing is this episode's outro card (outro-card-landscape.mp4 /
 outro-card-portrait.mp4 in this folder): the shared series outro
-hue-rotated to the episode's golden-angle colour by
+hue-rotated to the episode's golden-angle color by
 build-tools/make_outro_cards.py — the closing mirror of the intro
 card's per-episode hue. When no outro card exists, the join falls
 back to the shared series outro in ../../episode/. Outputs are
@@ -275,7 +275,7 @@ def main():
         if not os.path.exists(card):
             raise SystemExit("missing merged intro card: " + card)
         # Outro: prefer this episode's own outro card (the shared
-        # outro hue-rotated to the episode's golden-angle colour,
+        # outro hue-rotated to the episode's golden-angle color,
         # build-tools/make_outro_cards.py); fall back to the shared
         # series outro when no local card exists.
         outro = os.path.join(HERE, "outro-card-portrait.mp4" if portrait

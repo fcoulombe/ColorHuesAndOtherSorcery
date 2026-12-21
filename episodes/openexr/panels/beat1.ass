@@ -1,0 +1,51 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 910 l 691 910 b 699 910 705 916 705 924 l 705 961 b 705 969 699 975 691 975 l 29 975 b 21 975 15 969 15 961 l 15 924 b 15 916 21 910 29 910{\p0}
+Dialogue: 1,0:00:00.00,0:00:02.83,Cap,,0,0,0,,Half float needed a home on disk:
+Dialogue: 0,0:00:02.83,0:00:07.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 676 858 682 864 682 872 l 682 961 b 682 969 676 975 668 975 l 52 975 b 44 975 38 969 38 961 l 38 872 b 38 864 44 858 52 858{\p0}
+Dialogue: 1,0:00:02.83,0:00:07.87,Cap,,0,0,0,,a file that stores light the way a\Nrenderer produces it — linear,
+Dialogue: 0,0:00:07.87,0:00:10.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 910 l 677 910 b 684 910 691 916 691 924 l 691 961 b 691 969 684 975 677 975 l 43 975 b 36 975 29 969 29 961 l 29 924 b 29 916 36 910 43 910{\p0}
+Dialogue: 1,0:00:07.87,0:00:10.78,Cap,,0,0,0,,unclamped, with stops to spare.
+Dialogue: 0,0:00:10.78,0:00:15.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 67 858 l 653 858 b 661 858 667 864 667 872 l 667 961 b 667 969 661 975 653 975 l 67 975 b 59 975 53 969 53 961 l 53 872 b 53 864 59 858 67 858{\p0}
+Dialogue: 1,0:00:10.78,0:00:15.78,Cap,,0,0,0,,On disk, half float has a home\Nthat was designed around it:
+Dialogue: 0,0:00:15.78,0:00:17.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 254 910 l 466 910 b 474 910 480 916 480 924 l 480 961 b 480 969 474 975 466 975 l 254 975 b 246 975 240 969 240 961 l 240 924 b 240 916 246 910 254 910{\p0}
+Dialogue: 1,0:00:15.78,0:00:17.11,Cap,,0,0,0,,OpenEXR.
+Dialogue: 0,0:00:17.11,0:00:20.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 689 858 695 864 695 872 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 872 b 25 864 31 858 39 858{\p0}
+Dialogue: 1,0:00:17.11,0:00:20.72,Cap,,0,0,0,,Industrial Light and Magic built\Nthe format for movie production,
+Dialogue: 0,0:00:20.72,0:00:25.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 693 858 699 864 699 872 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 872 b 21 864 27 858 35 858{\p0}
+Dialogue: 1,0:00:20.72,0:00:25.17,Cap,,0,0,0,,and released it as open source in\N2003.
+Dialogue: 0,0:00:25.17,0:00:28.93,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 66 858 l 654 858 b 662 858 668 864 668 872 l 668 961 b 668 969 662 975 654 975 l 66 975 b 58 975 52 969 52 961 l 52 872 b 52 864 58 858 66 858{\p0}
+Dialogue: 1,0:00:25.17,0:00:28.93,Cap,,0,0,0,,The work had started in 1999,\Ninside the studio,
+Dialogue: 0,0:00:28.93,0:00:29.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 141 910 l 579 910 b 586 910 593 916 593 924 l 593 961 b 593 969 586 975 579 975 l 141 975 b 134 975 127 969 127 961 l 127 924 b 127 916 134 910 141 910{\p0}
+Dialogue: 1,0:00:28.93,0:00:29.98,Cap,,0,0,0,,for its own pictures —
+Dialogue: 0,0:00:29.98,0:00:34.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 41 858 l 679 858 b 687 858 693 864 693 872 l 693 961 b 693 969 687 975 679 975 l 41 975 b 33 975 27 969 27 961 l 27 872 b 27 864 33 858 41 858{\p0}
+Dialogue: 1,0:00:29.98,0:00:34.87,Cap,,0,0,0,,and the studio has reached for it\Non every production since.
+Dialogue: 0,0:00:34.87,0:00:39.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 858 l 678 858 b 685 858 692 864 692 872 l 692 961 b 692 969 685 975 678 975 l 42 975 b 35 975 28 969 28 961 l 28 872 b 28 864 35 858 42 858{\p0}
+Dialogue: 1,0:00:34.87,0:00:39.48,Cap,,0,0,0,,They gave it away under a free\Nlicence, and the industry took it:
+Dialogue: 0,0:00:39.48,0:00:44.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 47 858 l 673 858 b 680 858 687 864 687 872 l 687 961 b 687 969 680 975 673 975 l 47 975 b 40 975 33 969 33 961 l 33 872 b 33 864 40 858 47 858{\p0}
+Dialogue: 1,0:00:39.48,0:00:44.52,Cap,,0,0,0,,it became the standard HDR file\Nof film and visual effects,
+Dialogue: 0,0:00:44.52,0:00:47.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 68 858 l 652 858 b 660 858 666 864 666 872 l 666 961 b 666 969 660 975 652 975 l 68 975 b 60 975 54 969 54 961 l 54 872 b 54 864 60 858 68 858{\p0}
+Dialogue: 1,0:00:44.52,0:00:47.65,Cap,,0,0,0,,its creators picked up an\NAcademy Award for technical
+Dialogue: 0,0:00:47.65,0:00:48.37,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 221 910 l 499 910 b 507 910 513 916 513 924 l 513 961 b 513 969 507 975 499 975 l 221 975 b 213 975 207 969 207 961 l 207 924 b 207 916 213 910 221 910{\p0}
+Dialogue: 1,0:00:47.65,0:00:48.37,Cap,,0,0,0,,achievement,
+Dialogue: 0,0:00:48.37,0:00:52.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 60 858 l 660 858 b 668 858 674 864 674 872 l 674 961 b 674 969 668 975 660 975 l 60 975 b 52 975 46 969 46 961 l 46 872 b 46 864 52 858 60 858{\p0}
+Dialogue: 1,0:00:48.37,0:00:52.11,Cap,,0,0,0,,and today the format is looked\Nafter in the open,
+Dialogue: 0,0:00:52.11,0:00:55.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 103 858 l 617 858 b 624 858 631 864 631 872 l 631 961 b 631 969 624 975 617 975 l 103 975 b 96 975 89 969 89 961 l 89 872 b 89 864 96 858 103 858{\p0}
+Dialogue: 1,0:00:52.11,0:00:55.50,Cap,,0,0,0,,by the Academy Software\NFoundation.
+Dialogue: 0,0:00:55.50,0:00:59.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 70 858 l 650 858 b 658 858 664 864 664 872 l 664 961 b 664 969 658 975 650 975 l 70 975 b 62 975 56 969 56 961 l 56 872 b 56 864 62 858 70 858{\p0}
+Dialogue: 1,0:00:55.50,0:00:59.00,Cap,,0,0,0,,Why did a film studio’s house\Nformat win?
+Dialogue: 0,0:00:59.00,0:01:01.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 48 858 l 672 858 b 680 858 686 864 686 872 l 686 961 b 686 969 680 975 672 975 l 48 975 b 40 975 34 969 34 961 l 34 872 b 34 864 40 858 48 858{\p0}
+Dialogue: 1,0:00:59.00,0:01:01.94,Cap,,0,0,0,,Because film needed both ends\Nat once:
+Dialogue: 0,0:01:01.94,0:01:05.06,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 64 858 l 656 858 b 664 858 670 864 670 872 l 670 961 b 670 969 664 975 656 975 l 64 975 b 56 975 50 969 50 961 l 50 872 b 50 864 56 858 64 858{\p0}
+Dialogue: 1,0:01:01.94,0:01:05.06,Cap,,0,0,0,,the range of scanned film and\Nrendered light,
+Dialogue: 0,0:01:05.06,0:01:08.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 69 858 l 651 858 b 659 858 665 864 665 872 l 665 961 b 665 969 659 975 651 975 l 69 975 b 61 975 55 969 55 961 l 55 872 b 55 864 61 858 69 858{\p0}
+Dialogue: 1,0:01:05.06,0:01:08.44,Cap,,0,0,0,,with fine steps where the eye\Nlooks for them.

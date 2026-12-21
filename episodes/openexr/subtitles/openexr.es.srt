@@ -1,0 +1,343 @@
+1
+00:00:00,000 --> 00:00:03,081
+El medio flotante necesitaba un hogar en disco:
+
+2
+00:00:03,081 --> 00:00:08,472
+un archivo que almacena la luz tal como la produce un renderizador — lineal,
+
+3
+00:00:08,472 --> 00:00:10,783
+sin recortes, con pasos de sobra.
+
+4
+00:00:10,783 --> 00:00:17,109
+En disco, el medio flotante tiene un hogar que fue diseñado en torno a él: OpenEXR.
+
+5
+00:00:17,109 --> 00:00:21,334
+Industrial Light and Magic creó el formato para la producción cinematográfica
+
+6
+00:00:21,334 --> 00:00:25,174
+y lo publicó como código abierto en dos mil tres.
+
+7
+00:00:25,174 --> 00:00:29,676
+El trabajo había empezado en mil novecientos noventa y nueve, dentro del estudio,
+
+8
+00:00:29,676 --> 00:00:31,061
+para sus propias películas,
+
+9
+00:00:31,061 --> 00:00:34,870
+y el estudio lo ha usado en cada producción desde entonces.
+
+10
+00:00:34,870 --> 00:00:39,152
+Lo regalaron bajo una licencia libre, y la industria lo adoptó:
+
+11
+00:00:39,152 --> 00:00:44,990
+se convirtió en el formato de archivo HDR estándar del cine y los efectos visuales,
+
+12
+00:00:44,990 --> 00:00:49,661
+sus creadores recogieron un Premio de la Academia por un logro técnico,
+
+13
+00:00:49,661 --> 00:00:55,500
+y hoy el formato se mantiene en abierto, a cargo de la Academy Software Foundation.
+
+14
+00:00:55,500 --> 00:00:59,000
+¿Por qué ganó el formato casero de un estudio de cine?
+
+15
+00:00:59,000 --> 00:01:02,033
+Porque el cine necesitaba ambos extremos a la vez:
+
+16
+00:01:02,033 --> 00:01:05,739
+el rango de la película escaneada y de la luz renderizada,
+
+17
+00:01:05,739 --> 00:01:08,435
+con pasos finos donde el ojo los busca.
+
+18
+00:01:09,162 --> 00:01:12,427
+El medio flotante es un tipo de píxel nativo en el formato,
+
+19
+00:01:12,427 --> 00:01:16,237
+junto al flotante de treinta y dos bits para los canales que necesitan más,
+
+20
+00:01:16,237 --> 00:01:17,053
+como la profundidad.
+
+21
+00:01:17,053 --> 00:01:20,460
+Y un archivo no se limita a cuatro canales:
+
+22
+00:01:20,460 --> 00:01:24,245
+lleva tantos canales con nombre como necesite el trabajo —profundidad,
+
+23
+00:01:24,245 --> 00:01:25,759
+vectores de movimiento, mattes—
+
+24
+00:01:25,759 --> 00:01:29,923
+con una compresión que es en su mayor parte sin pérdidas.
+
+25
+00:01:29,923 --> 00:01:33,510
+Cada canal elige su propio tipo: medio flotante para el color,
+
+26
+00:01:33,510 --> 00:01:36,445
+flotante de treinta y dos bits para la profundidad,
+
+27
+00:01:36,445 --> 00:01:39,379
+enteros simples para etiquetas como los identificadores de objetos,
+
+28
+00:01:39,379 --> 00:01:42,640
+donde un valor nombra una cosa en lugar de medirla.
+
+29
+00:01:42,640 --> 00:01:47,844
+Los canales se agrupan en capas por nombre —el pase de belleza aquí,
+
+30
+00:01:47,844 --> 00:01:52,247
+la contribución de una luz allá— y un compositor puede intervenir
+
+31
+00:01:52,247 --> 00:01:56,249
+y reequilibrar una sola capa sin renderizar nada de nuevo.
+
+32
+00:01:56,249 --> 00:02:01,702
+Un archivo puede incluso contener dos vistas a la vez, ojo izquierdo y ojo derecho,
+
+33
+00:02:01,702 --> 00:02:02,792
+para trabajo estéreo.
+
+34
+00:02:02,792 --> 00:02:06,693
+Y la cabecera es un cuaderno además de una etiqueta:
+
+35
+00:02:06,693 --> 00:02:10,984
+puede llevar la posición de la cámara, el etalonaje del día,
+
+36
+00:02:10,984 --> 00:02:15,275
+incluso una nota que diga exactamente qué significan sus primarios rojo,
+
+37
+00:02:15,275 --> 00:02:16,445
+verde y azul.
+
+38
+00:02:16,445 --> 00:02:20,488
+Deja esa nota fuera, y los lectores asumen Rec.709.
+
+39
+00:02:21,218 --> 00:02:24,827
+Los píxeles en sí pueden disponerse de dos maneras.
+
+40
+00:02:24,827 --> 00:02:28,482
+Como líneas de barrido: fila tras fila, de arriba abajo,
+
+41
+00:02:28,482 --> 00:02:30,675
+tal como se lee un fotograma.
+
+42
+00:02:30,675 --> 00:02:33,639
+O como mosaicos: una rejilla de rectángulos pequeños,
+
+43
+00:02:33,639 --> 00:02:38,455
+para que un programa pueda saltar directamente al único parche de la imagen
+
+44
+00:02:38,455 --> 00:02:39,196
+que necesita.
+
+45
+00:02:39,196 --> 00:02:44,144
+Un archivo en mosaicos también puede llevar sus propias copias más pequeñas —toda la
+
+46
+00:02:44,144 --> 00:02:46,265
+cadena mip, en el mismo archivo—
+
+47
+00:02:46,265 --> 00:02:49,446
+listas para que un renderizador las use como textura.
+
+48
+00:02:49,446 --> 00:02:56,119
+Y desde dos mil trece, un archivo puede contener varias imágenes completas a la vez:
+
+49
+00:02:56,119 --> 00:02:57,899
+capas separadas, vistas separadas,
+
+50
+00:02:57,899 --> 00:03:02,348
+cada una con sus propios canales y su propia compresión.
+
+51
+00:03:02,348 --> 00:03:06,522
+Algunos píxeles se niegan a contener un único valor.
+
+52
+00:03:06,522 --> 00:03:11,433
+Un píxel profundo lleva una lista de muestras, cada una a su propia profundidad:
+
+53
+00:03:11,433 --> 00:03:16,696
+esta cantidad de humo delante, el actor detrás de él, el decorado detrás de él.
+
+54
+00:03:16,696 --> 00:03:17,851
+Compón imágenes profundas,
+
+55
+00:03:17,851 --> 00:03:22,472
+y las capas se asientan en orden de profundidad por sí solas:
+
+56
+00:03:22,472 --> 00:03:27,479
+sin mattes dibujados a mano, sin franjas donde las cosas transparentes se solapan.
+
+57
+00:03:27,479 --> 00:03:30,275
+Es la diferencia entre una fotografía de la escena
+
+58
+00:03:30,275 --> 00:03:32,761
+y una pequeña base de datos de ella.
+
+59
+00:03:33,494 --> 00:03:37,999
+Unos archivos tan ricos serían inutilizables si también fueran enormes,
+
+60
+00:03:37,999 --> 00:03:41,603
+así que el formato comprime — con cuidado.
+
+61
+00:03:41,603 --> 00:03:45,762
+La mayor parte de su compresión es sin pérdidas: decodifica,
+
+62
+00:03:45,762 --> 00:03:47,842
+y cada número vuelve exacto.
+
+63
+00:03:47,842 --> 00:03:52,759
+En escaneos de película con grano, el mejor es un esquema de ondículas llamado Piz,
+
+64
+00:03:52,759 --> 00:03:57,676
+que puede reducir un fotograma fotográfico a entre el treinta y cinco y el cincuenta
+
+65
+00:03:57,676 --> 00:04:00,298
+y cinco por ciento de su tamaño bruto.
+
+66
+00:04:00,298 --> 00:04:04,329
+La compresión zip funciona de dieciséis en dieciséis líneas de barrido;
+
+67
+00:04:04,329 --> 00:04:07,994
+la codificación por rachas simple sirve para las ilustraciones planas.
+
+68
+00:04:07,994 --> 00:04:12,646
+El estante con pérdidas es más pequeño, y honesto sobre su trueque.
+
+69
+00:04:12,646 --> 00:04:15,372
+B44 empaqueta los datos medios a un cuarenta
+
+70
+00:04:15,372 --> 00:04:20,143
+y cuatro por ciento fijo de su tamaño —el mismo tamaño para cada fotograma,
+
+71
+00:04:20,143 --> 00:04:24,233
+lo que lo hace lo bastante rápido para reproducirse en tiempo real.
+
+72
+00:04:24,233 --> 00:04:30,198
+PXR24 recorta los canales flotantes de treinta y dos bits a veinticuatro bits,
+
+73
+00:04:30,198 --> 00:04:32,951
+y deja intactos los canales medios.
+
+74
+00:04:32,951 --> 00:04:39,690
+Y DreamWorks aportó más tarde DWA, un esquema con pérdidas y un dial de calidad.
+
+75
+00:04:39,690 --> 00:04:43,823
+Encima del formato se sienta el propio estándar de trabajo:
+
+76
+00:04:43,823 --> 00:04:49,197
+ACES guarda sus imágenes de producción como medios flotantes en archivos EXR —
+
+77
+00:04:49,197 --> 00:04:53,744
+el contenedor ACES es este formato, con una etiqueta de nombre.
+
+78
+00:04:53,744 --> 00:04:58,798
+El instinto detrás del próximo episodio es más antiguo que todo esto.
+
+79
+00:04:58,798 --> 00:05:00,725
+Años antes de OpenEXR,
+
+80
+00:05:00,725 --> 00:05:07,469
+el formato de imagen Radiance ya compartía un solo exponente entre tres canales de
+
+81
+00:05:07,469 --> 00:05:07,951
+color.
+
+82
+00:05:07,951 --> 00:05:09,429
+Recuerda esa forma.
+
+83
+00:05:09,429 --> 00:05:13,559
+Vuelve — encogida dentro de una textura de GPU.
+
+84
+00:05:13,559 --> 00:05:18,764
+Donde todo lo que el hardware te da es una textura ordinaria de ocho bits
+
+85
+00:05:18,764 --> 00:05:22,929
+y un canal alfa, pasas el rango de contrabando en esa forma.
+
+86
+00:05:22,929 --> 00:05:26,320
+Y ahí es donde entra RGBM.

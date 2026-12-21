@@ -1,0 +1,57 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 675 858 682 864 682 872 l 682 961 b 682 969 675 975 668 975 l 52 975 b 45 975 38 969 38 961 l 38 872 b 38 864 45 858 52 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:02.67,Cap,,0,0,0,,Half is a native pixel type in the\Nformat,
+Dialogue: 0,0:00:02.67,0:00:06.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 32 858 l 688 858 b 696 858 702 864 702 872 l 702 961 b 702 969 696 975 688 975 l 32 975 b 24 975 18 969 18 961 l 18 872 b 18 864 24 858 32 858{\p0}
+Dialogue: 1,0:00:02.67,0:00:06.59,Cap,,0,0,0,,next to thirty-two-bit float for the\Nchannels that need more,
+Dialogue: 0,0:00:06.59,0:00:07.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 251 910 l 469 910 b 477 910 483 916 483 924 l 483 961 b 483 969 477 975 469 975 l 251 975 b 243 975 237 969 237 961 l 237 924 b 237 916 243 910 251 910{\p0}
+Dialogue: 1,0:00:06.59,0:00:07.89,Cap,,0,0,0,,like depth.
+Dialogue: 0,0:00:07.89,0:00:11.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 64 858 l 656 858 b 663 858 670 864 670 872 l 670 961 b 670 969 663 975 656 975 l 64 975 b 57 975 50 969 50 961 l 50 872 b 50 864 57 858 64 858{\p0}
+Dialogue: 1,0:00:07.89,0:00:11.17,Cap,,0,0,0,,And a file is not limited to four\Nchannels:
+Dialogue: 0,0:00:11.17,0:00:14.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 58 858 l 662 858 b 670 858 676 864 676 872 l 676 961 b 676 969 670 975 662 975 l 58 975 b 50 975 44 969 44 961 l 44 872 b 44 864 50 858 58 858{\p0}
+Dialogue: 1,0:00:11.17,0:00:14.98,Cap,,0,0,0,,it carries as many named\Nchannels as the work needs —
+Dialogue: 0,0:00:14.98,0:00:17.43,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 910 l 682 910 b 689 910 696 916 696 924 l 696 961 b 696 969 689 975 682 975 l 38 975 b 31 975 24 969 24 961 l 24 924 b 24 916 31 910 38 910{\p0}
+Dialogue: 1,0:00:14.98,0:00:17.43,Cap,,0,0,0,,depth, motion vectors, mattes —
+Dialogue: 0,0:00:17.43,0:00:20.76,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 858 l 674 858 b 682 858 688 864 688 872 l 688 961 b 688 969 682 975 674 975 l 46 975 b 38 975 32 969 32 961 l 32 872 b 32 864 38 858 46 858{\p0}
+Dialogue: 1,0:00:17.43,0:00:20.76,Cap,,0,0,0,,with compression that is mostly\Nlossless.
+Dialogue: 0,0:00:20.76,0:00:24.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 858 l 683 858 b 691 858 697 864 697 872 l 697 961 b 697 969 691 975 683 975 l 37 975 b 29 975 23 969 23 961 l 23 872 b 23 864 29 858 37 858{\p0}
+Dialogue: 1,0:00:20.76,0:00:24.17,Cap,,0,0,0,,Each channel picks its own type:\Nhalf for color,
+Dialogue: 0,0:00:24.17,0:00:26.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 72 910 l 648 910 b 656 910 662 916 662 924 l 662 961 b 662 969 656 975 648 975 l 72 975 b 64 975 58 969 58 961 l 58 924 b 58 916 64 910 72 910{\p0}
+Dialogue: 1,0:00:24.17,0:00:26.24,Cap,,0,0,0,,thirty-two-bit float for depth,
+Dialogue: 0,0:00:26.24,0:00:29.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 88 858 l 632 858 b 640 858 646 864 646 872 l 646 961 b 646 969 640 975 632 975 l 88 975 b 80 975 74 969 74 961 l 74 872 b 74 864 80 858 88 858{\p0}
+Dialogue: 1,0:00:26.24,0:00:29.72,Cap,,0,0,0,,plain integers for labels like\Nobject IDs,
+Dialogue: 0,0:00:29.72,0:00:33.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 77 858 l 643 858 b 650 858 657 864 657 872 l 657 961 b 657 969 650 975 643 975 l 77 975 b 70 975 63 969 63 961 l 63 872 b 63 864 70 858 77 858{\p0}
+Dialogue: 1,0:00:29.72,0:00:33.48,Cap,,0,0,0,,where a value names a thing\Ninstead of measuring it.
+Dialogue: 0,0:00:33.48,0:00:37.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 59 858 l 661 858 b 669 858 675 864 675 872 l 675 961 b 675 969 669 975 661 975 l 59 975 b 51 975 45 969 45 961 l 45 872 b 45 864 51 858 59 858{\p0}
+Dialogue: 1,0:00:33.48,0:00:37.87,Cap,,0,0,0,,Channels group into layers by\Nname — the beauty pass here,
+Dialogue: 0,0:00:37.87,0:00:42.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 858 l 671 858 b 678 858 685 864 685 872 l 685 961 b 685 969 678 975 671 975 l 49 975 b 42 975 35 969 35 961 l 35 872 b 35 864 42 858 49 858{\p0}
+Dialogue: 1,0:00:37.87,0:00:42.22,Cap,,0,0,0,,one light’s contribution there —\Nand a compositor can reach in
+Dialogue: 0,0:00:42.22,0:00:45.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 83 858 l 637 858 b 645 858 651 864 651 872 l 651 961 b 651 969 645 975 637 975 l 83 975 b 75 975 69 969 69 961 l 69 872 b 69 864 75 858 83 858{\p0}
+Dialogue: 1,0:00:42.22,0:00:45.78,Cap,,0,0,0,,and rebalance a single layer\Nwithout rendering anything
+Dialogue: 0,0:00:45.78,0:00:47.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 293 910 l 427 910 b 435 910 441 916 441 924 l 441 961 b 441 969 435 975 427 975 l 293 975 b 285 975 279 969 279 961 l 279 924 b 279 916 285 910 293 910{\p0}
+Dialogue: 1,0:00:45.78,0:00:47.09,Cap,,0,0,0,,again.
+Dialogue: 0,0:00:47.09,0:00:51.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 693 858 699 864 699 872 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 872 b 21 864 27 858 35 858{\p0}
+Dialogue: 1,0:00:47.09,0:00:51.94,Cap,,0,0,0,,One file can even hold two views\Nat once, left eye and right eye,
+Dialogue: 0,0:00:51.94,0:00:53.63,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 199 910 l 521 910 b 529 910 535 916 535 924 l 535 961 b 535 969 529 975 521 975 l 199 975 b 191 975 185 969 185 961 l 185 924 b 185 916 191 910 199 910{\p0}
+Dialogue: 1,0:00:51.94,0:00:53.63,Cap,,0,0,0,,for stereo work.
+Dialogue: 0,0:00:53.63,0:00:57.13,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 858 l 678 858 b 686 858 692 864 692 872 l 692 961 b 692 969 686 975 678 975 l 42 975 b 34 975 28 969 28 961 l 28 872 b 28 864 34 858 42 858{\p0}
+Dialogue: 1,0:00:53.63,0:00:57.13,Cap,,0,0,0,,And the header is a notebook as\Nwell as a label:
+Dialogue: 0,0:00:57.13,0:00:58.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 114 858 l 606 858 b 614 858 620 864 620 872 l 620 961 b 620 969 614 975 606 975 l 114 975 b 106 975 100 969 100 961 l 100 872 b 100 864 106 858 114 858{\p0}
+Dialogue: 1,0:00:57.13,0:00:58.96,Cap,,0,0,0,,it can carry the camera’s\Nposition,
+Dialogue: 0,0:00:58.96,0:01:01.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 94 910 l 626 910 b 634 910 640 916 640 924 l 640 961 b 640 969 634 975 626 975 l 94 975 b 86 975 80 969 80 961 l 80 924 b 80 916 86 910 94 910{\p0}
+Dialogue: 1,0:00:58.96,0:01:01.48,Cap,,0,0,0,,the color timing of the day,
+Dialogue: 0,0:01:01.48,0:01:05.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 858 l 687 858 b 695 858 701 864 701 872 l 701 961 b 701 969 695 975 687 975 l 33 975 b 25 975 19 969 19 961 l 19 872 b 19 864 25 858 33 858{\p0}
+Dialogue: 1,0:01:01.48,0:01:05.22,Cap,,0,0,0,,even a note saying exactly which\Nprimaries its red,
+Dialogue: 0,0:01:05.22,0:01:07.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 143 910 l 577 910 b 585 910 591 916 591 924 l 591 961 b 591 969 585 975 577 975 l 143 975 b 135 975 129 969 129 961 l 129 924 b 129 916 135 910 143 910{\p0}
+Dialogue: 1,0:01:05.22,0:01:07.28,Cap,,0,0,0,,green and blue mean.
+Dialogue: 0,0:01:07.28,0:01:11.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 688 858 694 864 694 872 l 694 961 b 694 969 688 975 680 975 l 40 975 b 32 975 26 969 26 961 l 26 872 b 26 864 32 858 40 858{\p0}
+Dialogue: 1,0:01:07.28,0:01:11.33,Cap,,0,0,0,,Leave that note out, and readers\Nassume Rec.709.

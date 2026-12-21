@@ -87,229 +87,217 @@ Isso é um meio flutuante: o membro de dezesseis bits da família de ponto flutu
 que seus shaders já usam em trinta e dois bits.
 
 23
-00:01:25,034 --> 00:01:26,963
+00:01:25,034 --> 00:01:26,968
 O expoente compra a faixa:
 
 24
-00:01:26,963 --> 00:01:31,591
+00:01:26,968 --> 00:01:31,607
 de quase zero até sessenta e cinco mil quinhentos e quatro —
 
 25
-00:01:31,591 --> 00:01:33,904
+00:01:31,607 --> 00:01:33,926
 cerca de trinta pontos de luz.
 
 26
-00:01:33,904 --> 00:01:41,061
+00:01:33,926 --> 00:01:41,083
 A mantissa define o preço: mil e vinte e quatro passos dentro de cada duplicação,
 
 27
-00:01:41,061 --> 00:01:42,969
+00:01:41,083 --> 00:01:42,991
 aproximadamente três dígitos decimais.
 
 28
-00:01:42,969 --> 00:01:47,578
+00:01:42,991 --> 00:01:47,556
 Mas os passos não são uniformes — e essa é a troca certa para a luz.
 
 29
-00:01:47,578 --> 00:01:51,285
-Dobre o valor e o passo dobra junto com ele —
+00:01:47,556 --> 00:01:53,192
+Dobre o valor e o passo dobra junto com ele — em toda a sua faixa de trabalho,
 
 30
-00:01:51,285 --> 00:01:56,677
+00:01:53,192 --> 00:01:58,200
 a distância entre vizinhos nunca passa de cerca de um décimo de por cento do próprio
 
 31
-00:01:56,677 --> 00:01:57,013
+00:01:58,200 --> 00:01:58,513
 valor.
 
 32
-00:01:57,013 --> 00:02:01,360
+00:01:58,513 --> 00:02:02,643
 Passos finos nas sombras, onde seu olho conta cada um deles.
 
 33
-00:02:01,360 --> 00:02:06,252
+00:02:02,643 --> 00:02:07,643
 Passos grossos nas altas luzes, onde um décimo de por cento é invisível.
 
 34
-00:02:06,252 --> 00:02:10,028
+00:02:07,643 --> 00:02:11,373
 A luz é medida em proporções — pontos, duplicações —
 
 35
-00:02:10,028 --> 00:02:13,426
+00:02:11,373 --> 00:02:14,730
 e a precisão desse número funciona do mesmo jeito.
 
 36
-00:02:14,152 --> 00:02:20,163
+00:02:15,459 --> 00:02:21,427
 Na GPU, ele é um formato de textura de primeira classe — RGBA16F,
 
 37
-00:02:20,163 --> 00:02:23,400
+00:02:21,427 --> 00:02:24,640
 quatro canais de meio flutuante — amostrado,
 
 38
-00:02:23,400 --> 00:02:26,174
+00:02:24,640 --> 00:02:27,394
 filtrado e misturado nativamente pelo hardware.
 
 39
-00:02:26,174 --> 00:02:30,314
+00:02:27,394 --> 00:02:31,564
 Renderize nele, e o brilho se acumula muito além de um,
 
 40
-00:02:30,314 --> 00:02:32,195
+00:02:31,564 --> 00:02:33,459
 esperando o mapeamento de tons.
 
 41
-00:02:32,195 --> 00:02:37,481
+00:02:33,459 --> 00:02:38,883
 Ele também é o scRGB do episódio do swapchain: ponto flutuante, linear,
 
 42
-00:02:37,481 --> 00:02:40,565
+00:02:38,883 --> 00:02:42,046
 abaixo de zero e acima de um.
 
 43
-00:02:40,565 --> 00:02:46,674
-Em disco, o meio flutuante tem um lar que foi projetado em torno dele: OpenEXR.
+00:02:42,046 --> 00:02:46,068
+Esse abaixo de zero não é um erro: no scRGB,
 
 44
-00:02:46,674 --> 00:02:52,066
-A Industrial Light and Magic criou o formato para a produção de cinema e o lançou
+00:02:46,068 --> 00:02:52,101
+um valor negativo é o jeito de o formato nomear uma cor mais saturada do
 
 45
-00:02:52,066 --> 00:02:54,761
-como código aberto em dois mil e três.
+00:02:52,101 --> 00:02:57,329
+que os seus próprios primários, então a faixa se estica nas duas direções.
 
 46
-00:02:54,761 --> 00:02:57,718
-O meio flutuante é um tipo de pixel nativo no formato,
+00:02:57,329 --> 00:03:02,742
+E como os valores são lineares, a aritmética da renderização simplesmente funciona.
 
 47
-00:02:57,718 --> 00:03:02,020
-ao lado do flutuante de trinta e dois bits para os canais que precisam de mais,
+00:03:02,742 --> 00:03:07,762
+Luz se soma à luz; cem lâmpadas se empilham em um único pixel;
 
 48
-00:03:02,020 --> 00:03:02,826
-como a profundidade.
+00:03:07,762 --> 00:03:10,850
+nada é cortado até você decidir que seja.
 
 49
-00:03:02,826 --> 00:03:06,192
-E um arquivo não fica limitado a quatro canais:
+00:03:10,850 --> 00:03:13,446
+Exposição, bloom, mapeamento de tons —
 
 50
-00:03:06,192 --> 00:03:09,933
-ele carrega quantos canais nomeados o trabalho precisar — profundidade,
+00:03:13,446 --> 00:03:18,204
+toda a cadeia de acabamento HDR roda sobre números como esses,
 
 51
-00:03:09,933 --> 00:03:15,543
-vetores de movimento, mattes — com uma compressão que é na maior parte sem perdas.
+00:03:18,204 --> 00:03:23,394
+em buffers como esses, antes de uma tela ver um valor sequer.
 
 52
-00:03:15,543 --> 00:03:19,478
-Por que criar um formato de arquivo em torno de um flutuante de dezesseis bits?
+00:03:23,394 --> 00:03:28,680
+É também por isso que o swapchain pôde oferecer esse formato à tela:
 
 53
-00:03:19,478 --> 00:03:22,840
-Porque o cinema precisava das duas pontas ao mesmo tempo:
+00:03:28,680 --> 00:03:34,372
+o que o renderizador produziu já é o que a cadeia de exibição espera.
 
 54
-00:03:22,840 --> 00:03:25,866
-a faixa do filme escaneado e da luz renderizada,
+00:03:34,372 --> 00:03:38,981
+O número não é uma codificação que o hardware precise desembrulhar primeiro.
 
 55
-00:03:25,866 --> 00:03:28,891
-com passos finos onde o olho procura por eles.
+00:03:38,981 --> 00:03:42,263
+É o jeito próprio do hardware de segurar a luz.
 
 56
-00:03:28,891 --> 00:03:35,059
-Ele se tornou o formato de arquivo HDR padrão do cinema e dos efeitos visuais —
-
-57
-00:03:35,059 --> 00:03:40,456
-e é onde ACES guarda suas imagens de produção: meios flutuantes, em arquivos EXR.
-
-58
-00:03:40,456 --> 00:03:45,486
-O instinto é mais antigo que o meio flutuante, porém: anos antes,
-
-59
-00:03:45,486 --> 00:03:50,935
-o formato Radiance já compartilhava um único expoente entre três canais de cor.
-
-60
-00:03:50,935 --> 00:03:52,456
-Guarde essa forma.
-
-61
-00:03:52,456 --> 00:03:53,282
-Ela volta.
-
-62
-00:03:54,017 --> 00:03:55,539
+00:03:42,997 --> 00:03:44,519
 Nada disso é de graça.
 
-63
-00:03:55,539 --> 00:04:00,014
+57
+00:03:44,519 --> 00:03:48,993
 Quatro canais com dois bytes cada um são oito bytes por pixel —
 
-64
-00:04:00,014 --> 00:04:02,767
+58
+00:03:48,993 --> 00:03:51,747
 o dobro da textura comum de oito bits,
 
-65
-00:04:02,767 --> 00:04:07,930
+59
+00:03:51,747 --> 00:03:56,910
 e um único quadro 4K ocupa cerca de sessenta e seis megabytes antes dos mipmaps.
 
-66
-00:04:07,930 --> 00:04:12,137
+60
+00:03:56,910 --> 00:04:01,116
 Pior: as texturas não são apenas armazenadas; elas são amostradas, constantemente,
 
-67
-00:04:12,137 --> 00:04:16,343
+61
+00:04:01,116 --> 00:04:05,323
 então a conta de largura de banda vence a cada quadro.
 
-68
-00:04:16,343 --> 00:04:19,974
+62
+00:04:05,323 --> 00:04:08,954
 E o hardware nem sempre esteve disposto a pagar.
 
-69
-00:04:19,974 --> 00:04:20,778
+63
+00:04:08,954 --> 00:04:09,750
 GPUs antigas
 
-70
-00:04:20,778 --> 00:04:26,001
+64
+00:04:09,750 --> 00:04:14,924
 e de dispositivos móveis não tinham texturas de meio flutuante de jeito nenhum,
 
-71
-00:04:26,001 --> 00:04:28,010
+65
+00:04:14,924 --> 00:04:16,914
 ou armazenavam mas não filtravam,
 
-72
-00:04:28,010 --> 00:04:31,626
+66
+00:04:16,914 --> 00:04:20,497
 ou cobravam tanto que o orçamento estourava mesmo assim.
 
-73
-00:04:31,626 --> 00:04:35,387
+67
+00:04:20,497 --> 00:04:24,301
 É nessa lacuna que vive o resto desta família.
 
-74
-00:04:35,387 --> 00:04:40,251
+68
+00:04:24,301 --> 00:04:29,076
 Onde o meio flutuante é oferecido, ele é simplesmente a resposta — luz,
 
-75
-00:04:40,251 --> 00:04:42,495
+69
+00:04:29,076 --> 00:04:31,280
 armazenada como luz, nada para decodificar.
 
+70
+00:04:31,280 --> 00:04:36,040
+E em disco, a luz armazenada como luz ainda precisa de um lugar para viver.
+
+71
+00:04:36,040 --> 00:04:41,607
+Um formato de trabalho não é um arquivo: um arquivo é salvo, enviado e arquivado,
+
+72
+00:04:41,607 --> 00:04:46,432
+e anos depois será aberto por ferramentas que nunca conheceram o seu renderizador.
+
+73
+00:04:46,432 --> 00:04:49,008
+O meio flutuante encontrou esse lar cedo —
+
+74
+00:04:49,008 --> 00:04:52,872
+um formato de arquivo projetado em torno dele desde o primeiro byte,
+
+75
+00:04:52,872 --> 00:04:55,127
+construído dentro de um estúdio de cinema.
+
 76
-00:04:42,495 --> 00:04:44,145
-Onde ele não é —
-
-77
-00:04:44,145 --> 00:04:50,081
-onde tudo que o hardware oferece é uma textura comum de oito bits e um canal alfa —
-
-78
-00:04:50,081 --> 00:04:52,060
-você contrabandeia a faixa no lugar.
-
-79
-00:04:52,060 --> 00:04:54,952
-E é aí que entra o RGBM.
+00:04:55,127 --> 00:05:00,454
+Ele abre a próxima parte desta série, e o nome dele é OpenEXR.

@@ -3,6 +3,19 @@
 Carried over from the approved script draft's fact record
 (files/doc-review/ep21-halffloat-script-draft-2026-12-20.md).
 
+Split production (Dec 20, 2026): this folder now holds Episode A
+of the Ep21 split (files/doc-review/ep21-split-plan-2026-12-20.md).
+Beat 2's relative-step sentence carries the fact audit's
+corrected wording — "across its working range, the gap between
+neighbours is never more than about a tenth of a percent of the
+value itself" — because the 0.1% bound fails inside the subnormal
+tail below ≈6.1×10⁻⁵ (audit: files/doc-review/
+ep21-hdr-color-data-fact-check-2026-12-20.md). Beat 3 ("Half
+Float on the GPU") is the draft's expansion of the combined
+episode's beat-3 GPU material; the OpenEXR material moved to the
+OpenEXR episode (episodes/openexr/), whose own source record
+carries the OpenEXR facts below in fuller form.
+
 - A half float is IEEE 754 binary16: 1 sign bit, 5 exponent bits
   (bias 15), 10 mantissa bits. Largest finite value 65,504;
   smallest positive normal 2^-14 ≈ 0.000061; neighbouring values

@@ -1,18 +1,32 @@
 # Facebook TOC post — sections restructure (Dec 20, 2026)
 
-POSTED Dec 20, 2026 on François's go — the live TOC post now carries this section-structured text (verified by readback: 9 headers, 40 episode lines, Ep20 linked). This file is now the record of the live post's text; at each feed launch, swap that episode's line from its YouTube link to its Reel link here and in the live post.
-Live post: post_id 122098215237566745 (https://www.facebook.com/share/p/1ARtiFLntM/).
-Edit route: website as the Page via Chrome extension (connector edit caps at 1,024 chars).
+This file is the record of the live TOC post's text. The live post
+(post_id 122098215237566745, https://www.facebook.com/share/p/1ARtiFLntM/)
+is being restructured to this same 88-episode state by the parent
+agent (third restructure of Dec 20, 2026); at each feed launch,
+swap that episode's line from its YouTube link to its Reel link
+here and in the live post. Edit route: website as the Page via
+Chrome extension (connector edit caps at 1,024 chars).
 
-Assumptions in this draft:
-- Post-refactor numbering (40 episodes; HDR Color Data at 21; decisions A/B/C taken Dec 20, 2026).
-- Decision D (Dec 20, 2026): DCI-P3 (Ep14) closes the SDR section instead of heading HDR — P3 is a gamut, not an HDR format. Flat order unchanged.
-- Decision E (Dec 20, 2026, as corrected the same day): Swapchain (Ep20) is a full HDR-section member and closes it (HDR = Episodes 15–20); HDR Color Data (Ep21) heads the Codecs section (Episodes 21–33) — the episode goes into OpenEXR, a file-format topic. Flat order unchanged. NOTE: the LIVE post does not yet match this record — it needs a Chrome-session edit (Ep14 to SDR, Ep20 to HDR, Ep21 heading Codecs) on François's go.
-- Decision G (Dec 20, 2026): Rainbow leaves the finale slot and joins Light, Optics and Perception as its last episode (Ep36); Display/Projectors/Screens renumber to 37/38/39, Paint becomes the last episode at Ep40, and the "— Finale —" header is removed (8 section headers now). A parallel Chrome-session edit applies the same change to the live post.
-- H.273/CICP sits inside the Codecs section at 33 per Decision A. BC6H (23) has its home in the Codecs section and is cross-listed in the HDR playlist; the TOC lists it once, at its flat position.
-- The nine new codec episodes (24–32) are commissioned but unwritten — listed as coming soon with no durations.
-- Durations for Ep20+ are the current VM finals (Ep20 5:26 after the Dec 19 fix pass; CICP 4:07 after the Dec 20 splice). Ep21 HDR Color Data's duration is its verified Dec 20, 2026 final (312.33 s = 5:12).
-- The intro text above the TOC is unchanged from the live post.
+Final state (Dec 20, 2026, evening — plan of record:
+files/doc-review/optics-light-split-plan-2026-12-20.md): 15
+section headers, 88 episode lines. The Ep21 split is produced:
+Episode A "What is HDR Color Data?" (5:18) closes HDR at Ep21;
+Episode B "What is OpenEXR?" (5:44) sits in Image Codecs at
+Episode 51, immediately before BC6H (52). Light/Optics/Perception
+split: Displays and Projectors at 22–24; Photography and Cameras
+at 25–33 (Optics and Lenses at 30); Alpha Compositing 34–39;
+Color in Software 40–45; Image Codecs 46–52; Video Codecs 53–58
+(CICP last at 58); Paint 59–64; Measurement 65–69; Filtering
+70–74; Anti-Aliasing 75–79; Convolution 80–84; and the closing
+Light section at 85–88 (Light and Perception 85, Scattering,
+Absorption, Rainbow 88 — Rainbow closes the series again).
+Durations for produced episodes are the verified finals (Episode
+A 317.73 s = 5:18; OpenEXR 343.74 s = 5:44; CICP 4:09 per the Mac
+canonical build). Planned episodes carry no durations. Titles for
+the new Photography/Light episodes follow the series "What is…?"
+convention. The intro text above the TOC is unchanged from the
+live post.
 
 ---
 
@@ -54,31 +68,95 @@ Episode 17 — What is HLOG? (4:34) — https://youtu.be/kzpy06zX-CM
 Episode 18 — What is HDR10 and HDR10+? (5:38) — https://youtu.be/4tG-GDHuD4o
 Episode 19 — What is Dolby Vision? (4:59) — https://youtu.be/2UHbJlfDoiQ
 Episode 20 — What is VK_EXT_swapchain_colorspace? (5:26) — https://youtu.be/jn9Xdd9bGQo
-
-— Image and Video Codecs —
-Episode 21 — What is HDR Color Data? (5:12) — coming soon
-Episode 22 — What is RGBM? (4:52) — coming soon
-Episode 23 — What is BC6H? (4:44) — coming soon
-Episode 24 — Image Codec Fundamentals — coming soon
-Episode 25 — TGA, JPEG and PNG — coming soon
-Episode 26 — Hardware Image Codecs: DXT and ASTC — coming soon
-Episode 27 — BC7 — coming soon
-Episode 28 — Video Codec Fundamentals — coming soon
-Episode 29 — H.264 — coming soon
-Episode 30 — H.265 — coming soon
-Episode 31 — VP9 and Family — coming soon
-Episode 32 — AV1 — coming soon
-Episode 33 — What is H.273 / CICP? (4:09) — coming soon
-
-— Light, Optics and Perception —
-Episode 34 — What is Light and Perception? (3:50) — coming soon
-Episode 35 — What is Optic and Lenses? (3:38) — coming soon
-Episode 36 — What is a rainbow? — coming soon
+Episode 21 — What is HDR Color Data? (5:18) — coming soon
 
 — Displays and Projectors —
-Episode 37 — Display Fundamentals (3:29) — coming soon
-Episode 38 — Projectors Technology (3:25) — coming soon
-Episode 39 — Screens Technology (4:05) — coming soon
+Episode 22 — Display Fundamentals (3:29) — coming soon
+Episode 23 — Projectors Technology (3:25) — coming soon
+Episode 24 — Screens Technology (4:05) — coming soon
+
+— Photography and Cameras —
+Episode 25 — What is Reflection? — coming soon
+Episode 26 — What is Refraction? — coming soon
+Episode 27 — What is Diffraction? — coming soon
+Episode 28 — What is Interference? — coming soon
+Episode 29 — What is Polarization? — coming soon
+Episode 30 — What is Optic and Lenses? (3:38) — coming soon
+Episode 31 — What is Exposure? — coming soon
+Episode 32 — What is F-Number? — coming soon
+Episode 33 — What is White Balance? — coming soon
+
+— Alpha Compositing —
+Episode 34 — What is Alpha? — coming soon
+Episode 35 — What is Painter's Algorithm? — coming soon
+Episode 36 — What is Porter-Duff? — coming soon
+Episode 37 — What is Premultiplied Alpha? — coming soon
+Episode 38 — What is Additive and Blend Modes? — coming soon
+Episode 39 — What is Linear vs Gamma Blending? — coming soon
+
+— Color in Software —
+Episode 40 — What is OpenColorIO? — coming soon
+Episode 41 — What is ACES? — coming soon
+Episode 42 — What is Color in DaVinci Resolve? — coming soon
+Episode 43 — What is Color in Blender? — coming soon
+Episode 44 — What is Color in Unreal Engine? — coming soon
+Episode 45 — What are ICC Profiles? — coming soon
+
+— Image Codecs —
+Episode 46 — Image Codec Fundamentals — coming soon
+Episode 47 — TGA, JPEG and PNG — coming soon
+Episode 48 — Hardware Image Codecs: DXT and ASTC — coming soon
+Episode 49 — BC7 — coming soon
+Episode 50 — What is RGBM? (4:52) — coming soon
+Episode 51 — What is OpenEXR? (5:44) — coming soon
+Episode 52 — What is BC6H? (4:44) — coming soon
+
+— Video Codecs —
+Episode 53 — Video Codec Fundamentals — coming soon
+Episode 54 — H.264 — coming soon
+Episode 55 — H.265 — coming soon
+Episode 56 — VP9 and Family — coming soon
+Episode 57 — AV1 — coming soon
+Episode 58 — What is H.273 / CICP? (4:09) — coming soon
 
 — Paint —
-Episode 40 — How does paint work? (2:58) — coming soon
+Episode 59 — How does paint work? (2:58) — coming soon
+Episode 60 — What is CMYK? — coming soon
+Episode 61 — What is the Difference Between Ink and Paint? — coming soon
+Episode 62 — Why Does Paint Use Yellow Instead of Green? — coming soon
+Episode 63 — What is RYB? — coming soon
+Episode 64 — What is Kubelka-Munk? — coming soon
+
+— Measurement —
+Episode 65 — What is Measurement? — coming soon
+Episode 66 — What is PSNR? — coming soon
+Episode 67 — What is Delta E? — coming soon
+Episode 68 — What is Metamerism? — coming soon
+Episode 69 — What is Gamut Coverage? — coming soon
+
+— Filtering —
+Episode 70 — What is Point Sampling? — coming soon
+Episode 71 — What is Bilinear Filtering? — coming soon
+Episode 72 — What is Mipmapping? — coming soon
+Episode 73 — What is Trilinear Filtering? — coming soon
+Episode 74 — What is Anisotropic Filtering? — coming soon
+
+— Anti-Aliasing —
+Episode 75 — What is Aliasing? — coming soon
+Episode 76 — What is Supersampling? — coming soon
+Episode 77 — What is MSAA? — coming soon
+Episode 78 — What is FXAA? — coming soon
+Episode 79 — What is TAA? — coming soon
+
+— Convolution —
+Episode 80 — What is a Convolution Kernel? — coming soon
+Episode 81 — What is Gaussian Blur? — coming soon
+Episode 82 — What is Sharpening? — coming soon
+Episode 83 — What is Edge Detection? — coming soon
+Episode 84 — What is a Bilateral Filter? — coming soon
+
+— Light —
+Episode 85 — What is Light and Perception? (3:50) — coming soon
+Episode 86 — What is Scattering? — coming soon
+Episode 87 — What is Absorption? — coming soon
+Episode 88 — What is a rainbow? — coming soon

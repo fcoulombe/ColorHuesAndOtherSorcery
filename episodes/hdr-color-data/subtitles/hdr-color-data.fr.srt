@@ -91,241 +91,241 @@ C'est un demi-flottant : le membre à seize bits de la famille des flottants
 que vos shaders utilisent déjà à trente-deux bits.
 
 24
-00:01:25,034 --> 00:01:27,252
+00:01:25,034 --> 00:01:27,257
 L'exposant achète la plage :
 
 25
-00:01:27,252 --> 00:01:31,687
+00:01:27,257 --> 00:01:31,703
 de presque zéro jusqu'à soixante-cinq mille cinq cent quatre —
 
 26
-00:01:31,687 --> 00:01:33,904
+00:01:31,703 --> 00:01:33,926
 environ trente stops de lumière.
 
 27
-00:01:33,904 --> 00:01:36,767
+00:01:33,926 --> 00:01:36,789
 La mantisse fixe le prix :
 
 28
-00:01:36,767 --> 00:01:40,584
+00:01:36,789 --> 00:01:40,606
 mille vingt-quatre pas à l'intérieur de chaque doublement,
 
 29
-00:01:40,584 --> 00:01:42,969
+00:01:40,606 --> 00:01:42,991
 soit environ trois chiffres décimaux.
 
 30
-00:01:42,969 --> 00:01:47,578
+00:01:42,991 --> 00:01:47,556
 Mais les pas ne sont pas uniformes — et c'est le bon compromis pour la lumière.
 
 31
-00:01:47,578 --> 00:01:51,207
-Doublez la valeur et le pas double avec elle —
+00:01:47,556 --> 00:01:53,035
+Doublez la valeur et le pas double avec elle — sur toute sa plage de travail,
 
 32
-00:01:51,207 --> 00:01:56,651
+00:01:53,035 --> 00:01:58,171
 l'écart entre voisins ne dépasse jamais environ un dixième de pour cent de la valeur
 
 33
-00:01:56,651 --> 00:01:57,013
+00:01:58,171 --> 00:01:58,513
 elle-même.
 
 34
-00:01:57,013 --> 00:02:01,360
+00:01:58,513 --> 00:02:02,643
 Des pas fins dans les ombres, là où votre œil compte chacun d'eux.
 
 35
-00:02:01,360 --> 00:02:03,501
+00:02:02,643 --> 00:02:04,831
 Des pas grossiers dans les hautes lumières,
 
 36
-00:02:03,501 --> 00:02:06,252
+00:02:04,831 --> 00:02:07,643
 là où un dixième de pour cent est invisible.
 
 37
-00:02:06,252 --> 00:02:09,669
+00:02:07,643 --> 00:02:11,018
 La lumière se mesure en rapports — stops, doublements —
 
 38
-00:02:09,669 --> 00:02:13,426
+00:02:11,018 --> 00:02:14,730
 et la précision de ce nombre fonctionne de la même façon.
 
 39
-00:02:14,152 --> 00:02:20,163
+00:02:15,459 --> 00:02:21,427
 Sur le GPU, c'est un format de texture de premier ordre — RGBA16F,
 
 40
-00:02:20,163 --> 00:02:22,937
+00:02:21,427 --> 00:02:24,181
 quatre canaux en demi-flottants — échantillonné,
 
 41
-00:02:22,937 --> 00:02:26,174
+00:02:24,181 --> 00:02:27,394
 filtré et mélangé nativement par le matériel.
 
 42
-00:02:26,174 --> 00:02:30,188
+00:02:27,394 --> 00:02:31,438
 Rendez dedans, et la luminosité s'accumule bien au-delà de un,
 
 43
-00:02:30,188 --> 00:02:32,195
+00:02:31,438 --> 00:02:33,459
 en attendant le tone mapping.
 
 44
-00:02:32,195 --> 00:02:37,217
+00:02:33,459 --> 00:02:38,612
 C'est aussi le scRGB de l'épisode sur le swapchain : flottant, linéaire,
 
 45
-00:02:37,217 --> 00:02:40,565
+00:02:38,612 --> 00:02:42,046
 en dessous de zéro et au-dessus de un.
 
 46
-00:02:40,565 --> 00:02:46,674
-Sur disque, le demi-flottant a un foyer qui a été conçu autour de lui : OpenEXR.
+00:02:42,046 --> 00:02:46,749
+Ce en dessous de zéro n'est pas une erreur : dans scRGB,
 
 47
-00:02:46,674 --> 00:02:51,085
-Industrial Light and Magic a créé le format pour la production cinématographique,
+00:02:46,749 --> 00:02:52,627
+une valeur négative est la façon pour le format de nommer une couleur plus saturée
 
 48
-00:02:51,085 --> 00:02:54,761
-et l'a publié en open source en deux mille trois.
+00:02:52,627 --> 00:02:57,329
+que ses propres primaires, donc la plage s'étend dans les deux directions.
 
 49
-00:02:54,761 --> 00:02:57,930
-Le demi-flottant est un type de pixel natif dans le format,
+00:02:57,329 --> 00:03:00,244
+Et parce que les valeurs sont linéaires,
 
 50
-00:02:57,930 --> 00:03:01,962
-à côté du flottant de trente-deux bits pour les canaux qui en demandent plus,
+00:03:00,244 --> 00:03:02,742
+l'arithmétique du rendu fonctionne tout simplement.
 
 51
-00:03:01,962 --> 00:03:02,826
-comme la profondeur.
+00:03:02,742 --> 00:03:04,844
+La lumière s'ajoute à la lumière ;
 
 52
-00:03:02,826 --> 00:03:06,607
-Et un fichier ne se limite pas à quatre canaux :
+00:03:04,844 --> 00:03:07,847
+une centaine de lampes s'entassent dans un seul pixel ;
 
 53
-00:03:06,607 --> 00:03:11,075
-il transporte autant de canaux nommés que le travail en exige — profondeur,
+00:03:07,847 --> 00:03:10,850
+rien n'est écrêté tant que vous n'en décidez pas ainsi.
 
 54
-00:03:11,075 --> 00:03:15,543
-vecteurs de mouvement, mattes — avec une compression le plus souvent sans perte.
+00:03:10,850 --> 00:03:12,941
+Exposition, bloom, tone mapping —
 
 55
-00:03:15,543 --> 00:03:19,478
-Pourquoi construire un format de fichier autour d'un flottant de seize bits ?
+00:03:12,941 --> 00:03:17,959
+toute la chaîne de finition HDR fonctionne sur des nombres comme ceux-ci,
 
 56
-00:03:19,478 --> 00:03:23,302
-Parce que le cinéma avait besoin des deux extrémités à la fois :
+00:03:17,959 --> 00:03:23,394
+dans des tampons comme ceux-ci, avant qu'un écran ne voie la moindre valeur.
 
 57
-00:03:23,302 --> 00:03:26,244
-la plage du film scanné et de la lumière rendue,
+00:03:23,394 --> 00:03:28,706
+C'est aussi pour cela que le swapchain a pu offrir ce format à l'écran :
 
 58
-00:03:26,244 --> 00:03:28,891
-avec des pas fins là où l'œil les cherche.
+00:03:28,706 --> 00:03:34,372
+ce que le moteur de rendu a produit est déjà ce que la chaîne d'affichage attend.
 
 59
-00:03:28,891 --> 00:03:34,674
-Il est devenu le format de fichier HDR standard du cinéma et des effets visuels —
+00:03:34,372 --> 00:03:38,981
+Ce nombre n'est pas un encodage que le matériel doit d'abord déballer.
 
 60
-00:03:34,674 --> 00:03:39,011
-et c'est là qu'ACES conserve ses images de production : des demi-flottants,
+00:03:38,981 --> 00:03:42,263
+C'est la propre façon du matériel de tenir la lumière.
 
 61
-00:03:39,011 --> 00:03:40,456
-dans des fichiers EXR.
-
-62
-00:03:40,456 --> 00:03:45,696
-L'instinct est toutefois plus ancien que le demi-flottant : des années plus tôt,
-
-63
-00:03:45,696 --> 00:03:50,935
-le format Radiance partageait déjà un seul exposant entre trois canaux de couleur.
-
-64
-00:03:50,935 --> 00:03:52,456
-Retenez cette forme.
-
-65
-00:03:52,456 --> 00:03:53,282
-Elle revient.
-
-66
-00:03:54,017 --> 00:03:55,539
+00:03:42,997 --> 00:03:44,519
 Rien de tout cela n'est gratuit.
 
-67
-00:03:55,539 --> 00:04:00,045
+62
+00:03:44,519 --> 00:03:49,025
 Quatre canaux à deux octets chacun font huit octets par pixel —
 
-68
-00:04:00,045 --> 00:04:03,425
+63
+00:03:49,025 --> 00:03:52,404
 le double de la texture ordinaire de huit bits,
 
-69
-00:04:03,425 --> 00:04:07,930
+64
+00:03:52,404 --> 00:03:56,910
 et une seule image 4K représente environ soixante-six mégaoctets avant les mipmaps.
 
-70
-00:04:07,930 --> 00:04:11,969
+65
+00:03:56,910 --> 00:04:00,948
 Pire, les textures ne sont pas seulement stockées ; elles sont échantillonnées,
 
-71
-00:04:11,969 --> 00:04:16,343
+66
+00:04:00,948 --> 00:04:05,323
 constamment, alors la facture de bande passante arrive à échéance à chaque image.
 
-72
-00:04:16,343 --> 00:04:19,974
+67
+00:04:05,323 --> 00:04:08,954
 Et le matériel n'a pas toujours été disposé à payer.
 
-73
-00:04:19,974 --> 00:04:21,528
+68
+00:04:08,954 --> 00:04:10,493
 Les GPU plus anciens
 
-74
-00:04:21,528 --> 00:04:25,412
+69
+00:04:10,493 --> 00:04:14,340
 et mobiles n'avaient tout simplement pas de textures en demi-flottants,
 
-75
-00:04:25,412 --> 00:04:28,131
+70
+00:04:14,340 --> 00:04:17,034
 ou les stockaient sans pouvoir les filtrer,
 
-76
-00:04:28,131 --> 00:04:31,626
+71
+00:04:17,034 --> 00:04:20,497
 ou facturaient tellement que le budget craquait quand même.
 
-77
-00:04:31,626 --> 00:04:35,387
+72
+00:04:20,497 --> 00:04:24,301
 C'est dans cet écart que vit le reste de cette famille.
 
-78
-00:04:35,387 --> 00:04:39,096
+73
+00:04:24,301 --> 00:04:27,942
 Là où le demi-flottant est proposé, c'est tout simplement la réponse —
 
-79
-00:04:39,096 --> 00:04:42,495
+74
+00:04:27,942 --> 00:04:31,280
 de la lumière, stockée comme de la lumière, rien à décoder.
 
+75
+00:04:31,280 --> 00:04:32,120
+Et sur disque,
+
+76
+00:04:32,120 --> 00:04:36,040
+la lumière stockée comme de la lumière a encore besoin d'un endroit où vivre.
+
+77
+00:04:36,040 --> 00:04:40,062
+Un format de travail n'est pas un fichier : un fichier s'enregistre,
+
+78
+00:04:40,062 --> 00:04:42,074
+s'expédie et s'archive, et des outils
+
+79
+00:04:42,074 --> 00:04:46,432
+qui n'ont jamais rencontré votre moteur de rendu l'ouvriront des années plus tard.
+
 80
-00:04:42,495 --> 00:04:44,257
-Là où il ne l'est pas —
+00:04:46,432 --> 00:04:49,008
+Le demi-flottant a trouvé ce foyer tôt —
 
 81
-00:04:44,257 --> 00:04:48,285
-là où tout ce que le matériel vous donne est une texture ordinaire de huit bits
+00:04:49,008 --> 00:04:52,872
+un format de fichier conçu autour de lui dès le premier octet,
 
 82
-00:04:48,285 --> 00:04:52,060
-et un canal alpha — vous faites passer la plage en contrebande à la place.
+00:04:52,872 --> 00:04:55,127
+construit au sein d'un studio de cinéma.
 
 83
-00:04:52,060 --> 00:04:54,952
-Et c'est là qu'intervient RGBM.
+00:04:55,127 --> 00:05:00,454
+Il ouvre la prochaine partie de cette série, et son nom est OpenEXR.

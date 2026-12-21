@@ -16,13 +16,15 @@ beat 2's bit anatomy is genuinely diagrammatic and stays drawn:
   exponent / mantissa), the FP32 family row, the range ruler to
   65,504, the 1,024-step doubling zoom, and the growing-steps
   diagrams.
-  Beat 3 — the grading-suite plate for the GPU phase (RGBA16F and
-  scRGB chips on their spoken cues), the film-stage plate for the
-  OpenEXR phase (OpenEXR / ACES chips, channel list), and a drawn
-  RGBE shape card for the closing callback (shape only — the
-  mechanism is RGBM's own beat).
+  Beat 3 — the grading-suite plate for the seed sentences (RGBA16F
+  and scRGB chips on their spoken cues), then drawn phases for the
+  new material: the below-zero number line (a color beyond the
+  primaries), the linear-arithmetic lamp pile sailing past the 1.0
+  wall, and the finishing-chain chips over the GPU plate.
   Beat 4 — the GPU macro plate under the cost overlays: byte bars
-  (4 vs 8 bytes), the 4K frame counter, the hardware-history stamps.
+  (4 vs 8 bytes), the 4K frame counter, the hardware-history stamps;
+  the new close moves to the film-stage plate and ends on the
+  OpenEXR name reveal (the file format is Episode 22's subject).
 
 PIL + numpy + stdlib only (the Mac build must run this). Plates are
 read through the PlateReader below and ping-ponged so there is no
@@ -52,7 +54,7 @@ FPS = 30
 ATEMPO = 0.92
 
 # Mirror of build_umbrella.TAIL_PAD (clips render at full segment length).
-TAIL_PAD = {1: 0.10, 2: 0.40, 3: 0.30}
+TAIL_PAD = {1: 0.10, 2: 0.43, 3: 0.32}
 _SEG_DUR_CACHE = {}
 
 def seg_dur(idx):
@@ -245,7 +247,7 @@ BAND = _bottom_band()
 
 def _wrong_frame(img):
     """A full plate frame read wrong — the wrong_arr treatment (red
-    off, brightness off, saturated colour muted) applied to footage:
+    off, brightness off, saturated color muted) applied to footage:
     the same numbers, misunderstood."""
     a = np.asarray(img.convert("RGB")).astype(np.float32) / 255.0
     lum = (a @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32))[..., None]
@@ -601,9 +603,12 @@ def beat2(t):
                 dr.line([x, y + 6, x, y + 38], fill=CYAN, width=2)
             text_a(im, (xb + 18, y + 8), f"{lo} → {hi}", f_sm, MUT)
         if t >= A[6]:
-            text_a(im, (110, 620),
-                   "Double the value and the step doubles with it — never more than about 0.1% of the value",
+            text_a(im, (110, 606),
+                   "Double the value and the step doubles with it",
                    f_sm, GOLD, ease((t - A[6]) / 0.6))
+            text_a(im, (110, 644),
+                   "Across its working range — never more than about 0.1% of the value",
+                   f_sm, GOLD, ease((t - A[6] - 0.4) / 0.6))
         return im
 
     if t < A[9]:
@@ -643,9 +648,6 @@ def beat2(t):
     return im
 
 
-# ==================================================================
-# BEAT 3 — Where Half Float Lives
-# ==================================================================
 def beat3(t):
     A = anchors(3)
     im = Image.new("RGBA", (W, H), BG + (255,))
@@ -653,7 +655,7 @@ def beat3(t):
     f_lab = F(FB, 26); f_sm = F(FR, 21); f_big = F(FB, 32)
 
     if t < A[3]:
-        # ---- GPU phase: the grading-suite plate ----
+        # ---- GPU phase: the grading-suite plate (seed sentences) ----
         pr = _plate("plate-suite.mp4", tail_from=0.0)
         base = pr.frame(_pingpong(t, 0.5))
         im.paste(base.convert("RGBA"), (0, 0))
@@ -690,84 +692,134 @@ def beat3(t):
                    f_sm, FG, ease((t - A[2]) / 0.6))
         return im
 
-    if t < A[10]:
-        # ---- OpenEXR phase: the film-stage plate ----
-        pr = _plate("plate-stage.mp4", tail_from=0.0)
-        base = pr.frame(_pingpong(t, 0.45))
-        im.paste(base.convert("RGBA"), (0, 0))
-        dr = ImageDraw.Draw(im)
-        _paste_top_band(im, 1.0)
-        if t < A[7]:
-            text_a(im, (110, 84), "On disk: a home designed around half float",
-                   f_big, FG, ease((t - A[3]) / 0.6))
-        else:
-            text_a(im, (110, 84), "Why build a file format around a sixteen-bit float?",
-                   f_big, FG, ease((t - A[7]) / 0.6))
-        w_exr = word_start(3, 3, 12)   # "OpenEXR."
-        if t >= w_exr:
-            _chip(im, dr, (856, 128, 1170, 216), "OpenEXR",
-                  "Half float's file home", ease((t - w_exr) / 0.6))
-        if t >= A[4] and t < A[6]:
-            _paste_band(im, ease((t - A[4]) / 0.6))
-            text_a(im, (W / 2, 610),
-                   "Industrial Light & Magic — built for movie production, open source since 2003",
-                   f_lab, FG, ease((t - A[4]) / 0.6), anchor="mm")
-        if t >= A[5] and t < A[6]:
-            ca = ease((t - A[5]) / 0.6)
-            _chip(im, dr, (110, 452, 590, 540), "Half",
-                  "The image channels", ca, title_col=FG)
-            _chip(im, dr, (690, 452, 1170, 540), "32-bit float",
-                  "Channels that need more — like depth", ca, title_col=FG)
-        if t >= A[6]:
-            ca = ease((t - A[6]) / 0.6)
-            names = ["Colour", "Depth", "Motion vectors", "Mattes"]
-            for i, nm in enumerate(names):
-                x = 110 + i * 272
-                panel_box(dr, (x, 452, x + 252, 516),
-                          fill=mix(BG, PANEL, ca), edge=mix(BG, EDGE, ca))
-                text_a(im, (x + 126, 484), nm, f_sm, FG, ca, anchor="mm")
-            _paste_band(im, ca)
-            text_a(im, (W / 2, 610),
-                   "As many named channels as the work needs — compression mostly lossless",
-                   f_lab, FG, ca, anchor="mm")
-        if t >= A[8]:
-            _paste_band(im, ease((t - A[8]) / 0.6))
-            text_a(im, (W / 2, 592),
-                   "Film needed both ends at once — the range of scanned film and rendered light,",
-                   f_lab, FG, ease((t - A[8]) / 0.6), anchor="mm")
-            text_a(im, (W / 2, 636), "with fine steps where the eye looks for them",
-                   f_lab, FG, ease((t - A[8] - 0.5) / 0.6), anchor="mm")
-        if t >= A[9]:
-            w_aces = word_start(3, 9, 16)  # "ACES"
-            if t >= w_aces:
-                _chip(im, dr, (856, 128, 1170, 216), "ACES",
-                      "Production images live here",
-                      ease((t - w_aces) / 0.6))
-            _paste_band(im, ease((t - A[9]) / 0.6))
-            text_a(im, (W / 2, 610),
-                   "The standard HDR file of film and visual effects — half floats, in EXR files",
-                   f_lab, FG, ease((t - A[9]) / 0.6), anchor="mm")
+    if t < A[4]:
+        # ---- Below zero: the range stretches in both directions ----
+        text_a(im, (110, 84), "Below zero is not an error", f_big, FG,
+               ease((t - A[3]) / 0.6))
+        ax0, ax1, ay = 110, 1170, 380
+        dr.line([ax0, ay, ax1, ay], fill=EDGE, width=3)
+        # value v in [-1, 2] -> x
+        def vx(v):
+            return ax0 + (v + 1.0) / 3.0 * (ax1 - ax0)
+        for v, lab in ((-1, "−1"), (0, "0"), (1, "1"), (2, "2")):
+            x = vx(v)
+            dr.line([x, ay - 12, x, ay + 12], fill=MUT, width=2)
+            text_a(im, (x, ay + 36), lab, f_sm, FG, anchor="mm")
+        # the ordinary [0,1] bracket
+        ba = ease((t - A[3] - 0.4) / 0.6)
+        dr.line([vx(0), ay - 46, vx(1), ay - 46], fill=mix(BG, CYAN, ba),
+                width=3)
+        dr.line([vx(0), ay - 56, vx(0), ay - 36], fill=mix(BG, CYAN, ba),
+                width=3)
+        dr.line([vx(1), ay - 56, vx(1), ay - 36], fill=mix(BG, CYAN, ba),
+                width=3)
+        text_a(im, ((vx(0) + vx(1)) / 2, ay - 78), "The sRGB primaries",
+               f_sm, mix(BG, CYAN, ba), ba, anchor="mm")
+        # a negative point: a color beyond the primaries
+        pa = ease((t - A[3] - 1.6) / 0.6)
+        px = vx(-0.45)
+        glow = 0.75 + 0.25 * math.sin(t * 3.0)
+        dr.ellipse([px - 13, ay - 13, px + 13, ay + 13],
+                   fill=mix(BG, (255, 60, 140), pa * glow))
+        dr.ellipse([px - 6, ay - 6, px + 6, ay + 6],
+                   fill=mix(BG, FG, pa))
+        text_a(im, (px, ay + 84), "A negative value", f_lab,
+               mix(BG, (255, 60, 140), pa), pa, anchor="mm")
+        text_a(im, (W / 2, 560),
+               "A color more saturated than the format's own primaries",
+               f_lab, FG, ease((t - A[3] - 2.4) / 0.6), anchor="mm")
+        text_a(im, (W / 2, 610), "The range stretches in both directions",
+               f_sm, MUT, ease((t - A[3] - 3.2) / 0.6), anchor="mm")
         return im
 
-    # ---- The Radiance shape (named only — the mechanism is RGBM's) ----
-    text_a(im, (110, 84), "The instinct is older than half float", f_big, FG,
-           ease((t - A[10]) / 0.6))
-    tiles = [("R", (200, 60, 50)), ("G", (60, 170, 80)),
-             ("B", (70, 110, 220)), ("E", (120, 90, 30))]
-    tx, ty, twd, gap = 190, 230, 180, 36
-    for i, (lab, col) in enumerate(tiles):
-        x = tx + i * (twd + gap)
-        edge = EDGE
-        if lab == "E" and t >= A[11]:
-            edge = mix(EDGE, GOLD, 0.5 + 0.5 * math.sin((t - A[11]) * 4.0))
-        dr.rounded_rectangle([x, ty, x + twd, ty + 180], 10, fill=col,
-                             outline=edge, width=3)
-        text_a(im, (x + twd / 2, ty + 90), lab, F(FB, 44), FG, anchor="mm")
-    text_a(im, (W / 2, 470), "Radiance — three colour channels, one shared exponent",
-           f_lab, FG, ease((t - A[10] - 0.7) / 0.6), anchor="mm")
-    if t >= A[12]:
-        text_a(im, (W / 2, 580), "Remember that shape. It comes back.",
-               f_big, GOLD, ease((t - A[12]) / 0.7), anchor="mm")
+    if t < A[6]:
+        # ---- Linear arithmetic: light adds to light ----
+        text_a(im, (110, 84), "The values are linear — the arithmetic simply works",
+               f_big, FG, ease((t - A[4]) / 0.6))
+        # one pixel cell filling with lamps
+        cx0, cy0, cs = 150, 210, 300
+        dr.rounded_rectangle([cx0, cy0, cx0 + cs, cy0 + cs], 12,
+                             outline=EDGE, width=3)
+        n_on = 100 if t >= A[5] else 12
+        tt = t - (A[5] if t >= A[5] else A[4])
+        shown = min(n_on, 1 + int(tt * 30))
+        for i in range(shown):
+            gx, gy = i % 10, i // 10
+            x = cx0 + 18 + gx * 27
+            y = cy0 + 18 + gy * 27
+            dr.ellipse([x, y, x + 16, y + 16], fill=GOLD)
+        text_a(im, (cx0 + cs / 2, cy0 + cs + 44), "One pixel",
+               f_lab, FG, anchor="mm")
+        # the sum bar, sailing past the 1.0 wall
+        bx0, bx1, by = 560, 1170, 300
+        dr.rectangle([bx0, by, bx1, by + 54], fill=(26, 26, 34),
+                     outline=EDGE, width=2)
+        total = 4.0 if t >= A[5] else 0.8
+        fillw = min(1.0, (0.25 + tt * 0.5)) * (bx1 - bx0) * min(total, 4.0) / 4.0
+        dr.rectangle([bx0, by, bx0 + fillw, by + 54], fill=(120, 90, 20))
+        wallx = bx0 + (bx1 - bx0) / 4.0
+        dr.line([wallx, by - 26, wallx, by + 80], fill=FG, width=3)
+        text_a(im, (wallx, by + 102), "1.0", f_sm, FG, anchor="mm")
+        text_a(im, (bx0, by - 44), "Light adds to light", f_lab, FG)
+        if t >= A[5]:
+            text_a(im, (560, 470), "A hundred lamps pile into one pixel",
+                   f_lab, FG, ease((t - A[5]) / 0.6))
+            text_a(im, (560, 516), "Nothing clips until you decide it does",
+                   f_lab, GOLD, ease((t - A[5] - 0.7) / 0.6))
+        return im
+
+    if t < A[7]:
+        # ---- The finishing chain, over the GPU plate ----
+        pr = _plate("plate-gpu.mp4", tail_from=0.0)
+        base = pr.frame(_pingpong(t, 0.5))
+        im.paste(base.convert("RGBA"), (0, 0))
+        dr = ImageDraw.Draw(im)
+        shade = Image.new("RGBA", (W, H), (0, 0, 0, 60))
+        im.alpha_composite(shade, (0, 0))
+        dr = ImageDraw.Draw(im)
+        _paste_top_band(im, ease((t - A[6]) / 0.6))
+        text_a(im, (110, 84), "The HDR finishing chain runs on numbers like these",
+               f_big, FG, ease((t - A[6]) / 0.6))
+        steps = ["Exposure", "Bloom", "Tone Mapping"]
+        for i, s in enumerate(steps):
+            if t < A[6] + 0.5 + i * 0.9:
+                continue
+            ca = ease((t - A[6] - 0.5 - i * 0.9) / 0.5)
+            x = 150 + i * 350
+            _chip(im, dr, (x, 300, x + 300, 388), s, None, ca, title_col=FG)
+            if i < 2:
+                arrow(dr, (x + 308, 344), (x + 342, 344),
+                      fill=mix(BG, MUT, ca), width=3, head=10)
+        _paste_band(im, ease((t - A[6] - 1.2) / 0.6))
+        text_a(im, (W / 2, 610), "Before a display ever sees a value",
+               f_lab, FG, ease((t - A[6] - 1.2) / 0.6), anchor="mm")
+        return im
+
+    # ---- Close: the display pipeline's own number ----
+    pr = _plate("plate-gpu.mp4", tail_from=0.0)
+    base = pr.frame(_pingpong(t, 0.5))
+    im.paste(base.convert("RGBA"), (0, 0))
+    dr = ImageDraw.Draw(im)
+    shade = Image.new("RGBA", (W, H), (0, 0, 0, 60))
+    im.alpha_composite(shade, (0, 0))
+    dr = ImageDraw.Draw(im)
+    _paste_top_band(im, 1.0)
+    if t < A[8]:
+        text_a(im, (110, 84), "Why the swapchain could offer this format",
+               f_big, FG, ease((t - A[7]) / 0.6))
+        _paste_band(im, ease((t - A[7]) / 0.6))
+        text_a(im, (W / 2, 592),
+               "What the renderer produced is already what the display pipeline expects",
+               f_lab, FG, ease((t - A[7]) / 0.6), anchor="mm")
+    elif t < A[9]:
+        _paste_band(im, ease((t - A[8]) / 0.6))
+        text_a(im, (W / 2, 592),
+               "Not an encoding the hardware has to unpack first",
+               f_lab, FG, ease((t - A[8]) / 0.6), anchor="mm")
+    else:
+        _paste_band(im, ease((t - A[9]) / 0.6))
+        text_a(im, (W / 2, 610), "The hardware's own way of holding light",
+               f_big, GOLD, ease((t - A[9]) / 0.7), anchor="mm")
     return im
 
 
@@ -779,6 +831,45 @@ def beat4(t):
     im = Image.new("RGBA", (W, H), BG + (255,))
     dr = ImageDraw.Draw(im)
     f_lab = F(FB, 26); f_sm = F(FR, 21); f_big = F(FB, 32); f_tick = F(FR, 19)
+
+    if t >= A[7]:
+        # ---- The close: from the working format to the file ----
+        pr = _plate("plate-stage.mp4", tail_from=0.0)
+        base = pr.frame(_pingpong(t, 0.45))
+        im.paste(base.convert("RGBA"), (0, 0))
+        dr = ImageDraw.Draw(im)
+        shade = Image.new("RGBA", (W, H), (0, 0, 0, 55))
+        im.alpha_composite(shade, (0, 0))
+        dr = ImageDraw.Draw(im)
+        _paste_top_band(im, ease((t - A[7]) / 0.6))
+        text_a(im, (110, 84), "On disk, light still needs somewhere to live",
+               f_big, FG, ease((t - A[7]) / 0.6))
+        if t < A[8]:
+            _paste_band(im, ease((t - A[7]) / 0.6))
+            text_a(im, (W / 2, 610),
+                   "Light, stored as light — saved, shipped and archived",
+                   f_lab, FG, ease((t - A[7]) / 0.6), anchor="mm")
+        elif t < A[9]:
+            _paste_band(im, ease((t - A[8]) / 0.6))
+            text_a(im, (W / 2, 592),
+                   "A working format is not a file — a file is opened years later,",
+                   f_lab, FG, ease((t - A[8]) / 0.6), anchor="mm")
+            text_a(im, (W / 2, 636),
+                   "by tools that have never met your renderer",
+                   f_lab, FG, ease((t - A[8] - 0.5) / 0.6), anchor="mm")
+        elif t < A[10]:
+            _paste_band(im, ease((t - A[9]) / 0.6))
+            text_a(im, (W / 2, 610),
+                   "Designed around half float from the first byte — built inside a film studio",
+                   f_lab, FG, ease((t - A[9]) / 0.6), anchor="mm")
+        else:
+            na = ease((t - A[10]) / 0.7)
+            text_a(im, (W / 2, 300), "OpenEXR", F(FB, 64), GOLD, na,
+                   anchor="mm")
+            _paste_band(im, na)
+            text_a(im, (W / 2, 610), "It opens the next part of this series",
+                   f_lab, FG, na, anchor="mm")
+        return im
 
     pr = _plate("plate-gpu.mp4", tail_from=0.0)
     base = pr.frame(_pingpong(t, 0.5))
@@ -847,18 +938,8 @@ def beat4(t):
                f_lab, FG, ease((t - A[6]) / 0.6), anchor="mm")
         text_a(im, (W / 2, 636), "Light, stored as light — nothing to decode",
                f_sm, MUT, ease((t - A[6] - 0.5) / 0.6), anchor="mm")
-    if t >= A[7] and t < A[8]:
-        _paste_band(im, ease((t - A[7]) / 0.6))
-        text_a(im, (W / 2, 592),
-               "Where it is not: an ordinary 8-bit texture and an alpha channel —",
-               f_lab, FG, ease((t - A[7]) / 0.6), anchor="mm")
-        text_a(im, (W / 2, 636), "You smuggle the range through instead",
-               f_lab, FG, ease((t - A[7] - 0.5) / 0.6), anchor="mm")
-    if t >= A[8]:
-        _paste_band(im, ease((t - A[8]) / 0.6))
-        text_a(im, (W / 2, 610), "And that is where RGBM comes in", f_big,
-               GOLD, ease((t - A[8]) / 0.7), anchor="mm")
     return im
+
 
 
 if __name__ == "__main__":
