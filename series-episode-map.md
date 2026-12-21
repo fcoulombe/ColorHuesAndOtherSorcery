@@ -60,6 +60,55 @@ states were written or briefed the same evening and superseded
 by amendments 2 and 3 before the records landed.
 Scoping plan: doc-review/displays-expansion-plan-2026-12-20.md.
 
+**Dec 21, 2026 (FOUR rulings — CRT move, phenomena move, new
+Optics and Lenses section — FINAL):** (1) CRT moves within
+Displays and Projectors from Ep23 to Ep27, immediately before
+Screens — the projector family now runs Projectors survey
+(23, produced), DLP (24), 3LCD (25) and LCoS (26), then CRT
+(27) and Screens (28, produced); the rest of Displays and
+Projectors is unchanged (Ep22–34). (2+3) The five phenomena
+episodes — Reflection, Refraction, Diffraction, Interference,
+Polarization — LEAVE Photography and Cameras and join the
+closing Light section, relative order kept, after Light and
+Perception and before Scattering. (4) A NEW standalone section,
+Optics and Lenses (Ep35–42), sits between Displays and
+Projectors and Photography and Cameras: the produced survey
+episode Optics and Lenses opens it at Ep35, plus seven new
+planned episodes — Convex Lens (36), Concave Lens (37), Focal
+Length (38), Lens Aberration (39), Lens Coating (40), Aspheric
+Lens (41) and Zoom Lens (42) (drafts commissioned separately;
+records only). Photography and Cameras keeps six camera
+episodes at Ep43–48 (Exposure 43, Shutter Speed 44, F-Number
+45, ISO 46, Contrast 47, White Balance 48). Downstream: Alpha
+Compositing Ep49–54; Color in Software Ep55–60; Image Codecs
+Ep61–67 (RGBM 65, OpenEXR 66, BC6H 67); Video Codecs
+Ep68–73 (CICP 73); Paint Ep74–79; Measurement Ep80–84;
+Filtering Ep85–89; Anti-Aliasing Ep90–94; Convolution
+Ep95–99; Light Ep100–108 (Light and Perception 100,
+Reflection 101, Refraction 102, Diffraction 103, Interference
+104, Polarization 105, Scattering 106, Absorption 107, Rainbow
+108 — Rainbow closes the series). Series total: **108
+episodes, 16 sections**. Scoping plan:
+doc-review/optics-section-plan-2026-12-21.md.
+
+**Dec 21, 2026 (FIFTH ruling — Light section moves up, Photography
+and Cameras renamed Cameras — FINAL):** the whole Light section
+moves up to sit immediately after Displays and Projectors, before
+Optics and Lenses; "Photography and Cameras" is renamed
+**Cameras**. Light runs Ep35–43 (Light and Perception 35,
+Reflection 36, Refraction 37, Diffraction 38, Interference 39,
+Polarization 40, Scattering 41, Absorption 42, Rainbow 43 —
+Rainbow closes the Light section, no longer the series).
+Optics and Lenses runs Ep44–51 (survey 44, Convex Lens 45,
+Concave Lens 46, Focal Length 47, Lens Aberration 48, Lens
+Coating 49, Aspheric Lens 50, Zoom Lens 51). Cameras runs
+Ep52–57. Downstream: Alpha Compositing Ep58–63; Color in
+Software Ep64–69; Image Codecs Ep70–76 (RGBM 74, OpenEXR 75,
+BC6H 76); Video Codecs Ep77–82 (CICP 82); Paint Ep83–88;
+Measurement Ep89–93; Filtering Ep94–98; Anti-Aliasing
+Ep99–103; Convolution Ep104–108 — Bilateral Filter (108)
+closes the series. Series total: **108 episodes, 16 sections**.
+
 ## Section 1 · Color Fundamentals
 
 - **1 · 1.1 — Colors Are Complicated** (`intro`) — produced
@@ -93,11 +142,11 @@ Scoping plan: doc-review/displays-expansion-plan-2026-12-20.md.
 ## Section 4 · Displays and Projectors
 
 - **22 · 4.1 — Display Fundamentals** (`display-fundamentals`) — produced
-- **23 · 4.2 — What is CRT?** (`crt`) — planned — NEW standalone (Decision R amendment 3, Dec 20, 2026) — first of the technology episodes, right after Display Fundamentals; draft commissioned separately
-- **24 · 4.3 — Projectors Technology** (`projectors`) — produced — survey episode — STAYS as the projector survey (Decision R, Dec 20, 2026); the deep-dives follow at Ep25–27
-- **25 · 4.4 — What is DLP?** (`dlp`) — planned — NEW deep-dive (Decision R, Dec 20, 2026) — expands the Projectors survey's DLP beat; scoping plan doc-review/displays-expansion-plan-2026-12-20.md; draft: doc-review/ep25-dlp-script-draft-2026-12-20.md
-- **26 · 4.5 — What is 3LCD?** (`3lcd`) — planned — NEW deep-dive (Decision R, Dec 20, 2026) — expands the Projectors survey's 3LCD beat; carries the color-brightness payoff (white vs color brightness, scoped here per the plan); scoping plan doc-review/displays-expansion-plan-2026-12-20.md; draft: doc-review/ep26-3lcd-script-draft-2026-12-20.md
-- **27 · 4.6 — What is LCoS?** (`lcos`) — planned — NEW deep-dive (Decision R, Dec 20, 2026) — expands the Projectors survey's LCoS beat; scoping plan doc-review/displays-expansion-plan-2026-12-20.md; draft: doc-review/ep27-lcos-script-draft-2026-12-20.md
+- **23 · 4.2 — Projectors Technology** (`projectors`) — produced — survey episode — STAYS as the projector survey (Decision R, Dec 20, 2026); the deep-dives follow at Ep24–26
+- **24 · 4.3 — What is DLP?** (`dlp`) — planned — NEW deep-dive (Decision R, Dec 20, 2026) — expands the Projectors survey's DLP beat; scoping plan doc-review/displays-expansion-plan-2026-12-20.md; draft: doc-review/ep24-dlp-script-draft-2026-12-20.md
+- **25 · 4.4 — What is 3LCD?** (`3lcd`) — planned — NEW deep-dive (Decision R, Dec 20, 2026) — expands the Projectors survey's 3LCD beat; carries the color-brightness payoff (white vs color brightness, scoped here per the plan); scoping plan doc-review/displays-expansion-plan-2026-12-20.md; draft: doc-review/ep25-3lcd-script-draft-2026-12-20.md
+- **26 · 4.5 — What is LCoS?** (`lcos`) — planned — NEW deep-dive (Decision R, Dec 20, 2026) — expands the Projectors survey's LCoS beat; scoping plan doc-review/displays-expansion-plan-2026-12-20.md; draft: doc-review/ep26-lcos-script-draft-2026-12-20.md
+- **27 · 4.6 — What is CRT?** (`crt`) — planned — NEW standalone (Decision R amendment 3, Dec 20, 2026) — moved within Displays Dec 21, 2026 to Ep27, immediately before Screens, after the projector family (Projectors, DLP, 3LCD, LCoS at Ep23–26); draft commissioned separately
 - **28 · 4.7 — Screens Technology** (`screens`) — produced — survey episode — STAYS as the screen survey (Decision R, Dec 20, 2026); the deep-dives follow at Ep29–33
 - **29 · 4.8 — What is LCD and Mini LED?** (`lcd-mini-led`) — planned — NEW deep-dive (Decision R, Dec 20, 2026) — expands the Screens survey's LCD and Mini LED beats; scoping plan doc-review/displays-expansion-plan-2026-12-20.md; draft: doc-review/ep29-lcd-mini-led-script-draft-2026-12-20.md
 - **30 · 4.9 — What is QLED?** (`qled`) — planned — NEW deep-dive (Decision R, Dec 20, 2026) — expands the Screens survey's QLED beat; scoping plan doc-review/displays-expansion-plan-2026-12-20.md; draft: doc-review/ep30-qled-script-draft-2026-12-20.md
@@ -106,105 +155,115 @@ Scoping plan: doc-review/displays-expansion-plan-2026-12-20.md.
 - **33 · 4.12 — What is MicroLED?** (`microled`) — planned — NEW standalone (Decision R amendment 3, Dec 20, 2026) — split out of the combined MicroLED and Plasma draft (doc-review/ep31-microled-plasma-script-draft-2026-12-20.md, superseded); re-draft commissioned separately
 - **34 · 4.13 — What is Display Calibration?** (`display-calibration`) — planned — NEW (Decision R amendment 2, Dec 20, 2026) — closes the Displays and Projectors section
 
-## Section 5 · Photography and Cameras
+## Section 5 · Light
 
-- **35 · 5.1 — What is Reflection?** (`reflection`) — planned
-- **36 · 5.2 — What is Refraction?** (`refraction`) — planned
-- **37 · 5.3 — What is Diffraction?** (`diffraction`) — planned
-- **38 · 5.4 — What is Interference?** (`interference`) — planned
-- **39 · 5.5 — What is Polarization?** (`polarization`) — planned
-- **40 · 5.6 — What is Optic and Lenses?** (`optics-lenses`) — produced — sits in Photography and Cameras (split of Light/Optics/Perception, owner plan Dec 20, 2026)
-- **41 · 5.7 — What is Exposure?** (`exposure`) — planned
-- **42 · 5.8 — What is Shutter Speed?** (`shutter-speed`) — planned — NEW (owner amendment to Decision R, Dec 20, 2026); draft commissioned separately
-- **43 · 5.9 — What is F-Number?** (`f-number`) — planned
-- **44 · 5.10 — What is ISO?** (`iso`) — planned — NEW (owner amendment to Decision R, Dec 20, 2026); draft commissioned separately
-- **45 · 5.11 — What is Contrast?** (`contrast`) — planned — NEW (owner amendment to Decision R, Dec 20, 2026); draft commissioned separately
-- **46 · 5.12 — What is White Balance?** (`white-balance`) — planned
+- **35 · 5.1 — What is Light and Perception?** (`light-perception`) — produced — heads the Light section (split of Light/Optics/Perception, owner plan Dec 20, 2026); the section moved up beside Displays and Projectors in the Dec 21, 2026 fifth ruling (was Ep98 in the 101-episode map, Ep100 in the four-rulings map)
+- **36 · 5.2 — What is Reflection?** (`reflection`) — planned — in the Light section (moved from Photography and Cameras Dec 21, 2026; was Ep35 in the 101-episode map)
+- **37 · 5.3 — What is Refraction?** (`refraction`) — planned — in the Light section (moved from Photography and Cameras Dec 21, 2026; was Ep36 in the 101-episode map)
+- **38 · 5.4 — What is Diffraction?** (`diffraction`) — planned — in the Light section (moved from Photography and Cameras Dec 21, 2026; was Ep37 in the 101-episode map)
+- **39 · 5.5 — What is Interference?** (`interference`) — planned — in the Light section (moved from Photography and Cameras Dec 21, 2026; was Ep38 in the 101-episode map)
+- **40 · 5.6 — What is Polarization?** (`polarization`) — planned — in the Light section (moved from Photography and Cameras Dec 21, 2026; was Ep39 in the 101-episode map)
+- **41 · 5.7 — What is Scattering?** (`scattering`) — planned
+- **42 · 5.8 — What is Absorption?** (`absorption`) — planned
+- **43 · 5.9 — What is a rainbow?** (`rainbow`) — script-drafted — closes the Light section at Ep43 (fifth ruling, Dec 21, 2026; no longer the series finale)
 
-## Section 6 · Alpha Compositing
+## Section 6 · Optics and Lenses
 
-- **47 · 6.1 — What is Alpha?** (`alpha`) — planned
-- **48 · 6.2 — What is Painter's Algorithm?** (`painters-algorithm`) — planned
-- **49 · 6.3 — What is Porter-Duff?** (`porter-duff`) — planned — fuller working title: "Porter-Duff: Src-Over and Friends" (the episode title for now is the short form, owner's ruling Dec 20, 2026)
-- **50 · 6.4 — What is Premultiplied Alpha?** (`premultiplied-alpha`) — planned
-- **51 · 6.5 — What is Additive and Blend Modes?** (`additive-blend-modes`) — planned
-- **52 · 6.6 — What is Linear vs Gamma Blending?** (`linear-vs-gamma-blending`) — planned
+- **44 · 6.1 — What is Optic and Lenses?** (`optics-lenses`) — produced — heads the Optics and Lenses section (Dec 21, 2026; moved from Photography and Cameras, was Ep40 in the 101-episode map and Ep35 in the four-rulings map)
+- **45 · 6.2 — What is a Convex Lens?** (`convex-lens`) — planned — NEW (Dec 21, 2026, new Optics and Lenses section); draft delivered Dec 21, 2026
+- **46 · 6.3 — What is a Concave Lens?** (`concave-lens`) — planned — NEW (Dec 21, 2026, new Optics and Lenses section); draft delivered Dec 21, 2026
+- **47 · 6.4 — What is Focal Length?** (`focal-length`) — planned — NEW (Dec 21, 2026, new Optics and Lenses section); draft delivered Dec 21, 2026
+- **48 · 6.5 — What is Lens Aberration?** (`lens-aberration`) — planned — NEW (Dec 21, 2026, new Optics and Lenses section); draft delivered Dec 21, 2026
+- **49 · 6.6 — What is a Lens Coating?** (`lens-coating`) — planned — NEW (Dec 21, 2026, new Optics and Lenses section); draft delivered Dec 21, 2026
+- **50 · 6.7 — What is an Aspheric Lens?** (`aspheric-lens`) — planned — NEW (Dec 21, 2026, new Optics and Lenses section); draft delivered Dec 21, 2026
+- **51 · 6.8 — What is a Zoom Lens?** (`zoom-lens`) — planned — NEW (Dec 21, 2026, new Optics and Lenses section); draft delivered Dec 21, 2026
 
-## Section 7 · Color in Software
+## Section 7 · Cameras
 
-- **53 · 7.1 — What is OpenColorIO?** (`opencolorio`) — planned
-- **54 · 7.2 — What is ACES?** (`aces`) — planned
-- **55 · 7.3 — What is Color in DaVinci Resolve?** (`davinci-resolve-color`) — planned
-- **56 · 7.4 — What is Color in Blender?** (`blender-color`) — planned
-- **57 · 7.5 — What is Color in Unreal Engine?** (`unreal-engine-color`) — planned
-- **58 · 7.6 — What are ICC Profiles?** (`icc-profiles`) — planned
+- **52 · 7.1 — What is Exposure?** (`exposure`) — planned
+- **53 · 7.2 — What is Shutter Speed?** (`shutter-speed`) — planned — NEW (owner amendment to Decision R, Dec 20, 2026); draft delivered Dec 20, 2026
+- **54 · 7.3 — What is F-Number?** (`f-number`) — planned
+- **55 · 7.4 — What is ISO?** (`iso`) — planned — NEW (owner amendment to Decision R, Dec 20, 2026); draft delivered Dec 20, 2026
+- **56 · 7.5 — What is Contrast?** (`contrast`) — planned — NEW (owner amendment to Decision R, Dec 20, 2026); draft delivered Dec 20, 2026
+- **57 · 7.6 — What is White Balance?** (`white-balance`) — planned
 
-## Section 8 · Image Codecs
+## Section 8 · Alpha Compositing
 
-- **59 · 8.1 — Image Codec Fundamentals** (`image-codec-fundamentals`) — planned
-- **60 · 8.2 — TGA/JPEG/PNG** (`tga-jpeg-png`) — planned
-- **61 · 8.3 — Hardware Image Codecs (DXT/ASTC)** (`hardware-image-codecs`) — planned
-- **62 · 8.4 — BC7** (`bc7`) — planned
-- **63 · 8.5 — What is RGBM?** (`rgbm`) — produced
-- **64 · 8.6 — What is OpenEXR?** (`openexr`) — produced — Episode B of the Ep21 split (Dec 20, 2026); immediately before BC6H per Decision H
-- **65 · 8.7 — What is BC6H?** (`bc6h`) — produced — cross-listed in the HDR playlist
+- **58 · 8.1 — What is Alpha?** (`alpha`) — planned
+- **59 · 8.2 — What is Painter's Algorithm?** (`painters-algorithm`) — planned
+- **60 · 8.3 — What is Porter-Duff?** (`porter-duff`) — planned — fuller working title: "Porter-Duff: Src-Over and Friends" (the episode title for now is the short form, owner's ruling Dec 20, 2026)
+- **61 · 8.4 — What is Premultiplied Alpha?** (`premultiplied-alpha`) — planned
+- **62 · 8.5 — What is Additive and Blend Modes?** (`additive-blend-modes`) — planned
+- **63 · 8.6 — What is Linear vs Gamma Blending?** (`linear-vs-gamma-blending`) — planned
 
-## Section 9 · Video Codecs
+## Section 9 · Color in Software
 
-- **66 · 9.1 — Video Codec Fundamentals** (`video-codec-fundamentals`) — planned
-- **67 · 9.2 — H.264** (`h264`) — planned
-- **68 · 9.3 — H.265** (`h265`) — planned
-- **69 · 9.4 — VP9 and Family** (`vp9-and-family`) — planned
-- **70 · 9.5 — AV1** (`av1`) — planned
-- **71 · 9.6 — What is H.273 / CICP?** (`h273-cicp`) — produced
+- **64 · 9.1 — What is OpenColorIO?** (`opencolorio`) — planned
+- **65 · 9.2 — What is ACES?** (`aces`) — planned
+- **66 · 9.3 — What is Color in DaVinci Resolve?** (`davinci-resolve-color`) — planned
+- **67 · 9.4 — What is Color in Blender?** (`blender-color`) — planned
+- **68 · 9.5 — What is Color in Unreal Engine?** (`unreal-engine-color`) — planned
+- **69 · 9.6 — What are ICC Profiles?** (`icc-profiles`) — planned
 
-## Section 10 · Paint
+## Section 10 · Image Codecs
 
-- **72 · 10.1 — How does paint work?** (`paint`) — produced
-- **73 · 10.2 — What is CMYK?** (`cmyk`) — planned
-- **74 · 10.3 — What is the Difference Between Ink and Paint?** (`ink-vs-paint`) — planned
-- **75 · 10.4 — Why Does Paint Use Yellow Instead of Green?** (`yellow-vs-green`) — planned
-- **76 · 10.5 — What is RYB?** (`ryb`) — planned
-- **77 · 10.6 — What is Kubelka-Munk?** (`kubelka-munk`) — planned
+- **70 · 10.1 — Image Codec Fundamentals** (`image-codec-fundamentals`) — planned
+- **71 · 10.2 — TGA/JPEG/PNG** (`tga-jpeg-png`) — planned
+- **72 · 10.3 — Hardware Image Codecs (DXT/ASTC)** (`hardware-image-codecs`) — planned
+- **73 · 10.4 — BC7** (`bc7`) — planned
+- **74 · 10.5 — What is RGBM?** (`rgbm`) — produced
+- **75 · 10.6 — What is OpenEXR?** (`openexr`) — produced — Episode B of the Ep21 split (Dec 20, 2026); immediately before BC6H per Decision H
+- **76 · 10.7 — What is BC6H?** (`bc6h`) — produced — cross-listed in the HDR playlist
 
-## Section 11 · Measurement
+## Section 11 · Video Codecs
 
-- **78 · 11.1 — What is Measurement?** (`measurement`) — planned
-- **79 · 11.2 — What is PSNR?** (`psnr`) — planned
-- **80 · 11.3 — What is Delta E?** (`delta-e`) — planned
-- **81 · 11.4 — What is Metamerism?** (`metamerism`) — planned
-- **82 · 11.5 — What is Gamut Coverage?** (`gamut-coverage`) — planned
+- **77 · 11.1 — Video Codec Fundamentals** (`video-codec-fundamentals`) — planned
+- **78 · 11.2 — H.264** (`h264`) — planned
+- **79 · 11.3 — H.265** (`h265`) — planned
+- **80 · 11.4 — VP9 and Family** (`vp9-and-family`) — planned
+- **81 · 11.5 — AV1** (`av1`) — planned
+- **82 · 11.6 — What is H.273 / CICP?** (`h273-cicp`) — produced
 
-## Section 12 · Filtering
+## Section 12 · Paint
 
-- **83 · 12.1 — What is Point Sampling?** (`point-sampling`) — planned
-- **84 · 12.2 — What is Bilinear Filtering?** (`bilinear-filtering`) — planned
-- **85 · 12.3 — What is Mipmapping?** (`mipmapping`) — planned
-- **86 · 12.4 — What is Trilinear Filtering?** (`trilinear-filtering`) — planned
-- **87 · 12.5 — What is Anisotropic Filtering?** (`anisotropic-filtering`) — planned
+- **83 · 12.1 — How does paint work?** (`paint`) — produced
+- **84 · 12.2 — What is CMYK?** (`cmyk`) — planned
+- **85 · 12.3 — What is the Difference Between Ink and Paint?** (`ink-vs-paint`) — planned
+- **86 · 12.4 — Why Does Paint Use Yellow Instead of Green?** (`yellow-vs-green`) — planned
+- **87 · 12.5 — What is RYB?** (`ryb`) — planned
+- **88 · 12.6 — What is Kubelka-Munk?** (`kubelka-munk`) — planned
 
-## Section 13 · Anti-Aliasing
+## Section 13 · Measurement
 
-- **88 · 13.1 — What is Aliasing?** (`aliasing`) — planned
-- **89 · 13.2 — What is Supersampling?** (`supersampling`) — planned
-- **90 · 13.3 — What is MSAA?** (`msaa`) — planned
-- **91 · 13.4 — What is FXAA?** (`fxaa`) — planned
-- **92 · 13.5 — What is TAA?** (`taa`) — planned
+- **89 · 13.1 — What is Measurement?** (`measurement`) — planned
+- **90 · 13.2 — What is PSNR?** (`psnr`) — planned
+- **91 · 13.3 — What is Delta E?** (`delta-e`) — planned
+- **92 · 13.4 — What is Metamerism?** (`metamerism`) — planned
+- **93 · 13.5 — What is Gamut Coverage?** (`gamut-coverage`) — planned
 
-## Section 14 · Convolution
+## Section 14 · Filtering
 
-- **93 · 14.1 — What is a Convolution Kernel?** (`convolution-kernel`) — planned
-- **94 · 14.2 — What is Gaussian Blur?** (`gaussian-blur`) — planned
-- **95 · 14.3 — What is Sharpening?** (`sharpening`) — planned
-- **96 · 14.4 — What is Edge Detection?** (`edge-detection`) — planned
-- **97 · 14.5 — What is a Bilateral Filter?** (`bilateral-filter`) — planned
+- **94 · 14.1 — What is Point Sampling?** (`point-sampling`) — planned
+- **95 · 14.2 — What is Bilinear Filtering?** (`bilinear-filtering`) — planned
+- **96 · 14.3 — What is Mipmapping?** (`mipmapping`) — planned
+- **97 · 14.4 — What is Trilinear Filtering?** (`trilinear-filtering`) — planned
+- **98 · 14.5 — What is Anisotropic Filtering?** (`anisotropic-filtering`) — planned
 
-## Section 15 · Light
+## Section 15 · Anti-Aliasing
 
-- **98 · 15.1 — What is Light and Perception?** (`light-perception`) — produced — heads the closing Light section (split of Light/Optics/Perception, owner plan Dec 20, 2026)
-- **99 · 15.2 — What is Scattering?** (`scattering`) — planned
-- **100 · 15.3 — What is Absorption?** (`absorption`) — planned
-- **101 · 15.4 — What is a rainbow?** (`rainbow`) — script-drafted — closes the series at Ep101 (finale framing true again, owner plan Dec 20, 2026)
+- **99 · 15.1 — What is Aliasing?** (`aliasing`) — planned
+- **100 · 15.2 — What is Supersampling?** (`supersampling`) — planned
+- **101 · 15.3 — What is MSAA?** (`msaa`) — planned
+- **102 · 15.4 — What is FXAA?** (`fxaa`) — planned
+- **103 · 15.5 — What is TAA?** (`taa`) — planned
+
+## Section 16 · Convolution
+
+- **104 · 16.1 — What is a Convolution Kernel?** (`convolution-kernel`) — planned
+- **105 · 16.2 — What is Gaussian Blur?** (`gaussian-blur`) — planned
+- **106 · 16.3 — What is Sharpening?** (`sharpening`) — planned
+- **107 · 16.4 — What is Edge Detection?** (`edge-detection`) — planned
+- **108 · 16.5 — What is a Bilateral Filter?** (`bilateral-filter`) — planned — closes the series at Ep108 (finale, fifth ruling, Dec 21, 2026)
 
 ---
 
