@@ -87,6 +87,23 @@ Feel free to ask questions or send corrections.
 
 Enjoy!
 
+Update (Dec 21, 2026, COLOR-FIRST PASS — owner adopted in the
+publishing chat Dec 21, 2026, 10:57 EST, "Adopt the color-first
+order"; implementation confirmed Dec 21, 2026, 18:55 EST; the
+parent agent mirrors the live post to this state after this
+record lands): the sections are REORDERED color-first — Alpha
+Compositing (22–27) and Color in Software (28–33) sit
+immediately after HDR; Paint (34–39) and Measurement (40–44)
+follow; Image Codecs (45–51) and Video Codecs (52–57) form the
+bridge; Screens (58–66), Projectors (67–70), Light and
+Perception (71–79), Optics and Lenses (80–87) and Cameras
+(88–93) move later; Filtering (94–98), Anti-Aliasing (99–103)
+and Convolution (104–108) are unchanged. Episodes 1–21 lines
+below are byte-identical to the previous record. Series total
+unchanged: 108 episodes, 17 sections (17 section headers in the
+TOC below).
+
+---
 — Series table of contents —
 
 — Color Fundamentals —
@@ -116,99 +133,99 @@ Episode 19 — What is Dolby Vision? (4:59) — https://youtu.be/2UHbJlfDoiQ
 Episode 20 — What is VK_EXT_swapchain_colorspace? (5:26) — https://youtu.be/jn9Xdd9bGQo
 Episode 21 — What is HDR Color Data? (5:18) — https://youtu.be/S-3LopbcTQk
 
-— Screens —
-Episode 22 — Display Fundamentals (3:29) — coming soon
-Episode 23 — Screens Technology (4:05) — coming soon
-Episode 24 — What is CRT? — coming soon
-Episode 25 — What is LCD and Mini LED? — coming soon
-Episode 26 — What is QLED? — coming soon
-Episode 27 — What is OLED? — coming soon
-Episode 28 — What is Plasma? — coming soon
-Episode 29 — What is MicroLED? — coming soon
-Episode 30 — What is Display Calibration? — coming soon
-
-— Projectors —
-Episode 31 — Projectors Technology (3:25) — coming soon
-Episode 32 — What is DLP? — coming soon
-Episode 33 — What is 3LCD? — coming soon
-Episode 34 — What is LCoS? — coming soon
-
-— Light and Perception —
-Episode 35 — What is Light and Perception? (3:50) — coming soon
-Episode 36 — What is Reflection? — coming soon
-Episode 37 — What is Refraction? — coming soon
-Episode 38 — What is Diffraction? — coming soon
-Episode 39 — What is Interference? — coming soon
-Episode 40 — What is Polarization? — coming soon
-Episode 41 — What is Scattering? — coming soon
-Episode 42 — What is Absorption? — coming soon
-Episode 43 — What is a rainbow? — coming soon
-
-— Optics and Lenses —
-Episode 44 — What is Optic and Lenses? (3:38) — coming soon
-Episode 45 — What is a Convex Lens? — coming soon
-Episode 46 — What is a Concave Lens? — coming soon
-Episode 47 — What is Focal Length? — coming soon
-Episode 48 — What is Lens Aberration? — coming soon
-Episode 49 — What is a Lens Coating? — coming soon
-Episode 50 — What is an Aspheric Lens? — coming soon
-Episode 51 — What is a Zoom Lens? — coming soon
-
-— Cameras —
-Episode 52 — What is Exposure? — coming soon
-Episode 53 — What is Shutter Speed? — coming soon
-Episode 54 — What is F-Number? — coming soon
-Episode 55 — What is ISO? — coming soon
-Episode 56 — What is Contrast? — coming soon
-Episode 57 — What is White Balance? — coming soon
-
 — Alpha Compositing —
-Episode 58 — What is Alpha? — coming soon
-Episode 59 — What is Painter's Algorithm? — coming soon
-Episode 60 — What is Porter-Duff? — coming soon
-Episode 61 — What is Premultiplied Alpha? — coming soon
-Episode 62 — What is Additive and Blend Modes? — coming soon
-Episode 63 — What is Linear vs Gamma Blending? — coming soon
+Episode 22 — What is Alpha? — coming soon
+Episode 23 — What is Painter's Algorithm? — coming soon
+Episode 24 — What is Porter-Duff? — coming soon
+Episode 25 — What is Premultiplied Alpha? — coming soon
+Episode 26 — What is Additive and Blend Modes? — coming soon
+Episode 27 — What is Linear vs Gamma Blending? — coming soon
 
 — Color in Software —
-Episode 64 — What is OpenColorIO? — coming soon
-Episode 65 — What is ACES? — coming soon
-Episode 66 — What is Color in DaVinci Resolve? — coming soon
-Episode 67 — What is Color in Blender? — coming soon
-Episode 68 — What is Color in Unreal Engine? — coming soon
-Episode 69 — What are ICC Profiles? — coming soon
-
-— Image Codecs —
-Episode 70 — Image Codec Fundamentals — coming soon
-Episode 71 — TGA/JPEG/PNG — coming soon
-Episode 72 — Hardware Image Codecs (DXT/ASTC) — coming soon
-Episode 73 — BC7 — coming soon
-Episode 74 — What is RGBM? (4:52) — coming soon
-Episode 75 — What is OpenEXR? (5:44) — coming soon
-Episode 76 — What is BC6H? (4:44) — coming soon
-
-— Video Codecs —
-Episode 77 — Video Codec Fundamentals — coming soon
-Episode 78 — H.264 — coming soon
-Episode 79 — H.265 — coming soon
-Episode 80 — VP9 and Family — coming soon
-Episode 81 — AV1 — coming soon
-Episode 82 — What is H.273 / CICP? (4:09) — coming soon
+Episode 28 — What is OpenColorIO? — coming soon
+Episode 29 — What is ACES? — coming soon
+Episode 30 — What is Color in DaVinci Resolve? — coming soon
+Episode 31 — What is Color in Blender? — coming soon
+Episode 32 — What is Color in Unreal Engine? — coming soon
+Episode 33 — What are ICC Profiles? — coming soon
 
 — Paint —
-Episode 83 — How does paint work? (2:58) — coming soon
-Episode 84 — What is CMYK? — coming soon
-Episode 85 — What is the Difference Between Ink and Paint? — coming soon
-Episode 86 — Why Does Paint Use Yellow Instead of Green? — coming soon
-Episode 87 — What is RYB? — coming soon
-Episode 88 — What is Kubelka-Munk? — coming soon
+Episode 34 — How does paint work? (2:58) — coming soon
+Episode 35 — What is CMYK? — coming soon
+Episode 36 — What is the Difference Between Ink and Paint? — coming soon
+Episode 37 — Why Does Paint Use Yellow Instead of Green? — coming soon
+Episode 38 — What is RYB? — coming soon
+Episode 39 — What is Kubelka-Munk? — coming soon
 
 — Measurement —
-Episode 89 — What is Measurement? — coming soon
-Episode 90 — What is PSNR? — coming soon
-Episode 91 — What is Delta E? — coming soon
-Episode 92 — What is Metamerism? — coming soon
-Episode 93 — What is Gamut Coverage? — coming soon
+Episode 40 — What is Measurement? — coming soon
+Episode 41 — What is PSNR? — coming soon
+Episode 42 — What is Delta E? — coming soon
+Episode 43 — What is Metamerism? — coming soon
+Episode 44 — What is Gamut Coverage? — coming soon
+
+— Image Codecs —
+Episode 45 — Image Codec Fundamentals — coming soon
+Episode 46 — TGA/JPEG/PNG — coming soon
+Episode 47 — Hardware Image Codecs (DXT/ASTC) — coming soon
+Episode 48 — BC7 — coming soon
+Episode 49 — What is RGBM? (4:52) — coming soon
+Episode 50 — What is OpenEXR? (5:44) — coming soon
+Episode 51 — What is BC6H? (4:44) — coming soon
+
+— Video Codecs —
+Episode 52 — Video Codec Fundamentals — coming soon
+Episode 53 — H.264 — coming soon
+Episode 54 — H.265 — coming soon
+Episode 55 — VP9 and Family — coming soon
+Episode 56 — AV1 — coming soon
+Episode 57 — What is H.273 / CICP? (4:09) — coming soon
+
+— Screens —
+Episode 58 — Display Fundamentals (3:29) — coming soon
+Episode 59 — Screens Technology (4:05) — coming soon
+Episode 60 — What is CRT? — coming soon
+Episode 61 — What is LCD and Mini LED? — coming soon
+Episode 62 — What is QLED? — coming soon
+Episode 63 — What is OLED? — coming soon
+Episode 64 — What is Plasma? — coming soon
+Episode 65 — What is MicroLED? — coming soon
+Episode 66 — What is Display Calibration? — coming soon
+
+— Projectors —
+Episode 67 — Projectors Technology (3:25) — coming soon
+Episode 68 — What is DLP? — coming soon
+Episode 69 — What is 3LCD? — coming soon
+Episode 70 — What is LCoS? — coming soon
+
+— Light and Perception —
+Episode 71 — What is Light and Perception? (3:50) — coming soon
+Episode 72 — What is Reflection? — coming soon
+Episode 73 — What is Refraction? — coming soon
+Episode 74 — What is Diffraction? — coming soon
+Episode 75 — What is Interference? — coming soon
+Episode 76 — What is Polarization? — coming soon
+Episode 77 — What is Scattering? — coming soon
+Episode 78 — What is Absorption? — coming soon
+Episode 79 — What is a Rainbow? — coming soon
+
+— Optics and Lenses —
+Episode 80 — What is Optic and Lenses? (3:38) — coming soon
+Episode 81 — What is a Convex Lens? — coming soon
+Episode 82 — What is a Concave Lens? — coming soon
+Episode 83 — What is Focal Length? — coming soon
+Episode 84 — What is Lens Aberration? — coming soon
+Episode 85 — What is a Lens Coating? — coming soon
+Episode 86 — What is an Aspheric Lens? — coming soon
+Episode 87 — What is a Zoom Lens? — coming soon
+
+— Cameras —
+Episode 88 — What is Exposure? — coming soon
+Episode 89 — What is Shutter Speed? — coming soon
+Episode 90 — What is F-Number? — coming soon
+Episode 91 — What is ISO? — coming soon
+Episode 92 — What is Contrast? — coming soon
+Episode 93 — What is White Balance? — coming soon
 
 — Filtering —
 Episode 94 — What is Point Sampling? — coming soon

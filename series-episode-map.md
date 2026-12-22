@@ -132,6 +132,24 @@ everything from Ep35 on is unchanged (the Light and
 Perception rename stands). Series total unchanged: **108
 episodes, 17 sections**.
 
+**Dec 21, 2026 (COLOR-FIRST PASS — owner adopted in the publishing
+chat Dec 21, 2026, 10:57 EST, "Adopt the color-first order";
+implementation confirmed Dec 21, 2026, 18:55 EST):** the sections
+are REORDERED so the directly color-relevant material comes first
+and the highly-related-but-not-directly-color material moves
+later. **Alpha Compositing (22–27)** and **Color in Software
+(28–33)** now sit immediately after HDR, followed by **Paint
+(34–39)** and **Measurement (40–44)**; the codec sections form
+the bridge (Image Codecs 45–51, Video Codecs 52–57); the
+hardware / perception / capture block follows (Screens 58–66,
+Projectors 67–70, Light and Perception 71–79, Optics and Lenses
+80–87, Cameras 88–93); Filtering (94–98), Anti-Aliasing
+(99–103) and Convolution (104–108) are unchanged at the end.
+Episodes 1–21 keep their numbers. Internal episode order inside
+each section is unchanged. Series total unchanged: **108
+episodes, 17 sections**. Spoken cross-reference audit under the
+new order: doc-review/color-first-xref-audit-2026-12-21.md.
+
 ## Section 1 · Color Fundamentals
 
 - **1 · 1.1 — Colors Are Complicated** (`intro`) — produced
@@ -162,110 +180,110 @@ episodes, 17 sections**.
 - **20 · 3.6 — What is VK_EXT_swapchain_colorspace?** (`swapchain-colorspace`) — produced
 - **21 · 3.7 — What is HDR Color Data?** (`hdr-color-data`) — produced — Episode A of the Ep21 split (Dec 20, 2026); closes the HDR section
 
-## Section 4 · Screens
+## Section 4 · Alpha Compositing
 
-- **22 · 4.1 — Display Fundamentals** (`display-fundamentals`) — produced
-- **23 · 4.2 — Screens Technology** (`screens`) — produced — survey episode — STAYS as the screen survey (Decision R, Dec 20, 2026); moved to Ep23 in the Dec 21, 2026 (04:46 EST) reorder; heads the Screens section's technology episodes after the Dec 21, 2026 (04:56 EST) split; the flat-panel deep-dives follow at Ep25–29
-- **24 · 4.3 — What is CRT?** (`crt`) — planned — NEW standalone (Decision R amendment 3, Dec 20, 2026) — moved within the display block Dec 21, 2026: to Ep27 in the four-rulings pass, to Ep24 in the 04:46 EST reorder, and confirmed at Ep24 in the 04:56 EST split, immediately after Screens; draft: doc-review/ep24-crt-script-draft-2026-12-20.md
-- **25 · 4.4 — What is LCD and Mini LED?** (`lcd-mini-led`) — planned — NEW deep-dive (Decision R, Dec 20, 2026) — expands the Screens survey's LCD and Mini LED beats; moved from Ep29 to Ep25 in the Dec 21, 2026 (04:56 EST) split; scoping plan doc-review/displays-expansion-plan-2026-12-20.md; draft: doc-review/ep25-lcd-mini-led-script-draft-2026-12-20.md
-- **26 · 4.5 — What is QLED?** (`qled`) — planned — NEW deep-dive (Decision R, Dec 20, 2026) — expands the Screens survey's QLED beat; moved from Ep30 to Ep26 in the Dec 21, 2026 (04:56 EST) split; scoping plan doc-review/displays-expansion-plan-2026-12-20.md; draft: doc-review/ep26-qled-script-draft-2026-12-20.md
-- **27 · 4.6 — What is OLED?** (`oled`) — planned — NEW deep-dive (Decision R, Dec 20, 2026) — expands the Screens survey's OLED beat; moved from Ep31 to Ep27 in the Dec 21, 2026 (04:56 EST) split; scoping plan doc-review/displays-expansion-plan-2026-12-20.md; draft: doc-review/ep27-oled-script-draft-2026-12-20.md
-- **28 · 4.7 — What is Plasma?** (`plasma`) — planned — NEW standalone (Decision R amendment 3, Dec 20, 2026) — split out of the combined MicroLED and Plasma draft (doc-review/ep31-microled-plasma-script-draft-2026-12-20.md, superseded); renumbered draft: doc-review/ep28-plasma-script-draft-2026-12-20.md
-- **29 · 4.8 — What is MicroLED?** (`microled`) — planned — NEW standalone (Decision R amendment 3, Dec 20, 2026) — split out of the combined MicroLED and Plasma draft (doc-review/ep31-microled-plasma-script-draft-2026-12-20.md, superseded); renumbered draft: doc-review/ep29-microled-script-draft-2026-12-20.md
-- **30 · 4.9 — What is Display Calibration?** (`display-calibration`) — planned — NEW (Decision R amendment 2, Dec 20, 2026) — closes the Screens section (moved from Ep34 to Ep30 in the Dec 21, 2026 (04:56 EST) split); draft: doc-review/ep30-display-calibration-script-draft-2026-12-20.md
+- **22 · 4.1 — What is Alpha?** (`alpha`) — planned — moved from Ep58 to Ep22 in the Dec 21, 2026 color-first pass
+- **23 · 4.2 — What is Painter's Algorithm?** (`painters-algorithm`) — planned — moved from Ep59 to Ep23 in the Dec 21, 2026 color-first pass
+- **24 · 4.3 — What is Porter-Duff?** (`porter-duff`) — planned — fuller working title: "Porter-Duff: Src-Over and Friends" (the episode title for now is the short form, owner's ruling Dec 20, 2026) — moved from Ep60 to Ep24 in the Dec 21, 2026 color-first pass
+- **25 · 4.4 — What is Premultiplied Alpha?** (`premultiplied-alpha`) — planned — moved from Ep61 to Ep25 in the Dec 21, 2026 color-first pass
+- **26 · 4.5 — What is Additive and Blend Modes?** (`additive-blend-modes`) — planned — moved from Ep62 to Ep26 in the Dec 21, 2026 color-first pass
+- **27 · 4.6 — What is Linear vs Gamma Blending?** (`linear-vs-gamma-blending`) — planned — moved from Ep63 to Ep27 in the Dec 21, 2026 color-first pass
 
-## Section 5 · Projectors
+## Section 5 · Color in Software
 
-- **31 · 6.1 — Projectors Technology** (`projectors`) — produced — survey episode — STAYS as the projector survey (Decision R, Dec 20, 2026); moved to Ep25 in the Dec 21, 2026 (04:46 EST) reorder, then to Ep31 in the 04:56 EST split, where it OPENS the new Projectors section; the deep-dives follow at Ep32–34
-- **32 · 6.2 — What is DLP?** (`dlp`) — planned — NEW deep-dive (Decision R, Dec 20, 2026) — expands the Projectors survey's DLP beat; scoping plan doc-review/displays-expansion-plan-2026-12-20.md; draft: doc-review/ep32-dlp-script-draft-2026-12-20.md
-- **33 · 6.3 — What is 3LCD?** (`3lcd`) — planned — NEW deep-dive (Decision R, Dec 20, 2026) — expands the Projectors survey's 3LCD beat; carries the color-brightness payoff (white vs color brightness, scoped here per the plan); scoping plan doc-review/displays-expansion-plan-2026-12-20.md; draft: doc-review/ep33-3lcd-script-draft-2026-12-20.md
-- **34 · 6.4 — What is LCoS?** (`lcos`) — planned — NEW deep-dive (Decision R, Dec 20, 2026) — expands the Projectors survey's LCoS beat and closes the Projectors section; scoping plan doc-review/displays-expansion-plan-2026-12-20.md; draft: doc-review/ep34-lcos-script-draft-2026-12-20.md
+- **28 · 5.1 — What is OpenColorIO?** (`opencolorio`) — planned — moved from Ep64 to Ep28 in the Dec 21, 2026 color-first pass
+- **29 · 5.2 — What is ACES?** (`aces`) — planned — moved from Ep65 to Ep29 in the Dec 21, 2026 color-first pass
+- **30 · 5.3 — What is Color in DaVinci Resolve?** (`davinci-resolve-color`) — planned — moved from Ep66 to Ep30 in the Dec 21, 2026 color-first pass
+- **31 · 5.4 — What is Color in Blender?** (`blender-color`) — planned — moved from Ep67 to Ep31 in the Dec 21, 2026 color-first pass
+- **32 · 5.5 — What is Color in Unreal Engine?** (`unreal-engine-color`) — planned — moved from Ep68 to Ep32 in the Dec 21, 2026 color-first pass
+- **33 · 5.6 — What are ICC Profiles?** (`icc-profiles`) — planned — moved from Ep69 to Ep33 in the Dec 21, 2026 color-first pass
 
-## Section 6 · Light and Perception
+## Section 6 · Paint
 
-- **35 · 6.1 — What is Light and Perception?** (`light-perception`) — produced — heads the Light and Perception section (split of Light/Optics/Perception, owner plan Dec 20, 2026); the section moved up beside Displays and Projectors in the Dec 21, 2026 fifth ruling (was Ep98 in the 101-episode map, Ep100 in the four-rulings map) and was renamed Light and Perception in the Dec 21, 2026 (04:46 EST) pass
-- **36 · 6.2 — What is Reflection?** (`reflection`) — planned — in the Light and Perception section (moved from Photography and Cameras Dec 21, 2026; was Ep35 in the 101-episode map)
-- **37 · 6.3 — What is Refraction?** (`refraction`) — planned — in the Light and Perception section (moved from Photography and Cameras Dec 21, 2026; was Ep36 in the 101-episode map)
-- **38 · 6.4 — What is Diffraction?** (`diffraction`) — planned — in the Light and Perception section (moved from Photography and Cameras Dec 21, 2026; was Ep37 in the 101-episode map)
-- **39 · 6.5 — What is Interference?** (`interference`) — planned — in the Light and Perception section (moved from Photography and Cameras Dec 21, 2026; was Ep38 in the 101-episode map)
-- **40 · 6.6 — What is Polarization?** (`polarization`) — planned — in the Light and Perception section (moved from Photography and Cameras Dec 21, 2026; was Ep39 in the 101-episode map)
-- **41 · 6.7 — What is Scattering?** (`scattering`) — planned
-- **42 · 6.8 — What is Absorption?** (`absorption`) — planned
-- **43 · 6.9 — What is a Rainbow?** (`rainbow`) — script-drafted — closes the Light and Perception section at Ep43 (fifth ruling, Dec 21, 2026; no longer the series finale)
+- **34 · 6.1 — How does paint work?** (`paint`) — produced — moved from Ep83 to Ep34 in the Dec 21, 2026 color-first pass
+- **35 · 6.2 — What is CMYK?** (`cmyk`) — planned — moved from Ep84 to Ep35 in the Dec 21, 2026 color-first pass
+- **36 · 6.3 — What is the Difference Between Ink and Paint?** (`ink-vs-paint`) — planned — moved from Ep85 to Ep36 in the Dec 21, 2026 color-first pass
+- **37 · 6.4 — Why Does Paint Use Yellow Instead of Green?** (`yellow-vs-green`) — planned — moved from Ep86 to Ep37 in the Dec 21, 2026 color-first pass
+- **38 · 6.5 — What is RYB?** (`ryb`) — planned — moved from Ep87 to Ep38 in the Dec 21, 2026 color-first pass
+- **39 · 6.6 — What is Kubelka-Munk?** (`kubelka-munk`) — planned — moved from Ep88 to Ep39 in the Dec 21, 2026 color-first pass
 
-## Section 7 · Optics and Lenses
+## Section 7 · Measurement
 
-- **44 · 7.1 — What is Optic and Lenses?** (`optics-lenses`) — produced — heads the Optics and Lenses section (Dec 21, 2026; moved from Photography and Cameras, was Ep40 in the 101-episode map and Ep35 in the four-rulings map)
-- **45 · 7.2 — What is a Convex Lens?** (`convex-lens`) — planned — NEW (Dec 21, 2026, new Optics and Lenses section); draft delivered Dec 21, 2026
-- **46 · 7.3 — What is a Concave Lens?** (`concave-lens`) — planned — NEW (Dec 21, 2026, new Optics and Lenses section); draft delivered Dec 21, 2026
-- **47 · 7.4 — What is Focal Length?** (`focal-length`) — planned — NEW (Dec 21, 2026, new Optics and Lenses section); draft delivered Dec 21, 2026
-- **48 · 7.5 — What is Lens Aberration?** (`lens-aberration`) — planned — NEW (Dec 21, 2026, new Optics and Lenses section); draft delivered Dec 21, 2026
-- **49 · 7.6 — What is a Lens Coating?** (`lens-coating`) — planned — NEW (Dec 21, 2026, new Optics and Lenses section); draft delivered Dec 21, 2026
-- **50 · 7.7 — What is an Aspheric Lens?** (`aspheric-lens`) — planned — NEW (Dec 21, 2026, new Optics and Lenses section); draft delivered Dec 21, 2026
-- **51 · 7.8 — What is a Zoom Lens?** (`zoom-lens`) — planned — NEW (Dec 21, 2026, new Optics and Lenses section); draft delivered Dec 21, 2026
+- **40 · 7.1 — What is Measurement?** (`measurement`) — planned — moved from Ep89 to Ep40 in the Dec 21, 2026 color-first pass
+- **41 · 7.2 — What is PSNR?** (`psnr`) — planned — moved from Ep90 to Ep41 in the Dec 21, 2026 color-first pass
+- **42 · 7.3 — What is Delta E?** (`delta-e`) — planned — moved from Ep91 to Ep42 in the Dec 21, 2026 color-first pass
+- **43 · 7.4 — What is Metamerism?** (`metamerism`) — planned — moved from Ep92 to Ep43 in the Dec 21, 2026 color-first pass
+- **44 · 7.5 — What is Gamut Coverage?** (`gamut-coverage`) — planned — moved from Ep93 to Ep44 in the Dec 21, 2026 color-first pass
 
-## Section 8 · Cameras
+## Section 8 · Image Codecs
 
-- **52 · 8.1 — What is Exposure?** (`exposure`) — planned
-- **53 · 8.2 — What is Shutter Speed?** (`shutter-speed`) — planned — NEW (owner amendment to Decision R, Dec 20, 2026); draft delivered Dec 20, 2026
-- **54 · 8.3 — What is F-Number?** (`f-number`) — planned
-- **55 · 8.4 — What is ISO?** (`iso`) — planned — NEW (owner amendment to Decision R, Dec 20, 2026); draft delivered Dec 20, 2026
-- **56 · 8.5 — What is Contrast?** (`contrast`) — planned — NEW (owner amendment to Decision R, Dec 20, 2026); draft delivered Dec 20, 2026
-- **57 · 8.6 — What is White Balance?** (`white-balance`) — planned
+- **45 · 8.1 — Image Codec Fundamentals** (`image-codec-fundamentals`) — planned — moved from Ep70 to Ep45 in the Dec 21, 2026 color-first pass
+- **46 · 8.2 — TGA/JPEG/PNG** (`tga-jpeg-png`) — planned — moved from Ep71 to Ep46 in the Dec 21, 2026 color-first pass
+- **47 · 8.3 — Hardware Image Codecs (DXT/ASTC)** (`hardware-image-codecs`) — planned — moved from Ep72 to Ep47 in the Dec 21, 2026 color-first pass
+- **48 · 8.4 — BC7** (`bc7`) — planned — moved from Ep73 to Ep48 in the Dec 21, 2026 color-first pass
+- **49 · 8.5 — What is RGBM?** (`rgbm`) — produced — moved from Ep74 to Ep49 in the Dec 21, 2026 color-first pass
+- **50 · 8.6 — What is OpenEXR?** (`openexr`) — produced — Episode B of the Ep21 split (Dec 20, 2026); immediately before BC6H per Decision H — moved from Ep75 to Ep50 in the Dec 21, 2026 color-first pass
+- **51 · 8.7 — What is BC6H?** (`bc6h`) — produced — cross-listed in the HDR playlist — moved from Ep76 to Ep51 in the Dec 21, 2026 color-first pass
 
-## Section 9 · Alpha Compositing
+## Section 9 · Video Codecs
 
-- **58 · 9.1 — What is Alpha?** (`alpha`) — planned
-- **59 · 9.2 — What is Painter's Algorithm?** (`painters-algorithm`) — planned
-- **60 · 9.3 — What is Porter-Duff?** (`porter-duff`) — planned — fuller working title: "Porter-Duff: Src-Over and Friends" (the episode title for now is the short form, owner's ruling Dec 20, 2026)
-- **61 · 9.4 — What is Premultiplied Alpha?** (`premultiplied-alpha`) — planned
-- **62 · 9.5 — What is Additive and Blend Modes?** (`additive-blend-modes`) — planned
-- **63 · 9.6 — What is Linear vs Gamma Blending?** (`linear-vs-gamma-blending`) — planned
+- **52 · 9.1 — Video Codec Fundamentals** (`video-codec-fundamentals`) — planned — moved from Ep77 to Ep52 in the Dec 21, 2026 color-first pass
+- **53 · 9.2 — H.264** (`h264`) — planned — moved from Ep78 to Ep53 in the Dec 21, 2026 color-first pass
+- **54 · 9.3 — H.265** (`h265`) — planned — moved from Ep79 to Ep54 in the Dec 21, 2026 color-first pass
+- **55 · 9.4 — VP9 and Family** (`vp9-and-family`) — planned — moved from Ep80 to Ep55 in the Dec 21, 2026 color-first pass
+- **56 · 9.5 — AV1** (`av1`) — planned — moved from Ep81 to Ep56 in the Dec 21, 2026 color-first pass
+- **57 · 9.6 — What is H.273 / CICP?** (`h273-cicp`) — produced — moved from Ep82 to Ep57 in the Dec 21, 2026 color-first pass
 
-## Section 10 · Color in Software
+## Section 10 · Screens
 
-- **64 · 10.1 — What is OpenColorIO?** (`opencolorio`) — planned
-- **65 · 10.2 — What is ACES?** (`aces`) — planned
-- **66 · 10.3 — What is Color in DaVinci Resolve?** (`davinci-resolve-color`) — planned
-- **67 · 10.4 — What is Color in Blender?** (`blender-color`) — planned
-- **68 · 10.5 — What is Color in Unreal Engine?** (`unreal-engine-color`) — planned
-- **69 · 10.6 — What are ICC Profiles?** (`icc-profiles`) — planned
+- **58 · 10.1 — Display Fundamentals** (`display-fundamentals`) — produced — moved from Ep22 to Ep58 in the Dec 21, 2026 color-first pass
+- **59 · 10.2 — Screens Technology** (`screens`) — produced — survey episode — STAYS as the screen survey (Decision R, Dec 20, 2026); moved to Ep23 in the Dec 21, 2026 (04:46 EST) reorder; heads the Screens section's technology episodes after the Dec 21, 2026 (04:56 EST) split; the flat-panel deep-dives follow at Ep61–65 — moved from Ep23 to Ep59 in the Dec 21, 2026 color-first pass
+- **60 · 10.3 — What is CRT?** (`crt`) — planned — NEW standalone (Decision R amendment 3, Dec 20, 2026) — moved within the display block Dec 21, 2026: to Ep27 in the four-rulings pass, to Ep24 in the 04:46 EST reorder, and confirmed at Ep24 in the 04:56 EST split, immediately after Screens; draft: doc-review/ep60-crt-script-draft-2026-12-20.md — moved from Ep24 to Ep60 in the Dec 21, 2026 color-first pass
+- **61 · 10.4 — What is LCD and Mini LED?** (`lcd-mini-led`) — planned — NEW deep-dive (Decision R, Dec 20, 2026) — expands the Screens survey's LCD and Mini LED beats; moved from Ep29 to Ep25 in the Dec 21, 2026 (04:56 EST) split; scoping plan doc-review/displays-expansion-plan-2026-12-20.md; draft: doc-review/ep61-lcd-mini-led-script-draft-2026-12-20.md — moved from Ep25 to Ep61 in the Dec 21, 2026 color-first pass
+- **62 · 10.5 — What is QLED?** (`qled`) — planned — NEW deep-dive (Decision R, Dec 20, 2026) — expands the Screens survey's QLED beat; moved from Ep30 to Ep26 in the Dec 21, 2026 (04:56 EST) split; scoping plan doc-review/displays-expansion-plan-2026-12-20.md; draft: doc-review/ep62-qled-script-draft-2026-12-20.md — moved from Ep26 to Ep62 in the Dec 21, 2026 color-first pass
+- **63 · 10.6 — What is OLED?** (`oled`) — planned — NEW deep-dive (Decision R, Dec 20, 2026) — expands the Screens survey's OLED beat; moved from Ep31 to Ep27 in the Dec 21, 2026 (04:56 EST) split; scoping plan doc-review/displays-expansion-plan-2026-12-20.md; draft: doc-review/ep63-oled-script-draft-2026-12-20.md — moved from Ep27 to Ep63 in the Dec 21, 2026 color-first pass
+- **64 · 10.7 — What is Plasma?** (`plasma`) — planned — NEW standalone (Decision R amendment 3, Dec 20, 2026) — split out of the combined MicroLED and Plasma draft (doc-review/ep31-microled-plasma-script-draft-2026-12-20.md, superseded); renumbered draft: doc-review/ep64-plasma-script-draft-2026-12-20.md — moved from Ep28 to Ep64 in the Dec 21, 2026 color-first pass
+- **65 · 10.8 — What is MicroLED?** (`microled`) — planned — NEW standalone (Decision R amendment 3, Dec 20, 2026) — split out of the combined MicroLED and Plasma draft (doc-review/ep31-microled-plasma-script-draft-2026-12-20.md, superseded); renumbered draft: doc-review/ep65-microled-script-draft-2026-12-20.md — moved from Ep29 to Ep65 in the Dec 21, 2026 color-first pass
+- **66 · 10.9 — What is Display Calibration?** (`display-calibration`) — planned — NEW (Decision R amendment 2, Dec 20, 2026) — closes the Screens section (moved from Ep34 to Ep30 in the Dec 21, 2026 (04:56 EST) split); draft: doc-review/ep66-display-calibration-script-draft-2026-12-20.md — moved from Ep30 to Ep66 in the Dec 21, 2026 color-first pass
 
-## Section 11 · Image Codecs
+## Section 11 · Projectors
 
-- **70 · 11.1 — Image Codec Fundamentals** (`image-codec-fundamentals`) — planned
-- **71 · 11.2 — TGA/JPEG/PNG** (`tga-jpeg-png`) — planned
-- **72 · 11.3 — Hardware Image Codecs (DXT/ASTC)** (`hardware-image-codecs`) — planned
-- **73 · 11.4 — BC7** (`bc7`) — planned
-- **74 · 11.5 — What is RGBM?** (`rgbm`) — produced
-- **75 · 11.6 — What is OpenEXR?** (`openexr`) — produced — Episode B of the Ep21 split (Dec 20, 2026); immediately before BC6H per Decision H
-- **76 · 11.7 — What is BC6H?** (`bc6h`) — produced — cross-listed in the HDR playlist
+- **67 · 11.1 — Projectors Technology** (`projectors`) — produced — survey episode — STAYS as the projector survey (Decision R, Dec 20, 2026); moved to Ep25 in the Dec 21, 2026 (04:46 EST) reorder, then to Ep31 in the 04:56 EST split, where it OPENS the new Projectors section; the deep-dives follow at Ep68–70 — moved from Ep31 to Ep67 in the Dec 21, 2026 color-first pass
+- **68 · 11.2 — What is DLP?** (`dlp`) — planned — NEW deep-dive (Decision R, Dec 20, 2026) — expands the Projectors survey's DLP beat; scoping plan doc-review/displays-expansion-plan-2026-12-20.md; draft: doc-review/ep68-dlp-script-draft-2026-12-20.md — moved from Ep32 to Ep68 in the Dec 21, 2026 color-first pass
+- **69 · 11.3 — What is 3LCD?** (`3lcd`) — planned — NEW deep-dive (Decision R, Dec 20, 2026) — expands the Projectors survey's 3LCD beat; carries the color-brightness payoff (white vs color brightness, scoped here per the plan); scoping plan doc-review/displays-expansion-plan-2026-12-20.md; draft: doc-review/ep69-3lcd-script-draft-2026-12-20.md — moved from Ep33 to Ep69 in the Dec 21, 2026 color-first pass
+- **70 · 11.4 — What is LCoS?** (`lcos`) — planned — NEW deep-dive (Decision R, Dec 20, 2026) — expands the Projectors survey's LCoS beat and closes the Projectors section; scoping plan doc-review/displays-expansion-plan-2026-12-20.md; draft: doc-review/ep70-lcos-script-draft-2026-12-20.md — moved from Ep34 to Ep70 in the Dec 21, 2026 color-first pass
 
-## Section 12 · Video Codecs
+## Section 12 · Light and Perception
 
-- **77 · 12.1 — Video Codec Fundamentals** (`video-codec-fundamentals`) — planned
-- **78 · 12.2 — H.264** (`h264`) — planned
-- **79 · 12.3 — H.265** (`h265`) — planned
-- **80 · 12.4 — VP9 and Family** (`vp9-and-family`) — planned
-- **81 · 12.5 — AV1** (`av1`) — planned
-- **82 · 12.6 — What is H.273 / CICP?** (`h273-cicp`) — produced
+- **71 · 12.1 — What is Light and Perception?** (`light-perception`) — produced — heads the Light and Perception section (split of Light/Optics/Perception, owner plan Dec 20, 2026); the section moved up beside Displays and Projectors in the Dec 21, 2026 fifth ruling (was Ep98 in the 101-episode map, Ep100 in the four-rulings map) and was renamed Light and Perception in the Dec 21, 2026 (04:46 EST) pass — moved from Ep35 to Ep71 in the Dec 21, 2026 color-first pass
+- **72 · 12.2 — What is Reflection?** (`reflection`) — planned — in the Light and Perception section (moved from Photography and Cameras Dec 21, 2026; was Ep35 in the 101-episode map) — moved from Ep36 to Ep72 in the Dec 21, 2026 color-first pass
+- **73 · 12.3 — What is Refraction?** (`refraction`) — planned — in the Light and Perception section (moved from Photography and Cameras Dec 21, 2026; was Ep36 in the 101-episode map) — moved from Ep37 to Ep73 in the Dec 21, 2026 color-first pass
+- **74 · 12.4 — What is Diffraction?** (`diffraction`) — planned — in the Light and Perception section (moved from Photography and Cameras Dec 21, 2026; was Ep37 in the 101-episode map) — moved from Ep38 to Ep74 in the Dec 21, 2026 color-first pass
+- **75 · 12.5 — What is Interference?** (`interference`) — planned — in the Light and Perception section (moved from Photography and Cameras Dec 21, 2026; was Ep38 in the 101-episode map) — moved from Ep39 to Ep75 in the Dec 21, 2026 color-first pass
+- **76 · 12.6 — What is Polarization?** (`polarization`) — planned — in the Light and Perception section (moved from Photography and Cameras Dec 21, 2026; was Ep39 in the 101-episode map) — moved from Ep40 to Ep76 in the Dec 21, 2026 color-first pass
+- **77 · 12.7 — What is Scattering?** (`scattering`) — planned — moved from Ep41 to Ep77 in the Dec 21, 2026 color-first pass
+- **78 · 12.8 — What is Absorption?** (`absorption`) — planned — moved from Ep42 to Ep78 in the Dec 21, 2026 color-first pass
+- **79 · 12.9 — What is a Rainbow?** (`rainbow`) — script-drafted — closes the Light and Perception section at Ep79 (fifth ruling, Dec 21, 2026; no longer the series finale) — moved from Ep43 to Ep79 in the Dec 21, 2026 color-first pass
 
-## Section 13 · Paint
+## Section 13 · Optics and Lenses
 
-- **83 · 13.1 — How does paint work?** (`paint`) — produced
-- **84 · 13.2 — What is CMYK?** (`cmyk`) — planned
-- **85 · 13.3 — What is the Difference Between Ink and Paint?** (`ink-vs-paint`) — planned
-- **86 · 13.4 — Why Does Paint Use Yellow Instead of Green?** (`yellow-vs-green`) — planned
-- **87 · 13.5 — What is RYB?** (`ryb`) — planned
-- **88 · 13.6 — What is Kubelka-Munk?** (`kubelka-munk`) — planned
+- **80 · 13.1 — What is Optic and Lenses?** (`optics-lenses`) — produced — heads the Optics and Lenses section (Dec 21, 2026; moved from Photography and Cameras, was Ep40 in the 101-episode map and Ep35 in the four-rulings map) — moved from Ep44 to Ep80 in the Dec 21, 2026 color-first pass
+- **81 · 13.2 — What is a Convex Lens?** (`convex-lens`) — planned — NEW (Dec 21, 2026, new Optics and Lenses section); draft delivered Dec 21, 2026 — moved from Ep45 to Ep81 in the Dec 21, 2026 color-first pass
+- **82 · 13.3 — What is a Concave Lens?** (`concave-lens`) — planned — NEW (Dec 21, 2026, new Optics and Lenses section); draft delivered Dec 21, 2026 — moved from Ep46 to Ep82 in the Dec 21, 2026 color-first pass
+- **83 · 13.4 — What is Focal Length?** (`focal-length`) — planned — NEW (Dec 21, 2026, new Optics and Lenses section); draft delivered Dec 21, 2026 — moved from Ep47 to Ep83 in the Dec 21, 2026 color-first pass
+- **84 · 13.5 — What is Lens Aberration?** (`lens-aberration`) — planned — NEW (Dec 21, 2026, new Optics and Lenses section); draft delivered Dec 21, 2026 — moved from Ep48 to Ep84 in the Dec 21, 2026 color-first pass
+- **85 · 13.6 — What is a Lens Coating?** (`lens-coating`) — planned — NEW (Dec 21, 2026, new Optics and Lenses section); draft delivered Dec 21, 2026 — moved from Ep49 to Ep85 in the Dec 21, 2026 color-first pass
+- **86 · 13.7 — What is an Aspheric Lens?** (`aspheric-lens`) — planned — NEW (Dec 21, 2026, new Optics and Lenses section); draft delivered Dec 21, 2026 — moved from Ep50 to Ep86 in the Dec 21, 2026 color-first pass
+- **87 · 13.8 — What is a Zoom Lens?** (`zoom-lens`) — planned — NEW (Dec 21, 2026, new Optics and Lenses section); draft delivered Dec 21, 2026 — moved from Ep51 to Ep87 in the Dec 21, 2026 color-first pass
 
-## Section 14 · Measurement
+## Section 14 · Cameras
 
-- **89 · 14.1 — What is Measurement?** (`measurement`) — planned
-- **90 · 14.2 — What is PSNR?** (`psnr`) — planned
-- **91 · 14.3 — What is Delta E?** (`delta-e`) — planned
-- **92 · 14.4 — What is Metamerism?** (`metamerism`) — planned
-- **93 · 14.5 — What is Gamut Coverage?** (`gamut-coverage`) — planned
+- **88 · 14.1 — What is Exposure?** (`exposure`) — planned — moved from Ep52 to Ep88 in the Dec 21, 2026 color-first pass
+- **89 · 14.2 — What is Shutter Speed?** (`shutter-speed`) — planned — NEW (owner amendment to Decision R, Dec 20, 2026); draft delivered Dec 20, 2026 — moved from Ep53 to Ep89 in the Dec 21, 2026 color-first pass
+- **90 · 14.3 — What is F-Number?** (`f-number`) — planned — moved from Ep54 to Ep90 in the Dec 21, 2026 color-first pass
+- **91 · 14.4 — What is ISO?** (`iso`) — planned — NEW (owner amendment to Decision R, Dec 20, 2026); draft delivered Dec 20, 2026 — moved from Ep55 to Ep91 in the Dec 21, 2026 color-first pass
+- **92 · 14.5 — What is Contrast?** (`contrast`) — planned — NEW (owner amendment to Decision R, Dec 20, 2026); draft delivered Dec 20, 2026 — moved from Ep56 to Ep92 in the Dec 21, 2026 color-first pass
+- **93 · 14.6 — What is White Balance?** (`white-balance`) — planned — moved from Ep57 to Ep93 in the Dec 21, 2026 color-first pass
 
 ## Section 15 · Filtering
 

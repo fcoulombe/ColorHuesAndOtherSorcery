@@ -1,4 +1,4 @@
-# Episode 43 — What is a rainbow? — SCRIPT DRAFT (Dec 4, 2026)
+# Episode 43 — What is a Rainbow? — SCRIPT DRAFT (Dec 4, 2026)
 
 DRAFT for the owner's approval. Not yet produced: no episode folder, no
 narration recorded, no clips built. Written Dec 4, 2026 to the owner's

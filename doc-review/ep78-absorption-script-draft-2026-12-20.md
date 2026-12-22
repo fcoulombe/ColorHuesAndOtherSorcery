@@ -11,7 +11,7 @@ light simulation computes.
 Placement: Episode 42, eighth episode of the Light and Perception section
 (Episodes 35–43), which follows Displays and Projectors. It follows
 Episode 41, "What is Scattering?", and immediately precedes
-Episode 43, "What is a rainbow?", the section finale. Its closing beat
+Episode 43, "What is a Rainbow?", the section finale. Its closing beat
 is written to hand the section to the rainbow: absorption has
 been about what matter keeps; the rainbow sorts light with
 almost nothing kept at all.
