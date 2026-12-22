@@ -150,6 +150,30 @@ each section is unchanged. Series total unchanged: **108
 episodes, 17 sections**. Spoken cross-reference audit under the
 new order: doc-review/color-first-xref-audit-2026-12-21.md.
 
+**Dec 21, 2026 (CAMERA TRIO + ATLAS PASS — owner ruling in the
+publishing chat, ~21:33 EST, "Add the camera trio and set up the
+atlas section"; SETUP ONLY — no drafting, narration or production
+commissioned):** three capture episodes are inserted at the FRONT
+of Cameras — **What is a Bayer Filter? (88), What is Demosaicing?
+(89), What is Camera RAW? (90)** — ahead of the existing six
+(Exposure 91, Shutter Speed 92, F-Number 93, ISO 94, Contrast 95,
+White Balance 96). Cameras runs **Ep88–96** (9 episodes).
+Everything after Cameras shifts +3: Filtering (97–101),
+Anti-Aliasing (102–106), Convolution (107–111). The CORE series
+is now **111 episodes** and still closes with Bilateral Filter
+(Ep111). A new final section, **Color Spaces and Models
+(Ep112+)**, is an OPEN-ENDED atlas / living reference — NOT part
+of the closed core curriculum — opening with 14 starter entries
+(Ep112–125: CIELAB, CIELUV, OKLab, OKLCH, Munsell Color System,
+Natural Color System, ICtCp, IPT, CAM16, Adobe RGB, ProPhoto RGB,
+ACEScg, scRGB, YCoCg), recorded as stubs under a fixed entry
+template (problem solved; coordinates; primaries / white point /
+transfer function where relevant; linear vs encoded; where used;
+conversion pitfalls). Series total: **125 episodes, 18
+sections** (111 core + 14 atlas stubs, atlas open-ended).
+Cross-reference audit for the +3 tail shift:
+doc-review/atlas-shift-xref-audit-2026-12-21.md.
+
 ## Section 1 · Color Fundamentals
 
 - **1 · 1.1 — Colors Are Complicated** (`intro`) — produced
@@ -278,36 +302,58 @@ new order: doc-review/color-first-xref-audit-2026-12-21.md.
 
 ## Section 14 · Cameras
 
-- **88 · 14.1 — What is Exposure?** (`exposure`) — planned — moved from Ep52 to Ep88 in the Dec 21, 2026 color-first pass
-- **89 · 14.2 — What is Shutter Speed?** (`shutter-speed`) — planned — NEW (owner amendment to Decision R, Dec 20, 2026); draft delivered Dec 20, 2026 — moved from Ep53 to Ep89 in the Dec 21, 2026 color-first pass
-- **90 · 14.3 — What is F-Number?** (`f-number`) — planned — moved from Ep54 to Ep90 in the Dec 21, 2026 color-first pass
-- **91 · 14.4 — What is ISO?** (`iso`) — planned — NEW (owner amendment to Decision R, Dec 20, 2026); draft delivered Dec 20, 2026 — moved from Ep55 to Ep91 in the Dec 21, 2026 color-first pass
-- **92 · 14.5 — What is Contrast?** (`contrast`) — planned — NEW (owner amendment to Decision R, Dec 20, 2026); draft delivered Dec 20, 2026 — moved from Ep56 to Ep92 in the Dec 21, 2026 color-first pass
-- **93 · 14.6 — What is White Balance?** (`white-balance`) — planned — moved from Ep57 to Ep93 in the Dec 21, 2026 color-first pass
+- **88 · 14.1 — What is a Bayer Filter?** (`bayer-filter`) — atlas-pass stub — NEW (Dec 21, 2026, camera trio; setup only, no draft commissioned)
+- **89 · 14.2 — What is Demosaicing?** (`demosaicing`) — atlas-pass stub — NEW (Dec 21, 2026, camera trio; setup only, no draft commissioned)
+- **90 · 14.3 — What is Camera RAW?** (`camera-raw`) — atlas-pass stub — NEW (Dec 21, 2026, camera trio; setup only, no draft commissioned)
+- **91 · 14.4 — What is Exposure?** (`exposure`) — planned — moved from Ep52 to Ep88 in the Dec 21, 2026 color-first pass — renumbered to Ep91 in the Dec 21, 2026 atlas pass (camera trio inserted at the head of Cameras)
+- **92 · 14.5 — What is Shutter Speed?** (`shutter-speed`) — planned — NEW (owner amendment to Decision R, Dec 20, 2026); draft delivered Dec 20, 2026 — moved from Ep53 to Ep89 in the Dec 21, 2026 color-first pass — renumbered to Ep92 in the Dec 21, 2026 atlas pass (camera trio inserted at the head of Cameras)
+- **93 · 14.6 — What is F-Number?** (`f-number`) — planned — moved from Ep54 to Ep90 in the Dec 21, 2026 color-first pass — renumbered to Ep93 in the Dec 21, 2026 atlas pass (camera trio inserted at the head of Cameras)
+- **94 · 14.7 — What is ISO?** (`iso`) — planned — NEW (owner amendment to Decision R, Dec 20, 2026); draft delivered Dec 20, 2026 — moved from Ep55 to Ep91 in the Dec 21, 2026 color-first pass — renumbered to Ep94 in the Dec 21, 2026 atlas pass (camera trio inserted at the head of Cameras)
+- **95 · 14.8 — What is Contrast?** (`contrast`) — planned — NEW (owner amendment to Decision R, Dec 20, 2026); draft delivered Dec 20, 2026 — moved from Ep56 to Ep92 in the Dec 21, 2026 color-first pass — renumbered to Ep95 in the Dec 21, 2026 atlas pass (camera trio inserted at the head of Cameras)
+- **96 · 14.9 — What is White Balance?** (`white-balance`) — planned — moved from Ep57 to Ep93 in the Dec 21, 2026 color-first pass — renumbered to Ep96 in the Dec 21, 2026 atlas pass (camera trio inserted at the head of Cameras)
 
 ## Section 15 · Filtering
 
-- **94 · 15.1 — What is Point Sampling?** (`point-sampling`) — planned
-- **95 · 15.2 — What is Bilinear Filtering?** (`bilinear-filtering`) — planned
-- **96 · 15.3 — What is Mipmapping?** (`mipmapping`) — planned
-- **97 · 15.4 — What is Trilinear Filtering?** (`trilinear-filtering`) — planned
-- **98 · 15.5 — What is Anisotropic Filtering?** (`anisotropic-filtering`) — planned
+- **97 · 15.1 — What is Point Sampling?** (`point-sampling`) — planned — moved from Ep94 to Ep97 in the Dec 21, 2026 atlas pass (+3 tail shift)
+- **98 · 15.2 — What is Bilinear Filtering?** (`bilinear-filtering`) — planned — moved from Ep95 to Ep98 in the Dec 21, 2026 atlas pass (+3 tail shift)
+- **99 · 15.3 — What is Mipmapping?** (`mipmapping`) — planned — moved from Ep96 to Ep99 in the Dec 21, 2026 atlas pass (+3 tail shift)
+- **100 · 15.4 — What is Trilinear Filtering?** (`trilinear-filtering`) — planned — moved from Ep97 to Ep100 in the Dec 21, 2026 atlas pass (+3 tail shift)
+- **101 · 15.5 — What is Anisotropic Filtering?** (`anisotropic-filtering`) — planned — moved from Ep98 to Ep101 in the Dec 21, 2026 atlas pass (+3 tail shift)
 
 ## Section 16 · Anti-Aliasing
 
-- **99 · 16.1 — What is Aliasing?** (`aliasing`) — planned
-- **100 · 16.2 — What is Supersampling?** (`supersampling`) — planned
-- **101 · 16.3 — What is MSAA?** (`msaa`) — planned
-- **102 · 16.4 — What is FXAA?** (`fxaa`) — planned
-- **103 · 16.5 — What is TAA?** (`taa`) — planned
+- **102 · 16.1 — What is Aliasing?** (`aliasing`) — planned — moved from Ep99 to Ep102 in the Dec 21, 2026 atlas pass (+3 tail shift)
+- **103 · 16.2 — What is Supersampling?** (`supersampling`) — planned — moved from Ep100 to Ep103 in the Dec 21, 2026 atlas pass (+3 tail shift)
+- **104 · 16.3 — What is MSAA?** (`msaa`) — planned — moved from Ep101 to Ep104 in the Dec 21, 2026 atlas pass (+3 tail shift)
+- **105 · 16.4 — What is FXAA?** (`fxaa`) — planned — moved from Ep102 to Ep105 in the Dec 21, 2026 atlas pass (+3 tail shift)
+- **106 · 16.5 — What is TAA?** (`taa`) — planned — moved from Ep103 to Ep106 in the Dec 21, 2026 atlas pass (+3 tail shift)
 
 ## Section 17 · Convolution
 
-- **104 · 17.1 — What is a Convolution Kernel?** (`convolution-kernel`) — planned
-- **105 · 17.2 — What is Gaussian Blur?** (`gaussian-blur`) — planned
-- **106 · 17.3 — What is Sharpening?** (`sharpening`) — planned
-- **107 · 17.4 — What is Edge Detection?** (`edge-detection`) — planned
-- **108 · 17.5 — What is a Bilateral Filter?** (`bilateral-filter`) — planned — closes the series at Ep108 (finale, fifth ruling, Dec 21, 2026)
+- **107 · 17.1 — What is a Convolution Kernel?** (`convolution-kernel`) — planned — moved from Ep104 to Ep107 in the Dec 21, 2026 atlas pass (+3 tail shift)
+- **108 · 17.2 — What is Gaussian Blur?** (`gaussian-blur`) — planned — moved from Ep105 to Ep108 in the Dec 21, 2026 atlas pass (+3 tail shift)
+- **109 · 17.3 — What is Sharpening?** (`sharpening`) — planned — moved from Ep106 to Ep109 in the Dec 21, 2026 atlas pass (+3 tail shift)
+- **110 · 17.4 — What is Edge Detection?** (`edge-detection`) — planned — moved from Ep107 to Ep110 in the Dec 21, 2026 atlas pass (+3 tail shift)
+- **111 · 17.5 — What is a Bilateral Filter?** (`bilateral-filter`) — planned — moved from Ep108 to Ep111 in the Dec 21, 2026 atlas pass — closes the CORE series at Ep111 (core finale; the open-ended Color Spaces and Models atlas follows)
+
+## Section 18 · Color Spaces and Models
+
+**OPEN-ENDED ATLAS / LIVING REFERENCE — not part of the closed core curriculum (core = Ep1–111).** One episode per color space or model, under a fixed entry template: problem it solves; coordinates; primaries / white point / transfer function where relevant; linear vs encoded; where used; conversion pitfalls. Starter entries are stubs only (Dec 21, 2026) — no folders, drafts or production commissioned; new entries append at the end without renumbering the core.
+
+- **112 · 18.1 — What is CIELAB?** (`cielab`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **113 · 18.2 — What is CIELUV?** (`cieluv`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **114 · 18.3 — What is OKLab?** (`oklab`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **115 · 18.4 — What is OKLCH?** (`oklch`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **116 · 18.5 — What is the Munsell Color System?** (`munsell-color-system`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **117 · 18.6 — What is the Natural Color System?** (`natural-color-system`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **118 · 18.7 — What is ICtCp?** (`ictcp`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **119 · 18.8 — What is IPT?** (`ipt`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **120 · 18.9 — What is CAM16?** (`cam16`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **121 · 18.10 — What is Adobe RGB?** (`adobe-rgb`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **122 · 18.11 — What is ProPhoto RGB?** (`prophoto-rgb`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **123 · 18.12 — What is ACEScg?** (`acescg`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **124 · 18.13 — What is scRGB?** (`scrgb`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **125 · 18.14 — What is YCoCg?** (`ycocg`) — atlas stub (open-ended reference section; added Dec 21, 2026)
 
 ---
 

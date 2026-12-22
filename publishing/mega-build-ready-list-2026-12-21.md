@@ -2,6 +2,8 @@
 
 **Renumbered Dec 21, 2026 (COLOR-FIRST PASS):** episode numbers updated to the color-first order (Alpha Compositing 22–27 … Cameras 88–93); every slug's readiness state is unchanged from the pre-pass list.
 
+**Renumbered Dec 21, 2026 (CAMERA TRIO + ATLAS PASS):** the camera trio (bayer-filter 88, demosaicing 89, camera-raw 90 — setup-only stubs, not in any build queue) pushes Cameras' six to Ep91–96 and everything after +3 (Filtering 97–101, Anti-Aliasing 102–106, Convolution 107–111); the new Color Spaces and Models atlas (Ep112–125) is stubs only. Every slug's readiness state below is unchanged — numbers only.
+
 Consolidation pass, Dec 21, 2026 ~13:20 EST; updated by the failure-audit /
 retry pass, Dec 21, 2026 ~18:40 EST. Readiness verified against what
 `build_all.py` actually consumes per episode folder (build_umbrella.py +
@@ -26,15 +28,15 @@ Build command (project root, on the Mac) — the 14 episodes added Dec 21
 evening (the original 11 were already built Dec 21, 2026, all OK):
 
 ```
-python3 clean_all.py scattering rainbow painters-algorithm porter-duff premultiplied-alpha additive-blend-modes opencolorio aces davinci-resolve-color blender-color unreal-engine-color icc-profiles aliasing fxaa 2>&1 | tee build-log.txt
-PATH=/opt/homebrew/opt/ffmpeg-full/bin:$PATH python3 build_all.py scattering rainbow painters-algorithm porter-duff premultiplied-alpha additive-blend-modes opencolorio aces davinci-resolve-color blender-color unreal-engine-color icc-profiles aliasing fxaa 2>&1 | tee -a build-log.txt
+python3 clean_all.py scattering rainbow painters-algorithm porter-duff premultiplied-alpha additive-blend-modes linear-vs-gamma-blending opencolorio aces davinci-resolve-color blender-color unreal-engine-color icc-profiles aliasing fxaa 2>&1 | tee build-log.txt
+PATH=/opt/homebrew/opt/ffmpeg-full/bin:$PATH python3 build_all.py scattering rainbow painters-algorithm porter-duff premultiplied-alpha additive-blend-modes linear-vs-gamma-blending opencolorio aces davinci-resolve-color blender-color unreal-engine-color icc-profiles aliasing fxaa 2>&1 | tee -a build-log.txt
 ```
 
-## A — READY for build_all (25)
+## A — READY for build_all (26)
 
 All inputs verified present on the VM (beat clips ffprobe-validated) and
 every non-syncing file pushed to the Mac byte-verified
-(bytes_written == VM size). Push status: complete for all 25.
+(bytes_written == VM size). Push status: complete for all 26.
 
 | Ep | Slug | Title |
 |----|------|-------|
@@ -45,35 +47,40 @@ every non-syncing file pushed to the Mac byte-verified
 | 76 | polarization | What is Polarization? |
 | 77 | scattering | What is Scattering? |
 | 79 | rainbow | What is a Rainbow? |
-| 88 | exposure | What is Exposure? |
-| 89 | shutter-speed | What is Shutter Speed? |
-| 91 | iso | What is ISO? |
-| 92 | contrast | What is Contrast? |
-| 93 | white-balance | What is White Balance? |
+| 91 | exposure | What is Exposure? |
+| 92 | shutter-speed | What is Shutter Speed? |
+| 94 | iso | What is ISO? |
+| 95 | contrast | What is Contrast? |
+| 96 | white-balance | What is White Balance? |
 | 23 | painters-algorithm | What is Painter's Algorithm? |
 | 24 | porter-duff | What is Porter-Duff? |
 | 25 | premultiplied-alpha | What is Premultiplied Alpha? |
 | 26 | additive-blend-modes | What is Additive and Blend Modes? |
+| 27 | linear-vs-gamma-blending | What is Linear vs Gamma Blending? |
 | 28 | opencolorio | What is OpenColorIO? |
 | 29 | aces | What is ACES? |
 | 30 | davinci-resolve-color | What is Color in DaVinci Resolve? |
 | 31 | blender-color | What is Color in Blender? |
 | 32 | unreal-engine-color | What is Color in Unreal Engine? |
 | 33 | icc-profiles | What are ICC Profiles? |
-| 99 | aliasing | What is Aliasing? |
-| 102 | fxaa | What is FXAA? |
-| 107 | edge-detection | What is Edge Detection? |
+| 102 | aliasing | What is Aliasing? |
+| 105 | fxaa | What is FXAA? |
+| 110 | edge-detection | What is Edge Detection? |
 
 Notes:
-- Episodes 72–76, 88, 89, 92, 93 also appear in list B — they already have
+- Episodes 72–76, 91, 92, 95, 96 also appear in list B — they already have
   VM finals; a Mac build simply makes the canonical masters (done Dec 21,
-  2026 for the original 11). Ep91 and Ep107 had no complete VM final.
+  2026 for the original 11). Ep94 and Ep110 had no complete VM final.
 - Ep77/Ep79 timings.json are word-share ESTIMATES (ASR was OOM-killed 3×;
   documented in their manifests) — accepted state.
 - Ep28 opencolorio: the 13:15 "ambiguous" flag is CLEARED — clips
   re-verified complete (90.07 / 100.80 / 69.17 / 79.50 s).
 - Ep31 blender-color beat 1 says OCIO is "two episodes ago" (actually
   three) — known narration flag, François's call; pushed as-is.
+- Ep27 linear-vs-gamma-blending: verified render-ready by its section
+  agent; its 21 non-syncing files (timings, scripts, subtitles, chapters,
+  manifest, source) were pushed byte-verified by the babysit watch on
+  Dec 21, 2026. Cards NOT pushed — the Mac card run owns them.
 
 ## B — VM-BUILT (finals already exist, 9)
 
@@ -89,16 +96,16 @@ only: diffraction, interference, polarization, exposure.
 | 74 | diffraction |
 | 75 | interference |
 | 76 | polarization |
-| 88 | exposure |
-| 89 | shutter-speed |
-| 92 | contrast |
-| 93 | white-balance |
+| 91 | exposure |
+| 92 | shutter-speed |
+| 95 | contrast |
+| 96 | white-balance |
 
-Partial: Ep91 iso has a VM landscape with-intro-outro final only (portrait
+Partial: Ep94 iso has a VM landscape with-intro-outro final only (portrait
 final is the plain cut) — it is in list A for a full Mac build (built
 Dec 21, 2026).
 
-## C — NOT READY (52)
+## C — NOT READY (51)
 
 State as of Dec 21, 2026 ~18:40 EST (fleet audit). A serial retry driver
 (/tmp/retry_driver.py → /tmp/retry_driver2.py, log /tmp/retry_driver.log)
@@ -106,7 +113,7 @@ is working through the "retry driver" groups below, one step at a time
 with thread caps; renders are slow because the whole fleet shares
 1.5 CPUs. Episodes owned by live section agents are marked as such.
 
-### Retry driver queue — clips only, timings + subtitles in place (8)
+### Retry driver queue — clips only, timings + subtitles in place (7)
 
 | Ep | Slug | Missing |
 |----|------|---------|
@@ -115,26 +122,25 @@ with thread caps; renders are slow because the whole fleet shares
 | 42 | delta-e | clips/beat1–4.mp4 |
 | 43 | metamerism | clips/beat1–4.mp4 |
 | 44 | gamut-coverage | clips/beat1–4.mp4 |
-| 105 | gaussian-blur | clips/beat1–4.mp4 |
-| 106 | sharpening | clips/beat4.mp4 |
-| 27 | linear-vs-gamma-blending | clips/beat2–4.mp4 (+ subtitles) |
+| 108 | gaussian-blur | clips/beat1–4.mp4 |
+| 109 | sharpening | clips/beat4.mp4 |
 
 ### Retry driver queue — subtitles + clips (4)
 
 | Ep | Slug | Missing |
 |----|------|---------|
-| 90 | f-number | subtitles, clips/beat1–4.mp4 |
+| 93 | f-number | subtitles, clips/beat1–4.mp4 |
 | 52 | video-codec-fundamentals | subtitles, clips/beat1–4.mp4 |
-| 94 | point-sampling | subtitles, clips/beat1–4.mp4 |
-| 96 | mipmapping | subtitles, clips/beat1–4.mp4 |
+| 97 | point-sampling | subtitles, clips/beat1–4.mp4 |
+| 99 | mipmapping | subtitles, clips/beat1–4.mp4 |
 
 ### Retry driver queue — timings (ASR) + subtitles + clips (12)
 
 Ep45 image-codec-fundamentals (timings done since 13:20; subtitles + clips
 queued) · Ep46 tga-jpeg-png · Ep47 hardware-image-codecs · Ep48 bc7 ·
 Ep53 h264 · Ep54 h265 · Ep55 vp9-and-family · Ep56 av1 ·
-Ep95 bilinear-filtering · Ep97 trilinear-filtering ·
-Ep98 anisotropic-filtering · Ep104 convolution-kernel
+Ep98 bilinear-filtering · Ep100 trilinear-filtering ·
+Ep101 anisotropic-filtering · Ep107 convolution-kernel
 
 ### Retry driver queue — record narration + timings + subtitles + clips (1)
 
@@ -158,8 +164,8 @@ Ep98 anisotropic-filtering · Ep104 convolution-kernel
 - Alpha: Ep22 alpha — beats 3–4 narration deliberately HELD (its
   timings.json is partial by design, "held pending owner ruling"); beats
   1–2 clips exist. NOT a failure.
-- Anti-Aliasing remainder (section agent, post-ruling): Ep100
-  supersampling · Ep101 msaa · Ep103 taa — were held for a stale-number
+- Anti-Aliasing remainder (section agent, post-ruling): Ep103
+  supersampling · Ep104 msaa · Ep106 taa — were held for a stale-number
   ruling; François ruled Dec 21, 2026 and the section agent is prepping
   them now.
 - Absorption: Ep78 absorption — dedicated production agent prepping it
@@ -176,15 +182,15 @@ subtitle scripts) are in place.
 
 ### Convolution remainder (1)
 
-Ep108 bilateral-filter — clips/beat3–4 rendering by its own driver
+Ep111 bilateral-filter — clips/beat3–4 rendering by its own driver
 (bf_clips34.py); beats 1–2 done, timings + subtitles in place.
 
 ## Counts
 
-- A — Ready: 25 (11 built on the Mac Dec 21, 2026 + 14 pushed since)
+- A — Ready: 26 (11 built on the Mac Dec 21, 2026 + 15 pushed since)
 - B — VM-built: 9 (all 9 are also in A)
-- C — Not ready: 52 (8 + 4 + 12 + 1 = 25 in the retry-driver queue;
-  21 with live section agents, incl. Ep78/Ep22/Ep100/Ep101/Ep103;
+- C — Not ready: 51 (7 + 4 + 12 + 1 = 24 in the retry-driver queue;
+  21 with live section agents, incl. Ep78/Ep22/Ep103/Ep104/Ep106;
   5 Paint timings; 1 Convolution remainder)
 - Queue total checked: 77 episodes (per build-tools/sections.json,
   excluding the already produced/published set)

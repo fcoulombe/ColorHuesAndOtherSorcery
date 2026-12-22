@@ -103,6 +103,24 @@ below are byte-identical to the previous record. Series total
 unchanged: 108 episodes, 17 sections (17 section headers in the
 TOC below).
 
+Update (Dec 21, 2026, CAMERA TRIO + ATLAS PASS — owner ruling in
+the publishing chat, ~21:33 EST, "Add the camera trio and set up
+the atlas section"; SETUP ONLY — no drafting or production
+commissioned; the parent agent mirrors the live post to this
+state after this record lands): three capture episodes are
+inserted at the FRONT of Cameras — Episode 88 What is a Bayer
+Filter?, Episode 89 What is Demosaicing?, Episode 90 What is
+Camera RAW? — ahead of the existing six (Exposure 91, Shutter
+Speed 92, F-Number 93, ISO 94, Contrast 95, White Balance 96);
+Cameras runs 88–96. Filtering (97–101), Anti-Aliasing (102–106)
+and Convolution (107–111) shift +3; Bilateral Filter (111)
+closes the CORE series. A new section, Color Spaces and Models,
+opens at Episode 112 as an OPEN-ENDED atlas / living reference
+(NOT part of the closed core curriculum), with 14 starter
+entries (112–125) all "coming soon". Episodes 1–21 lines below
+are byte-identical to the previous record. Series total: 125
+episodes, 18 sections (18 section headers in the TOC below).
+
 ---
 — Series table of contents —
 
@@ -220,30 +238,49 @@ Episode 86 — What is an Aspheric Lens? — coming soon
 Episode 87 — What is a Zoom Lens? — coming soon
 
 — Cameras —
-Episode 88 — What is Exposure? — coming soon
-Episode 89 — What is Shutter Speed? — coming soon
-Episode 90 — What is F-Number? — coming soon
-Episode 91 — What is ISO? — coming soon
-Episode 92 — What is Contrast? — coming soon
-Episode 93 — What is White Balance? — coming soon
+Episode 88 — What is a Bayer Filter? — coming soon
+Episode 89 — What is Demosaicing? — coming soon
+Episode 90 — What is Camera RAW? — coming soon
+Episode 91 — What is Exposure? — coming soon
+Episode 92 — What is Shutter Speed? — coming soon
+Episode 93 — What is F-Number? — coming soon
+Episode 94 — What is ISO? — coming soon
+Episode 95 — What is Contrast? — coming soon
+Episode 96 — What is White Balance? — coming soon
 
 — Filtering —
-Episode 94 — What is Point Sampling? — coming soon
-Episode 95 — What is Bilinear Filtering? — coming soon
-Episode 96 — What is Mipmapping? — coming soon
-Episode 97 — What is Trilinear Filtering? — coming soon
-Episode 98 — What is Anisotropic Filtering? — coming soon
+Episode 97 — What is Point Sampling? — coming soon
+Episode 98 — What is Bilinear Filtering? — coming soon
+Episode 99 — What is Mipmapping? — coming soon
+Episode 100 — What is Trilinear Filtering? — coming soon
+Episode 101 — What is Anisotropic Filtering? — coming soon
 
 — Anti-Aliasing —
-Episode 99 — What is Aliasing? — coming soon
-Episode 100 — What is Supersampling? — coming soon
-Episode 101 — What is MSAA? — coming soon
-Episode 102 — What is FXAA? — coming soon
-Episode 103 — What is TAA? — coming soon
+Episode 102 — What is Aliasing? — coming soon
+Episode 103 — What is Supersampling? — coming soon
+Episode 104 — What is MSAA? — coming soon
+Episode 105 — What is FXAA? — coming soon
+Episode 106 — What is TAA? — coming soon
 
 — Convolution —
-Episode 104 — What is a Convolution Kernel? — coming soon
-Episode 105 — What is Gaussian Blur? — coming soon
-Episode 106 — What is Sharpening? — coming soon
-Episode 107 — What is Edge Detection? — coming soon
-Episode 108 — What is a Bilateral Filter? — coming soon
+Episode 107 — What is a Convolution Kernel? — coming soon
+Episode 108 — What is Gaussian Blur? — coming soon
+Episode 109 — What is Sharpening? — coming soon
+Episode 110 — What is Edge Detection? — coming soon
+Episode 111 — What is a Bilateral Filter? — coming soon
+
+— Color Spaces and Models —
+Episode 112 — What is CIELAB? — coming soon
+Episode 113 — What is CIELUV? — coming soon
+Episode 114 — What is OKLab? — coming soon
+Episode 115 — What is OKLCH? — coming soon
+Episode 116 — What is the Munsell Color System? — coming soon
+Episode 117 — What is the Natural Color System? — coming soon
+Episode 118 — What is ICtCp? — coming soon
+Episode 119 — What is IPT? — coming soon
+Episode 120 — What is CAM16? — coming soon
+Episode 121 — What is Adobe RGB? — coming soon
+Episode 122 — What is ProPhoto RGB? — coming soon
+Episode 123 — What is ACEScg? — coming soon
+Episode 124 — What is scRGB? — coming soon
+Episode 125 — What is YCoCg? — coming soon
