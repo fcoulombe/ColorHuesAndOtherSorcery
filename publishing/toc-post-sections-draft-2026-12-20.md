@@ -121,6 +121,20 @@ entries (112–125) all "coming soon". Episodes 1–21 lines below
 are byte-identical to the previous record. Series total: 125
 episodes, 18 sections (18 section headers in the TOC below).
 
+Update (Dec 23, 2026, ALPHA-TO-COVERAGE PASS — owner ruling in
+the Color chat, Dec 23, 2026, 17:07 EST, "Add Alpha-to-Coverage
+in Anti-Aliasing after MSAA (Convolution and the atlases shift
++1)"; SETUP ONLY — no drafting or production commissioned; the
+live Facebook post is NOT touched by this record update): a NEW
+episode, Episode 105 What is Alpha-to-Coverage?, is inserted in
+Anti-Aliasing immediately after MSAA (104); Anti-Aliasing runs
+102–107. Everything from old Episode 105 onward shifts +1:
+FXAA 106, TAA 107, Convolution 108–112 (Bilateral Filter 112
+closes the CORE series), Color Spaces and Models 113–126,
+Blend Modes 127–146. Episodes 1–104 lines below are
+byte-identical to the previous record. Series total: 146
+episodes, 19 sections (19 section headers in the TOC below).
+
 ---
 — Series table of contents —
 
@@ -259,50 +273,51 @@ Episode 101 — What is Anisotropic Filtering? — coming soon
 Episode 102 — What is Aliasing? — coming soon
 Episode 103 — What is Supersampling? — coming soon
 Episode 104 — What is MSAA? — coming soon
-Episode 105 — What is FXAA? — coming soon
-Episode 106 — What is TAA? — coming soon
+Episode 105 — What is Alpha-to-Coverage? — coming soon
+Episode 106 — What is FXAA? — coming soon
+Episode 107 — What is TAA? — coming soon
 
 — Convolution —
-Episode 107 — What is a Convolution Kernel? — coming soon
-Episode 108 — What is Gaussian Blur? — coming soon
-Episode 109 — What is Sharpening? — coming soon
-Episode 110 — What is Edge Detection? — coming soon
-Episode 111 — What is a Bilateral Filter? — coming soon
+Episode 108 — What is a Convolution Kernel? — coming soon
+Episode 109 — What is Gaussian Blur? — coming soon
+Episode 110 — What is Sharpening? — coming soon
+Episode 111 — What is Edge Detection? — coming soon
+Episode 112 — What is a Bilateral Filter? — coming soon
 
 — Color Spaces and Models —
-Episode 112 — What is CIELAB? — coming soon
-Episode 113 — What is CIELUV? — coming soon
-Episode 114 — What is OKLab? — coming soon
-Episode 115 — What is OKLCH? — coming soon
-Episode 116 — What is the Munsell Color System? — coming soon
-Episode 117 — What is the Natural Color System? — coming soon
-Episode 118 — What is ICtCp? — coming soon
-Episode 119 — What is IPT? — coming soon
-Episode 120 — What is CAM16? — coming soon
-Episode 121 — What is Adobe RGB? — coming soon
-Episode 122 — What is ProPhoto RGB? — coming soon
-Episode 123 — What is ACEScg? — coming soon
-Episode 124 — What is scRGB? — coming soon
-Episode 125 — What is YCoCg? — coming soon
+Episode 113 — What is CIELAB? — coming soon
+Episode 114 — What is CIELUV? — coming soon
+Episode 115 — What is OKLab? — coming soon
+Episode 116 — What is OKLCH? — coming soon
+Episode 117 — What is the Munsell Color System? — coming soon
+Episode 118 — What is the Natural Color System? — coming soon
+Episode 119 — What is ICtCp? — coming soon
+Episode 120 — What is IPT? — coming soon
+Episode 121 — What is CAM16? — coming soon
+Episode 122 — What is Adobe RGB? — coming soon
+Episode 123 — What is ProPhoto RGB? — coming soon
+Episode 124 — What is ACEScg? — coming soon
+Episode 125 — What is scRGB? — coming soon
+Episode 126 — What is YCoCg? — coming soon
 
 — Blend Modes —
-Episode 126 — What is Dissolve? — coming soon
-Episode 127 — What is Darken? — coming soon
-Episode 128 — What is Color Burn? — coming soon
-Episode 129 — What is Linear Burn? — coming soon
-Episode 130 — What is Darker Color? — coming soon
-Episode 131 — What is Lighten? — coming soon
-Episode 132 — What is Color Dodge? — coming soon
-Episode 133 — What is Lighter Color? — coming soon
-Episode 134 — What is Vivid Light? — coming soon
-Episode 135 — What is Linear Light? — coming soon
-Episode 136 — What is Pin Light? — coming soon
-Episode 137 — What is Hard Mix? — coming soon
-Episode 138 — What is Difference? — coming soon
-Episode 139 — What is Exclusion? — coming soon
-Episode 140 — What is Subtract? — coming soon
-Episode 141 — What is Divide? — coming soon
-Episode 142 — What is Hue? — coming soon
-Episode 143 — What is Saturation? — coming soon
-Episode 144 — What is Color? — coming soon
-Episode 145 — What is Luminosity? — coming soon
+Episode 127 — What is Dissolve? — coming soon
+Episode 128 — What is Darken? — coming soon
+Episode 129 — What is Color Burn? — coming soon
+Episode 130 — What is Linear Burn? — coming soon
+Episode 131 — What is Darker Color? — coming soon
+Episode 132 — What is Lighten? — coming soon
+Episode 133 — What is Color Dodge? — coming soon
+Episode 134 — What is Lighter Color? — coming soon
+Episode 135 — What is Vivid Light? — coming soon
+Episode 136 — What is Linear Light? — coming soon
+Episode 137 — What is Pin Light? — coming soon
+Episode 138 — What is Hard Mix? — coming soon
+Episode 139 — What is Difference? — coming soon
+Episode 140 — What is Exclusion? — coming soon
+Episode 141 — What is Subtract? — coming soon
+Episode 142 — What is Divide? — coming soon
+Episode 143 — What is Hue? — coming soon
+Episode 144 — What is Saturation? — coming soon
+Episode 145 — What is Color? — coming soon
+Episode 146 — What is Luminosity? — coming soon

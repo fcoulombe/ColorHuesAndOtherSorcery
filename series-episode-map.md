@@ -197,6 +197,25 @@ and HDR data). Series total: **145 episodes, 19 sections**
 (111 core + 14 color-spaces atlas stubs + 20 blend-modes atlas
 stubs, both atlases open-ended).
 
+**Dec 23, 2026 (ALPHA-TO-COVERAGE PASS — owner ruling in the
+Color chat, Dec 23, 2026, 17:07 EST, "Add Alpha-to-Coverage in
+Anti-Aliasing after MSAA (Convolution and the atlases shift +1)";
+SETUP ONLY — no drafting, narration or production commissioned):**
+a NEW episode, **What is Alpha-to-Coverage? (Ep105)**, is
+inserted in Anti-Aliasing immediately after MSAA (Ep104), so
+Anti-Aliasing runs **Ep102–107** (6 episodes). Everything from
+old Ep105 onward shifts +1: FXAA (106), TAA (107), Convolution
+(Ep108–112; Bilateral Filter, Ep112, still closes the CORE
+series), Color Spaces and Models atlas (Ep113–126), Blend Modes
+atlas (Ep127–146). The CORE series is now **112 episodes**. The
+calendar stays keyed by POSITION: every episode from old Ep105
+onward takes the next weekly Wednesday slot (Bilateral Filter
+lands Wed Dec 6, 2028; the last Blend Modes slot becomes Wed
+Aug 1, 2029). Series total: **146 episodes, 19 sections**
+(112 core + 14 color-spaces atlas stubs + 20 blend-modes atlas
+stubs, both atlases open-ended). Cross-reference audit for the
++1 tail shift: doc-review/a2c-shift-xref-audit-2026-12-23.md.
+
 ## Section 1 · Color Fundamentals
 
 - **1 · 1.1 — Colors Are Complicated** (`intro`) — produced
@@ -348,60 +367,61 @@ stubs, both atlases open-ended).
 - **102 · 16.1 — What is Aliasing?** (`aliasing`) — planned — moved from Ep99 to Ep102 in the Dec 21, 2026 atlas pass (+3 tail shift)
 - **103 · 16.2 — What is Supersampling?** (`supersampling`) — planned — moved from Ep100 to Ep103 in the Dec 21, 2026 atlas pass (+3 tail shift)
 - **104 · 16.3 — What is MSAA?** (`msaa`) — planned — moved from Ep101 to Ep104 in the Dec 21, 2026 atlas pass (+3 tail shift)
-- **105 · 16.4 — What is FXAA?** (`fxaa`) — planned — moved from Ep102 to Ep105 in the Dec 21, 2026 atlas pass (+3 tail shift)
-- **106 · 16.5 — What is TAA?** (`taa`) — planned — moved from Ep103 to Ep106 in the Dec 21, 2026 atlas pass (+3 tail shift)
+- **105 · 16.4 — What is Alpha-to-Coverage?** (`alpha-to-coverage`) — planned — NEW episode inserted after MSAA in the Dec 23, 2026 Alpha-to-Coverage pass (owner ruling, Color chat, Dec 23, 2026, 17:07 EST; SETUP ONLY — no draft, narration or production commissioned)
+- **106 · 16.5 — What is FXAA?** (`fxaa`) — planned — moved from Ep105 to Ep106 in the Dec 23, 2026 Alpha-to-Coverage pass (+1 tail shift)
+- **107 · 16.6 — What is TAA?** (`taa`) — planned — moved from Ep106 to Ep107 in the Dec 23, 2026 Alpha-to-Coverage pass (+1 tail shift)
 
 ## Section 17 · Convolution
 
-- **107 · 17.1 — What is a Convolution Kernel?** (`convolution-kernel`) — planned — moved from Ep104 to Ep107 in the Dec 21, 2026 atlas pass (+3 tail shift)
-- **108 · 17.2 — What is Gaussian Blur?** (`gaussian-blur`) — planned — moved from Ep105 to Ep108 in the Dec 21, 2026 atlas pass (+3 tail shift)
-- **109 · 17.3 — What is Sharpening?** (`sharpening`) — planned — moved from Ep106 to Ep109 in the Dec 21, 2026 atlas pass (+3 tail shift)
-- **110 · 17.4 — What is Edge Detection?** (`edge-detection`) — planned — moved from Ep107 to Ep110 in the Dec 21, 2026 atlas pass (+3 tail shift)
-- **111 · 17.5 — What is a Bilateral Filter?** (`bilateral-filter`) — planned — moved from Ep108 to Ep111 in the Dec 21, 2026 atlas pass — closes the CORE series at Ep111 (core finale; the open-ended Color Spaces and Models atlas follows)
+- **108 · 17.1 — What is a Convolution Kernel?** (`convolution-kernel`) — planned — moved from Ep107 to Ep108 in the Dec 23, 2026 Alpha-to-Coverage pass (+1 tail shift)
+- **109 · 17.2 — What is Gaussian Blur?** (`gaussian-blur`) — planned — moved from Ep108 to Ep109 in the Dec 23, 2026 Alpha-to-Coverage pass (+1 tail shift)
+- **110 · 17.3 — What is Sharpening?** (`sharpening`) — planned — moved from Ep109 to Ep110 in the Dec 23, 2026 Alpha-to-Coverage pass (+1 tail shift)
+- **111 · 17.4 — What is Edge Detection?** (`edge-detection`) — planned — moved from Ep110 to Ep111 in the Dec 23, 2026 Alpha-to-Coverage pass (+1 tail shift)
+- **112 · 17.5 — What is a Bilateral Filter?** (`bilateral-filter`) — planned — moved from Ep111 to Ep112 in the Dec 23, 2026 Alpha-to-Coverage pass — closes the CORE series at Ep112 (core finale; the open-ended Color Spaces and Models atlas follows)
 
 ## Section 18 · Color Spaces and Models
 
-**OPEN-ENDED ATLAS / LIVING REFERENCE — not part of the closed core curriculum (core = Ep1–111).** One episode per color space or model, under a fixed entry template: problem it solves; coordinates; primaries / white point / transfer function where relevant; linear vs encoded; where used; conversion pitfalls. Starter entries are stubs only (Dec 21, 2026) — no folders, drafts or production commissioned; new entries append at the end without renumbering the core.
+**OPEN-ENDED ATLAS / LIVING REFERENCE — not part of the closed core curriculum (core = Ep1–112).** One episode per color space or model, under a fixed entry template: problem it solves; coordinates; primaries / white point / transfer function where relevant; linear vs encoded; where used; conversion pitfalls. Starter entries are stubs only (Dec 21, 2026) — no folders, drafts or production commissioned; new entries append at the end without renumbering the core.
 
-- **112 · 18.1 — What is CIELAB?** (`cielab`) — atlas stub (open-ended reference section; added Dec 21, 2026)
-- **113 · 18.2 — What is CIELUV?** (`cieluv`) — atlas stub (open-ended reference section; added Dec 21, 2026)
-- **114 · 18.3 — What is OKLab?** (`oklab`) — atlas stub (open-ended reference section; added Dec 21, 2026)
-- **115 · 18.4 — What is OKLCH?** (`oklch`) — atlas stub (open-ended reference section; added Dec 21, 2026)
-- **116 · 18.5 — What is the Munsell Color System?** (`munsell-color-system`) — atlas stub (open-ended reference section; added Dec 21, 2026)
-- **117 · 18.6 — What is the Natural Color System?** (`natural-color-system`) — atlas stub (open-ended reference section; added Dec 21, 2026)
-- **118 · 18.7 — What is ICtCp?** (`ictcp`) — atlas stub (open-ended reference section; added Dec 21, 2026)
-- **119 · 18.8 — What is IPT?** (`ipt`) — atlas stub (open-ended reference section; added Dec 21, 2026)
-- **120 · 18.9 — What is CAM16?** (`cam16`) — atlas stub (open-ended reference section; added Dec 21, 2026)
-- **121 · 18.10 — What is Adobe RGB?** (`adobe-rgb`) — atlas stub (open-ended reference section; added Dec 21, 2026)
-- **122 · 18.11 — What is ProPhoto RGB?** (`prophoto-rgb`) — atlas stub (open-ended reference section; added Dec 21, 2026)
-- **123 · 18.12 — What is ACEScg?** (`acescg`) — atlas stub (open-ended reference section; added Dec 21, 2026)
-- **124 · 18.13 — What is scRGB?** (`scrgb`) — atlas stub (open-ended reference section; added Dec 21, 2026)
-- **125 · 18.14 — What is YCoCg?** (`ycocg`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **113 · 18.1 — What is CIELAB?** (`cielab`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **114 · 18.2 — What is CIELUV?** (`cieluv`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **115 · 18.3 — What is OKLab?** (`oklab`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **116 · 18.4 — What is OKLCH?** (`oklch`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **117 · 18.5 — What is the Munsell Color System?** (`munsell-color-system`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **118 · 18.6 — What is the Natural Color System?** (`natural-color-system`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **119 · 18.7 — What is ICtCp?** (`ictcp`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **120 · 18.8 — What is IPT?** (`ipt`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **121 · 18.9 — What is CAM16?** (`cam16`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **122 · 18.10 — What is Adobe RGB?** (`adobe-rgb`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **123 · 18.11 — What is ProPhoto RGB?** (`prophoto-rgb`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **124 · 18.12 — What is ACEScg?** (`acescg`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **125 · 18.13 — What is scRGB?** (`scrgb`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **126 · 18.14 — What is YCoCg?** (`ycocg`) — atlas stub (open-ended reference section; added Dec 21, 2026)
 
 ## Section 19 · Blend Modes
 
-**OPEN-ENDED ATLAS / LIVING REFERENCE — not part of the closed core curriculum (core = Ep1–111).** One episode per standard editor blend mode not already treated in the survey episode Ep26 (Additive and Blend Modes: Plus / Linear Dodge, Multiply, Screen, Overlay, Soft Light, Hard Light; Normal is the over operator itself, Ep24), under a fixed entry template: the formula; its neutral element (the top-layer value that leaves the base unchanged); darkens, lightens, or both; separable (per-channel) or non-separable (component); where editors expose it; behaviour in linear and HDR data. Starter entries are stubs only (Dec 23, 2026) — no folders, drafts or production commissioned; new entries append at the end without renumbering the core.
+**OPEN-ENDED ATLAS / LIVING REFERENCE — not part of the closed core curriculum (core = Ep1–112).** One episode per standard editor blend mode not already treated in the survey episode Ep26 (Additive and Blend Modes: Plus / Linear Dodge, Multiply, Screen, Overlay, Soft Light, Hard Light; Normal is the over operator itself, Ep24), under a fixed entry template: the formula; its neutral element (the top-layer value that leaves the base unchanged); darkens, lightens, or both; separable (per-channel) or non-separable (component); where editors expose it; behaviour in linear and HDR data. Starter entries are stubs only (Dec 23, 2026) — no folders, drafts or production commissioned; new entries append at the end without renumbering the core.
 
-- **126 · 19.1 — What is Dissolve?** (`dissolve`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **127 · 19.2 — What is Darken?** (`darken`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **128 · 19.3 — What is Color Burn?** (`color-burn`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **129 · 19.4 — What is Linear Burn?** (`linear-burn`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **130 · 19.5 — What is Darker Color?** (`darker-color`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **131 · 19.6 — What is Lighten?** (`lighten`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **132 · 19.7 — What is Color Dodge?** (`color-dodge`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **133 · 19.8 — What is Lighter Color?** (`lighter-color`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **134 · 19.9 — What is Vivid Light?** (`vivid-light`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **135 · 19.10 — What is Linear Light?** (`linear-light`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **136 · 19.11 — What is Pin Light?** (`pin-light`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **137 · 19.12 — What is Hard Mix?** (`hard-mix`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **138 · 19.13 — What is Difference?** (`difference`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **139 · 19.14 — What is Exclusion?** (`exclusion`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **140 · 19.15 — What is Subtract?** (`subtract`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **141 · 19.16 — What is Divide?** (`divide`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **142 · 19.17 — What is Hue?** (`hue`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **143 · 19.18 — What is Saturation?** (`saturation`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **144 · 19.19 — What is Color?** (`color`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **145 · 19.20 — What is Luminosity?** (`luminosity`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **127 · 19.1 — What is Dissolve?** (`dissolve`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **128 · 19.2 — What is Darken?** (`darken`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **129 · 19.3 — What is Color Burn?** (`color-burn`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **130 · 19.4 — What is Linear Burn?** (`linear-burn`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **131 · 19.5 — What is Darker Color?** (`darker-color`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **132 · 19.6 — What is Lighten?** (`lighten`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **133 · 19.7 — What is Color Dodge?** (`color-dodge`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **134 · 19.8 — What is Lighter Color?** (`lighter-color`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **135 · 19.9 — What is Vivid Light?** (`vivid-light`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **136 · 19.10 — What is Linear Light?** (`linear-light`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **137 · 19.11 — What is Pin Light?** (`pin-light`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **138 · 19.12 — What is Hard Mix?** (`hard-mix`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **139 · 19.13 — What is Difference?** (`difference`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **140 · 19.14 — What is Exclusion?** (`exclusion`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **141 · 19.15 — What is Subtract?** (`subtract`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **142 · 19.16 — What is Divide?** (`divide`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **143 · 19.17 — What is Hue?** (`hue`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **144 · 19.18 — What is Saturation?** (`saturation`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **145 · 19.19 — What is Color?** (`color`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **146 · 19.20 — What is Luminosity?** (`luminosity`) — atlas stub (open-ended reference section; added Dec 23, 2026)
 
 ---
 

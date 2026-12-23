@@ -32,20 +32,36 @@ python3 clean_all.py scattering rainbow painters-algorithm porter-duff premultip
 PATH=/opt/homebrew/opt/ffmpeg-full/bin:$PATH python3 build_all.py scattering rainbow painters-algorithm porter-duff premultiplied-alpha additive-blend-modes linear-vs-gamma-blending opencolorio aces davinci-resolve-color blender-color unreal-engine-color icc-profiles aliasing fxaa 2>&1 | tee -a build-log.txt
 ```
 
-## A — READY for build_all (26)
+## A — READY for build_all (67)
 
 All inputs verified present on the VM (beat clips ffprobe-validated) and
 every non-syncing file pushed to the Mac byte-verified
-(bytes_written == VM size). Push status: complete for all 26.
+(bytes_written == VM size). Push status: complete for all 28.
 
 | Ep | Slug | Title |
 |----|------|-------|
+| 52 | video-codec-fundamentals | What is Video Codec Fundamentals? |
+| 53 | h264 | What is H.264? |
+| 54 | h265 | What is H.265? |
+| 55 | vp9-and-family | What is VP9 and Family? |
+| 56 | av1 | What is AV1? |
+| 60 | crt | What is CRT? |
+| 61 | lcd-mini-led | What is LCD and Mini LED? |
+| 62 | qled | What is QLED? |
+| 63 | oled | What is OLED? |
+| 64 | plasma | What is Plasma? |
+| 65 | microled | What is MicroLED? |
+| 66 | display-calibration | What is Display Calibration? |
+| 68 | dlp | What is DLP? |
+| 69 | 3lcd | What is 3LCD? |
+| 70 | lcos | What is LCoS? |
 | 72 | reflection | What is Reflection? |
 | 73 | refraction | What is Refraction? |
 | 74 | diffraction | What is Diffraction? |
 | 75 | interference | What is Interference? |
 | 76 | polarization | What is Polarization? |
 | 77 | scattering | What is Scattering? |
+| 78 | absorption | What is Absorption? |
 | 79 | rainbow | What is a Rainbow? |
 | 91 | exposure | What is Exposure? |
 | 92 | shutter-speed | What is Shutter Speed? |
@@ -63,9 +79,17 @@ every non-syncing file pushed to the Mac byte-verified
 | 31 | blender-color | What is Color in Blender? |
 | 32 | unreal-engine-color | What is Color in Unreal Engine? |
 | 33 | icc-profiles | What are ICC Profiles? |
+| 97 | point-sampling | What is Point Sampling? |
 | 102 | aliasing | What is Aliasing? |
-| 105 | fxaa | What is FXAA? |
-| 110 | edge-detection | What is Edge Detection? |
+| 103 | supersampling | What is Supersampling? |
+| 104 | msaa | What is MSAA? |
+| 106 | fxaa | What is FXAA? |
+| 107 | taa | What is TAA? |
+| 108 | convolution-kernel | What is a Convolution Kernel? |
+| 109 | gaussian-blur | What is Gaussian Blur? |
+| 110 | sharpening | What is Sharpening? |
+| 111 | edge-detection | What is Edge Detection? |
+| 112 | bilateral-filter | What is a Bilateral Filter? |
 
 Notes:
 - Episodes 72–76, 91, 92, 95, 96 also appear in list B — they already have
@@ -75,12 +99,25 @@ Notes:
   documented in their manifests) — accepted state.
 - Ep28 opencolorio: the 13:15 "ambiguous" flag is CLEARED — clips
   re-verified complete (90.07 / 100.80 / 69.17 / 79.50 s).
-- Ep31 blender-color beat 1 says OCIO is "two episodes ago" (actually
-  three) — known narration flag, François's call; pushed as-is.
+- Ep31 blender-color beat 1: the "two episodes ago" line was FIXED
+  Dec 22, 2026 (whole-beat re-record to "three episodes ago") as part
+  of the 24-line xref fix pass — all 24 approved lines + the two
+  "Episode Ninety-Three" atlas retargets are complete, re-recorded,
+  re-timed, re-subtitled in all tracks and pushed byte-verified.
 - Ep27 linear-vs-gamma-blending: verified render-ready by its section
   agent; its 21 non-syncing files (timings, scripts, subtitles, chapters,
   manifest, source) were pushed byte-verified by the babysit watch on
   Dec 21, 2026. Cards NOT pushed — the Mac card run owns them.
+- Optics Ep82 concave-lens · Ep83 focal-length · Ep84 lens-aberration ·
+  Ep85 lens-coating · Ep86 aspheric-lens · Ep87 zoom-lens: prep
+  complete Dec 22, 2026 (24/24 clips strict-audited within 0.1 s of
+  the current timings — the xref re-recorded beats match their new
+  takes); 126 non-syncing files pushed byte-verified Dec 22, 2026.
+  Timings are faster-whisper TINY (labelled in each timings.json).
+- Ep81 convex-lens: prep complete Dec 22, 2026 after the approved
+  refraction-line fix (see list C note); real small-model timings,
+  clips 61.97 / 87.83 / 83.37 / 69.90 s, plain total 302.7 s;
+  21 non-card files pushed byte-verified. Optics 80–87 fully prepped.
 
 ## B — VM-BUILT (finals already exist, 9)
 
@@ -105,7 +142,7 @@ Partial: Ep94 iso has a VM landscape with-intro-outro final only (portrait
 final is the plain cut) — it is in list A for a full Mac build (built
 Dec 21, 2026).
 
-## C — NOT READY (51)
+## C — NOT READY (10)
 
 State as of Dec 21, 2026 ~18:40 EST (fleet audit). A serial retry driver
 (/tmp/retry_driver.py → /tmp/retry_driver2.py, log /tmp/retry_driver.log)
@@ -113,62 +150,87 @@ is working through the "retry driver" groups below, one step at a time
 with thread caps; renders are slow because the whole fleet shares
 1.5 CPUs. Episodes owned by live section agents are marked as such.
 
-### Retry driver queue — clips only, timings + subtitles in place (7)
+### Retry driver queue — clips only, timings + subtitles in place (2)
+
+Ep40 measurement, Ep41 psnr, Ep42 delta-e and Ep43 metamerism DONE
+Dec 22, 2026 (clips rendered by the retry driver, synced to the
+Mac) — moved to list A.
 
 | Ep | Slug | Missing |
 |----|------|---------|
-| 40 | measurement | clips/beat1–4.mp4 (rendering now) |
-| 41 | psnr | clips/beat1–4.mp4 |
-| 42 | delta-e | clips/beat1–4.mp4 |
-| 43 | metamerism | clips/beat1–4.mp4 |
-| 44 | gamut-coverage | clips/beat1–4.mp4 |
-| 108 | gaussian-blur | clips/beat1–4.mp4 |
-| 109 | sharpening | clips/beat4.mp4 |
+| 44 | gamut-coverage | DONE Dec 23, 2026 — clips rendered by the retry driver and synced; moved to A |
+| 109 | gaussian-blur | DONE Dec 23, 2026 — the beat-4 broadcasting bug was fixed in make_clips.py (line 597: dropped `edges[..., None]`; FIND_EDGES on the RGB plate already returns a 3-channel array) and beat4.mp4 rendered on the VM (86.90 s, decode clean, frames spot-checked) and pushed to the Mac byte-verified; moved to A |
 
-### Retry driver queue — subtitles + clips (4)
+### Retry driver queue — subtitles + clips (3)
 
 | Ep | Slug | Missing |
 |----|------|---------|
 | 93 | f-number | subtitles, clips/beat1–4.mp4 |
-| 52 | video-codec-fundamentals | subtitles, clips/beat1–4.mp4 |
-| 97 | point-sampling | subtitles, clips/beat1–4.mp4 |
+| 97 | point-sampling | DONE Dec 23, 2026 — subtitles generated and clips rendered by the retry driver and synced; timings + 9 subtitles + script.md pushed byte-verified; moved to A |
 | 99 | mipmapping | subtitles, clips/beat1–4.mp4 |
 
-### Retry driver queue — timings (ASR) + subtitles + clips (12)
+### Retry driver queue — timings (ASR) + subtitles + clips (3)
 
-Ep45 image-codec-fundamentals (timings done since 13:20; subtitles + clips
-queued) · Ep46 tga-jpeg-png · Ep47 hardware-image-codecs · Ep48 bc7 ·
-Ep53 h264 · Ep54 h265 · Ep55 vp9-and-family · Ep56 av1 ·
 Ep98 bilinear-filtering · Ep100 trilinear-filtering ·
-Ep101 anisotropic-filtering · Ep107 convolution-kernel
+Ep101 anisotropic-filtering
 
-### Retry driver queue — record narration + timings + subtitles + clips (1)
+Image Codecs Ep45–48 MOVED TO LIST A Dec 22, 2026: François's Mac
+make_clips loop finished all four episodes overnight (verified on the
+Mac Dec 22, 2026: image-codec-fundamentals, tga-jpeg-png,
+hardware-image-codecs and bc7 each hold all 4 beat clips). The clips
+exist ONLY on the Mac — build_all for these four runs from the Mac
+folders; the VM folders intentionally have no beat clips.
 
-| Ep | Slug | Missing |
-|----|------|---------|
-| 81 | convex-lens | audio-umbrella/beat1–4.mp3 (no takes recorded), timings.json, subtitles, clips/beat1–4.mp4 |
+Video Codecs Ep52–56 MOVED TO LIST A Dec 22, 2026: finisher verified
+all five render-ready (narration, timings, clips landscape+portrait,
+subtitles ×9, chapters, manifests) and pushed every non-syncing file
+byte-verified (cards excluded). Its flag that VP9 beat 3 calls AV1
+"the next episode" wrongly did NOT check out: sections.json has
+VP9 55 → AV1 56, and neither script contains the flagged lines.
 
-### With live section agents — not stalled, not in the retry queue (21)
+### Retry driver queue — record narration + timings + subtitles + clips (0)
 
-- Screens (Screens chain, relaunched after the Dec 21 runtime restart):
-  Ep60 crt (timings + subtitles done; clips rendering) · Ep61 lcd-mini-led
-  (timings + subtitles done; clips rendering) · Ep62 qled · Ep63 oled ·
-  Ep64 plasma · Ep65 microled · Ep66 display-calibration
-  (timings/subtitles/clips queued in the chain)
-- Projectors (render_rest.sh driver): Ep68 dlp (beat1 done; beats 2–4
-  rendering) · Ep69 3lcd · Ep70 lcos
-- Optics (render workers relaunched): Ep82 concave-lens · Ep83
-  focal-length · Ep84 lens-aberration · Ep85 lens-coating · Ep86
-  aspheric-lens · Ep87 zoom-lens (all timings + subtitles done; clips
-  rendering serially)
-- Alpha: Ep22 alpha — beats 3–4 narration deliberately HELD (its
-  timings.json is partial by design, "held pending owner ruling"); beats
-  1–2 clips exist. NOT a failure.
-- Anti-Aliasing remainder (section agent, post-ruling): Ep103
-  supersampling · Ep104 msaa · Ep106 taa — were held for a stale-number
-  ruling; François ruled Dec 21, 2026 and the section agent is prepping
-  them now.
-- Absorption: Ep78 absorption — dedicated production agent prepping it
+(Empty — the group's only episode, Ep81 convex-lens, completed
+Dec 22, 2026 and moved to list A.)
+
+### With live section agents — not stalled, not in the retry queue (18)
+
+- Screens: MOVED TO LIST A Dec 22, 2026 — all 7 (Ep60 crt · Ep61
+  lcd-mini-led · Ep62 qled · Ep63 oled · Ep64 plasma · Ep65 microled ·
+  Ep66 display-calibration) prep complete; 20 non-card files each pushed
+  byte-verified. The xref fixes LANDED in qled (beats 2+4), oled
+  (beats 1+3) and plasma (beat 2): affected clips re-rendered post-fix
+  and qled fully re-pushed, so the Mac holds only post-fix files.
+  Timings are base-model ASR (documented). Ep66's beat-4 close
+  ("Next, the light itself…") still awaits François's re-point vs
+  lookahead ruling — narration untouched.
+- Projectors deep-dives: MOVED TO LIST A Dec 22, 2026 — Ep68 dlp ·
+  Ep69 3lcd · Ep70 lcos prep complete; stale pre-renumber metadata
+  (script headers, chapter titles, manifests) corrected to 68/69/70 and
+  63 non-card files pushed byte-verified Dec 22, 2026 (cards excluded —
+  the Mac card run owns them). Timings are base-model ASR (small was
+  OOM-killed; documented in each timings.json/manifest).
+- Ep81 convex-lens: MOVED TO LIST A Dec 22, 2026 — the beat-2
+  refraction line was FIXED on François's "Fix it" ("got an episode
+  of its own earlier in this series"; Refraction is Ep73), the
+  full-episode audit found no other false line, and the episode was
+  completed end-to-end (record, small-model timings, clips audited,
+  subtitles, chapters; 21 non-card files pushed byte-verified).
+  Optics and Lenses (80–87) is now fully prepped.
+- Alpha: Ep22 alpha — MOVED TO LIST A (verified Dec 22, 2026: the
+  older "beats 3–4 HELD" note was stale; the folder holds all 4 beat
+  clips, full 4-beat timings, 9 subtitle files, and its manifest
+  states PREP COMPLETE — the Twenty-Four / Twenty-Five fix landed
+  Dec 21, 2026 and 25 files were pushed byte-verified).
+- Anti-Aliasing (section agent, post-ruling): Ep103
+  supersampling · Ep104 msaa · Ep106 taa — were held for a
+  stale-number ruling; François ruled Dec 21, 2026; after the
+  atlas shift the lines were retargeted to "Episode One
+  Hundred Two" (Dec 21, 2026, 22:03 EST). ALL THREE COMPLETE
+  with the retarget (flagged beats re-recorded, ASR-verified
+  "episode 102", clips decode-verified, files pushed
+  byte-verified) — in list A.
+- Absorption: Ep78 absorption — PREP COMPLETE Dec 21, 2026 ~23:01 EST (real ASR timings via base fallback, clips decode-verified, 20 non-card files pushed byte-verified; in the ready table above). OPEN: beat-4 Paint line is recorded as a forward reference ("You will meet this law again, in a paint can…") but Paint (Ep34–39) now precedes it — backward-reference re-record awaits François's ruling; logged in absorption/manifest.md.
   (François approved the corrected beat-4 lines Dec 21, 2026).
 
 ### Paint — timings owned by the Paint ASR retry driver (5)
@@ -180,17 +242,79 @@ contention (the paint-prep retry driver keeps retrying; caches were
 All other Paint inputs (scripts, narration ×4 each, plates, cards,
 subtitle scripts) are in place.
 
-### Convolution remainder (1)
+### Convolution remainder (0)
 
-Ep111 bilateral-filter — clips/beat3–4 rendering by its own driver
-(bf_clips34.py); beats 1–2 done, timings + subtitles in place.
+RESOLVED Dec 22, 2026: the whole Convolution section is in list A
+except Ep108 gaussian-blur (clips only, in the retry queue above) —
+and Ep108 joined list A Dec 23, 2026 (beat-4 bug fixed and clip
+rendered, see the clips-only queue above), so the section is
+complete in A.
+The section coordinator's report used pre-atlas numbers (104–108);
+stale metadata in script.md headers, manifests and EP_LABELs was
+corrected to 107–111 and 103 non-card files pushed byte-verified.
+convolution-kernel and sharpening have no chapters.md (not a build
+input). Ep111 bilateral-filter's recorded close ("That is the end
+of Color, Hues, And Other Sorcery") now ends the core series only —
+framing is François's open ruling; narration untouched.
 
 ## Counts
 
-- A — Ready: 26 (11 built on the Mac Dec 21, 2026 + 15 pushed since)
+- A — Ready: 67 (11 built on the Mac Dec 21, 2026 + 56 pushed since)
+- CARD REBUILD DONE Dec 22, 2026: François ran the 28-episode Mac
+  rebuild (display-fundamentals, screens, projectors, light-perception,
+  optics-lenses, paint, rgbm, openexr, bc6h, h273-cicp, reflection,
+  refraction, diffraction, interference, polarization, exposure,
+  shutter-speed, iso, contrast, white-balance, scattering, rainbow,
+  opencolorio, aces, davinci-resolve-color, blender-color,
+  unreal-engine-color, icc-profiles) — build-log.txt SUMMARY: all 28
+  OK, every join audio/video check passed, durations match the
+  canonical masters. All 28 now carry final-number cards.
+- ALPHA SECTION BUILT Dec 22, 2026: François ran the 6-episode Mac
+  build (alpha, painters-algorithm, porter-duff, premultiplied-alpha,
+  additive-blend-modes, linear-vs-gamma-blending) — build-log.txt
+  SUMMARY (709 s): all 6 OK. Verified from the log: every JOIN DONE
+  present, all four cuts per episode joined with audio/video OK and
+  8 subtitle tracks embedded. Landscape-with-intro-outro finals:
+  alpha 341.93 s, painters-algorithm 349.83 s, porter-duff 347.43 s,
+  premultiplied-alpha 367.60 s, additive-blend-modes 354.10 s,
+  linear-vs-gamma-blending 370.70 s — each within 0.06 s of its
+  manifest plain total + 17 s (intro + outro). These six were built
+  for the first time with final-number cards; no rebuild needed.
+- POINT-SAMPLING + GAUSSIAN-BLUR BUILT Dec 23, 2026: François ran the
+  2-episode Mac build — SUMMARY (275 s): both OK, verified from the
+  log (all joins OK, 8 subtitle tracks each). Finals:
+  point-sampling 367.47 s, gaussian-blur 360.73 s. Point-sampling's
+  first attempt that day had failed on a wrong make_subtitles.py
+  sitting in its Mac folder (Reflection's file — fixed and audited
+  across all episodes, Dec 23, 2026).
+- ALPHA-TO-COVERAGE RENUMBER Dec 23, 2026: "What is
+  Alpha-to-Coverage?" (alpha-to-coverage) inserted in
+  Anti-Aliasing at Ep105, after MSAA (owner ruling, Color chat,
+  Dec 23, 2026, 17:07 EST; SETUP ONLY — the new episode is NOT
+  in this ready list and has no production inputs). FXAA (106),
+  TAA (107) and all five Convolution episodes (108–112) shift
+  +1. EP_LABELs updated in the seven movers' build_umbrella.py
+  (VM and Mac verified byte-identical), intro/outro cards
+  regenerated on the VM from the updated sections.json,
+  verified from the rendered frames (new number, exact title,
+  golden-angle hue for the new number), and all 28 card files
+  pushed to the Mac byte-verified. NOTE: gaussian-blur's Mac
+  final, built earlier the same day (360.73 s), still carries
+  its OLD Ep108 intro card — it needs a rebuild on the Mac
+  against the new Ep109 card now in its folder. Series total:
+  146 episodes, 19 sections. Xref audit:
+  doc-review/a2c-shift-xref-audit-2026-12-23.md.
 - B — VM-built: 9 (all 9 are also in A)
-- C — Not ready: 51 (7 + 4 + 12 + 1 = 24 in the retry-driver queue;
-  21 with live section agents, incl. Ep78/Ep22/Ep103/Ep104/Ep106;
-  5 Paint timings; 1 Convolution remainder)
+- C — Not ready: 10 (1 + 3 + 3 + 0 = 7 in the retry-driver queue —
+  Measurement, PSNR, Delta E and Metamerism clips all completed
+  Dec 22, 2026 (19:19–20:10 EST) and moved to A; Gamut Coverage
+  clips completed Dec 23, 2026 ~03:41 EST and moved to A; Point
+  Sampling subtitles + clips completed Dec 23, 2026 and moved to A;
+  Gaussian Blur completed Dec 23, 2026 — beats 1–3 rendered by the
+  driver, beat 4 unblocked by the make_clips.py line-597 fix,
+  rendered on the VM and pushed byte-verified; moved to A;
+  0 with a live section agent — the Light/Cameras batch completed
+  Dec 22, 2026 with all 11 VM finals built (Ep72–76, 91–96);
+  5 Paint timings; 0 Convolution remainder)
 - Queue total checked: 77 episodes (per build-tools/sections.json,
   excluding the already produced/published set)
