@@ -71,7 +71,7 @@ every non-syncing file pushed to the Mac byte-verified
 | 23 | painters-algorithm | What is Painter's Algorithm? |
 | 24 | porter-duff | What is Porter-Duff? |
 | 25 | premultiplied-alpha | What is Premultiplied Alpha? |
-| 26 | additive-blend-modes | What is Additive Blending? |
+| 26 | additive-blend-modes | What is Additive Blending? | ← RETITLED + REFOCUSED Dec 23, 2026 (was "What is Additive and Blend Modes?"): all 4 beats re-recorded, new two-lamp opening, 654 words, plain 270.43 s → expect final ≈287.4 s. REBUILD REQUIRED — the Dec 23 Mac final (364.23 s) is the old cut. |
 | 27 | linear-vs-gamma-blending | What is Linear vs Gamma Blending? |
 | 28 | opencolorio | What is OpenColorIO? |
 | 29 | aces | What is ACES? |
