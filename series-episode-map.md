@@ -186,10 +186,13 @@ Darken, Color Burn, Linear Burn, Darker Color, Lighten, Color
 Dodge, Lighter Color, Vivid Light, Linear Light, Pin Light,
 Hard Mix, Difference, Exclusion, Subtract, Divide, Hue,
 Saturation, Color, Luminosity) — one episode per standard
-editor blend mode NOT already treated in the survey episode
-Ep26 (Additive and Blend Modes: Plus / Linear Dodge, Multiply,
-Screen, Overlay, Soft Light, Hard Light; Normal is the over
-operator itself, Ep24, and gets no atlas entry), recorded as
+editor blend mode NOT already treated elsewhere in the series:
+Ep26 (What is Additive Blending?) treats Plus / Linear Dodge in
+depth, and Normal is the over operator itself (Ep24, What is
+Porter-Duff?) and gets no atlas entry. Multiply, Screen, Overlay,
+Soft Light and Hard Light — formerly surveyed in Ep26 — are
+treated in this atlas (entries 147–151), after Ep26's Dec 2026
+refocus made it a purely additive episode, recorded as
 stubs under a fixed entry template (the formula; its neutral
 element; darkens, lightens, or both; separable or
 non-separable; where editors expose it; behaviour in linear
@@ -215,6 +218,22 @@ Aug 1, 2029). Series total: **146 episodes, 19 sections**
 (112 core + 14 color-spaces atlas stubs + 20 blend-modes atlas
 stubs, both atlases open-ended). Cross-reference audit for the
 +1 tail shift: doc-review/a2c-shift-xref-audit-2026-12-23.md.
+
+**Dec 23, 2026 (BLEND MODES ATLAS APPEND PASS — owner ruling
+in the Color chat, Dec 23, 2026, 18:07 EST, approving the full
+Ep26 package with Option 1 of the Ep26 proposal §3.3; SETUP
+ONLY — no drafting, narration or production commissioned):**
+five entries are APPENDED at the end of the Blend Modes atlas —
+Multiply (Ep147), Screen (Ep148), Overlay (Ep149), Soft Light
+(Ep150), Hard Light (Ep151) — the five modes formerly surveyed
+in Ep26, moved here because Ep26's refocus made it a purely
+additive episode (What is Additive Blending?). Nothing
+renumbers; the atlases grow by appending at the end. The
+calendar stays keyed by POSITION: the five take the next weekly
+Wednesday slots after Wed Aug 1, 2029 (Wed Aug 8, Aug 15,
+Aug 22, Aug 29 and Sep 5, 2029). Series total: **151 episodes,
+19 sections** (112 core + 14 color-spaces atlas stubs + 25
+blend-modes atlas stubs, both atlases open-ended).
 
 ## Section 1 · Color Fundamentals
 
@@ -252,7 +271,7 @@ stubs, both atlases open-ended). Cross-reference audit for the
 - **23 · 4.2 — What is Painter's Algorithm?** (`painters-algorithm`) — planned — moved from Ep59 to Ep23 in the Dec 21, 2026 color-first pass
 - **24 · 4.3 — What is Porter-Duff?** (`porter-duff`) — planned — fuller working title: "Porter-Duff: Src-Over and Friends" (the episode title for now is the short form, owner's ruling Dec 20, 2026) — moved from Ep60 to Ep24 in the Dec 21, 2026 color-first pass
 - **25 · 4.4 — What is Premultiplied Alpha?** (`premultiplied-alpha`) — planned — moved from Ep61 to Ep25 in the Dec 21, 2026 color-first pass
-- **26 · 4.5 — What is Additive and Blend Modes?** (`additive-blend-modes`) — planned — moved from Ep62 to Ep26 in the Dec 21, 2026 color-first pass
+- **26 · 4.5 — What is Additive Blending?** (`additive-blend-modes`) — planned — moved from Ep62 to Ep26 in the Dec 21, 2026 color-first pass
 - **27 · 4.6 — What is Linear vs Gamma Blending?** (`linear-vs-gamma-blending`) — planned — moved from Ep63 to Ep27 in the Dec 21, 2026 color-first pass
 
 ## Section 5 · Color in Software
@@ -400,7 +419,7 @@ stubs, both atlases open-ended). Cross-reference audit for the
 
 ## Section 19 · Blend Modes
 
-**OPEN-ENDED ATLAS / LIVING REFERENCE — not part of the closed core curriculum (core = Ep1–112).** One episode per standard editor blend mode not already treated in the survey episode Ep26 (Additive and Blend Modes: Plus / Linear Dodge, Multiply, Screen, Overlay, Soft Light, Hard Light; Normal is the over operator itself, Ep24), under a fixed entry template: the formula; its neutral element (the top-layer value that leaves the base unchanged); darkens, lightens, or both; separable (per-channel) or non-separable (component); where editors expose it; behaviour in linear and HDR data. Starter entries are stubs only (Dec 23, 2026) — no folders, drafts or production commissioned; new entries append at the end without renumbering the core.
+**OPEN-ENDED ATLAS / LIVING REFERENCE — not part of the closed core curriculum (core = Ep1–112).** One episode per standard editor blend mode not already treated elsewhere in the series: Ep26 (What is Additive Blending?) treats Plus / Linear Dodge in depth, and Normal is the over operator itself (Ep24, What is Porter-Duff?) and gets no atlas entry. Multiply, Screen, Overlay, Soft Light and Hard Light — formerly surveyed in Ep26 — are treated in this atlas (entries 147–151), after Ep26's Dec 2026 refocus made it a purely additive episode, under a fixed entry template: the formula; its neutral element (the top-layer value that leaves the base unchanged); darkens, lightens, or both; separable (per-channel) or non-separable (component); where editors expose it; behaviour in linear and HDR data. Starter entries are stubs only (Dec 23, 2026) — no folders, drafts or production commissioned; new entries append at the end without renumbering the core. The first 20 entries (Ep127–146) are the starter entries of Dec 23, 2026; Ep147–151 were appended the same day (BLEND MODES ATLAS APPEND PASS), each holding a stub folder with the entry template.
 
 - **127 · 19.1 — What is Dissolve?** (`dissolve`) — atlas stub (open-ended reference section; added Dec 23, 2026)
 - **128 · 19.2 — What is Darken?** (`darken`) — atlas stub (open-ended reference section; added Dec 23, 2026)
@@ -422,6 +441,11 @@ stubs, both atlases open-ended). Cross-reference audit for the
 - **144 · 19.18 — What is Saturation?** (`saturation`) — atlas stub (open-ended reference section; added Dec 23, 2026)
 - **145 · 19.19 — What is Color?** (`color`) — atlas stub (open-ended reference section; added Dec 23, 2026)
 - **146 · 19.20 — What is Luminosity?** (`luminosity`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **147 · 19.21 — What is Multiply?** (`multiply`) — atlas stub (open-ended reference section; appended Dec 23, 2026, BLEND MODES ATLAS APPEND PASS — formerly surveyed in Ep26)
+- **148 · 19.22 — What is Screen?** (`screen`) — atlas stub (open-ended reference section; appended Dec 23, 2026, BLEND MODES ATLAS APPEND PASS — formerly surveyed in Ep26)
+- **149 · 19.23 — What is Overlay?** (`overlay`) — atlas stub (open-ended reference section; appended Dec 23, 2026, BLEND MODES ATLAS APPEND PASS — formerly surveyed in Ep26)
+- **150 · 19.24 — What is Soft Light?** (`soft-light`) — atlas stub (open-ended reference section; appended Dec 23, 2026, BLEND MODES ATLAS APPEND PASS — formerly surveyed in Ep26)
+- **151 · 19.25 — What is Hard Light?** (`hard-light`) — atlas stub (open-ended reference section; appended Dec 23, 2026, BLEND MODES ATLAS APPEND PASS — formerly surveyed in Ep26)
 
 ---
 

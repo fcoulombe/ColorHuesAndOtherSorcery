@@ -135,6 +135,21 @@ Blend Modes 127–146. Episodes 1–104 lines below are
 byte-identical to the previous record. Series total: 146
 episodes, 19 sections (19 section headers in the TOC below).
 
+Update (Dec 23, 2026, BLEND MODES ATLAS APPEND PASS — owner
+ruling in the Color chat, Dec 23, 2026, 18:07 EST, approving
+the full Ep26 package with Option 1 of the Ep26 proposal
+§3.3; SETUP ONLY — no drafting or production commissioned;
+the live Facebook post is NOT touched by this record update):
+five entries are APPENDED at the end of the Blend Modes
+section — Episode 147 What is Multiply?, Episode 148 What is
+Screen?, Episode 149 What is Overlay?, Episode 150 What is
+Soft Light?, Episode 151 What is Hard Light? — the five modes
+formerly surveyed in Ep26, moved here after Ep26's refocus
+made it a purely additive episode. Nothing renumbers;
+Episodes 1–146 lines below are byte-identical to the previous
+record. Series total: 151 episodes, 19 sections (19 section
+headers in the TOC below).
+
 ---
 — Series table of contents —
 
@@ -170,7 +185,7 @@ Episode 22 — What is Alpha? — coming soon
 Episode 23 — What is Painter's Algorithm? — coming soon
 Episode 24 — What is Porter-Duff? — coming soon
 Episode 25 — What is Premultiplied Alpha? — coming soon
-Episode 26 — What is Additive and Blend Modes? — coming soon
+Episode 26 — What is Additive Blending? — coming soon
 Episode 27 — What is Linear vs Gamma Blending? — coming soon
 
 — Color in Software —
@@ -321,3 +336,8 @@ Episode 143 — What is Hue? — coming soon
 Episode 144 — What is Saturation? — coming soon
 Episode 145 — What is Color? — coming soon
 Episode 146 — What is Luminosity? — coming soon
+Episode 147 — What is Multiply? — coming soon
+Episode 148 — What is Screen? — coming soon
+Episode 149 — What is Overlay? — coming soon
+Episode 150 — What is Soft Light? — coming soon
+Episode 151 — What is Hard Light? — coming soon

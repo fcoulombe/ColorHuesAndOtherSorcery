@@ -71,7 +71,7 @@ every non-syncing file pushed to the Mac byte-verified
 | 23 | painters-algorithm | What is Painter's Algorithm? |
 | 24 | porter-duff | What is Porter-Duff? |
 | 25 | premultiplied-alpha | What is Premultiplied Alpha? |
-| 26 | additive-blend-modes | What is Additive and Blend Modes? |
+| 26 | additive-blend-modes | What is Additive Blending? |
 | 27 | linear-vs-gamma-blending | What is Linear vs Gamma Blending? |
 | 28 | opencolorio | What is OpenColorIO? |
 | 29 | aces | What is ACES? |
@@ -304,6 +304,14 @@ framing is François's open ruling; narration untouched.
   against the new Ep109 card now in its folder. Series total:
   146 episodes, 19 sections. Xref audit:
   doc-review/a2c-shift-xref-audit-2026-12-23.md.
+- BLEND MODES ATLAS APPEND Dec 23, 2026: five entries appended
+  at the end of the Blend Modes atlas — multiply (147),
+  screen (148), overlay (149), soft-light (150), hard-light
+  (151) — the five modes formerly surveyed in Ep26, moved here
+  by Ep26's owner-approved refocus (Option 1; SETUP ONLY).
+  The five are atlas STUBS: not in this ready list, no
+  production inputs, nothing to build. Nothing renumbered.
+  Series total: 151 episodes, 19 sections.
 - B — VM-built: 9 (all 9 are also in A)
 - C — Not ready: 10 (1 + 3 + 3 + 0 = 7 in the retry-driver queue —
   Measurement, PSNR, Delta E and Metamerism clips all completed
