@@ -137,8 +137,8 @@ Episode 7 — What is SDR? (3:36) — https://www.facebook.com/reel/477076434648
 Episode 8 — What is an sRGB Texture? (5:49) — https://www.facebook.com/reel/1514405007422044
 Episode 9 — What is a LUT? (5:07) — https://www.facebook.com/reel/1856141732285966
 Episode 10 — What is ITU Recommendations BT Standards? (4:28) — https://www.facebook.com/reel/1154625664130445
-Episode 11 — What is Y′CbCr? (2:38) — https://youtu.be/ALm9-5PiEWI
-Episode 12 — What is Y′CbCr Matrix? (4:23) — https://youtu.be/kPvasgKA9FY
+Episode 11 — What is Y′CbCr? (2:38) — https://www.facebook.com/reel/1485888099783881
+Episode 12 — What is Y′CbCr Matrix? (4:23) — https://www.facebook.com/reel/1216526707375100
 Episode 13 — What is Y′CbCr Texture? (5:16) — https://youtu.be/4804e7HVsd8
 Episode 14 — What is DCI-P3? (3:03) — https://youtu.be/z4ZkvIZ2sOY
 
@@ -284,3 +284,25 @@ Episode 122 — What is ProPhoto RGB? — coming soon
 Episode 123 — What is ACEScg? — coming soon
 Episode 124 — What is scRGB? — coming soon
 Episode 125 — What is YCoCg? — coming soon
+
+— Blend Modes —
+Episode 126 — What is Dissolve? — coming soon
+Episode 127 — What is Darken? — coming soon
+Episode 128 — What is Color Burn? — coming soon
+Episode 129 — What is Linear Burn? — coming soon
+Episode 130 — What is Darker Color? — coming soon
+Episode 131 — What is Lighten? — coming soon
+Episode 132 — What is Color Dodge? — coming soon
+Episode 133 — What is Lighter Color? — coming soon
+Episode 134 — What is Vivid Light? — coming soon
+Episode 135 — What is Linear Light? — coming soon
+Episode 136 — What is Pin Light? — coming soon
+Episode 137 — What is Hard Mix? — coming soon
+Episode 138 — What is Difference? — coming soon
+Episode 139 — What is Exclusion? — coming soon
+Episode 140 — What is Subtract? — coming soon
+Episode 141 — What is Divide? — coming soon
+Episode 142 — What is Hue? — coming soon
+Episode 143 — What is Saturation? — coming soon
+Episode 144 — What is Color? — coming soon
+Episode 145 — What is Luminosity? — coming soon

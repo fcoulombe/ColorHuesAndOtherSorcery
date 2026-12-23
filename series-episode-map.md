@@ -174,6 +174,29 @@ sections** (111 core + 14 atlas stubs, atlas open-ended).
 Cross-reference audit for the +3 tail shift:
 doc-review/atlas-shift-xref-audit-2026-12-21.md.
 
+**Dec 23, 2026 (BLEND MODES ATLAS PASS — owner ruling in the
+Color chat, Dec 23, 2026: a section at the end that explains
+blend modes one at a time, for anyone who wants to know about
+obscure blend modes; SETUP ONLY — no drafting, narration or
+production commissioned):** a SECOND open-ended atlas section,
+**Blend Modes (Ep126+)**, is appended AFTER Color Spaces and
+Models — nothing renumbers; the atlases grow by appending at
+the end. It opens with 20 starter entries (Ep126–145: Dissolve,
+Darken, Color Burn, Linear Burn, Darker Color, Lighten, Color
+Dodge, Lighter Color, Vivid Light, Linear Light, Pin Light,
+Hard Mix, Difference, Exclusion, Subtract, Divide, Hue,
+Saturation, Color, Luminosity) — one episode per standard
+editor blend mode NOT already treated in the survey episode
+Ep26 (Additive and Blend Modes: Plus / Linear Dodge, Multiply,
+Screen, Overlay, Soft Light, Hard Light; Normal is the over
+operator itself, Ep24, and gets no atlas entry), recorded as
+stubs under a fixed entry template (the formula; its neutral
+element; darkens, lightens, or both; separable or
+non-separable; where editors expose it; behaviour in linear
+and HDR data). Series total: **145 episodes, 19 sections**
+(111 core + 14 color-spaces atlas stubs + 20 blend-modes atlas
+stubs, both atlases open-ended).
+
 ## Section 1 · Color Fundamentals
 
 - **1 · 1.1 — Colors Are Complicated** (`intro`) — produced
@@ -354,6 +377,31 @@ doc-review/atlas-shift-xref-audit-2026-12-21.md.
 - **123 · 18.12 — What is ACEScg?** (`acescg`) — atlas stub (open-ended reference section; added Dec 21, 2026)
 - **124 · 18.13 — What is scRGB?** (`scrgb`) — atlas stub (open-ended reference section; added Dec 21, 2026)
 - **125 · 18.14 — What is YCoCg?** (`ycocg`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+
+## Section 19 · Blend Modes
+
+**OPEN-ENDED ATLAS / LIVING REFERENCE — not part of the closed core curriculum (core = Ep1–111).** One episode per standard editor blend mode not already treated in the survey episode Ep26 (Additive and Blend Modes: Plus / Linear Dodge, Multiply, Screen, Overlay, Soft Light, Hard Light; Normal is the over operator itself, Ep24), under a fixed entry template: the formula; its neutral element (the top-layer value that leaves the base unchanged); darkens, lightens, or both; separable (per-channel) or non-separable (component); where editors expose it; behaviour in linear and HDR data. Starter entries are stubs only (Dec 23, 2026) — no folders, drafts or production commissioned; new entries append at the end without renumbering the core.
+
+- **126 · 19.1 — What is Dissolve?** (`dissolve`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **127 · 19.2 — What is Darken?** (`darken`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **128 · 19.3 — What is Color Burn?** (`color-burn`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **129 · 19.4 — What is Linear Burn?** (`linear-burn`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **130 · 19.5 — What is Darker Color?** (`darker-color`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **131 · 19.6 — What is Lighten?** (`lighten`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **132 · 19.7 — What is Color Dodge?** (`color-dodge`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **133 · 19.8 — What is Lighter Color?** (`lighter-color`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **134 · 19.9 — What is Vivid Light?** (`vivid-light`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **135 · 19.10 — What is Linear Light?** (`linear-light`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **136 · 19.11 — What is Pin Light?** (`pin-light`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **137 · 19.12 — What is Hard Mix?** (`hard-mix`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **138 · 19.13 — What is Difference?** (`difference`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **139 · 19.14 — What is Exclusion?** (`exclusion`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **140 · 19.15 — What is Subtract?** (`subtract`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **141 · 19.16 — What is Divide?** (`divide`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **142 · 19.17 — What is Hue?** (`hue`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **143 · 19.18 — What is Saturation?** (`saturation`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **144 · 19.19 — What is Color?** (`color`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **145 · 19.20 — What is Luminosity?** (`luminosity`) — atlas stub (open-ended reference section; added Dec 23, 2026)
 
 ---
 
