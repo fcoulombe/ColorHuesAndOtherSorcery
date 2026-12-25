@@ -122,3 +122,18 @@ The remaining produced episodes in the 85 (cards existed, no
 final ever built — e.g. the Screens/Projectors deep-dives, the
 Optics expansion, the codec blocks) take the new cards
 automatically at their first build. Nothing to redo.
+
+## Completion note
+
+Regeneration batch completed Dec 24, 2026: all 85 produced
+episodes whose position changed regenerated, both orientations,
+no failures and no missing titles (verified by file audit after
+the batch: 85/85 slugs carry both cards at the new positions).
+Frame verification from the rendered landscape cards: Linear vs
+Gamma Blending reads "Episode 25 / What is Linear vs Gamma
+Blending?", Premultiplied Alpha "Episode 26 / What is
+Premultiplied Alpha?", Order-Independent Transparency "Episode
+27 / What is Order-Independent Transparency?", Additive Blending
+"Episode 29 / What is Additive Blending?", Bilateral Filter
+"Episode 114 / What is a Bilateral Filter?" — numbers and titles
+exact, hues at the new positions.
