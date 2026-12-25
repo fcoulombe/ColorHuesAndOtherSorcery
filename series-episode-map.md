@@ -261,6 +261,41 @@ atlas stubs + 25 blend-modes atlas stubs, both atlases
 open-ended). Cross-reference audit for the +1 tail shift:
 doc-review/oit-insert-xref-audit-2026-12-24.md.
 
+**Dec 24, 2026 (SCREEN-DOOR TRANSPARENCY INSERT PASS + LINEAR
+VS GAMMA BLENDING REPOSITION — owner rulings in the Color
+chat, Dec 24, 2026: 23:42 EST, "In Alpha, after OIT", and
+23:44 EST, Linear vs Gamma Blending moves to before
+Premultiplied Alpha; SETUP ONLY — no drafting, narration or
+production commissioned):** a NEW episode, **What is
+Screen-Door Transparency? (Ep28)**, is inserted in Alpha
+Compositing immediately after Order-Independent Transparency
+(Ep27), and **Linear vs Gamma Blending is repositioned within
+the section to Ep25**, immediately after Porter-Duff. Alpha
+Compositing FINAL order: **Ep22–29** (8 episodes) — Alpha
+(22), Painter's Algorithm (23), Porter-Duff (24), Linear vs
+Gamma Blending (25), Premultiplied Alpha (26),
+Order-Independent Transparency (27), Screen-Door Transparency
+(28), Additive Blending (29 — now the section finale).
+Everything after Alpha Compositing shifts +1 for the insert
+(the Linear move is inside the section): Color in Software
+(Ep30–35), Paint (Ep36–41), Measurement (Ep42–46), Image
+Codecs (Ep47–53), Video Codecs (Ep54–59), Screens
+(Ep60–68), Projectors (Ep69–72), Light and Perception
+(Ep73–81), Optics and Lenses (Ep82–89), Cameras
+(Ep90–98), Filtering (Ep99–103), Anti-Aliasing
+(Ep104–109), Convolution (Ep110–114; Bilateral Filter,
+Ep114, still closes the CORE series), Color Spaces and Models
+atlas (Ep115–128), Blend Modes atlas (Ep129–153). The
+CORE series is now **114 episodes**. The calendar stays keyed
+by POSITION: every episode from old Ep29 onward takes the next
+weekly Wednesday slot (Bilateral Filter lands Wed Dec 20,
+2028; the last Color Spaces slot becomes Wed Mar 28, 2029;
+Blend Modes run Wed Apr 4 – Wed Sep 19, 2029). Series total:
+**153 episodes, 19 sections** (114 core + 14 color-spaces
+atlas stubs + 25 blend-modes atlas stubs, both atlases
+open-ended). Cross-reference audit for the insert +
+reposition: doc-review/screen-door-insert-xref-audit-2026-12-24.md.
+
 ## Section 1 · Color Fundamentals
 
 - **1 · 1.1 — Colors Are Complicated** (`intro`) — produced
@@ -296,183 +331,184 @@ doc-review/oit-insert-xref-audit-2026-12-24.md.
 - **22 · 4.1 — What is Alpha?** (`alpha`) — planned — moved from Ep58 to Ep22 in the Dec 21, 2026 color-first pass
 - **23 · 4.2 — What is Painter's Algorithm?** (`painters-algorithm`) — planned — moved from Ep59 to Ep23 in the Dec 21, 2026 color-first pass
 - **24 · 4.3 — What is Porter-Duff?** (`porter-duff`) — planned — fuller working title: "Porter-Duff: Src-Over and Friends" (the episode title for now is the short form, owner's ruling Dec 20, 2026) — moved from Ep60 to Ep24 in the Dec 21, 2026 color-first pass
-- **25 · 4.4 — What is Premultiplied Alpha?** (`premultiplied-alpha`) — planned — moved from Ep61 to Ep25 in the Dec 21, 2026 color-first pass
-- **26 · 4.5 — What is Order-Independent Transparency?** (`order-independent-transparency`) — planned — NEW episode inserted after Premultiplied Alpha in the Dec 24, 2026 Order-Independent Transparency pass (owner ruling, Color chat, Dec 24, 2026, 13:37 EST; SETUP ONLY — no draft, narration or production commissioned)
-- **27 · 4.6 — What is Additive Blending?** (`additive-blend-modes`) — planned — moved from Ep26 to Ep27 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **28 · 4.7 — What is Linear vs Gamma Blending?** (`linear-vs-gamma-blending`) — planned — moved from Ep27 to Ep28 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
+- **25 · 4.4 — What is Linear vs Gamma Blending?** (`linear-vs-gamma-blending`) — planned — moved from Ep28 to Ep25 in the Dec 24, 2026 Linear vs Gamma Blending reposition (owner ruling, Color chat, Dec 24, 2026, 23:44 EST — within Alpha Compositing, to before Premultiplied Alpha)
+- **26 · 4.5 — What is Premultiplied Alpha?** (`premultiplied-alpha`) — planned — moved from Ep61 to Ep25 in the Dec 21, 2026 color-first pass — moved from Ep25 to Ep26 in the Dec 24, 2026 Screen-Door Transparency insert pass (Linear vs Gamma Blending repositioned ahead of it within Alpha Compositing)
+- **27 · 4.6 — What is Order-Independent Transparency?** (`order-independent-transparency`) — planned — NEW episode inserted after Premultiplied Alpha in the Dec 24, 2026 Order-Independent Transparency pass (owner ruling, Color chat, Dec 24, 2026, 13:37 EST; SETUP ONLY — no draft, narration or production commissioned)
+- **28 · 4.7 — What is Screen-Door Transparency?** (`screen-door-transparency`) — planned — NEW episode inserted after Order-Independent Transparency in the Dec 24, 2026 Screen-Door Transparency insert pass (owner ruling, Color chat, Dec 24, 2026, 23:42 EST; SETUP ONLY — no draft, narration or production commissioned) — moved from Ep26 to Ep27 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 within Alpha Compositing)
+- **29 · 4.8 — What is Additive Blending?** (`additive-blend-modes`) — planned — moved from Ep27 to Ep29 in the Dec 24, 2026 Screen-Door Transparency insert pass (Screen-Door Transparency inserted ahead of it; Linear vs Gamma Blending repositioned within Alpha Compositing) — now the Alpha Compositing section finale
 
 ## Section 5 · Color in Software
 
-- **29 · 5.1 — What is OpenColorIO?** (`opencolorio`) — planned — moved from Ep28 to Ep29 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **30 · 5.2 — What is ACES?** (`aces`) — planned — moved from Ep29 to Ep30 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **31 · 5.3 — What is Color in DaVinci Resolve?** (`davinci-resolve-color`) — planned — moved from Ep30 to Ep31 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **32 · 5.4 — What is Color in Blender?** (`blender-color`) — planned — moved from Ep31 to Ep32 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **33 · 5.5 — What is Color in Unreal Engine?** (`unreal-engine-color`) — planned — moved from Ep32 to Ep33 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **34 · 5.6 — What are ICC Profiles?** (`icc-profiles`) — planned — moved from Ep33 to Ep34 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
+- **30 · 5.1 — What is OpenColorIO?** (`opencolorio`) — planned — moved from Ep29 to Ep30 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **31 · 5.2 — What is ACES?** (`aces`) — planned — moved from Ep30 to Ep31 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **32 · 5.3 — What is Color in DaVinci Resolve?** (`davinci-resolve-color`) — planned — moved from Ep31 to Ep32 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **33 · 5.4 — What is Color in Blender?** (`blender-color`) — planned — moved from Ep32 to Ep33 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **34 · 5.5 — What is Color in Unreal Engine?** (`unreal-engine-color`) — planned — moved from Ep33 to Ep34 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **35 · 5.6 — What are ICC Profiles?** (`icc-profiles`) — planned — moved from Ep34 to Ep35 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
 
 ## Section 6 · Paint
 
-- **35 · 6.1 — How does paint work?** (`paint`) — produced — moved from Ep34 to Ep35 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **36 · 6.2 — What is CMYK?** (`cmyk`) — planned — moved from Ep35 to Ep36 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **37 · 6.3 — What is the Difference Between Ink and Paint?** (`ink-vs-paint`) — planned — moved from Ep36 to Ep37 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **38 · 6.4 — Why Does Paint Use Yellow Instead of Green?** (`yellow-vs-green`) — planned — moved from Ep37 to Ep38 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **39 · 6.5 — What is RYB?** (`ryb`) — planned — moved from Ep38 to Ep39 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **40 · 6.6 — What is Kubelka-Munk?** (`kubelka-munk`) — planned — moved from Ep39 to Ep40 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
+- **36 · 6.1 — How does paint work?** (`paint`) — produced — moved from Ep35 to Ep36 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **37 · 6.2 — What is CMYK?** (`cmyk`) — planned — moved from Ep36 to Ep37 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **38 · 6.3 — What is the Difference Between Ink and Paint?** (`ink-vs-paint`) — planned — moved from Ep37 to Ep38 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **39 · 6.4 — Why Does Paint Use Yellow Instead of Green?** (`yellow-vs-green`) — planned — moved from Ep38 to Ep39 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **40 · 6.5 — What is RYB?** (`ryb`) — planned — moved from Ep39 to Ep40 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **41 · 6.6 — What is Kubelka-Munk?** (`kubelka-munk`) — planned — moved from Ep40 to Ep41 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
 
 ## Section 7 · Measurement
 
-- **41 · 7.1 — What is Measurement?** (`measurement`) — planned — moved from Ep40 to Ep41 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **42 · 7.2 — What is PSNR?** (`psnr`) — planned — moved from Ep41 to Ep42 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **43 · 7.3 — What is Delta E?** (`delta-e`) — planned — moved from Ep42 to Ep43 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **44 · 7.4 — What is Metamerism?** (`metamerism`) — planned — moved from Ep43 to Ep44 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **45 · 7.5 — What is Gamut Coverage?** (`gamut-coverage`) — planned — moved from Ep44 to Ep45 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
+- **42 · 7.1 — What is Measurement?** (`measurement`) — planned — moved from Ep41 to Ep42 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **43 · 7.2 — What is PSNR?** (`psnr`) — planned — moved from Ep42 to Ep43 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **44 · 7.3 — What is Delta E?** (`delta-e`) — planned — moved from Ep43 to Ep44 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **45 · 7.4 — What is Metamerism?** (`metamerism`) — planned — moved from Ep44 to Ep45 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **46 · 7.5 — What is Gamut Coverage?** (`gamut-coverage`) — planned — moved from Ep45 to Ep46 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
 
 ## Section 8 · Image Codecs
 
-- **46 · 8.1 — Image Codec Fundamentals** (`image-codec-fundamentals`) — planned — moved from Ep45 to Ep46 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **47 · 8.2 — TGA/JPEG/PNG** (`tga-jpeg-png`) — planned — moved from Ep46 to Ep47 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **48 · 8.3 — Hardware Image Codecs (DXT/ASTC)** (`hardware-image-codecs`) — planned — moved from Ep47 to Ep48 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **49 · 8.4 — BC7** (`bc7`) — planned — moved from Ep48 to Ep49 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **50 · 8.5 — What is RGBM?** (`rgbm`) — produced — moved from Ep49 to Ep50 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **51 · 8.6 — What is OpenEXR?** (`openexr`) — produced — Episode B of the Ep21 split (Dec 20, 2026); immediately before BC6H per Decision H — moved from Ep50 to Ep51 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **52 · 8.7 — What is BC6H?** (`bc6h`) — produced — cross-listed in the HDR playlist — moved from Ep51 to Ep52 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
+- **47 · 8.1 — Image Codec Fundamentals** (`image-codec-fundamentals`) — planned — moved from Ep46 to Ep47 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **48 · 8.2 — TGA/JPEG/PNG** (`tga-jpeg-png`) — planned — moved from Ep47 to Ep48 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **49 · 8.3 — Hardware Image Codecs (DXT/ASTC)** (`hardware-image-codecs`) — planned — moved from Ep48 to Ep49 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **50 · 8.4 — BC7** (`bc7`) — planned — moved from Ep49 to Ep50 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **51 · 8.5 — What is RGBM?** (`rgbm`) — produced — moved from Ep50 to Ep51 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **52 · 8.6 — What is OpenEXR?** (`openexr`) — produced — Episode B of the Ep21 split (Dec 20, 2026); immediately before BC6H per Decision H — moved from Ep51 to Ep52 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **53 · 8.7 — What is BC6H?** (`bc6h`) — produced — cross-listed in the HDR playlist — moved from Ep52 to Ep53 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
 
 ## Section 9 · Video Codecs
 
-- **53 · 9.1 — Video Codec Fundamentals** (`video-codec-fundamentals`) — planned — moved from Ep52 to Ep53 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **54 · 9.2 — H.264** (`h264`) — planned — moved from Ep53 to Ep54 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **55 · 9.3 — H.265** (`h265`) — planned — moved from Ep54 to Ep55 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **56 · 9.4 — VP9 and Family** (`vp9-and-family`) — planned — moved from Ep55 to Ep56 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **57 · 9.5 — AV1** (`av1`) — planned — moved from Ep56 to Ep57 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **58 · 9.6 — What is H.273 / CICP?** (`h273-cicp`) — produced — moved from Ep57 to Ep58 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
+- **54 · 9.1 — Video Codec Fundamentals** (`video-codec-fundamentals`) — planned — moved from Ep53 to Ep54 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **55 · 9.2 — H.264** (`h264`) — planned — moved from Ep54 to Ep55 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **56 · 9.3 — H.265** (`h265`) — planned — moved from Ep55 to Ep56 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **57 · 9.4 — VP9 and Family** (`vp9-and-family`) — planned — moved from Ep56 to Ep57 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **58 · 9.5 — AV1** (`av1`) — planned — moved from Ep57 to Ep58 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **59 · 9.6 — What is H.273 / CICP?** (`h273-cicp`) — produced — moved from Ep58 to Ep59 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
 
 ## Section 10 · Screens
 
-- **59 · 10.1 — Display Fundamentals** (`display-fundamentals`) — produced — moved from Ep58 to Ep59 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **60 · 10.2 — Screens Technology** (`screens`) — produced — survey episode — STAYS as the screen survey (Decision R, Dec 20, 2026); moved to Ep23 in the Dec 21, 2026 (04:46 EST) reorder; heads the Screens section's technology episodes after the Dec 21, 2026 (04:56 EST) split; the flat-panel deep-dives follow at Ep62–66 — moved from Ep59 to Ep60 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **61 · 10.3 — What is CRT?** (`crt`) — planned — NEW standalone (Decision R amendment 3, Dec 20, 2026) — moved within the display block Dec 21, 2026: to Ep27 in the four-rulings pass, to Ep24 in the 04:46 EST reorder, and confirmed at Ep24 in the 04:56 EST split, immediately after Screens; draft: doc-review/ep60-crt-script-draft-2026-12-20.md — moved from Ep60 to Ep61 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **62 · 10.4 — What is LCD and Mini LED?** (`lcd-mini-led`) — planned — NEW deep-dive (Decision R, Dec 20, 2026) — expands the Screens survey's LCD and Mini LED beats; moved from Ep29 to Ep25 in the Dec 21, 2026 (04:56 EST) split; scoping plan doc-review/displays-expansion-plan-2026-12-20.md; draft: doc-review/ep61-lcd-mini-led-script-draft-2026-12-20.md — moved from Ep61 to Ep62 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **63 · 10.5 — What is QLED?** (`qled`) — planned — NEW deep-dive (Decision R, Dec 20, 2026) — expands the Screens survey's QLED beat; moved from Ep30 to Ep26 in the Dec 21, 2026 (04:56 EST) split; scoping plan doc-review/displays-expansion-plan-2026-12-20.md; draft: doc-review/ep62-qled-script-draft-2026-12-20.md — moved from Ep62 to Ep63 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **64 · 10.6 — What is OLED?** (`oled`) — planned — NEW deep-dive (Decision R, Dec 20, 2026) — expands the Screens survey's OLED beat; moved from Ep31 to Ep27 in the Dec 21, 2026 (04:56 EST) split; scoping plan doc-review/displays-expansion-plan-2026-12-20.md; draft: doc-review/ep63-oled-script-draft-2026-12-20.md — moved from Ep63 to Ep64 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **65 · 10.7 — What is Plasma?** (`plasma`) — planned — NEW standalone (Decision R amendment 3, Dec 20, 2026) — split out of the combined MicroLED and Plasma draft (doc-review/ep31-microled-plasma-script-draft-2026-12-20.md, superseded); renumbered draft: doc-review/ep64-plasma-script-draft-2026-12-20.md — moved from Ep64 to Ep65 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **66 · 10.8 — What is MicroLED?** (`microled`) — planned — NEW standalone (Decision R amendment 3, Dec 20, 2026) — split out of the combined MicroLED and Plasma draft (doc-review/ep31-microled-plasma-script-draft-2026-12-20.md, superseded); renumbered draft: doc-review/ep65-microled-script-draft-2026-12-20.md — moved from Ep65 to Ep66 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **67 · 10.9 — What is Display Calibration?** (`display-calibration`) — planned — NEW (Decision R amendment 2, Dec 20, 2026) — closes the Screens section (moved from Ep34 to Ep30 in the Dec 21, 2026 (04:56 EST) split); draft: doc-review/ep66-display-calibration-script-draft-2026-12-20.md — moved from Ep66 to Ep67 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
+- **60 · 10.1 — Display Fundamentals** (`display-fundamentals`) — produced — moved from Ep59 to Ep60 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **61 · 10.2 — Screens Technology** (`screens`) — produced — survey episode — STAYS as the screen survey (Decision R, Dec 20, 2026); moved to Ep23 in the Dec 21, 2026 (04:46 EST) reorder; heads the Screens section's technology episodes after the Dec 21, 2026 (04:56 EST) split; the flat-panel deep-dives follow at Ep62–66 — moved from Ep60 to Ep61 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **62 · 10.3 — What is CRT?** (`crt`) — planned — NEW standalone (Decision R amendment 3, Dec 20, 2026) — moved within the display block Dec 21, 2026: to Ep27 in the four-rulings pass, to Ep24 in the 04:46 EST reorder, and confirmed at Ep24 in the 04:56 EST split, immediately after Screens; draft: doc-review/ep60-crt-script-draft-2026-12-20.md — moved from Ep61 to Ep62 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **63 · 10.4 — What is LCD and Mini LED?** (`lcd-mini-led`) — planned — NEW deep-dive (Decision R, Dec 20, 2026) — expands the Screens survey's LCD and Mini LED beats; moved from Ep29 to Ep25 in the Dec 21, 2026 (04:56 EST) split; scoping plan doc-review/displays-expansion-plan-2026-12-20.md; draft: doc-review/ep61-lcd-mini-led-script-draft-2026-12-20.md — moved from Ep62 to Ep63 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **64 · 10.5 — What is QLED?** (`qled`) — planned — NEW deep-dive (Decision R, Dec 20, 2026) — expands the Screens survey's QLED beat; moved from Ep30 to Ep26 in the Dec 21, 2026 (04:56 EST) split; scoping plan doc-review/displays-expansion-plan-2026-12-20.md; draft: doc-review/ep62-qled-script-draft-2026-12-20.md — moved from Ep63 to Ep64 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **65 · 10.6 — What is OLED?** (`oled`) — planned — NEW deep-dive (Decision R, Dec 20, 2026) — expands the Screens survey's OLED beat; moved from Ep31 to Ep27 in the Dec 21, 2026 (04:56 EST) split; scoping plan doc-review/displays-expansion-plan-2026-12-20.md; draft: doc-review/ep63-oled-script-draft-2026-12-20.md — moved from Ep64 to Ep65 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **66 · 10.7 — What is Plasma?** (`plasma`) — planned — NEW standalone (Decision R amendment 3, Dec 20, 2026) — split out of the combined MicroLED and Plasma draft (doc-review/ep31-microled-plasma-script-draft-2026-12-20.md, superseded); renumbered draft: doc-review/ep64-plasma-script-draft-2026-12-20.md — moved from Ep65 to Ep66 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **67 · 10.8 — What is MicroLED?** (`microled`) — planned — NEW standalone (Decision R amendment 3, Dec 20, 2026) — split out of the combined MicroLED and Plasma draft (doc-review/ep31-microled-plasma-script-draft-2026-12-20.md, superseded); renumbered draft: doc-review/ep65-microled-script-draft-2026-12-20.md — moved from Ep66 to Ep67 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **68 · 10.9 — What is Display Calibration?** (`display-calibration`) — planned — NEW (Decision R amendment 2, Dec 20, 2026) — closes the Screens section (moved from Ep34 to Ep30 in the Dec 21, 2026 (04:56 EST) split); draft: doc-review/ep66-display-calibration-script-draft-2026-12-20.md — moved from Ep67 to Ep68 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
 
 ## Section 11 · Projectors
 
-- **68 · 11.1 — Projectors Technology** (`projectors`) — produced — survey episode — STAYS as the projector survey (Decision R, Dec 20, 2026); moved to Ep25 in the Dec 21, 2026 (04:46 EST) reorder, then to Ep31 in the 04:56 EST split, where it OPENS the new Projectors section; the deep-dives follow at Ep69–71 — moved from Ep67 to Ep68 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **69 · 11.2 — What is DLP?** (`dlp`) — planned — NEW deep-dive (Decision R, Dec 20, 2026) — expands the Projectors survey's DLP beat; scoping plan doc-review/displays-expansion-plan-2026-12-20.md; draft: doc-review/ep68-dlp-script-draft-2026-12-20.md — moved from Ep68 to Ep69 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **70 · 11.3 — What is 3LCD?** (`3lcd`) — planned — NEW deep-dive (Decision R, Dec 20, 2026) — expands the Projectors survey's 3LCD beat; carries the color-brightness payoff (white vs color brightness, scoped here per the plan); scoping plan doc-review/displays-expansion-plan-2026-12-20.md; draft: doc-review/ep69-3lcd-script-draft-2026-12-20.md — moved from Ep69 to Ep70 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **71 · 11.4 — What is LCoS?** (`lcos`) — planned — NEW deep-dive (Decision R, Dec 20, 2026) — expands the Projectors survey's LCoS beat and closes the Projectors section; scoping plan doc-review/displays-expansion-plan-2026-12-20.md; draft: doc-review/ep70-lcos-script-draft-2026-12-20.md — moved from Ep70 to Ep71 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
+- **69 · 11.1 — Projectors Technology** (`projectors`) — produced — survey episode — STAYS as the projector survey (Decision R, Dec 20, 2026); moved to Ep25 in the Dec 21, 2026 (04:46 EST) reorder, then to Ep31 in the 04:56 EST split, where it OPENS the new Projectors section; the deep-dives follow at Ep69–71 — moved from Ep68 to Ep69 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **70 · 11.2 — What is DLP?** (`dlp`) — planned — NEW deep-dive (Decision R, Dec 20, 2026) — expands the Projectors survey's DLP beat; scoping plan doc-review/displays-expansion-plan-2026-12-20.md; draft: doc-review/ep68-dlp-script-draft-2026-12-20.md — moved from Ep69 to Ep70 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **71 · 11.3 — What is 3LCD?** (`3lcd`) — planned — NEW deep-dive (Decision R, Dec 20, 2026) — expands the Projectors survey's 3LCD beat; carries the color-brightness payoff (white vs color brightness, scoped here per the plan); scoping plan doc-review/displays-expansion-plan-2026-12-20.md; draft: doc-review/ep69-3lcd-script-draft-2026-12-20.md — moved from Ep70 to Ep71 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **72 · 11.4 — What is LCoS?** (`lcos`) — planned — NEW deep-dive (Decision R, Dec 20, 2026) — expands the Projectors survey's LCoS beat and closes the Projectors section; scoping plan doc-review/displays-expansion-plan-2026-12-20.md; draft: doc-review/ep70-lcos-script-draft-2026-12-20.md — moved from Ep71 to Ep72 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
 
 ## Section 12 · Light and Perception
 
-- **72 · 12.1 — What is Light and Perception?** (`light-perception`) — produced — heads the Light and Perception section (split of Light/Optics/Perception, owner plan Dec 20, 2026); the section moved up beside Displays and Projectors in the Dec 21, 2026 fifth ruling (was Ep98 in the 101-episode map, Ep100 in the four-rulings map) and was renamed Light and Perception in the Dec 21, 2026 (04:46 EST) pass — moved from Ep71 to Ep72 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **73 · 12.2 — What is Reflection?** (`reflection`) — planned — in the Light and Perception section (moved from Photography and Cameras Dec 21, 2026; was Ep35 in the 101-episode map) — moved from Ep72 to Ep73 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **74 · 12.3 — What is Refraction?** (`refraction`) — planned — in the Light and Perception section (moved from Photography and Cameras Dec 21, 2026; was Ep36 in the 101-episode map) — moved from Ep73 to Ep74 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **75 · 12.4 — What is Diffraction?** (`diffraction`) — planned — in the Light and Perception section (moved from Photography and Cameras Dec 21, 2026; was Ep37 in the 101-episode map) — moved from Ep74 to Ep75 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **76 · 12.5 — What is Interference?** (`interference`) — planned — in the Light and Perception section (moved from Photography and Cameras Dec 21, 2026; was Ep38 in the 101-episode map) — moved from Ep75 to Ep76 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **77 · 12.6 — What is Polarization?** (`polarization`) — planned — in the Light and Perception section (moved from Photography and Cameras Dec 21, 2026; was Ep39 in the 101-episode map) — moved from Ep76 to Ep77 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **78 · 12.7 — What is Scattering?** (`scattering`) — planned — moved from Ep77 to Ep78 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **79 · 12.8 — What is Absorption?** (`absorption`) — planned — moved from Ep78 to Ep79 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **80 · 12.9 — What is a Rainbow?** (`rainbow`) — script-drafted — closes the Light and Perception section at Ep80 (fifth ruling, Dec 21, 2026; no longer the series finale) — moved from Ep79 to Ep80 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
+- **73 · 12.1 — What is Light and Perception?** (`light-perception`) — produced — heads the Light and Perception section (split of Light/Optics/Perception, owner plan Dec 20, 2026); the section moved up beside Displays and Projectors in the Dec 21, 2026 fifth ruling (was Ep98 in the 101-episode map, Ep100 in the four-rulings map) and was renamed Light and Perception in the Dec 21, 2026 (04:46 EST) pass — moved from Ep72 to Ep73 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **74 · 12.2 — What is Reflection?** (`reflection`) — planned — in the Light and Perception section (moved from Photography and Cameras Dec 21, 2026; was Ep35 in the 101-episode map) — moved from Ep73 to Ep74 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **75 · 12.3 — What is Refraction?** (`refraction`) — planned — in the Light and Perception section (moved from Photography and Cameras Dec 21, 2026; was Ep36 in the 101-episode map) — moved from Ep74 to Ep75 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **76 · 12.4 — What is Diffraction?** (`diffraction`) — planned — in the Light and Perception section (moved from Photography and Cameras Dec 21, 2026; was Ep37 in the 101-episode map) — moved from Ep75 to Ep76 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **77 · 12.5 — What is Interference?** (`interference`) — planned — in the Light and Perception section (moved from Photography and Cameras Dec 21, 2026; was Ep38 in the 101-episode map) — moved from Ep76 to Ep77 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **78 · 12.6 — What is Polarization?** (`polarization`) — planned — in the Light and Perception section (moved from Photography and Cameras Dec 21, 2026; was Ep39 in the 101-episode map) — moved from Ep77 to Ep78 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **79 · 12.7 — What is Scattering?** (`scattering`) — planned — moved from Ep78 to Ep79 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **80 · 12.8 — What is Absorption?** (`absorption`) — planned — moved from Ep79 to Ep80 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **81 · 12.9 — What is a Rainbow?** (`rainbow`) — script-drafted — closes the Light and Perception section at Ep80 (fifth ruling, Dec 21, 2026; no longer the series finale) — moved from Ep80 to Ep81 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
 
 ## Section 13 · Optics and Lenses
 
-- **81 · 13.1 — What is Optic and Lenses?** (`optics-lenses`) — produced — heads the Optics and Lenses section (Dec 21, 2026; moved from Photography and Cameras, was Ep40 in the 101-episode map and Ep35 in the four-rulings map) — moved from Ep80 to Ep81 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **82 · 13.2 — What is a Convex Lens?** (`convex-lens`) — planned — NEW (Dec 21, 2026, new Optics and Lenses section); draft delivered Dec 21, 2026 — moved from Ep81 to Ep82 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **83 · 13.3 — What is a Concave Lens?** (`concave-lens`) — planned — NEW (Dec 21, 2026, new Optics and Lenses section); draft delivered Dec 21, 2026 — moved from Ep82 to Ep83 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **84 · 13.4 — What is Focal Length?** (`focal-length`) — planned — NEW (Dec 21, 2026, new Optics and Lenses section); draft delivered Dec 21, 2026 — moved from Ep83 to Ep84 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **85 · 13.5 — What is Lens Aberration?** (`lens-aberration`) — planned — NEW (Dec 21, 2026, new Optics and Lenses section); draft delivered Dec 21, 2026 — moved from Ep84 to Ep85 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **86 · 13.6 — What is a Lens Coating?** (`lens-coating`) — planned — NEW (Dec 21, 2026, new Optics and Lenses section); draft delivered Dec 21, 2026 — moved from Ep85 to Ep86 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **87 · 13.7 — What is an Aspheric Lens?** (`aspheric-lens`) — planned — NEW (Dec 21, 2026, new Optics and Lenses section); draft delivered Dec 21, 2026 — moved from Ep86 to Ep87 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **88 · 13.8 — What is a Zoom Lens?** (`zoom-lens`) — planned — NEW (Dec 21, 2026, new Optics and Lenses section); draft delivered Dec 21, 2026 — moved from Ep87 to Ep88 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
+- **82 · 13.1 — What is Optic and Lenses?** (`optics-lenses`) — produced — heads the Optics and Lenses section (Dec 21, 2026; moved from Photography and Cameras, was Ep40 in the 101-episode map and Ep35 in the four-rulings map) — moved from Ep81 to Ep82 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **83 · 13.2 — What is a Convex Lens?** (`convex-lens`) — planned — NEW (Dec 21, 2026, new Optics and Lenses section); draft delivered Dec 21, 2026 — moved from Ep82 to Ep83 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **84 · 13.3 — What is a Concave Lens?** (`concave-lens`) — planned — NEW (Dec 21, 2026, new Optics and Lenses section); draft delivered Dec 21, 2026 — moved from Ep83 to Ep84 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **85 · 13.4 — What is Focal Length?** (`focal-length`) — planned — NEW (Dec 21, 2026, new Optics and Lenses section); draft delivered Dec 21, 2026 — moved from Ep84 to Ep85 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **86 · 13.5 — What is Lens Aberration?** (`lens-aberration`) — planned — NEW (Dec 21, 2026, new Optics and Lenses section); draft delivered Dec 21, 2026 — moved from Ep85 to Ep86 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **87 · 13.6 — What is a Lens Coating?** (`lens-coating`) — planned — NEW (Dec 21, 2026, new Optics and Lenses section); draft delivered Dec 21, 2026 — moved from Ep86 to Ep87 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **88 · 13.7 — What is an Aspheric Lens?** (`aspheric-lens`) — planned — NEW (Dec 21, 2026, new Optics and Lenses section); draft delivered Dec 21, 2026 — moved from Ep87 to Ep88 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **89 · 13.8 — What is a Zoom Lens?** (`zoom-lens`) — planned — NEW (Dec 21, 2026, new Optics and Lenses section); draft delivered Dec 21, 2026 — moved from Ep88 to Ep89 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
 
 ## Section 14 · Cameras
 
-- **89 · 14.1 — What is a Bayer Filter?** (`bayer-filter`) — atlas-pass stub — NEW (Dec 21, 2026, camera trio; setup only, no draft commissioned)
-- **90 · 14.2 — What is Demosaicing?** (`demosaicing`) — atlas-pass stub — NEW (Dec 21, 2026, camera trio; setup only, no draft commissioned)
-- **91 · 14.3 — What is Camera RAW?** (`camera-raw`) — atlas-pass stub — NEW (Dec 21, 2026, camera trio; setup only, no draft commissioned)
-- **92 · 14.4 — What is Exposure?** (`exposure`) — planned — moved from Ep91 to Ep92 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **93 · 14.5 — What is Shutter Speed?** (`shutter-speed`) — planned — NEW (owner amendment to Decision R, Dec 20, 2026); draft delivered Dec 20, 2026 — moved from Ep92 to Ep93 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **94 · 14.6 — What is F-Number?** (`f-number`) — planned — moved from Ep93 to Ep94 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **95 · 14.7 — What is ISO?** (`iso`) — planned — NEW (owner amendment to Decision R, Dec 20, 2026); draft delivered Dec 20, 2026 — moved from Ep94 to Ep95 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **96 · 14.8 — What is Contrast?** (`contrast`) — planned — NEW (owner amendment to Decision R, Dec 20, 2026); draft delivered Dec 20, 2026 — moved from Ep95 to Ep96 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **97 · 14.9 — What is White Balance?** (`white-balance`) — planned — moved from Ep96 to Ep97 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
+- **90 · 14.1 — What is a Bayer Filter?** (`bayer-filter`) — atlas-pass stub — NEW (Dec 21, 2026, camera trio; setup only, no draft commissioned)
+- **91 · 14.2 — What is Demosaicing?** (`demosaicing`) — atlas-pass stub — NEW (Dec 21, 2026, camera trio; setup only, no draft commissioned)
+- **92 · 14.3 — What is Camera RAW?** (`camera-raw`) — atlas-pass stub — NEW (Dec 21, 2026, camera trio; setup only, no draft commissioned)
+- **93 · 14.4 — What is Exposure?** (`exposure`) — planned — moved from Ep92 to Ep93 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **94 · 14.5 — What is Shutter Speed?** (`shutter-speed`) — planned — NEW (owner amendment to Decision R, Dec 20, 2026); draft delivered Dec 20, 2026 — moved from Ep93 to Ep94 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **95 · 14.6 — What is F-Number?** (`f-number`) — planned — moved from Ep94 to Ep95 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **96 · 14.7 — What is ISO?** (`iso`) — planned — NEW (owner amendment to Decision R, Dec 20, 2026); draft delivered Dec 20, 2026 — moved from Ep95 to Ep96 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **97 · 14.8 — What is Contrast?** (`contrast`) — planned — NEW (owner amendment to Decision R, Dec 20, 2026); draft delivered Dec 20, 2026 — moved from Ep96 to Ep97 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **98 · 14.9 — What is White Balance?** (`white-balance`) — planned — moved from Ep97 to Ep98 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
 
 ## Section 15 · Filtering
 
-- **98 · 15.1 — What is Point Sampling?** (`point-sampling`) — planned — moved from Ep97 to Ep98 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **99 · 15.2 — What is Bilinear Filtering?** (`bilinear-filtering`) — planned — moved from Ep98 to Ep99 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **100 · 15.3 — What is Mipmapping?** (`mipmapping`) — planned — moved from Ep99 to Ep100 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **101 · 15.4 — What is Trilinear Filtering?** (`trilinear-filtering`) — planned — moved from Ep100 to Ep101 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **102 · 15.5 — What is Anisotropic Filtering?** (`anisotropic-filtering`) — planned — moved from Ep101 to Ep102 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
+- **99 · 15.1 — What is Point Sampling?** (`point-sampling`) — planned — moved from Ep98 to Ep99 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **100 · 15.2 — What is Bilinear Filtering?** (`bilinear-filtering`) — planned — moved from Ep99 to Ep100 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **101 · 15.3 — What is Mipmapping?** (`mipmapping`) — planned — moved from Ep100 to Ep101 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **102 · 15.4 — What is Trilinear Filtering?** (`trilinear-filtering`) — planned — moved from Ep101 to Ep102 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **103 · 15.5 — What is Anisotropic Filtering?** (`anisotropic-filtering`) — planned — moved from Ep102 to Ep103 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
 
 ## Section 16 · Anti-Aliasing
 
-- **103 · 16.1 — What is Aliasing?** (`aliasing`) — planned — moved from Ep102 to Ep103 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **104 · 16.2 — What is Supersampling?** (`supersampling`) — planned — moved from Ep103 to Ep104 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **105 · 16.3 — What is MSAA?** (`msaa`) — planned — moved from Ep104 to Ep105 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **106 · 16.4 — What is Alpha-to-Coverage?** (`alpha-to-coverage`) — planned — NEW episode inserted after MSAA in the Dec 23, 2026 Alpha-to-Coverage pass (owner ruling, Color chat, Dec 23, 2026, 17:07 EST; SETUP ONLY — no draft, narration or production commissioned)
-- **107 · 16.5 — What is FXAA?** (`fxaa`) — planned — moved from Ep106 to Ep107 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **108 · 16.6 — What is TAA?** (`taa`) — planned — moved from Ep107 to Ep108 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
+- **104 · 16.1 — What is Aliasing?** (`aliasing`) — planned — moved from Ep103 to Ep104 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **105 · 16.2 — What is Supersampling?** (`supersampling`) — planned — moved from Ep104 to Ep105 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **106 · 16.3 — What is MSAA?** (`msaa`) — planned — moved from Ep105 to Ep106 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **107 · 16.4 — What is Alpha-to-Coverage?** (`alpha-to-coverage`) — planned — NEW episode inserted after MSAA in the Dec 23, 2026 Alpha-to-Coverage pass (owner ruling, Color chat, Dec 23, 2026, 17:07 EST; SETUP ONLY — no draft, narration or production commissioned)
+- **108 · 16.5 — What is FXAA?** (`fxaa`) — planned — moved from Ep107 to Ep108 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **109 · 16.6 — What is TAA?** (`taa`) — planned — moved from Ep108 to Ep109 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
 
 ## Section 17 · Convolution
 
-- **109 · 17.1 — What is a Convolution Kernel?** (`convolution-kernel`) — planned — moved from Ep108 to Ep109 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **110 · 17.2 — What is Gaussian Blur?** (`gaussian-blur`) — planned — moved from Ep109 to Ep110 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **111 · 17.3 — What is Sharpening?** (`sharpening`) — planned — moved from Ep110 to Ep111 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **112 · 17.4 — What is Edge Detection?** (`edge-detection`) — planned — moved from Ep111 to Ep112 in the Dec 24, 2026 Order-Independent Transparency pass (+1 tail shift)
-- **113 · 17.5 — What is a Bilateral Filter?** (`bilateral-filter`) — planned — moved from Ep112 to Ep113 in the Dec 24, 2026 Order-Independent Transparency pass — closes the CORE series at Ep113 (core finale; the open-ended Color Spaces and Models atlas follows)
+- **110 · 17.1 — What is a Convolution Kernel?** (`convolution-kernel`) — planned — moved from Ep109 to Ep110 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **111 · 17.2 — What is Gaussian Blur?** (`gaussian-blur`) — planned — moved from Ep110 to Ep111 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **112 · 17.3 — What is Sharpening?** (`sharpening`) — planned — moved from Ep111 to Ep112 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **113 · 17.4 — What is Edge Detection?** (`edge-detection`) — planned — moved from Ep112 to Ep113 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 tail shift)
+- **114 · 17.5 — What is a Bilateral Filter?** (`bilateral-filter`) — planned — moved from Ep113 to Ep114 in the Dec 24, 2026 Screen-Door Transparency insert pass — closes the CORE series at Ep114 (core finale; the open-ended Color Spaces and Models atlas follows)
 
 ## Section 18 · Color Spaces and Models
 
-**OPEN-ENDED ATLAS / LIVING REFERENCE — not part of the closed core curriculum (core = Ep1–113).** One episode per color space or model, under a fixed entry template: problem it solves; coordinates; primaries / white point / transfer function where relevant; linear vs encoded; where used; conversion pitfalls. Starter entries are stubs only (Dec 21, 2026) — no folders, drafts or production commissioned; new entries append at the end without renumbering the core.
+**OPEN-ENDED ATLAS / LIVING REFERENCE — not part of the closed core curriculum (core = Ep1–114).** One episode per color space or model, under a fixed entry template: problem it solves; coordinates; primaries / white point / transfer function where relevant; linear vs encoded; where used; conversion pitfalls. Starter entries are stubs only (Dec 21, 2026) — no folders, drafts or production commissioned; new entries append at the end without renumbering the core.
 
-- **114 · 18.1 — What is CIELAB?** (`cielab`) — atlas stub (open-ended reference section; added Dec 21, 2026)
-- **115 · 18.2 — What is CIELUV?** (`cieluv`) — atlas stub (open-ended reference section; added Dec 21, 2026)
-- **116 · 18.3 — What is OKLab?** (`oklab`) — atlas stub (open-ended reference section; added Dec 21, 2026)
-- **117 · 18.4 — What is OKLCH?** (`oklch`) — atlas stub (open-ended reference section; added Dec 21, 2026)
-- **118 · 18.5 — What is the Munsell Color System?** (`munsell-color-system`) — atlas stub (open-ended reference section; added Dec 21, 2026)
-- **119 · 18.6 — What is the Natural Color System?** (`natural-color-system`) — atlas stub (open-ended reference section; added Dec 21, 2026)
-- **120 · 18.7 — What is ICtCp?** (`ictcp`) — atlas stub (open-ended reference section; added Dec 21, 2026)
-- **121 · 18.8 — What is IPT?** (`ipt`) — atlas stub (open-ended reference section; added Dec 21, 2026)
-- **122 · 18.9 — What is CAM16?** (`cam16`) — atlas stub (open-ended reference section; added Dec 21, 2026)
-- **123 · 18.10 — What is Adobe RGB?** (`adobe-rgb`) — atlas stub (open-ended reference section; added Dec 21, 2026)
-- **124 · 18.11 — What is ProPhoto RGB?** (`prophoto-rgb`) — atlas stub (open-ended reference section; added Dec 21, 2026)
-- **125 · 18.12 — What is ACEScg?** (`acescg`) — atlas stub (open-ended reference section; added Dec 21, 2026)
-- **126 · 18.13 — What is scRGB?** (`scrgb`) — atlas stub (open-ended reference section; added Dec 21, 2026)
-- **127 · 18.14 — What is YCoCg?** (`ycocg`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **115 · 18.1 — What is CIELAB?** (`cielab`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **116 · 18.2 — What is CIELUV?** (`cieluv`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **117 · 18.3 — What is OKLab?** (`oklab`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **118 · 18.4 — What is OKLCH?** (`oklch`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **119 · 18.5 — What is the Munsell Color System?** (`munsell-color-system`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **120 · 18.6 — What is the Natural Color System?** (`natural-color-system`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **121 · 18.7 — What is ICtCp?** (`ictcp`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **122 · 18.8 — What is IPT?** (`ipt`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **123 · 18.9 — What is CAM16?** (`cam16`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **124 · 18.10 — What is Adobe RGB?** (`adobe-rgb`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **125 · 18.11 — What is ProPhoto RGB?** (`prophoto-rgb`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **126 · 18.12 — What is ACEScg?** (`acescg`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **127 · 18.13 — What is scRGB?** (`scrgb`) — atlas stub (open-ended reference section; added Dec 21, 2026)
+- **128 · 18.14 — What is YCoCg?** (`ycocg`) — atlas stub (open-ended reference section; added Dec 21, 2026)
 
 ## Section 19 · Blend Modes
 
-**OPEN-ENDED ATLAS / LIVING REFERENCE — not part of the closed core curriculum (core = Ep1–113).** One episode per standard editor blend mode not already treated elsewhere in the series: Ep27 (What is Additive Blending?) treats Plus / Linear Dodge in depth, and Normal is the over operator itself (Ep24, What is Porter-Duff?) and gets no atlas entry. Multiply, Screen, Overlay, Soft Light and Hard Light — formerly surveyed in Ep27 — are treated in this atlas (entries 148–152), after Ep27's Dec 2026 refocus made it a purely additive episode, under a fixed entry template: the formula; its neutral element (the top-layer value that leaves the base unchanged); darkens, lightens, or both; separable (per-channel) or non-separable (component); where editors expose it; behaviour in linear and HDR data. Starter entries are stubs only (Dec 23, 2026) — no folders, drafts or production commissioned; new entries append at the end without renumbering the core. The first 20 entries (Ep128–147) are the starter entries of Dec 23, 2026; Ep148–152 were appended the same day (BLEND MODES ATLAS APPEND PASS), each holding a stub folder with the entry template.
+**OPEN-ENDED ATLAS / LIVING REFERENCE — not part of the closed core curriculum (core = Ep1–114).** One episode per standard editor blend mode not already treated elsewhere in the series: Ep29 (What is Additive Blending?) treats Plus / Linear Dodge in depth, and Normal is the over operator itself (Ep24, What is Porter-Duff?) and gets no atlas entry. Multiply, Screen, Overlay, Soft Light and Hard Light — formerly surveyed in Ep29 — are treated in this atlas (entries 149–153), after Ep29's Dec 2026 refocus made it a purely additive episode, under a fixed entry template: the formula; its neutral element (the top-layer value that leaves the base unchanged); darkens, lightens, or both; separable (per-channel) or non-separable (component); where editors expose it; behaviour in linear and HDR data. Starter entries are stubs only (Dec 23, 2026) — no folders, drafts or production commissioned; new entries append at the end without renumbering the core. The first 20 entries (Ep129–148) are the starter entries of Dec 23, 2026; Ep149–153 were appended the same day (BLEND MODES ATLAS APPEND PASS), each holding a stub folder with the entry template.
 
-- **128 · 19.1 — What is Dissolve?** (`dissolve`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **129 · 19.2 — What is Darken?** (`darken`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **130 · 19.3 — What is Color Burn?** (`color-burn`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **131 · 19.4 — What is Linear Burn?** (`linear-burn`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **132 · 19.5 — What is Darker Color?** (`darker-color`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **133 · 19.6 — What is Lighten?** (`lighten`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **134 · 19.7 — What is Color Dodge?** (`color-dodge`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **135 · 19.8 — What is Lighter Color?** (`lighter-color`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **136 · 19.9 — What is Vivid Light?** (`vivid-light`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **137 · 19.10 — What is Linear Light?** (`linear-light`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **138 · 19.11 — What is Pin Light?** (`pin-light`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **139 · 19.12 — What is Hard Mix?** (`hard-mix`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **140 · 19.13 — What is Difference?** (`difference`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **141 · 19.14 — What is Exclusion?** (`exclusion`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **142 · 19.15 — What is Subtract?** (`subtract`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **143 · 19.16 — What is Divide?** (`divide`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **144 · 19.17 — What is Hue?** (`hue`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **145 · 19.18 — What is Saturation?** (`saturation`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **146 · 19.19 — What is Color?** (`color`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **147 · 19.20 — What is Luminosity?** (`luminosity`) — atlas stub (open-ended reference section; added Dec 23, 2026)
-- **148 · 19.21 — What is Multiply?** (`multiply`) — atlas stub (open-ended reference section; appended Dec 23, 2026, BLEND MODES ATLAS APPEND PASS — formerly surveyed in Ep27)
-- **149 · 19.22 — What is Screen?** (`screen`) — atlas stub (open-ended reference section; appended Dec 23, 2026, BLEND MODES ATLAS APPEND PASS — formerly surveyed in Ep27)
-- **150 · 19.23 — What is Overlay?** (`overlay`) — atlas stub (open-ended reference section; appended Dec 23, 2026, BLEND MODES ATLAS APPEND PASS — formerly surveyed in Ep27)
-- **151 · 19.24 — What is Soft Light?** (`soft-light`) — atlas stub (open-ended reference section; appended Dec 23, 2026, BLEND MODES ATLAS APPEND PASS — formerly surveyed in Ep27)
-- **152 · 19.25 — What is Hard Light?** (`hard-light`) — atlas stub (open-ended reference section; appended Dec 23, 2026, BLEND MODES ATLAS APPEND PASS — formerly surveyed in Ep27)
+- **129 · 19.1 — What is Dissolve?** (`dissolve`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **130 · 19.2 — What is Darken?** (`darken`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **131 · 19.3 — What is Color Burn?** (`color-burn`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **132 · 19.4 — What is Linear Burn?** (`linear-burn`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **133 · 19.5 — What is Darker Color?** (`darker-color`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **134 · 19.6 — What is Lighten?** (`lighten`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **135 · 19.7 — What is Color Dodge?** (`color-dodge`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **136 · 19.8 — What is Lighter Color?** (`lighter-color`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **137 · 19.9 — What is Vivid Light?** (`vivid-light`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **138 · 19.10 — What is Linear Light?** (`linear-light`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **139 · 19.11 — What is Pin Light?** (`pin-light`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **140 · 19.12 — What is Hard Mix?** (`hard-mix`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **141 · 19.13 — What is Difference?** (`difference`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **142 · 19.14 — What is Exclusion?** (`exclusion`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **143 · 19.15 — What is Subtract?** (`subtract`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **144 · 19.16 — What is Divide?** (`divide`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **145 · 19.17 — What is Hue?** (`hue`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **146 · 19.18 — What is Saturation?** (`saturation`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **147 · 19.19 — What is Color?** (`color`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **148 · 19.20 — What is Luminosity?** (`luminosity`) — atlas stub (open-ended reference section; added Dec 23, 2026)
+- **149 · 19.21 — What is Multiply?** (`multiply`) — atlas stub (open-ended reference section; appended Dec 23, 2026, BLEND MODES ATLAS APPEND PASS — formerly surveyed in Ep27)
+- **150 · 19.22 — What is Screen?** (`screen`) — atlas stub (open-ended reference section; appended Dec 23, 2026, BLEND MODES ATLAS APPEND PASS — formerly surveyed in Ep27)
+- **151 · 19.23 — What is Overlay?** (`overlay`) — atlas stub (open-ended reference section; appended Dec 23, 2026, BLEND MODES ATLAS APPEND PASS — formerly surveyed in Ep27)
+- **152 · 19.24 — What is Soft Light?** (`soft-light`) — atlas stub (open-ended reference section; appended Dec 23, 2026, BLEND MODES ATLAS APPEND PASS — formerly surveyed in Ep27)
+- **153 · 19.25 — What is Hard Light?** (`hard-light`) — atlas stub (open-ended reference section; appended Dec 23, 2026, BLEND MODES ATLAS APPEND PASS — formerly surveyed in Ep27)
 
 ---
 
