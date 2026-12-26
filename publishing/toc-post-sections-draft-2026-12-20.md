@@ -42,6 +42,13 @@ everything from old Episode 51 onward renumbered +2 (OpenColorIO closes at Ep169
 live post has NOT been re-mirrored to this 169-episode state — it still shows the
 165-episode order until the owner gives the go and the publishing chat re-mirrors it.
 
+**Updated Dec 26, 2026 (RETITLE PASS):** Episode 35 (slug total-internal-reflection) is
+RETITLED "What is the Critical Angle?" (owner ruling, Color chat, Dec 26, 2026) — this
+record's Ep35 line carries the new title. Title only: slug, position and content are
+unchanged, and the series stays at 169 episodes. The live post has NOT been re-mirrored
+for this change — it still shows the 165-episode order (with the old Ep35 title) until
+the owner gives the go and the publishing chat re-mirrors it.
+
 
 Final state (Dec 21, 2026 — owner four rulings 03:47–03:56 EST plus
 the FIFTH ruling at 04:06–04:08 EST; source of truth:
@@ -329,7 +336,7 @@ Episode 31 — What is Reflection? — coming soon
 Episode 32 — What is the Fresnel Effect? — coming soon
 Episode 33 — What is Refraction? — coming soon
 Episode 34 — What is Dispersion? — coming soon
-Episode 35 — What is Total Internal Reflection? — coming soon
+Episode 35 — What is the Critical Angle? — coming soon
 Episode 36 — What is Diffraction? — coming soon
 Episode 37 — What is Interference? — coming soon
 Episode 38 — What is Thin-Film Interference? — coming soon
