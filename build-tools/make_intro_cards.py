@@ -11,7 +11,7 @@ intro-card-portrait.mp4 (720x1280). Titles are read from each episode's
 build_umbrella.py (EP_LABEL / EP_TITLE). VM-side authoring tool: the
 cards are finished assets that get synced to the Mac like the clips.
 
-Each episode's card can carry its own colour identity: EPISODE_HUES
+Each episode's card can carry its own color identity: EPISODE_HUES
 below maps slug -> hue rotation in degrees, applied to the composed
 card (see make_card). 0 = the series orange, unchanged.
 """
@@ -41,7 +41,7 @@ GREY = (190, 190, 200)
 # (owner-approved and applied to production Nov 28, 2026; supersedes
 # the even-wheel strawman demo of the same day, whose ~21.2° steps
 # left neighbouring episodes nearly indistinguishable). Each
-# episode's card gets its own colour identity by rotating the hue of
+# episode's card gets its own color identity by rotating the hue of
 # the COMPOSED card (ffmpeg hue filter applied after the title
 # overlay is composited, so the sting art, the acrostic's orange
 # first letters and the overlay's orange accent bar all shift
@@ -418,7 +418,7 @@ def make_card(ep_dir, orient, label, title, hue=0.0, out_path=None):
         ep_dir, "intro-card.mp4" if orient == "landscape"
         else "intro-card-portrait.mp4")
     # Per-episode hue: rotate the COMPOSED card (sting + overlay) so
-    # every coloured element shifts together. Skipped at 0 degrees.
+    # every colored element shifts together. Skipped at 0 degrees.
     hue_f = f",hue=h={hue:g}" if hue else ""
     run(["ffmpeg", "-y", "-v", "error",
          "-i", STING[orient],
@@ -448,9 +448,17 @@ def titles_for(ep_dir):
             continue
         src = open(p).read()
         t = re.search(r'EP_TITLE\s*=\s*"([^"]+)"', src)
-        l = re.search(r'EP_LABEL\s*=\s*"([^"]+)"', src)
         if t:
-            return (l.group(1) if l else "", t.group(1))
+            # OWNER RULING (Dec 26, 2026): intro cards print NO episode
+            # number — title only, both orientations (the EP_LABEL=""
+            # treatment for every episode). The per-episode EP_LABEL in
+            # build_umbrella.py / build.py is deliberately IGNORED here —
+            # this is the central override, so the 100+ episode files do
+            # not need editing. The global episode number is visible
+            # only at publish and in the TOC; renumbers no longer touch
+            # cards or finals. Hue derivation is unchanged (still keyed
+            # to the episode's global position via EPISODE_HUES).
+            return ("", t.group(1))
     return None
 
 

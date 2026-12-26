@@ -273,8 +273,8 @@ def loop_fc(clip, target, slowed=1.0, out="v"):
 # Rendered programmatically here, so headers re-render per language.
 from PIL import Image as _Image, ImageDraw as _ImageDraw, ImageFont as _ImageFont  # noqa: E402
 
-HEADERS = ["How a Projector Makes Colour", "DLP", "3LCD", "LCoS",
-           "Light Sources", "White vs Colour Brightness"]
+HEADERS = ["How a Projector Makes Color", "DLP", "3LCD", "LCoS",
+           "Light Sources", "White vs Color Brightness"]
 HDR_DIR = os.path.join(HERE, "headers")
 os.makedirs(HDR_DIR, exist_ok=True)
 _FB = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
