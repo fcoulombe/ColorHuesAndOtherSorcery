@@ -488,6 +488,26 @@ episodes, 19 sections** (115 core + 14 color-spaces atlas
 stubs + 25 blend-modes atlas stubs + 14 software appendix
 episodes; the atlases and the appendix are open-ended).
 
+**Dec 27, 2026 (ALPHA 25/26 SWAP PASS — owner ruling in the
+Color chat, Dec 27, 2026, by tap on the swap option):** within
+Alpha Compositing, **What is Premultiplied Alpha?** and **What
+is Linear vs Gamma Blending?** swap positions — Premultiplied
+Alpha becomes **Ep25** and Linear vs Gamma Blending becomes
+**Ep26** — so Porter-Duff's (Ep24) closing line ("it is the
+next episode: premultiplied alpha") is true. RECORDS ONLY: no
+narration re-recorded, nothing rebuilt, no card regenerated;
+both episodes are already PUBLIC on YouTube (Dec 27, 2026)
+with title-only cards, and their baked card hues now sit one
+slot off the position formula — accepted by the owner. The
+YouTube metadata pass (playlist order, description headers
+and chains, end screens) runs separately. NOT fixed by the
+swap (rulings pile, narration untouched): Porter-Duff's Plus
+"two episodes from now" line, Premultiplied Alpha's closing
+"That is the next episode" line (pointing at additive
+effects), and Linear vs Gamma Blending's section-exit close.
+Series total: **168 episodes, 19 sections** (unchanged).
+Mapping: hidden_files/alpha-25-26-swap-mapping-2026-12-27.json.
+
 ## Section 1 · Color Fundamentals
 
 - **1 · 1.1 — Colors Are Complicated** (`intro`) — produced
@@ -523,8 +543,8 @@ episodes; the atlases and the appendix are open-ended).
 - **22 · 4.1 — What is Alpha?** (`alpha`) — planned — moved from Ep58 to Ep22 in the Dec 21, 2026 color-first pass
 - **23 · 4.2 — What is Painter's Algorithm?** (`painters-algorithm`) — planned — moved from Ep59 to Ep23 in the Dec 21, 2026 color-first pass
 - **24 · 4.3 — What is Porter-Duff?** (`porter-duff`) — planned — fuller working title: "Porter-Duff: Src-Over and Friends" (the episode title for now is the short form, owner's ruling Dec 20, 2026) — moved from Ep60 to Ep24 in the Dec 21, 2026 color-first pass
-- **25 · 4.4 — What is Linear vs Gamma Blending?** (`linear-vs-gamma-blending`) — planned — moved from Ep28 to Ep25 in the Dec 24, 2026 Linear vs Gamma Blending reposition (owner ruling, Color chat, Dec 24, 2026, 23:44 EST — within Alpha Compositing, to before Premultiplied Alpha)
-- **26 · 4.5 — What is Premultiplied Alpha?** (`premultiplied-alpha`) — planned — moved from Ep61 to Ep25 in the Dec 21, 2026 color-first pass — moved from Ep25 to Ep26 in the Dec 24, 2026 Screen-Door Transparency insert pass (Linear vs Gamma Blending repositioned ahead of it within Alpha Compositing)
+- **25 · 4.4 — What is Premultiplied Alpha?** (`premultiplied-alpha`) — planned — moved from Ep61 to Ep25 in the Dec 21, 2026 color-first pass — moved from Ep25 to Ep26 in the Dec 24, 2026 Screen-Door Transparency insert pass (Linear vs Gamma Blending repositioned ahead of it within Alpha Compositing) — moved from Ep26 to Ep25 in the Dec 27, 2026 Alpha 25/26 swap pass (owner ruling, Color chat, Dec 27, 2026 — swapped with Linear vs Gamma Blending so Porter-Duff's closing line names the true next episode; records only, the episode is already PUBLIC on YouTube)
+- **26 · 4.5 — What is Linear vs Gamma Blending?** (`linear-vs-gamma-blending`) — planned — moved from Ep28 to Ep25 in the Dec 24, 2026 Linear vs Gamma Blending reposition (owner ruling, Color chat, Dec 24, 2026, 23:44 EST — within Alpha Compositing, to before Premultiplied Alpha) — moved from Ep25 to Ep26 in the Dec 27, 2026 Alpha 25/26 swap pass (owner ruling, Color chat, Dec 27, 2026 — swapped with Premultiplied Alpha; records only, the episode is already PUBLIC on YouTube)
 - **27 · 4.6 — What is Order-Independent Transparency?** (`order-independent-transparency`) — planned — NEW episode inserted after Premultiplied Alpha in the Dec 24, 2026 Order-Independent Transparency pass (owner ruling, Color chat, Dec 24, 2026, 13:37 EST; SETUP ONLY — no draft, narration or production commissioned)
 - **28 · 4.7 — What is Screen-Door Transparency?** (`screen-door-transparency`) — planned — NEW episode inserted after Order-Independent Transparency in the Dec 24, 2026 Screen-Door Transparency insert pass (owner ruling, Color chat, Dec 24, 2026, 23:42 EST; SETUP ONLY — no draft, narration or production commissioned) — moved from Ep26 to Ep27 in the Dec 24, 2026 Screen-Door Transparency insert pass (+1 within Alpha Compositing)
 - **29 · 4.8 — What is Additive Blending?** (`additive-blend-modes`) — planned — moved from Ep27 to Ep29 in the Dec 24, 2026 Screen-Door Transparency insert pass (Screen-Door Transparency inserted ahead of it; Linear vs Gamma Blending repositioned within Alpha Compositing) — now the Alpha Compositing section finale

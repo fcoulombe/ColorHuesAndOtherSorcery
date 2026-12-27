@@ -67,6 +67,16 @@ live post has NOT been re-mirrored to this 168-episode state — it still shows
 the 165-episode order until the owner gives the go and the publishing chat
 re-mirrors it.
 
+**MIRRORED Dec 27, 2026 (publishing chat, at the owner's request "Can you
+update Facebook toc"):** the live post now carries this 168-episode state,
+with the Ep22–29 lines filled with their public YouTube URLs (Alpha published
+Dec 27, 2026) in place of "coming soon". Read-back verified after saving:
+exactly 168 episode lines in order, Ep33 "What is Refraction: Snell's Law?",
+Ep34 "What is Refraction: Dispersion and Critical Angle?", Ep168 OpenColorIO
+last, Ep1–12 Reel links, Ep13–29 YouTube links, 19 section headers, nothing
+truncated. The mirror text as posted is preserved in
+toc-post-168-for-mirror.txt alongside this file.
+
 
 Final state (Dec 21, 2026 — owner four rulings 03:47–03:56 EST plus
 the FIFTH ruling at 04:06–04:08 EST; source of truth:
@@ -342,8 +352,8 @@ Episode 21 — What is HDR Color Data? (5:18) — https://youtu.be/S-3LopbcTQk
 Episode 22 — What is Alpha? — coming soon
 Episode 23 — What is Painter's Algorithm? — coming soon
 Episode 24 — What is Porter-Duff? — coming soon
-Episode 25 — What is Linear vs Gamma Blending? — coming soon
-Episode 26 — What is Premultiplied Alpha? — coming soon
+Episode 25 — What is Premultiplied Alpha? — coming soon
+Episode 26 — What is Linear vs Gamma Blending? — coming soon
 Episode 27 — What is Order-Independent Transparency? — coming soon
 Episode 28 — What is Screen-Door Transparency? — coming soon
 Episode 29 — What is Additive Blending? — coming soon
