@@ -1,7 +1,18 @@
 #!/usr/bin/env python3
 """Master build for the CHAOS series — builds episodes end to end.
 
+Before the episodes, one shared prep step runs once:
+  build-tools/build_shared.py — generates any missing shared series
+  assets in episode/ (the synthesised dub melodica and the four
+  series sting videos the card tools and joins consume), so a fresh
+  clone needs no out-of-band prep.
+
 For each episode folder under episodes/, runs in order:
+  0. make_clips.py       (animated beat clips; the script skips clips
+                          already rendered at the right duration)
+  0. intro/outro cards   (build-tools/make_intro_cards.py /
+                          make_outro_cards.py for this episode, only
+                          when a card file is missing)
   1. build_umbrella.py   (plain cuts + title cards, Rueful Umbrella narration)
   2. make_subtitles.py   (re-times the 7 subtitle tracks)
   3. join_umbrella.py    (sting + title + plain [+ outro] joins, verified)
@@ -44,8 +55,11 @@ import time
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 EPS = os.path.join(ROOT, "episodes")
+TOOLS = os.path.join(ROOT, "build-tools")
 FINAL_OUT = os.path.join(ROOT, "out")
 STEPS = ["build_umbrella.py", "make_subtitles.py", "join_umbrella.py"]
+INTRO_CARDS = ["intro-card.mp4", "intro-card-portrait.mp4"]
+OUTRO_CARDS = ["outro-card-landscape.mp4", "outro-card-portrait.mp4"]
 
 
 def collect(slug):
@@ -111,9 +125,47 @@ def resolve(arg, slugs):
     return None
 
 
+def ensure_shared():
+    """Generate the shared series assets in episode/ that the card
+    tools and joins consume (build-tools/build_shared.py creates only
+    the missing ones). Nothing downstream can build without them, so
+    a failure here stops the build."""
+    print("  > build-tools/build_shared.py (shared series assets)",
+          flush=True)
+    r = subprocess.run([sys.executable,
+                        os.path.join(TOOLS, "build_shared.py")], cwd=ROOT)
+    return r.returncode == 0
+
+
 def build_episode(slug):
     folder = os.path.join(EPS, slug)
     print(f"\n{'=' * 70}\n{slug}\n{'=' * 70}", flush=True)
+    # Prep: the episode's animated beat clips. make_clips.py skips
+    # clips already rendered at the right duration, so this is cheap
+    # on a rebuild and essential on a fresh clone.
+    script = os.path.join(folder, "make_clips.py")
+    if os.path.exists(script):
+        print("  > make_clips.py", flush=True)
+        r = subprocess.run([sys.executable, script], cwd=folder)
+        if r.returncode != 0:
+            print(f"  ! make_clips.py FAILED (exit {r.returncode})")
+            return False
+    else:
+        print("  - make_clips.py: not present, skipped")
+    # Prep: the episode's intro/outro cards, generated when missing
+    # (cards are build outputs — a fresh clone has none, and the join
+    # hard-fails without the intro card).
+    for tool, names in (("make_intro_cards.py", INTRO_CARDS),
+                        ("make_outro_cards.py", OUTRO_CARDS)):
+        if all(os.path.isfile(os.path.join(folder, n)) for n in names):
+            continue
+        print(f"  > build-tools/{tool} {slug}", flush=True)
+        r = subprocess.run([sys.executable, os.path.join(TOOLS, tool),
+                            slug], cwd=ROOT)
+        if r.returncode != 0 or not all(
+                os.path.isfile(os.path.join(folder, n)) for n in names):
+            print(f"  ! {tool} FAILED (exit {r.returncode})")
+            return False
     for step in STEPS:
         script = os.path.join(folder, step)
         if not os.path.exists(script):
@@ -275,6 +327,9 @@ def main(argv):
         if "--marathon" in argv:
             build_marathon()
         return 0
+    if not ensure_shared():
+        print("Shared series assets could not be generated — build stopped.")
+        return 1
     print(f"Building {len(slugs)} episode(s): {', '.join(slugs)}")
     t0 = time.time()
     results = {}
