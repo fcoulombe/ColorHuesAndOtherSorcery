@@ -1,0 +1,231 @@
+1
+00:00:10,000 --> 00:00:11,647
+Dans une image naturelle, le rouge,
+
+2
+00:00:11,647 --> 00:00:15,217
+le vert et le bleu se répètent pour l'essentiel les uns les autres.
+
+3
+00:00:15,217 --> 00:00:18,719
+Une feuille lumineuse est lumineuse dans les trois canaux,
+
+4
+00:00:18,719 --> 00:00:22,609
+et une ombre sombre est sombre dans les trois —
+
+5
+00:00:22,609 --> 00:00:26,500
+alors le RGB ordinaire stocke la même luminosité trois fois.
+
+6
+00:00:26,500 --> 00:00:29,043
+La compression déteste cette répétition.
+
+7
+00:00:29,043 --> 00:00:32,776
+En 2003, Henrique Malvar, Gary Sullivan et Sridhar Srinivasan,
+
+8
+00:00:32,776 --> 00:00:36,924
+chez Microsoft Research, ont proposé un partage plus propre :
+
+9
+00:00:36,924 --> 00:00:38,583
+un canal de luminosité,
+
+10
+00:00:38,583 --> 00:00:44,804
+et deux canaux de couleur ne portant que ce que la luminosité laisse derrière elle.
+
+11
+00:00:44,804 --> 00:00:47,891
+Ce partage, c'est YCoCg.
+
+12
+00:00:47,891 --> 00:00:53,191
+Comme le YCbCr des épisodes vidéo, il sépare la luma de la chroma —
+
+13
+00:00:53,191 --> 00:00:57,734
+mais il a été conçu pour être bon marché, facile à compresser,
+
+14
+00:00:57,734 --> 00:00:58,870
+et exactement réversible.
+
+15
+00:00:59,621 --> 00:01:03,186
+Voici toute la transformation, sur un seul pixel.
+
+16
+00:01:03,186 --> 00:01:08,056
+Y, la luminosité, c'est le rouge plus deux fois le vert plus le bleu,
+
+17
+00:01:08,056 --> 00:01:11,534
+le tout divisé par quatre — le vert compte double.
+
+18
+00:01:11,534 --> 00:01:16,273
+Co est simplement le rouge moins le bleu : l'axe orange.
+
+19
+00:01:16,273 --> 00:01:22,386
+Cg, c'est deux fois le vert moins le rouge moins le bleu, le tout divisé par deux :
+
+20
+00:01:22,386 --> 00:01:26,121
+le vert mesuré contre la moyenne du rouge et du bleu.
+
+21
+00:01:26,121 --> 00:01:28,978
+Appliquez ces trois formules à une image entière,
+
+22
+00:01:28,978 --> 00:01:31,121
+et quelque chose d'utile se produit.
+
+23
+00:01:31,121 --> 00:01:36,317
+Le plan Y conserve l'image — les contours, les visages et la texture.
+
+24
+00:01:36,317 --> 00:01:40,948
+Les plans Co et Cg deviennent pour l'essentiel plats et presque gris,
+
+25
+00:01:40,948 --> 00:01:45,578
+parce que les pixels voisins partagent presque la même dominante de couleur.
+
+26
+00:01:45,578 --> 00:01:48,899
+Des plans plats, c'est le rêve d'un compresseur :
+
+27
+00:01:48,899 --> 00:01:51,482
+ils ne coûtent presque rien à coder,
+
+28
+00:01:51,482 --> 00:01:54,434
+et ils peuvent même être échantillonnés à demi-résolution,
+
+29
+00:01:54,434 --> 00:01:59,230
+parce que l'œil pardonne une couleur douce bien plus tôt qu'une luminosité douce.
+
+30
+00:01:59,985 --> 00:02:03,811
+La partie astucieuse, c'est de faire tout cela en nombres entiers.
+
+31
+00:02:03,811 --> 00:02:08,938
+La forme réversible, YCoCg-R, ne divise jamais du tout ; elle soulève,
+
+32
+00:02:08,938 --> 00:02:13,637
+en quatre étapes faites uniquement d'additions et de décalages de bits.
+
+33
+00:02:13,637 --> 00:02:16,782
+D'abord, Co est le rouge moins le bleu ;
+
+34
+00:02:16,782 --> 00:02:20,974
+ensuite une valeur temporaire est le bleu plus la moitié de Co,
+
+35
+00:02:20,974 --> 00:02:23,420
+la moitié obtenue en décalant d'un bit.
+
+36
+00:02:23,420 --> 00:02:27,342
+Ensuite, Cg est le vert moins cette valeur temporaire ;
+
+37
+00:02:27,342 --> 00:02:33,224
+et Y est cette valeur plus la moitié de Cg, décalée de la même façon.
+
+38
+00:02:33,224 --> 00:02:38,014
+Chaque étape se défait exactement : exécutez-les à l'envers et le rouge,
+
+39
+00:02:38,014 --> 00:02:43,202
+le vert et le bleu d'origine reviennent bit pour bit, sans dérive d'arrondi.
+
+40
+00:02:43,202 --> 00:02:48,594
+Le YCbCr en virgule flottante ne peut pas promettre cet aller-retour sans perte.
+
+41
+00:02:48,594 --> 00:02:50,049
+Le prix est petit :
+
+42
+00:02:50,049 --> 00:02:53,833
+les deux canaux de chroma ont chacun besoin d'un bit de plage supplémentaire.
+
+43
+00:02:54,583 --> 00:02:56,213
+Alors, a-t-il gagné ?
+
+44
+00:02:56,213 --> 00:03:02,850
+Dans leurs tests, les auteurs ont mesuré plus de 0,5 dB de gain de codage sur YCbCr,
+
+45
+00:03:02,850 --> 00:03:05,583
+pour un coût de calcul bien moindre.
+
+46
+00:03:05,583 --> 00:03:13,108
+Des versions de la transformation ont atteint HD Photo — le format devenu JPEG XR —
+
+47
+00:03:13,108 --> 00:03:15,931
+et les outils de l'ère H.264.
+
+48
+00:03:15,931 --> 00:03:18,204
+Les graphiques l'ont adoptée aussi :
+
+49
+00:03:18,204 --> 00:03:21,615
+les encodages YCoCg apparaissent dans la compression de textures
+
+50
+00:03:21,615 --> 00:03:23,510
+et la compression de framebuffer,
+
+51
+00:03:23,510 --> 00:03:27,300
+où un partage bon marché économise la bande passante mémoire.
+
+52
+00:03:27,300 --> 00:03:33,474
+Elle n'a jamais remplacé YCbCr à la télévision — cet empire était déjà bâti.
+
+53
+00:03:33,474 --> 00:03:37,436
+Mais partout où une image doit être compressée exactement,
+
+54
+00:03:37,436 --> 00:03:40,518
+cette petite transformation est toujours à l'œuvre.
+
+55
+00:03:40,518 --> 00:03:46,120
+Et avec elle, cet atlas des espaces et modèles de couleur se referme :
+
+56
+00:03:46,120 --> 00:03:48,120
+quatorze façons d'écrire la couleur,
+
+57
+00:03:48,120 --> 00:03:51,322
+chacune une réponse différente à la même question.
+
+58
+00:03:51,322 --> 00:03:54,670
+Que gardons-nous, et qu'osons-nous jeter ?

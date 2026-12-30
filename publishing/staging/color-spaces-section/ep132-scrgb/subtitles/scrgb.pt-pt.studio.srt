@@ -1,0 +1,199 @@
+1
+00:00:10,000 --> 00:00:16,630
+O sRGB é a linguagem de cor do ecrã do dia a dia, e é um quintal vedado.
+
+2
+00:00:16,630 --> 00:00:21,472
+Cada canal vai de zero a um: nada mais escuro do que o preto,
+
+3
+00:00:21,472 --> 00:00:23,893
+nada mais brilhante do que o branco,
+
+4
+00:00:23,893 --> 00:00:28,043
+e nenhuma cor fora do triângulo que as suas três primárias desenham.
+
+5
+00:00:28,043 --> 00:00:30,669
+Essa vedação servia bem para as páginas web
+
+6
+00:00:30,669 --> 00:00:34,609
+e os ecrãs de escritório para os quais o sRGB foi criado.
+
+7
+00:00:34,609 --> 00:00:39,876
+Não serve para um pôr do sol que brilha mais do que o monitor,
+
+8
+00:00:39,876 --> 00:00:44,391
+nem para um verde laser saturado que o triângulo simplesmente não contém.
+
+9
+00:00:44,391 --> 00:00:48,837
+Empurre uma cor para além da vedação e os números são cortados:
+
+10
+00:00:48,837 --> 00:00:52,913
+o brilho extra e a cor extra são simplesmente deitados fora.
+
+11
+00:00:52,913 --> 00:00:57,152
+A solução óbvia seria primárias novas e uma norma nova.
+
+12
+00:00:57,152 --> 00:01:01,109
+A Microsoft e a Hewlett-Packard escolheram uma mais estranha.
+
+13
+00:01:01,861 --> 00:01:05,274
+Mantiveram os postes da vedação e removeram a vedação.
+
+14
+00:01:05,274 --> 00:01:10,672
+O scRGB, normalizado como IEC 61966-2-2 em 2003,
+
+15
+00:01:10,672 --> 00:01:18,095
+utiliza exatamente as primárias do sRGB — as mesmas cromaticidades vermelha,
+
+16
+00:01:18,095 --> 00:01:22,818
+verde e azul, o mesmo branco D65.
+
+17
+00:01:22,818 --> 00:01:25,557
+O que muda é a reta numérica.
+
+18
+00:01:25,557 --> 00:01:30,079
+Os valores são luz linear — nenhuma curva gama na codificação base —
+
+19
+00:01:30,079 --> 00:01:33,904
+e podem descer abaixo de zero e subir acima de um.
+
+20
+00:01:33,904 --> 00:01:38,615
+Uma componente negativa parece impossível — menos do que nenhum vermelho —,
+
+21
+00:01:38,615 --> 00:01:44,503
+mas misturada com verde e azul positivos cai em cores reais fora do triângulo sRGB,
+
+22
+00:01:44,503 --> 00:01:48,035
+cores que a vedação mantinha do lado de fora.
+
+23
+00:01:48,035 --> 00:01:49,381
+E acima de um,
+
+24
+00:01:49,381 --> 00:01:54,426
+os mesmos números continuam a subir para um brilho que o sRGB não consegue dizer.
+
+25
+00:01:55,181 --> 00:02:00,824
+A escala precisa de uma âncora, e o scRGB pede emprestada a da família:
+
+26
+00:02:00,824 --> 00:02:06,468
+o branco em um, um, um é a luminância de referência do ecrã —
+
+27
+00:02:06,468 --> 00:02:09,290
+oitenta candelas por metro quadrado, oitenta nits.
+
+28
+00:02:09,290 --> 00:02:14,659
+Logo, a gama dinâmica alta não é uma escala nova, apenas números maiores:
+
+29
+00:02:14,659 --> 00:02:18,377
+um valor de doze e meio é mil nits.
+
+30
+00:02:18,377 --> 00:02:20,942
+A norma define duas codificações.
+
+31
+00:02:20,942 --> 00:02:23,701
+A principal guarda dezasseis bits por canal,
+
+32
+00:02:23,701 --> 00:02:30,007
+mapeados para que os números vão de menos meio até logo abaixo de sete e meio.
+
+33
+00:02:30,007 --> 00:02:32,792
+Cerca de oitenta por cento das combinações
+
+34
+00:02:32,792 --> 00:02:35,975
+que essa codificação consegue escrever descrevem cores imaginárias
+
+35
+00:02:35,975 --> 00:02:37,964
+que nenhum olho pode ver.
+
+36
+00:02:37,964 --> 00:02:40,527
+A segunda forma, o scRGB-nl,
+
+37
+00:02:40,527 --> 00:02:47,702
+comprime a mesma gama em doze bits por canal reutilizando a curva de transferência
+
+38
+00:02:47,702 --> 00:02:51,290
+do sRGB, estendida simetricamente abaixo de zero.
+
+39
+00:02:52,043 --> 00:02:56,657
+O scRGB chegou primeiro dentro do GDI+ com o Windows Vista,
+
+40
+00:02:56,657 --> 00:03:03,369
+e o suporte a quarenta e oito bits veio depois em componentes do Windows 7 —
+
+41
+00:03:03,369 --> 00:03:07,565
+Direct3D, o Windows Imaging Component e o Windows Color System.
+
+42
+00:03:07,565 --> 00:03:12,826
+A sua casa verdadeira hoje é o ambiente de trabalho HDR do Windows.
+
+43
+00:03:12,826 --> 00:03:17,927
+O compositor mistura as janelas em scRGB de meia precisão —
+
+44
+00:03:17,927 --> 00:03:23,028
+primárias Rec 709 lineares, valores muito além das codificações inteiras —
+
+45
+00:03:23,028 --> 00:03:28,130
+para que os brilhos sobrevivam à viagem até um ecrã HDR.
+
+46
+00:03:28,130 --> 00:03:33,570
+É o mesmo acordo que o ACEScg do episódio anterior fez para o cinema:
+
+47
+00:03:33,570 --> 00:03:37,067
+manter as primárias que toda a gente já tem,
+
+48
+00:03:37,067 --> 00:03:40,565
+ficar linear e deixar os números saírem da gama.
+
+49
+00:03:40,565 --> 00:03:46,054
+A seguir, o atlas passa dos espaços de trabalho para a compressão de imagens —
+
+50
+00:03:46,054 --> 00:03:47,152
+com o YCoCg.

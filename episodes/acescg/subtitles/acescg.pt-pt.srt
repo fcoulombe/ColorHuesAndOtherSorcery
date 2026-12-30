@@ -1,0 +1,203 @@
+1
+00:00:00,000 --> 00:00:02,716
+O ProPhoto RGB, do episódio anterior,
+
+2
+00:00:02,716 --> 00:00:06,789
+foi a resposta da fotografia a um problema familiar:
+
+3
+00:00:06,789 --> 00:00:09,957
+cada dispositivo inventava os seus próprios números.
+
+4
+00:00:09,957 --> 00:00:13,668
+O cinema tinha o mesmo problema, maior — câmaras,
+
+5
+00:00:13,668 --> 00:00:17,792
+renderizadores e casas de finalização falavam línguas de cor diferentes,
+
+6
+00:00:17,792 --> 00:00:23,152
+e o aspeto de um filme ficava preso ao pipeline que o construiu.
+
+7
+00:00:23,152 --> 00:00:28,684
+A Academy of Motion Picture Arts and Sciences respondeu com o ACES —
+
+8
+00:00:28,684 --> 00:00:32,089
+o Academy Color Encoding System: um sistema aberto,
+
+9
+00:00:32,089 --> 00:00:37,196
+neutro em relação aos fabricantes, construído em torno de uma única ideia.
+
+10
+00:00:37,196 --> 00:00:40,274
+Os seus números são referidos à cena:
+
+11
+00:00:40,274 --> 00:00:46,870
+cada valor é proporcional à luz da própria cena, não ao brilho de um ecrã.
+
+12
+00:00:46,870 --> 00:00:50,969
+Qualquer fonte pode entrar, o trabalho acontece num único lar comum,
+
+13
+00:00:50,969 --> 00:00:55,068
+e o resultado pode ser renderizado depois para qualquer ecrã —
+
+14
+00:00:55,068 --> 00:00:57,304
+incluindo ecrãs que ainda não existem.
+
+15
+00:00:58,059 --> 00:01:07,079
+No centro está o ACES2065-1, a codificação de intercâmbio e arquivo,
+
+16
+00:01:07,079 --> 00:01:12,820
+registada como a norma SMPTE ST 2065-1.
+
+17
+00:01:12,820 --> 00:01:18,915
+Os seus primários, chamados AP0, são imaginários — nenhuma luz real os produz —
+
+18
+00:01:18,915 --> 00:01:22,834
+e o seu triângulo envolve todo o locus visível,
+
+19
+00:01:22,834 --> 00:01:27,624
+de modo que nenhuma cor visível precisa de um valor negativo.
+
+20
+00:01:27,624 --> 00:01:30,675
+O seu branco fica perto de D60,
+
+21
+00:01:30,675 --> 00:01:35,907
+e ele viaja como ficheiros OpenEXR de vírgula flutuante de meia precisão.
+
+22
+00:01:35,907 --> 00:01:41,958
+O ACEScg mantém esse mesmo branco, mas troca por um segundo conjunto de primários,
+
+23
+00:01:41,958 --> 00:01:45,847
+AP1: um triângulo menor, mais próximo dos ecrãs reais,
+
+24
+00:01:45,847 --> 00:01:50,602
+que ainda envolve muito mais do que qualquer ecrã pode mostrar.
+
+25
+00:01:50,602 --> 00:01:54,298
+Um triângulo foi feito para guardar tudo, para sempre.
+
+26
+00:01:54,298 --> 00:01:56,624
+O outro foi feito para se trabalhar nele.
+
+27
+00:01:58,139 --> 00:02:04,106
+O ACEScg é esse espaço de trabalho — o lar da renderização e da composição —
+
+28
+00:02:04,106 --> 00:02:07,835
+e continua linear: valores ainda proporcionais à luz da cena.
+
+29
+00:02:07,835 --> 00:02:10,117
+É por isso que a matemática se comporta lá.
+
+30
+00:02:10,117 --> 00:02:11,856
+Somar duas luzes soma.
+
+31
+00:02:11,856 --> 00:02:14,878
+O desfoque mistura a luz como a luz se mistura.
+
+32
+00:02:14,878 --> 00:02:20,856
+As camadas compõem-se sem as arestas tortas que um espaço codificado em gama daria.
+
+33
+00:02:20,856 --> 00:02:26,622
+Os primários extremos do AP0 podem fazer algumas dessas operações produzirem
+
+34
+00:02:26,622 --> 00:02:30,291
+resultados estranhos; o AP1 mantém-nas bem comportadas.
+
+35
+00:02:30,291 --> 00:02:38,761
+A família também tem irmãos de gradação: o ACEScc é um logaritmo puro sobre o AP1,
+
+36
+00:02:38,761 --> 00:02:44,055
+e o ACEScct acrescenta um pé linear abaixo de 0,0078125,
+
+37
+00:02:44,055 --> 00:02:49,878
+para que os controlos do colorista pareçam o log do filme.
+
+38
+00:02:49,878 --> 00:02:57,753
+Daí a regra de trabalho: arquivar e trocar em ACES2065-1,
+
+39
+00:02:57,753 --> 00:03:04,052
+renderizar e compor em ACEScg, gradar em ACEScct.
+
+40
+00:03:04,798 --> 00:03:09,950
+Converter entre AP0 e AP1 é apenas uma mudança de primários por matriz —
+
+41
+00:03:09,950 --> 00:03:15,102
+o branco é o mesmo —, logo a ida e volta não perde nada.
+
+42
+00:03:15,102 --> 00:03:19,916
+Mas os mesmos três números significam cores diferentes nas duas codificações,
+
+43
+00:03:19,916 --> 00:03:26,043
+e rotular valores de novo sem os converter é um erro clássico de pipeline:
+
+44
+00:03:26,043 --> 00:03:28,668
+os números sobrevivem, a cor não.
+
+45
+00:03:28,668 --> 00:03:31,689
+Os valores são de vírgula flutuante e ilimitados:
+
+46
+00:03:31,689 --> 00:03:35,466
+um difusor perfeito na luz de referência corresponde a um,
+
+47
+00:03:35,466 --> 00:03:39,619
+e os elementos brilhantes da cena vão muito acima de um,
+
+48
+00:03:39,619 --> 00:03:41,885
+sem teto de corte por conceção.
+
+49
+00:03:41,885 --> 00:03:48,994
+Onde o ProPhoto foi a resposta «guarde tudo» da fotografia, o ACES é a do cinema.
+
+50
+00:03:48,994 --> 00:03:55,814
+A seguir, outro formato de trabalho linear à cena feito para a alta gama dinâmica —
+
+51
+00:03:55,814 --> 00:03:58,798
+este do mundo Windows e DirectX: scRGB.

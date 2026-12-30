@@ -1,0 +1,207 @@
+1
+00:00:10,000 --> 00:00:14,558
+sRGB est le langage couleur de l'écran de tous les jours,
+
+2
+00:00:14,558 --> 00:00:16,630
+et c'est une cour clôturée.
+
+3
+00:00:16,630 --> 00:00:21,818
+Chaque canal va de zéro à un : rien de plus sombre que le noir,
+
+4
+00:00:21,818 --> 00:00:24,239
+rien de plus brillant que le blanc,
+
+5
+00:00:24,239 --> 00:00:28,043
+et aucune couleur hors du triangle que dessinent ses trois primaires.
+
+6
+00:00:28,043 --> 00:00:30,360
+Cette clôture convenait aux pages web
+
+7
+00:00:30,360 --> 00:00:34,609
+et aux écrans de bureau pour lesquels sRGB a été conçu.
+
+8
+00:00:34,609 --> 00:00:39,319
+Elle ne convient pas à un coucher de soleil qui éclipse le moniteur,
+
+9
+00:00:39,319 --> 00:00:44,391
+ni à un vert laser saturé que le triangle ne contient tout simplement pas.
+
+10
+00:00:44,391 --> 00:00:48,822
+Poussez une couleur au-delà de la clôture et les nombres se coupent :
+
+11
+00:00:48,822 --> 00:00:52,913
+la luminosité en trop et la couleur en trop sont simplement jetées.
+
+12
+00:00:52,913 --> 00:00:57,152
+La solution évidente serait de nouvelles primaires et une nouvelle norme.
+
+13
+00:00:57,152 --> 00:01:01,109
+Microsoft et Hewlett-Packard en ont choisi une plus étrange.
+
+14
+00:01:01,861 --> 00:01:05,274
+Ils ont gardé les poteaux de la clôture et retiré la clôture.
+
+15
+00:01:05,274 --> 00:01:11,122
+scRGB, normalisé sous le nom d'IEC 61966-2-2 en 2003,
+
+16
+00:01:11,122 --> 00:01:18,270
+utilise exactement les primaires de sRGB — les mêmes chromaticités rouge,
+
+17
+00:01:18,270 --> 00:01:22,818
+verte et bleue, le même blanc D65.
+
+18
+00:01:22,818 --> 00:01:25,557
+Ce qui change, c'est la droite des nombres.
+
+19
+00:01:25,557 --> 00:01:27,711
+Les valeurs sont de la lumière linéaire —
+
+20
+00:01:27,711 --> 00:01:29,865
+aucune courbe gamma dans l'encodage de base —
+
+21
+00:01:29,865 --> 00:01:33,904
+et elles ont le droit de descendre sous zéro et de monter au-dessus de un.
+
+22
+00:01:33,904 --> 00:01:38,367
+Une composante négative semble impossible — moins que pas de rouge —
+
+23
+00:01:38,367 --> 00:01:41,714
+mais mélangée à du vert et du bleu positifs,
+
+24
+00:01:41,714 --> 00:01:45,432
+elle tombe sur des couleurs réelles hors du triangle sRGB,
+
+25
+00:01:45,432 --> 00:01:48,035
+des couleurs que la clôture gardait dehors.
+
+26
+00:01:48,035 --> 00:01:52,408
+Et au-dessus de un, les mêmes nombres continuent de grimper vers une luminosité
+
+27
+00:01:52,408 --> 00:01:54,426
+que sRGB ne peut pas dire.
+
+28
+00:01:55,181 --> 00:02:00,739
+L'échelle a besoin d'une ancre, et scRGB emprunte celle de la famille :
+
+29
+00:02:00,739 --> 00:02:06,297
+le blanc à un, un, un est la luminance d'affichage de référence —
+
+30
+00:02:06,297 --> 00:02:09,290
+quatre-vingts candelas par mètre carré, quatre-vingts nits.
+
+31
+00:02:09,290 --> 00:02:12,925
+La grande plage dynamique n'est donc pas une nouvelle échelle,
+
+32
+00:02:12,925 --> 00:02:18,377
+juste de plus grands nombres : une valeur de douze et demi vaut mille nits.
+
+33
+00:02:18,377 --> 00:02:20,942
+La norme définit deux encodages.
+
+34
+00:02:20,942 --> 00:02:23,701
+Le principal stocke seize bits par canal,
+
+35
+00:02:23,701 --> 00:02:30,007
+répartis pour que les nombres aillent de moins un demi à juste sous sept et demi.
+
+36
+00:02:30,007 --> 00:02:32,394
+Environ quatre-vingts pour cent des combinaisons
+
+37
+00:02:32,394 --> 00:02:37,566
+que cet encodage peut écrire décrivent des couleurs imaginaires qu'aucun œil ne peut
+
+38
+00:02:37,566 --> 00:02:37,964
+voir.
+
+39
+00:02:37,964 --> 00:02:40,096
+La seconde forme, scRGB-nl,
+
+40
+00:02:40,096 --> 00:02:48,092
+comprime la même plage en douze bits par canal en réutilisant la courbe de transfert
+
+41
+00:02:48,092 --> 00:02:51,290
+de sRGB, étendue symétriquement sous zéro.
+
+42
+00:02:52,043 --> 00:02:55,923
+scRGB est d'abord arrivé dans GDI+ avec Windows Vista,
+
+43
+00:02:55,923 --> 00:03:02,822
+et la prise en charge du quarante-huit bits a suivi dans des composants de Windows 7
+
+44
+00:03:02,822 --> 00:03:07,565
+— Direct3D, le Windows Imaging Component et le Windows Color System.
+
+45
+00:03:07,565 --> 00:03:12,826
+Son vrai foyer aujourd'hui, c'est le bureau Windows à grande plage dynamique.
+
+46
+00:03:12,826 --> 00:03:17,463
+Le compositeur mélange les fenêtres en scRGB en demi-flottant —
+
+47
+00:03:17,463 --> 00:03:22,565
+primaires Rec 709 linéaires, valeurs bien au-delà des encodages entiers —
+
+48
+00:03:22,565 --> 00:03:28,130
+pour que les hautes lumières survivent au voyage vers un écran HDR.
+
+49
+00:03:28,130 --> 00:03:33,616
+C'est le même marché que l'ACEScg de l'épisode précédent a conclu pour le cinéma :
+
+50
+00:03:33,616 --> 00:03:37,639
+garder les primaires que tout le monde a déjà, rester linéaire,
+
+51
+00:03:37,639 --> 00:03:40,565
+et laisser les nombres sortir de la plage.
+
+52
+00:03:40,565 --> 00:03:47,152
+Ensuite, l'atlas passe des espaces de travail au compactage des images — avec YCoCg.

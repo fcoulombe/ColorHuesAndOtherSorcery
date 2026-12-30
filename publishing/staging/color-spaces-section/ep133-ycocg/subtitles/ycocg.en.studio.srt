@@ -1,0 +1,247 @@
+1
+00:00:10,000 --> 00:00:15,217
+In a natural image, red, green and blue mostly repeat each other.
+
+2
+00:00:15,217 --> 00:00:17,913
+A bright leaf is bright in all three channels,
+
+3
+00:00:17,913 --> 00:00:21,565
+and a dark shadow is dark in all three —
+
+4
+00:00:21,565 --> 00:00:26,500
+so plain RGB stores the same brightness three times.
+
+5
+00:00:26,500 --> 00:00:29,043
+Compression hates that repetition.
+
+6
+00:00:29,043 --> 00:00:32,609
+In 2003, Henrique Malvar, Gary Sullivan
+
+7
+00:00:32,609 --> 00:00:36,957
+and Sridhar Srinivasan at Microsoft Research proposed a
+
+8
+00:00:36,957 --> 00:00:39,522
+tidier split: one brightness channel,
+
+9
+00:00:39,522 --> 00:00:43,522
+and two color channels carrying only what brightness leaves
+
+10
+00:00:43,522 --> 00:00:44,804
+behind.
+
+11
+00:00:44,804 --> 00:00:47,891
+That split is YCoCg.
+
+12
+00:00:47,891 --> 00:00:51,522
+Like the YCbCr of the video episodes,
+
+13
+00:00:51,522 --> 00:00:56,152
+it separates luma from chroma — but it was designed to be cheap,
+
+14
+00:00:56,152 --> 00:00:58,870
+easy to squeeze, and exactly reversible.
+
+15
+00:00:59,621 --> 00:01:03,186
+Here is the whole transform, on one pixel.
+
+16
+00:01:03,186 --> 00:01:08,143
+Y, the brightness, is red plus twice green plus blue,
+
+17
+00:01:08,143 --> 00:01:11,534
+all divided by four — green counts double.
+
+18
+00:01:11,534 --> 00:01:16,273
+Co is simply red minus blue: the orange axis.
+
+19
+00:01:16,273 --> 00:01:22,382
+Cg is twice green minus red minus blue, all divided by two:
+
+20
+00:01:22,382 --> 00:01:26,121
+green measured against the average of red and blue.
+
+21
+00:01:26,121 --> 00:01:28,751
+Run those three formulas over a whole picture,
+
+22
+00:01:28,751 --> 00:01:31,121
+and something useful happens.
+
+23
+00:01:31,121 --> 00:01:36,317
+The Y plane keeps the picture — edges, faces and texture.
+
+24
+00:01:36,317 --> 00:01:40,838
+The Co and Cg planes go mostly flat and near gray,
+
+25
+00:01:40,838 --> 00:01:45,578
+because neighboring pixels share nearly the same color cast.
+
+26
+00:01:45,578 --> 00:01:49,121
+Flat planes are what a compressor dreams of:
+
+27
+00:01:49,121 --> 00:01:51,164
+they cost almost nothing to code,
+
+28
+00:01:51,164 --> 00:01:53,882
+and they can be sampled at half resolution,
+
+29
+00:01:53,882 --> 00:01:58,686
+because the eye forgives soft color far sooner than soft
+
+30
+00:01:58,686 --> 00:01:59,230
+brightness.
+
+31
+00:01:59,985 --> 00:02:03,811
+The clever part is doing all of that in integers.
+
+32
+00:02:03,811 --> 00:02:09,420
+The reversible form, YCoCg-R, never divides at all; it lifts,
+
+33
+00:02:09,420 --> 00:02:13,637
+in four steps of additions and bit shifts alone.
+
+34
+00:02:13,637 --> 00:02:16,659
+First, Co is red minus blue;
+
+35
+00:02:16,659 --> 00:02:20,746
+then a temporary value is blue plus half of Co,
+
+36
+00:02:20,746 --> 00:02:23,420
+the half taken by shifting one bit.
+
+37
+00:02:23,420 --> 00:02:27,442
+Next, Cg is green minus that temporary value;
+
+38
+00:02:27,442 --> 00:02:33,224
+and Y is that value plus half of Cg, shifted the same way.
+
+39
+00:02:33,224 --> 00:02:36,115
+Every step undoes exactly:
+
+40
+00:02:36,115 --> 00:02:38,615
+run them backward and the original red,
+
+41
+00:02:38,615 --> 00:02:43,202
+green and blue return bit for bit, with no rounding drift.
+
+42
+00:02:43,202 --> 00:02:48,594
+Floating-point YCbCr cannot promise that lossless round trip.
+
+43
+00:02:48,594 --> 00:02:50,137
+The price is small:
+
+44
+00:02:50,137 --> 00:02:53,833
+the two chroma channels each need one extra bit of range.
+
+45
+00:02:54,583 --> 00:02:56,213
+So did it win?
+
+46
+00:02:56,213 --> 00:02:57,366
+In their tests,
+
+47
+00:02:57,366 --> 00:03:02,409
+the authors measured over 0.5 dB of coding gain over YCbCr,
+
+48
+00:03:02,409 --> 00:03:05,583
+at much lower computational cost.
+
+49
+00:03:05,583 --> 00:03:09,018
+Versions of the transform reached HD Photo —
+
+50
+00:03:09,018 --> 00:03:15,931
+the format that became JPEG XR — and the tools of the H.264 era.
+
+51
+00:03:15,931 --> 00:03:18,322
+Graphics took to it too:
+
+52
+00:03:18,322 --> 00:03:21,540
+YCoCg encodings show up in texture compression
+
+53
+00:03:21,540 --> 00:03:23,605
+and frame-buffer compression,
+
+54
+00:03:23,605 --> 00:03:27,300
+where a cheap split saves memory bandwidth.
+
+55
+00:03:27,300 --> 00:03:31,257
+It never replaced YCbCr on television —
+
+56
+00:03:31,257 --> 00:03:33,474
+that empire was already built.
+
+57
+00:03:33,474 --> 00:03:37,431
+But wherever a picture must be squeezed exactly,
+
+58
+00:03:37,431 --> 00:03:40,518
+this small transform is still at work.
+
+59
+00:03:40,518 --> 00:03:45,322
+And with it, this atlas of color spaces and models closes:
+
+60
+00:03:45,322 --> 00:03:48,192
+fourteen ways of writing color down,
+
+61
+00:03:48,192 --> 00:03:51,322
+each a different answer to the same question.
+
+62
+00:03:51,322 --> 00:03:54,670
+What do we keep, and what do we dare to throw away?

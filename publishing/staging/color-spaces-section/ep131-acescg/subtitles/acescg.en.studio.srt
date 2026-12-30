@@ -1,0 +1,255 @@
+1
+00:00:10,000 --> 00:00:12,848
+ProPhoto RGB, from the previous episode,
+
+2
+00:00:12,848 --> 00:00:16,783
+was still photography's answer to a familiar problem:
+
+3
+00:00:16,783 --> 00:00:19,957
+every device inventing its own numbers.
+
+4
+00:00:19,957 --> 00:00:24,565
+Cinema had the same problem, bigger — cameras, renderers
+
+5
+00:00:24,565 --> 00:00:28,022
+and finishing houses all speaking different color languages,
+
+6
+00:00:28,022 --> 00:00:33,152
+and a film's look trapped inside whichever pipeline built it.
+
+7
+00:00:33,152 --> 00:00:35,109
+The Academy of Motion Picture Arts
+
+8
+00:00:35,109 --> 00:00:38,891
+and Sciences answered with ACES —
+
+9
+00:00:38,891 --> 00:00:42,391
+the Academy Color Encoding System: an open,
+
+10
+00:00:42,391 --> 00:00:47,196
+manufacturer-neutral system built around one idea.
+
+11
+00:00:47,196 --> 00:00:49,848
+Its numbers are scene-referred:
+
+12
+00:00:49,848 --> 00:00:53,978
+each value is proportional to light in the scene itself,
+
+13
+00:00:53,978 --> 00:00:56,870
+not to brightness on any display.
+
+14
+00:00:56,870 --> 00:01:00,239
+Any source can enter, the work happens in one home,
+
+15
+00:01:00,239 --> 00:01:04,522
+and the result can be rendered later for any screen —
+
+16
+00:01:04,522 --> 00:01:07,304
+including screens that do not exist yet.
+
+17
+00:01:08,059 --> 00:01:13,559
+At the center sits ACES2065-1,
+
+18
+00:01:13,559 --> 00:01:16,211
+the interchange and archive encoding,
+
+19
+00:01:16,211 --> 00:01:22,820
+written down as the SMPTE standard ST 2065-1.
+
+20
+00:01:22,820 --> 00:01:27,189
+Its primaries, called AP0, are imaginary —
+
+21
+00:01:27,189 --> 00:01:29,429
+no real light produces them —
+
+22
+00:01:29,429 --> 00:01:33,450
+and their triangle encloses the entire visible locus,
+
+23
+00:01:33,450 --> 00:01:37,624
+so no visible color ever needs a negative value.
+
+24
+00:01:37,624 --> 00:01:40,668
+Its white sits near D60,
+
+25
+00:01:40,668 --> 00:01:45,907
+and it travels as half-float OpenEXR files.
+
+26
+00:01:45,907 --> 00:01:48,429
+ACEScg keeps that same white
+
+27
+00:01:48,429 --> 00:01:54,429
+but swaps in a second set of primaries, AP1: a smaller triangle,
+
+28
+00:01:54,429 --> 00:01:56,581
+closer to real displays,
+
+29
+00:01:56,581 --> 00:02:00,602
+still enclosing far more than any screen can show.
+
+30
+00:02:00,602 --> 00:02:04,298
+One triangle is built to keep everything forever.
+
+31
+00:02:04,298 --> 00:02:06,624
+The other is built to be worked in.
+
+32
+00:02:08,139 --> 00:02:10,682
+ACEScg is that working space —
+
+33
+00:02:10,682 --> 00:02:13,117
+the home of rendering and compositing —
+
+34
+00:02:13,117 --> 00:02:17,835
+and it stays linear: values still proportional to scene light.
+
+35
+00:02:17,835 --> 00:02:20,117
+That is why the math behaves there.
+
+36
+00:02:20,117 --> 00:02:21,856
+Adding two lights adds.
+
+37
+00:02:21,856 --> 00:02:24,878
+Blurring mixes light the way light mixes.
+
+38
+00:02:24,878 --> 00:02:28,248
+Compositing layers combine without the bent edges a
+
+39
+00:02:28,248 --> 00:02:30,856
+gamma-encoded space would give.
+
+40
+00:02:30,856 --> 00:02:35,291
+The extreme AP0 primaries can make some of those operations
+
+41
+00:02:35,291 --> 00:02:40,291
+produce odd results; AP1 keeps them well-behaved.
+
+42
+00:02:40,291 --> 00:02:43,617
+The family has grading siblings, too:
+
+43
+00:02:43,617 --> 00:02:47,900
+ACEScc is a pure logarithm on AP1,
+
+44
+00:02:47,900 --> 00:02:56,248
+and ACEScct adds a linear toe below 0.0078125,
+
+45
+00:02:56,248 --> 00:02:59,878
+so a colorist's controls feel like film log.
+
+46
+00:02:59,878 --> 00:03:07,421
+Hence the working rule: archive and exchange in ACES2065-1,
+
+47
+00:03:07,421 --> 00:03:14,052
+render and composite in ACEScg, grade in ACEScct.
+
+48
+00:03:14,798 --> 00:03:16,668
+Converting between AP0
+
+49
+00:03:16,668 --> 00:03:21,059
+and AP1 is only a matrix change of primaries —
+
+50
+00:03:21,059 --> 00:03:25,102
+the white is the same — so the round trip loses nothing.
+
+51
+00:03:25,102 --> 00:03:28,755
+But the same three numbers mean different colors in the two
+
+52
+00:03:28,755 --> 00:03:29,407
+encodings,
+
+53
+00:03:29,407 --> 00:03:33,711
+and relabeling values without converting them is a classic
+
+54
+00:03:33,711 --> 00:03:38,668
+pipeline error: the numbers survive, the color does not.
+
+55
+00:03:38,668 --> 00:03:41,798
+The values are floating point and unbounded:
+
+56
+00:03:41,798 --> 00:03:45,233
+a perfect diffuser in the reference light maps to one,
+
+57
+00:03:45,233 --> 00:03:48,624
+and bright scene elements run far above one,
+
+58
+00:03:48,624 --> 00:03:51,885
+with no clipping ceiling by design.
+
+59
+00:03:51,885 --> 00:03:55,233
+Where ProPhoto was still photography's keep-everything
+
+60
+00:03:55,233 --> 00:03:58,994
+answer, ACES is cinema's.
+
+61
+00:03:58,994 --> 00:03:59,733
+Next,
+
+62
+00:03:59,733 --> 00:04:03,298
+another scene-linear working format built for high dynamic
+
+63
+00:04:03,298 --> 00:04:07,385
+range — this one from the Windows and DirectX world:
+
+64
+00:04:07,385 --> 00:04:08,798
+scRGB.

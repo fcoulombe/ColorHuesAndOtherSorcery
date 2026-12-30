@@ -1,0 +1,203 @@
+1
+00:00:00,000 --> 00:00:06,630
+O sRGB é a linguagem de cor da tela do dia a dia, e é um quintal cercado.
+
+2
+00:00:06,630 --> 00:00:11,576
+Cada canal vai de zero a um: nada mais escuro que o preto,
+
+3
+00:00:11,576 --> 00:00:13,858
+nada mais brilhante que o branco,
+
+4
+00:00:13,858 --> 00:00:18,043
+e nenhuma cor fora do triângulo que suas três primárias desenham.
+
+5
+00:00:18,043 --> 00:00:20,857
+Essa cerca servia bem para as páginas da web
+
+6
+00:00:20,857 --> 00:00:24,609
+e as telas de escritório para as quais o sRGB foi criado.
+
+7
+00:00:24,609 --> 00:00:29,876
+Ela não serve para um pôr do sol que brilha mais que o monitor,
+
+8
+00:00:29,876 --> 00:00:34,391
+nem para um verde laser saturado que o triângulo simplesmente não contém.
+
+9
+00:00:34,391 --> 00:00:38,837
+Empurre uma cor para além da cerca e os números são cortados:
+
+10
+00:00:38,837 --> 00:00:42,913
+o brilho extra e a cor extra são simplesmente jogados fora.
+
+11
+00:00:42,913 --> 00:00:47,152
+A solução óbvia seria primárias novas e um padrão novo.
+
+12
+00:00:47,152 --> 00:00:51,109
+A Microsoft e a Hewlett-Packard escolheram uma mais estranha.
+
+13
+00:00:51,861 --> 00:00:55,274
+Eles mantiveram os postes da cerca e removeram a cerca.
+
+14
+00:00:55,274 --> 00:01:00,672
+O scRGB, padronizado como IEC 61966-2-2 em 2003,
+
+15
+00:01:00,672 --> 00:01:08,095
+usa exatamente as primárias do sRGB — as mesmas cromaticidades vermelha,
+
+16
+00:01:08,095 --> 00:01:12,818
+verde e azul, o mesmo branco D65.
+
+17
+00:01:12,818 --> 00:01:15,557
+O que muda é a reta numérica.
+
+18
+00:01:15,557 --> 00:01:20,079
+Os valores são luz linear — nenhuma curva gama na codificação base —
+
+19
+00:01:20,079 --> 00:01:23,904
+e podem descer abaixo de zero e subir acima de um.
+
+20
+00:01:23,904 --> 00:01:28,487
+Um componente negativo parece impossível — menos do que nenhum vermelho —,
+
+21
+00:01:28,487 --> 00:01:30,015
+mas misturado com verde
+
+22
+00:01:30,015 --> 00:01:34,598
+e azul positivos ele cai em cores reais fora do triângulo sRGB,
+
+23
+00:01:34,598 --> 00:01:38,035
+cores que a cerca mantinha do lado de fora.
+
+24
+00:01:38,035 --> 00:01:39,456
+E acima de um,
+
+25
+00:01:39,456 --> 00:01:44,426
+os mesmos números continuam subindo para um brilho que o sRGB não consegue dizer.
+
+26
+00:01:45,181 --> 00:01:50,824
+A escala precisa de uma âncora, e o scRGB pega emprestada a da família:
+
+27
+00:01:50,824 --> 00:01:56,468
+o branco em um, um, um é a luminância de referência da tela —
+
+28
+00:01:56,468 --> 00:01:59,290
+oitenta candelas por metro quadrado, oitenta nits.
+
+29
+00:01:59,290 --> 00:02:04,659
+Então a alta faixa dinâmica não é uma escala nova, só números maiores:
+
+30
+00:02:04,659 --> 00:02:08,377
+um valor de doze e meio é mil nits.
+
+31
+00:02:08,377 --> 00:02:10,942
+O padrão define duas codificações.
+
+32
+00:02:10,942 --> 00:02:13,701
+A principal guarda dezesseis bits por canal,
+
+33
+00:02:13,701 --> 00:02:20,007
+mapeados para que os números vão de menos meio até logo abaixo de sete e meio.
+
+34
+00:02:20,007 --> 00:02:22,792
+Cerca de oitenta por cento das combinações
+
+35
+00:02:22,792 --> 00:02:25,975
+que essa codificação consegue escrever descrevem cores imaginárias
+
+36
+00:02:25,975 --> 00:02:27,964
+que nenhum olho pode ver.
+
+37
+00:02:27,964 --> 00:02:30,527
+A segunda forma, o scRGB-nl,
+
+38
+00:02:30,527 --> 00:02:37,702
+comprime a mesma faixa em doze bits por canal reutilizando a curva de transferência
+
+39
+00:02:37,702 --> 00:02:41,290
+do sRGB, estendida simetricamente abaixo de zero.
+
+40
+00:02:42,043 --> 00:02:46,657
+O scRGB chegou primeiro dentro do GDI+ com o Windows Vista,
+
+41
+00:02:46,657 --> 00:02:53,369
+e o suporte a quarenta e oito bits veio depois em componentes do Windows 7 —
+
+42
+00:02:53,369 --> 00:02:57,565
+Direct3D, o Windows Imaging Component e o Windows Color System.
+
+43
+00:02:57,565 --> 00:03:02,826
+Seu lar de verdade hoje é a área de trabalho HDR do Windows.
+
+44
+00:03:02,826 --> 00:03:07,927
+O compositor mistura as janelas em scRGB de meia precisão —
+
+45
+00:03:07,927 --> 00:03:13,028
+primárias Rec 709 lineares, valores muito além das codificações inteiras —
+
+46
+00:03:13,028 --> 00:03:18,130
+para que os brilhos sobrevivam à viagem até uma tela HDR.
+
+47
+00:03:18,130 --> 00:03:23,933
+É o mesmo acordo que o ACEScg do episódio anterior fez para o cinema:
+
+48
+00:03:23,933 --> 00:03:26,834
+manter as primárias que todos já têm,
+
+49
+00:03:26,834 --> 00:03:30,565
+ficar linear e deixar os números saírem da faixa.
+
+50
+00:03:30,565 --> 00:03:36,054
+A seguir, o atlas passa dos espaços de trabalho para a compressão de imagens —
+
+51
+00:03:36,054 --> 00:03:37,152
+com o YCoCg.
