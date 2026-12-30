@@ -1,13 +1,27 @@
 # Color, Hues, And Other Sorcery — production tree policy.
-# Code, scripts, subtitles and docs are tracked. Everything a build
-# renders or records is not: it is regenerable from this source, and the
+# (Revised Dec 30, 2026 for the GitHub-first workflow.)
+#
+# Tracked: all text (code, scripts, subtitles, timings, docs) plus the
+# AI-generated assets the build cannot recreate — photographic plates,
+# one-off generated beat clips, and the TTS narration/dub takes.
+# Everything the build renders or computes from that source is NOT
+# tracked: beat clips, segments, joins and finals are outputs, and the
 # finished episodes live on YouTube/Facebook, not in git.
 
-# --- Rendered media -------------------------------------------------
+# --- Rendered video: outputs, regenerable from source ---------------
+*.mp4
+*.mov
+*.webm
+# …except the AI-generated video assets that are build INPUTS:
+!assets-plates/*.mp4
+!episodes/*/clips/plate-*.mp4
+!episodes/*/clips/*media-generation*.mp4
+!episodes/*/gen/*.mp4
+!episodes/*/plates/*.mp4
+
+# --- Rendered/derived directories ------------------------------------
 **/out/
 out/
-episode/
-**/clips/
 **/seg/
 **/pseg/
 **/frames*/
@@ -15,27 +29,46 @@ episode/
 **/verify*/
 **/panels/
 **/headers/
-*.mp4
-*.mp3
-*.wav
-*.m4a
+**/combined-cut-archive/
+episode/
+
+# --- Images: renders and screenshots are outputs ----------------------
+*.png
 *.jpg
 *.jpeg
 *.webp
 *.gif
-*.png
-# …except the three source images that are build INPUTS (not renders):
+# …except AI-generated / photographic source images:
 !cover-art-video.png
 !cover-page-image.png
-!episodes/ep5-color-space/stills/photo-market.png
+!cover-original.png
+!episodes/*/plates/**
+!episodes/*/stills/**
+!episodes/*/assets/**
+!episodes/*/gen/**
+!episodes/*/clips/*.png
+!episodes/*/clips/*.jpg
+!episodes/*/clips/*.jpeg
+!episodes/*/clips/*.webp
 
-# --- Recorded audio: narration takes and dub renders ----------------
-**/audio/
-**/audio-*/
-**/dub-*/raw/
+# --- Audio -------------------------------------------------------------
+# Finished/mixed audio is an output; fitted dub tracks are computed
+# from the raw takes; assembly scratch is intermediate.
+*.m4a
 **/dub-*/assemble-tmp/
+**/dub-*/.assemble/
+**/dub-*/fitted/
+**/dub-*/fitted-prenorm/
+*.mp3
+*.wav
+# …except the TTS takes, which are source (re-recording would not
+# reproduce the same performance):
+!episodes/*/audio/**
+!episodes/*/audio-umbrella/**
+!episodes/*/dub-*/raw/**
+!build-tools/*.wav
 
-# --- Build intermediates, caches, backups ---------------------------
+# --- Build intermediates, caches, backups ------------------------------
 __pycache__/
 *.pyc
 *.log
@@ -49,6 +82,8 @@ __pycache__/
 *.tar.gz
 concat.txt
 dashboard.html
+hidden_files/
 
-# --- Book manuscript material (kept out of this repo by policy) -----
-doc-review/
+# Fonts are not ignored: the per-episode fonts/ copies and
+# build-tools/fonts/ are the in-tree fallback for the DejaVu/Inter
+# faces the renderers resolve (system paths first, then local).
