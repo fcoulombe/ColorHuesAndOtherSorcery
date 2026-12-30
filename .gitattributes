@@ -1,0 +1,67 @@
+# Git LFS tracking for the AI-generated assets the build cannot recreate
+# (Dec 30, 2026 source policy; mirrors the .gitignore carve-outs).
+# Everything else in the repo is plain git. Rendered video, frames and
+# finals are build outputs and are not tracked at all.
+
+# Cover source art
+cover-original.png filter=lfs diff=lfs merge=lfs -text
+
+# AI video plates (assets-plates/ is the operative plate store)
+assets-plates/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
+
+# Build-tools AI audio (intro/sting wavs)
+build-tools/*.wav filter=lfs diff=lfs merge=lfs -text
+
+# AI video plates and generated clips inside episode clips/
+episodes/*/clips/**/plate-*.mp4 filter=lfs diff=lfs merge=lfs -text
+episodes/*/clips/**/*media-generation*.mp4 filter=lfs diff=lfs merge=lfs -text
+
+# Plate/scene stills inside episode clips/
+episodes/*/clips/**/*.png filter=lfs diff=lfs merge=lfs -text
+episodes/*/clips/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+episodes/*/clips/**/*.jpeg filter=lfs diff=lfs merge=lfs -text
+episodes/*/clips/**/*.webp filter=lfs diff=lfs merge=lfs -text
+
+# Episode plates/, stills/, assets/ and one-off gen/ media
+episodes/*/plates/**/*.png filter=lfs diff=lfs merge=lfs -text
+episodes/*/plates/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+episodes/*/plates/**/*.jpeg filter=lfs diff=lfs merge=lfs -text
+episodes/*/plates/**/*.webp filter=lfs diff=lfs merge=lfs -text
+episodes/*/plates/**/*.gif filter=lfs diff=lfs merge=lfs -text
+episodes/*/plates/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
+episodes/*/plates/**/*.mov filter=lfs diff=lfs merge=lfs -text
+episodes/*/plates/**/*.webm filter=lfs diff=lfs merge=lfs -text
+episodes/*/stills/**/*.png filter=lfs diff=lfs merge=lfs -text
+episodes/*/stills/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+episodes/*/stills/**/*.jpeg filter=lfs diff=lfs merge=lfs -text
+episodes/*/stills/**/*.webp filter=lfs diff=lfs merge=lfs -text
+episodes/*/stills/**/*.gif filter=lfs diff=lfs merge=lfs -text
+episodes/*/stills/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
+episodes/*/stills/**/*.mov filter=lfs diff=lfs merge=lfs -text
+episodes/*/stills/**/*.webm filter=lfs diff=lfs merge=lfs -text
+episodes/*/assets/**/*.png filter=lfs diff=lfs merge=lfs -text
+episodes/*/assets/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+episodes/*/assets/**/*.jpeg filter=lfs diff=lfs merge=lfs -text
+episodes/*/assets/**/*.webp filter=lfs diff=lfs merge=lfs -text
+episodes/*/assets/**/*.gif filter=lfs diff=lfs merge=lfs -text
+episodes/*/gen/**/*.png filter=lfs diff=lfs merge=lfs -text
+episodes/*/gen/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+episodes/*/gen/**/*.jpeg filter=lfs diff=lfs merge=lfs -text
+episodes/*/gen/**/*.webp filter=lfs diff=lfs merge=lfs -text
+episodes/*/gen/**/*.gif filter=lfs diff=lfs merge=lfs -text
+episodes/*/gen/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
+episodes/*/gen/**/*.mov filter=lfs diff=lfs merge=lfs -text
+episodes/*/gen/**/*.webm filter=lfs diff=lfs merge=lfs -text
+episodes/*/gen/**/*.mp3 filter=lfs diff=lfs merge=lfs -text
+episodes/*/gen/**/*.wav filter=lfs diff=lfs merge=lfs -text
+episodes/*/gen/**/*.m4a filter=lfs diff=lfs merge=lfs -text
+
+# TTS narration takes (EN) — audio/, audio-umbrella/, audio-british/, …
+episodes/*/audio*/**/*.mp3 filter=lfs diff=lfs merge=lfs -text
+episodes/*/audio*/**/*.wav filter=lfs diff=lfs merge=lfs -text
+episodes/*/audio*/**/*.m4a filter=lfs diff=lfs merge=lfs -text
+
+# Dub raw takes
+episodes/*/dub-*/raw/**/*.mp3 filter=lfs diff=lfs merge=lfs -text
+episodes/*/dub-*/raw/**/*.wav filter=lfs diff=lfs merge=lfs -text
+episodes/*/dub-*/raw/**/*.m4a filter=lfs diff=lfs merge=lfs -text
