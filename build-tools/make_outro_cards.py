@@ -12,7 +12,7 @@ episode now gets its own outro card in its episode folder:
 
 made by running the shared outro's video through the SAME ffmpeg
 hue=h=<deg> rotation the intro cards use, with the episode's
-golden-angle rotation from make_intro_cards.EPISODE_HUES (imported,
+section-scheme rotation from make_intro_cards.hue_for (imported,
 never re-typed). The outro is silent; its audio is stream-copied
 untouched. Duration (6.000 s), geometry and timing are unchanged —
 only the hue moves. Ep1 = 0 degrees: its cards are plain stream

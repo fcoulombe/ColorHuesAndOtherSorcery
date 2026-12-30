@@ -23,7 +23,7 @@ Variants:
   4 acrostic centred over the tile motif tiled horizontally in a
     repeating RED -> GREEN -> BLUE column cycle (owner's direction)
   5 acrostic centred over the LOGO art itself, tiled 3 times across
-    the width, hue-rotated into red / green / blue colourways
+    the width, hue-rotated into red / green / blue colorways
     (owner's correction of variant 4: "grab the pattern of the logo,
     tile it 3 times, red green and blue")
 
@@ -246,7 +246,7 @@ def hue_shift(im, deg):
     """Rotate every pixel's hue by deg degrees (PIL HSV: the H band
     is hue * 255/360, shifted with a lookup table). Saturation and
     value are untouched, so near-white/grey/black parts of the art
-    stay near-neutral -- the three colourways remain the same logo."""
+    stay near-neutral -- the three colorways remain the same logo."""
     lut = [round((h * 360 / 255 + deg) % 360 * 255 / 360)
            for h in range(256)]
     hsv = im.convert("HSV")
@@ -278,7 +278,7 @@ def dark_pool(rgba):
 def logo_rgb_background():
     """Variant 5 background: the logo art itself (cover-art-video.png)
     tiled THREE times across the width, hue-rotated into a red, a
-    green and a blue colourway of the same logo. The art's dominant
+    green and a blue colorway of the same logo. The art's dominant
     orange sits at hue ~30 deg, so the shifts are -30 (red, ~0 deg),
     +90 (green, ~120 deg) and -150 (blue, ~240 deg) -- the same
     hue-shift approach the intro cards use. Panels are 547px squares

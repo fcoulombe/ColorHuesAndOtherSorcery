@@ -13,7 +13,10 @@ cards are finished assets that get synced to the Mac like the clips.
 
 Each episode's card can carry its own color identity: EPISODE_HUES
 below maps slug -> hue rotation in degrees, applied to the composed
-card (see make_card). 0 = the series orange, unchanged.
+card (see make_card). Since Dec 27, 2026 the hues derive from the
+SECTION-BASED SCHEME (see the note at hue_for): a pure function of
+(section, position within section) with anchors in sections.json.
+0 = the series orange, unchanged.
 """
 import os
 import re
@@ -191,15 +194,66 @@ def _load_episode_order():
 
 
 _EPISODE_ORDER = _load_episode_order()
-EPISODE_HUES = {
-    slug: round((n * 137.508) % 360.0, 1)
-    for n, slug in enumerate(_EPISODE_ORDER)
-}
+
+# SECTION-BASED HUE SCHEME v2 (owner-adopted Dec 28, 2026, 04:28
+# EST: "Adopt v2 — re-key unpublished now, published 40 later";
+# proposal: doc-review/section-hue-scheme-v2-randomized-2026-12-28.md)
+# — SUPERSEDES the v1 within-section fold rule adopted Dec 27, 2026
+# (doc-review/section-hue-scheme-proposal-2026-12-27.md), which the
+# owner rejected the next morning ("It's not 1 color per section").
+# Hue is a pure function of (section, position within section):
+#   hue(slug) = (anchor[section] + (position - 1) * 137.508°) % 360
+# The opener sits exactly on the section anchor; from there the
+# episodes walk the GOLDEN ANGLE — the fleet's original
+# randomization — restarted from each section's anchor. No fold, no
+# window: consecutive episodes within a section are always 137.5°
+# apart, every episode in a section has a distinct hue, and
+# appending atlas entries re-keys nothing. Adopted WITHOUT the
+# optional Cameras seam fix (the Cameras walk is not rotated).
+# Anchors live in sections.json — one "hue_anchor_nominal" per
+# section, in GENERATOR degrees, keyed by section slug so an anchor
+# travels with its section through any reorder; the anchors are
+# UNCHANGED from v1, so all 19 openers are identical between v1
+# and v2. The card artwork adds a consistent ≈ +27° offset, so the
+# measured on-card hue is nominal + 27° (the v2 proposal's tables
+# list both columns for all 168 episodes).
+# Rollout (owner ruling, Dec 28, 2026): everything unpublished
+# re-keys to v2 from adoption; published Ep1–41 re-key in a later
+# batch.
+def _load_scheme():
+    import json as _json
+    with open(os.path.join(HERE, "sections.json")) as _f:
+        _data = _json.load(_f)
+    _anchors, _place = {}, {}
+    for _sec in _data["sections"]:
+        _anchors[_sec["slug"]] = float(_sec["hue_anchor_nominal"])
+        for _i, _e in enumerate(_sec["episodes"]):
+            _place[_e["slug"]] = (_sec["slug"], _i + 1)
+    if _data.get("finale"):
+        # A series finale (none in the current sections.json) counts
+        # as an appended position of the last section.
+        _last = _data["sections"][-1]
+        _place[_data["finale"]["slug"]] = (
+            _last["slug"], len(_last["episodes"]) + 1)
+    return _anchors, _place
+
+
+_SECTION_ANCHORS, _PLACEMENT = _load_scheme()
+
+
+GOLDEN_ANGLE = 137.508
 
 
 def hue_for(slug):
     """Hue rotation (degrees) for an episode slug; 0 = unchanged."""
-    return EPISODE_HUES.get(slug, 0.0)
+    _sec, _pos = _PLACEMENT.get(slug, (None, None))
+    if _sec is None:
+        return 0.0
+    return round((_SECTION_ANCHORS[_sec]
+                  + (_pos - 1) * GOLDEN_ANGLE) % 360.0, 1)
+
+
+EPISODE_HUES = {slug: hue_for(slug) for slug in _EPISODE_ORDER}
 
 
 def run(cmd):
@@ -331,6 +385,16 @@ def fit_title(draw, text, path, start, maxw, y0, y_limit, lead2, parity):
     while size > f2.size:
         f = ImageFont.truetype(path, size)
         lines = wrap(draw, text, f, maxw)
+        # Dec 30, 2026 (Ep112): the rescue must not accept a wrap
+        # produced by wrap()'s hard-split safety net — a line whose
+        # tokens are not whole words of the title means a word was
+        # broken mid-word ("Alpha-to-Coverag" / "e?"), which reads
+        # as a typo on the card. Such sizes fall through to the
+        # legacy pick, whose smaller font keeps every word whole.
+        words = set(text.split())
+        if not all(w in words for ln in lines for w in ln.split()):
+            size -= 2
+            continue
         if len(lines) == 3 and all(
                 draw.textlength(ln, font=f) <= maxw for ln in lines):
             bottom = y0 + 2 * (size + 6) + f.getbbox(lines[-1])[3]
@@ -456,8 +520,8 @@ def titles_for(ep_dir):
             # this is the central override, so the 100+ episode files do
             # not need editing. The global episode number is visible
             # only at publish and in the TOC; renumbers no longer touch
-            # cards or finals. Hue derivation is unchanged (still keyed
-            # to the episode's global position via EPISODE_HUES).
+            # cards or finals. Hue derivation is keyed to the episode's
+            # section + position within it (see hue_for).
             return ("", t.group(1))
     return None
 

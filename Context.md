@@ -72,6 +72,13 @@ undecided; the videos are the live production track.
   5:42–6:11; that template is superseded. **Applies to everything
   forward** — the already-recorded fleet stays as is; every new draft
   gets its word count verified BEFORE recording.
+  **Enforcement gate (owner, Dec 28, 2026, after noticing the Cameras
+  episodes run 5:40–5:55):** the ceiling is a hard gate, not a
+  guideline. The built final's duration is verified BEFORE staging,
+  and no episode over 5:00 is staged or published without the owner's
+  explicit per-episode override. An over-ceiling build is reported to
+  him with a trim/split proposal — never staged as-is on the
+  recorded-fleet exception.
 - **Narrator: "Rueful Umbrella"**, voice ID `avocado_v2:vd2_somber_umbrella`
   (deep Australian male, older storyteller). This is THE narrator for the whole
   series. Earlier narration used "Helio" (`avocado_v2:MAI_03`) — superseded,

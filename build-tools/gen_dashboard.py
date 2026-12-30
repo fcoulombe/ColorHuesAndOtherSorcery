@@ -45,7 +45,7 @@ TITLES = {
     "screens": "Screens",
     "paint": "Paint",
     "h273-cicp": "H.273 / CICP",
-    "rainbow": "What is a rainbow?",
+    "rainbow": "What is a Rainbow?",
 }
 
 # Canonical series order + public episode numbers (owner reorder,
@@ -59,7 +59,7 @@ TITLES = {
 # Dec 3, 2026 (owner): BT Standards moves to Episode 9 (right after
 # the sRGB texture episode); YCbCr becomes Episode 10 and the
 # YCbCr texture episode becomes Episode 11. Six new HDR-arc
-# episodes (14-19: swapchain colour space, PQ, HLOG, Dolby Vision,
+# episodes (14-19: swapchain color space, PQ, HLOG, Dolby Vision,
 # RGBM, BC6H) were added as script drafts, and the single rename
 # pass renamed the folders to this FINAL 25-episode order, so slug
 # prefixes and public numbers agree again. Episodes 14-19 have no
@@ -75,7 +75,7 @@ TITLES = {
 # EP11 SPLIT + RAINBOW (owner, Dec 4, 2026): the Y'CbCr episode
 # split into Episodes 11 (What is YCbCr?) and 12 (What is YCbCr
 # matrix?, ycbcr-matrix); texture -> 13, everything after +1;
-# Episode 29 "What is a rainbow?" appended as the finale. 29 episodes.
+# Episode 29 "What is a Rainbow?" appended as the finale. 29 episodes.
 # HDR10/HDR10+ INSERTION (owner, Dec 6, 2026): a NEW Episode 18,
 # "What is HDR10 and HDR10+?" (hdr10-hdr10plus), inserted BEFORE
 # Dolby Vision; Dolby Vision -> 19, swapchain -> 20, everything

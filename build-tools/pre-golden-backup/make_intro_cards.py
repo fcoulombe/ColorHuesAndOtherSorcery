@@ -11,7 +11,7 @@ intro-card-portrait.mp4 (720x1280). Titles are read from each episode's
 build_umbrella.py (EP_LABEL / EP_TITLE). VM-side authoring tool: the
 cards are finished assets that get synced to the Mac like the clips.
 
-Each episode's card can carry its own colour identity: EPISODE_HUES
+Each episode's card can carry its own color identity: EPISODE_HUES
 below maps slug -> hue rotation in degrees, applied to the composed
 card (see make_card). 0 = the series orange, unchanged.
 """
@@ -38,7 +38,7 @@ WHITE = (245, 245, 245)
 GREY = (190, 190, 200)
 
 # Per-episode HUE rotation in degrees (Nov 28, 2026 — DEMO, awaiting
-# owner verdict). Each episode's card gets its own colour identity by
+# owner verdict). Each episode's card gets its own color identity by
 # rotating the hue of the COMPOSED card (ffmpeg hue filter applied
 # after the title overlay is composited, so the sting art, the
 # acrostic's orange first letters and the overlay's orange accent bar
@@ -173,7 +173,7 @@ def make_card(ep_dir, orient, label, title, hue=0.0, out_path=None):
         ep_dir, "intro-card.mp4" if orient == "landscape"
         else "intro-card-portrait.mp4")
     # Per-episode hue: rotate the COMPOSED card (sting + overlay) so
-    # every coloured element shifts together. Skipped at 0 degrees.
+    # every colored element shifts together. Skipped at 0 degrees.
     hue_f = f",hue=h={hue:g}" if hue else ""
     run(["ffmpeg", "-y", "-v", "error",
          "-i", STING[orient],

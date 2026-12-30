@@ -92,7 +92,7 @@ B-clip work is COMPLETE (generation + wiring).
   screen, local dimming made visible, no people, no text"
 
 ## Batch 2 — Ep14 Y'CbCr
-- b2 Luma/colour difference (38 s): "A colorful street scene splitting
+- b2 Luma/color difference (38 s): "A colorful street scene splitting
   into a sharp black-and-white layer and a soft blurry color layer
   floating apart like glass panes, then recombining, no people, no text"
 - b3 Conversion (38 s): "Three glowing channels of red green and blue
