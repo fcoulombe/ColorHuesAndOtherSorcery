@@ -1,0 +1,63 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 53 858 l 667 858 b 675 858 681 864 681 872 l 681 961 b 681 969 675 975 667 975 l 53 975 b 45 975 39 969 39 961 l 39 872 b 39 864 45 858 53 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:04.41,Cap,,0,0,0,,Unreal 5 made the meaning of\Nthe engine's numbers a project
+Dialogue: 0,0:00:04.41,0:00:07.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 910 l 684 910 b 692 910 698 916 698 924 l 698 961 b 698 969 692 975 684 975 l 36 975 b 28 975 22 969 22 961 l 22 924 b 22 916 28 910 36 910{\p0}
+Dialogue: 1,0:00:04.41,0:00:07.72,Cap,,0,0,0,,setting: the working color space.
+Dialogue: 0,0:00:07.72,0:00:10.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 79 910 l 641 910 b 649 910 655 916 655 924 l 655 961 b 655 969 649 975 641 975 l 79 975 b 71 975 65 969 65 961 l 65 924 b 65 916 71 910 79 910{\p0}
+Dialogue: 1,0:00:07.72,0:00:10.91,Cap,,0,0,0,,The default is linear sRGB —
+Dialogue: 0,0:00:10.91,0:00:15.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 64 858 l 656 858 b 664 858 670 864 670 872 l 670 961 b 670 969 664 975 656 975 l 64 975 b 56 975 50 969 50 961 l 50 872 b 50 864 56 858 64 858{\p0}
+Dialogue: 1,0:00:10.91,0:00:15.26,Cap,,0,0,0,,the Rec.709 primaries with no\Nencoding —
+Dialogue: 0,0:00:15.26,0:00:17.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 94 858 l 626 858 b 634 858 640 864 640 872 l 640 961 b 640 969 634 975 626 975 l 94 975 b 86 975 80 969 80 961 l 80 872 b 80 864 86 858 94 858{\p0}
+Dialogue: 1,0:00:15.26,0:00:17.35,Cap,,0,0,0,,which suits games that are\Nauthored
+Dialogue: 0,0:00:17.35,0:00:19.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 56 910 l 664 910 b 672 910 678 916 678 924 l 678 961 b 678 969 672 975 664 975 l 56 975 b 48 975 42 969 42 961 l 42 924 b 42 916 48 910 56 910{\p0}
+Dialogue: 1,0:00:17.35,0:00:19.70,Cap,,0,0,0,,and finished inside the engine.
+Dialogue: 0,0:00:19.70,0:00:20.63,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 193 910 l 527 910 b 535 910 541 916 541 924 l 541 961 b 541 969 535 975 527 975 l 193 975 b 185 975 179 969 179 961 l 179 924 b 179 916 185 910 193 910{\p0}
+Dialogue: 1,0:00:19.70,0:00:20.63,Cap,,0,0,0,,But a production
+Dialogue: 0,0:00:20.63,0:00:24.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 71 858 l 649 858 b 656 858 663 864 663 872 l 663 961 b 663 969 656 975 649 975 l 71 975 b 64 975 57 969 57 961 l 57 872 b 57 864 64 858 71 858{\p0}
+Dialogue: 1,0:00:20.63,0:00:24.54,Cap,,0,0,0,,that shares assets with a film\Npipeline can set the working
+Dialogue: 0,0:00:24.54,0:00:27.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 104 910 l 616 910 b 624 910 630 916 630 924 l 630 961 b 630 969 624 975 616 975 l 104 975 b 96 975 90 969 90 961 l 90 924 b 90 916 96 910 104 910{\p0}
+Dialogue: 1,0:00:24.54,0:00:27.35,Cap,,0,0,0,,space to ACEScg instead:
+Dialogue: 0,0:00:27.35,0:00:32.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 73 858 l 647 858 b 655 858 661 864 661 872 l 661 961 b 661 969 655 975 647 975 l 73 975 b 65 975 59 969 59 961 l 59 872 b 59 864 65 858 73 858{\p0}
+Dialogue: 1,0:00:27.35,0:00:32.04,Cap,,0,0,0,,the friendlier ACES primaries\Nfrom the ACES episode,
+Dialogue: 0,0:00:32.04,0:00:34.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 141 858 l 579 858 b 586 858 593 864 593 872 l 593 961 b 593 969 586 975 579 975 l 141 975 b 134 975 127 969 127 961 l 127 872 b 127 864 134 858 141 858{\p0}
+Dialogue: 1,0:00:32.04,0:00:34.78,Cap,,0,0,0,,the space renders are\Ncomposited in.
+Dialogue: 0,0:00:34.78,0:00:36.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 211 910 l 509 910 b 516 910 523 916 523 924 l 523 961 b 523 969 516 975 509 975 l 211 975 b 204 975 197 969 197 961 l 197 924 b 197 916 204 910 211 910{\p0}
+Dialogue: 1,0:00:34.78,0:00:36.00,Cap,,0,0,0,,Then textures,
+Dialogue: 0,0:00:36.00,0:00:39.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 858 l 671 858 b 679 858 685 864 685 872 l 685 961 b 685 969 679 975 671 975 l 49 975 b 41 975 35 969 35 961 l 35 872 b 35 864 41 858 49 858{\p0}
+Dialogue: 1,0:00:36.00,0:00:39.09,Cap,,0,0,0,,lighting and rendering all speak\Nthe same space
+Dialogue: 0,0:00:39.09,0:00:41.06,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 96 910 l 624 910 b 632 910 638 916 638 924 l 638 961 b 638 969 632 975 624 975 l 96 975 b 88 975 82 969 82 961 l 82 924 b 82 916 88 910 96 910{\p0}
+Dialogue: 1,0:00:39.09,0:00:41.06,Cap,,0,0,0,,as the studio's other tools,
+Dialogue: 0,0:00:41.06,0:00:44.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 66 858 l 654 858 b 662 858 668 864 668 872 l 668 961 b 668 969 662 975 654 975 l 66 975 b 58 975 52 969 52 961 l 52 872 b 52 864 58 858 66 858{\p0}
+Dialogue: 1,0:00:41.06,0:00:44.44,Cap,,0,0,0,,and frames can travel out to a\Ngrading suite
+Dialogue: 0,0:00:44.44,0:00:47.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 71 910 l 649 910 b 656 910 663 916 663 924 l 663 961 b 663 969 656 975 649 975 l 71 975 b 64 975 57 969 57 961 l 57 924 b 57 916 64 910 71 910{\p0}
+Dialogue: 1,0:00:44.44,0:00:47.04,Cap,,0,0,0,,and back without translation.
+Dialogue: 0,0:00:47.04,0:00:50.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 118 858 l 602 858 b 610 858 616 864 616 872 l 616 961 b 616 969 610 975 602 975 l 118 975 b 110 975 104 969 104 961 l 104 872 b 104 864 110 858 118 858{\p0}
+Dialogue: 1,0:00:47.04,0:00:50.96,Cap,,0,0,0,,It is the config idea from\NOpenColorIO,
+Dialogue: 0,0:00:50.96,0:00:54.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 858 l 674 858 b 681 858 688 864 688 872 l 688 961 b 688 969 681 975 674 975 l 46 975 b 39 975 32 969 32 961 l 32 872 b 32 864 39 858 46 858{\p0}
+Dialogue: 1,0:00:50.96,0:00:54.96,Cap,,0,0,0,,expressed as an engine setting:\None declared space
+Dialogue: 0,0:00:54.96,0:00:57.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 73 858 l 647 858 b 655 858 661 864 661 872 l 661 961 b 661 969 655 975 647 975 l 73 975 b 65 975 59 969 59 961 l 59 872 b 59 864 65 858 73 858{\p0}
+Dialogue: 1,0:00:54.96,0:00:57.70,Cap,,0,0,0,,that everything in the project\Nagrees to mean.
+Dialogue: 0,0:00:57.70,0:01:01.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 32 910 l 688 910 b 696 910 702 916 702 924 l 702 961 b 702 969 696 975 688 975 l 32 975 b 24 975 18 969 18 961 l 18 924 b 18 916 24 910 32 910{\p0}
+Dialogue: 1,0:00:57.70,0:01:01.35,Cap,,0,0,0,,The setting is one line in a dialog.
+Dialogue: 0,0:01:01.35,0:01:06.06,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 858 l 678 858 b 686 858 692 864 692 872 l 692 961 b 692 969 686 975 678 975 l 42 975 b 34 975 28 969 28 961 l 28 872 b 28 864 34 858 42 858{\p0}
+Dialogue: 1,0:01:01.35,0:01:06.06,Cap,,0,0,0,,It is also load-bearing: materials\Nare authored against it,
+Dialogue: 0,0:01:06.06,0:01:10.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 62 858 l 658 858 b 666 858 672 864 672 872 l 672 961 b 672 969 666 975 658 975 l 62 975 b 54 975 48 969 48 961 l 48 872 b 48 864 54 858 62 858{\p0}
+Dialogue: 1,0:01:06.06,0:01:10.11,Cap,,0,0,0,,lighting is tuned against it, the\Ngrade assumes it —
+Dialogue: 0,0:01:10.11,0:01:11.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 138 910 l 582 910 b 589 910 596 916 596 924 l 596 961 b 596 969 589 975 582 975 l 138 975 b 131 975 124 969 124 961 l 124 924 b 124 916 131 910 138 910{\p0}
+Dialogue: 1,0:01:10.11,0:01:11.83,Cap,,0,0,0,,change it mid-project,
+Dialogue: 0,0:01:11.83,0:01:15.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 58 858 l 662 858 b 669 858 676 864 676 872 l 676 961 b 676 969 669 975 662 975 l 58 975 b 51 975 44 969 44 961 l 44 872 b 44 864 51 858 58 858{\p0}
+Dialogue: 1,0:01:11.83,0:01:15.52,Cap,,0,0,0,,and the interpretation of every\Nasset shifts with it,
+Dialogue: 0,0:01:15.52,0:01:19.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 698 858 704 864 704 872 l 704 961 b 704 969 698 975 690 975 l 30 975 b 22 975 16 969 16 961 l 16 872 b 16 864 22 858 30 858{\p0}
+Dialogue: 1,0:01:15.52,0:01:19.00,Cap,,0,0,0,,which is why productions choose\Nit before the first texture is
+Dialogue: 0,0:01:19.00,0:01:21.13,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 45 910 l 675 910 b 683 910 689 916 689 924 l 689 961 b 689 969 683 975 675 975 l 45 975 b 37 975 31 969 31 961 l 31 924 b 31 916 37 910 45 910{\p0}
+Dialogue: 1,0:01:19.00,0:01:21.13,Cap,,0,0,0,,painted, and then leave it alone.

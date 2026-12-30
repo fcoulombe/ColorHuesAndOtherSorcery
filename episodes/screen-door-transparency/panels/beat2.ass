@@ -1,0 +1,49 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 204 910 l 516 910 b 524 910 530 916 530 924 l 530 961 b 530 969 524 975 516 975 l 204 975 b 196 975 190 969 190 961 l 190 924 b 190 916 196 910 204 910{\p0}
+Dialogue: 1,0:00:00.00,0:00:01.11,Cap,,0,0,0,,The trick is old.
+Dialogue: 0,0:00:01.11,0:00:03.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 120 910 l 600 910 b 607 910 614 916 614 924 l 614 961 b 614 969 607 975 600 975 l 120 975 b 113 975 106 969 106 961 l 106 924 b 106 916 113 910 120 910{\p0}
+Dialogue: 1,0:00:01.11,0:00:03.11,Cap,,0,0,0,,By nineteen eighty-five,
+Dialogue: 0,0:00:03.11,0:00:07.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 858 l 671 858 b 679 858 685 864 685 872 l 685 961 b 685 969 679 975 671 975 l 49 975 b 41 975 35 969 35 961 l 35 872 b 35 864 41 858 49 858{\p0}
+Dialogue: 1,0:00:03.11,0:00:07.26,Cap,,0,0,0,,screen-door transparency was\Nreplacing a transparent surface
+Dialogue: 0,0:00:07.26,0:00:11.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 51 858 l 669 858 b 677 858 683 864 683 872 l 683 961 b 683 969 677 975 669 975 l 51 975 b 43 975 37 969 37 961 l 37 872 b 37 864 43 858 51 858{\p0}
+Dialogue: 1,0:00:07.26,0:00:11.26,Cap,,0,0,0,,with pixels that were fully on or\Nfully off.
+Dialogue: 0,0:00:11.26,0:00:16.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 692 858 699 864 699 872 l 699 961 b 699 969 692 975 685 975 l 35 975 b 28 975 21 969 21 961 l 21 872 b 21 864 28 858 35 858{\p0}
+Dialogue: 1,0:00:11.26,0:00:16.59,Cap,,0,0,0,,OpenGL's polygon stipple turned\Nit into a screen-space mask:
+Dialogue: 0,0:00:16.59,0:00:18.93,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 858 l 687 858 b 694 858 701 864 701 872 l 701 961 b 701 969 694 975 687 975 l 33 975 b 26 975 19 969 19 961 l 19 872 b 19 864 26 858 33 858{\p0}
+Dialogue: 1,0:00:16.59,0:00:18.93,Cap,,0,0,0,,a thirty-two by thirty-two pattern\Ndecided
+Dialogue: 0,0:00:18.93,0:00:21.57,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 94 910 l 626 910 b 634 910 640 916 640 924 l 640 961 b 640 969 634 975 626 975 l 94 975 b 86 975 80 969 80 961 l 80 924 b 80 916 86 910 94 910{\p0}
+Dialogue: 1,0:00:18.93,0:00:21.57,Cap,,0,0,0,,which fragments survived.
+Dialogue: 0,0:00:21.57,0:00:24.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 676 858 682 864 682 872 l 682 961 b 682 969 676 975 668 975 l 52 975 b 44 975 38 969 38 961 l 38 872 b 38 864 44 858 52 858{\p0}
+Dialogue: 1,0:00:21.57,0:00:24.65,Cap,,0,0,0,,A shader can run the same test\Nwith a Bayer matrix
+Dialogue: 0,0:00:24.65,0:00:26.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 211 910 l 509 910 b 517 910 523 916 523 924 l 523 961 b 523 969 517 975 509 975 l 211 975 b 203 975 197 969 197 961 l 197 924 b 197 916 203 910 211 910{\p0}
+Dialogue: 1,0:00:24.65,0:00:26.28,Cap,,0,0,0,,or with a hash.
+Dialogue: 0,0:00:26.28,0:00:26.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 278 910 l 442 910 b 450 910 456 916 456 924 l 456 961 b 456 969 450 975 442 975 l 278 975 b 270 975 264 969 264 961 l 264 924 b 264 916 270 910 278 910{\p0}
+Dialogue: 1,0:00:26.28,0:00:26.61,Cap,,0,0,0,,Wyman
+Dialogue: 0,0:00:26.61,0:00:29.93,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 78 858 l 642 858 b 650 858 656 864 656 872 l 656 961 b 656 969 650 975 642 975 l 78 975 b 70 975 64 969 64 961 l 64 872 b 64 864 70 858 78 858{\p0}
+Dialogue: 1,0:00:26.61,0:00:29.93,Cap,,0,0,0,,and McGuire's hashed alpha\Ntesting makes the threshold
+Dialogue: 0,0:00:29.93,0:00:31.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 135 910 l 585 910 b 592 910 599 916 599 924 l 599 961 b 599 969 592 975 585 975 l 135 975 b 128 975 121 969 121 961 l 121 924 b 121 916 128 910 135 910{\p0}
+Dialogue: 1,0:00:29.93,0:00:31.87,Cap,,0,0,0,,procedural and stable,
+Dialogue: 0,0:00:31.87,0:00:36.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 45 858 l 675 858 b 683 858 689 864 689 872 l 689 961 b 689 969 683 975 675 975 l 45 975 b 37 975 31 969 31 961 l 31 872 b 31 864 37 858 45 858{\p0}
+Dialogue: 1,0:00:31.87,0:00:36.39,Cap,,0,0,0,,so the pattern can cling to a\Nsurface instead of boiling under
+Dialogue: 0,0:00:36.39,0:00:37.56,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 279 910 l 441 910 b 449 910 455 916 455 924 l 455 961 b 455 969 449 975 441 975 l 279 975 b 271 975 265 969 265 961 l 265 924 b 265 916 271 910 279 910{\p0}
+Dialogue: 1,0:00:36.39,0:00:37.56,Cap,,0,0,0,,motion.
+Dialogue: 0,0:00:37.56,0:00:41.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 687 858 694 864 694 872 l 694 961 b 694 969 687 975 680 975 l 40 975 b 33 975 26 969 26 961 l 26 872 b 26 864 33 858 40 858{\p0}
+Dialogue: 1,0:00:37.56,0:00:41.98,Cap,,0,0,0,,Stochastic transparency pushes\Nthe idea below the pixel:
+Dialogue: 0,0:00:41.98,0:00:46.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 51 858 l 669 858 b 677 858 683 864 683 872 l 683 961 b 683 969 677 975 669 975 l 51 975 b 43 975 37 969 37 961 l 37 872 b 37 864 43 858 51 858{\p0}
+Dialogue: 1,0:00:41.98,0:00:46.33,Cap,,0,0,0,,random sample masks make\Neach fragment cover a share of
+Dialogue: 0,0:00:46.33,0:00:50.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 858 l 677 858 b 685 858 691 864 691 872 l 691 961 b 691 969 685 975 677 975 l 43 975 b 35 975 29 969 29 961 l 29 872 b 29 864 35 858 43 858{\p0}
+Dialogue: 1,0:00:46.33,0:00:50.39,Cap,,0,0,0,,the pixel's samples proportional\Nto alpha, correct on average,
+Dialogue: 0,0:00:50.39,0:00:54.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 80 910 l 640 910 b 647 910 654 916 654 924 l 654 961 b 654 969 647 975 640 975 l 80 975 b 73 975 66 969 66 961 l 66 924 b 66 916 73 910 80 910{\p0}
+Dialogue: 1,0:00:50.39,0:00:54.02,Cap,,0,0,0,,in one pass, with no sorting.
+Dialogue: 0,0:00:54.02,0:00:56.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 71 858 l 649 858 b 657 858 663 864 663 872 l 663 961 b 663 969 657 975 649 975 l 71 975 b 63 975 57 969 57 961 l 57 872 b 57 864 63 858 71 858{\p0}
+Dialogue: 1,0:00:54.02,0:00:56.80,Cap,,0,0,0,,The old door keeps acquiring\Nnew hinges.

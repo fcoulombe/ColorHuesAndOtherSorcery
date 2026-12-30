@@ -1,0 +1,55 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 858 l 678 858 b 686 858 692 864 692 872 l 692 961 b 692 969 686 975 678 975 l 42 975 b 34 975 28 969 28 961 l 28 872 b 28 864 34 858 42 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:03.87,Cap,,0,0,0,,But one shading per pixel is also\Nthe confession.
+Dialogue: 0,0:00:03.87,0:00:07.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 858 l 691 858 b 699 858 705 864 705 872 l 705 961 b 705 969 699 975 691 975 l 29 975 b 21 975 15 969 15 961 l 15 872 b 15 864 21 858 29 858{\p0}
+Dialogue: 1,0:00:03.87,0:00:07.96,Cap,,0,0,0,,Anything wrong inside that single\Nshading stays wrong.
+Dialogue: 0,0:00:07.96,0:00:12.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 28 858 l 692 858 b 700 858 706 864 706 872 l 706 961 b 706 969 700 975 692 975 l 28 975 b 20 975 14 969 14 961 l 14 872 b 14 864 20 858 28 858{\p0}
+Dialogue: 1,0:00:07.96,0:00:12.94,Cap,,0,0,0,,A specular highlight that sparkles\Nand crawls as the view moves —
+Dialogue: 0,0:00:12.94,0:00:13.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 181 910 l 539 910 b 547 910 553 916 553 924 l 553 961 b 553 969 547 975 539 975 l 181 975 b 173 975 167 969 167 961 l 167 924 b 167 916 173 910 181 910{\p0}
+Dialogue: 1,0:00:12.94,0:00:13.87,Cap,,0,0,0,,shader aliasing —
+Dialogue: 0,0:00:13.87,0:00:17.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 858 l 678 858 b 686 858 692 864 692 872 l 692 961 b 692 969 686 975 678 975 l 42 975 b 34 975 28 969 28 961 l 28 872 b 28 864 34 858 42 858{\p0}
+Dialogue: 1,0:00:13.87,0:00:17.91,Cap,,0,0,0,,is computed once and written to\Nevery covered sample,
+Dialogue: 0,0:00:17.91,0:00:19.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 252 910 l 468 910 b 476 910 482 916 482 924 l 482 961 b 482 969 476 975 468 975 l 252 975 b 244 975 238 969 238 961 l 238 924 b 238 916 244 910 252 910{\p0}
+Dialogue: 1,0:00:17.91,0:00:19.48,Cap,,0,0,0,,unfiltered.
+Dialogue: 0,0:00:19.48,0:00:22.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 75 858 l 645 858 b 652 858 659 864 659 872 l 659 961 b 659 969 652 975 645 975 l 75 975 b 68 975 61 969 61 961 l 61 872 b 61 864 68 858 75 858{\p0}
+Dialogue: 1,0:00:19.48,0:00:22.52,Cap,,0,0,0,,A chain-link fence, or a leafy\Nbranch drawn
+Dialogue: 0,0:00:22.52,0:00:27.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 693 858 699 864 699 872 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 872 b 21 864 27 858 35 858{\p0}
+Dialogue: 1,0:00:22.52,0:00:27.48,Cap,,0,0,0,,as a texture with its holes cut out\Nby an alpha test, fares worse:
+Dialogue: 0,0:00:27.48,0:00:29.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 86 910 l 634 910 b 642 910 648 916 648 924 l 648 961 b 648 969 642 975 634 975 l 86 975 b 78 975 72 969 72 961 l 72 924 b 72 916 78 910 86 910{\p0}
+Dialogue: 1,0:00:27.48,0:00:29.41,Cap,,0,0,0,,the cut is decided per pixel,
+Dialogue: 0,0:00:29.41,0:00:33.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 45 858 l 675 858 b 683 858 689 864 689 872 l 689 961 b 689 969 683 975 675 975 l 45 975 b 37 975 31 969 31 961 l 31 872 b 31 864 37 858 45 858{\p0}
+Dialogue: 1,0:00:29.41,0:00:33.26,Cap,,0,0,0,,so either every sample survives\Nor none does,
+Dialogue: 0,0:00:33.26,0:00:37.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 64 858 l 656 858 b 663 858 670 864 670 872 l 670 961 b 670 969 663 975 656 975 l 64 975 b 57 975 50 969 50 961 l 50 872 b 50 864 57 858 64 858{\p0}
+Dialogue: 1,0:00:33.26,0:00:37.39,Cap,,0,0,0,,and the cutout's edge gets no\Ncoverage blend at all.
+Dialogue: 0,0:00:37.39,0:00:38.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 125 910 l 595 910 b 603 910 609 916 609 924 l 609 961 b 609 969 603 975 595 975 l 125 975 b 117 975 111 969 111 961 l 111 924 b 111 916 117 910 125 910{\p0}
+Dialogue: 1,0:00:37.39,0:00:38.96,Cap,,0,0,0,,And texture shimmer —
+Dialogue: 0,0:00:38.96,0:00:42.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 71 858 l 649 858 b 657 858 663 864 663 872 l 663 961 b 663 969 657 975 649 975 l 71 975 b 63 975 57 969 57 961 l 57 872 b 57 864 63 858 71 858{\p0}
+Dialogue: 1,0:00:38.96,0:00:42.61,Cap,,0,0,0,,the minified brick wall from\NEpisode One Hundred Two —
+Dialogue: 0,0:00:42.61,0:00:45.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 910 l 677 910 b 685 910 691 916 691 924 l 691 961 b 691 969 685 975 677 975 l 43 975 b 35 975 29 969 29 961 l 29 924 b 29 916 35 910 43 910{\p0}
+Dialogue: 1,0:00:42.61,0:00:45.83,Cap,,0,0,0,,is not MSAA's department at all.
+Dialogue: 0,0:00:45.83,0:00:48.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 675 858 682 864 682 872 l 682 961 b 682 969 675 975 668 975 l 52 975 b 45 975 38 969 38 961 l 38 872 b 38 864 45 858 52 858{\p0}
+Dialogue: 1,0:00:45.83,0:00:48.44,Cap,,0,0,0,,That is a texture being read too\Ncoarsely,
+Dialogue: 0,0:00:48.44,0:00:52.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 73 858 l 647 858 b 654 858 661 864 661 872 l 661 961 b 661 969 654 975 647 975 l 73 975 b 66 975 59 969 59 961 l 59 872 b 59 864 66 858 73 858{\p0}
+Dialogue: 1,0:00:48.44,0:00:52.96,Cap,,0,0,0,,and it belongs to the filtering\Nepisodes and their mipmaps.
+Dialogue: 0,0:00:52.96,0:00:58.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 32 858 l 688 858 b 695 858 702 864 702 872 l 702 961 b 702 969 695 975 688 975 l 32 975 b 25 975 18 969 18 961 l 18 872 b 18 864 25 858 32 858{\p0}
+Dialogue: 1,0:00:52.96,0:00:58.17,Cap,,0,0,0,,MSAA smooths the outlines of\Nthings; it cannot see inside them.
+Dialogue: 0,0:00:58.17,0:01:02.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 28 858 l 692 858 b 700 858 706 864 706 872 l 706 961 b 706 969 700 975 692 975 l 28 975 b 20 975 14 969 14 961 l 14 872 b 14 864 20 858 28 858{\p0}
+Dialogue: 1,0:00:58.17,0:01:02.20,Cap,,0,0,0,,Then the industry changed how it\Nrenders: deferred shading,
+Dialogue: 0,0:01:02.20,0:01:04.63,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 85 858 l 635 858 b 642 858 649 864 649 872 l 649 961 b 649 969 642 975 635 975 l 85 975 b 78 975 71 969 71 961 l 71 872 b 71 864 78 858 85 858{\p0}
+Dialogue: 1,0:01:02.20,0:01:04.63,Cap,,0,0,0,,which lights the scene from\Nstored buffers,
+Dialogue: 0,0:01:04.63,0:01:09.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 858 l 684 858 b 691 858 698 864 698 872 l 698 961 b 698 969 691 975 684 975 l 36 975 b 29 975 22 969 22 961 l 22 872 b 22 864 29 858 36 858{\p0}
+Dialogue: 1,0:01:04.63,0:01:09.44,Cap,,0,0,0,,made multisample buffers\Nawkward and expensive to keep.
+Dialogue: 0,0:01:09.44,0:01:12.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 103 858 l 617 858 b 625 858 631 864 631 872 l 631 961 b 631 969 625 975 617 975 l 103 975 b 95 975 89 969 89 961 l 89 872 b 89 864 95 858 103 858{\p0}
+Dialogue: 1,0:01:09.44,0:01:12.09,Cap,,0,0,0,,The next cure gives up on\Nsamples entirely —
+Dialogue: 0,0:01:12.09,0:01:15.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 104 858 l 616 858 b 624 858 630 864 630 872 l 630 961 b 630 969 624 975 616 975 l 104 975 b 96 975 90 969 90 961 l 90 872 b 90 864 96 858 104 858{\p0}
+Dialogue: 1,0:01:12.09,0:01:15.87,Cap,,0,0,0,,and just fixes the finished\Npicture: FXAA.

@@ -1,0 +1,271 @@
+1
+00:00:00,000 --> 00:00:05,239
+Esta seção existe por causa de uma pergunta justa: Sobel é um filtro?
+
+2
+00:00:05,239 --> 00:00:09,109
+Sim — e a resposta é a seção em miniatura.
+
+3
+00:00:09,109 --> 00:00:14,349
+Sobel é um filtro no sentido da convolução: duas grades de pesos,
+
+4
+00:00:14,349 --> 00:00:19,152
+deslizadas pela imagem, cada saída uma soma ponderada de uma vizinhança.
+
+5
+00:00:19,152 --> 00:00:24,273
+Não é um filtro no sentido de amostragem dos episódios de filtragem:
+
+6
+00:00:24,273 --> 00:00:27,261
+aqueles reconstroem um sinal entre suas amostras.
+
+7
+00:00:27,261 --> 00:00:29,109
+Sobel não reconstrói nada.
+
+8
+00:00:29,109 --> 00:00:30,261
+Ele mede.
+
+9
+00:00:30,261 --> 00:00:34,195
+Sua saída não é uma imagem melhor, mas um relatório:
+
+10
+00:00:34,195 --> 00:00:38,522
+quão rápido o brilho está mudando aqui, e em que direção?
+
+11
+00:00:38,522 --> 00:00:42,196
+É desse relatório que a detecção de bordas é feita.
+
+12
+00:00:42,196 --> 00:00:46,486
+Uma borda é um lugar onde o brilho muda bruscamente —
+
+13
+00:00:46,486 --> 00:00:48,826
+e mudanças bruscas raramente são acidentes.
+
+14
+00:00:48,826 --> 00:00:54,318
+Elas marcam a estrutura de uma cena: onde um objeto termina e outro começa,
+
+15
+00:00:54,318 --> 00:00:57,848
+uma dobra em uma superfície, uma mudança de material.
+
+16
+00:00:57,848 --> 00:01:01,304
+Encontre as mudanças, e você tem o esqueleto da imagem.
+
+17
+00:01:02,102 --> 00:01:05,389
+Medir a mudança significa tirar uma derivada:
+
+18
+00:01:05,389 --> 00:01:11,024
+o kernel mais simples tem três células: menos um, zero, um —
+
+19
+00:01:11,024 --> 00:01:13,841
+subtrair o vizinho esquerdo do direito.
+
+20
+00:01:13,841 --> 00:01:17,928
+Terreno plano dá zero; uma rampa dá sua inclinação.
+
+21
+00:01:17,928 --> 00:01:23,309
+Mas uma diferença nua é um amplificador de ruído: um pixel quente,
+
+22
+00:01:23,309 --> 00:01:25,102
+e a derivada grita.
+
+23
+00:01:25,102 --> 00:01:27,783
+Operadores práticos suavizam enquanto derivam —
+
+24
+00:01:27,783 --> 00:01:33,145
+tirando a média através da direção de medição, diferenciando ao longo dela.
+
+25
+00:01:33,145 --> 00:01:36,645
+As diferenças centrais usam as três células nuas.
+
+26
+00:01:36,645 --> 00:01:41,645
+O operador de Prewitt amplia a suavização para três votos iguais.
+
+27
+00:01:41,645 --> 00:01:47,347
+O operador de Sobel pesa o voto do meio em dobro — um, dois, um —
+
+28
+00:01:47,347 --> 00:01:51,624
+a mesma pequena forma de sino da menor grade do episódio gaussiano.
+
+29
+00:01:51,624 --> 00:01:54,755
+Essa ponderação torna a resposta de Sobel mais estável,
+
+30
+00:01:54,755 --> 00:01:59,276
+e sua direção mais equilibrada, do que a de seus primos mais simples.
+
+31
+00:01:59,276 --> 00:02:02,663
+Cada operador roda como duas convoluções, uma por eixo:
+
+32
+00:02:02,663 --> 00:02:06,425
+quão rápido o brilho muda da esquerda para a direita,
+
+33
+00:02:06,425 --> 00:02:09,059
+e quão rápido de cima para baixo.
+
+34
+00:02:09,059 --> 00:02:12,993
+Dois números por pixel — bastam para descrever a mudança completamente.
+
+35
+00:02:14,010 --> 00:02:18,408
+O operador de Sobel vem de uma palestra de mil novecentos e sessenta
+
+36
+00:02:18,408 --> 00:02:22,130
+e oito de Irwin Sobel e Gary Feldman, em Stanford —
+
+37
+00:02:22,130 --> 00:02:24,836
+de um artigo que nunca foi formalmente publicado.
+
+38
+00:02:24,836 --> 00:02:27,923
+São duas grades de três por três.
+
+39
+00:02:27,923 --> 00:02:33,213
+A primeira, chame-a de G x, subtrai a coluna esquerda da coluna direita,
+
+40
+00:02:33,213 --> 00:02:38,503
+com a fileira do meio contada duas vezes e a coluna central zerada:
+
+41
+00:02:38,503 --> 00:02:42,166
+ela responde quão rápido o brilho muda horizontalmente —
+
+42
+00:02:42,166 --> 00:02:43,793
+as bordas verticais acendem.
+
+43
+00:02:43,793 --> 00:02:50,924
+A segunda, G y, é a mesma grade virada de lado, respondendo pela mudança vertical —
+
+44
+00:02:50,924 --> 00:02:52,706
+as bordas horizontais acendem.
+
+45
+00:02:52,706 --> 00:02:57,414
+Cada grade se fatora — uma suavização um-dois-um em uma direção,
+
+46
+00:02:57,414 --> 00:03:02,977
+vezes uma diferença menos-um-zero-um na outra — o que torna o par separável,
+
+47
+00:03:02,977 --> 00:03:07,684
+e barato: o truque de duas passadas do episódio do kernel.
+
+48
+00:03:07,684 --> 00:03:14,706
+A magnitude do gradiente — a raiz quadrada de G x ao quadrado mais G y ao quadrado —
+
+49
+00:03:14,706 --> 00:03:17,662
+é a força da mudança, cega à direção.
+
+50
+00:03:17,662 --> 00:03:22,882
+A direção do gradiente diz para onde o brilho sobe mais rápido —
+
+51
+00:03:22,882 --> 00:03:24,488
+perpendicular à própria borda.
+
+52
+00:03:25,393 --> 00:03:31,176
+Uma magnitude em cada pixel ainda não é um mapa de bordas; restam duas decisões.
+
+53
+00:03:31,176 --> 00:03:37,045
+A primeira é um limiar: quão forte uma mudança precisa ser para contar como borda?
+
+54
+00:03:37,045 --> 00:03:41,523
+Ajuste-o baixo, e ruído e textura inundam como falsas bordas.
+
+55
+00:03:41,523 --> 00:03:45,436
+Ajuste-o alto, e bordas reais se quebram em fragmentos.
+
+56
+00:03:45,436 --> 00:03:49,017
+Depois o afinamento: uma mudança forte abrange vários pixels,
+
+57
+00:03:49,017 --> 00:03:53,791
+então detectores mantêm apenas o pico ao longo da direção do gradiente,
+
+58
+00:03:53,791 --> 00:03:57,371
+cortando as bordas até curvas de um único pixel.
+
+59
+00:03:57,371 --> 00:04:01,350
+Monte o pipeline — suavização gaussiana, medição do gradiente, afinamento,
+
+60
+00:04:01,350 --> 00:04:03,737
+e um limiar de dois níveis
+
+61
+00:04:03,737 --> 00:04:07,317
+que deixa bordas fortes abonarem suas continuações fracas —
+
+62
+00:04:07,317 --> 00:04:13,284
+e você tem o detector de Canny, publicado em mil novecentos e oitenta e seis.
+
+63
+00:04:13,284 --> 00:04:16,977
+Uma família rival trabalha a partir da segunda derivada:
+
+64
+00:04:16,977 --> 00:04:19,438
+os cruzamentos de zero do laplaciano,
+
+65
+00:04:19,438 --> 00:04:23,951
+envoltos em torno de uma gaussiana no operador de Marr–Hildreth —
+
+66
+00:04:23,951 --> 00:04:26,002
+hoje principalmente de interesse histórico.
+
+67
+00:04:26,002 --> 00:04:31,436
+Cada kernel até agora foi fixo — os mesmos pesos em cada pixel.
+
+68
+00:04:31,436 --> 00:04:36,806
+O último filtro desta seção calcula seus pesos do zero, em cada pixel que toca.

@@ -1,0 +1,275 @@
+1
+00:00:00,000 --> 00:00:04,391
+L'accentuation porte un nom à rebours, et ce nom est un fossile.
+
+2
+00:00:04,391 --> 00:00:08,631
+La technique s'appelle le masque flou, de la chambre noire :
+
+3
+00:00:08,631 --> 00:00:14,412
+un photographe copiait un négatif par contact en un positif flou — non net —
+
+4
+00:00:14,412 --> 00:00:18,652
+puis prenait les deux en sandwich et tirait à travers l'empilement.
+
+5
+00:00:18,652 --> 00:00:22,582
+Le positif flou annule l'information large et lente du négatif
+
+6
+00:00:22,582 --> 00:00:28,478
+et laisse le détail fin debout, si bien que le tirage en sort plus croustillant.
+
+7
+00:00:28,478 --> 00:00:30,435
+Aucun détail n'est créé.
+
+8
+00:00:30,435 --> 00:00:34,118
+Ce qu'elle fait, c'est exagérer les différences déjà présentes,
+
+9
+00:00:34,118 --> 00:00:37,801
+là où la luminosité change — les bords —
+
+10
+00:00:37,801 --> 00:00:41,893
+jusqu'à ce que l'image paraisse plus nette à un œil
+
+11
+00:00:41,893 --> 00:00:44,348
+qui juge la netteté exactement là.
+
+12
+00:00:44,348 --> 00:00:47,772
+La version numérique garde la recette de la chambre noire
+
+13
+00:00:47,772 --> 00:00:51,880
+et abandonne les plaques de verre : flouez une copie de l'image,
+
+14
+00:00:51,880 --> 00:00:55,304
+comparez-la à l'original, et laissez la différence faire le travail.
+
+15
+00:00:55,304 --> 00:00:59,152
+La comparaison est de l'arithmétique, et elle tient en une ligne.
+
+16
+00:00:59,818 --> 00:01:01,905
+Voici tout le calcul.
+
+17
+00:01:01,905 --> 00:01:06,079
+Prenez l'original, et soustrayez son jumeau flou.
+
+18
+00:01:06,079 --> 00:01:11,285
+Ce qui reste est une couche de détail : zéro partout où l'image est plate —
+
+19
+00:01:11,285 --> 00:01:15,840
+et grande là où l'original détient une structure fine que le flou a retirée.
+
+20
+00:01:15,840 --> 00:01:20,035
+Multipliez la différence par une force, et rajoutez-la.
+
+21
+00:01:20,035 --> 00:01:25,709
+Accentué égale original, plus original moins flou, fois la quantité.
+
+22
+00:01:25,709 --> 00:01:29,280
+À cheval sur un bord, la recette dépasse volontairement :
+
+23
+00:01:29,280 --> 00:01:33,208
+le côté clair poussé plus clair, le côté sombre plus sombre,
+
+24
+00:01:33,208 --> 00:01:35,707
+et le pas entre eux raidi —
+
+25
+00:01:35,707 --> 00:01:39,992
+ce qui est précisément ce que l'œil lit comme de la netteté.
+
+26
+00:01:39,992 --> 00:01:46,514
+Vu à travers la lentille de cette section, le masque flou reste un noyau :
+
+27
+00:01:46,514 --> 00:01:50,862
+la recette s'effondre en une seule grille — l'identité, renforcée,
+
+28
+00:01:50,862 --> 00:01:52,166
+moins une gaussienne.
+
+29
+00:01:52,166 --> 00:01:57,187
+La grille d'accentuation en conserve de l'épisode des noyaux — cinq au centre,
+
+30
+00:01:57,187 --> 00:02:00,662
+des moins un autour — est exactement cette recette,
+
+31
+00:02:00,662 --> 00:02:05,296
+avec un flou en forme de croix et la force pliée dedans.
+
+32
+00:02:05,296 --> 00:02:09,601
+Et le flou à l'intérieur est la gaussienne de l'épisode précédent,
+
+33
+00:02:09,601 --> 00:02:11,557
+dont la largeur compte autant.
+
+34
+00:02:11,557 --> 00:02:13,470
+C'est à cela que servent les cadrans.
+
+35
+00:02:14,175 --> 00:02:18,331
+Chaque outil de masque flou offre les mêmes trois cadrans,
+
+36
+00:02:18,331 --> 00:02:21,240
+et chacun garde contre un échec différent.
+
+37
+00:02:21,240 --> 00:02:23,824
+La quantité est la force du dépassement —
+
+38
+00:02:23,824 --> 00:02:28,023
+à quel point les deux côtés d'un bord sont écartés l'un de l'autre.
+
+39
+00:02:28,023 --> 00:02:32,066
+La quantité change la taille de l'effet, pas sa largeur.
+
+40
+00:02:32,066 --> 00:02:36,026
+Le rayon est la largeur : il fixe l'échelle du flou,
+
+41
+00:02:36,026 --> 00:02:41,066
+qui décide de la largeur des rebords clair et sombre à côté d'un bord.
+
+42
+00:02:41,066 --> 00:02:44,501
+Un demi-pixel à deux pixels convient au détail fin.
+
+43
+00:02:44,501 --> 00:02:50,018
+Poussez le rayon vers le haut et les rebords grossissent en halos —
+
+44
+00:02:50,018 --> 00:02:53,414
+le contour lumineux qui trahit les photographies sur-accentuées.
+
+45
+00:02:53,414 --> 00:02:55,639
+Le seuil est le gardien :
+
+46
+00:02:55,639 --> 00:02:59,349
+la différence de luminosité minimale qui sera accentuée du tout.
+
+47
+00:02:59,349 --> 00:03:04,388
+Réglez-le au-dessus de zéro et les variations douces — peau, ciel —
+
+48
+00:03:04,388 --> 00:03:08,588
+sont laissées tranquilles, tandis que les vrais bords restent admissibles.
+
+49
+00:03:08,588 --> 00:03:14,003
+Le seuil existe parce que la recette ne sait pas distinguer le détail du bruit,
+
+50
+00:03:14,003 --> 00:03:16,892
+et sans porte elle accentue les deux, joyeusement.
+
+51
+00:03:17,642 --> 00:03:21,359
+Le dépassement est l'effet et l'artefact en un seul.
+
+52
+00:03:21,359 --> 00:03:26,180
+Fort, il trace un rebord clair le long d'un côté de chaque bord
+
+53
+00:03:26,180 --> 00:03:32,484
+et un rebord sombre le long de l'autre — des halos — et il amplifie le bruit,
+
+54
+00:03:32,484 --> 00:03:33,968
+mouchetant cieux et ombres.
+
+55
+00:03:33,968 --> 00:03:37,423
+Les défenses sont les cadrans, plus deux raffinements :
+
+56
+00:03:37,423 --> 00:03:39,727
+n'accentuer que le canal de luminosité,
+
+57
+00:03:39,727 --> 00:03:43,950
+pour que les bords ne poussent pas de franges colorées ;
+
+58
+00:03:43,950 --> 00:03:50,092
+ou n'accentuer que là où un passage de détection de bords trouve de vrais bords —
+
+59
+00:03:50,092 --> 00:03:53,164
+l'accentuation intelligente, le sujet entier du prochain épisode.
+
+60
+00:03:53,164 --> 00:03:55,772
+Un contraste vaut la peine d'être tracé.
+
+61
+00:03:55,772 --> 00:04:01,294
+Le masque flou accentue à l'aveugle : il ne suppose rien sur le flou.
+
+62
+00:04:01,294 --> 00:04:04,360
+La déconvolution essaie d'inverser un flou connu —
+
+63
+00:04:04,360 --> 00:04:07,043
+une fonction d'étalement du point mesurée —
+
+64
+00:04:07,043 --> 00:04:12,026
+et peut véritablement récupérer du détail, à un prix bien plus élevé —
+
+65
+00:04:12,026 --> 00:04:15,859
+l'approche qui a réparé les premières images défectueuses de Hubble.
+
+66
+00:04:15,859 --> 00:04:22,292
+Et la recette s'étire : tournez le rayon vers le haut et baissez la quantité,
+
+67
+00:04:22,292 --> 00:04:26,152
+et la même arithmétique devient du contraste local —
+
+68
+00:04:26,152 --> 00:04:30,012
+une large séparation tonale au lieu du détail fin.
+
+69
+00:04:30,012 --> 00:04:34,577
+Ensuite, les noyaux cessent de polir les bords et commencent à les signaler.

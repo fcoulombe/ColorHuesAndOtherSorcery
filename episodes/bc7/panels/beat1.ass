@@ -1,0 +1,61 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:05.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 56 858 l 664 858 b 672 858 678 864 678 872 l 678 961 b 678 969 672 975 664 975 l 56 975 b 48 975 42 969 42 961 l 42 872 b 42 864 48 858 56 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:05.02,Cap,,0,0,0,,BC7 is what happens when the\Nfixed block stops apologizing.
+Dialogue: 0,0:00:05.02,0:00:09.13,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 41 858 l 679 858 b 687 858 693 864 693 872 l 693 961 b 693 969 687 975 679 975 l 41 975 b 33 975 27 969 27 961 l 27 872 b 27 864 33 858 41 858{\p0}
+Dialogue: 1,0:00:05.02,0:00:09.13,Cap,,0,0,0,,It arrived with DirectX 11 in 2009\N—
+Dialogue: 0,0:00:09.13,0:00:14.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 67 858 l 653 858 b 661 858 667 864 667 872 l 667 961 b 667 969 661 975 653 975 l 67 975 b 59 975 53 969 53 961 l 53 872 b 53 864 59 858 67 858{\p0}
+Dialogue: 1,0:00:09.13,0:00:14.26,Cap,,0,0,0,,OpenGL and Vulkan know the\Nsame format as BPTC —
+Dialogue: 0,0:00:14.26,0:00:15.13,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 910 l 677 910 b 685 910 691 916 691 924 l 691 961 b 691 969 685 975 677 975 l 43 975 b 35 975 29 969 29 961 l 29 924 b 29 916 35 910 43 910{\p0}
+Dialogue: 1,0:00:14.26,0:00:15.13,Cap,,0,0,0,,and it spends a full one hundred
+Dialogue: 0,0:00:15.13,0:00:19.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 100 858 l 620 858 b 628 858 634 864 634 872 l 634 961 b 634 969 628 975 620 975 l 100 975 b 92 975 86 969 86 961 l 86 872 b 86 864 92 858 100 858{\p0}
+Dialogue: 1,0:00:15.13,0:00:19.78,Cap,,0,0,0,,and twenty-eight bits on a\Nfour-by-four tile:
+Dialogue: 0,0:00:19.78,0:00:21.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 167 910 l 553 910 b 560 910 567 916 567 924 l 567 961 b 567 969 560 975 553 975 l 167 975 b 160 975 153 969 153 961 l 153 924 b 153 916 160 910 167 910{\p0}
+Dialogue: 1,0:00:19.78,0:00:21.72,Cap,,0,0,0,,eight bits per texel.
+Dialogue: 0,0:00:21.72,0:00:24.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 73 858 l 647 858 b 655 858 661 864 661 872 l 661 961 b 661 969 655 975 647 975 l 73 975 b 65 975 59 969 59 961 l 59 872 b 59 864 65 858 73 858{\p0}
+Dialogue: 1,0:00:21.72,0:00:24.67,Cap,,0,0,0,,That is double the rate of B C\None,
+Dialogue: 0,0:00:24.67,0:00:28.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 858 l 684 858 b 692 858 698 864 698 872 l 698 961 b 698 969 692 975 684 975 l 36 975 b 28 975 22 969 22 961 l 22 872 b 22 864 28 858 36 858{\p0}
+Dialogue: 1,0:00:24.67,0:00:28.61,Cap,,0,0,0,,and only four times smaller than\Nthe uncompressed thirty-two-bit
+Dialogue: 0,0:00:28.61,0:00:29.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 277 910 l 443 910 b 451 910 457 916 457 924 l 457 961 b 457 969 451 975 443 975 l 277 975 b 269 975 263 969 263 961 l 263 924 b 263 916 269 910 277 910{\p0}
+Dialogue: 1,0:00:28.61,0:00:29.72,Cap,,0,0,0,,texture.
+Dialogue: 0,0:00:29.72,0:00:32.13,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 68 858 l 652 858 b 659 858 666 864 666 872 l 666 961 b 666 969 659 975 652 975 l 68 975 b 61 975 54 969 54 961 l 54 872 b 54 864 61 858 68 858{\p0}
+Dialogue: 1,0:00:29.72,0:00:32.13,Cap,,0,0,0,,Nobody spends that much by\Naccident.
+Dialogue: 0,0:00:32.13,0:00:35.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 68 858 l 652 858 b 660 858 666 864 666 872 l 666 961 b 666 969 660 975 652 975 l 68 975 b 60 975 54 969 54 961 l 54 872 b 54 864 60 858 68 858{\p0}
+Dialogue: 1,0:00:32.13,0:00:35.78,Cap,,0,0,0,,The older formats chased the\Nsmallest texture;
+Dialogue: 0,0:00:35.78,0:00:38.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 910 l 684 910 b 692 910 698 916 698 924 l 698 961 b 698 969 692 975 684 975 l 36 975 b 28 975 22 969 22 961 l 22 924 b 22 916 28 910 36 910{\p0}
+Dialogue: 1,0:00:35.78,0:00:38.54,Cap,,0,0,0,,BC7 chases the cleanest rebuild,
+Dialogue: 0,0:00:38.54,0:00:42.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 86 858 l 634 858 b 642 858 648 864 648 872 l 648 961 b 648 969 642 975 634 975 l 86 975 b 78 975 72 969 72 961 l 72 872 b 72 864 78 858 86 858{\p0}
+Dialogue: 1,0:00:38.54,0:00:42.39,Cap,,0,0,0,,at a rate a desktop GPU can\Nafford.
+Dialogue: 0,0:00:42.39,0:00:46.30,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 70 858 l 650 858 b 658 858 664 864 664 872 l 664 961 b 664 969 658 975 650 975 l 70 975 b 62 975 56 969 56 961 l 56 872 b 56 864 62 858 70 858{\p0}
+Dialogue: 1,0:00:42.39,0:00:46.30,Cap,,0,0,0,,Microsoft calls it high-quality\Ncompression for RGB
+Dialogue: 0,0:00:46.30,0:00:49.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 201 910 l 519 910 b 527 910 533 916 533 924 l 533 961 b 533 969 527 975 519 975 l 201 975 b 193 975 187 969 187 961 l 187 924 b 187 916 193 910 201 910{\p0}
+Dialogue: 1,0:00:46.30,0:00:49.22,Cap,,0,0,0,,and RGBA data,
+Dialogue: 0,0:00:49.22,0:00:52.76,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 73 858 l 647 858 b 655 858 661 864 661 872 l 661 961 b 661 969 655 975 647 975 l 73 975 b 65 975 59 969 59 961 l 59 872 b 59 864 65 858 73 858{\p0}
+Dialogue: 1,0:00:49.22,0:00:52.76,Cap,,0,0,0,,and the specification is strict\Nabout the result:
+Dialogue: 0,0:00:52.76,0:00:56.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 70 858 l 650 858 b 658 858 664 864 664 872 l 664 961 b 664 969 658 975 650 975 l 70 975 b 62 975 56 969 56 961 l 56 872 b 56 864 62 858 70 858{\p0}
+Dialogue: 1,0:00:52.76,0:00:56.22,Cap,,0,0,0,,the decompression hardware\Nmust be bit accurate,
+Dialogue: 0,0:00:56.22,0:00:59.30,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 50 858 l 670 858 b 678 858 684 864 684 872 l 684 961 b 684 969 678 975 670 975 l 50 975 b 42 975 36 969 36 961 l 36 872 b 36 864 42 858 50 858{\p0}
+Dialogue: 1,0:00:56.22,0:00:59.30,Cap,,0,0,0,,returning exactly the colors the\Ndocument describes,
+Dialogue: 0,0:00:59.30,0:01:01.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 215 910 l 505 910 b 513 910 519 916 519 924 l 519 961 b 519 969 513 975 505 975 l 215 975 b 207 975 201 969 201 961 l 201 924 b 201 916 207 910 215 910{\p0}
+Dialogue: 1,0:00:59.30,0:01:01.61,Cap,,0,0,0,,on every chip.
+Dialogue: 0,0:01:01.61,0:01:05.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 698 858 704 864 704 872 l 704 961 b 704 969 698 975 690 975 l 30 975 b 22 975 16 969 16 961 l 16 872 b 16 864 22 858 30 858{\p0}
+Dialogue: 1,0:01:01.61,0:01:05.87,Cap,,0,0,0,,An encoder can be clever or lazy,\Nfast or slow —
+Dialogue: 0,0:01:05.87,0:01:10.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 858 l 687 858 b 694 858 701 864 701 872 l 701 961 b 701 969 694 975 687 975 l 33 975 b 26 975 19 969 19 961 l 19 872 b 19 864 26 858 33 858{\p0}
+Dialogue: 1,0:01:05.87,0:01:10.20,Cap,,0,0,0,,the decoded picture is defined to\Nthe last bit.
+Dialogue: 0,0:01:10.20,0:01:12.06,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 675 858 682 864 682 872 l 682 961 b 682 969 675 975 668 975 l 52 975 b 45 975 38 969 38 961 l 38 872 b 38 864 45 858 52 858{\p0}
+Dialogue: 1,0:01:10.20,0:01:12.06,Cap,,0,0,0,,What the encoder buys with its\None hundred
+Dialogue: 0,0:01:12.06,0:01:15.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 48 910 l 672 910 b 680 910 686 916 686 924 l 686 961 b 686 969 680 975 672 975 l 48 975 b 40 975 34 969 34 961 l 34 924 b 34 916 40 910 48 910{\p0}
+Dialogue: 1,0:01:12.06,0:01:15.54,Cap,,0,0,0,,and twenty-eight bits is choice.
+Dialogue: 0,0:01:15.54,0:01:18.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 688 858 694 864 694 872 l 694 961 b 694 969 688 975 680 975 l 40 975 b 32 975 26 969 26 961 l 26 872 b 26 864 32 858 40 858{\p0}
+Dialogue: 1,0:01:15.54,0:01:18.61,Cap,,0,0,0,,The block that follows is not one\Nscheme.
+Dialogue: 0,0:01:18.61,0:01:22.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 41 858 l 679 858 b 687 858 693 864 693 872 l 693 961 b 693 969 687 975 679 975 l 41 975 b 33 975 27 969 27 961 l 27 872 b 27 864 33 858 41 858{\p0}
+Dialogue: 1,0:01:18.61,0:01:22.80,Cap,,0,0,0,,It is a small toolbox, and the first\Ntool is the mode.

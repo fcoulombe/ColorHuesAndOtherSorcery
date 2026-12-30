@@ -1,0 +1,375 @@
+1
+00:00:00,000 --> 00:00:04,335
+Chaque texture de cette série — les photographies de l'épisode 8,
+
+2
+00:00:04,335 --> 00:00:10,247
+les plans vidéo de l'épisode 13 — finit au même endroit : un shader demande,
+
+3
+00:00:10,247 --> 00:00:15,370
+pour un pixel de l'écran, quelle couleur la texture a-t-elle juste ici ?
+
+4
+00:00:15,370 --> 00:00:20,348
+Et juste ici ne signifie presque jamais exactement sur un texel.
+
+5
+00:00:20,348 --> 00:00:24,796
+Une texture est une grille d'échantillons stockés — des texels —
+
+6
+00:00:24,796 --> 00:00:26,413
+chacun d'une seule couleur.
+
+7
+00:00:26,413 --> 00:00:31,519
+Un pixel sur une surface 3D atterrit là où la perspective le place :
+
+8
+00:00:31,519 --> 00:00:34,437
+entre les texels, habituellement, sous un certain angle,
+
+9
+00:00:34,437 --> 00:00:39,543
+couvrant un morceau de la texture qui n'est presque jamais un carré d'un texel.
+
+10
+00:00:39,543 --> 00:00:43,312
+Alors chaque consultation doit répondre à une question :
+
+11
+00:00:43,312 --> 00:00:47,500
+quels texels représentent ce pixel, et dans quelle proportion ?
+
+12
+00:00:47,500 --> 00:00:49,957
+La question se présente sous deux formes.
+
+13
+00:00:49,957 --> 00:00:50,722
+De près,
+
+14
+00:00:50,722 --> 00:00:55,696
+la surface paraît immense et chaque texel couvre de nombreux pixels de l'écran.
+
+15
+00:00:55,696 --> 00:01:00,364
+C'est le grossissement, et le problème est le manque de données :
+
+16
+00:01:00,364 --> 00:01:03,087
+un texel doit peindre toute une région.
+
+17
+00:01:03,087 --> 00:01:08,283
+De loin, la surface rétrécit jusqu'à ce qu'un pixel couvre de nombreux texels.
+
+18
+00:01:08,283 --> 00:01:11,848
+C'est la réduction, et le problème est l'excès :
+
+19
+00:01:11,848 --> 00:01:15,413
+des dizaines de texels doivent devenir une seule couleur.
+
+20
+00:01:15,413 --> 00:01:19,962
+Même à taille exactement égale, les grilles n'ont pas à coïncider :
+
+21
+00:01:19,962 --> 00:01:22,615
+déplacez la surface d'un demi-texel, ou tournez-la,
+
+22
+00:01:22,615 --> 00:01:27,543
+et un pixel couvre des parties de jusqu'à quatre texels à la fois.
+
+23
+00:01:27,543 --> 00:01:31,819
+Chaque filtre de cette section est une réponse à cette unique question,
+
+24
+00:01:31,819 --> 00:01:33,957
+réglée pour l'une ou l'autre forme.
+
+25
+00:01:33,957 --> 00:01:37,543
+La première réponse est la plus simple qu'on puisse imaginer.
+
+26
+00:01:38,273 --> 00:01:40,621
+L'échantillonnage ponctuel ne demande rien.
+
+27
+00:01:40,621 --> 00:01:45,561
+Trouvez le texel dont le centre est le plus proche du point d'atterrissage du pixel,
+
+28
+00:01:45,561 --> 00:01:47,208
+prenez sa couleur, et arrêtez.
+
+29
+00:01:47,208 --> 00:01:50,969
+L'autre nom de la méthode la trahit : le plus proche voisin.
+
+30
+00:01:50,969 --> 00:01:54,751
+Les voisins existent ; elle les ignore par principe.
+
+31
+00:01:54,751 --> 00:01:58,447
+Une lecture, un texel, aucun calcul.
+
+32
+00:01:58,447 --> 00:02:02,338
+Le résultat est une image faite de cellules plates :
+
+33
+00:02:02,338 --> 00:02:07,787
+partout à l'intérieur du territoire d'un texel, la couleur est celle de ce texel,
+
+34
+00:02:07,787 --> 00:02:12,457
+sans mélange — et au bord du territoire, elle saute, d'un coup,
+
+35
+00:02:12,457 --> 00:02:14,403
+à celle du texel suivant.
+
+36
+00:02:14,403 --> 00:02:17,261
+Les mathématiciens appellent cette forme constante par morceaux,
+
+37
+00:02:17,261 --> 00:02:22,263
+et le territoire de chaque texel est exactement sa cellule dans un diagramme de
+
+38
+00:02:22,263 --> 00:02:28,338
+Voronoï : chaque point de la cellule est plus proche de son texel que de tout autre.
+
+39
+00:02:28,338 --> 00:02:32,776
+Vous avez déjà rencontré ce choix, sous un autre uniforme :
+
+40
+00:02:32,776 --> 00:02:36,810
+l'échantillonneur vidéo de l'épisode 13 reconstruit ses échantillons de chrominance
+
+41
+00:02:36,810 --> 00:02:42,056
+manquants de l'une de deux façons, et l'une d'elles est le plus proche.
+
+42
+00:02:42,056 --> 00:02:45,519
+C'est la réponse la plus ancienne, la moins chère,
+
+43
+00:02:45,519 --> 00:02:51,677
+et celle que chaque API graphique garde au menu sous le nom de plus proche —
+
+44
+00:02:51,677 --> 00:02:56,295
+un filtre qu'on choisit exprès, pas une solution de repli qu'on subit.
+
+45
+00:02:56,295 --> 00:03:00,091
+Et de près comme de loin, pour des raisons opposées,
+
+46
+00:03:00,091 --> 00:03:01,990
+c'est une réponse visiblement fausse.
+
+47
+00:03:02,716 --> 00:03:05,337
+Grossissez une texture avec l'échantillonnage ponctuel
+
+48
+00:03:05,337 --> 00:03:09,269
+et chaque texel devient un rectangle de couleur plate,
+
+49
+00:03:09,269 --> 00:03:11,890
+aussi grand que la surface l'exige.
+
+50
+00:03:11,890 --> 00:03:13,868
+Les bords deviennent des escaliers.
+
+51
+00:03:13,868 --> 00:03:16,346
+Les dégradés se transforment en terrasses.
+
+52
+00:03:16,346 --> 00:03:20,873
+Le détail peint dans la texture disparaît dans les blocs,
+
+53
+00:03:20,873 --> 00:03:24,042
+parce qu'aucune couleur intermédiaire n'est jamais calculée.
+
+54
+00:03:24,042 --> 00:03:27,738
+Et pourtant, c'est parfois exactement ce qu'il faut.
+
+55
+00:03:27,738 --> 00:03:31,954
+Le pixel art est dessiné texel par texel, exprès ;
+
+56
+00:03:31,954 --> 00:03:34,484
+étalez-le et vous avez détruit l'œuvre,
+
+57
+00:03:34,484 --> 00:03:38,700
+alors les jeux au style rétro échantillonnent au plus proche
+
+58
+00:03:38,700 --> 00:03:41,651
+et gardent chaque pixel dur et honnête.
+
+59
+00:03:41,651 --> 00:03:45,761
+Les graphiques, les cartes et les interfaces s'y appuient aussi :
+
+60
+00:03:45,761 --> 00:03:49,497
+une bordure dessinée large d'un texel reste large d'un texel,
+
+61
+00:03:49,497 --> 00:03:51,738
+exactement où elle a été dessinée.
+
+62
+00:03:51,738 --> 00:03:53,825
+Les données ont le même besoin.
+
+63
+00:03:53,825 --> 00:03:58,180
+Une texture qui stocke des étiquettes — ce texel est l'objet sept,
+
+64
+00:03:58,180 --> 00:04:02,172
+celui-là est l'objet neuf — ne peut pas être moyennée :
+
+65
+00:04:02,172 --> 00:04:06,890
+sept et neuf ne se moyennent pas en un objet huit qui existerait.
+
+66
+00:04:06,890 --> 00:04:10,298
+L'épisode 8 a fait le même point par l'autre côté :
+
+67
+00:04:10,298 --> 00:04:13,086
+les textures de données ne sont pas des couleurs.
+
+68
+00:04:13,086 --> 00:04:17,632
+Là où une valeur est un nom ou une mesure plutôt qu'une couleur,
+
+69
+00:04:17,632 --> 00:04:21,129
+le texel le plus proche n'est pas la réponse grossière.
+
+70
+00:04:21,129 --> 00:04:23,846
+C'est la seule qui n'invente jamais.
+
+71
+00:04:24,575 --> 00:04:28,466
+La réduction est là où l'échantillonnage ponctuel s'effondre.
+
+72
+00:04:28,466 --> 00:04:32,412
+Un sol lointain, une clôture, une page de texte :
+
+73
+00:04:32,412 --> 00:04:36,359
+un pixel de l'écran peut couvrir dix texels, une centaine,
+
+74
+00:04:36,359 --> 00:04:39,122
+sur un long sol pratiquement tous —
+
+75
+00:04:39,122 --> 00:04:43,858
+et la couleur honnête est une moyenne de tout ce qu'il couvre.
+
+76
+00:04:43,858 --> 00:04:48,478
+L'échantillonnage ponctuel en choisit un, celui dont le centre tombe le plus près,
+
+77
+00:04:48,478 --> 00:04:50,611
+et pendant que la caméra dérive,
+
+78
+00:04:50,611 --> 00:04:54,521
+le gagnant change de pixel en pixel et d'image en image.
+
+79
+00:04:54,521 --> 00:04:56,640
+La surface scintille.
+
+80
+00:04:56,640 --> 00:04:58,662
+Le détail fin rampe.
+
+81
+00:04:58,662 --> 00:05:04,321
+Les motifs réguliers souffrent le plus : un damier, un tissu rayé,
+
+82
+00:05:04,321 --> 00:05:09,508
+s'effondre en larges ondes fausses qui n'appartiennent à aucune texture —
+
+83
+00:05:09,508 --> 00:05:10,923
+seulement à l'échantillonnage.
+
+84
+00:05:10,923 --> 00:05:16,618
+L'image n'est pas floue ; elle ment, différemment à chaque image.
+
+85
+00:05:16,618 --> 00:05:19,339
+Et voici le retournement : de loin,
+
+86
+00:05:19,339 --> 00:05:23,227
+la méthode bon marché n'est même pas fiable côté vitesse.
+
+87
+00:05:23,227 --> 00:05:27,708
+Les pixels voisins atterrissent sur des texels dispersés dans toute la texture,
+
+88
+00:05:27,708 --> 00:05:31,816
+alors les lectures sautent au lieu de balayer, les caches ratent,
+
+89
+00:05:31,816 --> 00:05:34,431
+et l'échantillonnage ponctuel peut finir moins efficace
+
+90
+00:05:34,431 --> 00:05:37,792
+que les méthodes à mipmaps construites pour le remplacer.
+
+91
+00:05:37,792 --> 00:05:43,198
+Alors la réponse la plus simple échoue aux deux extrémités — des blocs de près,
+
+92
+00:05:43,198 --> 00:05:44,640
+un scintillement de loin.
+
+93
+00:05:44,640 --> 00:05:47,722
+L'épisode suivant répare d'abord l'extrémité proche :
+
+94
+00:05:47,722 --> 00:05:49,923
+il adoucit la consultation elle-même.

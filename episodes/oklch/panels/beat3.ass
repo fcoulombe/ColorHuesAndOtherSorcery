@@ -1,0 +1,39 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.13,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 910 l 684 910 b 692 910 698 916 698 924 l 698 961 b 698 969 692 975 684 975 l 36 975 b 28 975 22 969 22 961 l 22 924 b 22 916 28 910 36 910{\p0}
+Dialogue: 1,0:00:00.00,0:00:02.13,Cap,,0,0,0,,The cylinder promises too much.
+Dialogue: 0,0:00:02.13,0:00:04.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 65 858 l 655 858 b 662 858 669 864 669 872 l 669 961 b 669 969 662 975 655 975 l 65 975 b 58 975 51 969 51 961 l 51 872 b 51 864 58 858 65 858{\p0}
+Dialogue: 1,0:00:02.13,0:00:04.70,Cap,,0,0,0,,It suggests any lightness, any\Nchroma,
+Dialogue: 0,0:00:04.70,0:00:07.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 688 858 694 864 694 872 l 694 961 b 694 969 688 975 680 975 l 40 975 b 32 975 26 969 26 961 l 26 872 b 26 864 32 858 40 858{\p0}
+Dialogue: 1,0:00:04.70,0:00:07.54,Cap,,0,0,0,,at any hue should be a real color\N—
+Dialogue: 0,0:00:07.54,0:00:12.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 73 858 l 647 858 b 654 858 661 864 661 872 l 661 961 b 661 969 654 975 647 975 l 73 975 b 66 975 59 969 59 961 l 59 872 b 59 864 66 858 73 858{\p0}
+Dialogue: 1,0:00:07.54,0:00:12.39,Cap,,0,0,0,,but most of those triples are\Noutside every display gamut.
+Dialogue: 0,0:00:12.39,0:00:19.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 56 858 l 664 858 b 671 858 678 864 678 872 l 678 961 b 678 969 671 975 664 975 l 56 975 b 49 975 42 969 42 961 l 42 872 b 42 864 49 858 56 858{\p0}
+Dialogue: 1,0:00:12.39,0:00:19.33,Cap,,0,0,0,,The sRGB gamut, drawn inside\NOKLCH, is an irregular solid,
+Dialogue: 0,0:00:19.33,0:00:22.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 60 858 l 660 858 b 668 858 674 864 674 872 l 674 961 b 674 969 668 975 660 975 l 60 975 b 52 975 46 969 46 961 l 46 872 b 46 864 52 858 60 858{\p0}
+Dialogue: 1,0:00:19.33,0:00:22.83,Cap,,0,0,0,,pinched and lopsided, nothing\Nlike a cylinder.
+Dialogue: 0,0:00:22.83,0:00:25.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 70 858 l 650 858 b 657 858 664 864 664 872 l 664 961 b 664 969 657 975 650 975 l 70 975 b 63 975 56 969 56 961 l 56 872 b 56 864 63 858 70 858{\p0}
+Dialogue: 1,0:00:22.83,0:00:25.91,Cap,,0,0,0,,The solid also shrinks toward\Nboth ends:
+Dialogue: 0,0:00:25.91,0:00:31.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 32 858 l 688 858 b 696 858 702 864 702 872 l 702 961 b 702 969 696 975 688 975 l 32 975 b 24 975 18 969 18 961 l 18 872 b 18 864 24 858 32 858{\p0}
+Dialogue: 1,0:00:25.91,0:00:31.39,Cap,,0,0,0,,near black and near white,\Nalmost no chroma fits at any hue.
+Dialogue: 0,0:00:31.39,0:00:35.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 59 858 l 661 858 b 669 858 675 864 675 872 l 675 961 b 675 969 669 975 661 975 l 59 975 b 51 975 45 969 45 961 l 45 872 b 45 864 51 858 59 858{\p0}
+Dialogue: 1,0:00:31.39,0:00:35.41,Cap,,0,0,0,,How much chroma exists at all\Ndepends strongly on hue
+Dialogue: 0,0:00:35.41,0:00:36.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 187 910 l 533 910 b 541 910 547 916 547 924 l 547 961 b 547 969 541 975 533 975 l 187 975 b 179 975 173 969 173 961 l 173 924 b 173 916 179 910 187 910{\p0}
+Dialogue: 1,0:00:35.41,0:00:36.89,Cap,,0,0,0,,and on lightness.
+Dialogue: 0,0:00:36.89,0:00:41.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 78 858 l 642 858 b 649 858 656 864 656 872 l 656 961 b 656 969 649 975 642 975 l 78 975 b 71 975 64 969 64 961 l 64 872 b 64 864 71 858 78 858{\p0}
+Dialogue: 1,0:00:36.89,0:00:41.35,Cap,,0,0,0,,Yellow reaches its highest\Nchroma up at high lightness;
+Dialogue: 0,0:00:41.35,0:00:44.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 64 858 l 656 858 b 664 858 670 864 670 872 l 670 961 b 670 969 664 975 656 975 l 64 975 b 56 975 50 969 50 961 l 50 872 b 50 864 56 858 64 858{\p0}
+Dialogue: 1,0:00:41.35,0:00:44.85,Cap,,0,0,0,,blue reaches its highest down\Nlow, in the dark.
+Dialogue: 0,0:00:44.85,0:00:49.37,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 858 l 678 858 b 686 858 692 864 692 872 l 692 961 b 692 969 686 975 678 975 l 42 975 b 34 975 28 969 28 961 l 28 872 b 28 864 34 858 42 858{\p0}
+Dialogue: 1,0:00:44.85,0:00:49.37,Cap,,0,0,0,,Ask for a deep, vivid yellow, or a\Npale, blazing blue,
+Dialogue: 0,0:00:49.37,0:00:53.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 692 858 699 864 699 872 l 699 961 b 699 969 692 975 685 975 l 35 975 b 28 975 21 969 21 961 l 21 872 b 21 864 28 858 35 858{\p0}
+Dialogue: 1,0:00:49.37,0:00:53.91,Cap,,0,0,0,,and the triple names a color your\Nscreen simply cannot show.

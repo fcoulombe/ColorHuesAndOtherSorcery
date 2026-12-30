@@ -1,0 +1,33 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 858 l 691 858 b 699 858 705 864 705 872 l 705 961 b 705 969 699 975 691 975 l 29 975 b 21 975 15 969 15 961 l 15 872 b 15 864 21 858 29 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:03.33,Cap,,0,0,0,,Three primaries and a white point\Ndefine it —
+Dialogue: 0,0:00:03.33,0:00:05.93,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 675 858 682 864 682 872 l 682 961 b 682 969 675 975 668 975 l 52 975 b 45 975 38 969 38 961 l 38 872 b 38 864 45 858 52 858{\p0}
+Dialogue: 1,0:00:03.33,0:00:05.93,Cap,,0,0,0,,and two of the numbers should\Nstop you.
+Dialogue: 0,0:00:05.93,0:00:12.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 77 910 l 643 910 b 651 910 657 916 657 924 l 657 961 b 657 969 651 975 643 975 l 77 975 b 69 975 63 969 63 961 l 63 924 b 63 916 69 910 77 910{\p0}
+Dialogue: 1,0:00:05.93,0:00:12.33,Cap,,0,0,0,,Red sits at 0.7347, 0.2653 —
+Dialogue: 0,0:00:12.33,0:00:15.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 41 858 l 679 858 b 686 858 693 864 693 872 l 693 961 b 693 969 686 975 679 975 l 41 975 b 34 975 27 969 27 961 l 27 872 b 27 864 34 858 41 858{\p0}
+Dialogue: 1,0:00:12.33,0:00:15.70,Cap,,0,0,0,,essentially on the spectral locus\Nitself.
+Dialogue: 0,0:00:15.70,0:00:24.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 55 858 l 665 858 b 672 858 679 864 679 872 l 679 961 b 679 969 672 975 665 975 l 55 975 b 48 975 41 969 41 961 l 41 872 b 41 864 48 858 55 858{\p0}
+Dialogue: 1,0:00:15.70,0:00:24.39,Cap,,0,0,0,,Green, at 0.1596, 0.8404, hugs\Nthe edge of the visible region.
+Dialogue: 0,0:00:24.39,0:00:33.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 697 858 704 864 704 872 l 704 961 b 704 969 697 975 690 975 l 30 975 b 23 975 16 969 16 961 l 16 872 b 16 864 23 858 30 858{\p0}
+Dialogue: 1,0:00:24.39,0:00:33.44,Cap,,0,0,0,,Blue is the shock: 0.0366, 0.0001\N— outside the locus entirely,
+Dialogue: 0,0:00:33.44,0:00:36.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 92 910 l 628 910 b 636 910 642 916 642 924 l 642 961 b 642 969 636 975 628 975 l 92 975 b 84 975 78 969 78 961 l 78 924 b 78 916 84 910 92 910{\p0}
+Dialogue: 1,0:00:33.44,0:00:36.17,Cap,,0,0,0,,a color no real light can be.
+Dialogue: 0,0:00:36.17,0:00:40.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 44 858 l 676 858 b 684 858 690 864 690 872 l 690 961 b 690 969 684 975 676 975 l 44 975 b 36 975 30 969 30 961 l 30 872 b 30 864 36 858 44 858{\p0}
+Dialogue: 1,0:00:36.17,0:00:40.04,Cap,,0,0,0,,The white point is D50, the print\Nworld's white —
+Dialogue: 0,0:00:40.04,0:00:42.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 126 910 l 594 910 b 602 910 608 916 608 924 l 608 961 b 608 969 602 975 594 975 l 126 975 b 118 975 112 969 112 961 l 112 924 b 112 916 118 910 126 910{\p0}
+Dialogue: 1,0:00:40.04,0:00:42.87,Cap,,0,0,0,,not the D65 of screens.
+Dialogue: 0,0:00:42.87,0:00:48.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 693 858 699 864 699 872 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 872 b 21 864 27 858 35 858{\p0}
+Dialogue: 1,0:00:42.87,0:00:48.11,Cap,,0,0,0,,The transfer is gamma 1.8, with a\Nshort straight toe near black,
+Dialogue: 0,0:00:48.11,0:00:51.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 58 858 l 662 858 b 669 858 676 864 676 872 l 676 961 b 676 969 669 975 662 975 l 58 975 b 51 975 44 969 44 961 l 44 872 b 44 864 51 858 58 858{\p0}
+Dialogue: 1,0:00:48.11,0:00:51.52,Cap,,0,0,0,,where a pure power law would\Ncrush the shadows.

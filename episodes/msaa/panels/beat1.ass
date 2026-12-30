@@ -1,0 +1,63 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 133 910 l 587 910 b 595 910 601 916 601 924 l 601 961 b 601 969 595 975 587 975 l 133 975 b 125 975 119 969 119 961 l 119 924 b 119 916 125 910 133 910{\p0}
+Dialogue: 1,0:00:00.00,0:00:01.11,Cap,,0,0,0,,Start with the question
+Dialogue: 0,0:00:01.11,0:00:05.13,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 51 858 l 669 858 b 677 858 683 864 683 872 l 683 961 b 683 969 677 975 669 975 l 51 975 b 43 975 37 969 37 961 l 37 872 b 37 864 43 858 51 858{\p0}
+Dialogue: 1,0:00:01.11,0:00:05.13,Cap,,0,0,0,,that splits this whole end of the\Nseries in two.
+Dialogue: 0,0:00:05.13,0:00:08.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 106 858 l 614 858 b 621 858 628 864 628 872 l 628 961 b 628 969 621 975 614 975 l 106 975 b 99 975 92 969 92 961 l 92 872 b 92 864 99 858 106 858{\p0}
+Dialogue: 1,0:00:05.13,0:00:08.44,Cap,,0,0,0,,Is multisampling a kind of\Nfiltering?
+Dialogue: 0,0:00:08.44,0:00:11.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 61 858 l 659 858 b 667 858 673 864 673 872 l 673 961 b 673 969 667 975 659 975 l 61 975 b 53 975 47 969 47 961 l 47 872 b 47 864 53 858 61 858{\p0}
+Dialogue: 1,0:00:08.44,0:00:11.59,Cap,,0,0,0,,No — and the difference is the\Npoint.
+Dialogue: 0,0:00:11.59,0:00:15.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 84 858 l 636 858 b 643 858 650 864 650 872 l 650 961 b 650 969 643 975 636 975 l 84 975 b 77 975 70 969 70 961 l 70 872 b 70 864 77 858 84 858{\p0}
+Dialogue: 1,0:00:11.59,0:00:15.41,Cap,,0,0,0,,The filtering episodes were\Nabout how a texture is read:
+Dialogue: 0,0:00:15.41,0:00:17.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 81 858 l 639 858 b 646 858 653 864 653 872 l 653 961 b 653 969 646 975 639 975 l 81 975 b 74 975 67 969 67 961 l 67 872 b 67 864 74 858 81 858{\p0}
+Dialogue: 1,0:00:15.41,0:00:17.91,Cap,,0,0,0,,many texels lying under one\Npixel,
+Dialogue: 0,0:00:17.91,0:00:21.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 910 l 678 910 b 686 910 692 916 692 924 l 692 961 b 692 969 686 975 678 975 l 42 975 b 34 975 28 969 28 961 l 28 924 b 28 916 34 910 42 910{\p0}
+Dialogue: 1,0:00:17.91,0:00:21.50,Cap,,0,0,0,,combined into one honest color.
+Dialogue: 0,0:00:21.50,0:00:24.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 99 910 l 621 910 b 629 910 635 916 635 924 l 635 961 b 635 969 629 975 621 975 l 99 975 b 91 975 85 969 85 961 l 85 924 b 85 916 91 910 99 910{\p0}
+Dialogue: 1,0:00:21.50,0:00:24.28,Cap,,0,0,0,,MSAA never touches that.
+Dialogue: 0,0:00:24.28,0:00:26.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 675 858 682 864 682 872 l 682 961 b 682 969 675 975 668 975 l 52 975 b 45 975 38 969 38 961 l 38 872 b 38 864 45 858 52 858{\p0}
+Dialogue: 1,0:00:24.28,0:00:26.54,Cap,,0,0,0,,It answers a different question:\Nnot,
+Dialogue: 0,0:00:26.54,0:00:29.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 59 858 l 661 858 b 669 858 675 864 675 872 l 675 961 b 675 969 669 975 661 975 l 59 975 b 51 975 45 969 45 961 l 45 872 b 45 864 51 858 59 858{\p0}
+Dialogue: 1,0:00:26.54,0:00:29.52,Cap,,0,0,0,,what color is the surface here,\Nbut,
+Dialogue: 0,0:00:29.52,0:00:33.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 47 858 l 673 858 b 681 858 687 864 687 872 l 687 961 b 687 969 681 975 673 975 l 47 975 b 39 975 33 969 33 961 l 33 872 b 33 864 39 858 47 858{\p0}
+Dialogue: 1,0:00:29.52,0:00:33.59,Cap,,0,0,0,,how much of this pixel does the\Nsurface cover?
+Dialogue: 0,0:00:33.59,0:00:38.56,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 858 l 683 858 b 691 858 697 864 697 872 l 697 961 b 697 969 691 975 683 975 l 37 975 b 29 975 23 969 23 961 l 23 872 b 23 864 29 858 37 858{\p0}
+Dialogue: 1,0:00:33.59,0:00:38.56,Cap,,0,0,0,,Supersampling, last episode,\Npaid full price at every sample —
+Dialogue: 0,0:00:38.56,0:00:40.13,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 180 910 l 540 910 b 548 910 554 916 554 924 l 554 961 b 554 969 548 975 540 975 l 180 975 b 172 975 166 969 166 961 l 166 924 b 166 916 172 910 180 910{\p0}
+Dialogue: 1,0:00:38.56,0:00:40.13,Cap,,0,0,0,,shading included.
+Dialogue: 0,0:00:40.13,0:00:44.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 87 858 l 633 858 b 640 858 647 864 647 872 l 647 961 b 647 969 640 975 633 975 l 87 975 b 80 975 73 969 73 961 l 73 872 b 73 864 80 858 87 858{\p0}
+Dialogue: 1,0:00:40.13,0:00:44.17,Cap,,0,0,0,,Multisample anti-aliasing is\Nsupersampling with the bill
+Dialogue: 0,0:00:44.17,0:00:45.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 263 910 l 457 910 b 465 910 471 916 471 924 l 471 961 b 471 969 465 975 457 975 l 263 975 b 255 975 249 969 249 961 l 249 924 b 249 916 255 910 263 910{\p0}
+Dialogue: 1,0:00:44.17,0:00:45.72,Cap,,0,0,0,,itemized.
+Dialogue: 0,0:00:45.72,0:00:49.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 697 858 704 864 704 872 l 704 961 b 704 969 697 975 690 975 l 30 975 b 23 975 16 969 16 961 l 16 872 b 16 864 23 858 30 858{\p0}
+Dialogue: 1,0:00:45.72,0:00:49.85,Cap,,0,0,0,,The geometry is tested at several\Npoints inside the pixel.
+Dialogue: 0,0:00:49.85,0:00:52.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 67 858 l 653 858 b 660 858 667 864 667 872 l 667 961 b 667 969 660 975 653 975 l 67 975 b 60 975 53 969 53 961 l 53 872 b 53 864 60 858 67 858{\p0}
+Dialogue: 1,0:00:49.85,0:00:52.50,Cap,,0,0,0,,The shading — the expensive\Npart,
+Dialogue: 0,0:00:52.50,0:00:54.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 96 858 l 624 858 b 632 858 638 864 638 872 l 638 961 b 638 969 632 975 624 975 l 96 975 b 88 975 82 969 82 961 l 82 872 b 82 864 88 858 96 858{\p0}
+Dialogue: 1,0:00:52.50,0:00:54.70,Cap,,0,0,0,,the lights and textures and\Nmaterials —
+Dialogue: 0,0:00:54.70,0:00:57.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 86 910 l 634 910 b 642 910 648 916 648 924 l 648 961 b 648 969 642 975 634 975 l 86 975 b 78 975 72 969 72 961 l 72 924 b 72 916 78 910 86 910{\p0}
+Dialogue: 1,0:00:54.70,0:00:57.48,Cap,,0,0,0,,is computed once per pixel,
+Dialogue: 0,0:00:57.48,0:01:00.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 116 858 l 604 858 b 611 858 618 864 618 872 l 618 961 b 618 969 611 975 604 975 l 116 975 b 109 975 102 969 102 961 l 102 872 b 102 864 109 858 116 858{\p0}
+Dialogue: 1,0:00:57.48,0:01:00.70,Cap,,0,0,0,,exactly as if nothing had\Nchanged.
+Dialogue: 0,0:01:00.70,0:01:02.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 88 910 l 632 910 b 640 910 646 916 646 924 l 646 961 b 646 969 640 975 632 975 l 88 975 b 80 975 74 969 74 961 l 74 924 b 74 916 80 910 88 910{\p0}
+Dialogue: 1,0:01:00.70,0:01:02.52,Cap,,0,0,0,,Coverage is supersampled.
+Dialogue: 0,0:01:02.52,0:01:04.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 236 910 l 484 910 b 492 910 498 916 498 924 l 498 961 b 498 969 492 975 484 975 l 236 975 b 228 975 222 969 222 961 l 222 924 b 222 916 228 910 236 910{\p0}
+Dialogue: 1,0:01:02.52,0:01:04.20,Cap,,0,0,0,,Color is not.
+Dialogue: 0,0:01:04.20,0:01:08.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 48 858 l 672 858 b 679 858 686 864 686 872 l 686 961 b 686 969 679 975 672 975 l 48 975 b 41 975 34 969 34 961 l 34 872 b 34 864 41 858 48 858{\p0}
+Dialogue: 1,0:01:04.20,0:01:08.48,Cap,,0,0,0,,So when a settings menu offers\Nyou two times, four times,
+Dialogue: 0,0:01:08.48,0:01:13.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 858 l 691 858 b 699 858 705 864 705 872 l 705 961 b 705 969 699 975 691 975 l 29 975 b 21 975 15 969 15 961 l 15 872 b 15 864 21 858 29 858{\p0}
+Dialogue: 1,0:01:08.48,0:01:13.94,Cap,,0,0,0,,eight times MSAA, the multiplier\Ncounts the coverage questions —
+Dialogue: 0,0:01:13.94,0:01:17.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 689 858 695 864 695 872 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 872 b 25 864 31 858 39 858{\p0}
+Dialogue: 1,0:01:13.94,0:01:17.28,Cap,,0,0,0,,the sample points tested against\Nthe geometry.
+Dialogue: 0,0:01:17.28,0:01:20.76,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 858 l 671 858 b 678 858 685 864 685 872 l 685 961 b 685 969 678 975 671 975 l 49 975 b 42 975 35 969 35 961 l 35 872 b 35 864 42 858 49 858{\p0}
+Dialogue: 1,0:01:17.28,0:01:20.76,Cap,,0,0,0,,The color questions stay at one\Ntimes, always.

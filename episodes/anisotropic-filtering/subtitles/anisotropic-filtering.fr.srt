@@ -1,0 +1,351 @@
+1
+00:00:00,000 --> 00:00:05,239
+Tenez-vous sur une piste, une autoroute, un sol carrelé, et regardez le long.
+
+2
+00:00:05,239 --> 00:00:09,581
+Près de vos pieds, la texture est énorme ; à l'horizon,
+
+3
+00:00:09,581 --> 00:00:12,739
+elle est écrasée en une poignée de pixels.
+
+4
+00:00:12,739 --> 00:00:14,329
+Dans l'espace de texture,
+
+5
+00:00:14,329 --> 00:00:19,097
+un pixel d'écran là-bas couvre une empreinte comme une ombre étirée :
+
+6
+00:00:19,097 --> 00:00:22,674
+courte en travers, énormément longue le long du regard.
+
+7
+00:00:22,674 --> 00:00:28,478
+La texture est réduite durement dans une direction et à peine dans l'autre.
+
+8
+00:00:28,478 --> 00:00:32,167
+Tout dans cette section jusqu'ici filtre de façon isotrope —
+
+9
+00:00:32,167 --> 00:00:36,225
+également dans toutes les directions, à partir de cartes carrées —
+
+10
+00:00:36,225 --> 00:00:40,283
+et sur cette surface, le carré est simplement la mauvaise forme.
+
+11
+00:00:40,283 --> 00:00:43,124
+Choisissez le niveau de mip pour la direction longue,
+
+12
+00:00:43,124 --> 00:00:46,913
+et les marquages en travers de la route se brouillent en soupe.
+
+13
+00:00:46,913 --> 00:00:51,493
+Choisissez-le pour la direction courte, et la surface de la route scintille,
+
+14
+00:00:51,493 --> 00:00:53,783
+sous-moyennée le long de sa longueur.
+
+15
+00:00:53,783 --> 00:00:58,946
+Les routes et les pistes sont là où le filtrage de texture vient se faire juger,
+
+16
+00:00:58,946 --> 00:01:03,141
+et les filtres carrés y échouent dans les deux directions à la fois.
+
+17
+00:01:03,141 --> 00:01:09,926
+Le mot pour la situation s'avère être le mot pour le remède : anisotropie —
+
+18
+00:01:09,926 --> 00:01:11,283
+la direction compte.
+
+19
+00:01:11,283 --> 00:01:13,411
+Une empreinte dix fois plus longue
+
+20
+00:01:13,411 --> 00:01:16,957
+que large n'est pas un problème de carré plus petit.
+
+21
+00:01:16,957 --> 00:01:19,087
+C'est un problème d'une autre forme.
+
+22
+00:01:19,435 --> 00:01:24,267
+Le filtrage anisotrope — pas le même dans toutes les directions ;
+
+23
+00:01:24,267 --> 00:01:28,696
+le nom est la définition — répond en échantillonnant l'empreinte elle-même.
+
+24
+00:01:28,696 --> 00:01:31,620
+Au lieu d'une consultation à un niveau,
+
+25
+00:01:31,620 --> 00:01:34,961
+le matériel dispose une rangée d'échantillons, des sondes,
+
+26
+00:01:34,961 --> 00:01:40,392
+le long du grand axe de l'empreinte, suivant l'orientation que la surface présente.
+
+27
+00:01:40,392 --> 00:01:44,180
+Chaque sonde est elle-même un échantillon de mip filtré —
+
+28
+00:01:44,180 --> 00:01:46,832
+typiquement l'échantillon trilinéaire du dernier épisode —
+
+29
+00:01:46,832 --> 00:01:51,000
+et la couleur du pixel est assemblée à partir de toutes.
+
+30
+00:01:51,000 --> 00:01:53,962
+Cet assemblage a un nom : l'assemblage d'empreinte,
+
+31
+00:01:53,962 --> 00:01:57,665
+la construction d'un résultat de filtre à partir de sondes
+
+32
+00:01:57,665 --> 00:02:01,739
+qui remplissent la forme projetée du pixel dans l'espace de texture.
+
+33
+00:02:01,739 --> 00:02:04,167
+Le détail en travers de la route survit,
+
+34
+00:02:04,167 --> 00:02:07,810
+parce que le long de la direction qui a encore du détail,
+
+35
+00:02:07,810 --> 00:02:10,239
+les sondes se situent à un niveau fin.
+
+36
+00:02:10,239 --> 00:02:14,226
+Le scintillement meurt, parce que le long de la direction écrasée,
+
+37
+00:02:14,226 --> 00:02:17,127
+les sondes moyennent ensemble de nombreux texels —
+
+38
+00:02:17,127 --> 00:02:20,027
+la moyenne que la réduction a toujours voulue,
+
+39
+00:02:20,027 --> 00:02:23,652
+enfin visée le long de l'axe qui en a besoin.
+
+40
+00:02:23,652 --> 00:02:28,587
+Le filtre, enfin, a la même forme que la chose qu'il filtre.
+
+41
+00:02:28,587 --> 00:02:33,211
+Et la rangée n'a pas à suivre les axes propres de la texture :
+
+42
+00:02:33,211 --> 00:02:36,844
+inclinez la surface en diagonale et les sondes s'inclinent avec elle,
+
+43
+00:02:36,844 --> 00:02:38,826
+suivant l'empreinte plutôt que la grille.
+
+44
+00:02:39,217 --> 00:02:43,026
+Jusqu'où une empreinte étirée le matériel poursuivra est un réglage,
+
+45
+00:02:43,026 --> 00:02:49,500
+cité comme un rapport : deux pour un, quatre pour un, huit pour un, seize pour un.
+
+46
+00:02:49,500 --> 00:02:52,917
+Le nombre est l'allongement maximal que le filtre traite —
+
+47
+00:02:52,917 --> 00:02:57,701
+un réglage de quatre pour un continue d'affûter des surfaces deux fois plus obliques
+
+48
+00:02:57,701 --> 00:03:00,434
+que ce que deux pour un peut gérer.
+
+49
+00:03:00,434 --> 00:03:05,812
+Seize pour un est là où la molette s'arrête sur le matériel grand public,
+
+50
+00:03:05,812 --> 00:03:08,500
+le plafond que les API graphiques exposent.
+
+51
+00:03:08,500 --> 00:03:11,500
+Les rendements diminuent dans les deux directions.
+
+52
+00:03:11,500 --> 00:03:15,798
+Seule une minorité de pixels — les lointains, les rasants,
+
+53
+00:03:15,798 --> 00:03:18,806
+souvent moins d'un dixième de l'image —
+
+54
+00:03:18,806 --> 00:03:22,674
+sont assez étirés pour avoir besoin des rapports élevés,
+
+55
+00:03:22,674 --> 00:03:26,971
+donc chaque doublement du réglage affûte visiblement moins de pixels
+
+56
+00:03:26,971 --> 00:03:28,260
+que le précédent.
+
+57
+00:03:28,260 --> 00:03:34,234
+Et la facture est réelle : à seize pour un, avec des sondes trilinéaires,
+
+58
+00:03:34,234 --> 00:03:38,500
+un seul pixel peut coûter cent vingt-huit lectures de texels.
+
+59
+00:03:38,500 --> 00:03:43,738
+Le filtrage anisotrope est une fonction de bande passante portant les habits d'une
+
+60
+00:03:43,738 --> 00:03:47,768
+fonction de qualité — adoucie en pratique par les caches,
+
+61
+00:03:47,768 --> 00:03:53,006
+par la compression de texture, et par le simple fait que de près,
+
+62
+00:03:53,006 --> 00:03:55,826
+sous grossissement, aucune surface n'en a besoin.
+
+63
+00:03:55,826 --> 00:04:00,226
+C'est aussi le rare réglage que l'on conseille aux joueurs de forcer globalement,
+
+64
+00:04:00,226 --> 00:04:03,272
+dans le pilote, pour tout à la fois :
+
+65
+00:04:03,272 --> 00:04:07,672
+le coût tombe sur une bande passante dont le matériel a de reste,
+
+66
+00:04:07,672 --> 00:04:13,087
+et le bénéfice tombe exactement là où l'œil regarde déjà — le long de la route.
+
+67
+00:04:13,391 --> 00:04:14,761
+C'est l'ensemble.
+
+68
+00:04:14,761 --> 00:04:17,416
+L'échantillonnage ponctuel prend le texel le plus proche,
+
+69
+00:04:17,416 --> 00:04:21,065
+et accepte les blocs de près et le scintillement de loin.
+
+70
+00:04:21,065 --> 00:04:26,913
+Le bilinéaire moyenne les quatre texels autour du point, et lisse le gros plan.
+
+71
+00:04:26,913 --> 00:04:31,033
+Le mipmapping pré-moyenne la texture entière en une pyramide,
+
+72
+00:04:31,033 --> 00:04:34,695
+donc chaque distance a un niveau qui l'attend.
+
+73
+00:04:34,695 --> 00:04:38,348
+Le trilinéaire mélange entre les niveaux, et efface la couture.
+
+74
+00:04:38,348 --> 00:04:41,888
+Et le filtrage anisotrope abandonne le carré,
+
+75
+00:04:41,888 --> 00:04:47,956
+et échantillonne l'empreinte que le pixel couvre vraiment, jusqu'à seize pour un.
+
+76
+00:04:47,956 --> 00:04:53,022
+Cinq filtres, une question, posée à cinq niveaux d'honnêteté :
+
+77
+00:04:53,022 --> 00:04:58,087
+quels texels ce pixel représente-t-il, et dans quelle proportion ?
+
+78
+00:04:58,087 --> 00:05:03,405
+Entre eux, ils couvrent la vie entière de la texture — grossie, réduite,
+
+79
+00:05:03,405 --> 00:05:06,268
+mélangée entre les niveaux, et étirée —
+
+80
+00:05:06,268 --> 00:05:11,176
+et chaque réglage d'échantillonneur dans chaque API graphique est un point dans
+
+81
+00:05:11,176 --> 00:05:13,630
+l'espace que ces cinq réponses cartographient.
+
+82
+00:05:13,630 --> 00:05:16,790
+Aucun des cinq n'est le meilleur filtre ;
+
+83
+00:05:16,790 --> 00:05:22,319
+chacun est la meilleure réponse à une combinaison de distance, d'angle et de budget,
+
+84
+00:05:22,319 --> 00:05:25,478
+et c'est pourquoi les cinq survivent au menu.
+
+85
+00:05:25,478 --> 00:05:28,399
+La technique est un réglage standard, ajustable par l'utilisateur,
+
+86
+00:05:28,399 --> 00:05:32,618
+sur les cartes graphiques depuis la fin des années mille neuf cent quatre-vingt-dix,
+
+87
+00:05:32,618 --> 00:05:34,565
+ce qui est son propre verdict.
+
+88
+00:05:34,565 --> 00:05:38,521
+Mais échantillonner une texture n'est que la moitié de l'histoire de l'aliasing.

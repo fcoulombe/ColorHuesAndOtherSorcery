@@ -1,0 +1,363 @@
+1
+00:00:00,000 --> 00:00:04,045
+Cada textura de esta serie —las fotografías del episodio 8,
+
+2
+00:00:04,045 --> 00:00:10,112
+los planos de video del episodio 13— termina en el mismo lugar: un shader pregunta,
+
+3
+00:00:10,112 --> 00:00:15,370
+para un píxel de la pantalla, qué color tiene la textura justo aquí.
+
+4
+00:00:15,370 --> 00:00:20,348
+Y justo aquí casi nunca significa exactamente sobre un texel.
+
+5
+00:00:20,348 --> 00:00:23,987
+Una textura es una cuadrícula de muestras almacenadas —texels—,
+
+6
+00:00:23,987 --> 00:00:26,413
+cada una de un solo color.
+
+7
+00:00:26,413 --> 00:00:31,188
+Un píxel sobre una superficie 3D aterriza donde la perspectiva lo pone:
+
+8
+00:00:31,188 --> 00:00:33,575
+entre texels, normalmente, en cierto ángulo,
+
+9
+00:00:33,575 --> 00:00:39,543
+cubriendo un trozo de la textura que casi nunca es un cuadrado de un texel.
+
+10
+00:00:39,543 --> 00:00:43,312
+Así que cada consulta tiene que responder una pregunta:
+
+11
+00:00:43,312 --> 00:00:47,500
+¿qué texels representan a este píxel, y en qué proporción?
+
+12
+00:00:47,500 --> 00:00:49,957
+La pregunta viene en dos formas.
+
+13
+00:00:49,957 --> 00:00:50,674
+De cerca,
+
+14
+00:00:50,674 --> 00:00:55,696
+la superficie se ve enorme y cada texel cubre muchos píxeles de la pantalla.
+
+15
+00:00:55,696 --> 00:01:00,364
+Eso es magnificación, y el problema es que hay muy pocos datos:
+
+16
+00:01:00,364 --> 00:01:03,087
+un texel debe pintar toda una región.
+
+17
+00:01:03,087 --> 00:01:08,283
+De lejos, la superficie se encoge hasta que un píxel cubre muchos texels.
+
+18
+00:01:08,283 --> 00:01:11,848
+Eso es minificación, y el problema es el exceso:
+
+19
+00:01:11,848 --> 00:01:15,413
+decenas de texels deben convertirse en un solo color.
+
+20
+00:01:15,413 --> 00:01:17,687
+Incluso con el tamaño exactamente igualado,
+
+21
+00:01:17,687 --> 00:01:22,236
+las cuadrículas no tienen por qué coincidir: desplaza la superficie medio texel,
+
+22
+00:01:22,236 --> 00:01:27,543
+o gírala, y un píxel cubre partes de hasta cuatro texels a la vez.
+
+23
+00:01:27,543 --> 00:01:31,391
+Cada filtro de esta sección es una respuesta a esa única pregunta,
+
+24
+00:01:31,391 --> 00:01:33,957
+ajustada a una forma o a la otra.
+
+25
+00:01:33,957 --> 00:01:37,543
+La primera respuesta es la más simple imaginable.
+
+26
+00:01:38,273 --> 00:01:40,621
+El muestreo puntual no pregunta nada.
+
+27
+00:01:40,621 --> 00:01:45,474
+Encuentra el texel cuyo centro está más cerca del punto de aterrizaje del píxel,
+
+28
+00:01:45,474 --> 00:01:47,208
+toma su color, y detente.
+
+29
+00:01:47,208 --> 00:01:50,969
+El otro nombre del método lo delata: vecino más cercano.
+
+30
+00:01:50,969 --> 00:01:54,751
+Los vecinos existen; los ignora por principio.
+
+31
+00:01:54,751 --> 00:01:58,447
+Una lectura, un texel, nada de aritmética.
+
+32
+00:01:58,447 --> 00:02:01,949
+El resultado es una imagen construida con celdas planas:
+
+33
+00:02:01,949 --> 00:02:08,176
+en todo el interior del territorio de un texel, el color es el de ese texel,
+
+34
+00:02:08,176 --> 00:02:14,403
+sin mezclar — y en el borde del territorio salta, de golpe, al del texel siguiente.
+
+35
+00:02:14,403 --> 00:02:17,618
+Los matemáticos llaman a esa forma constante a trozos,
+
+36
+00:02:17,618 --> 00:02:22,978
+y el territorio de cada texel es exactamente su celda en un diagrama de Voronoi:
+
+37
+00:02:22,978 --> 00:02:28,338
+cada punto de la celda está más cerca de su texel que de cualquier otro.
+
+38
+00:02:28,338 --> 00:02:32,207
+Ya te has encontrado esta elección una vez, con otro uniforme:
+
+39
+00:02:32,207 --> 00:02:36,428
+el muestreador de video del episodio 13 reconstruye sus muestras de croma
+
+40
+00:02:36,428 --> 00:02:42,056
+que faltan de una de dos maneras, y una de ellas es la del más cercano.
+
+41
+00:02:42,056 --> 00:02:45,134
+Es la respuesta más antigua, la más barata,
+
+42
+00:02:45,134 --> 00:02:52,061
+y la que cada API de gráficos mantiene en el menú con el nombre de más cercano —
+
+43
+00:02:52,061 --> 00:02:56,295
+un filtro que eliges a propósito, no un recurso que sufres.
+
+44
+00:02:56,295 --> 00:02:59,956
+Y de cerca y de lejos, por razones opuestas,
+
+45
+00:02:59,956 --> 00:03:01,990
+es una respuesta visiblemente equivocada.
+
+46
+00:03:02,716 --> 00:03:05,010
+Magnifica una textura con muestreo puntual
+
+47
+00:03:05,010 --> 00:03:09,214
+y cada texel se convierte en un rectángulo de color plano,
+
+48
+00:03:09,214 --> 00:03:11,890
+tan grande como la superficie lo exige.
+
+49
+00:03:11,890 --> 00:03:13,868
+Los bordes se escalonan.
+
+50
+00:03:13,868 --> 00:03:16,346
+Los degradados se convierten en terrazas.
+
+51
+00:03:16,346 --> 00:03:21,049
+El detalle pintado dentro de la textura se desvanece en bloques,
+
+52
+00:03:21,049 --> 00:03:24,042
+porque nunca se calcula ningún color intermedio.
+
+53
+00:03:24,042 --> 00:03:27,738
+Y aun así, a veces es exactamente lo correcto.
+
+54
+00:03:27,738 --> 00:03:33,876
+El pixel art se dibuja texel a texel, a propósito; emborronarlo es destruir la obra,
+
+55
+00:03:33,876 --> 00:03:38,787
+así que los juegos de estilo retro muestrean con el más cercano
+
+56
+00:03:38,787 --> 00:03:41,651
+y mantienen cada píxel duro y honesto.
+
+57
+00:03:41,651 --> 00:03:45,686
+Los gráficos, los mapas y las interfaces también se apoyan en él:
+
+58
+00:03:45,686 --> 00:03:50,393
+un borde dibujado de un texel de ancho sigue de un texel de ancho,
+
+59
+00:03:50,393 --> 00:03:51,738
+exactamente donde se dibujó.
+
+60
+00:03:51,738 --> 00:03:53,825
+Los datos tienen la misma necesidad.
+
+61
+00:03:53,825 --> 00:03:58,316
+Una textura que almacena etiquetas —este texel es el objeto siete,
+
+62
+00:03:58,316 --> 00:04:01,991
+ese es el objeto nueve— no se puede promediar:
+
+63
+00:04:01,991 --> 00:04:06,890
+siete y nueve no se promedian en un objeto ocho que exista.
+
+64
+00:04:06,890 --> 00:04:10,677
+El episodio 8 hizo el mismo punto desde el otro lado:
+
+65
+00:04:10,677 --> 00:04:13,086
+las texturas de datos no son colores.
+
+66
+00:04:13,086 --> 00:04:17,982
+Donde un valor es un nombre o una medida en lugar de un color,
+
+67
+00:04:17,982 --> 00:04:21,129
+el texel más cercano no es la respuesta burda.
+
+68
+00:04:21,129 --> 00:04:23,846
+Es la única que nunca inventa.
+
+69
+00:04:24,575 --> 00:04:28,466
+La minificación es donde el muestreo puntual se desmorona.
+
+70
+00:04:28,466 --> 00:04:32,111
+Un suelo lejano, una valla, una página de texto:
+
+71
+00:04:32,111 --> 00:04:36,162
+un píxel de la pantalla puede cubrir diez texels, cien,
+
+72
+00:04:36,162 --> 00:04:38,997
+en un suelo largo prácticamente todos —
+
+73
+00:04:38,997 --> 00:04:43,858
+y el color honesto es algún promedio de todo lo que cubre.
+
+74
+00:04:43,858 --> 00:04:48,047
+El muestreo puntual elige uno, aquel cuyo centro caiga más cerca,
+
+75
+00:04:48,047 --> 00:04:49,951
+y mientras la cámara deriva,
+
+76
+00:04:49,951 --> 00:04:54,521
+el ganador cambia de píxel en píxel y de fotograma en fotograma.
+
+77
+00:04:54,521 --> 00:04:56,640
+La superficie centellea.
+
+78
+00:04:56,640 --> 00:04:58,662
+El detalle fino se arrastra.
+
+79
+00:04:58,662 --> 00:05:03,492
+Los patrones regulares son los que peor lo pasan: un tablero de ajedrez,
+
+80
+00:05:03,492 --> 00:05:04,978
+una tela de rayas,
+
+81
+00:05:04,978 --> 00:05:09,808
+se desploma en amplias ondas falsas que no pertenecen a ninguna textura —
+
+82
+00:05:09,808 --> 00:05:10,923
+solo al muestreo.
+
+83
+00:05:10,923 --> 00:05:16,618
+La imagen no está borrosa; está mintiendo, de forma distinta en cada fotograma.
+
+84
+00:05:16,618 --> 00:05:23,227
+Y aquí está el giro: de lejos, el método barato ni siquiera es fiable en velocidad.
+
+85
+00:05:23,227 --> 00:05:27,232
+Los píxeles vecinos aterrizan en texels dispersos por toda la textura,
+
+86
+00:05:27,232 --> 00:05:31,602
+así que las lecturas saltan en lugar de barrer, las cachés fallan,
+
+87
+00:05:31,602 --> 00:05:34,879
+y el muestreo puntual puede acabar siendo menos eficiente
+
+88
+00:05:34,879 --> 00:05:37,792
+que los métodos con mipmaps construidos para reemplazarlo.
+
+89
+00:05:37,792 --> 00:05:43,498
+Así que la respuesta más simple falla en los dos extremos — bloques de cerca,
+
+90
+00:05:43,498 --> 00:05:44,640
+centelleo de lejos.
+
+91
+00:05:44,640 --> 00:05:49,923
+El próximo episodio arregla primero el extremo cercano: suaviza la propia consulta.

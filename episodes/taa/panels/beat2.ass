@@ -1,0 +1,65 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 62 858 l 658 858 b 666 858 672 864 672 872 l 672 961 b 672 969 666 975 658 975 l 62 975 b 54 975 48 969 48 961 l 48 872 b 48 864 54 858 62 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:04.65,Cap,,0,0,0,,The engine of it is a deliberate\Nimperfection called jitter.
+Dialogue: 0,0:00:04.65,0:00:05.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 236 910 l 484 910 b 491 910 498 916 498 924 l 498 961 b 498 969 491 975 484 975 l 236 975 b 229 975 222 969 222 961 l 222 924 b 222 916 229 910 236 910{\p0}
+Dialogue: 1,0:00:04.65,0:00:05.72,Cap,,0,0,0,,Each frame,
+Dialogue: 0,0:00:05.72,0:00:10.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 858 l 678 858 b 686 858 692 864 692 872 l 692 961 b 692 969 686 975 678 975 l 42 975 b 34 975 28 969 28 961 l 28 872 b 28 864 34 858 42 858{\p0}
+Dialogue: 1,0:00:05.72,0:00:10.24,Cap,,0,0,0,,the entire scene is rendered\Nshifted by a fraction of a pixel —
+Dialogue: 0,0:00:10.24,0:00:13.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 76 858 l 644 858 b 652 858 658 864 658 872 l 658 961 b 658 969 652 975 644 975 l 76 975 b 68 975 62 969 62 961 l 62 872 b 62 864 68 858 76 858{\p0}
+Dialogue: 1,0:00:10.24,0:00:13.20,Cap,,0,0,0,,a nudge, sideways and up or\Ndown,
+Dialogue: 0,0:00:13.20,0:00:16.76,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 53 858 l 667 858 b 674 858 681 864 681 872 l 681 961 b 681 969 674 975 667 975 l 53 975 b 46 975 39 969 39 961 l 39 872 b 39 864 46 858 53 858{\p0}
+Dialogue: 1,0:00:13.20,0:00:16.76,Cap,,0,0,0,,following a pattern designed to\Nspread the nudges evenly,
+Dialogue: 0,0:00:16.76,0:00:19.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 108 910 l 612 910 b 620 910 626 916 626 924 l 626 961 b 626 969 620 975 612 975 l 108 975 b 100 975 94 969 94 961 l 94 924 b 94 916 100 910 108 910{\p0}
+Dialogue: 1,0:00:16.76,0:00:19.17,Cap,,0,0,0,,like the Halton sequence.
+Dialogue: 0,0:00:19.17,0:00:20.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 140 910 l 580 910 b 588 910 594 916 594 924 l 594 961 b 594 969 588 975 580 975 l 140 975 b 132 975 126 969 126 961 l 126 924 b 126 916 132 910 140 910{\p0}
+Dialogue: 1,0:00:19.17,0:00:20.78,Cap,,0,0,0,,Frame by frame, then,
+Dialogue: 0,0:00:20.78,0:00:25.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 48 858 l 672 858 b 679 858 686 864 686 872 l 686 961 b 686 969 679 975 672 975 l 48 975 b 41 975 34 969 34 961 l 34 872 b 34 864 41 858 48 858{\p0}
+Dialogue: 1,0:00:20.78,0:00:25.02,Cap,,0,0,0,,every pixel is sampled at a\Nslightly different position inside
+Dialogue: 0,0:00:25.02,0:00:30.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 858 l 682 858 b 690 858 696 864 696 872 l 696 961 b 696 969 690 975 682 975 l 38 975 b 30 975 24 969 24 961 l 24 872 b 24 864 30 858 38 858{\p0}
+Dialogue: 1,0:00:25.02,0:00:30.20,Cap,,0,0,0,,itself: this frame near the center,\Nnext frame toward a corner.
+Dialogue: 0,0:00:30.20,0:00:33.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 858 l 671 858 b 678 858 685 864 685 872 l 685 961 b 685 969 678 975 671 975 l 49 975 b 42 975 35 969 35 961 l 35 872 b 35 864 42 858 49 858{\p0}
+Dialogue: 1,0:00:30.20,0:00:33.65,Cap,,0,0,0,,Alone, that would just make the\Nimage tremble.
+Dialogue: 0,0:00:33.65,0:00:37.06,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 70 858 l 650 858 b 657 858 664 864 664 872 l 664 961 b 664 969 657 975 650 975 l 70 975 b 63 975 56 969 56 961 l 56 872 b 56 864 63 858 70 858{\p0}
+Dialogue: 1,0:00:33.65,0:00:37.06,Cap,,0,0,0,,Instead, the renderer keeps a\Nhistory buffer —
+Dialogue: 0,0:00:37.06,0:00:39.63,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 76 858 l 644 858 b 652 858 658 864 658 872 l 658 961 b 658 969 652 975 644 975 l 76 975 b 68 975 62 969 62 961 l 62 872 b 62 864 68 858 76 858{\p0}
+Dialogue: 1,0:00:37.06,0:00:39.63,Cap,,0,0,0,,the accumulated image from\Nprevious frames —
+Dialogue: 0,0:00:39.63,0:00:43.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 44 858 l 676 858 b 684 858 690 864 690 872 l 690 961 b 690 969 684 975 676 975 l 44 975 b 36 975 30 969 30 961 l 30 872 b 30 864 36 858 44 858{\p0}
+Dialogue: 1,0:00:39.63,0:00:43.35,Cap,,0,0,0,,and blends each new frame into\Nit.
+Dialogue: 0,0:00:43.35,0:00:44.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 220 910 l 500 910 b 508 910 514 916 514 924 l 514 961 b 514 969 508 975 500 975 l 220 975 b 212 975 206 969 206 961 l 206 924 b 206 916 212 910 220 910{\p0}
+Dialogue: 1,0:00:43.35,0:00:44.91,Cap,,0,0,0,,Pixel by pixel,
+Dialogue: 0,0:00:44.91,0:00:48.56,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 62 858 l 658 858 b 666 858 672 864 672 872 l 672 961 b 672 969 666 975 658 975 l 62 975 b 54 975 48 969 48 961 l 48 872 b 48 864 54 858 62 858{\p0}
+Dialogue: 1,0:00:44.91,0:00:48.56,Cap,,0,0,0,,the accumulation quietly\Nbecomes what supersampling
+Dialogue: 0,0:00:48.56,0:00:53.30,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 858 l 691 858 b 699 858 705 864 705 872 l 705 961 b 705 969 699 975 691 975 l 29 975 b 21 975 15 969 15 961 l 15 872 b 15 864 21 858 29 858{\p0}
+Dialogue: 1,0:00:48.56,0:00:53.30,Cap,,0,0,0,,would have computed all at once:\Nmany samples, many positions,
+Dialogue: 0,0:00:53.30,0:00:55.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 226 910 l 494 910 b 501 910 508 916 508 924 l 508 961 b 508 969 501 975 494 975 l 226 975 b 219 975 212 969 212 961 l 212 924 b 212 916 219 910 226 910{\p0}
+Dialogue: 1,0:00:53.30,0:00:55.04,Cap,,0,0,0,,one average.
+Dialogue: 0,0:00:55.04,0:00:58.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 65 858 l 655 858 b 663 858 669 864 669 872 l 669 961 b 669 969 663 975 655 975 l 65 975 b 57 975 51 969 51 961 l 51 872 b 51 864 57 858 65 858{\p0}
+Dialogue: 1,0:00:55.04,0:00:58.89,Cap,,0,0,0,,The samples are amortized —\Npaid off in installments,
+Dialogue: 0,0:00:58.89,0:01:00.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 176 910 l 544 910 b 552 910 558 916 558 924 l 558 961 b 558 969 552 975 544 975 l 176 975 b 168 975 162 969 162 961 l 162 924 b 162 916 168 910 176 910{\p0}
+Dialogue: 1,0:00:58.89,0:01:00.50,Cap,,0,0,0,,a few per frame —
+Dialogue: 0,0:01:00.50,0:01:04.56,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 57 858 l 663 858 b 671 858 677 864 677 872 l 677 961 b 677 969 671 975 663 975 l 57 975 b 49 975 43 969 43 961 l 43 872 b 43 864 49 858 57 858{\p0}
+Dialogue: 1,0:01:00.50,0:01:04.56,Cap,,0,0,0,,and a still scene converges\Ntoward the brute-force answer
+Dialogue: 0,0:01:04.56,0:01:09.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 55 858 l 665 858 b 672 858 679 864 679 872 l 679 961 b 679 969 672 975 665 975 l 55 975 b 48 975 41 969 41 961 l 41 872 b 41 864 48 858 55 858{\p0}
+Dialogue: 1,0:01:04.56,0:01:09.28,Cap,,0,0,0,,while costing barely more than\None sample per frame.
+Dialogue: 0,0:01:09.28,0:01:13.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 44 858 l 676 858 b 684 858 690 864 690 872 l 690 961 b 690 969 684 975 676 975 l 44 975 b 36 975 30 969 30 961 l 30 872 b 30 864 36 858 44 858{\p0}
+Dialogue: 1,0:01:09.28,0:01:13.50,Cap,,0,0,0,,Hold the camera still and, within\Na handful of frames,
+Dialogue: 0,0:01:13.50,0:01:16.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 45 858 l 675 858 b 683 858 689 864 689 872 l 689 961 b 689 969 683 975 675 975 l 45 975 b 37 975 31 969 31 961 l 31 872 b 31 864 37 858 45 858{\p0}
+Dialogue: 1,0:01:13.50,0:01:16.85,Cap,,0,0,0,,the picture has quietly gathered\Nits dozens of samples
+Dialogue: 0,0:01:16.85,0:01:18.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 238 910 l 482 910 b 489 910 496 916 496 924 l 496 961 b 496 969 489 975 482 975 l 238 975 b 231 975 224 969 224 961 l 224 924 b 224 916 231 910 238 910{\p0}
+Dialogue: 1,0:01:16.85,0:01:18.39,Cap,,0,0,0,,and settled.
+Dialogue: 0,0:01:18.39,0:01:22.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 858 l 677 858 b 685 858 691 864 691 872 l 691 961 b 691 969 685 975 677 975 l 43 975 b 35 975 29 969 29 961 l 29 872 b 29 864 35 858 43 858{\p0}
+Dialogue: 1,0:01:18.39,0:01:22.83,Cap,,0,0,0,,Cut to a new shot and the buffer\Nstarts over from nothing —
+Dialogue: 0,0:01:22.83,0:01:27.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 693 858 699 864 699 872 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 872 b 21 864 27 858 35 858{\p0}
+Dialogue: 1,0:01:22.83,0:01:27.85,Cap,,0,0,0,,which is why the first frame after\Na cut is the roughest picture TAA
+Dialogue: 0,0:01:27.85,0:01:29.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 194 910 l 526 910 b 533 910 540 916 540 924 l 540 961 b 540 969 533 975 526 975 l 194 975 b 187 975 180 969 180 961 l 180 924 b 180 916 187 910 194 910{\p0}
+Dialogue: 1,0:01:27.85,0:01:29.22,Cap,,0,0,0,,ever shows you.

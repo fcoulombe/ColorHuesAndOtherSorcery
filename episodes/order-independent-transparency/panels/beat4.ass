@@ -1,0 +1,47 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 77 858 l 643 858 b 651 858 657 864 657 872 l 657 961 b 657 969 651 975 643 975 l 77 975 b 69 975 63 969 63 961 l 63 872 b 63 864 69 858 77 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:02.85,Cap,,0,0,0,,This is the transparency that\Nships.
+Dialogue: 0,0:00:02.85,0:00:05.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 92 858 l 628 858 b 636 858 642 864 642 872 l 642 961 b 642 969 636 975 628 975 l 92 975 b 84 975 78 969 78 961 l 78 872 b 78 864 84 858 92 858{\p0}
+Dialogue: 1,0:00:02.85,0:00:05.54,Cap,,0,0,0,,Particle systems — smoke,\Nsparks, spray —
+Dialogue: 0,0:00:05.54,0:00:08.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 106 858 l 614 858 b 621 858 628 864 628 872 l 628 961 b 628 969 621 975 614 975 l 106 975 b 99 975 92 969 92 961 l 92 872 b 92 864 99 858 106 858{\p0}
+Dialogue: 1,0:00:05.54,0:00:08.24,Cap,,0,0,0,,are drawn this way in real\Nengines,
+Dialogue: 0,0:00:08.24,0:00:10.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 89 858 l 631 858 b 639 858 645 864 645 872 l 645 961 b 645 969 639 975 631 975 l 89 975 b 81 975 75 969 75 961 l 75 872 b 75 864 81 858 89 858{\p0}
+Dialogue: 1,0:00:08.24,0:00:10.72,Cap,,0,0,0,,because particles intersect\Nconstantly,
+Dialogue: 0,0:00:10.72,0:00:13.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 128 910 l 592 910 b 599 910 606 916 606 924 l 606 961 b 606 969 599 975 592 975 l 128 975 b 121 975 114 969 114 961 l 114 924 b 114 916 121 910 128 910{\p0}
+Dialogue: 1,0:00:10.72,0:00:13.20,Cap,,0,0,0,,and sorting them pops.
+Dialogue: 0,0:00:13.20,0:00:17.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 44 858 l 676 858 b 684 858 690 864 690 872 l 690 961 b 690 969 684 975 676 975 l 44 975 b 36 975 30 969 30 961 l 30 872 b 30 864 36 858 44 858{\p0}
+Dialogue: 1,0:00:13.20,0:00:17.35,Cap,,0,0,0,,Glass and hair cards lean on the\Nsame family of tricks:
+Dialogue: 0,0:00:17.35,0:00:20.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 81 858 l 639 858 b 646 858 653 864 653 872 l 653 961 b 653 969 646 975 639 975 l 81 975 b 74 975 67 969 67 961 l 67 872 b 67 864 74 858 81 858{\p0}
+Dialogue: 1,0:00:17.35,0:00:20.28,Cap,,0,0,0,,geometry that crosses itself\Ncannot be sorted,
+Dialogue: 0,0:00:20.28,0:00:22.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 154 910 l 566 910 b 574 910 580 916 580 924 l 580 961 b 580 969 574 975 566 975 l 154 975 b 146 975 140 969 140 961 l 140 924 b 140 916 146 910 154 910{\p0}
+Dialogue: 1,0:00:20.28,0:00:22.59,Cap,,0,0,0,,so it is accumulated.
+Dialogue: 0,0:00:22.59,0:00:25.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 98 910 l 622 910 b 629 910 636 916 636 924 l 636 961 b 636 969 629 975 622 975 l 98 975 b 91 975 84 969 84 961 l 84 924 b 84 916 91 910 98 910{\p0}
+Dialogue: 1,0:00:22.59,0:00:25.02,Cap,,0,0,0,,One idea, three costumes:
+Dialogue: 0,0:00:25.02,0:00:27.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 858 l 682 858 b 690 858 696 864 696 872 l 696 961 b 696 969 690 975 682 975 l 38 975 b 30 975 24 969 24 961 l 24 872 b 24 864 30 858 38 858{\p0}
+Dialogue: 1,0:00:25.02,0:00:27.80,Cap,,0,0,0,,peeling buys the true order layer\Nby layer,
+Dialogue: 0,0:00:27.80,0:00:33.06,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 858 l 689 858 b 697 858 703 864 703 872 l 703 961 b 703 969 697 975 689 975 l 31 975 b 23 975 17 969 17 961 l 17 872 b 17 864 23 858 31 858{\p0}
+Dialogue: 1,0:00:27.80,0:00:33.06,Cap,,0,0,0,,lists buy it fragment by fragment,\Nand the weighted blend declines,
+Dialogue: 0,0:00:33.06,0:00:35.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 82 910 l 638 910 b 646 910 652 916 652 924 l 652 961 b 652 969 646 975 638 975 l 82 975 b 74 975 68 969 68 961 l 68 924 b 68 916 74 910 82 910{\p0}
+Dialogue: 1,0:00:33.06,0:00:35.24,Cap,,0,0,0,,approximating it from sums.
+Dialogue: 0,0:00:35.24,0:00:38.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 66 858 l 654 858 b 662 858 668 864 668 872 l 668 961 b 668 969 662 975 654 975 l 66 975 b 58 975 52 969 52 961 l 52 872 b 52 864 58 858 66 858{\p0}
+Dialogue: 1,0:00:35.24,0:00:38.61,Cap,,0,0,0,,All three chase the composite\NPorter-Duff wrote down in
+Dialogue: 0,0:00:38.61,0:00:42.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 858 l 683 858 b 691 858 697 864 697 872 l 697 961 b 697 969 691 975 683 975 l 37 975 b 29 975 23 969 23 961 l 23 872 b 23 864 29 858 37 858{\p0}
+Dialogue: 1,0:00:38.61,0:00:42.24,Cap,,0,0,0,,Episode Twenty-Four — the over\Noperator —
+Dialogue: 0,0:00:42.24,0:00:45.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 693 858 699 864 699 872 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 872 b 21 864 27 858 35 858{\p0}
+Dialogue: 1,0:00:42.24,0:00:45.87,Cap,,0,0,0,,without ever producing the order\Nover demands.
+Dialogue: 0,0:00:45.87,0:00:49.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 88 858 l 632 858 b 640 858 646 864 646 872 l 646 961 b 646 969 640 975 632 975 l 88 975 b 80 975 74 969 74 961 l 74 872 b 74 864 80 858 88 858{\p0}
+Dialogue: 1,0:00:45.87,0:00:49.44,Cap,,0,0,0,,And one blend family never\Nneeded the order at all:
+Dialogue: 0,0:00:49.44,0:00:54.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 858 l 671 858 b 679 858 685 864 685 872 l 685 961 b 685 969 679 975 671 975 l 49 975 b 41 975 35 969 35 961 l 35 872 b 35 864 41 858 49 858{\p0}
+Dialogue: 1,0:00:49.44,0:00:54.11,Cap,,0,0,0,,addition commutes — swap the\Nlayers and the sum is the sum.
+Dialogue: 0,0:00:54.11,0:00:55.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 115 910 l 605 910 b 613 910 619 916 619 924 l 619 961 b 619 969 613 975 605 975 l 115 975 b 107 975 101 969 101 961 l 101 924 b 101 916 107 910 115 910{\p0}
+Dialogue: 1,0:00:54.11,0:00:55.59,Cap,,0,0,0,,That is the next episode.

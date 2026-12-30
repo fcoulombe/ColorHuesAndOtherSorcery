@@ -1,0 +1,331 @@
+1
+00:00:00,000 --> 00:00:03,239
+Every over operation spends a multiplication.
+
+2
+00:00:03,239 --> 00:00:08,109
+Before a front pixel can blend, its color is weighted by its alpha —
+
+3
+00:00:08,109 --> 00:00:11,739
+a half-covered green contributes half its green.
+
+4
+00:00:11,739 --> 00:00:13,848
+Porter and Duff's paper asked why
+
+5
+00:00:13,848 --> 00:00:17,783
+that multiply should repeat at every step of every composite,
+
+6
+00:00:17,783 --> 00:00:21,087
+when it could be done once, in advance.
+
+7
+00:00:21,087 --> 00:00:23,696
+That is premultiplied alpha.
+
+8
+00:00:23,696 --> 00:00:25,022
+In straight alpha,
+
+9
+00:00:25,022 --> 00:00:28,304
+the color channels hold the surface's color at full strength,
+
+10
+00:00:28,304 --> 00:00:30,500
+with alpha kept separate.
+
+11
+00:00:30,500 --> 00:00:34,935
+Take a pixel seventy percent green at fifty percent coverage.
+
+12
+00:00:34,935 --> 00:00:39,543
+Straight alpha stores green point seven, alpha point five.
+
+13
+00:00:39,543 --> 00:00:44,109
+Premultiplied stores the product: green point three five,
+
+14
+00:00:44,109 --> 00:00:48,913
+alpha point five — the color already scaled by its coverage.
+
+15
+00:00:48,913 --> 00:00:52,717
+It is the amount of light this pixel actually contributes —
+
+16
+00:00:52,717 --> 00:00:57,783
+its emission — and alpha is what it blocks: its occlusion.
+
+17
+00:00:57,783 --> 00:00:59,891
+The over formula collapses:
+
+18
+00:00:59,891 --> 00:01:02,978
+front over back becomes the front's stored color,
+
+19
+00:01:02,978 --> 00:01:07,087
+plus the back's stored color times one minus the front's
+
+20
+00:01:07,087 --> 00:01:07,826
+alpha.
+
+21
+00:01:07,826 --> 00:01:12,630
+Premultiplication is not an optimization layered on top of the
+
+22
+00:01:12,630 --> 00:01:16,391
+algebra; it is the form the algebra was written in.
+
+23
+00:01:17,039 --> 00:01:20,822
+The payoff appears the moment an image is resized,
+
+24
+00:01:20,822 --> 00:01:22,778
+blurred or filtered.
+
+25
+00:01:22,778 --> 00:01:25,322
+Filtering averages neighboring pixels —
+
+26
+00:01:25,322 --> 00:01:28,756
+and the neighbors include the transparent ones.
+
+27
+00:01:28,756 --> 00:01:30,191
+In straight alpha,
+
+28
+00:01:30,191 --> 00:01:34,669
+a fully transparent pixel still carries a full-strength color —
+
+29
+00:01:34,669 --> 00:01:37,169
+the red around a sprite's edge.
+
+30
+00:01:37,169 --> 00:01:39,104
+That color is supposed to be invisible,
+
+31
+00:01:39,104 --> 00:01:42,343
+but the average does not know that.
+
+32
+00:01:42,343 --> 00:01:43,213
+Shrink the image
+
+33
+00:01:43,213 --> 00:01:46,778
+and the invisible colors bleed into the visible ones:
+
+34
+00:01:46,778 --> 00:01:49,735
+the sprite grows a halo.
+
+35
+00:01:49,735 --> 00:01:53,082
+Semi-transparent pixels are mis-weighted too:
+
+36
+00:01:53,082 --> 00:01:57,278
+their color counts as if fully there, above its coverage.
+
+37
+00:01:57,278 --> 00:02:00,800
+Premultiplied alpha makes the average honest.
+
+38
+00:02:00,800 --> 00:02:04,778
+A transparent pixel's stored color is already zero —
+
+39
+00:02:04,778 --> 00:02:06,843
+scaled away by its alpha —
+
+40
+00:02:06,843 --> 00:02:10,452
+so it contributes nothing to any average.
+
+41
+00:02:10,452 --> 00:02:14,626
+Episode Eight blamed fringes on blending in gamma space;
+
+42
+00:02:14,626 --> 00:02:17,974
+fringes also grow wherever straight-alpha images get
+
+43
+00:02:17,974 --> 00:02:18,409
+filtered.
+
+44
+00:02:18,409 --> 00:02:21,626
+Same symptom, different cause —
+
+45
+00:02:21,626 --> 00:02:24,387
+the last episode of this section separates them.
+
+46
+00:02:25,114 --> 00:02:29,136
+Premultiplied storage can say something straight alpha cannot
+
+47
+00:02:29,136 --> 00:02:30,397
+say at all.
+
+48
+00:02:30,397 --> 00:02:34,810
+Consider a pixel holding real color with zero alpha.
+
+49
+00:02:34,810 --> 00:02:38,179
+In straight alpha that pixel is a contradiction —
+
+50
+00:02:38,179 --> 00:02:43,353
+fully transparent, yet colored — and tools discard its color.
+
+51
+00:02:43,353 --> 00:02:46,766
+In premultiplied terms it is precise:
+
+52
+00:02:46,766 --> 00:02:50,071
+something that emits light but blocks nothing.
+
+53
+00:02:50,071 --> 00:02:51,266
+A candle flame.
+
+54
+00:02:51,266 --> 00:02:52,440
+A lens flare.
+
+55
+00:02:52,440 --> 00:02:54,484
+A glow.
+
+56
+00:02:54,484 --> 00:02:57,962
+OpenEXR is built on exactly this reading:
+
+57
+00:02:57,962 --> 00:03:02,092
+every color channel is stored premultiplied by alpha,
+
+58
+00:03:02,092 --> 00:03:06,701
+and a pixel with color but zero alpha is legal there.
+
+59
+00:03:06,701 --> 00:03:10,288
+In float buffers, it stops being a preference.
+
+60
+00:03:10,288 --> 00:03:13,940
+Half-float pixels can hold values in the thousands,
+
+61
+00:03:13,940 --> 00:03:19,331
+and alpha zero on values like that is a loaded leak: filter the image,
+
+62
+00:03:19,331 --> 00:03:23,201
+and the invisible thousands average into their visible
+
+63
+00:03:23,201 --> 00:03:23,679
+neighbors.
+
+64
+00:03:23,679 --> 00:03:28,114
+In float, premultiplied is close to mandatory.
+
+65
+00:03:28,866 --> 00:03:31,605
+Premultiplication is not free.
+
+66
+00:03:31,605 --> 00:03:35,562
+Squeezing color through a small alpha costs precision:
+
+67
+00:03:35,562 --> 00:03:37,670
+the stored color is a small number,
+
+68
+00:03:37,670 --> 00:03:41,909
+and if the image is later brightened or its alpha stripped,
+
+69
+00:03:41,909 --> 00:03:43,975
+the coarseness shows.
+
+70
+00:03:43,975 --> 00:03:47,844
+Recovering the straight color means dividing by alpha —
+
+71
+00:03:47,844 --> 00:03:53,344
+at alpha zero the division fails, and the original color is gone.
+
+72
+00:03:53,344 --> 00:03:56,757
+None of this matters while the data stays in float.
+
+73
+00:03:56,757 --> 00:04:02,105
+In eight-bit files the formats split: PNG stores straight,
+
+74
+00:04:02,105 --> 00:04:05,105
+OpenEXR stores premultiplied,
+
+75
+00:04:05,105 --> 00:04:08,127
+and neither file announces which.
+
+76
+00:04:08,127 --> 00:04:09,323
+Confuse the two
+
+77
+00:04:09,323 --> 00:04:13,801
+and the same picture composites twice-multiplied and too dark,
+
+78
+00:04:13,801 --> 00:04:17,149
+or never-multiplied and washed out.
+
+79
+00:04:17,149 --> 00:04:20,083
+And the strangest premultiplied pixel —
+
+80
+00:04:20,083 --> 00:04:24,518
+color with no occlusion at all — turns out to be a door.
+
+81
+00:04:24,518 --> 00:04:28,562
+It is exactly how additive effects, glows and flames,
+
+82
+00:04:28,562 --> 00:04:33,236
+are stored inside the same image as ordinary blending.
+
+83
+00:04:33,236 --> 00:04:34,996
+That is the next episode.

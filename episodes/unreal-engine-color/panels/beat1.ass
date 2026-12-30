@@ -1,0 +1,59 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.37,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 188 910 l 532 910 b 540 910 546 916 546 924 l 546 961 b 546 969 540 975 532 975 l 188 975 b 180 975 174 969 174 961 l 174 924 b 174 916 180 910 188 910{\p0}
+Dialogue: 1,0:00:00.00,0:00:02.37,Cap,,0,0,0,,In February 2017,
+Dialogue: 0,0:00:02.37,0:00:07.37,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 689 858 695 864 695 872 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 872 b 25 864 31 858 39 858{\p0}
+Dialogue: 1,0:00:02.37,0:00:07.37,Cap,,0,0,0,,Unreal Engine 4.15 changed how\Nevery Unreal game would look,
+Dialogue: 0,0:00:07.37,0:00:09.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 152 910 l 568 910 b 576 910 582 916 582 924 l 582 961 b 582 969 576 975 568 975 l 152 975 b 144 975 138 969 138 961 l 138 924 b 138 916 144 910 152 910{\p0}
+Dialogue: 1,0:00:07.37,0:00:09.72,Cap,,0,0,0,,with a single default.
+Dialogue: 0,0:00:09.72,0:00:12.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 910 l 681 910 b 688 910 695 916 695 924 l 695 961 b 695 969 688 975 681 975 l 39 975 b 32 975 25 969 25 961 l 25 924 b 25 916 32 910 39 910{\p0}
+Dialogue: 1,0:00:09.72,0:00:12.20,Cap,,0,0,0,,The engine's old tone mapper —
+Dialogue: 0,0:00:12.20,0:00:15.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 858 l 674 858 b 682 858 688 864 688 872 l 688 961 b 688 969 682 975 674 975 l 46 975 b 38 975 32 969 32 961 l 32 872 b 32 864 38 858 46 858{\p0}
+Dialogue: 1,0:00:12.20,0:00:15.09,Cap,,0,0,0,,a plain curve from an earlier era\N—
+Dialogue: 0,0:00:15.09,0:00:19.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 71 858 l 649 858 b 656 858 663 864 663 872 l 663 961 b 663 969 656 975 649 975 l 71 975 b 64 975 57 969 57 961 l 57 872 b 57 864 64 858 71 858{\p0}
+Dialogue: 1,0:00:15.09,0:00:19.48,Cap,,0,0,0,,was replaced by a filmic tone\Nmapper matching ACES,
+Dialogue: 0,0:00:19.48,0:00:22.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 63 910 l 657 910 b 665 910 671 916 671 924 l 671 961 b 671 969 665 975 657 975 l 63 975 b 55 975 49 969 49 961 l 49 924 b 49 916 55 910 63 910{\p0}
+Dialogue: 1,0:00:19.48,0:00:22.02,Cap,,0,0,0,,switched on for every project.
+Dialogue: 0,0:00:22.02,0:00:26.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 858 l 687 858 b 695 858 701 864 701 872 l 701 961 b 701 969 695 975 687 975 l 33 975 b 25 975 19 969 19 961 l 19 872 b 19 864 25 858 33 858{\p0}
+Dialogue: 1,0:00:22.02,0:00:26.28,Cap,,0,0,0,,Epic's release notes describe the\Nfull path the frame now took:
+Dialogue: 0,0:00:26.28,0:00:29.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 65 858 l 655 858 b 663 858 669 864 669 872 l 669 961 b 669 969 663 975 655 975 l 65 975 b 57 975 51 969 51 961 l 51 872 b 51 864 57 858 65 858{\p0}
+Dialogue: 1,0:00:26.28,0:00:29.87,Cap,,0,0,0,,through a look modification, a\Nreference rendering,
+Dialogue: 0,0:00:29.87,0:00:34.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 688 858 694 864 694 872 l 694 961 b 694 969 688 975 680 975 l 40 975 b 32 975 26 969 26 961 l 26 872 b 26 864 32 858 40 858{\p0}
+Dialogue: 1,0:00:29.87,0:00:34.72,Cap,,0,0,0,,and an output stage — the ACES\Npipeline, running in real time —
+Dialogue: 0,0:00:34.72,0:00:40.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 50 858 l 670 858 b 678 858 684 864 684 872 l 684 961 b 684 969 678 975 670 975 l 50 975 b 42 975 36 969 36 961 l 36 872 b 36 864 42 858 50 858{\p0}
+Dialogue: 1,0:00:34.72,0:00:40.59,Cap,,0,0,0,,with routes prepared for HDR\Ndisplays at 1000 and 2000 nits.
+Dialogue: 0,0:00:40.59,0:00:41.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 250 910 l 470 910 b 478 910 484 916 484 924 l 484 961 b 484 969 478 975 470 975 l 250 975 b 242 975 236 969 236 961 l 236 924 b 236 916 242 910 250 910{\p0}
+Dialogue: 1,0:00:40.59,0:00:41.46,Cap,,0,0,0,,Overnight,
+Dialogue: 0,0:00:41.46,0:00:45.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 54 858 l 666 858 b 674 858 680 864 680 872 l 680 961 b 680 969 674 975 666 975 l 54 975 b 46 975 40 969 40 961 l 40 872 b 40 864 46 858 54 858{\p0}
+Dialogue: 1,0:00:41.46,0:00:45.09,Cap,,0,0,0,,real-time graphics adopted the\Nfilm industry's rendering:
+Dialogue: 0,0:00:45.09,0:00:48.13,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 45 858 l 675 858 b 682 858 689 864 689 872 l 689 961 b 689 969 682 975 675 975 l 45 975 b 38 975 31 969 31 961 l 31 872 b 31 864 38 858 45 858{\p0}
+Dialogue: 1,0:00:45.09,0:00:48.13,Cap,,0,0,0,,highlights that roll off instead of\Nclipping,
+Dialogue: 0,0:00:48.13,0:00:50.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 50 858 l 670 858 b 678 858 684 864 684 872 l 684 961 b 684 969 678 975 670 975 l 50 975 b 42 975 36 969 36 961 l 36 872 b 36 864 42 858 50 858{\p0}
+Dialogue: 1,0:00:48.13,0:00:50.98,Cap,,0,0,0,,saturated colors that keep their\Nmanners,
+Dialogue: 0,0:00:50.98,0:00:54.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 57 858 l 663 858 b 671 858 677 864 677 872 l 677 961 b 677 969 671 975 663 975 l 57 975 b 49 975 43 969 43 961 l 43 872 b 43 864 49 858 57 858{\p0}
+Dialogue: 1,0:00:50.98,0:00:54.46,Cap,,0,0,0,,a picture that looks shot rather\Nthan computed.
+Dialogue: 0,0:00:54.46,0:00:57.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 74 858 l 646 858 b 654 858 660 864 660 872 l 660 961 b 660 969 654 975 646 975 l 74 975 b 66 975 60 969 60 961 l 60 872 b 60 864 66 858 74 858{\p0}
+Dialogue: 1,0:00:54.46,0:00:57.87,Cap,,0,0,0,,Projects could switch the old\Nbehavior back with a single
+Dialogue: 0,0:00:57.87,0:01:01.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 87 858 l 633 858 b 641 858 647 864 647 872 l 647 961 b 647 969 641 975 633 975 l 87 975 b 79 975 73 969 73 961 l 73 872 b 73 864 79 858 87 858{\p0}
+Dialogue: 1,0:00:57.87,0:01:01.22,Cap,,0,0,0,,console setting, and almost\Nnobody did.
+Dialogue: 0,0:01:01.22,0:01:05.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 61 858 l 659 858 b 666 858 673 864 673 872 l 673 961 b 673 969 666 975 659 975 l 61 975 b 54 975 47 969 47 961 l 47 872 b 47 864 54 858 61 858{\p0}
+Dialogue: 1,0:01:01.22,0:01:05.35,Cap,,0,0,0,,The film curve simply became\Nwhat Unreal looked like.
+Dialogue: 0,0:01:05.35,0:01:08.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 128 858 l 592 858 b 599 858 606 864 606 872 l 606 961 b 606 969 599 975 592 975 l 128 975 b 121 975 114 969 114 961 l 114 872 b 114 864 121 858 128 858{\p0}
+Dialogue: 1,0:01:05.35,0:01:08.20,Cap,,0,0,0,,It also quietly ended an\Nargument:
+Dialogue: 0,0:01:08.20,0:01:10.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 53 858 l 667 858 b 675 858 681 864 681 872 l 681 961 b 681 969 675 975 667 975 l 53 975 b 45 975 39 969 39 961 l 39 872 b 39 864 45 858 53 858{\p0}
+Dialogue: 1,0:01:08.20,0:01:10.22,Cap,,0,0,0,,game engines had treated tone\Nmapping
+Dialogue: 0,0:01:10.22,0:01:12.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 108 910 l 612 910 b 620 910 626 916 626 924 l 626 961 b 626 969 620 975 612 975 l 108 975 b 100 975 94 969 94 961 l 94 924 b 94 916 100 910 108 910{\p0}
+Dialogue: 1,0:01:10.22,0:01:12.72,Cap,,0,0,0,,as a local rendering trick,
+Dialogue: 0,0:01:12.72,0:01:14.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 78 858 l 642 858 b 650 858 656 864 656 872 l 656 961 b 656 969 650 975 642 975 l 78 975 b 70 975 64 969 64 961 l 64 872 b 64 864 70 858 78 858{\p0}
+Dialogue: 1,0:01:12.72,0:01:14.50,Cap,,0,0,0,,and film had treated it as the\Nheart of the image.
+Dialogue: 0,0:01:14.50,0:01:19.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 76 858 l 644 858 b 651 858 658 864 658 872 l 658 961 b 658 969 651 975 644 975 l 76 975 b 69 975 62 969 62 961 l 62 872 b 62 864 69 858 76 858{\p0}
+Dialogue: 1,0:01:14.50,0:01:19.98,Cap,,0,0,0,,4.15 declared them the same\Nsubject.

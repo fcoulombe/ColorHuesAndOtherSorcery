@@ -1,0 +1,323 @@
+1
+00:00:00,000 --> 00:00:04,978
+BC7 is what happens when the fixed block stops apologizing.
+
+2
+00:00:04,978 --> 00:00:09,217
+It arrived with DirectX 11 in 2009 —
+
+3
+00:00:09,217 --> 00:00:13,870
+OpenGL and Vulkan know it as BPTC — and spends one hundred
+
+4
+00:00:13,870 --> 00:00:18,543
+and twenty-eight bits on a four-by-four tile:
+
+5
+00:00:18,543 --> 00:00:20,522
+eight bits per texel.
+
+6
+00:00:20,522 --> 00:00:22,891
+That is double the rate of B C one,
+
+7
+00:00:22,891 --> 00:00:27,783
+and only four times smaller than the uncompressed thirty-two-bit
+
+8
+00:00:27,783 --> 00:00:29,043
+texture.
+
+9
+00:00:29,043 --> 00:00:31,739
+Nobody spends that much by accident.
+
+10
+00:00:31,739 --> 00:00:35,304
+The older formats chased the smallest texture;
+
+11
+00:00:35,304 --> 00:00:41,217
+BC7 chases the cleanest rebuild, at a rate a desktop can afford.
+
+12
+00:00:41,217 --> 00:00:45,348
+Microsoft calls it high-quality compression for RGB
+
+13
+00:00:45,348 --> 00:00:50,630
+and RGBA data, and the specification is strict:
+
+14
+00:00:50,630 --> 00:00:53,043
+the hardware must be bit accurate,
+
+15
+00:00:53,043 --> 00:00:56,109
+returning exactly the colors the document describes,
+
+16
+00:00:56,109 --> 00:00:58,435
+on every chip.
+
+17
+00:00:58,435 --> 00:01:01,065
+What those bits buy is choice:
+
+18
+00:01:01,065 --> 00:01:04,935
+the block is not one scheme but a small toolbox,
+
+19
+00:01:04,935 --> 00:01:07,130
+and the first tool is the mode.
+
+20
+00:01:07,842 --> 00:01:11,581
+Each block opens by declaring its mode — eight of them,
+
+21
+00:01:11,581 --> 00:01:15,842
+written in the block's first bits — and the mode is a budget.
+
+22
+00:01:15,842 --> 00:01:18,994
+It decides how the bits divide among endpoints,
+
+23
+00:01:18,994 --> 00:01:21,364
+indices and everything else,
+
+24
+00:01:21,364 --> 00:01:24,168
+and different blocks can choose differently.
+
+25
+00:01:24,168 --> 00:01:25,712
+Endpoints come first,
+
+26
+00:01:25,712 --> 00:01:29,385
+stored at a precision the older formats never had:
+
+27
+00:01:29,385 --> 00:01:32,755
+four to seven bits per channel, mode by mode,
+
+28
+00:01:32,755 --> 00:01:35,472
+with some modes adding a shared extra bit
+
+29
+00:01:35,472 --> 00:01:38,842
+that lifts every endpoint component at once.
+
+30
+00:01:38,842 --> 00:01:43,733
+Then each texel carries an index, two, three or four bits wide,
+
+31
+00:01:43,733 --> 00:01:45,038
+choosing among four,
+
+32
+00:01:45,038 --> 00:01:49,429
+eight or sixteen steps along the line between its endpoints.
+
+33
+00:01:49,429 --> 00:01:52,864
+Wider indices draw a smoother gradient;
+
+34
+00:01:52,864 --> 00:01:56,190
+narrower ones leave more bits for the endpoints.
+
+35
+00:01:56,190 --> 00:01:59,929
+A soft sky wants many steps between two colors;
+
+36
+00:01:59,929 --> 00:02:03,146
+a face wants the colors themselves precise.
+
+37
+00:02:03,146 --> 00:02:07,168
+So the format refuses to choose once: eight budgets,
+
+38
+00:02:07,168 --> 00:02:11,885
+block by block, matched to the picture sixteen texels at a time.
+
+39
+00:02:11,885 --> 00:02:14,494
+But one line, however well funded,
+
+40
+00:02:14,494 --> 00:02:18,755
+describes only one gradient — and real blocks contain edges.
+
+41
+00:02:19,510 --> 00:02:22,836
+So BC7 lets a block split.
+
+42
+00:02:22,836 --> 00:02:24,336
+In the partitioned modes,
+
+43
+00:02:24,336 --> 00:02:28,771
+the sixteen texels are divided into two or three subsets —
+
+44
+00:02:28,771 --> 00:02:32,640
+three at most — and every subset gets its own endpoints
+
+45
+00:02:32,640 --> 00:02:35,249
+and its own line of colors.
+
+46
+00:02:35,249 --> 00:02:37,423
+A block that holds both a dark roof
+
+47
+00:02:37,423 --> 00:02:41,619
+and a bright wall no longer averages them into one muddy
+
+48
+00:02:41,619 --> 00:02:46,184
+gradient; each side is rebuilt from its own endpoints.
+
+49
+00:02:46,184 --> 00:02:48,423
+The split is not drawn freely.
+
+50
+00:02:48,423 --> 00:02:52,662
+The encoder picks from fixed tables of partition shapes —
+
+51
+00:02:52,662 --> 00:02:56,662
+sixteen patterns in one mode, sixty-four in most others —
+
+52
+00:02:56,662 --> 00:03:01,488
+so the block stores only which pattern, not the pattern itself.
+
+53
+00:03:01,488 --> 00:03:04,619
+Partitions cost bits: more subsets,
+
+54
+00:03:04,619 --> 00:03:09,010
+more endpoints to describe, fewer bits left for indices.
+
+55
+00:03:09,010 --> 00:03:11,510
+The modes argue it three ways:
+
+56
+00:03:11,510 --> 00:03:15,901
+three subsets with modest endpoints, two with richer ones,
+
+57
+00:03:15,901 --> 00:03:18,532
+one pair with the widest indices.
+
+58
+00:03:18,532 --> 00:03:23,184
+What remains is the channel the older formats handled worst —
+
+59
+00:03:23,184 --> 00:03:23,488
+alpha.
+
+60
+00:03:24,502 --> 00:03:28,850
+Alpha gets three treatments, and the mode chooses among them.
+
+61
+00:03:28,850 --> 00:03:33,045
+Some blocks spend nothing on it: alpha decodes as fully opaque,
+
+62
+00:03:33,045 --> 00:03:35,111
+every bit to color.
+
+63
+00:03:35,111 --> 00:03:37,676
+Some interpolate alpha together with color,
+
+64
+00:03:37,676 --> 00:03:42,045
+from the same endpoints, when transparency follows the picture.
+
+65
+00:03:42,045 --> 00:03:44,002
+And some encode alpha separately,
+
+66
+00:03:44,002 --> 00:03:48,741
+as its own scalar channel, with its own endpoints and indices —
+
+67
+00:03:48,741 --> 00:03:53,350
+and two rotation bits that swap which channel plays that role.
+
+68
+00:03:53,350 --> 00:03:54,111
+Together,
+
+69
+00:03:54,111 --> 00:03:58,111
+they make the desktop quality standard for color textures:
+
+70
+00:03:58,111 --> 00:04:00,132
+at eight bits per texel,
+
+71
+00:04:00,132 --> 00:04:02,785
+an encoder lands close enough to the original
+
+72
+00:04:02,785 --> 00:04:06,306
+that engine albedo maps default to it.
+
+73
+00:04:06,306 --> 00:04:07,611
+It has a sibling.
+
+74
+00:04:07,611 --> 00:04:12,002
+BC6H, from the HDR color data story,
+
+75
+00:04:12,002 --> 00:04:16,589
+is the BPTC family turned toward light itself,
+
+76
+00:04:16,589 --> 00:04:20,132
+its endpoints half floats instead of fixed point.
+
+77
+00:04:20,132 --> 00:04:24,089
+BC7 is the counterpart for the finished picture —
+
+78
+00:04:24,089 --> 00:04:26,328
+color as the eye will see it.
+
+79
+00:04:26,328 --> 00:04:29,589
+Everything so far has squeezed a still picture.
+
+80
+00:04:29,589 --> 00:04:32,393
+Video has one more dimension to squeeze —
+
+81
+00:04:32,393 --> 00:04:34,893
+and that is where video codecs come in.

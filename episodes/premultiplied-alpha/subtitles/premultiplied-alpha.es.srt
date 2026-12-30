@@ -1,0 +1,291 @@
+1
+00:00:00,000 --> 00:00:03,239
+Toda operación over gasta una multiplicación.
+
+2
+00:00:03,239 --> 00:00:07,961
+Antes de que un píxel frontal pueda mezclarse, su color se pondera por su alfa:
+
+3
+00:00:07,961 --> 00:00:11,739
+un verde cubierto a la mitad aporta la mitad de su verde.
+
+4
+00:00:11,739 --> 00:00:13,177
+El artículo de Porter
+
+5
+00:00:13,177 --> 00:00:18,211
+y Duff preguntó por qué esa multiplicación debía repetirse en cada paso de cada
+
+6
+00:00:18,211 --> 00:00:21,087
+composición, cuando podía hacerse una vez, por adelantado.
+
+7
+00:00:21,087 --> 00:00:23,696
+Eso es el alfa premultiplicado.
+
+8
+00:00:23,696 --> 00:00:24,668
+En alfa directo,
+
+9
+00:00:24,668 --> 00:00:28,880
+los canales de color guardan el color de la superficie a plena intensidad,
+
+10
+00:00:28,880 --> 00:00:30,500
+con el alfa mantenido aparte.
+
+11
+00:00:30,500 --> 00:00:31,332
+Toma un píxel
+
+12
+00:00:31,332 --> 00:00:34,935
+que es setenta por ciento verde con un cincuenta por ciento de cobertura.
+
+13
+00:00:34,935 --> 00:00:39,543
+El alfa directo almacena verde punto siete, alfa punto cinco.
+
+14
+00:00:39,543 --> 00:00:45,461
+El premultiplicado almacena el producto: verde punto tres cinco, alfa punto cinco:
+
+15
+00:00:45,461 --> 00:00:48,913
+el color ya escalado por su cobertura.
+
+16
+00:00:48,913 --> 00:00:53,982
+Es la cantidad de luz que este píxel realmente aporta —su emisión—
+
+17
+00:00:53,982 --> 00:00:57,783
+y el alfa es lo que bloquea: su oclusión.
+
+18
+00:00:57,783 --> 00:00:59,792
+La fórmula de over se colapsa:
+
+19
+00:00:59,792 --> 00:01:03,474
+front over back se convierte en el color almacenado del frontal,
+
+20
+00:01:03,474 --> 00:01:07,826
+más el color almacenado del trasero por uno menos el alfa del frontal.
+
+21
+00:01:07,826 --> 00:01:12,108
+La premultiplicación no es una optimización colocada encima del álgebra;
+
+22
+00:01:12,108 --> 00:01:16,391
+es la forma en la que el álgebra fue escrita.
+
+23
+00:01:17,039 --> 00:01:21,090
+La ganancia aparece en el momento en que una imagen se redimensiona,
+
+24
+00:01:21,090 --> 00:01:22,778
+se desenfoca o se filtra.
+
+25
+00:01:22,778 --> 00:01:28,756
+Filtrar promedia los píxeles vecinos, y los vecinos incluyen los transparentes.
+
+26
+00:01:28,756 --> 00:01:29,903
+En alfa directo,
+
+27
+00:01:29,903 --> 00:01:34,109
+un píxel totalmente transparente aún lleva un color a plena intensidad:
+
+28
+00:01:34,109 --> 00:01:37,169
+el rojo alrededor del borde de un sprite.
+
+29
+00:01:37,169 --> 00:01:42,343
+Se supone que ese color es invisible, pero el promedio no lo sabe.
+
+30
+00:01:42,343 --> 00:01:47,126
+Encoge la imagen y los colores invisibles sangran hacia los visibles:
+
+31
+00:01:47,126 --> 00:01:49,735
+al sprite le crece un halo.
+
+32
+00:01:49,735 --> 00:01:52,375
+Los píxeles semitransparentes también se ponderan mal:
+
+33
+00:01:52,375 --> 00:01:57,278
+su color cuenta como si estuviera por completo, por encima de su cobertura.
+
+34
+00:01:57,278 --> 00:02:00,800
+El alfa premultiplicado hace el promedio honesto.
+
+35
+00:02:00,800 --> 00:02:06,028
+El color almacenado de un píxel transparente ya es cero —escalado hasta desaparecer
+
+36
+00:02:06,028 --> 00:02:10,452
+por su alfa— así que no aporta nada a ningún promedio.
+
+37
+00:02:10,452 --> 00:02:14,589
+El episodio ocho culpó a las franjas de mezclar en el espacio gamma;
+
+38
+00:02:14,589 --> 00:02:18,409
+las franjas también crecen dondequiera que se filtren imágenes con alfa directo.
+
+39
+00:02:18,409 --> 00:02:24,387
+Mismo síntoma, causa diferente: el último episodio de esta sección los separa.
+
+40
+00:02:25,114 --> 00:02:27,227
+El almacenamiento premultiplicado puede decir algo
+
+41
+00:02:27,227 --> 00:02:30,397
+que el alfa directo no puede decir en absoluto.
+
+42
+00:02:30,397 --> 00:02:34,810
+Considera un píxel que guarda color real con un alfa de cero.
+
+43
+00:02:34,810 --> 00:02:39,509
+En alfa directo ese píxel es una contradicción —totalmente transparente y,
+
+44
+00:02:39,509 --> 00:02:43,353
+sin embargo, coloreado— y las herramientas descartan su color.
+
+45
+00:02:43,353 --> 00:02:50,071
+En términos premultiplicados es preciso: algo que emite luz pero no bloquea nada.
+
+46
+00:02:50,071 --> 00:02:51,266
+La llama de una vela.
+
+47
+00:02:51,266 --> 00:02:52,440
+Un destello de lente.
+
+48
+00:02:52,440 --> 00:02:54,484
+Un resplandor.
+
+49
+00:02:54,484 --> 00:02:57,538
+OpenEXR está construido exactamente sobre esta lectura:
+
+50
+00:02:57,538 --> 00:03:01,901
+cada canal de color se almacena premultiplicado por el alfa,
+
+51
+00:03:01,901 --> 00:03:06,701
+y un píxel con color pero alfa cero es legal ahí.
+
+52
+00:03:06,701 --> 00:03:10,288
+En los búferes flotantes, deja de ser una preferencia.
+
+53
+00:03:10,288 --> 00:03:14,631
+Los píxeles de media precisión flotante pueden guardar valores en los miles,
+
+54
+00:03:14,631 --> 00:03:18,974
+y un alfa de cero sobre valores así es una fuga cargada:
+
+55
+00:03:18,974 --> 00:03:23,679
+filtra la imagen y los miles invisibles se promedian en sus vecinos visibles.
+
+56
+00:03:23,679 --> 00:03:28,114
+En flotante, el premultiplicado es casi obligatorio.
+
+57
+00:03:28,866 --> 00:03:31,605
+La premultiplicación no es gratuita.
+
+58
+00:03:31,605 --> 00:03:35,492
+Exprimir el color a través de un alfa pequeño cuesta precisión:
+
+59
+00:03:35,492 --> 00:03:37,966
+el color almacenado es un número pequeño,
+
+60
+00:03:37,966 --> 00:03:43,975
+y si la imagen se aclara después o se le quita el alfa, la tosquedad se nota.
+
+61
+00:03:43,975 --> 00:03:48,048
+Recuperar el color directo significa dividir por el alfa —
+
+62
+00:03:48,048 --> 00:03:53,344
+con alfa cero la división falla, y el color original se ha ido.
+
+63
+00:03:53,344 --> 00:03:56,757
+Nada de esto importa mientras los datos se queden en flotante.
+
+64
+00:03:56,757 --> 00:04:02,689
+En archivos de ocho bits los formatos se dividen: PNG almacena directo,
+
+65
+00:04:02,689 --> 00:04:08,127
+OpenEXR almacena premultiplicado, y ninguno de los dos archivos anuncia cuál.
+
+66
+00:04:08,127 --> 00:04:13,540
+Confunde los dos y la misma imagen se compone dos veces multiplicada
+
+67
+00:04:13,540 --> 00:04:17,149
+y demasiado oscura, o nunca multiplicada y deslavada.
+
+68
+00:04:17,149 --> 00:04:22,412
+Y el píxel premultiplicado más extraño —color sin oclusión alguna—
+
+69
+00:04:22,412 --> 00:04:24,518
+resulta ser una puerta.
+
+70
+00:04:24,518 --> 00:04:26,895
+Es exactamente como los efectos aditivos,
+
+71
+00:04:26,895 --> 00:04:31,651
+los resplandores y las llamas se almacenan dentro de la misma imagen
+
+72
+00:04:31,651 --> 00:04:33,236
+que la mezcla ordinaria.
+
+73
+00:04:33,236 --> 00:04:34,996
+Ese es el siguiente episodio.

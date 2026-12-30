@@ -1,0 +1,335 @@
+1
+00:00:00,000 --> 00:00:04,870
+Existe um mundo de gestão de cor mais antigo do que o do cinema,
+
+2
+00:00:04,870 --> 00:00:06,609
+e vive nele há anos.
+
+3
+00:00:06,609 --> 00:00:10,700
+No início dos anos noventa, a edição eletrónica colocou um scanner,
+
+4
+00:00:10,700 --> 00:00:14,047
+um monitor e uma impressora em cada secretária —
+
+5
+00:00:14,047 --> 00:00:17,022
+e nenhum dos dois concordava sobre a cor.
+
+6
+00:00:17,022 --> 00:00:20,754
+O vermelho no ecrã não era o vermelho no papel,
+
+7
+00:00:20,754 --> 00:00:23,739
+e a correção de cada fornecedor era privada.
+
+8
+00:00:23,739 --> 00:00:30,800
+Em 1993, oito empresas — Adobe, Agfa, Apple, Kodak, Microsoft, Silicon Graphics,
+
+9
+00:00:30,800 --> 00:00:33,154
+Sun e Taligent —
+
+10
+00:00:33,154 --> 00:00:39,039
+fundaram o International Color Consortium para construir uma resposta aberta:
+
+11
+00:00:39,039 --> 00:00:40,804
+o perfil ICC.
+
+12
+00:00:40,804 --> 00:00:44,958
+Um perfil é um ficheiro pequeno que regista como um dispositivo,
+
+13
+00:00:44,958 --> 00:00:50,245
+ou um espaço de cor, realmente se comporta: qual vermelho é o seu vermelho,
+
+14
+00:00:50,245 --> 00:00:54,022
+como os seus tons sobem, onde o seu gamut termina.
+
+15
+00:00:54,022 --> 00:00:58,232
+Os primeiros perfis chegaram em 1994, construídos sobre o formato de perfil
+
+16
+00:00:58,232 --> 00:01:02,092
+que a Apple tinha desenhado para o seu sistema ColorSync —
+
+17
+00:01:02,092 --> 00:01:05,250
+e o ColorSync adotou o formato partilhado em troca,
+
+18
+00:01:05,250 --> 00:01:09,109
+e foi assim que o formato de ficheiro de um consórcio
+
+19
+00:01:09,109 --> 00:01:11,565
+se tornou a língua comum do desktop.
+
+20
+00:01:12,283 --> 00:01:18,109
+Um perfil nunca descreve o seu dispositivo apenas nos termos do próprio dispositivo.
+
+21
+00:01:18,109 --> 00:01:23,924
+Cada perfil mapeia entre o espaço do seu dispositivo e uma referência partilhada:
+
+22
+00:01:23,924 --> 00:01:26,609
+o espaço de ligação de perfis.
+
+23
+00:01:26,609 --> 00:01:31,378
+O espaço de ligação é o CIELAB ou o CIEXYZ —
+
+24
+00:01:31,378 --> 00:01:34,412
+a colorimetria dos fundamentos desta série —
+
+25
+00:01:34,412 --> 00:01:38,314
+ancorado a um único branco de referência, o D50,
+
+26
+00:01:38,314 --> 00:01:41,783
+a luz do dia padrão das artes gráficas.
+
+27
+00:01:41,783 --> 00:01:47,168
+Por isso uma conversão nunca é um salto direto do scanner para a impressora:
+
+28
+00:01:47,168 --> 00:01:51,399
+o perfil do scanner leva a imagem ao espaço de ligação,
+
+29
+00:01:51,399 --> 00:01:55,631
+e o perfil da impressora leva-a para fora do outro lado.
+
+30
+00:01:55,631 --> 00:01:58,728
+Quaisquer dois dispositivos com perfil podem encontrar-se,
+
+31
+00:01:58,728 --> 00:02:01,826
+porque ambos concordaram em encontrar-se no meio.
+
+32
+00:02:01,826 --> 00:02:06,734
+Onde as duas pontas eram iluminadas por brancos diferentes,
+
+33
+00:02:06,734 --> 00:02:12,733
+uma transformação de adaptação cromática — a transformação de Bradford —
+
+34
+00:02:12,733 --> 00:02:14,370
+traduz entre elas.
+
+35
+00:02:14,370 --> 00:02:18,566
+E o software que faz este trabalho, o módulo de gestão de cor,
+
+36
+00:02:18,566 --> 00:02:22,763
+já está em todo o lado: o ColorSync dentro dos sistemas da Apple,
+
+37
+00:02:22,763 --> 00:02:25,345
+o motor próprio da Adobe dentro do Photoshop,
+
+38
+00:02:25,345 --> 00:02:30,833
+e um módulo de código aberto chamado Little CMS a levar as mesmas ideias a todas as
+
+39
+00:02:30,833 --> 00:02:31,479
+outras plataformas.
+
+40
+00:02:31,479 --> 00:02:34,959
+Os perfis também viajam com a obra: um JPEG,
+
+41
+00:02:34,959 --> 00:02:39,986
+um PNG ou um PDF pode carregar o seu perfil incorporado no ficheiro,
+
+42
+00:02:39,986 --> 00:02:44,240
+para que a imagem chegue com a sua própria descrição anexada.
+
+43
+00:02:44,970 --> 00:02:49,057
+Nenhuma conversão entre dispositivos reais pode ser perfeita.
+
+44
+00:02:49,057 --> 00:02:55,875
+O gamut da impressora é mais pequeno do que o do monitor, e algo tem de ceder —
+
+45
+00:02:55,875 --> 00:02:59,663
+por isso um perfil carrega não um mapeamento mas vários,
+
+46
+00:02:59,663 --> 00:03:04,209
+um para cada intenção de renderização: uma política declarada de como errar.
+
+47
+00:03:04,209 --> 00:03:07,313
+A percetual comprime todo o gamut para caber,
+
+48
+00:03:07,313 --> 00:03:11,970
+mantendo intactas as relações entre as cores — a escolha da fotografia.
+
+49
+00:03:11,970 --> 00:03:17,344
+A colorimétrica relativa mantém cada cor que cabe exatamente como ela é,
+
+50
+00:03:17,344 --> 00:03:20,927
+e corta as que não podem vir junto.
+
+51
+00:03:20,927 --> 00:03:24,998
+A colorimétrica absoluta recusa até adaptar o ponto de branco,
+
+52
+00:03:24,998 --> 00:03:29,883
+para que um dispositivo possa provar outro, tonalidade do papel e tudo.
+
+53
+00:03:29,883 --> 00:03:33,474
+A de saturação protege a vivacidade sobre a exatidão,
+
+54
+00:03:33,474 --> 00:03:36,666
+para gráficos e diagramas que precisam de gritar.
+
+55
+00:03:36,666 --> 00:03:42,834
+O próprio perfil é um objeto binário arrumado: um cabeçalho fixo de 128 bytes,
+
+56
+00:03:42,834 --> 00:03:47,239
+depois uma tabela de conteúdos, depois os dados etiquetados —
+
+57
+00:03:47,239 --> 00:03:49,883
+curvas e tabelas de consulta —
+
+58
+00:03:49,883 --> 00:03:53,847
+com as letras acsp escritas dentro dele como assinatura,
+
+59
+00:03:53,847 --> 00:03:58,253
+para que o software saiba o que está a segurar.
+
+60
+00:03:58,253 --> 00:04:03,266
+O formato ainda é mantido hoje: a especificação atual, de 2022,
+
+61
+00:04:03,266 --> 00:04:10,557
+é a versão de perfil 4.4 — e o mesmo texto é publicado como norma ISO.
+
+62
+00:04:11,283 --> 00:04:15,548
+Coloque os dois mundos desta secção lado a lado,
+
+63
+00:04:15,548 --> 00:04:18,392
+e as filosofias encaram direções opostas.
+
+64
+00:04:18,392 --> 00:04:23,528
+Um perfil ICC descreve um dispositivo — este scanner, aquela impressora,
+
+65
+00:04:23,528 --> 00:04:29,131
+o seu monitor — na linguagem do espaço de ligação, em D50.
+
+66
+00:04:29,131 --> 00:04:35,653
+Gere imagens acabadas: uma conversão de cada vez, entre duas pontas conhecidas.
+
+67
+00:04:35,653 --> 00:04:41,392
+A sua casa é a imagem fixa — a fotografia, a prova, a página impressa.
+
+68
+00:04:41,392 --> 00:04:44,609
+O OpenColorIO descreve, em vez disso, um pipeline:
+
+69
+00:04:44,609 --> 00:04:47,425
+uma configuração de espaços referidos à cena,
+
+70
+00:04:47,425 --> 00:04:53,457
+onde a imagem não está acabada de todo — ainda é luz de uma cena,
+
+71
+00:04:53,457 --> 00:04:58,283
+a passar por uma dúzia de ferramentas a caminho de uma renderização
+
+72
+00:04:58,283 --> 00:05:00,696
+que acontece uma vez, no fim.
+
+73
+00:05:00,696 --> 00:05:04,500
+O ICC pergunta: o que é este dispositivo?
+
+74
+00:05:04,500 --> 00:05:08,935
+O OpenColorIO pergunta: o que é esta produção?
+
+75
+00:05:08,935 --> 00:05:13,392
+Nenhum substituiu o outro, porque nunca foram a mesma pergunta.
+
+76
+00:05:13,392 --> 00:05:18,861
+O seu editor de fotos ainda converte através de perfis enquanto um pipeline de
+
+77
+00:05:18,861 --> 00:05:20,424
+cinema corre em configurações,
+
+78
+00:05:20,424 --> 00:05:25,502
+e um artista que trabalha cruza entre os dois mundos todos os dias,
+
+79
+00:05:25,502 --> 00:05:26,674
+habitualmente sem reparar.
+
+80
+00:05:26,674 --> 00:05:33,218
+Esse é o verdadeiro assunto desta secção: a cor em software nunca é automática.
+
+81
+00:05:33,218 --> 00:05:38,375
+Em algum lugar, alguém registou o que os números significam — num perfil,
+
+82
+00:05:38,375 --> 00:05:41,152
+numa configuração, numa página de definições —
+
+83
+00:05:41,152 --> 00:05:44,326
+e cada ferramenta a jusante concordou em lê-lo.
+
+84
+00:05:44,326 --> 00:05:50,544
+Quando as cores estão erradas, é quase sempre porque esse acordo nunca foi feito.

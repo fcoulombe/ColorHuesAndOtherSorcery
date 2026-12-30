@@ -1,0 +1,211 @@
+1
+00:00:00,000 --> 00:00:07,957
+Comece com a falha que esta série já encontrou: no CIELAB, o matiz não fica parado.
+
+2
+00:00:07,957 --> 00:00:13,017
+Mantenha o ângulo de matiz fixo nos azuis e empurre a cor para mais saturação,
+
+3
+00:00:13,017 --> 00:00:16,391
+e o azul que você vê deriva para o roxo.
+
+4
+00:00:16,391 --> 00:00:21,019
+Um espaço pode acertar quase tudo em luminosidade e distância e ainda falhar aqui:
+
+5
+00:00:21,019 --> 00:00:25,978
+o matiz é o que o seu olho acompanha primeiro ao longo de um gradiente.
+
+6
+00:00:25,978 --> 00:00:30,598
+Nos anos 1990, Hung e Berns mediram essa deriva —
+
+7
+00:00:30,598 --> 00:00:35,217
+linhas de matiz percebido constante, desenhadas curvas dentro do Lab.
+
+8
+00:00:35,217 --> 00:00:40,217
+Fritz Ebner e Mark Fairchild se propuseram a corrigir exatamente isso.
+
+9
+00:00:40,217 --> 00:00:43,751
+O espaço deles, publicado em 1998, é o IPT —
+
+10
+00:00:43,751 --> 00:00:47,639
+e ele tem um trabalho acima de todos os outros: cores
+
+11
+00:00:47,639 --> 00:00:53,293
+que parecem de um único matiz devem ficar sobre uma única linha reta a partir do
+
+12
+00:00:53,293 --> 00:00:54,000
+eixo neutro.
+
+13
+00:00:54,745 --> 00:00:56,919
+As letras nomeiam a receita.
+
+14
+00:00:56,919 --> 00:01:03,170
+I é a intensidade, a dimensão de luminosidade; P é a dimensão vermelho-verde,
+
+15
+00:01:03,170 --> 00:01:08,459
+dominada pela resposta protan — a dimensão que os protanopes perdem;
+
+16
+00:01:08,459 --> 00:01:13,267
+e T é a dimensão amarelo-azul, nomeada pela resposta tritan.
+
+17
+00:01:13,267 --> 00:01:17,151
+O nome também se lê como Image Processing Transform — apropriado,
+
+18
+00:01:17,151 --> 00:01:22,093
+porque ele foi feito para ser usado, em trabalhos como o mapeamento de gama.
+
+19
+00:01:22,093 --> 00:01:28,049
+Comece do XYZ, já adaptado à luz do dia D65.
+
+20
+00:01:28,049 --> 00:01:32,609
+Uma matriz de Hunt-Pointer-Estevez transforma XYZ em LMS,
+
+21
+00:01:32,609 --> 00:01:36,028
+sinais modelados a partir dos cones.
+
+22
+00:01:36,028 --> 00:01:42,531
+Cada resposta é elevada à potência com sinal 0,43 — sinal mantido,
+
+23
+00:01:42,531 --> 00:01:43,615
+tamanho comprimido.
+
+24
+00:01:43,615 --> 00:01:49,540
+Uma matriz final as mistura em I, P e T: I vai de zero a um,
+
+25
+00:01:49,540 --> 00:01:53,984
+e P e T vão aproximadamente de menos um a mais um.
+
+26
+00:01:54,737 --> 00:01:55,824
+Agora, o teste.
+
+27
+00:01:55,824 --> 00:02:00,100
+Pegue uma rampa de cores que parecem todas de um único matiz,
+
+28
+00:02:00,100 --> 00:02:04,020
+só que cada vez mais saturadas, e trace onde elas pousam.
+
+29
+00:02:04,020 --> 00:02:10,607
+No plano a* b* do Lab, a linha se curva — principalmente nos azuis.
+
+30
+00:02:10,607 --> 00:02:12,424
+No plano P–T do IPT,
+
+31
+00:02:12,424 --> 00:02:17,147
+a mesma rampa pousa sobre uma linha reta a partir do centro neutro,
+
+32
+00:02:17,147 --> 00:02:22,234
+porque o espaço foi ajustado a esses dados: as medições de Hung e Berns,
+
+33
+00:02:22,234 --> 00:02:25,867
+e os conjuntos de matiz constante de Ebner e Fairchild.
+
+34
+00:02:25,867 --> 00:02:29,848
+Nesses testes, ele igualou as correções de matiz baseadas em tabelas,
+
+35
+00:02:29,848 --> 00:02:32,020
+construídas diretamente a partir dos dados.
+
+36
+00:02:32,020 --> 00:02:34,983
+A correção não quebrou o resto: luminosidade,
+
+37
+00:02:34,983 --> 00:02:40,063
+croma e espaçamento de Munsell eram verificações de projeto, e se mantiveram.
+
+38
+00:02:40,063 --> 00:02:42,865
+Essa retidão não é cosmética: um mapeamento de gama
+
+39
+00:02:42,865 --> 00:02:47,535
+que move uma cor ao longo de uma linha de matiz curvada muda o matiz
+
+40
+00:02:47,535 --> 00:02:48,780
+que ele queria proteger.
+
+41
+00:02:49,526 --> 00:02:54,830
+O IPT nunca se tornou o padrão da indústria que o CIELAB se tornou.
+
+42
+00:02:54,830 --> 00:02:57,093
+Nenhum sistema de perfis passa por ele,
+
+43
+00:02:57,093 --> 00:03:00,004
+e a maioria dos softwares nunca ouviu falar dele.
+
+44
+00:03:00,004 --> 00:03:02,178
+Mas a sua forma sobreviveu.
+
+45
+00:03:02,178 --> 00:03:09,058
+O episódio anterior conheceu o seu descendente: a Dolby pegou a estrutura do IPT —
+
+46
+00:03:09,058 --> 00:03:15,939
+cones, uma potência, eixos oponentes — e a reconstruiu para o vídeo HDR como ICtCp.
+
+47
+00:03:15,939 --> 00:03:20,425
+E o OKLab, antes neste atlas, segue a mesma arquitetura,
+
+48
+00:03:20,425 --> 00:03:25,809
+com seu comportamento de matiz ajustado na mesma tradição de matiz constante.
+
+49
+00:03:25,809 --> 00:03:30,396
+É uma sombra longa para um espaço que quase ninguém distribui.
+
+50
+00:03:30,396 --> 00:03:33,219
+O IPT também faz uma omissão deliberada:
+
+51
+00:03:33,219 --> 00:03:37,656
+ele assume que a adaptação é tratada antes de ele começar.
+
+52
+00:03:37,656 --> 00:03:41,854
+Modelar as próprias condições de visualização é um trabalho maior —
+
+53
+00:03:41,854 --> 00:03:44,526
+e esse trabalho é o próximo: CAM16.

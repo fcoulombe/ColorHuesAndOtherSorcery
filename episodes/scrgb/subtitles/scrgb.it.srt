@@ -1,0 +1,203 @@
+1
+00:00:00,000 --> 00:00:04,680
+sRGB è il linguaggio del colore dello schermo di tutti i giorni,
+
+2
+00:00:04,680 --> 00:00:06,630
+ed è un cortile recintato.
+
+3
+00:00:06,630 --> 00:00:11,416
+Ogni canale va da zero a uno: niente di più scuro del nero,
+
+4
+00:00:11,416 --> 00:00:13,625
+niente di più luminoso del bianco,
+
+5
+00:00:13,625 --> 00:00:18,043
+e nessun colore fuori dal triangolo che disegnano le sue tre primarie.
+
+6
+00:00:18,043 --> 00:00:20,808
+Quel recinto andava bene per le pagine web
+
+7
+00:00:20,808 --> 00:00:24,609
+e gli schermi da ufficio per cui sRGB è stato creato.
+
+8
+00:00:24,609 --> 00:00:29,500
+Non va bene per un tramonto che supera in luminosità il monitor,
+
+9
+00:00:29,500 --> 00:00:34,391
+né per un verde laser saturo che il triangolo semplicemente non contiene.
+
+10
+00:00:34,391 --> 00:00:38,652
+Spingi un colore oltre il recinto e i numeri si tagliano:
+
+11
+00:00:38,652 --> 00:00:42,913
+la luminosità extra e il colore extra vengono semplicemente buttati via.
+
+12
+00:00:42,913 --> 00:00:47,152
+La soluzione ovvia sarebbero primarie nuove e uno standard nuovo.
+
+13
+00:00:47,152 --> 00:00:51,109
+Microsoft e Hewlett-Packard ne hanno scelta una più strana.
+
+14
+00:00:51,861 --> 00:00:55,274
+Hanno tenuto i pali del recinto e rimosso il recinto.
+
+15
+00:00:55,274 --> 00:01:00,187
+scRGB, standardizzato come IEC 61966-2-2 nel 2003,
+
+16
+00:01:00,187 --> 00:01:10,011
+usa esattamente le primarie di sRGB — le stesse cromaticità rossa, verde e blu,
+
+17
+00:01:10,011 --> 00:01:12,818
+lo stesso bianco D65.
+
+18
+00:01:12,818 --> 00:01:15,557
+Ciò che cambia è la retta dei numeri.
+
+19
+00:01:15,557 --> 00:01:20,638
+I valori sono luce lineare — nessuna curva gamma nella codifica di base —
+
+20
+00:01:20,638 --> 00:01:23,904
+e possono scendere sotto zero e salire sopra uno.
+
+21
+00:01:23,904 --> 00:01:28,762
+Una componente negativa suona impossibile — meno di nessun rosso —
+
+22
+00:01:28,762 --> 00:01:35,386
+ma mescolata con verde e blu positivi cade su colori reali fuori dal triangolo sRGB,
+
+23
+00:01:35,386 --> 00:01:38,035
+colori che il recinto teneva fuori.
+
+24
+00:01:38,035 --> 00:01:39,163
+E sopra uno,
+
+25
+00:01:39,163 --> 00:01:44,426
+gli stessi numeri continuano a salire verso una luminosità che sRGB non può dire.
+
+26
+00:01:45,181 --> 00:01:50,824
+La scala ha bisogno di un'ancora, e scRGB prende in prestito quella della famiglia:
+
+27
+00:01:50,824 --> 00:01:56,468
+il bianco a uno, uno, uno è la luminanza di riferimento del display —
+
+28
+00:01:56,468 --> 00:01:59,290
+ottanta candele per metro quadrato, ottanta nit.
+
+29
+00:01:59,290 --> 00:02:04,659
+Quindi l'alta gamma dinamica non è una scala nuova, solo numeri più grandi:
+
+30
+00:02:04,659 --> 00:02:08,377
+un valore di dodici virgola cinque è mille nit.
+
+31
+00:02:08,377 --> 00:02:10,942
+Lo standard definisce due codifiche.
+
+32
+00:02:10,942 --> 00:02:14,719
+La principale memorizza sedici bit per canale, mappati in modo
+
+33
+00:02:14,719 --> 00:02:20,007
+che i numeri vadano da meno un mezzo a poco sotto sette virgola cinque.
+
+34
+00:02:20,007 --> 00:02:22,520
+Circa l'ottanta per cento delle combinazioni
+
+35
+00:02:22,520 --> 00:02:25,870
+che quella codifica può scrivere descrive colori immaginari
+
+36
+00:02:25,870 --> 00:02:27,964
+che nessun occhio può vedere.
+
+37
+00:02:27,964 --> 00:02:30,185
+La seconda forma, scRGB-nl,
+
+38
+00:02:30,185 --> 00:02:37,403
+comprime lo stesso intervallo in dodici bit per canale riutilizzando la curva di
+
+39
+00:02:37,403 --> 00:02:41,290
+trasferimento di sRGB, estesa simmetricamente sotto zero.
+
+40
+00:02:42,043 --> 00:02:47,217
+scRGB è arrivato per la prima volta dentro GDI+ con Windows Vista,
+
+41
+00:02:47,217 --> 00:02:53,684
+e il supporto a quarantotto bit è seguito nei componenti di Windows 7 — Direct3D,
+
+42
+00:02:53,684 --> 00:02:57,565
+il Windows Imaging Component e il Windows Color System.
+
+43
+00:02:57,565 --> 00:03:02,826
+La sua vera casa oggi è il desktop Windows ad alta gamma dinamica.
+
+44
+00:03:02,826 --> 00:03:07,777
+Il compositore fonde le finestre in scRGB a mezza precisione —
+
+45
+00:03:07,777 --> 00:03:12,728
+primarie Rec 709 lineari, valori ben oltre le codifiche intere —
+
+46
+00:03:12,728 --> 00:03:18,130
+così che le alte luci sopravvivano al viaggio verso uno schermo HDR.
+
+47
+00:03:18,130 --> 00:03:23,704
+È lo stesso patto che l'ACEScg dell'episodio precedente ha stretto per il cinema:
+
+48
+00:03:23,704 --> 00:03:27,563
+tenere le primarie che tutti hanno già, restare lineari,
+
+49
+00:03:27,563 --> 00:03:30,565
+e lasciare che i numeri escano dall'intervallo.
+
+50
+00:03:30,565 --> 00:03:36,211
+Ora l'atlante passa dagli spazi di lavoro alla compressione delle immagini —
+
+51
+00:03:36,211 --> 00:03:37,152
+con YCoCg.

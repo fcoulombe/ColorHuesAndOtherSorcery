@@ -1,0 +1,37 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 76 858 l 644 858 b 652 858 658 864 658 872 l 658 961 b 658 969 652 975 644 975 l 76 975 b 68 975 62 969 62 961 l 62 872 b 62 864 68 858 76 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:03.67,Cap,,0,0,0,,Episode Eight ended with a\Nwarning: blend in the stored,
+Dialogue: 0,0:00:03.67,0:00:08.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 858 l 683 858 b 691 858 697 864 697 872 l 697 961 b 697 969 691 975 683 975 l 37 975 b 29 975 23 969 23 961 l 23 872 b 23 864 29 858 37 858{\p0}
+Dialogue: 1,0:00:03.67,0:00:08.15,Cap,,0,0,0,,encoded values, and translucent\Noverlaps come out too dark,
+Dialogue: 0,0:00:08.15,0:00:11.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 51 858 l 669 858 b 677 858 683 864 683 872 l 683 961 b 683 969 677 975 669 975 l 51 975 b 43 975 37 969 37 961 l 37 872 b 37 864 43 858 51 858{\p0}
+Dialogue: 1,0:00:08.15,0:00:11.26,Cap,,0,0,0,,with a visible fringe where they\Nmeet.
+Dialogue: 0,0:00:11.26,0:00:15.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 28 858 l 692 858 b 700 858 706 864 706 872 l 706 961 b 706 969 700 975 692 975 l 28 975 b 20 975 14 969 14 961 l 14 872 b 14 864 20 858 28 858{\p0}
+Dialogue: 1,0:00:11.26,0:00:15.22,Cap,,0,0,0,,This episode returns to the bug in\Nits other home: compositing,
+Dialogue: 0,0:00:15.22,0:00:19.13,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 70 858 l 650 858 b 658 858 664 864 664 872 l 664 961 b 664 969 658 975 650 975 l 70 975 b 62 975 56 969 56 961 l 56 872 b 56 864 62 858 70 858{\p0}
+Dialogue: 1,0:00:15.22,0:00:19.13,Cap,,0,0,0,,where layers are stacked and\Nblended by alpha.
+Dialogue: 0,0:00:19.13,0:00:22.57,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 45 858 l 675 858 b 683 858 689 864 689 872 l 689 961 b 689 969 683 975 675 975 l 45 975 b 37 975 31 969 31 961 l 31 872 b 31 864 37 858 45 858{\p0}
+Dialogue: 1,0:00:19.13,0:00:22.57,Cap,,0,0,0,,The values in an ordinary image\Nare not light.
+Dialogue: 0,0:00:22.57,0:00:26.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 61 858 l 659 858 b 667 858 673 864 673 872 l 673 961 b 673 969 667 975 659 975 l 61 975 b 53 975 47 969 47 961 l 47 872 b 47 864 53 858 61 858{\p0}
+Dialogue: 1,0:00:22.57,0:00:26.04,Cap,,0,0,0,,They are gamma-encoded —\Ncompressed by a power curve
+Dialogue: 0,0:00:26.04,0:00:30.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 55 858 l 665 858 b 672 858 679 864 679 872 l 679 961 b 679 969 672 975 665 975 l 55 975 b 48 975 41 969 41 961 l 41 872 b 41 864 48 858 55 858{\p0}
+Dialogue: 1,0:00:26.04,0:00:30.17,Cap,,0,0,0,,that spends few bits where the\Neye is most sensitive.
+Dialogue: 0,0:00:30.17,0:00:32.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 92 858 l 628 858 b 635 858 642 864 642 872 l 642 961 b 642 969 635 975 628 975 l 92 975 b 85 975 78 969 78 961 l 78 872 b 78 864 85 858 92 858{\p0}
+Dialogue: 1,0:00:30.17,0:00:32.96,Cap,,0,0,0,,Compositing is nothing but\Narithmetic:
+Dialogue: 0,0:00:32.96,0:00:38.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 689 858 695 864 695 872 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 872 b 25 864 31 858 39 858{\p0}
+Dialogue: 1,0:00:32.96,0:00:38.00,Cap,,0,0,0,,coverage-weighted averages,\Npixel after pixel, layer after layer.
+Dialogue: 0,0:00:38.00,0:00:40.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 111 858 l 609 858 b 616 858 623 864 623 872 l 623 961 b 623 969 616 975 609 975 l 111 975 b 104 975 97 969 97 961 l 97 872 b 97 864 104 858 111 858{\p0}
+Dialogue: 1,0:00:38.00,0:00:40.48,Cap,,0,0,0,,Run the averaging on the\Nencoded numbers
+Dialogue: 0,0:00:40.48,0:00:42.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 81 910 l 639 910 b 647 910 653 916 653 924 l 653 961 b 653 969 647 975 639 975 l 81 975 b 73 975 67 969 67 961 l 67 924 b 67 916 73 910 81 910{\p0}
+Dialogue: 1,0:00:40.48,0:00:42.85,Cap,,0,0,0,,and every translucent edge,
+Dialogue: 0,0:00:42.85,0:00:45.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 60 858 l 660 858 b 668 858 674 864 674 872 l 674 961 b 674 969 668 975 660 975 l 60 975 b 52 975 46 969 46 961 l 46 872 b 46 864 52 858 60 858{\p0}
+Dialogue: 1,0:00:42.85,0:00:45.35,Cap,,0,0,0,,every soft shadow inherits the\Nerror.

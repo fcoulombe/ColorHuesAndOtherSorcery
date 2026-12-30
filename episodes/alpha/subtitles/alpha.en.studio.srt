@@ -1,0 +1,267 @@
+1
+00:00:10,000 --> 00:00:12,652
+Two pictures have to share one pixel.
+
+2
+00:00:12,652 --> 00:00:15,130
+Glass hangs over a landscape.
+
+3
+00:00:15,130 --> 00:00:17,674
+A window floats over the desktop.
+
+4
+00:00:17,674 --> 00:00:22,391
+Neither wins outright — the pixel ends up a mix of both.
+
+5
+00:00:22,391 --> 00:00:24,348
+What sets the proportions?
+
+6
+00:00:24,348 --> 00:00:27,848
+A number travels with the front picture: alpha.
+
+7
+00:00:27,848 --> 00:00:30,565
+Alpha runs from zero to one.
+
+8
+00:00:30,565 --> 00:00:33,478
+Zero means the pixel is fully transparent —
+
+9
+00:00:33,478 --> 00:00:36,261
+nothing of it reaches the final picture.
+
+10
+00:00:36,261 --> 00:00:38,457
+One means fully opaque —
+
+11
+00:00:38,457 --> 00:00:41,043
+it covers what is behind it completely.
+
+12
+00:00:41,043 --> 00:00:44,500
+And everything between is partial: half there,
+
+13
+00:00:44,500 --> 00:00:45,935
+a quarter there.
+
+14
+00:00:45,935 --> 00:00:49,065
+RGB says what a pixel is.
+
+15
+00:00:49,065 --> 00:00:52,957
+Alpha says whether, and how much, it shows up at all.
+
+16
+00:00:53,684 --> 00:00:56,771
+Alpha is more than a transparency dial.
+
+17
+00:00:56,771 --> 00:01:00,706
+Glass, smoke and shadow are not shapes with hard edges,
+
+18
+00:01:00,706 --> 00:01:04,141
+but they still let part of what is behind through
+
+19
+00:01:04,141 --> 00:01:06,554
+and add some of themselves.
+
+20
+00:01:06,554 --> 00:01:09,054
+One number drives all of it.
+
+21
+00:01:09,054 --> 00:01:13,206
+A pixel's color says what light it carries: so much red,
+
+22
+00:01:13,206 --> 00:01:15,510
+so much green, so much blue.
+
+23
+00:01:15,510 --> 00:01:18,814
+Alpha is a fourth number, stored beside the color,
+
+24
+00:01:18,814 --> 00:01:21,575
+and it answers a different question:
+
+25
+00:01:21,575 --> 00:01:24,945
+how much of this pixel is actually there?
+
+26
+00:01:24,945 --> 00:01:29,641
+In an eight-bit file that scale has two hundred and fifty-six steps,
+
+27
+00:01:29,641 --> 00:01:33,314
+and the four channels travel together so routinely
+
+28
+00:01:33,314 --> 00:01:38,575
+that the bundle has a name of its own: RGBA,
+
+29
+00:01:38,575 --> 00:01:40,988
+the A riding along behind the color.
+
+30
+00:01:41,720 --> 00:01:45,568
+Film compositors kept this record before computers did:
+
+31
+00:01:45,568 --> 00:01:49,111
+every element shot for a composite carried a matte saying
+
+32
+00:01:49,111 --> 00:01:52,068
+where the element was and was not.
+
+33
+00:01:52,068 --> 00:01:55,959
+Alpha is that matte, kept for every pixel.
+
+34
+00:01:55,959 --> 00:01:58,350
+The alpha channel was introduced in the late nineteen
+
+35
+00:01:58,350 --> 00:01:59,677
+seventies,
+
+36
+00:01:59,677 --> 00:02:02,546
+at the New York Institute of Technology's Computer
+
+37
+00:02:02,546 --> 00:02:07,111
+Graphics Lab, by Alvy Ray Smith and Ed Catmull.
+
+38
+00:02:07,111 --> 00:02:09,307
+Smith later explained the name:
+
+39
+00:02:09,307 --> 00:02:13,177
+the classic interpolation formula writes the mix with the Greek
+
+40
+00:02:13,177 --> 00:02:19,003
+letter alpha — alpha times A, plus one minus alpha times B.
+
+41
+00:02:19,003 --> 00:02:22,198
+Compositing one image over another is exactly
+
+42
+00:02:22,198 --> 00:02:27,307
+that interpolation, so the value controlling it, stored per pixel,
+
+43
+00:02:27,307 --> 00:02:29,155
+took the letter's name.
+
+44
+00:02:29,155 --> 00:02:30,568
+In nineteen eighty-four,
+
+45
+00:02:30,568 --> 00:02:34,959
+Thomas Porter and Tom Duff gave the idea its full algebra —
+
+46
+00:02:34,959 --> 00:02:37,416
+the subject of Episode Twenty-Four.
+
+47
+00:02:37,416 --> 00:02:41,437
+But everything in that algebra stands on this one number:
+
+48
+00:02:41,437 --> 00:02:46,133
+a stored, per-pixel answer to the question of how much is there.
+
+49
+00:02:46,865 --> 00:02:47,995
+Alpha sounds simple,
+
+50
+00:02:47,995 --> 00:02:51,713
+and the trouble starts with a choice it forces.
+
+51
+00:02:51,713 --> 00:02:56,082
+When a pixel is only half there and its color is green,
+
+52
+00:02:56,082 --> 00:02:59,213
+what exactly do the color channels hold?
+
+53
+00:02:59,213 --> 00:03:02,995
+One answer: the color itself, at full strength,
+
+54
+00:03:02,995 --> 00:03:04,756
+with alpha kept separate —
+
+55
+00:03:04,756 --> 00:03:08,669
+the green the surface would have if you saw all of it.
+
+56
+00:03:08,669 --> 00:03:13,517
+That is called straight alpha, and it is how PNG stores it.
+
+57
+00:03:13,517 --> 00:03:17,887
+The other answer: the color already scaled by its alpha —
+
+58
+00:03:17,887 --> 00:03:22,626
+half-strength green, because only half of it will ever be seen.
+
+59
+00:03:22,626 --> 00:03:24,517
+That is premultiplied alpha,
+
+60
+00:03:24,517 --> 00:03:28,561
+and whole industries store it that way instead.
+
+61
+00:03:28,561 --> 00:03:30,756
+The two look identical on a shelf
+
+62
+00:03:30,756 --> 00:03:33,561
+and behave differently in the math —
+
+63
+00:03:33,561 --> 00:03:37,104
+Episode Twenty-Five is devoted to the difference.
+
+64
+00:03:37,104 --> 00:03:40,865
+If every pixel knows how much of it is there,
+
+65
+00:03:40,865 --> 00:03:42,995
+in what order do you stack the layers?
+
+66
+00:03:42,995 --> 00:03:46,713
+Painters answered that centuries before computers —
+
+67
+00:03:46,713 --> 00:03:49,778
+and the next episode borrows their method.

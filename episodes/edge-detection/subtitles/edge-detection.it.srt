@@ -1,0 +1,279 @@
+1
+00:00:00,000 --> 00:00:05,239
+Questa sezione esiste per una domanda legittima: Sobel è un filtro?
+
+2
+00:00:05,239 --> 00:00:09,109
+Sì — e la risposta è la sezione in miniatura.
+
+3
+00:00:09,109 --> 00:00:14,349
+Sobel è un filtro nel senso della convoluzione: due griglie di pesi,
+
+4
+00:00:14,349 --> 00:00:19,152
+fatte scorrere sull'immagine, ogni uscita una somma ponderata di un intorno.
+
+5
+00:00:19,152 --> 00:00:24,017
+Non è un filtro nel senso del campionamento degli episodi sul filtraggio:
+
+6
+00:00:24,017 --> 00:00:27,261
+quelli ricostruiscono un segnale tra i suoi campioni.
+
+7
+00:00:27,261 --> 00:00:29,109
+Sobel non ricostruisce nulla.
+
+8
+00:00:29,109 --> 00:00:30,261
+Misura.
+
+9
+00:00:30,261 --> 00:00:34,392
+La sua uscita non è un'immagine migliore, ma un rapporto:
+
+10
+00:00:34,392 --> 00:00:38,522
+quanto velocemente cambia la luminosità qui, e in quale direzione?
+
+11
+00:00:38,522 --> 00:00:42,196
+È di quel rapporto che è fatta la rilevazione dei bordi.
+
+12
+00:00:42,196 --> 00:00:46,248
+Un bordo è un luogo dove la luminosità cambia bruscamente —
+
+13
+00:00:46,248 --> 00:00:48,826
+e i cambiamenti bruschi sono raramente incidenti.
+
+14
+00:00:48,826 --> 00:00:54,318
+Marcano la struttura di una scena: dove un oggetto finisce e un altro inizia,
+
+15
+00:00:54,318 --> 00:00:57,848
+una piega in una superficie, un cambio di materiale.
+
+16
+00:00:57,848 --> 00:01:01,304
+Trova i cambiamenti, e hai lo scheletro dell'immagine.
+
+17
+00:01:02,102 --> 00:01:05,146
+Misurare il cambiamento significa prendere una derivata:
+
+18
+00:01:05,146 --> 00:01:10,798
+il kernel più semplice è lungo tre celle: meno uno, zero, uno —
+
+19
+00:01:10,798 --> 00:01:13,841
+sottrarre il vicino sinistro da quello destro.
+
+20
+00:01:13,841 --> 00:01:17,928
+Un terreno piatto dà zero; una rampa dà la sua pendenza.
+
+21
+00:01:17,928 --> 00:01:23,309
+Ma una differenza nuda è un amplificatore di rumore: un pixel caldo,
+
+22
+00:01:23,309 --> 00:01:25,102
+e la derivata urla.
+
+23
+00:01:25,102 --> 00:01:28,414
+Gli operatori pratici levigano mentre derivano —
+
+24
+00:01:28,414 --> 00:01:33,145
+mediando attraverso la direzione di misura, differenziando lungo di essa.
+
+25
+00:01:33,145 --> 00:01:36,645
+Le differenze centrali usano le tre celle nude.
+
+26
+00:01:36,645 --> 00:01:41,645
+L'operatore di Prewitt allarga la levigatura a tre voti uguali.
+
+27
+00:01:41,645 --> 00:01:47,018
+L'operatore di Sobel pesa il voto centrale il doppio — uno, due, uno —
+
+28
+00:01:47,018 --> 00:01:51,624
+la stessa piccola forma a campana della griglia più piccola dell'episodio gaussiano.
+
+29
+00:01:51,624 --> 00:01:55,068
+Quella ponderazione rende la risposta di Sobel più stabile,
+
+30
+00:01:55,068 --> 00:01:59,276
+e la sua direzione più equilibrata, dei suoi cugini più semplici.
+
+31
+00:01:59,276 --> 00:02:02,945
+Ogni operatore funziona come due convoluzioni, una per asse:
+
+32
+00:02:02,945 --> 00:02:06,613
+quanto velocemente cambia la luminosità da sinistra a destra,
+
+33
+00:02:06,613 --> 00:02:09,059
+e quanto velocemente dall'alto in basso.
+
+34
+00:02:09,059 --> 00:02:12,993
+Due numeri per pixel — bastano per descrivere il cambiamento completamente.
+
+35
+00:02:14,010 --> 00:02:18,972
+L'operatore di Sobel viene da un intervento del millenovecentosessantotto di Irwin
+
+36
+00:02:18,972 --> 00:02:24,836
+Sobel e Gary Feldman, a Stanford — da un articolo mai pubblicato formalmente.
+
+37
+00:02:24,836 --> 00:02:27,923
+Sono due griglie tre per tre.
+
+38
+00:02:27,923 --> 00:02:32,935
+La prima, chiamala G x, sottrae la colonna sinistra dalla colonna destra,
+
+39
+00:02:32,935 --> 00:02:37,947
+con la riga centrale contata due volte e la colonna centrale azzerata:
+
+40
+00:02:37,947 --> 00:02:41,705
+risponde a quanto velocemente cambia la luminosità orizzontalmente —
+
+41
+00:02:41,705 --> 00:02:43,793
+i bordi verticali si accendono.
+
+42
+00:02:43,793 --> 00:02:48,250
+La seconda, G y, è la stessa griglia girata su un lato,
+
+43
+00:02:48,250 --> 00:02:52,706
+che risponde per il cambiamento verticale — i bordi orizzontali si accendono.
+
+44
+00:02:52,706 --> 00:02:57,699
+Ogni griglia si fattorizza — una levigatura uno-due-uno in una direzione,
+
+45
+00:02:57,699 --> 00:03:03,146
+per una differenza meno-uno-zero-uno nell'altra — il che rende la coppia separabile,
+
+46
+00:03:03,146 --> 00:03:07,684
+ed economica: il trucco in due passaggi dell'episodio sul kernel.
+
+47
+00:03:07,684 --> 00:03:09,532
+La magnitudine del gradiente —
+
+48
+00:03:09,532 --> 00:03:14,706
+la radice quadrata di G x al quadrato più G y al quadrato —
+
+49
+00:03:14,706 --> 00:03:17,662
+è la forza del cambiamento, cieca alla direzione.
+
+50
+00:03:17,662 --> 00:03:22,972
+La direzione del gradiente dice in che verso la luminosità sale più velocemente —
+
+51
+00:03:22,972 --> 00:03:24,488
+perpendicolare al bordo stesso.
+
+52
+00:03:25,393 --> 00:03:31,176
+Una magnitudine a ogni pixel non è ancora una mappa di bordi; restano due decisioni.
+
+53
+00:03:31,176 --> 00:03:33,133
+La prima è una soglia:
+
+54
+00:03:33,133 --> 00:03:37,045
+quanto forte deve essere un cambiamento per contare come bordo?
+
+55
+00:03:37,045 --> 00:03:41,523
+Impostala bassa, e rumore e texture inondano come falsi bordi.
+
+56
+00:03:41,523 --> 00:03:45,436
+Impostala alta, e i bordi reali si rompono in frammenti.
+
+57
+00:03:45,436 --> 00:03:48,729
+Poi l'assottigliamento: un cambiamento forte copre diversi pixel,
+
+58
+00:03:48,729 --> 00:03:53,668
+così i rilevatori mantengono solo il picco lungo la direzione del gradiente,
+
+59
+00:03:53,668 --> 00:03:57,371
+riducendo i bordi a curve di un solo pixel.
+
+60
+00:03:57,371 --> 00:04:01,140
+Assembla l'intera pipeline — levigatura gaussiana, misura del gradiente,
+
+61
+00:04:01,140 --> 00:04:04,909
+assottigliamento, e una soglia a due livelli che lascia
+
+62
+00:04:04,909 --> 00:04:09,516
+che i bordi forti garantiscano per le loro deboli continuazioni —
+
+63
+00:04:09,516 --> 00:04:13,284
+e hai il rilevatore di Canny, pubblicato nel millenovecentottantasei.
+
+64
+00:04:13,284 --> 00:04:16,582
+Una famiglia rivale lavora dalla derivata seconda:
+
+65
+00:04:16,582 --> 00:04:19,408
+gli attraversamenti dello zero del laplaciano,
+
+66
+00:04:19,408 --> 00:04:23,647
+avvolti intorno a una gaussiana nell'operatore di Marr–Hildreth —
+
+67
+00:04:23,647 --> 00:04:26,002
+oggi soprattutto di interesse storico.
+
+68
+00:04:26,002 --> 00:04:31,436
+Ogni kernel finora è stato fisso — gli stessi pesi a ogni pixel.
+
+69
+00:04:31,436 --> 00:04:35,128
+L'ultimo filtro di questa sezione calcola i suoi pesi da capo,
+
+70
+00:04:35,128 --> 00:04:36,806
+a ogni pixel che tocca.

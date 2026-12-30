@@ -1,0 +1,323 @@
+1
+00:00:00,000 --> 00:00:03,826
+Every codec episode to come will make the same promise in
+
+2
+00:00:03,826 --> 00:00:08,130
+different words: the same picture, for fewer bits.
+
+3
+00:00:08,130 --> 00:00:10,413
+Fewer bits is easy to count.
+
+4
+00:00:10,413 --> 00:00:12,609
+The same picture is not —
+
+5
+00:00:12,609 --> 00:00:18,543
+and the industry's number is peak signal to noise ratio: PSNR.
+
+6
+00:00:18,543 --> 00:00:22,435
+It needs two pictures, the original and processed copy,
+
+7
+00:00:22,435 --> 00:00:24,761
+and asks the question of them.
+
+8
+00:00:24,761 --> 00:00:28,326
+Pixel by pixel, how far apart are they?
+
+9
+00:00:28,326 --> 00:00:32,239
+Square each difference, average them over the whole picture:
+
+10
+00:00:32,239 --> 00:00:35,152
+that is the mean squared error.
+
+11
+00:00:35,152 --> 00:00:38,043
+Then PSNR dresses it up.
+
+12
+00:00:38,043 --> 00:00:42,804
+It compares that error against the largest signal — 255,
+
+13
+00:00:42,804 --> 00:00:47,065
+for an eight-bit picture — and reports it in decibels.
+
+14
+00:00:47,065 --> 00:00:49,957
+No error, and the score is infinite.
+
+15
+00:00:49,957 --> 00:00:53,065
+Lossy compression of pictures lands between thirty
+
+16
+00:00:53,065 --> 00:00:54,783
+and fifty decibels.
+
+17
+00:00:54,783 --> 00:00:56,652
+Higher is closer.
+
+18
+00:00:56,652 --> 00:00:58,457
+That is the entire metric.
+
+19
+00:00:58,457 --> 00:01:02,435
+No model of the eye, no content — arithmetic.
+
+20
+00:01:03,784 --> 00:01:08,480
+So blunt an instrument runs an industry — for real reasons.
+
+21
+00:01:08,480 --> 00:01:14,023
+PSNR is cheap: it costs nothing to compute, on any hardware.
+
+22
+00:01:14,023 --> 00:01:16,501
+It is unambiguous: two laboratories,
+
+23
+00:01:16,501 --> 00:01:18,567
+given the same two pictures,
+
+24
+00:01:18,567 --> 00:01:23,241
+get the same number to the last decimal — no viewer panels,
+
+25
+00:01:23,241 --> 00:01:24,545
+no arguments.
+
+26
+00:01:24,545 --> 00:01:28,088
+It is smooth: make the picture a little worse,
+
+27
+00:01:28,088 --> 00:01:29,936
+the number slides a little —
+
+28
+00:01:29,936 --> 00:01:33,980
+a perfect dial for an encoder to optimise against.
+
+29
+00:01:33,980 --> 00:01:37,023
+Inside one encoder, on one piece of content,
+
+30
+00:01:37,023 --> 00:01:40,306
+comparing two settings of the same machine,
+
+31
+00:01:40,306 --> 00:01:45,241
+error is the question, and PSNR answers it exactly.
+
+32
+00:01:45,241 --> 00:01:47,610
+Standards were tuned against it.
+
+33
+00:01:47,610 --> 00:01:50,719
+The trouble is not that the metric lies.
+
+34
+00:01:50,719 --> 00:01:54,306
+The trouble is the step taken after computing it:
+
+35
+00:01:54,306 --> 00:01:57,871
+reading a fidelity score as a quality score.
+
+36
+00:01:57,871 --> 00:01:59,436
+How good it looks.
+
+37
+00:01:59,436 --> 00:02:01,197
+Those are different questions,
+
+38
+00:02:01,197 --> 00:02:04,414
+and that gap is where PSNR falls apart.
+
+39
+00:02:05,524 --> 00:02:08,611
+In 2004, Wang, Bovik,
+
+40
+00:02:08,611 --> 00:02:12,567
+Sheikh and Simoncelli published a demonstration of the gap.
+
+41
+00:02:12,567 --> 00:02:17,133
+They took one photograph of a boat and damaged it five ways,
+
+42
+00:02:17,133 --> 00:02:22,046
+tuned so all five carried exactly the same mean squared error.
+
+43
+00:02:22,046 --> 00:02:24,154
+One was brightened slightly.
+
+44
+00:02:24,154 --> 00:02:26,241
+One had its contrast stretched.
+
+45
+00:02:26,241 --> 00:02:27,611
+One was blurred.
+
+46
+00:02:27,611 --> 00:02:29,828
+One was compressed as JPEG.
+
+47
+00:02:29,828 --> 00:02:32,785
+One was sprinkled with specks of noise.
+
+48
+00:02:32,785 --> 00:02:36,872
+To PSNR, the five carry the same error and score.
+
+49
+00:02:36,872 --> 00:02:41,154
+To anyone looking, they are not remotely alike.
+
+50
+00:02:41,154 --> 00:02:43,720
+The brightened boat looks untouched.
+
+51
+00:02:43,720 --> 00:02:47,481
+The blurred and JPEG boats look visibly damaged.
+
+52
+00:02:47,481 --> 00:02:52,002
+The metric cannot tell them apart: its error has no address —
+
+53
+00:02:52,002 --> 00:02:55,394
+it knows how much the numbers moved, but not where,
+
+54
+00:02:55,394 --> 00:02:59,611
+nor whether the damage sits in flat sky or busy texture.
+
+55
+00:02:59,611 --> 00:03:02,850
+Human vision is not a pixel comparator.
+
+56
+00:03:02,850 --> 00:03:06,524
+It is a structure extractor — reading edges,
+
+57
+00:03:06,524 --> 00:03:08,328
+judging the damage it does to them.
+
+58
+00:03:08,328 --> 00:03:12,437
+A metric that ignores structure scores a ruined picture
+
+59
+00:03:12,437 --> 00:03:14,481
+and a retouched one alike.
+
+60
+00:03:15,656 --> 00:03:20,982
+Their answer was the structural similarity index — SSIM.
+
+61
+00:03:20,982 --> 00:03:25,199
+Instead of pixels, it compares windows, three ways:
+
+62
+00:03:25,199 --> 00:03:27,265
+their brightness, their contrast,
+
+63
+00:03:27,265 --> 00:03:31,830
+and whether their patterns rise and fall together — the structure.
+
+64
+00:03:31,830 --> 00:03:36,026
+Multiply the three judgements, slide the window, and average:
+
+65
+00:03:36,026 --> 00:03:40,417
+a score between zero and one, where one means identical.
+
+66
+00:03:40,417 --> 00:03:45,699
+On the five boats, SSIM separates what PSNR merged:
+
+67
+00:03:45,699 --> 00:03:48,656
+the brightened picture scores near the top,
+
+68
+00:03:48,656 --> 00:03:51,091
+the damaged ones fall away.
+
+69
+00:03:51,091 --> 00:03:54,678
+It is not an eye — later metrics, learned from viewers,
+
+70
+00:03:54,678 --> 00:03:55,786
+do better —
+
+71
+00:03:55,786 --> 00:04:00,526
+but it proved a metric must model vision before its numbers track
+
+72
+00:04:00,526 --> 00:04:02,482
+what vision reports.
+
+73
+00:04:02,482 --> 00:04:05,699
+So what is PSNR still for?
+
+74
+00:04:05,699 --> 00:04:11,178
+A fast fidelity check inside one system, on one content set.
+
+75
+00:04:11,178 --> 00:04:13,895
+Read it as that: a fine instrument.
+
+76
+00:04:13,895 --> 00:04:16,047
+Read it as 'how good does it look',
+
+77
+00:04:16,047 --> 00:04:20,091
+and it certifies damage it cannot see.
+
+78
+00:04:20,091 --> 00:04:22,765
+The next question is the color one:
+
+79
+00:04:22,765 --> 00:04:28,547
+not how far apart pictures are, but how different two colors look.
+
+80
+00:04:28,547 --> 00:04:30,395
+That difference has a metric —
+
+81
+00:04:30,395 --> 00:04:34,091
+and a fifty-year argument about how to compute it.

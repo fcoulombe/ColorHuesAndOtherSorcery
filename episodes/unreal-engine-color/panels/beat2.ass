@@ -1,0 +1,55 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:05.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 45 858 l 675 858 b 683 858 689 864 689 872 l 689 961 b 689 969 683 975 675 975 l 45 975 b 37 975 31 969 31 961 l 31 872 b 31 864 37 858 45 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:05.00,Cap,,0,0,0,,Inside the engine, the rule is the\None this whole section runs on:
+Dialogue: 0,0:00:05.00,0:00:10.56,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 858 l 687 858 b 695 858 701 864 701 872 l 701 961 b 701 969 695 975 687 975 l 33 975 b 25 975 19 969 19 961 l 19 872 b 19 864 25 858 33 858{\p0}
+Dialogue: 1,0:00:05.00,0:00:10.56,Cap,,0,0,0,,the renderer works in linear HDR,\Nand the tone mapper is a view,
+Dialogue: 0,0:00:10.56,0:00:12.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 185 910 l 535 910 b 543 910 549 916 549 924 l 549 961 b 549 969 543 975 535 975 l 185 975 b 177 975 171 969 171 961 l 171 924 b 171 916 177 910 185 910{\p0}
+Dialogue: 1,0:00:10.56,0:00:12.35,Cap,,0,0,0,,not a destination.
+Dialogue: 0,0:00:12.35,0:00:15.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 94 858 l 626 858 b 634 858 640 864 640 872 l 640 961 b 640 969 634 975 626 975 l 94 975 b 86 975 80 969 80 961 l 80 872 b 80 864 86 858 94 858{\p0}
+Dialogue: 1,0:00:12.35,0:00:15.67,Cap,,0,0,0,,An Unreal scene holds real\Nranges —
+Dialogue: 0,0:00:15.67,0:00:20.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 80 858 l 640 858 b 647 858 654 864 654 872 l 654 961 b 654 969 647 975 640 975 l 80 975 b 73 975 66 969 66 961 l 66 872 b 66 864 73 858 80 858{\p0}
+Dialogue: 1,0:00:15.67,0:00:20.17,Cap,,0,0,0,,a lamplit interior and a sunlit\Nstreet in the same frame,
+Dialogue: 0,0:00:20.17,0:00:23.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 62 858 l 658 858 b 665 858 672 864 672 872 l 672 961 b 672 969 665 975 658 975 l 62 975 b 55 975 48 969 48 961 l 48 872 b 48 864 55 858 62 858{\p0}
+Dialogue: 1,0:00:20.17,0:00:23.41,Cap,,0,0,0,,emissive surfaces far brighter\Nthan one —
+Dialogue: 0,0:00:23.41,0:00:25.93,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 57 858 l 663 858 b 671 858 677 864 677 872 l 677 961 b 677 969 671 975 663 975 l 57 975 b 49 975 43 969 43 961 l 43 872 b 43 864 49 858 57 858{\p0}
+Dialogue: 1,0:00:23.41,0:00:25.93,Cap,,0,0,0,,and none of it is clipped by the\Nrenderer.
+Dialogue: 0,0:00:25.93,0:00:30.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 689 858 695 864 695 872 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 872 b 25 864 31 858 39 858{\p0}
+Dialogue: 1,0:00:25.93,0:00:30.04,Cap,,0,0,0,,The filmic curve is applied at the\Nend, as the frame is presented,
+Dialogue: 0,0:00:30.04,0:00:33.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 80 858 l 640 858 b 648 858 654 864 654 872 l 654 961 b 654 969 648 975 640 975 l 80 975 b 72 975 66 969 66 961 l 66 872 b 66 864 72 858 80 858{\p0}
+Dialogue: 1,0:00:30.04,0:00:33.98,Cap,,0,0,0,,alongside the color grading\Ncontrols in the post-process
+Dialogue: 0,0:00:33.98,0:00:37.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 105 858 l 615 858 b 623 858 629 864 629 872 l 629 961 b 629 969 623 975 615 975 l 105 975 b 97 975 91 969 91 961 l 91 872 b 91 864 97 858 105 858{\p0}
+Dialogue: 1,0:00:33.98,0:00:37.35,Cap,,0,0,0,,volumes: exposure, white\Nbalance,
+Dialogue: 0,0:00:37.35,0:00:42.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 48 858 l 672 858 b 680 858 686 864 686 872 l 686 961 b 686 969 680 975 672 975 l 48 975 b 40 975 34 969 34 961 l 34 872 b 34 864 40 858 48 858{\p0}
+Dialogue: 1,0:00:37.35,0:00:42.35,Cap,,0,0,0,,the lift and gain of the grade, all\Noperating around the curve.
+Dialogue: 0,0:00:42.35,0:00:46.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 693 858 699 864 699 872 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 872 b 21 864 27 858 35 858{\p0}
+Dialogue: 1,0:00:42.35,0:00:46.04,Cap,,0,0,0,,Exposure behaves like exposure,\Ntoo: open up a stop,
+Dialogue: 0,0:00:46.04,0:00:49.30,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 55 858 l 665 858 b 672 858 679 864 679 872 l 679 961 b 679 969 672 975 665 975 l 55 975 b 48 975 41 969 41 961 l 41 872 b 41 864 48 858 55 858{\p0}
+Dialogue: 1,0:00:46.04,0:00:49.30,Cap,,0,0,0,,and twice the light reaches the\Ncurve.
+Dialogue: 0,0:00:49.30,0:00:52.06,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 91 858 l 629 858 b 637 858 643 864 643 872 l 643 961 b 643 969 637 975 629 975 l 91 975 b 83 975 77 969 77 961 l 77 872 b 77 864 83 858 91 858{\p0}
+Dialogue: 1,0:00:49.30,0:00:52.06,Cap,,0,0,0,,Textures follow the familiar\Ndiscipline:
+Dialogue: 0,0:00:52.06,0:00:54.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 68 858 l 652 858 b 660 858 666 864 666 872 l 666 961 b 666 969 660 975 652 975 l 68 975 b 60 975 54 969 54 961 l 54 872 b 54 864 60 858 68 858{\p0}
+Dialogue: 1,0:00:52.06,0:00:54.72,Cap,,0,0,0,,color textures are authored in\NsRGB
+Dialogue: 0,0:00:54.72,0:00:58.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 858 l 674 858 b 682 858 688 864 688 872 l 688 961 b 688 969 682 975 674 975 l 46 975 b 38 975 32 969 32 961 l 32 872 b 32 864 38 858 46 858{\p0}
+Dialogue: 1,0:00:54.72,0:00:58.33,Cap,,0,0,0,,and converted into linear on the\Nway in;
+Dialogue: 0,0:00:58.33,0:01:02.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 858 l 684 858 b 692 858 698 864 698 872 l 698 961 b 698 969 692 975 684 975 l 36 975 b 28 975 22 969 22 961 l 22 872 b 22 864 28 858 36 858{\p0}
+Dialogue: 1,0:00:58.33,0:01:02.22,Cap,,0,0,0,,data textures are marked as data\Nand left alone.
+Dialogue: 0,0:01:02.22,0:01:06.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 72 858 l 648 858 b 656 858 662 864 662 872 l 662 961 b 662 969 656 975 648 975 l 72 975 b 64 975 58 969 58 961 l 58 872 b 58 864 64 858 72 858{\p0}
+Dialogue: 1,0:01:02.22,0:01:06.41,Cap,,0,0,0,,And because the scene itself\Nstays linear and unclipped,
+Dialogue: 0,0:01:06.41,0:01:10.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 71 858 l 649 858 b 657 858 663 864 663 872 l 663 961 b 663 969 657 975 649 975 l 71 975 b 63 975 57 969 57 961 l 57 872 b 57 864 63 858 71 858{\p0}
+Dialogue: 1,0:01:06.41,0:01:10.50,Cap,,0,0,0,,the same scene can be\Npresented on an SDR monitor
+Dialogue: 0,0:01:10.50,0:01:14.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 80 858 l 640 858 b 648 858 654 864 654 872 l 654 961 b 654 969 648 975 640 975 l 80 975 b 72 975 66 969 66 961 l 66 872 b 66 864 72 858 80 858{\p0}
+Dialogue: 1,0:01:10.50,0:01:14.61,Cap,,0,0,0,,or an HDR television without\Nbeing re-authored.
+Dialogue: 0,0:01:14.61,0:01:16.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 116 910 l 604 910 b 611 910 618 916 618 924 l 618 961 b 618 969 611 975 604 975 l 116 975 b 109 975 102 969 102 961 l 102 924 b 102 916 109 910 116 910{\p0}
+Dialogue: 1,0:01:14.61,0:01:16.74,Cap,,0,0,0,,The game ships a world.
+Dialogue: 0,0:01:16.74,0:01:18.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 910 l 691 910 b 699 910 705 916 705 924 l 705 961 b 705 969 699 975 691 975 l 29 975 b 21 975 15 969 15 961 l 15 924 b 15 916 21 910 29 910{\p0}
+Dialogue: 1,0:01:16.74,0:01:18.89,Cap,,0,0,0,,The display gets a rendering of it.

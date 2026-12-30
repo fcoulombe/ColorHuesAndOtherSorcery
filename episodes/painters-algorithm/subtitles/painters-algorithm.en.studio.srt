@@ -1,0 +1,315 @@
+1
+00:00:10,000 --> 00:00:13,130
+Ask a painter how to put a landscape on canvas
+
+2
+00:00:13,130 --> 00:00:16,283
+and the method is older than oil paint.
+
+3
+00:00:16,283 --> 00:00:19,717
+Paint the sky and the distant mountains first.
+
+4
+00:00:19,717 --> 00:00:21,783
+Then the meadows in front of them.
+
+5
+00:00:21,783 --> 00:00:24,261
+Then the trees in front of that.
+
+6
+00:00:24,261 --> 00:00:26,196
+Where a nearer thing belongs,
+
+7
+00:00:26,196 --> 00:00:29,283
+it simply covers what is already there —
+
+8
+00:00:29,283 --> 00:00:32,022
+the painter never has to erase.
+
+9
+00:00:32,022 --> 00:00:35,478
+In nineteen seventy-two, Martin Newell, Richard Newell
+
+10
+00:00:35,478 --> 00:00:39,348
+and Tom Sancha proposed the same method for computers,
+
+11
+00:00:39,348 --> 00:00:42,674
+to solve the hidden-surface problem.
+
+12
+00:00:42,674 --> 00:00:45,043
+Their algorithm sorts the scene by depth
+
+13
+00:00:45,043 --> 00:00:50,087
+and draws it back to front, farthest first, nearest last.
+
+14
+00:00:50,087 --> 00:00:54,152
+The method took the painter's name: the painter's algorithm.
+
+15
+00:00:54,152 --> 00:00:55,696
+It is called depth sorting,
+
+16
+00:00:55,696 --> 00:01:00,022
+and it answers the question the last episode set up:
+
+17
+00:01:00,022 --> 00:01:04,022
+given layers that overlap, in what order do you draw them?
+
+18
+00:01:04,965 --> 00:01:10,095
+The sorting sounds like it needs exact distances, and it does not.
+
+19
+00:01:10,095 --> 00:01:13,574
+It asks a simpler question, over and over:
+
+20
+00:01:13,574 --> 00:01:16,704
+does this object hide part of that one?
+
+21
+00:01:16,704 --> 00:01:20,965
+If it does, the hiding object must be painted later.
+
+22
+00:01:20,965 --> 00:01:23,922
+The resulting order is called a depth order,
+
+23
+00:01:23,922 --> 00:01:26,639
+and it only has to respect occlusion —
+
+24
+00:01:26,639 --> 00:01:29,791
+mountains before meadows before trees works,
+
+25
+00:01:29,791 --> 00:01:32,791
+because no meadow ever hides a tree.
+
+26
+00:01:32,791 --> 00:01:34,335
+No per-pixel bookkeeping,
+
+27
+00:01:34,335 --> 00:01:38,052
+no depth stored for every point on the screen —
+
+28
+00:01:38,052 --> 00:01:41,313
+just a sorted list and a canvas.
+
+29
+00:01:41,313 --> 00:01:44,248
+The price is paid in work instead.
+
+30
+00:01:44,248 --> 00:01:47,856
+The algorithm paints every part of every polygon,
+
+31
+00:01:47,856 --> 00:01:50,595
+including the parts that end up buried.
+
+32
+00:01:50,595 --> 00:01:52,074
+In a dense scene,
+
+33
+00:01:52,074 --> 00:01:55,791
+most of what gets drawn is drawn only to be covered —
+
+34
+00:01:55,791 --> 00:01:56,748
+wasted paint.
+
+35
+00:01:57,676 --> 00:02:01,393
+Back-to-front order has a quiet assumption inside it:
+
+36
+00:02:01,393 --> 00:02:03,785
+that a valid order exists.
+
+37
+00:02:03,785 --> 00:02:05,524
+Sometimes it does not.
+
+38
+00:02:05,524 --> 00:02:08,763
+Three long polygons can overlap in a ring —
+
+39
+00:02:08,763 --> 00:02:12,198
+the first covers the second, the second covers the third,
+
+40
+00:02:12,198 --> 00:02:15,937
+and the third, reaching around, covers the first.
+
+41
+00:02:15,937 --> 00:02:20,350
+Ask which one is painted last and every answer is wrong;
+
+42
+00:02:20,350 --> 00:02:23,654
+the ring has no back and no front.
+
+43
+00:02:23,654 --> 00:02:25,567
+Two polygons can pierce each other,
+
+44
+00:02:25,567 --> 00:02:28,546
+like two cards pushed through one another —
+
+45
+00:02:28,546 --> 00:02:33,328
+each in front along part of the overlap, behind along the rest.
+
+46
+00:02:33,328 --> 00:02:35,698
+No sorting fixes either case,
+
+47
+00:02:35,698 --> 00:02:40,133
+because the problem is not the order — it is the pieces.
+
+48
+00:02:40,133 --> 00:02:42,415
+The standard rescue is to cut:
+
+49
+00:02:42,415 --> 00:02:45,676
+split the offending polygons along their intersections until
+
+50
+00:02:45,676 --> 00:02:49,502
+every piece has an unambiguous place.
+
+51
+00:02:49,502 --> 00:02:53,328
+Newell's own extended version of the algorithm does exactly
+
+52
+00:02:53,328 --> 00:02:56,002
+this, testing and cutting as it goes.
+
+53
+00:02:57,032 --> 00:03:00,858
+So why does a breakable algorithm survive?
+
+54
+00:03:00,858 --> 00:03:03,510
+Because once alpha enters the picture,
+
+55
+00:03:03,510 --> 00:03:07,489
+the painter's order is not one option among several —
+
+56
+00:03:07,489 --> 00:03:11,119
+it is the only order the arithmetic allows.
+
+57
+00:03:11,119 --> 00:03:14,793
+For an opaque surface the nearest color is the whole
+
+58
+00:03:14,793 --> 00:03:19,054
+answer, in any order — no sequence required.
+
+59
+00:03:19,054 --> 00:03:24,075
+A transparent surface has no whole answer: its color is a mix,
+
+60
+00:03:24,075 --> 00:03:27,141
+part its own and part whatever shows through —
+
+61
+00:03:27,141 --> 00:03:32,119
+and a mix cannot be computed before its ingredients exist.
+
+62
+00:03:32,119 --> 00:03:35,728
+Picture tinted glass in front of a car's interior:
+
+63
+00:03:35,728 --> 00:03:39,706
+the glass pixel's color is its tint blended with the seat
+
+64
+00:03:39,706 --> 00:03:41,793
+and dashboard behind it.
+
+65
+00:03:41,793 --> 00:03:46,554
+The back color is an input to the arithmetic, not a backdrop.
+
+66
+00:03:46,554 --> 00:03:49,293
+Paint the interior first, the glass over it,
+
+67
+00:03:49,293 --> 00:03:52,162
+and the blend has what it needs.
+
+68
+00:03:52,162 --> 00:03:55,728
+Paint the glass first and it has nothing to blend with —
+
+69
+00:03:55,728 --> 00:03:57,445
+paint the interior after,
+
+70
+00:03:57,445 --> 00:04:01,619
+and the opaque paint buries the glass outright.
+
+71
+00:04:01,619 --> 00:04:03,858
+Over is not commutative —
+
+72
+00:04:03,858 --> 00:04:06,184
+swap the layers and the result changes,
+
+73
+00:04:06,184 --> 00:04:09,858
+because the front coverage is spent first.
+
+74
+00:04:09,858 --> 00:04:15,032
+So wherever alpha is involved — glass, smoke, sprites —
+
+75
+00:04:15,032 --> 00:04:19,315
+the order is forced: back to front, then blend.
+
+76
+00:04:19,315 --> 00:04:22,684
+Renderers settle the opaque world with the Z buffer,
+
+77
+00:04:22,684 --> 00:04:27,010
+pixel by pixel, then do this for everything transparent.
+
+78
+00:04:27,010 --> 00:04:31,315
+The algorithm from nineteen seventy-two survives wherever
+
+79
+00:04:31,315 --> 00:04:34,271
+pictures are stacked instead of carved.

@@ -1,0 +1,13 @@
+Ep25 visuals rework (approved Dec 23, 2026, 18:00 EST) — progress
+[x] Proposal read; current make_clips.py / manifest / timings reviewed
+[x] PIL F-mode resample probed: 1xN resize is degenerate; 2-D resize == separable triangle-kernel mean EXACTLY (max delta 0.0) — zoom-band output texels come from direct kernel means
+[x] Backups: /tmp/ep25work/backup/{make_clips.py.orig, beat1.mp4, beat2.mp4}
+[x] Beat 1 rewrite (chain of 4 backdrop cards x2 runs; tallies x3/x6/x9/x12 vs x0 + storage x3; gate retired; S1 numbers overlay; ride chips / emission-occlusion / formula collapse / closing band kept)
+[x] Beat 2 rewrite (stored-data reveal, zoom band with true kernel means, chained shrink 240->168->118->82->58; strip kept; no "mipmapping" on screen)
+[x] Test frames inspected (28 frames; fixes during pass: formula panel -> two-line layout, S1 overlay panel narrowed off the formula panel, ride-chip ternary precedence bug)
+[x] Clips re-rendered (beat1 109.70 s, beat2 83.23 s; full decode clean)
+[x] Verification (tallies x12/x0/x3 at holds; stacks pixel-identical in-process, rendered mean diff 1.52 = codec noise; zoom texel (83.5,50.5,84.9) vs kernel mean (85.7,50.8,85.0); reveal == stored arrays max diff 1.0; fringe means rendered 58px straight (86.7,42.2,57.0) vs premult (96.3,40.0,40.0); portrait band legible)
+[x] Manifest note (dated Dec 23, 2026 rework v2 section appended)
+[x] Mac pushes byte-verified (make_clips.py 57,465 B; clips/beat1.mp4 1,796,332 B; clips/beat2.mp4 651,014 B; manifest.md 13,470 B — all cmp-identical)
+[x] Staging notes.md updated (video NOT replaced; upload HrBtlo8aw8M stands; expected final 382.73 s after Francois's Mac rebuild)
+DONE Dec 23, 2026.

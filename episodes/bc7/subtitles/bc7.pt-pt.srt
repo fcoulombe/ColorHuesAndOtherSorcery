@@ -1,0 +1,291 @@
+1
+00:00:00,000 --> 00:00:04,978
+BC7 é o que acontece quando o bloco fixo deixa de pedir desculpa.
+
+2
+00:00:04,978 --> 00:00:12,528
+Chegou com o DirectX 11 em 2009 — o OpenGL e o Vulkan conhecem-no como BPTC —
+
+3
+00:00:12,528 --> 00:00:18,746
+e gasta cento e vinte e oito bits num bloco de quatro por quatro:
+
+4
+00:00:18,746 --> 00:00:20,522
+oito bits por texel.
+
+5
+00:00:20,522 --> 00:00:23,678
+Isso é o dobro da taxa de B C one,
+
+6
+00:00:23,678 --> 00:00:28,096
+e apenas quatro vezes mais pequeno do que a textura não comprimida de trinta
+
+7
+00:00:28,096 --> 00:00:29,043
+e dois bits.
+
+8
+00:00:29,043 --> 00:00:31,739
+Ninguém gasta tanto por acaso.
+
+9
+00:00:31,739 --> 00:00:35,151
+Os formatos mais antigos procuravam a textura mais pequena;
+
+10
+00:00:35,151 --> 00:00:37,805
+o BC7 procura a reconstrução mais limpa,
+
+11
+00:00:37,805 --> 00:00:41,217
+a uma taxa que um computador desktop pode suportar.
+
+12
+00:00:41,217 --> 00:00:46,956
+A Microsoft chama-lhe compressão de alta qualidade para dados RGB e RGBA,
+
+13
+00:00:46,956 --> 00:00:53,174
+e a especificação é rigorosa: o hardware tem de ser preciso ao bit,
+
+14
+00:00:53,174 --> 00:00:58,435
+devolvendo exatamente as cores que o documento descreve, em cada chip.
+
+15
+00:00:58,435 --> 00:01:02,944
+O que esses bits compram é escolha: o bloco não é um único esquema,
+
+16
+00:01:02,944 --> 00:01:07,130
+mas uma pequena caixa de ferramentas, e a primeira ferramenta é o modo.
+
+17
+00:01:07,842 --> 00:01:11,508
+Cada bloco abre ao declarar o seu modo — são oito,
+
+18
+00:01:11,508 --> 00:01:15,842
+escritos nos primeiros bits do bloco — e o modo é um orçamento.
+
+19
+00:01:15,842 --> 00:01:20,645
+Decide como os bits são divididos entre as extremidades, os índices e tudo o resto,
+
+20
+00:01:20,645 --> 00:01:24,168
+e blocos diferentes na mesma textura podem escolher de forma diferente.
+
+21
+00:01:24,168 --> 00:01:25,417
+As extremidades vêm primeiro,
+
+22
+00:01:25,417 --> 00:01:29,475
+e são armazenadas com uma precisão que os formatos mais antigos nunca tiveram:
+
+23
+00:01:29,475 --> 00:01:32,597
+de quatro a sete bits por canal, modo a modo,
+
+24
+00:01:32,597 --> 00:01:35,407
+com alguns modos a acrescentarem um bit extra partilhado
+
+25
+00:01:35,407 --> 00:01:38,842
+que eleva cada componente de uma extremidade de uma só vez.
+
+26
+00:01:38,842 --> 00:01:43,782
+Depois, cada texel transporta um índice, com dois, três ou quatro bits de largura,
+
+27
+00:01:43,782 --> 00:01:45,194
+a escolher entre quatro,
+
+28
+00:01:45,194 --> 00:01:49,429
+oito ou dezasseis passos ao longo da linha entre as suas extremidades.
+
+29
+00:01:49,429 --> 00:01:52,610
+Índices mais largos desenham um gradiente mais suave;
+
+30
+00:01:52,610 --> 00:01:56,190
+os mais estreitos deixam mais bits para as extremidades.
+
+31
+00:01:56,190 --> 00:01:59,668
+Um céu suave quer muitos passos entre duas cores;
+
+32
+00:01:59,668 --> 00:02:03,146
+um rosto quer que as próprias cores sejam precisas.
+
+33
+00:02:03,146 --> 00:02:07,705
+Por isso, o formato recusa-se a escolher uma única vez: oito orçamentos,
+
+34
+00:02:07,705 --> 00:02:11,885
+bloco a bloco, ajustados à imagem, dezasseis texels de cada vez.
+
+35
+00:02:11,885 --> 00:02:16,694
+Mas uma linha, por mais bem financiada que esteja, descreve apenas um gradiente —
+
+36
+00:02:16,694 --> 00:02:18,755
+e os blocos reais contêm arestas.
+
+37
+00:02:19,510 --> 00:02:22,836
+Por isso, o BC7 permite que um bloco se divida.
+
+38
+00:02:22,836 --> 00:02:23,964
+Nos modos particionados,
+
+39
+00:02:23,964 --> 00:02:29,607
+os dezasseis texels são divididos em dois ou três subconjuntos — no máximo três —
+
+40
+00:02:29,607 --> 00:02:32,616
+e cada subconjunto recebe as suas próprias extremidades
+
+41
+00:02:32,616 --> 00:02:35,249
+e a sua própria linha de cores.
+
+42
+00:02:35,249 --> 00:02:37,900
+Um bloco que contém tanto um telhado escuro
+
+43
+00:02:37,900 --> 00:02:41,876
+como uma parede clara já não os mistura num único gradiente lamacento;
+
+44
+00:02:41,876 --> 00:02:46,184
+cada lado da aresta é reconstruído a partir de extremidades que lhe pertencem.
+
+45
+00:02:46,184 --> 00:02:48,423
+A divisão não é desenhada livremente.
+
+46
+00:02:48,423 --> 00:02:52,115
+O codificador escolhe a partir de tabelas fixas de formas de partição —
+
+47
+00:02:52,115 --> 00:02:55,524
+dezasseis padrões num modo, sessenta e quatro na maioria dos outros —
+
+48
+00:02:55,524 --> 00:02:59,784
+formas que o hardware já conhece, pelo que o bloco armazena apenas qual o padrão,
+
+49
+00:02:59,784 --> 00:03:01,488
+e não o padrão em si.
+
+50
+00:03:01,488 --> 00:03:03,160
+As partições custam bits:
+
+51
+00:03:03,160 --> 00:03:06,085
+mais subconjuntos significam mais extremidades para descrever,
+
+52
+00:03:06,085 --> 00:03:09,010
+e menos bits restantes para os índices.
+
+53
+00:03:09,010 --> 00:03:13,564
+Os modos discutem-no de três maneiras: três subconjuntos com extremidades modestas,
+
+54
+00:03:13,564 --> 00:03:18,532
+dois com extremidades mais ricas, um par com os índices mais largos.
+
+55
+00:03:18,532 --> 00:03:23,488
+O que resta é o canal que os formatos mais antigos tratavam pior — alpha.
+
+56
+00:03:24,502 --> 00:03:28,850
+Alpha recebe três tratamentos, e o modo escolhe entre eles.
+
+57
+00:03:28,850 --> 00:03:32,919
+Alguns blocos não gastam nada com ele: alpha é descodificado como totalmente opaco,
+
+58
+00:03:32,919 --> 00:03:35,111
+e cada bit vai para a cor.
+
+59
+00:03:35,111 --> 00:03:39,733
+Alguns interpolam alpha juntamente com a cor, a partir das mesmas extremidades,
+
+60
+00:03:39,733 --> 00:03:42,045
+quando a transparência acompanha a imagem.
+
+61
+00:03:42,045 --> 00:03:43,758
+E alguns codificam alpha separadamente,
+
+62
+00:03:43,758 --> 00:03:48,554
+como o seu próprio canal escalar com as suas próprias extremidades e índices —
+
+63
+00:03:48,554 --> 00:03:53,350
+com dois bits de rotação que trocam qual o canal que desempenha esse papel.
+
+64
+00:03:53,350 --> 00:03:57,202
+Juntos, formam o padrão de qualidade desktop para texturas de cor:
+
+65
+00:03:57,202 --> 00:04:01,754
+a oito bits por texel, um codificador fica suficientemente perto do original para
+
+66
+00:04:01,754 --> 00:04:06,306
+que os mapas de albedo nos motores sejam armazenados desta forma por predefinição.
+
+67
+00:04:06,306 --> 00:04:07,611
+Tem um irmão.
+
+68
+00:04:07,611 --> 00:04:14,263
+BC6H, da história dos dados de cor HDR, é a família BPTC virada para a própria luz,
+
+69
+00:04:14,263 --> 00:04:19,740
+com as suas extremidades em vírgula flutuante de meia precisão em vez de vírgula
+
+70
+00:04:19,740 --> 00:04:20,132
+fixa.
+
+71
+00:04:20,132 --> 00:04:26,328
+BC7 é a contraparte para a imagem acabada — a cor tal como o olho a verá.
+
+72
+00:04:26,328 --> 00:04:29,589
+Tudo até agora comprimiu uma imagem estática.
+
+73
+00:04:29,589 --> 00:04:34,893
+O vídeo tem mais uma dimensão para comprimir — e é aí que entram os codecs de vídeo.

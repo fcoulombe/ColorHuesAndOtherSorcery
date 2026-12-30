@@ -1,10 +1,10 @@
 1
 00:00:00,000 --> 00:00:03,935
-Every colour transform you have met so far is math.
+Every color transform you have met so far is math.
 
 2
 00:00:03,935 --> 00:00:08,130
-A matrix multiplies the colour; a curve bends each channel —
+A matrix multiplies the color; a curve bends each channel —
 
 3
 00:00:08,130 --> 00:00:11,870
@@ -28,7 +28,7 @@ Compute the transform once, ahead of time,
 
 8
 00:00:24,152 --> 00:00:28,435
-for a spread of input colours, and write the answers down.
+for a spread of input colors, and write the answers down.
 
 9
 00:00:28,435 --> 00:00:30,848
@@ -56,7 +56,7 @@ the LUT was how the grade travelled:
 
 15
 00:00:44,478 --> 00:00:48,804
-one table telling every machine in the chain what the colourist's
+one table telling every machine in the chain what the colorist's
 
 16
 00:00:48,804 --> 00:00:51,087
@@ -108,11 +108,11 @@ So the table grows: a 3D LUT is a lattice,
 
 28
 00:01:30,490 --> 00:01:35,099
-a cube of stored colours spread over the whole RGB cube.
+a cube of stored colors spread over the whole RGB cube.
 
 29
 00:01:35,099 --> 00:01:38,099
-Your pixel's colour is a point inside it,
+Your pixel's color is a point inside it,
 
 30
 00:01:38,099 --> 00:01:42,360
@@ -132,7 +132,7 @@ thirty-three is the working standard —
 
 34
 00:01:50,273 --> 00:01:54,294
-and your colour almost never lands exactly on a point,
+and your color almost never lands exactly on a point,
 
 35
 00:01:54,294 --> 00:01:56,534
@@ -144,7 +144,7 @@ Most tools blend the eight corners of the little cell your
 
 37
 00:01:59,990 --> 00:02:03,816
-colour fell into — trilinear interpolation;
+color fell into — trilinear interpolation;
 
 38
 00:02:03,816 --> 00:02:07,838
@@ -244,7 +244,7 @@ the response of a film stock,
 
 62
 00:03:27,790 --> 00:03:30,247
-a colourist's afternoon of decisions —
+a colorist's afternoon of decisions —
 
 63
 00:03:30,247 --> 00:03:34,247
@@ -256,7 +256,7 @@ Which is why a LUT is not only plumbing.
 
 65
 00:03:37,783 --> 00:03:42,479
-A colourist's grade, exported as a cube file, is the look itself —
+A colorist's grade, exported as a cube file, is the look itself —
 
 66
 00:03:42,479 --> 00:03:45,218
@@ -324,7 +324,7 @@ and the gaps between its points show up as banding.
 
 82
 00:04:34,283 --> 00:04:38,783
-And a colour outside the cube's range simply has no answer
+And a color outside the cube's range simply has no answer
 
 83
 00:04:38,783 --> 00:04:40,044

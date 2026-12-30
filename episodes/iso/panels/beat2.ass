@@ -1,0 +1,57 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 80 858 l 640 858 b 648 858 654 864 654 872 l 654 961 b 654 969 648 975 640 975 l 80 975 b 72 975 66 969 66 961 l 66 872 b 66 864 72 858 80 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:03.41,Cap,,0,0,0,,Here is what a digital sensor\Nactually does.
+Dialogue: 0,0:00:03.41,0:00:07.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 57 858 l 663 858 b 671 858 677 864 677 872 l 677 961 b 677 969 671 975 663 975 l 57 975 b 49 975 43 969 43 961 l 43 872 b 43 864 49 858 57 858{\p0}
+Dialogue: 1,0:00:03.41,0:00:07.54,Cap,,0,0,0,,The light is counted before the\NISO dial is consulted:
+Dialogue: 0,0:00:07.54,0:00:10.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 676 858 682 864 682 872 l 682 961 b 682 969 676 975 668 975 l 52 975 b 44 975 38 969 38 961 l 38 872 b 38 864 44 858 52 858{\p0}
+Dialogue: 1,0:00:07.54,0:00:10.94,Cap,,0,0,0,,aperture and shutter — the two\Nhonest controls —
+Dialogue: 0,0:00:10.94,0:00:14.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 858 l 689 858 b 697 858 703 864 703 872 l 703 961 b 703 969 697 975 689 975 l 31 975 b 23 975 17 969 17 961 l 17 872 b 17 864 23 858 31 858{\p0}
+Dialogue: 1,0:00:10.94,0:00:14.46,Cap,,0,0,0,,decide how many photons arrive,\Nand each photon
+Dialogue: 0,0:00:14.46,0:00:19.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 692 858 699 864 699 872 l 699 961 b 699 969 692 975 685 975 l 35 975 b 28 975 21 969 21 961 l 21 872 b 21 864 28 858 35 858{\p0}
+Dialogue: 1,0:00:14.46,0:00:19.09,Cap,,0,0,0,,that lands has a fixed chance of\Nbecoming an electron in a pixel's
+Dialogue: 0,0:00:19.09,0:00:20.07,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 307 910 l 413 910 b 421 910 427 916 427 924 l 427 961 b 427 969 421 975 413 975 l 307 975 b 299 975 293 969 293 961 l 293 924 b 293 916 299 910 307 910{\p0}
+Dialogue: 1,0:00:19.09,0:00:20.07,Cap,,0,0,0,,well.
+Dialogue: 0,0:00:20.07,0:00:23.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 101 858 l 619 858 b 627 858 633 864 633 872 l 633 961 b 633 969 627 975 619 975 l 101 975 b 93 975 87 969 87 961 l 87 872 b 87 864 93 858 101 858{\p0}
+Dialogue: 1,0:00:20.07,0:00:23.39,Cap,,0,0,0,,That chance, the sensor's\Nquantum efficiency,
+Dialogue: 0,0:00:23.39,0:00:26.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 698 858 704 864 704 872 l 704 961 b 704 969 698 975 690 975 l 30 975 b 22 975 16 969 16 961 l 16 872 b 16 864 22 858 30 858{\p0}
+Dialogue: 1,0:00:23.39,0:00:26.09,Cap,,0,0,0,,does not move when you turn the\Ndial.
+Dialogue: 0,0:00:26.09,0:00:28.30,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 158 910 l 562 910 b 570 910 576 916 576 924 l 576 961 b 576 969 570 975 562 975 l 158 975 b 150 975 144 969 144 961 l 144 924 b 144 916 150 910 158 910{\p0}
+Dialogue: 1,0:00:26.09,0:00:28.30,Cap,,0,0,0,,What moves is gain.
+Dialogue: 0,0:00:28.30,0:00:32.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 55 858 l 665 858 b 673 858 679 864 679 872 l 679 961 b 679 969 673 975 665 975 l 55 975 b 47 975 41 969 41 961 l 41 872 b 41 864 47 858 55 858{\p0}
+Dialogue: 1,0:00:28.30,0:00:32.11,Cap,,0,0,0,,As the captured charge is read\Nout and converted to numbers,
+Dialogue: 0,0:00:32.11,0:00:33.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 108 910 l 612 910 b 620 910 626 916 626 924 l 626 961 b 626 969 620 975 612 975 l 108 975 b 100 975 94 969 94 961 l 94 924 b 94 916 100 910 108 910{\p0}
+Dialogue: 1,0:00:32.11,0:00:33.85,Cap,,0,0,0,,the camera amplifies it —
+Dialogue: 0,0:00:33.85,0:00:37.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 104 858 l 616 858 b 624 858 630 864 630 872 l 630 961 b 630 969 624 975 616 975 l 104 975 b 96 975 90 969 90 961 l 90 872 b 90 864 96 858 104 858{\p0}
+Dialogue: 1,0:00:33.85,0:00:37.96,Cap,,0,0,0,,and the ISO setting is the\Ninstruction for how much.
+Dialogue: 0,0:00:37.96,0:00:40.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 910 l 677 910 b 685 910 691 916 691 924 l 691 961 b 691 969 685 975 677 975 l 43 975 b 35 975 29 969 29 961 l 29 924 b 29 916 35 910 43 910{\p0}
+Dialogue: 1,0:00:37.96,0:00:40.80,Cap,,0,0,0,,Double the ISO, double the gain:
+Dialogue: 0,0:00:40.80,0:00:45.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 858 l 677 858 b 685 858 691 864 691 872 l 691 961 b 691 969 685 975 677 975 l 43 975 b 35 975 29 969 29 961 l 29 872 b 29 864 35 858 43 858{\p0}
+Dialogue: 1,0:00:40.80,0:00:45.94,Cap,,0,0,0,,the same handful of electrons is\Nmapped to a file twice as bright.
+Dialogue: 0,0:00:45.94,0:00:49.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 910 l 674 910 b 682 910 688 916 688 924 l 688 961 b 688 969 682 975 674 975 l 46 975 b 38 975 32 969 32 961 l 32 924 b 32 916 38 910 46 910{\p0}
+Dialogue: 1,0:00:45.94,0:00:49.20,Cap,,0,0,0,,At base ISO the gain is gentlest,
+Dialogue: 0,0:00:49.20,0:00:53.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 64 858 l 656 858 b 663 858 670 864 670 872 l 670 961 b 670 969 663 975 656 975 l 64 975 b 57 975 50 969 50 961 l 50 872 b 50 864 57 858 64 858{\p0}
+Dialogue: 1,0:00:49.20,0:00:53.80,Cap,,0,0,0,,set so a pixel filled to the brim\Nlands at the file's white.
+Dialogue: 0,0:00:53.80,0:00:58.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 698 858 704 864 704 872 l 704 961 b 704 969 698 975 690 975 l 30 975 b 22 975 16 969 16 961 l 16 872 b 16 864 22 858 30 858{\p0}
+Dialogue: 1,0:00:53.80,0:00:58.52,Cap,,0,0,0,,Every stop above base reaches\Nthat white with half the electrons.
+Dialogue: 0,0:00:58.52,0:01:00.77,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 676 858 682 864 682 872 l 682 961 b 682 969 676 975 668 975 l 52 975 b 44 975 38 969 38 961 l 38 872 b 38 864 44 858 52 858{\p0}
+Dialogue: 1,0:00:58.52,0:01:00.77,Cap,,0,0,0,,So the sentence the dial invites\N—
+Dialogue: 0,0:01:00.77,0:01:03.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 113 858 l 607 858 b 615 858 621 864 621 872 l 621 961 b 621 969 615 975 607 975 l 113 975 b 105 975 99 969 99 961 l 99 872 b 99 864 105 858 113 858{\p0}
+Dialogue: 1,0:01:00.77,0:01:03.41,Cap,,0,0,0,,the sensor became more\Nsensitive —
+Dialogue: 0,0:01:03.41,0:01:06.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 91 858 l 629 858 b 637 858 643 864 643 872 l 643 961 b 643 969 637 975 629 975 l 91 975 b 83 975 77 969 77 961 l 77 872 b 77 864 83 858 91 858{\p0}
+Dialogue: 1,0:01:03.41,0:01:06.50,Cap,,0,0,0,,is false in the only way that\Nmatters.
+Dialogue: 0,0:01:06.50,0:01:09.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 910 l 671 910 b 679 910 685 916 685 924 l 685 961 b 685 969 679 975 671 975 l 49 975 b 41 975 35 969 35 961 l 35 924 b 35 916 41 910 49 910{\p0}
+Dialogue: 1,0:01:06.50,0:01:09.33,Cap,,0,0,0,,Not one extra photon is caught.
+Dialogue: 0,0:01:09.33,0:01:11.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 62 858 l 658 858 b 665 858 672 864 672 872 l 672 961 b 672 969 665 975 658 975 l 62 975 b 55 975 48 969 48 961 l 48 872 b 48 864 55 858 62 858{\p0}
+Dialogue: 1,0:01:09.33,0:01:11.89,Cap,,0,0,0,,The camera has turned up the\Nvolume on a performance
+Dialogue: 0,0:01:11.89,0:01:16.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 81 858 l 639 858 b 647 858 653 864 653 872 l 653 961 b 653 969 647 975 639 975 l 81 975 b 73 975 67 969 67 961 l 67 872 b 67 864 73 858 81 858{\p0}
+Dialogue: 1,0:01:11.89,0:01:16.24,Cap,,0,0,0,,that was already over, and\Nwritten how loud it played it.

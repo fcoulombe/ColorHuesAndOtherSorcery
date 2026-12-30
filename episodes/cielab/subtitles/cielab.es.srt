@@ -1,0 +1,211 @@
+1
+00:00:00,000 --> 00:00:04,892
+XYZ, de antes en esta serie, cuenta la luz como lo hace un medidor,
+
+2
+00:00:04,892 --> 00:00:09,435
+pero un medidor no puede decirte qué tan diferentes se ven dos colores.
+
+3
+00:00:09,435 --> 00:00:14,961
+Dos muestras de pintura pueden estar a la misma distancia entre sí en XYZ
+
+4
+00:00:14,961 --> 00:00:16,935
+y parecer gemelas, o extrañas.
+
+5
+00:00:16,935 --> 00:00:23,272
+En 1976, la CIE —la Comisión Internacional de Iluminación— publicó su respuesta:
+
+6
+00:00:23,272 --> 00:00:29,609
+un espacio reconstruido desde XYZ para que la distancia misma significara algo.
+
+7
+00:00:29,609 --> 00:00:33,493
+Los pasos iguales, en cualquier parte del espacio,
+
+8
+00:00:33,493 --> 00:00:35,435
+debían verse igualmente diferentes.
+
+9
+00:00:35,435 --> 00:00:41,217
+Ese espacio es CIELAB, casi siempre abreviado como Lab.
+
+10
+00:00:41,217 --> 00:00:43,348
+No reemplazó a XYZ.
+
+11
+00:00:43,348 --> 00:00:48,696
+Dobló a XYZ —deliberadamente— hasta que la geometría coincidió con el ojo.
+
+12
+00:00:49,447 --> 00:00:52,932
+La receta empieza con un blanco de referencia:
+
+13
+00:00:52,932 --> 00:00:59,904
+el XYZ de la luz que llamas blanca —luz diurna D65 para pantallas, D50 en impresión.
+
+14
+00:00:59,904 --> 00:01:03,327
+Divide cada valor por su contraparte en el blanco,
+
+15
+00:01:03,327 --> 00:01:08,273
+y luego pasa las tres razones por la misma curva: una raíz cúbica.
+
+16
+00:01:08,273 --> 00:01:12,679
+La raíz cúbica comprime las razones grandes y estira las pequeñas,
+
+17
+00:01:12,679 --> 00:01:16,686
+imitando cómo la propia percepción de la luminosidad se comprime.
+
+18
+00:01:16,686 --> 00:01:19,838
+Cerca del negro, la raíz cúbica se vuelve demasiado empinada,
+
+19
+00:01:19,838 --> 00:01:24,881
+así que por debajo de un umbral la curva cede el paso a una línea recta:
+
+20
+00:01:24,881 --> 00:01:26,773
+las dos piezas se encuentran exactamente.
+
+21
+00:01:26,773 --> 00:01:30,056
+De las tres razones curvadas vienen las coordenadas.
+
+22
+00:01:30,056 --> 00:01:31,518
+L estrella, la luminosidad,
+
+23
+00:01:31,518 --> 00:01:36,273
+va de cero para el negro a cien para el blanco de referencia.
+
+24
+00:01:36,273 --> 00:01:41,664
+A estrella va del verde en su extremo negativo al rojo en el positivo.
+
+25
+00:01:41,664 --> 00:01:44,295
+B estrella va del azul al amarillo.
+
+26
+00:01:44,295 --> 00:01:48,343
+Dos ejes oponentes: ningún color es jamás rojizo-verdoso ni azulado-amarillento,
+
+27
+00:01:48,343 --> 00:01:54,012
+y los ejes de Lab están construidos sobre exactamente ese hecho de la visión.
+
+28
+00:01:54,760 --> 00:01:57,774
+Como los ejes comparten una misma escala curvada,
+
+29
+00:01:57,774 --> 00:02:00,789
+una diferencia en Lab es un solo número:
+
+30
+00:02:00,789 --> 00:02:04,934
+la distancia en línea recta entre los dos puntos —Delta E.
+
+31
+00:02:04,934 --> 00:02:09,134
+Una unidad suya fue diseñada para ser aproximadamente la diferencia más pequeña
+
+32
+00:02:09,134 --> 00:02:11,235
+que un ojo atento puede captar;
+
+33
+00:02:11,235 --> 00:02:15,086
+dos o tres unidades es donde un cliente empieza a quejarse.
+
+34
+00:02:15,086 --> 00:02:19,390
+Así, Lab se convirtió en la regla de trabajo de las industrias del color.
+
+35
+00:02:19,390 --> 00:02:20,943
+Una planta de pintura,
+
+36
+00:02:20,943 --> 00:02:26,767
+un taller textil y una imprenta pueden discutir sobre un lote en los mismos números,
+
+37
+00:02:26,767 --> 00:02:30,651
+medidos con instrumentos, sin enviarse muestras por todo el mundo.
+
+38
+00:02:30,651 --> 00:02:33,663
+La gestión del color también pasa por él:
+
+39
+00:02:33,663 --> 00:02:39,689
+Lab es el espacio de conexión de perfiles en el centro del sistema ICC —el terreno
+
+40
+00:02:39,689 --> 00:02:42,325
+neutral por el que traduce cada perfil.
+
+41
+00:02:43,079 --> 00:02:44,731
+Sin embargo, la regla se dobla.
+
+42
+00:02:44,731 --> 00:02:50,957
+La uniformidad de Lab es aproximada, y falla de la manera más visible en los azules:
+
+43
+00:02:50,957 --> 00:02:56,404
+en 1995, Hung y Berns midieron líneas de tono percibido constante dentro de Lab
+
+44
+00:02:56,404 --> 00:03:03,019
+y las vieron curvarse: mantén fijo el ángulo de tono en la región azul y el color
+
+45
+00:03:03,019 --> 00:03:07,688
+que ves deriva hacia el púrpura a medida que se satura más.
+
+46
+00:03:07,688 --> 00:03:11,242
+Los números tampoco significan nada sin su blanco:
+
+47
+00:03:11,242 --> 00:03:16,129
+la misma muestra calcula valores Lab diferentes bajo D65 y D50,
+
+48
+00:03:16,129 --> 00:03:21,905
+así que un valor Lab citado solo es la mitad de una especificación.
+
+49
+00:03:21,905 --> 00:03:26,363
+Los parches llegaron como mejores fórmulas de diferencia:
+
+50
+00:03:26,363 --> 00:03:32,492
+CIEDE2000 puntúa las diferencias dentro de Lab perdonando sus peores curvas.
+
+51
+00:03:32,492 --> 00:03:35,699
+Y la CIE publicó un hermano el mismo año,
+
+52
+00:03:35,699 --> 00:03:38,905
+para colores hechos de luz en vez de pintura.
+
+53
+00:03:38,905 --> 00:03:40,188
+Ese hermano es el siguiente.

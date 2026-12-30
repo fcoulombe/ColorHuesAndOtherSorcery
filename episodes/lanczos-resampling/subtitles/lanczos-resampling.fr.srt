@@ -1,0 +1,251 @@
+1
+00:00:00,000 --> 00:00:02,870
+Il existe un filtre de reconstruction parfait.
+
+2
+00:00:02,870 --> 00:00:06,386
+Si les échantillons ont gardé tout ce qui est plus lent
+
+3
+00:00:06,386 --> 00:00:08,624
+que la moitié de la fréquence d'échantillonnage,
+
+4
+00:00:08,624 --> 00:00:14,378
+une courbe reconstruit le signal exactement : le sinc — sinus de pi x sur pi x —
+
+5
+00:00:14,378 --> 00:00:16,935
+une ondulation sans fin de lobes qui rétrécissent.
+
+6
+00:00:16,935 --> 00:00:21,742
+Posez une copie sur chaque échantillon, mise à l'échelle de sa valeur,
+
+7
+00:00:21,742 --> 00:00:25,348
+additionnez-les, et le signal d'origine réapparaît entre les échantillons.
+
+8
+00:00:25,348 --> 00:00:30,852
+Toute cette section a dépensé cette perfection : la tente, les cubiques —
+
+9
+00:00:30,852 --> 00:00:34,239
+chaque filtre un substitut moins cher du sinc.
+
+10
+00:00:34,239 --> 00:00:39,587
+Le sinc lui-même est inutilisable pour une raison : il ne finit jamais.
+
+11
+00:00:39,587 --> 00:00:41,749
+Ses lobes décroissent si lentement
+
+12
+00:00:41,749 --> 00:00:47,370
+que chaque pixel de sortie exigerait chaque échantillon de l'image, à chaque fois.
+
+13
+00:00:47,370 --> 00:00:49,087
+La perfection a besoin d'une fenêtre.
+
+14
+00:00:49,812 --> 00:00:52,203
+La fenêtre est un second sinc.
+
+15
+00:00:52,203 --> 00:00:56,981
+Multipliez le sinc par un autre sinc, étiré — positif au centre,
+
+16
+00:00:56,981 --> 00:01:00,565
+passant par zéro exactement a échantillons plus loin —
+
+17
+00:01:00,565 --> 00:01:04,945
+et le produit garde la forme du vrai sinc à l'intérieur,
+
+18
+00:01:04,945 --> 00:01:07,334
+et vaut exactement zéro à l'extérieur.
+
+19
+00:01:07,334 --> 00:01:12,529
+L'étirement, a, est le seul choix, et c'est un petit entier.
+
+20
+00:01:12,529 --> 00:01:19,018
+A égal à deux garde le lobe central et un lobe négatif de chaque côté :
+
+21
+00:01:19,018 --> 00:01:21,451
+une courbe large de quatre échantillons,
+
+22
+00:01:21,451 --> 00:01:24,290
+seize échantillons sous chaque pixel d'une image.
+
+23
+00:01:24,290 --> 00:01:30,590
+A égal à trois garde un lobe de plus de chaque côté : six échantillons de large,
+
+24
+00:01:30,590 --> 00:01:32,073
+trente-six sous un pixel.
+
+25
+00:01:32,073 --> 00:01:36,671
+Les deux portent le nom de Cornelius Lanczos, dont c'est la fenêtre —
+
+26
+00:01:36,671 --> 00:01:39,855
+et les deux traversent les échantillons sans les toucher,
+
+27
+00:01:39,855 --> 00:01:44,454
+car le noyau vaut zéro à chaque échantillon entier sauf au centre :
+
+28
+00:01:44,454 --> 00:01:47,638
+une sortie qui tombe sur une entrée la copie.
+
+29
+00:01:48,356 --> 00:01:51,573
+Les lobes négatifs sont le produit et le prix.
+
+30
+00:01:51,573 --> 00:01:55,411
+Ce sont eux qui permettent à Lanczos de garder le détail
+
+31
+00:01:55,411 --> 00:01:58,202
+que les cubiques dissolvent : réduit au tiers,
+
+32
+00:01:58,202 --> 00:02:03,435
+le mur de lierre garde quatre cinquièmes de son détail fin sous deux lobes —
+
+33
+00:02:03,435 --> 00:02:05,878
+et tout, et même davantage, sous trois.
+
+34
+00:02:05,878 --> 00:02:10,288
+Mais un poids négatif peut pousser une valeur reconstruite sous l'échantillon le
+
+35
+00:02:10,288 --> 00:02:15,800
+plus sombre à côté, ou au-dessus du plus clair : sur ce bord de toit,
+
+36
+00:02:15,800 --> 00:02:17,638
+trois lobes plongent de trois
+
+37
+00:02:17,638 --> 00:02:21,313
+et demi pour cent sous l'échantillon le plus sombre lu.
+
+38
+00:02:21,313 --> 00:02:25,247
+C'est le ringing, et les vrais outils le ramènent dans l'intervalle.
+
+39
+00:02:25,247 --> 00:02:32,138
+Réduire coûte plus cher aussi : réduisez par trois, et le noyau s'étire trois fois —
+
+40
+00:02:32,138 --> 00:02:38,168
+l'empreinte à deux lobes sous chaque pixel de sortie passe de seize échantillons à
+
+41
+00:02:38,168 --> 00:02:39,030
+cent quarante-quatre.
+
+42
+00:02:39,030 --> 00:02:40,792
+En mille neuf cent quatre-vingt-dix,
+
+43
+00:02:40,792 --> 00:02:45,375
+les tables de Turkowski ont trouvé Lanczos gardant plus de la bande passante
+
+44
+00:02:45,375 --> 00:02:47,491
+que tout sauf le filtre boîte,
+
+45
+00:02:47,491 --> 00:02:52,074
+et coupant plus de la bande arrêtée que tout sauf un gaussien —
+
+46
+00:02:52,074 --> 00:02:55,247
+trois lobes au plus près de la forme idéale.
+
+47
+00:02:55,963 --> 00:02:57,506
+Le domaine l'a gardé.
+
+48
+00:02:57,506 --> 00:03:01,407
+Des expériences chez Ampex en mille neuf cent soixante-dix-neuf,
+
+49
+00:03:01,407 --> 00:03:02,708
+rapportées par Turkowski,
+
+50
+00:03:02,708 --> 00:03:07,476
+avaient trouvé le sinc fenêtré de Lanczos le meilleur compromis d'aliasing,
+
+51
+00:03:07,476 --> 00:03:11,811
+de netteté et de ringing minimal parmi les filtres essayés.
+
+52
+00:03:11,811 --> 00:03:16,030
+Réduisez une photographie dans ImageMagick sans choisir de filtre,
+
+53
+00:03:16,030 --> 00:03:19,311
+et Lanczos est le choix par défaut.
+
+54
+00:03:19,311 --> 00:03:22,268
+Le scaler de FFmpeg le propose par son nom,
+
+55
+00:03:22,268 --> 00:03:25,224
+sa largeur un paramètre réglé à trois par défaut.
+
+56
+00:03:25,224 --> 00:03:31,296
+Sur la carte graphique, il tourne comme un shader : mpv l'utilise pour scaler —
+
+57
+00:03:31,296 --> 00:03:35,345
+et quand AMD a bâti l'upscaler de FidelityFX Super Resolution,
+
+58
+00:03:35,345 --> 00:03:40,202
+son noyau a commencé comme une approximation du Lanczos à deux lobes,
+
+59
+00:03:40,202 --> 00:03:43,441
+clampé à l'intervalle du voisinage contre le ringing.
+
+60
+00:03:43,441 --> 00:03:46,137
+L'unité de texture ne peut toujours pas se le permettre.
+
+61
+00:03:46,137 --> 00:03:48,485
+Tout ce qui a un budget le peut.
+
+62
+00:03:48,485 --> 00:03:53,037
+Ce que l'échantillonnage a jeté avant tout filtre a un nom —
+
+63
+00:03:53,037 --> 00:03:56,072
+et il ouvre le prochain épisode : l'aliasing.

@@ -1,0 +1,399 @@
+1
+00:00:00,000 --> 00:00:02,370
+In February 2017,
+
+2
+00:00:02,370 --> 00:00:07,370
+Unreal Engine 4.15 changed how every Unreal game would look,
+
+3
+00:00:07,370 --> 00:00:09,717
+with a single default.
+
+4
+00:00:09,717 --> 00:00:12,196
+The engine's old tone mapper —
+
+5
+00:00:12,196 --> 00:00:15,087
+a plain curve from an earlier era —
+
+6
+00:00:15,087 --> 00:00:19,478
+was replaced by a filmic tone mapper matching ACES,
+
+7
+00:00:19,478 --> 00:00:22,022
+switched on for every project.
+
+8
+00:00:22,022 --> 00:00:26,283
+Epic's release notes describe the full path the frame now took:
+
+9
+00:00:26,283 --> 00:00:29,870
+through a look modification, a reference rendering,
+
+10
+00:00:29,870 --> 00:00:34,717
+and an output stage — the ACES pipeline, running in real time —
+
+11
+00:00:34,717 --> 00:00:40,587
+with routes prepared for HDR displays at 1000 and 2000 nits.
+
+12
+00:00:40,587 --> 00:00:41,457
+Overnight,
+
+13
+00:00:41,457 --> 00:00:45,087
+real-time graphics adopted the film industry's rendering:
+
+14
+00:00:45,087 --> 00:00:48,130
+highlights that roll off instead of clipping,
+
+15
+00:00:48,130 --> 00:00:50,978
+saturated colors that keep their manners,
+
+16
+00:00:50,978 --> 00:00:54,457
+a picture that looks shot rather than computed.
+
+17
+00:00:54,457 --> 00:00:57,870
+Projects could switch the old behavior back with a single
+
+18
+00:00:57,870 --> 00:01:01,217
+console setting, and almost nobody did.
+
+19
+00:01:01,217 --> 00:01:05,348
+The film curve simply became what Unreal looked like.
+
+20
+00:01:05,348 --> 00:01:08,196
+It also quietly ended an argument:
+
+21
+00:01:08,196 --> 00:01:10,217
+game engines had treated tone mapping
+
+22
+00:01:10,217 --> 00:01:12,717
+as a local rendering trick,
+
+23
+00:01:12,717 --> 00:01:14,500
+and film had treated it as the heart of the image.
+
+24
+00:01:14,500 --> 00:01:19,978
+4.15 declared them the same subject.
+
+25
+00:01:20,500 --> 00:01:25,500
+Inside the engine, the rule is the one this whole section runs on:
+
+26
+00:01:25,500 --> 00:01:31,065
+the renderer works in linear HDR, and the tone mapper is a view,
+
+27
+00:01:31,065 --> 00:01:32,848
+not a destination.
+
+28
+00:01:32,848 --> 00:01:36,174
+An Unreal scene holds real ranges —
+
+29
+00:01:36,174 --> 00:01:40,674
+a lamplit interior and a sunlit street in the same frame,
+
+30
+00:01:40,674 --> 00:01:43,913
+emissive surfaces far brighter than one —
+
+31
+00:01:43,913 --> 00:01:46,435
+and none of it is clipped by the renderer.
+
+32
+00:01:46,435 --> 00:01:50,543
+The filmic curve is applied at the end, as the frame is presented,
+
+33
+00:01:50,543 --> 00:01:54,478
+alongside the color grading controls in the post-process
+
+34
+00:01:54,478 --> 00:01:57,848
+volumes: exposure, white balance,
+
+35
+00:01:57,848 --> 00:02:02,848
+the lift and gain of the grade, all operating around the curve.
+
+36
+00:02:02,848 --> 00:02:06,543
+Exposure behaves like exposure, too: open up a stop,
+
+37
+00:02:06,543 --> 00:02:09,804
+and twice the light reaches the curve.
+
+38
+00:02:09,804 --> 00:02:12,565
+Textures follow the familiar discipline:
+
+39
+00:02:12,565 --> 00:02:15,217
+color textures are authored in sRGB
+
+40
+00:02:15,217 --> 00:02:18,826
+and converted into linear on the way in;
+
+41
+00:02:18,826 --> 00:02:22,717
+data textures are marked as data and left alone.
+
+42
+00:02:22,717 --> 00:02:26,913
+And because the scene itself stays linear and unclipped,
+
+43
+00:02:26,913 --> 00:02:31,000
+the same scene can be presented on an SDR monitor
+
+44
+00:02:31,000 --> 00:02:35,109
+or an HDR television without being re-authored.
+
+45
+00:02:35,109 --> 00:02:37,239
+The game ships a world.
+
+46
+00:02:37,239 --> 00:02:39,391
+The display gets a rendering of it.
+
+47
+00:02:40,087 --> 00:02:44,500
+Unreal 5 made the meaning of the engine's numbers a project
+
+48
+00:02:44,500 --> 00:02:47,804
+setting: the working color space.
+
+49
+00:02:47,804 --> 00:02:51,000
+The default is linear sRGB —
+
+50
+00:02:51,000 --> 00:02:55,348
+the Rec.709 primaries with no encoding —
+
+51
+00:02:55,348 --> 00:02:57,435
+which suits games that are authored
+
+52
+00:02:57,435 --> 00:02:59,783
+and finished inside the engine.
+
+53
+00:02:59,783 --> 00:03:00,717
+But a production
+
+54
+00:03:00,717 --> 00:03:04,630
+that shares assets with a film pipeline can set the working
+
+55
+00:03:04,630 --> 00:03:07,435
+space to ACEScg instead:
+
+56
+00:03:07,435 --> 00:03:12,130
+the friendlier ACES primaries from the ACES episode,
+
+57
+00:03:12,130 --> 00:03:14,870
+the space renders are composited in.
+
+58
+00:03:14,870 --> 00:03:16,087
+Then textures,
+
+59
+00:03:16,087 --> 00:03:19,174
+lighting and rendering all speak the same space
+
+60
+00:03:19,174 --> 00:03:21,152
+as the studio's other tools,
+
+61
+00:03:21,152 --> 00:03:24,522
+and frames can travel out to a grading suite
+
+62
+00:03:24,522 --> 00:03:27,130
+and back without translation.
+
+63
+00:03:27,130 --> 00:03:31,044
+It is the config idea from OpenColorIO,
+
+64
+00:03:31,044 --> 00:03:35,044
+expressed as an engine setting: one declared space
+
+65
+00:03:35,044 --> 00:03:37,783
+that everything in the project agrees to mean.
+
+66
+00:03:37,783 --> 00:03:41,435
+The setting is one line in a dialog.
+
+67
+00:03:41,435 --> 00:03:46,152
+It is also load-bearing: materials are authored against it,
+
+68
+00:03:46,152 --> 00:03:50,196
+lighting is tuned against it, the grade assumes it —
+
+69
+00:03:50,196 --> 00:03:51,913
+change it mid-project,
+
+70
+00:03:51,913 --> 00:03:55,609
+and the interpretation of every asset shifts with it,
+
+71
+00:03:55,609 --> 00:03:59,087
+which is why productions choose it before the first texture is
+
+72
+00:03:59,087 --> 00:04:01,217
+painted, and then leave it alone.
+
+73
+00:04:01,935 --> 00:04:02,239
+And
+
+74
+00:04:02,239 --> 00:04:07,218
+when an Unreal production must match a film pipeline exactly —
+
+75
+00:04:07,218 --> 00:04:08,565
+a virtual production stage,
+
+76
+00:04:08,565 --> 00:04:13,305
+where the engine's output fills an LED wall and is photographed
+
+77
+00:04:13,305 --> 00:04:17,848
+as the set, or frames rendered out for a feature film —
+
+78
+00:04:17,848 --> 00:04:20,739
+the engine can go all the way.
+
+79
+00:04:20,739 --> 00:04:24,435
+Unreal ships an OpenColorIO plug-in.
+
+80
+00:04:24,435 --> 00:04:26,957
+The production creates a configuration asset
+
+81
+00:04:26,957 --> 00:04:31,457
+and points it at the same config file the rest of the pipeline uses
+
+82
+00:04:31,457 --> 00:04:34,609
+— the built-in ACES configurations included —
+
+83
+00:04:34,609 --> 00:04:40,457
+then chooses which color spaces and display views to expose.
+
+84
+00:04:40,457 --> 00:04:44,283
+The editor's viewport can show the scene through the pipeline's
+
+85
+00:04:44,283 --> 00:04:45,413
+own view,
+
+86
+00:04:45,413 --> 00:04:48,978
+and the movie render queue can write finished frames through the
+
+87
+00:04:48,978 --> 00:04:51,261
+pipeline's own transforms,
+
+88
+00:04:51,261 --> 00:04:55,305
+so what leaves the engine arrives in the grading suite already
+
+89
+00:04:55,305 --> 00:04:57,305
+speaking its language.
+
+90
+00:04:57,305 --> 00:05:00,544
+A game, of course, mostly never leaves the engine.
+
+91
+00:05:00,544 --> 00:05:05,478
+But the option being there changed what the engine is:
+
+92
+00:05:05,478 --> 00:05:05,935
+a renderer
+
+93
+00:05:05,935 --> 00:05:10,305
+that can sit inside a film pipeline without a translation at either
+
+94
+00:05:10,305 --> 00:05:11,500
+end.
+
+95
+00:05:11,500 --> 00:05:16,631
+Three tools, three interfaces — a settings page, a view menu,
+
+96
+00:05:16,631 --> 00:05:19,065
+an engine plug-in — and underneath,
+
+97
+00:05:19,065 --> 00:05:22,174
+one architecture every time.
+
+98
+00:05:22,174 --> 00:05:26,022
+The last episode of this section leaves the film world entirely,
+
+99
+00:05:26,022 --> 00:05:29,978
+for the older color management that runs your desktop,
+
+100
+00:05:29,978 --> 00:05:32,348
+your photographs and your printer.

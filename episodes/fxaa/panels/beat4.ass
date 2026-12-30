@@ -1,0 +1,55 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 58 858 l 662 858 b 669 858 676 864 676 872 l 676 961 b 676 969 669 975 662 975 l 58 975 b 51 975 44 969 44 961 l 44 872 b 44 864 51 858 58 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:03.78,Cap,,0,0,0,,Two more limits, both\Nconsequences of arriving late.
+Dialogue: 0,0:00:03.78,0:00:08.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 858 l 691 858 b 698 858 705 864 705 872 l 705 961 b 705 969 698 975 691 975 l 29 975 b 22 975 15 969 15 961 l 15 872 b 15 864 22 858 29 858{\p0}
+Dialogue: 1,0:00:03.78,0:00:08.17,Cap,,0,0,0,,First: whatever is not in the frame\Ncannot be recovered.
+Dialogue: 0,0:00:08.17,0:00:11.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 41 858 l 679 858 b 686 858 693 864 693 872 l 693 961 b 693 969 686 975 679 975 l 41 975 b 34 975 27 969 27 961 l 27 872 b 27 864 34 858 41 858{\p0}
+Dialogue: 1,0:00:08.17,0:00:11.04,Cap,,0,0,0,,The thin railing that fell between\Npixel centers
+Dialogue: 0,0:00:11.04,0:00:14.63,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 687 858 694 864 694 872 l 694 961 b 694 969 687 975 680 975 l 40 975 b 33 975 26 969 26 961 l 26 872 b 26 864 33 858 40 858{\p0}
+Dialogue: 1,0:00:11.04,0:00:14.63,Cap,,0,0,0,,and never rendered is not hiding\Nin the image,
+Dialogue: 0,0:00:14.63,0:00:17.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 910 l 677 910 b 685 910 691 916 691 924 l 691 961 b 691 969 685 975 677 975 l 43 975 b 35 975 29 969 29 961 l 29 924 b 29 916 35 910 43 910{\p0}
+Dialogue: 1,0:00:14.63,0:00:17.17,Cap,,0,0,0,,waiting to be found — it is gone,
+Dialogue: 0,0:00:17.17,0:00:20.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 111 858 l 609 858 b 616 858 623 864 623 872 l 623 961 b 623 969 616 975 609 975 l 111 975 b 104 975 97 969 97 961 l 97 872 b 97 864 104 858 111 858{\p0}
+Dialogue: 1,0:00:17.17,0:00:20.22,Cap,,0,0,0,,and no post-process can\Nresurrect it.
+Dialogue: 0,0:00:20.22,0:00:22.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 72 858 l 648 858 b 655 858 662 864 662 872 l 662 961 b 662 969 655 975 648 975 l 72 975 b 65 975 58 969 58 961 l 58 872 b 58 864 65 858 72 858{\p0}
+Dialogue: 1,0:00:20.22,0:00:22.54,Cap,,0,0,0,,The sampling methods catch\Nsuch details
+Dialogue: 0,0:00:22.54,0:00:25.57,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 697 858 704 864 704 872 l 704 961 b 704 969 697 975 690 975 l 30 975 b 23 975 16 969 16 961 l 16 872 b 16 864 23 858 30 858{\p0}
+Dialogue: 1,0:00:22.54,0:00:25.57,Cap,,0,0,0,,because they were present at the\Nsampling.
+Dialogue: 0,0:00:25.57,0:00:26.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 272 910 l 448 910 b 455 910 462 916 462 924 l 462 961 b 462 969 455 975 448 975 l 272 975 b 265 975 258 969 258 961 l 258 924 b 258 916 265 910 272 910{\p0}
+Dialogue: 1,0:00:25.57,0:00:26.41,Cap,,0,0,0,,Second:
+Dialogue: 0,0:00:26.41,0:00:30.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 74 858 l 646 858 b 653 858 660 864 660 872 l 660 961 b 660 969 653 975 646 975 l 74 975 b 67 975 60 969 60 961 l 60 872 b 60 864 67 858 74 858{\p0}
+Dialogue: 1,0:00:26.41,0:00:30.20,Cap,,0,0,0,,the pass must run before the\Nheads-up display is drawn.
+Dialogue: 0,0:00:30.20,0:00:32.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 97 910 l 623 910 b 631 910 637 916 637 924 l 637 961 b 637 969 631 975 623 975 l 97 975 b 89 975 83 969 83 961 l 83 924 b 83 916 89 910 97 910{\p0}
+Dialogue: 1,0:00:30.20,0:00:32.70,Cap,,0,0,0,,Text, crosshairs, menus —
+Dialogue: 0,0:00:32.70,0:00:36.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 94 858 l 626 858 b 634 858 640 864 640 872 l 640 961 b 640 969 634 975 626 975 l 94 975 b 86 975 80 969 80 961 l 80 872 b 80 864 86 858 94 858{\p0}
+Dialogue: 1,0:00:32.70,0:00:36.59,Cap,,0,0,0,,to FXAA they are just more\Nhigh-contrast edges,
+Dialogue: 0,0:00:36.59,0:00:40.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 70 858 l 650 858 b 658 858 664 864 664 872 l 664 961 b 664 969 658 975 650 975 l 70 975 b 62 975 56 969 56 961 l 56 872 b 56 864 62 858 70 858{\p0}
+Dialogue: 1,0:00:36.59,0:00:40.85,Cap,,0,0,0,,and it will happily soften your\Ninterface into mush.
+Dialogue: 0,0:00:40.85,0:00:43.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 107 858 l 613 858 b 621 858 627 864 627 872 l 627 961 b 627 969 621 975 613 975 l 107 975 b 99 975 93 969 93 961 l 93 872 b 93 864 99 858 107 858{\p0}
+Dialogue: 1,0:00:40.85,0:00:43.87,Cap,,0,0,0,,So engines draw the user\Ninterface afterward,
+Dialogue: 0,0:00:43.87,0:00:46.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 87 910 l 633 910 b 640 910 647 916 647 924 l 647 961 b 647 969 640 975 633 975 l 87 975 b 80 975 73 969 73 961 l 73 924 b 73 916 80 910 87 910{\p0}
+Dialogue: 1,0:00:43.87,0:00:46.39,Cap,,0,0,0,,on top of the treated frame.
+Dialogue: 0,0:00:46.39,0:00:50.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 89 858 l 631 858 b 638 858 645 864 645 872 l 645 961 b 645 969 638 975 631 975 l 89 975 b 82 975 75 969 75 961 l 75 872 b 75 864 82 858 89 858{\p0}
+Dialogue: 1,0:00:46.39,0:00:50.59,Cap,,0,0,0,,And because each frame is\Njudged entirely on its own,
+Dialogue: 0,0:00:50.59,0:00:53.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 693 858 699 864 699 872 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 872 b 21 864 27 858 35 858{\p0}
+Dialogue: 1,0:00:50.59,0:00:53.02,Cap,,0,0,0,,an edge can be blended one way\Nthis frame
+Dialogue: 0,0:00:53.02,0:00:55.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 82 910 l 638 910 b 645 910 652 916 652 924 l 652 961 b 652 969 645 975 638 975 l 82 975 b 75 975 68 969 68 961 l 68 924 b 68 916 75 910 82 910{\p0}
+Dialogue: 1,0:00:53.02,0:00:55.20,Cap,,0,0,0,,and another way the next —
+Dialogue: 0,0:00:55.20,0:00:58.81,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 76 858 l 644 858 b 652 858 658 864 658 872 l 658 961 b 658 969 652 975 644 975 l 76 975 b 68 975 62 969 62 961 l 62 872 b 62 864 68 858 76 858{\p0}
+Dialogue: 1,0:00:55.20,0:00:58.81,Cap,,0,0,0,,a faint flicker along edges as\Nthings move.
+Dialogue: 0,0:00:58.81,0:01:03.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 58 858 l 662 858 b 669 858 676 864 676 872 l 676 961 b 676 969 669 975 662 975 l 58 975 b 51 975 44 969 44 961 l 44 872 b 44 864 51 858 58 858{\p0}
+Dialogue: 1,0:00:58.81,0:01:03.24,Cap,,0,0,0,,The next method takes that\Nweakness as its starting point.
+Dialogue: 0,0:01:03.24,0:01:06.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 32 858 l 688 858 b 696 858 702 864 702 872 l 702 961 b 702 969 696 975 688 975 l 32 975 b 24 975 18 969 18 961 l 18 872 b 18 864 24 858 32 858{\p0}
+Dialogue: 1,0:01:03.24,0:01:06.46,Cap,,0,0,0,,What if the pass could remember\Nlast frame?
+Dialogue: 0,0:01:06.46,0:01:08.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 234 910 l 486 910 b 493 910 500 916 500 924 l 500 961 b 500 969 493 975 486 975 l 234 975 b 227 975 220 969 220 961 l 220 924 b 220 916 227 910 234 910{\p0}
+Dialogue: 1,0:01:06.46,0:01:08.22,Cap,,0,0,0,,That is TAA.

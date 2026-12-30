@@ -1,0 +1,291 @@
+1
+00:00:00,000 --> 00:00:03,457
+OLED throws the backlight away.
+
+2
+00:00:03,457 --> 00:00:07,565
+The name spells it out: organic light emitting diode.
+
+3
+00:00:07,565 --> 00:00:10,457
+The light makers are organic compounds:
+
+4
+00:00:10,457 --> 00:00:13,435
+carbon films between two electrodes.
+
+5
+00:00:13,435 --> 00:00:17,239
+Pass current through one and its molecules return the energy
+
+6
+00:00:17,239 --> 00:00:18,522
+as light.
+
+7
+00:00:18,522 --> 00:00:22,435
+No lamp behind the picture, no shutter in front of it —
+
+8
+00:00:22,435 --> 00:00:26,370
+the two things Episode Sixty-Eight's LCD needed.
+
+9
+00:00:26,370 --> 00:00:30,913
+Every subpixel is its own light: lit by its own current,
+
+10
+00:00:30,913 --> 00:00:34,522
+dimmed by lowering it, off by taking it away.
+
+11
+00:00:34,522 --> 00:00:39,761
+Off is truly off — no glow, no grey, no light at all.
+
+12
+00:00:39,761 --> 00:00:44,478
+Its black is perfect black, contrast set pixel by pixel —
+
+13
+00:00:44,478 --> 00:00:48,587
+a star can burn one pixel away from darkness.
+
+14
+00:00:48,587 --> 00:00:53,000
+Response is near instant — nothing twists or untwists:
+
+15
+00:00:53,000 --> 00:00:55,674
+microseconds, not milliseconds.
+
+16
+00:00:55,674 --> 00:00:58,674
+Making your own light is the gift — and the bill.
+
+17
+00:00:59,257 --> 00:01:02,105
+Television panels come in two architectures,
+
+18
+00:01:02,105 --> 00:01:04,344
+split by how they make color.
+
+19
+00:01:04,344 --> 00:01:09,822
+The older, more common one is WRGB — white OLED.
+
+20
+00:01:09,822 --> 00:01:13,974
+No subpixel starts colored; every one starts white.
+
+21
+00:01:13,974 --> 00:01:17,235
+The white is brewed from blue and yellow emitters,
+
+22
+00:01:17,235 --> 00:01:21,127
+mixing to white — newer panels stack it in tandem.
+
+23
+00:01:21,127 --> 00:01:24,822
+Filters over three of them keep only their share of the white
+
+24
+00:01:24,822 --> 00:01:26,616
+and throw the rest away.
+
+25
+00:01:26,616 --> 00:01:30,735
+The fourth skips the filter and shows the white itself —
+
+26
+00:01:30,735 --> 00:01:35,822
+the brightness trick: unfiltered light arrives whole, far brighter.
+
+27
+00:01:35,822 --> 00:01:38,866
+But white light carries no saturation.
+
+28
+00:01:38,866 --> 00:01:42,866
+The brighter the picture, the more the white subpixel supplies,
+
+29
+00:01:42,866 --> 00:01:46,931
+and the more saturated colors dilute toward pastel.
+
+30
+00:01:46,931 --> 00:01:50,757
+Color volume — the colors left as brightness climbs —
+
+31
+00:01:50,757 --> 00:01:52,453
+narrows at the top.
+
+32
+00:01:52,453 --> 00:01:54,322
+That is the washout's mechanism:
+
+33
+00:01:54,322 --> 00:01:58,800
+brightness bought with white is brightness color cannot spend.
+
+34
+00:01:59,513 --> 00:02:04,861
+Samsung Display's QD-OLED forgets white entirely.
+
+35
+00:02:04,861 --> 00:02:09,013
+Every subpixel starts out blue: blue OLED emitters,
+
+36
+00:02:09,013 --> 00:02:11,209
+the highest energy light.
+
+37
+00:02:11,209 --> 00:02:14,296
+Blue subpixels show that light as it is.
+
+38
+00:02:14,296 --> 00:02:17,383
+Red and green subpixels wear quantum dots —
+
+39
+00:02:17,383 --> 00:02:21,143
+size tuned crystals from the QLED episode —
+
+40
+00:02:21,143 --> 00:02:26,013
+which drink the blue light and re emit it as pure red or green.
+
+41
+00:02:26,013 --> 00:02:27,448
+Nothing is filtered:
+
+42
+00:02:27,448 --> 00:02:31,143
+conversion changes the color instead of throwing light away.
+
+43
+00:02:31,143 --> 00:02:36,687
+So colors climb with brightness, still saturated: the red is all red —
+
+44
+00:02:36,687 --> 00:02:38,796
+conversion, not rescue.
+
+45
+00:02:38,796 --> 00:02:44,078
+Color volume holds open at the top, where WRGB narrows.
+
+46
+00:02:44,078 --> 00:02:48,122
+That was the disentanglement Episode Sixty-Nine parked:
+
+47
+00:02:48,122 --> 00:02:51,926
+QLED spends its dots purifying a backlight;
+
+48
+00:02:51,926 --> 00:02:57,143
+QD-OLED gives them an OLED to convert — no backlight,
+
+49
+00:02:57,143 --> 00:02:59,556
+no filters, no white subpixel.
+
+50
+00:03:00,204 --> 00:03:02,791
+Both architectures share one budget.
+
+51
+00:03:02,791 --> 00:03:05,313
+Lighting a few pixels costs little;
+
+52
+00:03:05,313 --> 00:03:08,878
+lighting all costs power and heat panel wide.
+
+53
+00:03:08,878 --> 00:03:12,595
+That is ABL, the automatic brightness limiter:
+
+54
+00:03:12,595 --> 00:03:17,443
+as the bright share grows, the panel dims everything to fit.
+
+55
+00:03:17,443 --> 00:03:21,508
+Headline brightness is a small window number — a torch beam,
+
+56
+00:03:21,508 --> 00:03:25,552
+a star — while full screen white settles lower.
+
+57
+00:03:25,552 --> 00:03:30,117
+Engineers fight back with tandem stacks and a micro lens array,
+
+58
+00:03:30,117 --> 00:03:34,487
+MLA — billions of lenses freeing trapped light.
+
+59
+00:03:34,487 --> 00:03:37,247
+The same spending is why the panel wears.
+
+60
+00:03:37,247 --> 00:03:40,552
+An emitter ages with the current it has carried:
+
+61
+00:03:40,552 --> 00:03:44,987
+driven harder and longer, it fades faster than its neighbors.
+
+62
+00:03:44,987 --> 00:03:48,595
+Hold one bright shape and those pixels fall behind,
+
+63
+00:03:48,595 --> 00:03:51,030
+leaving a ghost: burn in,
+
+64
+00:03:51,030 --> 00:03:54,378
+differential aging that never washes off.
+
+65
+00:03:54,378 --> 00:03:57,334
+Blue emitters age fastest of all.
+
+66
+00:03:57,334 --> 00:04:01,465
+The defenses are housekeeping: pixel shifting, logo dimming,
+
+67
+00:04:01,465 --> 00:04:05,574
+and compensation cycles that even out the wear.
+
+68
+00:04:05,574 --> 00:04:10,704
+LG Display makes the WRGB panels in most televisions;
+
+69
+00:04:10,704 --> 00:04:14,161
+Samsung Display makes every QD-OLED;
+
+70
+00:04:14,161 --> 00:04:20,987
+and phones use RGB emitters on an active matrix, AMOLED.
+
+71
+00:04:20,987 --> 00:04:21,965
+Next,
+
+72
+00:04:21,965 --> 00:04:25,856
+two technologies promising the same trick without the organic
+
+73
+00:04:25,856 --> 00:04:26,247
+wear.

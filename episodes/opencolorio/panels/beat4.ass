@@ -1,0 +1,51 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:05.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 62 858 l 658 858 b 666 858 672 864 672 872 l 672 961 b 672 969 666 975 658 975 l 62 975 b 54 975 48 969 48 961 l 48 872 b 48 864 54 858 62 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:05.28,Cap,,0,0,0,,Version two, released in 2021,\Nrebuilt the engine room:
+Dialogue: 0,0:00:05.28,0:00:07.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 64 910 l 656 910 b 664 910 670 916 670 924 l 670 961 b 670 969 664 975 656 975 l 64 975 b 56 975 50 969 50 961 l 50 924 b 50 916 56 910 64 910{\p0}
+Dialogue: 1,0:00:05.28,0:00:07.41,Cap,,0,0,0,,faster processing on the GPU,
+Dialogue: 0,0:00:07.41,0:00:11.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 56 858 l 664 858 b 672 858 678 864 678 872 l 678 961 b 678 969 672 975 664 975 l 56 975 b 48 975 42 969 42 961 l 42 872 b 42 864 48 858 56 858{\p0}
+Dialogue: 1,0:00:07.41,0:00:11.44,Cap,,0,0,0,,transforms described\Nmathematically instead of only
+Dialogue: 0,0:00:11.44,0:00:16.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 61 858 l 659 858 b 666 858 673 864 673 872 l 673 961 b 673 969 666 975 659 975 l 61 975 b 54 975 47 969 47 961 l 47 872 b 47 864 54 858 61 858{\p0}
+Dialogue: 1,0:00:11.44,0:00:16.54,Cap,,0,0,0,,as lookup tables, and a proper\Nsystem of displays and views,
+Dialogue: 0,0:00:16.54,0:00:21.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 858 l 689 858 b 697 858 703 864 703 872 l 703 961 b 703 969 697 975 689 975 l 31 975 b 23 975 17 969 17 961 l 17 872 b 17 864 23 858 31 858{\p0}
+Dialogue: 1,0:00:16.54,0:00:21.52,Cap,,0,0,0,,so the rendering an artist sees is\Ndeclared in the config rather than
+Dialogue: 0,0:00:21.52,0:00:24.30,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 910 l 681 910 b 689 910 695 916 695 924 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 924 b 25 916 31 910 39 910{\p0}
+Dialogue: 1,0:00:21.52,0:00:24.30,Cap,,0,0,0,,left as a habit of one application.
+Dialogue: 0,0:00:24.30,0:00:27.43,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 910 l 681 910 b 688 910 695 916 695 924 l 695 961 b 695 969 688 975 681 975 l 39 975 b 32 975 25 969 25 961 l 25 924 b 25 916 32 910 39 910{\p0}
+Dialogue: 1,0:00:24.30,0:00:27.43,Cap,,0,0,0,,It is indifferent to LUT formats —
+Dialogue: 0,0:00:27.43,0:00:31.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 689 858 695 864 695 872 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 872 b 25 864 31 858 39 858{\p0}
+Dialogue: 1,0:00:27.43,0:00:31.04,Cap,,0,0,0,,whatever tables a studio already\Nowns, it can read.
+Dialogue: 0,0:00:31.04,0:00:34.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 82 858 l 638 858 b 646 858 652 864 652 872 l 652 961 b 652 969 646 975 638 975 l 82 975 b 74 975 68 969 68 961 l 68 872 b 68 864 74 858 82 858{\p0}
+Dialogue: 1,0:00:31.04,0:00:34.52,Cap,,0,0,0,,And it did something quietly\Nradical:
+Dialogue: 0,0:00:34.52,0:00:38.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 858 l 687 858 b 695 858 701 864 701 872 l 701 961 b 701 969 695 975 687 975 l 33 975 b 25 975 19 969 19 961 l 19 872 b 19 864 25 858 33 858{\p0}
+Dialogue: 1,0:00:34.52,0:00:38.94,Cap,,0,0,0,,it shipped finished configs inside\Nthe library itself.
+Dialogue: 0,0:00:38.94,0:00:42.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 94 858 l 626 858 b 633 858 640 864 640 872 l 640 961 b 640 969 633 975 626 975 l 94 975 b 87 975 80 969 80 961 l 80 872 b 80 864 87 858 94 858{\p0}
+Dialogue: 1,0:00:38.94,0:00:42.80,Cap,,0,0,0,,A studio still writes its own\Nconfig for its own show —
+Dialogue: 0,0:00:42.80,0:00:47.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 44 858 l 676 858 b 684 858 690 864 690 872 l 690 961 b 690 969 684 975 676 975 l 44 975 b 36 975 30 969 30 961 l 30 872 b 30 864 36 858 44 858{\p0}
+Dialogue: 1,0:00:42.80,0:00:47.65,Cap,,0,0,0,,but a small team can now start\Nfrom the built-in configurations,
+Dialogue: 0,0:00:47.65,0:00:51.63,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 67 858 l 653 858 b 661 858 667 864 667 872 l 667 961 b 667 969 661 975 653 975 l 67 975 b 59 975 53 969 53 961 l 53 872 b 53 864 59 858 67 858{\p0}
+Dialogue: 1,0:00:47.65,0:00:51.63,Cap,,0,0,0,,including the Academy's own\NACES configurations,
+Dialogue: 0,0:00:51.63,0:00:55.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 692 858 699 864 699 872 l 699 961 b 699 969 692 975 685 975 l 35 975 b 28 975 21 969 21 961 l 21 872 b 21 864 28 858 35 858{\p0}
+Dialogue: 1,0:00:51.63,0:00:55.39,Cap,,0,0,0,,in two flavors: a compact one for\Ncomputer graphics,
+Dialogue: 0,0:00:55.39,0:00:59.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 82 858 l 638 858 b 645 858 652 864 652 872 l 652 961 b 652 969 645 975 638 975 l 82 975 b 75 975 68 969 68 961 l 68 872 b 68 864 75 858 82 858{\p0}
+Dialogue: 1,0:00:55.39,0:00:59.44,Cap,,0,0,0,,and a fuller studio one that\Nknows the cinema cameras.
+Dialogue: 0,0:00:59.44,0:01:03.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 693 858 699 864 699 872 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 872 b 21 864 27 858 35 858{\p0}
+Dialogue: 1,0:00:59.44,0:01:03.89,Cap,,0,0,0,,That last part matters, because a\Nconfig is a vehicle,
+Dialogue: 0,0:01:03.89,0:01:09.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 858 l 674 858 b 682 858 688 864 688 872 l 688 961 b 688 969 682 975 674 975 l 46 975 b 38 975 32 969 32 961 l 32 872 b 32 864 38 858 46 858{\p0}
+Dialogue: 1,0:01:03.89,0:01:09.17,Cap,,0,0,0,,and its most important cargo\Ndeserves an episode of its own.
+Dialogue: 0,0:01:09.17,0:01:12.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 67 910 l 653 910 b 660 910 667 916 667 924 l 667 961 b 667 969 660 975 653 975 l 67 975 b 60 975 53 969 53 961 l 53 924 b 53 916 60 910 67 910{\p0}
+Dialogue: 1,0:01:09.17,0:01:12.02,Cap,,0,0,0,,OpenColorIO is the plumbing.
+Dialogue: 0,0:01:12.02,0:01:15.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 56 858 l 664 858 b 672 858 678 864 678 872 l 678 961 b 678 969 672 975 664 975 l 56 975 b 48 975 42 969 42 961 l 42 872 b 42 864 48 858 56 858{\p0}
+Dialogue: 1,0:01:12.02,0:01:15.41,Cap,,0,0,0,,What flows through it, on most\Nfilm productions today,
+Dialogue: 0,0:01:15.41,0:01:18.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 77 910 l 643 910 b 651 910 657 916 657 924 l 657 961 b 657 969 651 975 643 975 l 77 975 b 69 975 63 969 63 961 l 63 924 b 63 916 69 910 77 910{\p0}
+Dialogue: 1,0:01:15.41,0:01:18.67,Cap,,0,0,0,,is ACES — and ACES is next.

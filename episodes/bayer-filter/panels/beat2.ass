@@ -1,0 +1,49 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 68 858 l 652 858 b 660 858 666 864 666 872 l 666 961 b 666 969 660 975 652 975 l 68 975 b 60 975 54 969 54 961 l 54 872 b 54 864 60 858 68 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:04.80,Cap,,0,0,0,,The sheet is a mosaic, and its\Npattern was settled in 1975.
+Dialogue: 0,0:00:04.80,0:00:06.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 910 l 674 910 b 682 910 688 916 688 924 l 688 961 b 688 969 682 975 674 975 l 46 975 b 38 975 32 969 32 961 l 32 924 b 32 916 38 910 46 910{\p0}
+Dialogue: 1,0:00:04.80,0:00:06.89,Cap,,0,0,0,,Bryce Bayer, at Eastman Kodak,
+Dialogue: 0,0:00:06.89,0:00:12.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 48 858 l 672 858 b 680 858 686 864 686 872 l 686 961 b 686 969 680 975 672 975 l 48 975 b 40 975 34 969 34 961 l 34 872 b 34 864 40 858 48 858{\p0}
+Dialogue: 1,0:00:06.89,0:00:12.17,Cap,,0,0,0,,patented a color imaging array\Nthat repeats a tile of four filters:
+Dialogue: 0,0:00:12.17,0:00:14.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 127 910 l 593 910 b 601 910 607 916 607 924 l 607 961 b 607 969 601 975 593 975 l 127 975 b 119 975 113 969 113 961 l 113 924 b 113 916 119 910 127 910{\p0}
+Dialogue: 1,0:00:12.17,0:00:14.98,Cap,,0,0,0,,red, green, green, blue.
+Dialogue: 0,0:00:14.98,0:00:19.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 70 858 l 650 858 b 658 858 664 864 664 872 l 664 961 b 664 969 658 975 650 975 l 70 975 b 62 975 56 969 56 961 l 56 872 b 56 864 62 858 70 858{\p0}
+Dialogue: 1,0:00:14.98,0:00:19.15,Cap,,0,0,0,,Half the photosites sit behind\Ngreen, a quarter behind red,
+Dialogue: 0,0:00:19.15,0:00:20.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 140 910 l 580 910 b 588 910 594 916 594 924 l 594 961 b 594 969 588 975 580 975 l 140 975 b 132 975 126 969 126 961 l 126 924 b 126 916 132 910 140 910{\p0}
+Dialogue: 1,0:00:19.15,0:00:20.91,Cap,,0,0,0,,a quarter behind blue.
+Dialogue: 0,0:00:20.91,0:00:23.43,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 76 910 l 644 910 b 652 910 658 916 658 924 l 658 961 b 658 969 652 975 644 975 l 76 975 b 68 975 62 969 62 961 l 62 924 b 62 916 68 910 76 910{\p0}
+Dialogue: 1,0:00:20.91,0:00:23.43,Cap,,0,0,0,,The imbalance is the design.
+Dialogue: 0,0:00:23.43,0:00:26.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 86 858 l 634 858 b 642 858 648 864 648 872 l 648 961 b 648 969 642 975 634 975 l 86 975 b 78 975 72 969 72 961 l 72 872 b 72 864 78 858 86 858{\p0}
+Dialogue: 1,0:00:23.43,0:00:26.67,Cap,,0,0,0,,In Bayer's patent the green\Nelements are the luminance
+Dialogue: 0,0:00:26.67,0:00:28.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 93 858 l 627 858 b 635 858 641 864 641 872 l 641 961 b 641 969 635 975 627 975 l 93 975 b 85 975 79 969 79 961 l 79 872 b 79 864 85 858 93 858{\p0}
+Dialogue: 1,0:00:26.67,0:00:28.39,Cap,,0,0,0,,elements — the brightness\Nchannel —
+Dialogue: 0,0:00:28.39,0:00:31.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 119 858 l 601 858 b 609 858 615 864 615 872 l 615 961 b 615 969 609 975 601 975 l 119 975 b 111 975 105 969 105 961 l 105 872 b 105 864 111 858 119 858{\p0}
+Dialogue: 1,0:00:28.39,0:00:31.46,Cap,,0,0,0,,and the red and blue are\Nchrominance,
+Dialogue: 0,0:00:31.46,0:00:33.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 156 910 l 564 910 b 571 910 578 916 578 924 l 578 961 b 578 969 571 975 564 975 l 156 975 b 149 975 142 969 142 961 l 142 924 b 142 916 149 910 156 910{\p0}
+Dialogue: 1,0:00:31.46,0:00:33.04,Cap,,0,0,0,,the color difference.
+Dialogue: 0,0:00:33.04,0:00:35.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 63 858 l 657 858 b 665 858 671 864 671 872 l 671 961 b 671 969 665 975 657 975 l 63 975 b 55 975 49 969 49 961 l 49 872 b 49 864 55 858 63 858{\p0}
+Dialogue: 1,0:00:33.04,0:00:35.15,Cap,,0,0,0,,Human vision works the same\Nway:
+Dialogue: 0,0:00:35.15,0:00:39.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 76 858 l 644 858 b 651 858 658 864 658 872 l 658 961 b 658 969 651 975 644 975 l 76 975 b 69 975 62 969 62 961 l 62 872 b 62 864 69 858 76 858{\p0}
+Dialogue: 1,0:00:35.15,0:00:39.09,Cap,,0,0,0,,we resolve fine detail mostly\Nthrough a luminance signal
+Dialogue: 0,0:00:39.09,0:00:40.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 153 910 l 567 910 b 575 910 581 916 581 924 l 581 961 b 581 969 575 975 567 975 l 153 975 b 145 975 139 969 139 961 l 139 924 b 139 916 145 910 153 910{\p0}
+Dialogue: 1,0:00:39.09,0:00:40.41,Cap,,0,0,0,,dominated by green,
+Dialogue: 0,0:00:40.41,0:00:44.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 858 l 687 858 b 695 858 701 864 701 872 l 701 961 b 701 969 695 975 687 975 l 33 975 b 25 975 19 969 19 961 l 19 872 b 19 864 25 858 33 858{\p0}
+Dialogue: 1,0:00:40.41,0:00:44.89,Cap,,0,0,0,,and we are comparatively\Ncareless about where exactly the
+Dialogue: 0,0:00:44.89,0:00:46.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 155 910 l 565 910 b 573 910 579 916 579 924 l 579 961 b 579 969 573 975 565 975 l 155 975 b 147 975 141 969 141 961 l 141 924 b 141 916 147 910 155 910{\p0}
+Dialogue: 1,0:00:44.89,0:00:46.91,Cap,,0,0,0,,red and the blue fall.
+Dialogue: 0,0:00:46.91,0:00:50.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 54 858 l 666 858 b 674 858 680 864 680 872 l 680 961 b 680 969 674 975 666 975 l 54 975 b 46 975 40 969 40 961 l 40 872 b 40 864 46 858 54 858{\p0}
+Dialogue: 1,0:00:46.91,0:00:50.17,Cap,,0,0,0,,So the pattern spends its\Nsamples where the eye spends
+Dialogue: 0,0:00:50.17,0:00:51.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 165 910 l 555 910 b 563 910 569 916 569 924 l 569 961 b 569 969 563 975 555 975 l 165 975 b 157 975 151 969 151 961 l 151 924 b 151 916 157 910 165 910{\p0}
+Dialogue: 1,0:00:50.17,0:00:51.89,Cap,,0,0,0,,its attention: green,
+Dialogue: 0,0:00:51.89,0:00:55.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 75 858 l 645 858 b 653 858 659 864 659 872 l 659 961 b 659 969 653 975 645 975 l 75 975 b 67 975 61 969 61 961 l 61 872 b 61 864 67 858 75 858{\p0}
+Dialogue: 1,0:00:51.89,0:00:55.28,Cap,,0,0,0,,sampled twice as densely as\Neither of the others.

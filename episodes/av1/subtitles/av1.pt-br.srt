@@ -1,0 +1,251 @@
+1
+00:00:00,000 --> 00:00:07,245
+Os últimos episódios seguiram duas famílias: a linhagem MPEG, do H.264 ao H.265,
+
+2
+00:00:07,245 --> 00:00:12,261
+e a linhagem aberta, do VP9 e seus parentes.
+
+3
+00:00:12,261 --> 00:00:17,739
+O AV1 é onde a linhagem aberta enfrenta o H.265 de frente.
+
+4
+00:00:17,739 --> 00:00:20,630
+Ele vem da Alliance for Open Media,
+
+5
+00:00:20,630 --> 00:00:25,587
+um consórcio da indústria lançado em 2015 para construir tecnologia de mídia
+
+6
+00:00:25,587 --> 00:00:28,891
+que qualquer um pudesse usar sem pagar royalties.
+
+7
+00:00:28,891 --> 00:00:33,063
+Seus membros, como a Alliance os nomeia, abrangem serviços de streaming,
+
+8
+00:00:33,063 --> 00:00:36,098
+fabricantes de navegadores e empresas de chips —
+
+9
+00:00:36,098 --> 00:00:39,891
+toda a cadeia que um codec da web precisa percorrer.
+
+10
+00:00:39,891 --> 00:00:46,492
+O AV1 foi projetado como o sucessor livre de royalties do VP9: o mesmo trabalho,
+
+11
+00:00:46,492 --> 00:00:50,013
+mover imagens pela internet, em 4K e além,
+
+12
+00:00:50,013 --> 00:00:53,974
+em qualquer dispositivo moderno com qualquer largura de banda,
+
+13
+00:00:53,974 --> 00:00:56,174
+mas uma geração mais eficiente.
+
+14
+00:00:56,174 --> 00:01:00,014
+Sua especificação de fluxo de bits foi lançada em 2018,
+
+15
+00:01:00,014 --> 00:01:04,239
+congelada para que os fabricantes de chips pudessem construí-la em silício.
+
+16
+00:01:04,239 --> 00:01:08,690
+Nenhuma taxa de licença para codificar, nenhuma taxa de licença para decodificar,
+
+17
+00:01:08,690 --> 00:01:10,174
+nenhuma taxa para distribuir.
+
+18
+00:01:10,174 --> 00:01:13,739
+Essa liberdade era o objetivo, tanto quanto a própria compressão.
+
+19
+00:01:14,561 --> 00:01:19,957
+A compressão vem de dar ao codificador mais escolhas, e escolhas mais finas,
+
+20
+00:01:19,957 --> 00:01:23,278
+em cada passo que os episódios anteriores descreveram.
+
+21
+00:01:23,278 --> 00:01:30,662
+Onde o VP9 partia de blocos de 64×64, o AV1 parte de superblocos de até 128×128,
+
+22
+00:01:30,662 --> 00:01:38,507
+e os divide em muito mais formatos, formatos em T e tiras longas e finas entre eles,
+
+23
+00:01:38,507 --> 00:01:43,122
+de modo que áreas planas ficam num único bloco grande,
+
+24
+00:01:43,122 --> 00:01:44,968
+economizando bits ao descrevê-las,
+
+25
+00:01:44,968 --> 00:01:49,583
+e bordas movimentadas recebem blocos pequenos que seguem a imagem.
+
+26
+00:01:49,583 --> 00:01:55,235
+Dentro de um quadro, a predição pode apontar em 56 direções, contra 8 no VP9,
+
+27
+00:01:55,235 --> 00:01:55,989
+de modo
+
+28
+00:01:55,989 --> 00:02:01,641
+que uma borda em quase qualquer ângulo pode ser bem adivinhada a partir de seus
+
+29
+00:02:01,641 --> 00:02:02,018
+vizinhos.
+
+30
+00:02:02,018 --> 00:02:07,567
+Entre quadros, o movimento não é mais apenas deslizar para os lados em linhas retas:
+
+31
+00:02:07,567 --> 00:02:10,896
+o movimento deformado pode seguir um zoom, uma rotação,
+
+32
+00:02:10,896 --> 00:02:15,335
+ou uma panorâmica de câmera que muda de forma enquanto se move,
+
+33
+00:02:15,335 --> 00:02:20,144
+e a compensação de movimento de blocos sobrepostos mistura as predições vizinhas nas
+
+34
+00:02:20,144 --> 00:02:24,583
+bordas, de modo que as fronteiras dos blocos não aparecem como costuras.
+
+35
+00:02:24,583 --> 00:02:28,971
+Cada escolha extra é uma chance de adivinhar melhor a imagem —
+
+36
+00:02:28,971 --> 00:02:30,800
+e menos sobra para armazenar.
+
+37
+00:02:31,360 --> 00:02:36,664
+Depois da predição, o AV1 limpa seu trabalho dentro do loop de decodificação.
+
+38
+00:02:36,664 --> 00:02:40,441
+A restauração de loop repara o detalhe perdido antes que o quadro
+
+39
+00:02:40,441 --> 00:02:44,534
+se torne uma referência, de modo que os erros não são copiados adiante.
+
+40
+00:02:44,534 --> 00:02:47,664
+Depois vem o truque que os amantes de cinema deveriam conhecer.
+
+41
+00:02:47,664 --> 00:02:53,382
+O grão é quase aleatório, e detalhe aleatório é a coisa mais cara de armazenar.
+
+42
+00:02:53,382 --> 00:02:56,988
+Então o AV1 retira o grão, envia a imagem limpa,
+
+43
+00:02:56,988 --> 00:03:01,317
+e carrega apenas uma descrição dele — sua força e sua textura.
+
+44
+00:03:01,317 --> 00:03:07,251
+O decodificador sintetiza grão a partir dessa descrição e o coloca sobre a imagem.
+
+45
+00:03:07,251 --> 00:03:13,317
+O grão que você vê não é o grão filmado, mas parece com ele, e custa quase nada.
+
+46
+00:03:13,317 --> 00:03:18,375
+Seus criadores afirmam cerca de 30% melhor compressão do que VP9
+
+47
+00:03:18,375 --> 00:03:25,273
+e H.265 na mesma qualidade, embora o ganho exato dependa da imagem e do codificador.
+
+48
+00:03:25,273 --> 00:03:29,139
+O preço foi a velocidade: o primeiro codificador era uma referência não otimizada,
+
+49
+00:03:29,139 --> 00:03:31,817
+muito mais lento do que aquilo que ele substituiu.
+
+50
+00:03:32,787 --> 00:03:41,004
+Um quadro AV1 é uma imagem estática: AVIF, o formato de arquivo de imagem AV1.
+
+51
+00:03:41,004 --> 00:03:47,102
+Ele armazena um quadro intra do AV1 dentro de uma caixa estilo HEIF,
+
+52
+00:03:47,102 --> 00:03:49,917
+retomando de onde o WebP parou.
+
+53
+00:03:49,917 --> 00:03:56,435
+O AVIF é sem perdas ou com perdas, carrega transparência, e mantém sua faixa:
+
+54
+00:03:56,435 --> 00:04:01,091
+cor de até 12 bits, com HDR e ampla gama.
+
+55
+00:04:01,091 --> 00:04:02,939
+A adoção esperou pelo hardware.
+
+56
+00:04:02,939 --> 00:04:07,834
+A Netflix transmitiu AV1 pela primeira vez para telefones em 2020,
+
+57
+00:04:07,834 --> 00:04:10,504
+e para televisores no ano seguinte.
+
+58
+00:04:10,504 --> 00:04:12,268
+No final de 2026,
+
+59
+00:04:12,268 --> 00:04:18,886
+a Netflix relata que mais de um terço de sua audiência é transmitida em AV1,
+
+60
+00:04:18,886 --> 00:04:22,416
+e a decodificação por hardware está nos chips,
+
+61
+00:04:22,416 --> 00:04:29,917
+do A17 Pro da Apple às placas RTX 40 da NVIDIA, que também o codificam por hardware.
+
+62
+00:04:29,917 --> 00:04:31,917
+As imagens agora viajam pequenas.
+
+63
+00:04:31,917 --> 00:04:35,287
+O que elas significam é uma questão de rotulagem.

@@ -1,0 +1,299 @@
+1
+00:00:00,000 --> 00:00:05,239
+Cette section existe à cause d'une question légitime : Sobel est-il un filtre ?
+
+2
+00:00:05,239 --> 00:00:09,109
+Oui — et la réponse est la section en miniature.
+
+3
+00:00:09,109 --> 00:00:14,733
+Sobel est un filtre au sens de la convolution : deux grilles de poids,
+
+4
+00:00:14,733 --> 00:00:19,152
+glissées sur l'image, chaque sortie étant une somme pondérée d'un voisinage.
+
+5
+00:00:19,152 --> 00:00:24,681
+Ce n'est pas un filtre au sens de l'échantillonnage des épisodes sur le filtrage :
+
+6
+00:00:24,681 --> 00:00:27,261
+ceux-là reconstruisent un signal entre ses échantillons.
+
+7
+00:00:27,261 --> 00:00:29,109
+Sobel ne reconstruit rien.
+
+8
+00:00:29,109 --> 00:00:30,261
+Il mesure.
+
+9
+00:00:30,261 --> 00:00:34,212
+Sa sortie n'est pas une meilleure image, mais un rapport :
+
+10
+00:00:34,212 --> 00:00:38,522
+à quelle vitesse la luminosité change-t-elle ici, et dans quelle direction ?
+
+11
+00:00:38,522 --> 00:00:42,196
+C'est de ce rapport qu'est faite la détection de contours.
+
+12
+00:00:42,196 --> 00:00:46,034
+Un contour est un endroit où la luminosité change brusquement —
+
+13
+00:00:46,034 --> 00:00:48,826
+et les changements brusques sont rarement des accidents.
+
+14
+00:00:48,826 --> 00:00:51,255
+Ils marquent la structure d'une scène :
+
+15
+00:00:51,255 --> 00:00:56,460
+là où un objet se termine et un autre commence, un pli dans une surface,
+
+16
+00:00:56,460 --> 00:00:57,848
+un changement de matériau.
+
+17
+00:00:57,848 --> 00:01:01,304
+Trouvez les changements, et vous avez le squelette de l'image.
+
+18
+00:01:02,102 --> 00:01:05,132
+Mesurer le changement, c'est prendre une dérivée :
+
+19
+00:01:05,132 --> 00:01:10,433
+le noyau le plus simple fait trois cellules : moins un, zéro, un —
+
+20
+00:01:10,433 --> 00:01:13,841
+soustraire le voisin de gauche de celui de droite.
+
+21
+00:01:13,841 --> 00:01:17,928
+Un terrain plat donne zéro ; une rampe donne sa pente.
+
+22
+00:01:17,928 --> 00:01:23,508
+Mais une différence brute est un amplificateur de bruit : un seul pixel chaud,
+
+23
+00:01:23,508 --> 00:01:25,102
+et la dérivée crie.
+
+24
+00:01:25,102 --> 00:01:27,900
+Les opérateurs pratiques lissent pendant qu'ils dérivent —
+
+25
+00:01:27,900 --> 00:01:31,047
+en moyennant en travers de la direction de mesure,
+
+26
+00:01:31,047 --> 00:01:33,145
+et en différenciant le long d'elle.
+
+27
+00:01:33,145 --> 00:01:36,645
+Les différences centrales utilisent les trois cellules brutes.
+
+28
+00:01:36,645 --> 00:01:41,645
+L'opérateur de Prewitt élargit le lissage à trois votes égaux.
+
+29
+00:01:41,645 --> 00:01:46,635
+L'opérateur de Sobel donne au vote du milieu un poids double — un, deux, un —
+
+30
+00:01:46,635 --> 00:01:48,506
+la même petite forme de cloche
+
+31
+00:01:48,506 --> 00:01:51,624
+que la plus petite grille de l'épisode sur la gaussienne.
+
+32
+00:01:51,624 --> 00:01:55,249
+Cette pondération rend la réponse de Sobel plus stable,
+
+33
+00:01:55,249 --> 00:01:59,276
+et sa direction plus équilibrée, que ses cousins plus simples.
+
+34
+00:01:59,276 --> 00:02:02,770
+Chaque opérateur fonctionne comme deux convolutions, une par axe :
+
+35
+00:02:02,770 --> 00:02:06,264
+à quelle vitesse la luminosité change-t-elle de gauche à droite,
+
+36
+00:02:06,264 --> 00:02:09,059
+et à quelle vitesse de haut en bas.
+
+37
+00:02:09,059 --> 00:02:12,993
+Deux nombres par pixel — assez pour décrire le changement complètement.
+
+38
+00:02:14,010 --> 00:02:18,863
+L'opérateur de Sobel vient d'un exposé de mille neuf cent soixante-huit par Irwin
+
+39
+00:02:18,863 --> 00:02:21,477
+Sobel et Gary Feldman, à Stanford —
+
+40
+00:02:21,477 --> 00:02:24,836
+issu d'un article qui n'a jamais été formellement publié.
+
+41
+00:02:24,836 --> 00:02:27,923
+Ce sont deux grilles de trois par trois.
+
+42
+00:02:27,923 --> 00:02:29,769
+La première, appelons-la G x,
+
+43
+00:02:29,769 --> 00:02:33,459
+soustrait la colonne de gauche de la colonne de droite,
+
+44
+00:02:33,459 --> 00:02:38,626
+avec la rangée du milieu comptée deux fois et la colonne centrale annulée :
+
+45
+00:02:38,626 --> 00:02:42,317
+elle répond à quelle vitesse la luminosité change horizontalement —
+
+46
+00:02:42,317 --> 00:02:43,793
+les contours verticaux s'allument.
+
+47
+00:02:43,793 --> 00:02:48,655
+La seconde, G y, est la même grille tournée sur le côté,
+
+48
+00:02:48,655 --> 00:02:52,706
+répondant pour le changement vertical — les contours horizontaux s'allument.
+
+49
+00:02:52,706 --> 00:02:57,042
+Chaque grille se factorise — un lissage un-deux-un dans une direction,
+
+50
+00:02:57,042 --> 00:03:02,166
+fois une différence moins-un-zéro-un dans l'autre — ce qui rend la paire séparable,
+
+51
+00:03:02,166 --> 00:03:07,684
+et peu coûteuse : le truc en deux passes de l'épisode sur les noyaux.
+
+52
+00:03:07,684 --> 00:03:14,455
+La magnitude du gradient — la racine carrée de G x au carré plus G y au carré —
+
+53
+00:03:14,455 --> 00:03:17,662
+est la force du changement, aveugle à la direction.
+
+54
+00:03:17,662 --> 00:03:23,051
+La direction du gradient dit dans quel sens la luminosité monte le plus vite —
+
+55
+00:03:23,051 --> 00:03:24,488
+perpendiculairement au contour lui-même.
+
+56
+00:03:25,393 --> 00:03:30,092
+Une magnitude à chaque pixel n'est pas encore une carte de contours ;
+
+57
+00:03:30,092 --> 00:03:31,176
+deux décisions restent.
+
+58
+00:03:31,176 --> 00:03:32,937
+La première est un seuil :
+
+59
+00:03:32,937 --> 00:03:37,045
+à quel point un changement doit-il être fort pour compter comme un contour ?
+
+60
+00:03:37,045 --> 00:03:41,523
+Réglez-le bas, et le bruit et la texture affluent comme de faux contours.
+
+61
+00:03:41,523 --> 00:03:45,436
+Réglez-le haut, et les vrais contours se brisent en fragments.
+
+62
+00:03:45,436 --> 00:03:48,947
+Puis l'amincissement : un changement fort s'étend sur plusieurs pixels,
+
+63
+00:03:48,947 --> 00:03:54,212
+alors les détecteurs ne gardent que le pic le long de la direction du gradient,
+
+64
+00:03:54,212 --> 00:03:57,371
+réduisant les contours à des courbes d'un seul pixel.
+
+65
+00:03:57,371 --> 00:04:01,160
+Assemblez le pipeline — lissage gaussien, mesure du gradient, amincissement,
+
+66
+00:04:01,160 --> 00:04:03,434
+et un seuil à deux niveaux
+
+67
+00:04:03,434 --> 00:04:08,359
+qui laisse les contours forts se porter garants de leurs continuations faibles —
+
+68
+00:04:08,359 --> 00:04:13,284
+et vous avez le détecteur de Canny, publié en mille neuf cent quatre-vingt-six.
+
+69
+00:04:13,284 --> 00:04:17,948
+Une famille rivale travaille à partir de la dérivée seconde :
+
+70
+00:04:17,948 --> 00:04:20,491
+les passages par zéro du laplacien,
+
+71
+00:04:20,491 --> 00:04:24,307
+enroulés autour d'une gaussienne dans l'opérateur de Marr–Hildreth —
+
+72
+00:04:24,307 --> 00:04:26,002
+aujourd'hui surtout d'intérêt historique.
+
+73
+00:04:26,002 --> 00:04:31,436
+Chaque noyau jusqu'ici a été fixe — les mêmes poids à chaque pixel.
+
+74
+00:04:31,436 --> 00:04:35,128
+Le dernier filtre de cette section calcule ses poids à neuf,
+
+75
+00:04:35,128 --> 00:04:36,806
+à chaque pixel qu'il touche.

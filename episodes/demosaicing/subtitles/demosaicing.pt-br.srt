@@ -1,0 +1,187 @@
+1
+00:00:00,000 --> 00:00:05,801
+Abra uma captura bruta antes de qualquer processamento e não há fotografia nenhuma —
+
+2
+00:00:05,801 --> 00:00:11,602
+só o mosaico: cada fotossítio guarda o brilho de uma única cor, vermelho aqui,
+
+3
+00:00:11,602 --> 00:00:13,674
+verde ali, azul mais adiante.
+
+4
+00:00:13,674 --> 00:00:16,478
+Um pixel pronto precisa das três.
+
+5
+00:00:16,478 --> 00:00:20,593
+Então dois dos três valores de cada pixel estão faltando,
+
+6
+00:00:20,593 --> 00:00:22,651
+e estão faltando num padrão:
+
+7
+00:00:22,651 --> 00:00:28,000
+um sítio vermelho tem vizinhos verdes nos quatro lados e azuis nas diagonais.
+
+8
+00:00:28,000 --> 00:00:30,449
+A demosaicação é a reconstrução —
+
+9
+00:00:30,449 --> 00:00:35,754
+o conjunto de algoritmos que estima as duas cores ausentes em cada fotossítio,
+
+10
+00:00:35,754 --> 00:00:40,652
+transformando um tabuleiro de medições na imagem contínua que o olho espera.
+
+11
+00:00:41,351 --> 00:00:44,308
+A estimativa mais simples é uma média.
+
+12
+00:00:44,308 --> 00:00:47,341
+Para achar o valor verde num fotossítio vermelho,
+
+13
+00:00:47,341 --> 00:00:51,132
+tire a média dos quatro vizinhos verdes ao redor dele;
+
+14
+00:00:51,132 --> 00:00:53,786
+o azul vem dos quatro azuis diagonais.
+
+15
+00:00:53,786 --> 00:00:59,861
+Isso é a demosaicação bilinear, e funciona porque o mundo é localmente suave —
+
+16
+00:00:59,861 --> 00:01:05,068
+uma superfície raramente muda de cor entre um fotossítio e o seguinte.
+
+17
+00:01:05,068 --> 00:01:09,976
+O verde é o canal fácil: ele foi amostrado com o dobro da densidade,
+
+18
+00:01:09,976 --> 00:01:15,234
+então a reconstrução dele é quase uma formalidade, e com ela o detalhe da imagem,
+
+19
+00:01:15,234 --> 00:01:19,090
+já que o detalhe pega carona na luminância alimentada pelo verde.
+
+20
+00:01:19,090 --> 00:01:23,850
+O vermelho e o azul, amostrados com metade da densidade, voltam mais suaves —
+
+21
+00:01:23,850 --> 00:01:27,590
+o primeiro sinal de que essa reconstrução tem modos de falha.
+
+22
+00:01:28,287 --> 00:01:33,265
+Tirar a média falha exatamente onde a imagem fica interessante: nas bordas.
+
+23
+00:01:33,265 --> 00:01:37,485
+Misture através de uma fronteira dura e a estimativa inventa cores
+
+24
+00:01:37,485 --> 00:01:43,624
+que nunca estiveram lá — franjas de cor falsa ao longo de bordas de alto contraste,
+
+25
+00:01:43,624 --> 00:01:47,461
+e um zíper de tons alternados rastejando pelas linhas retas.
+
+26
+00:01:47,461 --> 00:01:51,091
+Algoritmos melhores se recusam a tirar médias cegamente.
+
+27
+00:01:51,091 --> 00:01:57,097
+Eles medem os gradientes ao redor de cada sítio e interpolam ao longo de uma borda,
+
+28
+00:01:57,097 --> 00:02:00,852
+nunca através dela, para que a fronteira sobreviva à reconstrução.
+
+29
+00:02:00,852 --> 00:02:03,747
+O detalhe fino e repetitivo derrota até isso:
+
+30
+00:02:03,747 --> 00:02:08,091
+fotografe a trama de um tecido perto da frequência do próprio padrão
+
+31
+00:02:08,091 --> 00:02:12,435
+e as duas grades batem uma contra a outra em moiré —
+
+32
+00:02:12,435 --> 00:02:16,417
+ondulações de arco-íris que não pertencem a nenhum fio do tecido.
+
+33
+00:02:16,417 --> 00:02:22,188
+É por isso que muitas câmeras colocam um filtro passa-baixas óptico sobre o sensor,
+
+34
+00:02:22,188 --> 00:02:23,837
+um leve desfoque deliberado,
+
+35
+00:02:23,837 --> 00:02:27,548
+trocando um sussurro de nitidez pelo silêncio dos artefatos.
+
+36
+00:02:28,250 --> 00:02:33,641
+Nada disso é visível na imagem pronta, e tudo está lá dentro.
+
+37
+00:02:33,641 --> 00:02:38,453
+Cada JPEG que uma câmera já escreveu passou por uma demosaicação —
+
+38
+00:02:38,453 --> 00:02:42,864
+no processador da câmera se a foto foi salva como JPEG,
+
+39
+00:02:42,864 --> 00:02:46,072
+num conversor se foi salva em bruto —
+
+40
+00:02:46,072 --> 00:02:51,286
+e a qualidade dessa única etapa está escrita nas bordas de tudo o
+
+41
+00:02:51,286 --> 00:02:52,489
+que você fotografa.
+
+42
+00:02:52,489 --> 00:02:57,331
+Dois conversores alimentados com o mesmo arquivo bruto vão devolver imagens
+
+43
+00:02:57,331 --> 00:03:00,412
+visivelmente diferentes, porque as medições são fixas,
+
+44
+00:03:00,412 --> 00:03:03,054
+mas as estimativas são uma escolha.
+
+45
+00:03:03,054 --> 00:03:07,054
+O sensor propõe; a demosaicação dispõe.
+
+46
+00:03:07,054 --> 00:03:13,772
+E existe um jeito de guardar a proposta em si, intocada, e fazer as escolhas depois.
+
+47
+00:03:13,772 --> 00:03:17,837
+A seguir: o arquivo que guarda o mosaico — o raw da câmera.

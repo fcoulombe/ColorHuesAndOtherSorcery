@@ -1,0 +1,41 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.72,0:00:03.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 72 858 l 648 858 b 656 858 662 864 662 872 l 662 961 b 662 969 656 975 648 975 l 72 975 b 64 975 58 969 58 961 l 58 872 b 58 864 64 858 72 858{\p0}
+Dialogue: 1,0:00:00.72,0:00:03.87,Cap,,0,0,0,,CAM16 is a color appearance\Nmodel:
+Dialogue: 0,0:00:03.87,0:00:07.37,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 74 858 l 646 858 b 654 858 660 864 660 872 l 660 961 b 660 969 654 975 646 975 l 74 975 b 66 975 60 969 60 961 l 60 872 b 60 864 66 858 74 858{\p0}
+Dialogue: 1,0:00:03.87,0:00:07.37,Cap,,0,0,0,,it takes the room as an input,\Nalongside the color.
+Dialogue: 0,0:00:07.37,0:00:10.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 53 910 l 667 910 b 675 910 681 916 681 924 l 681 961 b 681 969 675 975 667 975 l 53 975 b 45 975 39 969 39 961 l 39 924 b 39 916 45 910 53 910{\p0}
+Dialogue: 1,0:00:07.37,0:00:10.02,Cap,,0,0,0,,It asks for the adopted white —
+Dialogue: 0,0:00:10.02,0:00:11.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 858 l 682 858 b 689 858 696 864 696 872 l 696 961 b 696 969 689 975 682 975 l 38 975 b 31 975 24 969 24 961 l 24 872 b 24 864 31 858 38 858{\p0}
+Dialogue: 1,0:00:10.02,0:00:11.94,Cap,,0,0,0,,the light your eye treats as white\N—
+Dialogue: 0,0:00:11.94,0:00:16.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 858 l 674 858 b 682 858 688 864 688 872 l 688 961 b 688 969 682 975 674 975 l 46 975 b 38 975 32 969 32 961 l 32 872 b 32 864 38 858 46 858{\p0}
+Dialogue: 1,0:00:11.94,0:00:16.78,Cap,,0,0,0,,and for the adapting luminance,\Nhow bright that light is.
+Dialogue: 0,0:00:16.78,0:00:19.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 55 858 l 665 858 b 673 858 679 864 679 872 l 679 961 b 679 969 673 975 665 975 l 55 975 b 47 975 41 969 41 961 l 41 872 b 41 864 47 858 55 858{\p0}
+Dialogue: 1,0:00:16.78,0:00:19.46,Cap,,0,0,0,,It also asks for the background\Nbehind the color,
+Dialogue: 0,0:00:19.46,0:00:25.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 57 858 l 663 858 b 671 858 677 864 677 872 l 677 961 b 677 969 671 975 663 975 l 57 975 b 49 975 43 969 43 961 l 43 872 b 43 864 49 858 57 858{\p0}
+Dialogue: 1,0:00:19.46,0:00:25.00,Cap,,0,0,0,,and for the surround: average,\Ndim, or dark, like a living room,
+Dialogue: 0,0:00:25.00,0:00:27.43,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 109 910 l 611 910 b 618 910 625 916 625 924 l 625 961 b 625 969 618 975 611 975 l 109 975 b 102 975 95 969 95 961 l 95 924 b 95 916 102 910 109 910{\p0}
+Dialogue: 1,0:00:25.00,0:00:27.43,Cap,,0,0,0,,a dim office, or a cinema.
+Dialogue: 0,0:00:27.43,0:00:32.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 858 l 691 858 b 699 858 705 864 705 872 l 705 961 b 705 969 699 975 691 975 l 29 975 b 21 975 15 969 15 961 l 15 872 b 15 864 21 858 29 858{\p0}
+Dialogue: 1,0:00:27.43,0:00:32.91,Cap,,0,0,0,,From those inputs it returns how\Nthe color looks, not just what it is.
+Dialogue: 0,0:00:32.91,0:00:38.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 689 858 695 864 695 872 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 872 b 25 864 31 858 39 858{\p0}
+Dialogue: 1,0:00:32.91,0:00:38.54,Cap,,0,0,0,,The everyday trio is J, lightness;\NC, chroma; and h,
+Dialogue: 0,0:00:38.54,0:00:42.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 97 858 l 623 858 b 630 858 637 864 637 872 l 637 961 b 637 969 630 975 623 975 l 97 975 b 90 975 83 969 83 961 l 83 872 b 83 864 90 858 97 858{\p0}
+Dialogue: 1,0:00:38.54,0:00:42.59,Cap,,0,0,0,,the hue angle — all judged\Nrelative to the white.
+Dialogue: 0,0:00:42.59,0:00:47.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 64 858 l 656 858 b 664 858 670 864 670 872 l 670 961 b 670 969 664 975 656 975 l 64 975 b 56 975 50 969 50 961 l 50 872 b 50 864 56 858 64 858{\p0}
+Dialogue: 1,0:00:42.59,0:00:47.24,Cap,,0,0,0,,Their absolute partners are Q,\Nbrightness; M, colorfulness;
+Dialogue: 0,0:00:47.24,0:00:52.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 72 858 l 648 858 b 656 858 662 864 662 872 l 662 961 b 662 969 656 975 648 975 l 72 975 b 64 975 58 969 58 961 l 58 872 b 58 864 64 858 72 858{\p0}
+Dialogue: 1,0:00:47.24,0:00:52.48,Cap,,0,0,0,,and s, saturation, plus H, hue\Ncomposition.
+Dialogue: 0,0:00:52.48,0:00:56.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 99 858 l 621 858 b 628 858 635 864 635 872 l 635 961 b 635 969 628 975 621 975 l 99 975 b 92 975 85 969 85 961 l 85 872 b 85 864 92 858 99 858{\p0}
+Dialogue: 1,0:00:52.48,0:00:56.46,Cap,,0,0,0,,J and C describe the color\Nrelative to its setting;
+Dialogue: 0,0:00:56.46,0:00:59.76,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 107 858 l 613 858 b 621 858 627 864 627 872 l 627 961 b 627 969 621 975 613 975 l 107 975 b 99 975 93 969 93 961 l 93 872 b 93 864 99 858 107 858{\p0}
+Dialogue: 1,0:00:56.46,0:00:59.76,Cap,,0,0,0,,Q and M describe it on an\Nabsolute scale.

@@ -267,11 +267,11 @@ Four channels at two bytes apiece is eight bytes a pixel —
 twice the ordinary eight-bit texture,
 
 68
-00:03:51,258 --> 00:03:55,540
+00:03:51,258 --> 00:03:55,519
 and one 4K frame runs about sixty-six megabytes before
 
 69
-00:03:55,540 --> 00:03:56,910
+00:03:55,519 --> 00:03:56,910
 mipmaps.
 
 70
@@ -287,11 +287,11 @@ constantly, so the bandwidth bill comes due every frame.
 And the hardware has not always been willing to pay.
 
 73
-00:04:08,954 --> 00:04:14,030
+00:04:08,954 --> 00:04:14,019
 Older and mobile GPUs lacked half-float textures outright,
 
 74
-00:04:14,030 --> 00:04:16,693
+00:04:14,019 --> 00:04:16,693
 or would store them but not filter them,
 
 75
@@ -307,37 +307,41 @@ That gap is where the rest of this family lives.
 Where half float is on offer, it is simply the answer — light,
 
 78
-00:04:28,714 --> 00:04:31,280
+00:04:28,714 --> 00:04:31,258
 stored as light, nothing to decode.
 
 79
-00:04:31,280 --> 00:04:36,040
+00:04:31,258 --> 00:04:36,040
 And on disk, light stored as light still needs somewhere to live.
 
 80
-00:04:36,040 --> 00:04:40,084
+00:04:36,040 --> 00:04:40,062
 A working format is not a file: a file gets saved,
 
 81
-00:04:40,084 --> 00:04:43,671
+00:04:40,062 --> 00:04:43,693
 shipped and archived, and opened years later by tools
 
 82
-00:04:43,671 --> 00:04:46,432
+00:04:43,693 --> 00:04:46,323
 that have never met your renderer.
 
 83
-00:04:46,432 --> 00:04:48,954
+00:04:46,323 --> 00:04:48,975
 Half float found that home early —
 
 84
-00:04:48,954 --> 00:04:52,280
+00:04:48,975 --> 00:04:52,301
 a file format designed around it from the first byte,
 
 85
-00:04:52,280 --> 00:04:55,127
+00:04:52,301 --> 00:04:54,910
 built inside a film studio.
 
 86
-00:04:55,127 --> 00:05:00,454
-It opens the next part of this series, and its name is OpenEXR.
+00:04:54,910 --> 00:04:59,519
+The HDR story ends with the number itself: light,
+
+87
+00:04:59,519 --> 00:05:00,845
+stored as light.

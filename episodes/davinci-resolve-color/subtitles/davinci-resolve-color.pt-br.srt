@@ -1,0 +1,323 @@
+1
+00:00:00,000 --> 00:00:04,005
+O DaVinci Resolve começou como um sistema de gradação de cor,
+
+2
+00:00:04,005 --> 00:00:08,739
+e a gradação é onde o gerenciamento de cor deixa de ser teoria.
+
+3
+00:00:08,739 --> 00:00:12,483
+O jeito não gerenciado de graduar é um caos silencioso:
+
+4
+00:00:12,483 --> 00:00:15,853
+cada clipe repousa na codificação da sua própria câmera,
+
+5
+00:00:15,853 --> 00:00:19,597
+o colorista gradua o que o monitor por acaso mostra,
+
+6
+00:00:19,597 --> 00:00:25,962
+e no momento em que o filme é entregue a outra tela — um projetor, uma televisão,
+
+7
+00:00:25,962 --> 00:00:28,957
+um telefone — a gradação vira um boato.
+
+8
+00:00:28,957 --> 00:00:34,174
+A resposta do Resolve é gerenciar todo o projeto a partir de uma única página de
+
+9
+00:00:34,174 --> 00:00:34,500
+configurações.
+
+10
+00:00:34,500 --> 00:00:36,794
+Ligue o Resolve Color Management,
+
+11
+00:00:36,794 --> 00:00:42,759
+e o aplicativo assume as três conversões de que todo pipeline gerenciado precisa:
+
+12
+00:00:42,759 --> 00:00:44,594
+identifica o que entra,
+
+13
+00:00:44,594 --> 00:00:51,935
+decide onde a gradação acontece e renderiza para a tela a que a obra se destina.
+
+14
+00:00:51,935 --> 00:00:56,391
+Nenhum arquivo de configuração externo, nenhuma biblioteca para incorporar.
+
+15
+00:00:56,391 --> 00:01:00,156
+O maquinário é embutido na própria ferramenta,
+
+16
+00:01:00,156 --> 00:01:06,609
+e o colorista o encontra como três menus — entrada, timeline, saída.
+
+17
+00:01:06,609 --> 00:01:10,433
+Isso importa aqui mais do que em qualquer outro lugar desta seção:
+
+18
+00:01:10,433 --> 00:01:12,664
+a gradação é o último passe criativo,
+
+19
+00:01:12,664 --> 00:01:16,487
+o lugar onde a cor de um filme é finalmente decidida —
+
+20
+00:01:16,487 --> 00:01:20,630
+e uma decisão só é tão boa quanto os números por baixo dela.
+
+21
+00:01:21,239 --> 00:01:27,087
+O primeiro menu é o espaço de cor de entrada: o que cada clipe realmente é.
+
+22
+00:01:27,087 --> 00:01:31,006
+O Resolve lê os metadados da câmera onde pode —
+
+23
+00:01:31,006 --> 00:01:36,493
+este clipe é uma codificação log da ARRI, aquele é uma da Sony —
+
+24
+00:01:36,493 --> 00:01:40,804
+e o colorista corrige a etiqueta à mão onde não pode.
+
+25
+00:01:40,804 --> 00:01:43,904
+O segundo menu é o espaço de cor da timeline:
+
+26
+00:01:43,904 --> 00:01:47,624
+o único espaço de trabalho em que o filme inteiro é graduado,
+
+27
+00:01:47,624 --> 00:01:49,174
+sejam quais forem as câmeras.
+
+28
+00:01:49,174 --> 00:01:52,811
+Cada nó, cada roda e curva trabalha nesse espaço,
+
+29
+00:01:52,811 --> 00:01:58,065
+então uma timeline cortada de cinco câmeras se comporta como uma câmera só.
+
+30
+00:01:58,065 --> 00:02:03,343
+Nada é convertido duas vezes, e nada é convertido em silêncio: para cada clipe,
+
+31
+00:02:03,343 --> 00:02:09,751
+o colorista pode ver em que espaço ele chegou e em que espaço está sendo graduado —
+
+32
+00:02:09,751 --> 00:02:14,652
+os dois fatos que o fluxo não gerenciado nunca registrava em lugar nenhum.
+
+33
+00:02:14,652 --> 00:02:18,582
+O terceiro menu é o espaço de cor de saída: o entregável —
+
+34
+00:02:18,582 --> 00:02:21,000
+a tela a que a obra se destina.
+
+35
+00:02:21,000 --> 00:02:24,305
+E aqui está a recompensa de todo o projeto:
+
+36
+00:02:24,305 --> 00:02:27,978
+a gradação em si nunca é fixada em uma tela.
+
+37
+00:02:27,978 --> 00:02:30,848
+Gradue uma vez, no espaço da timeline.
+
+38
+00:02:30,848 --> 00:02:36,557
+Depois mude a saída de uma televisão Rec.709 para um master HDR,
+
+39
+00:02:36,557 --> 00:02:43,217
+e o Resolve re-renderiza cada uma das decisões do colorista para a nova tela.
+
+40
+00:02:43,217 --> 00:02:48,413
+O trabalho sobrevive ao entregável, porque o entregável nunca foi o trabalho.
+
+41
+00:02:49,130 --> 00:02:53,944
+O espaço de timeline padrão é o do próprio Resolve,
+
+42
+00:02:53,944 --> 00:02:59,239
+introduzido com o Resolve 17 em 2020: o DaVinci Wide Gamut,
+
+43
+00:02:59,239 --> 00:03:02,608
+com sua codificação companheira, o DaVinci Intermediate.
+
+44
+00:03:02,608 --> 00:03:05,239
+São duas metades de um mesmo projeto.
+
+45
+00:03:05,239 --> 00:03:07,216
+O gamut é o contêiner:
+
+46
+00:03:07,216 --> 00:03:12,752
+a Blackmagic o construiu maior do que o que as câmeras podem capturar —
+
+47
+00:03:12,752 --> 00:03:17,101
+maior que o Rec.2020, maior que o amplo gamut da ARRI,
+
+48
+00:03:17,101 --> 00:03:21,846
+maior até que os primários AP1 em que o ACES gradua —
+
+49
+00:03:21,846 --> 00:03:26,195
+para que material de qualquer fonte caiba dentro dele sem corte.
+
+50
+00:03:26,195 --> 00:03:30,599
+O Intermediate é como os valores são mantidos dentro desse contêiner:
+
+51
+00:03:30,599 --> 00:03:35,803
+uma codificação em estilo log, que espalha os valores de código do jeito
+
+52
+00:03:35,803 --> 00:03:39,006
+que as ferramentas de gradação gostam de senti-los,
+
+53
+00:03:39,006 --> 00:03:42,608
+mantendo sombras e brilhos trabalháveis em uma faixa enorme.
+
+54
+00:03:42,608 --> 00:03:48,478
+E como o espaço é do próprio aplicativo, suas ferramentas conhecem o espaço de cor:
+
+55
+00:03:48,478 --> 00:03:54,348
+um qualificador, uma janela, um conjunto de rodas sabe o que os números significam e
+
+56
+00:03:54,348 --> 00:03:58,652
+se comporta do mesmo jeito com o material de cada câmera.
+
+57
+00:03:58,652 --> 00:04:03,063
+É um espaço projetado do jeito que o ACES projetou o seu —
+
+58
+00:04:03,063 --> 00:04:08,152
+maior do que o trabalho exige, para que o trabalho nunca precise pensar nas paredes.
+
+59
+00:04:08,152 --> 00:04:11,673
+Um único espaço, projetado pelo fabricante da ferramenta, para a ferramenta.
+
+60
+00:04:12,326 --> 00:04:15,978
+O Resolve também oferece a alternativa diretamente.
+
+61
+00:04:15,978 --> 00:04:18,874
+Defina a ciência de cor para ACES,
+
+62
+00:04:18,874 --> 00:04:23,425
+e os mesmos três menus viram o sistema do episódio anterior,
+
+63
+00:04:23,425 --> 00:04:25,494
+executado pela implementação da Blackmagic:
+
+64
+00:04:25,494 --> 00:04:29,632
+cada clipe toma a transformação de entrada da sua câmera,
+
+65
+00:04:29,632 --> 00:04:36,251
+a timeline trabalha em ACEScct — o espaço de gradação log com o pé fílmico —
+
+66
+00:04:36,251 --> 00:04:41,630
+e a saída é uma transformação de saída ACES dirigida à tela escolhida.
+
+67
+00:04:41,630 --> 00:04:45,011
+E para os coloristas que querem o maquinário visível,
+
+68
+00:04:45,011 --> 00:04:48,392
+há um terceiro jeito de sustentar o mesmo pipeline:
+
+69
+00:04:48,392 --> 00:04:51,022
+construí-lo à mão no grafo de nós.
+
+70
+00:04:51,022 --> 00:04:55,624
+Um nó de transformação de espaço de cor de entrada no topo do grafo,
+
+71
+00:04:55,624 --> 00:05:00,884
+a gradação no meio, um nó de transformação de saída no fim — o pipeline gerenciado,
+
+72
+00:05:00,884 --> 00:05:04,500
+desenhado como a árvore de nós que tornou o Resolve famoso.
+
+73
+00:05:04,500 --> 00:05:08,993
+Uma mesma timeline graduada pode então ser renderizada como master de cinema,
+
+74
+00:05:08,993 --> 00:05:11,614
+arquivo de transmissão e versão de streaming,
+
+75
+00:05:11,614 --> 00:05:14,609
+cada um re-renderizado a partir das mesmas decisões.
+
+76
+00:05:14,609 --> 00:05:18,913
+Página de configurações, modo ACES ou sanduíche de nós:
+
+77
+00:05:18,913 --> 00:05:24,174
+a arquitetura por baixo é a que esta seção continua encontrando.
+
+78
+00:05:24,174 --> 00:05:25,804
+Identifique a fonte.
+
+79
+00:05:25,804 --> 00:05:28,304
+Trabalhe em um espaço honesto.
+
+80
+00:05:28,304 --> 00:05:31,565
+Renderize no fim, para a tela à sua frente.
+
+81
+00:05:31,565 --> 00:05:35,587
+A seguir, as mesmas ideias na ferramenta que não custa nada.

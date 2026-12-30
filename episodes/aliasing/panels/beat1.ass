@@ -1,0 +1,57 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.63,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 97 858 l 623 858 b 630 858 637 864 637 872 l 637 961 b 637 969 630 975 623 975 l 97 975 b 90 975 83 969 83 961 l 83 872 b 83 864 90 858 97 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:03.63,Cap,,0,0,0,,A rendered picture is not a\Nwindow onto the scene.
+Dialogue: 0,0:00:03.63,0:00:06.63,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 61 858 l 659 858 b 666 858 673 864 673 872 l 673 961 b 673 969 666 975 659 975 l 61 975 b 54 975 47 969 47 961 l 47 872 b 47 864 54 858 61 858{\p0}
+Dialogue: 1,0:00:03.63,0:00:06.63,Cap,,0,0,0,,It is a grid of answers, one per\Npixel,
+Dialogue: 0,0:00:06.63,0:00:10.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 67 858 l 653 858 b 661 858 667 864 667 872 l 667 961 b 667 969 661 975 653 975 l 67 975 b 59 975 53 969 53 961 l 53 872 b 53 864 59 858 67 858{\p0}
+Dialogue: 1,0:00:06.63,0:00:10.54,Cap,,0,0,0,,and each answer comes from\Nasking a single question at a
+Dialogue: 0,0:00:10.54,0:00:13.37,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 100 910 l 620 910 b 628 910 634 916 634 924 l 634 961 b 634 969 628 975 620 975 l 100 975 b 92 975 86 969 86 961 l 86 924 b 86 916 92 910 100 910{\p0}
+Dialogue: 1,0:00:10.54,0:00:13.37,Cap,,0,0,0,,single point: what is here?
+Dialogue: 0,0:00:13.37,0:00:16.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 65 858 l 655 858 b 663 858 669 864 669 872 l 669 961 b 669 969 663 975 655 975 l 65 975 b 57 975 51 969 51 961 l 51 872 b 51 864 57 858 65 858{\p0}
+Dialogue: 1,0:00:13.37,0:00:16.98,Cap,,0,0,0,,A diagonal edge crossing that\Ngrid cannot say,
+Dialogue: 0,0:00:16.98,0:00:19.76,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 858 l 677 858 b 684 858 691 864 691 872 l 691 961 b 691 969 684 975 677 975 l 43 975 b 36 975 29 969 29 961 l 29 872 b 29 864 36 858 43 858{\p0}
+Dialogue: 1,0:00:16.98,0:00:19.76,Cap,,0,0,0,,I pass through the corner of this\Nsquare.
+Dialogue: 0,0:00:19.76,0:00:23.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 53 858 l 667 858 b 675 858 681 864 681 872 l 681 961 b 681 969 675 975 667 975 l 53 975 b 45 975 39 969 39 961 l 39 872 b 39 864 45 858 53 858{\p0}
+Dialogue: 1,0:00:19.76,0:00:23.33,Cap,,0,0,0,,It can only be in or out, pixel by\Npixel —
+Dialogue: 0,0:00:23.33,0:00:26.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 89 858 l 631 858 b 639 858 645 864 645 872 l 645 961 b 645 969 639 975 631 975 l 89 975 b 81 975 75 969 75 961 l 75 872 b 75 864 81 858 89 858{\p0}
+Dialogue: 1,0:00:23.33,0:00:26.35,Cap,,0,0,0,,so the edge comes out as a\Nstaircase.
+Dialogue: 0,0:00:26.35,0:00:29.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 83 858 l 637 858 b 644 858 651 864 651 872 l 651 961 b 651 969 644 975 637 975 l 83 975 b 76 975 69 969 69 961 l 69 872 b 69 864 76 858 83 858{\p0}
+Dialogue: 1,0:00:26.35,0:00:29.59,Cap,,0,0,0,,Those stairs are the famous\Njaggies.
+Dialogue: 0,0:00:29.59,0:00:33.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 59 858 l 661 858 b 669 858 675 864 675 872 l 675 961 b 675 969 669 975 661 975 l 59 975 b 51 975 45 969 45 961 l 45 872 b 45 864 51 858 59 858{\p0}
+Dialogue: 1,0:00:29.59,0:00:33.11,Cap,,0,0,0,,Fine detail fails in the opposite\Ndirection.
+Dialogue: 0,0:00:33.11,0:00:36.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 54 858 l 666 858 b 674 858 680 864 680 872 l 680 961 b 680 969 674 975 666 975 l 54 975 b 46 975 40 969 40 961 l 40 872 b 40 864 46 858 54 858{\p0}
+Dialogue: 1,0:00:33.11,0:00:36.89,Cap,,0,0,0,,Render a brick wall or a striped\Nshirt from far away,
+Dialogue: 0,0:00:36.89,0:00:39.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 82 858 l 638 858 b 645 858 652 864 652 872 l 652 961 b 652 969 645 975 638 975 l 82 975 b 75 975 68 969 68 961 l 68 872 b 68 864 75 858 82 858{\p0}
+Dialogue: 1,0:00:36.89,0:00:39.33,Cap,,0,0,0,,and the pattern buckles into\Nbroad,
+Dialogue: 0,0:00:39.33,0:00:44.76,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 858 l 687 858 b 695 858 701 864 701 872 l 701 961 b 701 969 695 975 687 975 l 33 975 b 25 975 19 969 19 961 l 19 872 b 19 864 25 858 33 858{\p0}
+Dialogue: 1,0:00:39.33,0:00:44.76,Cap,,0,0,0,,swirling bands that were never in\Nthe scene: a moiré pattern.
+Dialogue: 0,0:00:44.76,0:00:47.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 99 858 l 621 858 b 629 858 635 864 635 872 l 635 961 b 635 969 629 975 621 975 l 99 975 b 91 975 85 969 85 961 l 85 872 b 85 864 91 858 99 858{\p0}
+Dialogue: 1,0:00:44.76,0:00:47.96,Cap,,0,0,0,,Stairs and stripes look like\Nopposite problems.
+Dialogue: 0,0:00:47.96,0:00:49.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 83 910 l 637 910 b 645 910 651 916 651 924 l 651 961 b 651 969 645 975 637 975 l 83 975 b 75 975 69 969 69 961 l 69 924 b 69 916 75 910 83 910{\p0}
+Dialogue: 1,0:00:47.96,0:00:49.96,Cap,,0,0,0,,They are the same problem.
+Dialogue: 0,0:00:49.96,0:00:50.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 234 910 l 486 910 b 493 910 500 916 500 924 l 500 961 b 500 969 493 975 486 975 l 234 975 b 227 975 220 969 220 961 l 220 924 b 220 916 227 910 234 910{\p0}
+Dialogue: 1,0:00:49.96,0:00:50.65,Cap,,0,0,0,,Both appear
+Dialogue: 0,0:00:50.65,0:00:54.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 61 858 l 659 858 b 667 858 673 864 673 872 l 673 961 b 673 969 667 975 659 975 l 61 975 b 53 975 47 969 47 961 l 47 872 b 47 864 53 858 61 858{\p0}
+Dialogue: 1,0:00:50.65,0:00:54.54,Cap,,0,0,0,,when the detail in the scene is\Nfiner than the grid of samples
+Dialogue: 0,0:00:54.54,0:00:58.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 74 858 l 646 858 b 654 858 660 864 660 872 l 660 961 b 660 969 654 975 646 975 l 74 975 b 66 975 60 969 60 961 l 60 872 b 60 864 66 858 74 858{\p0}
+Dialogue: 1,0:00:54.54,0:00:58.74,Cap,,0,0,0,,sent to capture it — and both\Nhave the same name.
+Dialogue: 0,0:00:58.74,0:01:00.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 203 910 l 517 910 b 524 910 531 916 531 924 l 531 961 b 531 969 524 975 517 975 l 203 975 b 196 975 189 969 189 961 l 189 924 b 189 916 196 910 203 910{\p0}
+Dialogue: 1,0:00:58.74,0:01:00.74,Cap,,0,0,0,,This is aliasing.
+Dialogue: 0,0:01:00.74,0:01:05.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 34 858 l 686 858 b 694 858 700 864 700 872 l 700 961 b 700 969 694 975 686 975 l 34 975 b 26 975 20 969 20 961 l 20 872 b 20 864 26 858 34 858{\p0}
+Dialogue: 1,0:01:00.74,0:01:05.94,Cap,,0,0,0,,Notice what the grid never does:\Nit never looks between its points.
+Dialogue: 0,0:01:05.94,0:01:09.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 68 858 l 652 858 b 660 858 666 864 666 872 l 666 961 b 666 969 660 975 652 975 l 68 975 b 60 975 54 969 54 961 l 54 872 b 54 864 60 858 68 858{\p0}
+Dialogue: 1,0:01:05.94,0:01:09.20,Cap,,0,0,0,,Everything between two\Nneighboring samples is never
+Dialogue: 0,0:01:09.20,0:01:12.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 858 l 687 858 b 695 858 701 864 701 872 l 701 961 b 701 969 695 975 687 975 l 33 975 b 25 975 19 969 19 961 l 19 872 b 19 864 25 858 33 858{\p0}
+Dialogue: 1,0:01:09.20,0:01:12.83,Cap,,0,0,0,,asked about — so the picture lies\Nsimply:
+Dialogue: 0,0:01:12.83,0:01:16.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 858 l 691 858 b 698 858 705 864 705 872 l 705 961 b 705 969 698 975 691 975 l 29 975 b 22 975 15 969 15 961 l 15 872 b 15 864 22 858 29 858{\p0}
+Dialogue: 1,0:01:12.83,0:01:16.74,Cap,,0,0,0,,stairs where there was a slope,\Nstripes where there was a weave.

@@ -1,0 +1,41 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 64 858 l 656 858 b 664 858 670 864 670 872 l 670 961 b 670 969 664 975 656 975 l 64 975 b 56 975 50 969 50 961 l 50 872 b 50 864 56 858 64 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:03.33,Cap,,0,0,0,,So when a color lands outside\Nthe gamut,
+Dialogue: 0,0:00:03.33,0:00:05.07,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 133 910 l 587 910 b 594 910 601 916 601 924 l 601 961 b 601 969 594 975 587 975 l 133 975 b 126 975 119 969 119 961 l 119 924 b 119 916 126 910 133 910{\p0}
+Dialogue: 1,0:00:03.33,0:00:05.07,Cap,,0,0,0,,something has to give.
+Dialogue: 0,0:00:05.07,0:00:09.30,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 75 858 l 645 858 b 653 858 659 864 659 872 l 659 961 b 659 969 653 975 645 975 l 75 975 b 67 975 61 969 61 961 l 61 872 b 61 864 67 858 75 858{\p0}
+Dialogue: 1,0:00:05.07,0:00:09.30,Cap,,0,0,0,,The old fix clipped each RGB\Nchannel separately —
+Dialogue: 0,0:00:09.30,0:00:12.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 65 858 l 655 858 b 663 858 669 864 669 872 l 669 961 b 669 969 663 975 655 975 l 65 975 b 57 975 51 969 51 961 l 51 872 b 51 864 57 858 65 858{\p0}
+Dialogue: 1,0:00:09.30,0:00:12.33,Cap,,0,0,0,,and clipping dragged hue and\Nlightness with it,
+Dialogue: 0,0:00:12.33,0:00:16.57,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 44 858 l 676 858 b 684 858 690 864 690 872 l 690 961 b 690 969 684 975 676 975 l 44 975 b 36 975 30 969 30 961 l 30 872 b 30 864 36 858 44 858{\p0}
+Dialogue: 1,0:00:12.33,0:00:16.57,Cap,,0,0,0,,so the color you got was not the\Ncolor you asked for.
+Dialogue: 0,0:00:16.57,0:00:20.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 78 910 l 642 910 b 650 910 656 916 656 924 l 656 961 b 656 969 650 975 642 975 l 78 975 b 70 975 64 969 64 961 l 64 924 b 64 916 70 910 78 910{\p0}
+Dialogue: 1,0:00:16.57,0:00:20.20,Cap,,0,0,0,,CSS Color 4 maps it instead:
+Dialogue: 0,0:00:20.20,0:00:23.76,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 59 858 l 661 858 b 669 858 675 864 675 872 l 675 961 b 675 969 669 975 661 975 l 59 975 b 51 975 45 969 45 961 l 45 872 b 45 864 51 858 59 858{\p0}
+Dialogue: 1,0:00:20.20,0:00:23.76,Cap,,0,0,0,,hold lightness and hue exactly\Nwhere they are,
+Dialogue: 0,0:00:23.76,0:00:26.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 101 910 l 619 910 b 627 910 633 916 633 924 l 633 961 b 633 969 627 975 619 975 l 101 975 b 93 975 87 969 87 961 l 87 924 b 87 916 93 910 101 910{\p0}
+Dialogue: 1,0:00:23.76,0:00:26.11,Cap,,0,0,0,,and reduce chroma alone,
+Dialogue: 0,0:00:26.11,0:00:30.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 697 858 704 864 704 872 l 704 961 b 704 969 697 975 690 975 l 30 975 b 23 975 16 969 16 961 l 16 872 b 16 864 23 858 30 858{\p0}
+Dialogue: 1,0:00:26.11,0:00:30.61,Cap,,0,0,0,,searching downward until the\Nresult sits within a just noticeable
+Dialogue: 0,0:00:30.61,0:00:33.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 56 910 l 664 910 b 672 910 678 916 678 924 l 678 961 b 678 969 672 975 664 975 l 56 975 b 48 975 42 969 42 961 l 42 924 b 42 916 48 910 56 910{\p0}
+Dialogue: 1,0:00:30.61,0:00:33.04,Cap,,0,0,0,,difference of the clipped color.
+Dialogue: 0,0:00:33.04,0:00:37.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 858 l 689 858 b 697 858 703 864 703 872 l 703 961 b 703 969 697 975 689 975 l 31 975 b 23 975 17 969 17 961 l 17 872 b 17 864 23 858 31 858{\p0}
+Dialogue: 1,0:00:33.04,0:00:37.59,Cap,,0,0,0,,Hue survives; lightness survives;\Nchroma pays.
+Dialogue: 0,0:00:37.59,0:00:40.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 858 l 684 858 b 692 858 698 864 698 872 l 698 961 b 698 969 692 975 684 975 l 36 975 b 28 975 22 969 22 961 l 22 872 b 22 864 28 858 36 858{\p0}
+Dialogue: 1,0:00:37.59,0:00:40.83,Cap,,0,0,0,,That is the polar bargain, cashed\Nin.
+Dialogue: 0,0:00:40.83,0:00:46.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 858 l 682 858 b 690 858 696 864 696 872 l 696 961 b 696 969 690 975 682 975 l 38 975 b 30 975 24 969 24 961 l 24 872 b 24 864 30 858 38 858{\p0}
+Dialogue: 1,0:00:40.83,0:00:46.50,Cap,,0,0,0,,And the bargain is older than the\Nmath: a century before OKLCH,
+Dialogue: 0,0:00:46.50,0:00:50.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 858 l 677 858 b 684 858 691 864 691 872 l 691 961 b 691 969 684 975 677 975 l 43 975 b 36 975 29 969 29 961 l 29 872 b 29 864 36 858 43 858{\p0}
+Dialogue: 1,0:00:46.50,0:00:50.65,Cap,,0,0,0,,a painter built the same idea out\Nof painted chips.
+Dialogue: 0,0:00:50.65,0:00:52.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 83 910 l 637 910 b 645 910 651 916 651 924 l 651 961 b 651 969 645 975 637 975 l 83 975 b 75 975 69 969 69 961 l 69 924 b 69 916 75 910 83 910{\p0}
+Dialogue: 1,0:00:50.65,0:00:52.83,Cap,,0,0,0,,His system is next: Munsell.

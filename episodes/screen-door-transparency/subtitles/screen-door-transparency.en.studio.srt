@@ -1,0 +1,283 @@
+1
+00:00:10,000 --> 00:00:13,804
+Order-independent transparency can buy the right answer with
+
+2
+00:00:13,804 --> 00:00:17,109
+passes, lists, or weighted sums.
+
+3
+00:00:17,109 --> 00:00:20,870
+Screen-door transparency takes the older bargain:
+
+4
+00:00:20,870 --> 00:00:23,261
+do not blend the surface at all.
+
+5
+00:00:23,261 --> 00:00:27,739
+Give every pixel a threshold from a repeating pattern.
+
+6
+00:00:27,739 --> 00:00:31,783
+If the surface's alpha is above that pixel's threshold,
+
+7
+00:00:31,783 --> 00:00:36,739
+draw the fragment as fully opaque; if not, discard it.
+
+8
+00:00:36,739 --> 00:00:40,772
+Across the pattern, the surviving fraction matches alpha —
+
+9
+00:00:40,772 --> 00:00:45,870
+a quarter of the pixels for alpha one quarter, half for one half,
+
+10
+00:00:45,870 --> 00:00:48,196
+three quarters for three quarters.
+
+11
+00:00:48,196 --> 00:00:53,000
+The kept fragments write depth like ordinary opaque geometry.
+
+12
+00:00:53,000 --> 00:00:56,478
+So overlapping surfaces can arrive in the wrong order
+
+13
+00:00:56,478 --> 00:01:01,783
+and still resolve by depth: the nearest kept fragment wins,
+
+14
+00:01:01,783 --> 00:01:05,696
+while a farther surface shows only through the holes.
+
+15
+00:01:05,696 --> 00:01:08,935
+There is no sorting pass and no blend equation.
+
+16
+00:01:08,935 --> 00:01:13,022
+The transparency is not in any pixel.
+
+17
+00:01:13,022 --> 00:01:15,152
+It is in the census of pixels.
+
+18
+00:01:15,876 --> 00:01:16,985
+The trick is old.
+
+19
+00:01:16,985 --> 00:01:18,985
+By nineteen eighty-five,
+
+20
+00:01:18,985 --> 00:01:23,137
+screen-door transparency was replacing a transparent surface
+
+21
+00:01:23,137 --> 00:01:27,137
+with pixels that were fully on or fully off.
+
+22
+00:01:27,137 --> 00:01:32,463
+OpenGL's polygon stipple turned it into a screen-space mask:
+
+23
+00:01:32,463 --> 00:01:34,811
+a thirty-two by thirty-two pattern decided
+
+24
+00:01:34,811 --> 00:01:37,441
+which fragments survived.
+
+25
+00:01:37,441 --> 00:01:40,528
+A shader can run the same test with a Bayer matrix
+
+26
+00:01:40,528 --> 00:01:42,159
+or with a hash.
+
+27
+00:01:42,159 --> 00:01:42,485
+Wyman
+
+28
+00:01:42,485 --> 00:01:45,811
+and McGuire's hashed alpha testing makes the threshold
+
+29
+00:01:45,811 --> 00:01:47,746
+procedural and stable,
+
+30
+00:01:47,746 --> 00:01:52,267
+so the pattern can cling to a surface instead of boiling under
+
+31
+00:01:52,267 --> 00:01:53,441
+motion.
+
+32
+00:01:53,441 --> 00:01:57,854
+Stochastic transparency pushes the idea below the pixel:
+
+33
+00:01:57,854 --> 00:02:02,202
+random sample masks make each fragment cover a share of
+
+34
+00:02:02,202 --> 00:02:06,267
+the pixel's samples proportional to alpha, correct on average,
+
+35
+00:02:06,267 --> 00:02:09,898
+in one pass, with no sorting.
+
+36
+00:02:09,898 --> 00:02:12,680
+The old door keeps acquiring new hinges.
+
+37
+00:02:13,403 --> 00:02:14,773
+The bill is visible.
+
+38
+00:02:14,773 --> 00:02:18,207
+A single pixel is either the surface or not,
+
+39
+00:02:18,207 --> 00:02:21,881
+so the pattern itself becomes texture: dots, grids,
+
+40
+00:02:21,881 --> 00:02:25,881
+and hard holes where a smooth gradient should be.
+
+41
+00:02:25,881 --> 00:02:28,794
+A small pattern also rations alpha.
+
+42
+00:02:28,794 --> 00:02:32,468
+An eight-by-eight Bayer pattern has sixty-four thresholds,
+
+43
+00:02:32,468 --> 00:02:35,142
+so coverage moves in coarse steps,
+
+44
+00:02:35,142 --> 00:02:37,816
+and a fine alpha detail can disappear
+
+45
+00:02:37,816 --> 00:02:42,338
+when its filtered alpha falls under the local threshold.
+
+46
+00:02:42,338 --> 00:02:46,186
+Randomize the mask every frame and the surface shimmers;
+
+47
+00:02:46,186 --> 00:02:47,468
+anchor it to the screen
+
+48
+00:02:47,468 --> 00:02:50,599
+and moving geometry crawls through it.
+
+49
+00:02:50,599 --> 00:02:54,360
+For stochastic forms, the cure is accumulation.
+
+50
+00:02:54,360 --> 00:02:55,968
+More samples across a pixel,
+
+51
+00:02:55,968 --> 00:03:00,012
+or more frames averaged by temporal antialiasing,
+
+52
+00:03:00,012 --> 00:03:04,033
+push the census toward the blended answer — but motion
+
+53
+00:03:04,033 --> 00:03:08,555
+and newly exposed surfaces keep taking samples away.
+
+54
+00:03:08,555 --> 00:03:11,686
+Screen-door buys order independence by spending
+
+55
+00:03:11,686 --> 00:03:14,338
+certainty, one pixel at a time.
+
+56
+00:03:15,058 --> 00:03:18,819
+That is why its descendants live where depth matters more than
+
+57
+00:03:18,819 --> 00:03:20,145
+smoothness.
+
+58
+00:03:20,145 --> 00:03:22,623
+Games alpha-test foliage, fences,
+
+59
+00:03:22,623 --> 00:03:26,819
+and decals because the surviving fragments are opaque:
+
+60
+00:03:26,819 --> 00:03:31,058
+they write a consistent depth buffer, resolve visibility by depth,
+
+61
+00:03:31,058 --> 00:03:35,275
+and can pass through a deferred renderer's geometry stage with
+
+62
+00:03:35,275 --> 00:03:37,254
+the opaque scene.
+
+63
+00:03:37,254 --> 00:03:41,297
+Dithered fades borrow the same census for objects appearing,
+
+64
+00:03:41,297 --> 00:03:44,351
+disappearing, or changing level of detail.
+
+65
+00:03:44,351 --> 00:03:48,493
+A glass canopy can even wear the pattern openly,
+
+66
+00:03:48,493 --> 00:03:51,515
+provided its layers use decorrelated masks
+
+67
+00:03:51,515 --> 00:03:56,254
+so one surface's holes do not simply repeat another's.
+
+68
+00:03:56,254 --> 00:03:58,819
+Screen-door is not the exact answer,
+
+69
+00:03:58,819 --> 00:04:01,493
+and it is not the smooth one.
+
+70
+00:04:01,493 --> 00:04:05,232
+It is the answer that fits in a discard instruction.
+
+71
+00:04:05,232 --> 00:04:09,710
+Next, additive blending: the light that needs no holes at all.

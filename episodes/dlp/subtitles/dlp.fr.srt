@@ -1,0 +1,323 @@
+1
+00:00:00,000 --> 00:00:05,300
+L'épisode sur les projecteurs a aligné les technologies côte à côte ;
+
+2
+00:00:05,300 --> 00:00:08,391
+celui-ci démonte le DLP, jusqu'à la puce.
+
+3
+00:00:08,391 --> 00:00:13,696
+En son cœur se trouve le DMD, le dispositif à micromiroirs numériques,
+
+4
+00:00:13,696 --> 00:00:15,022
+de Texas Instruments.
+
+5
+00:00:15,022 --> 00:00:19,264
+Sa surface est une grille de minuscules miroirs en aluminium —
+
+6
+00:00:19,264 --> 00:00:22,350
+plusieurs centaines de milliers sur les petites puces,
+
+7
+00:00:22,350 --> 00:00:26,978
+des millions sur les grandes — et chaque miroir représente un pixel.
+
+8
+00:00:26,978 --> 00:00:29,154
+Chaque miroir repose sur un support,
+
+9
+00:00:29,154 --> 00:00:33,870
+tenu par deux fines charnières de torsion qui se tordent quand il bouge.
+
+10
+00:00:33,870 --> 00:00:36,339
+Incliné dans un sens, d'environ douze degrés,
+
+11
+00:00:36,339 --> 00:00:41,630
+le miroir envoie la lumière à travers l'objectif : ce pixel est allumé, et lumineux.
+
+12
+00:00:41,630 --> 00:00:45,707
+Incliné dans l'autre sens, la même lumière est rejetée sur le côté,
+
+13
+00:00:45,707 --> 00:00:50,124
+sur un dissipateur thermique appelé piège à lumière : ce pixel est éteint,
+
+14
+00:00:50,124 --> 00:00:50,804
+et sombre.
+
+15
+00:00:50,804 --> 00:00:54,652
+Il n'y a aucune position intermédiaire, et aucun variateur.
+
+16
+00:00:54,652 --> 00:00:57,883
+Un miroir est un interrupteur, rien de plus —
+
+17
+00:00:57,883 --> 00:01:03,987
+et tout ce que le DLP fait avec la luminosité et la couleur repose sur la vitesse,
+
+18
+00:01:03,987 --> 00:01:06,500
+et l'ingéniosité, avec laquelle cet interrupteur bascule.
+
+19
+00:01:06,500 --> 00:01:09,519
+Retenez bien cela : un miroir, deux positions,
+
+20
+00:01:09,519 --> 00:01:11,783
+aucune troisième option cachée nulle part.
+
+21
+00:01:12,174 --> 00:01:15,331
+Cet interrupteur bascule des milliers de fois par seconde,
+
+22
+00:01:15,331 --> 00:01:17,435
+et le gris vient du temps.
+
+23
+00:01:17,435 --> 00:01:21,951
+Une image est découpée en plans binaires, chacun avec un poids :
+
+24
+00:01:21,951 --> 00:01:26,466
+le premier dure une unité, le suivant deux, puis quatre, puis huit,
+
+25
+00:01:26,466 --> 00:01:28,348
+en doublant à chaque étape.
+
+26
+00:01:28,348 --> 00:01:31,935
+Pour chaque plan, un miroir est simplement allumé ou éteint.
+
+27
+00:01:31,935 --> 00:01:35,960
+Additionnez les plans où il est resté allumé : allumé la moitié du temps,
+
+28
+00:01:35,960 --> 00:01:40,273
+gris moyen ; allumé un tout petit moment, presque noir ; allumé tout le temps,
+
+29
+00:01:40,273 --> 00:01:40,848
+blanc pur.
+
+30
+00:01:40,848 --> 00:01:42,176
+Empilez assez de plans,
+
+31
+00:01:42,176 --> 00:01:44,832
+répartis dans l'image pour qu'aucun scintillement ne subsiste,
+
+32
+00:01:44,832 --> 00:01:49,480
+et la puce construit plus de mille nuances — l'équivalent de dix bits —
+
+33
+00:01:49,480 --> 00:01:51,804
+à partir d'un miroir à deux états.
+
+34
+00:01:51,804 --> 00:01:55,222
+L'idée a une date de naissance : chez Texas Instruments,
+
+35
+00:01:55,222 --> 00:01:59,664
+Larry Hornbeck a commencé à travailler sur des miroirs déformables en mille neuf
+
+36
+00:01:59,664 --> 00:02:00,348
+cent soixante-dix-sept.
+
+37
+00:02:00,348 --> 00:02:04,561
+En mille neuf cent quatre-vingt-sept, il les a rendus numériques — bistables,
+
+38
+00:02:04,561 --> 00:02:09,828
+allumés ou éteints — et le DMD est né : faire une seule chose parfaitement,
+
+39
+00:02:09,828 --> 00:02:11,935
+des millions de fois, très vite.
+
+40
+00:02:12,435 --> 00:02:16,018
+Une seule puce doit créer la couleur à partir de la lumière blanche,
+
+41
+00:02:16,018 --> 00:02:18,775
+alors la plupart des projecteurs domestiques ajoutent une roue chromatique
+
+42
+00:02:18,775 --> 00:02:19,326
+qui tourne.
+
+43
+00:02:19,326 --> 00:02:24,859
+La roue est un disque de segments colorés — rouge, vert et bleu au minimum,
+
+44
+00:02:24,859 --> 00:02:28,548
+qui tourne devant la lampe, en rythme avec la puce,
+
+45
+00:02:28,548 --> 00:02:31,131
+parfois à plusieurs fois la fréquence d'image.
+
+46
+00:02:31,131 --> 00:02:36,256
+L'image n'est jamais en pleine couleur à un instant donné : c'est une image rouge,
+
+47
+00:02:36,256 --> 00:02:38,306
+puis une verte, puis une bleue,
+
+48
+00:02:38,306 --> 00:02:42,065
+assez vite pour que votre œil les fusionne en une seule.
+
+49
+00:02:42,065 --> 00:02:48,326
+Déplacez vite vos yeux sur un bord lumineux sur fond sombre, et la fusion se brise.
+
+50
+00:02:48,326 --> 00:02:51,581
+Chaque champ de couleur arrive à un endroit légèrement différent,
+
+51
+00:02:51,581 --> 00:02:56,139
+parce que votre œil a continué de bouger pendant que le projecteur restait immobile,
+
+52
+00:02:56,139 --> 00:03:00,371
+et pendant une fraction de seconde le bord se divise en franges rouges,
+
+53
+00:03:00,371 --> 00:03:01,348
+vertes et bleues.
+
+54
+00:03:01,348 --> 00:03:05,304
+C'est l'artefact arc-en-ciel : pas un défaut de l'image,
+
+55
+00:03:05,304 --> 00:03:09,261
+mais votre œil en mouvement qui surprend la séquence.
+
+56
+00:03:09,261 --> 00:03:13,174
+Beaucoup de roues ajoutent un segment de plus : un blanc transparent.
+
+57
+00:03:13,174 --> 00:03:17,961
+Il laisse passer la lumière non filtrée directement, et la valeur du blanc bondit —
+
+58
+00:03:17,961 --> 00:03:21,152
+tandis que la couleur saturée ne gagne rien du tout.
+
+59
+00:03:21,152 --> 00:03:22,935
+Gardez ce coût à l'esprit.
+
+60
+00:03:22,935 --> 00:03:24,960
+Le prochain épisode prend l'autre voie,
+
+61
+00:03:24,960 --> 00:03:28,674
+et montre exactement ce que ce raccourci fait à la couleur.
+
+62
+00:03:28,957 --> 00:03:33,109
+Donnez trois puces au DLP, et la roue disparaît.
+
+63
+00:03:33,109 --> 00:03:37,405
+Un prisme divise la lumière blanche en rouge, vert et bleu,
+
+64
+00:03:37,405 --> 00:03:43,264
+envoie chaque couleur à son propre DMD, puis les recombine en une seule image —
+
+65
+00:03:43,264 --> 00:03:44,827
+aucune séquence, aucun arc-en-ciel.
+
+66
+00:03:44,827 --> 00:03:46,624
+C'est la conception DLP Cinema,
+
+67
+00:03:46,624 --> 00:03:50,218
+dans les salles à partir de mille neuf cent quatre-vingt-dix-neuf.
+
+68
+00:03:50,218 --> 00:03:54,115
+À la maison, le décalage de pixels XPR aide :
+
+69
+00:03:54,115 --> 00:03:59,572
+une puce native mille neuf cent vingt par mille quatre-vingts déplace son image d'un
+
+70
+00:03:59,572 --> 00:04:01,521
+demi-pixel, quatre fois par image,
+
+71
+00:04:01,521 --> 00:04:05,809
+mettant huit virgule trois millions de pixels adressables à l'écran —
+
+72
+00:04:05,809 --> 00:04:06,979
+vendue comme 4K.
+
+73
+00:04:06,979 --> 00:04:09,131
+La lumière elle-même a changé, elle aussi.
+
+74
+00:04:09,131 --> 00:04:15,144
+La lampe classique était derrière cette roue ; le LED n'a pas besoin de roue,
+
+75
+00:04:15,144 --> 00:04:19,153
+ses émetteurs rouge, vert et bleu commutant électroniquement, en séquence.
+
+76
+00:04:19,153 --> 00:04:22,045
+Le laser phosphore garde une roue au phosphore :
+
+77
+00:04:22,045 --> 00:04:24,295
+le laser bleu sert directement de bleu,
+
+78
+00:04:24,295 --> 00:04:28,153
+et excite un phosphore jaune divisé pour le rouge et le vert.
+
+79
+00:04:28,153 --> 00:04:34,348
+Le laser RGB pur apporte ses propres trois couleurs, séquencées de la même manière.
+
+80
+00:04:34,348 --> 00:04:37,359
+Ensuite, le 3LCD : aucun miroir, aucune séquence,
+
+81
+00:04:37,359 --> 00:04:40,370
+et une réponse très différente sur la couleur.

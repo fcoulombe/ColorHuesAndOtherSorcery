@@ -1,0 +1,347 @@
+1
+00:00:00,000 --> 00:00:04,646
+Le filtrage bilinéaire répond à la question de la consultation par un comité de
+
+2
+00:00:04,646 --> 00:00:04,978
+quatre.
+
+3
+00:00:04,978 --> 00:00:08,272
+Prenez les quatre texels autour du point d'atterrissage —
+
+4
+00:00:08,272 --> 00:00:13,763
+le bloc de deux par deux dans lequel il tombe — et faites-en la moyenne,
+
+5
+00:00:13,763 --> 00:00:18,522
+mais pas également : chaque texel est pondéré selon la proximité du point.
+
+6
+00:00:18,522 --> 00:00:20,587
+La règle est géométrique.
+
+7
+00:00:20,587 --> 00:00:26,000
+Le poids d'un texel est l'aire du rectangle situé de l'autre côté du point :
+
+8
+00:00:26,000 --> 00:00:31,413
+placez le point presque sur un texel et celui-ci prend presque tout le poids ;
+
+9
+00:00:31,413 --> 00:00:35,022
+placez-le en plein centre et les quatre se partagent également.
+
+10
+00:00:35,022 --> 00:00:37,467
+L'arithmétique tient en trois mélanges linéaires —
+
+11
+00:00:37,467 --> 00:00:42,356
+mélangez la paire du haut le long d'un axe, mélangez la paire du bas,
+
+12
+00:00:42,356 --> 00:00:45,848
+puis mélangez les deux résultats le long de l'autre axe.
+
+13
+00:00:45,848 --> 00:00:50,318
+Faites les axes dans l'autre ordre et la réponse est la même ;
+
+14
+00:00:50,318 --> 00:00:53,413
+les mathématiques garantissent que les deux chemins se rejoignent.
+
+15
+00:00:53,413 --> 00:00:58,360
+Placez le point au quart de la largeur du bloc et à mi-hauteur :
+
+16
+00:00:58,360 --> 00:01:01,894
+le texel le plus proche prend la plus grande part,
+
+17
+00:01:01,894 --> 00:01:07,548
+le coin le plus éloigné la plus petite, et les quatre poids totalisent toujours un —
+
+18
+00:01:07,548 --> 00:01:11,435
+rien n'est créé, rien n'est perdu, la couleur est seulement redistribuée.
+
+19
+00:01:11,435 --> 00:01:15,837
+En traitement d'image, cette opération s'appelle l'interpolation bilinéaire ;
+
+20
+00:01:15,837 --> 00:01:19,261
+sur une texture, c'est le filtrage bilinéaire.
+
+21
+00:01:19,261 --> 00:01:22,766
+Et une propriété compte pour la couleur :
+
+22
+00:01:22,766 --> 00:01:28,023
+la moyenne est calculée sur les valeurs que l'échantillonneur fournit, qui —
+
+23
+00:01:28,023 --> 00:01:32,404
+comme l'épisode 8 l'a établi — sont des valeurs linéaires,
+
+24
+00:01:32,404 --> 00:01:35,032
+décodées du sRGB avant le filtrage,
+
+25
+00:01:35,032 --> 00:01:39,413
+parce que les moyennes n'ont de sens qu'en lumière linéaire.
+
+26
+00:01:39,783 --> 00:01:44,261
+C'est le filtre qui rend les textures présentables de près.
+
+27
+00:01:44,261 --> 00:01:47,889
+Là où l'échantillonnage ponctuel passe d'un texel plat au suivant,
+
+28
+00:01:47,889 --> 00:01:50,429
+le bilinéaire franchit la frontière graduellement :
+
+29
+00:01:50,429 --> 00:01:54,420
+à mesure que le point d'atterrissage se déplace, les poids changent,
+
+30
+00:01:54,420 --> 00:01:59,500
+et la couleur glisse de la valeur d'un texel vers celle de son voisin.
+
+31
+00:01:59,500 --> 00:02:02,218
+Les blocs se dissolvent en dégradés.
+
+32
+00:02:02,218 --> 00:02:04,457
+Les terrasses deviennent des pentes.
+
+33
+00:02:04,457 --> 00:02:08,449
+Une photographie agrandie redevient une photographie — douce, inévitablement,
+
+34
+00:02:08,449 --> 00:02:14,660
+car aucun filtre ne peut inventer un détail que la texture ne contient pas,
+
+35
+00:02:14,660 --> 00:02:18,653
+mais lisse : ni marches d'escalier, ni coutures dures.
+
+36
+00:02:18,653 --> 00:02:24,955
+Ce qu'il ne peut pas faire, c'est accentuer : un bord net peint dans la texture —
+
+37
+00:02:24,955 --> 00:02:28,662
+une lettre imprimée, une ligne tracée — en ressort adouci,
+
+38
+00:02:28,662 --> 00:02:32,740
+son contraste étalé sur la frontière à laquelle il devait s'arrêter.
+
+39
+00:02:32,740 --> 00:02:35,946
+Le prix est de quatre texels lus au lieu d'un,
+
+40
+00:02:35,946 --> 00:02:40,114
+et le matériel graphique le fait en fonction fixe depuis des décennies ;
+
+41
+00:02:40,114 --> 00:02:43,000
+en pratique, c'est donc simplement le réglage par défaut.
+
+42
+00:02:43,000 --> 00:02:49,353
+Quand une API graphique demande un filtre de grossissement, la réponse sensée,
+
+43
+00:02:49,353 --> 00:02:52,000
+hier comme aujourd'hui, est linéaire.
+
+44
+00:02:52,000 --> 00:02:56,623
+L'échantillonnage ponctuel survit à ses côtés comme un choix délibéré — pixel art,
+
+45
+00:02:56,623 --> 00:03:00,892
+données, un bord stylistique — et non comme le réglage par défaut.
+
+46
+00:03:01,348 --> 00:03:04,472
+Mais remarquez ce que le bilinéaire ne fait jamais :
+
+47
+00:03:04,472 --> 00:03:08,221
+il ne regarde jamais au-delà de son bloc de deux par deux,
+
+48
+00:03:08,221 --> 00:03:12,283
+et il travaille sur une seule copie de la texture, à pleine résolution.
+
+49
+00:03:12,283 --> 00:03:16,841
+Réduisez cette texture — rétrécissez-la jusqu'à ce qu'un pixel couvre dix texels,
+
+50
+00:03:16,841 --> 00:03:19,500
+une centaine — et les quatre échantillons
+
+51
+00:03:19,500 --> 00:03:24,059
+que prend le bilinéaire sont quatre voix dans une foule de centaines,
+
+52
+00:03:24,059 --> 00:03:26,718
+choisies selon l'endroit où le point atterrit.
+
+53
+00:03:26,718 --> 00:03:28,462
+Le scintillement revient :
+
+54
+00:03:28,462 --> 00:03:32,823
+le même bruit rampant et étincelant que donnait l'échantillonnage ponctuel,
+
+55
+00:03:32,823 --> 00:03:34,131
+à peine adouci.
+
+56
+00:03:34,131 --> 00:03:37,413
+Pour une réduction douce, l'histoire est plus clémente.
+
+57
+00:03:37,413 --> 00:03:43,733
+Une surface un peu trop loin, une texture montrée aux trois quarts de sa taille :
+
+58
+00:03:43,733 --> 00:03:46,498
+là, les quatre échantillons pondérés se comportent
+
+59
+00:03:46,498 --> 00:03:49,264
+comme une petite moyenne pondérée du voisinage,
+
+60
+00:03:49,264 --> 00:03:53,609
+un substitut bon marché de la vraie moyenne, et l'image tient.
+
+61
+00:03:53,609 --> 00:03:57,631
+Poussez le rapport plus loin et le substitut est démasqué.
+
+62
+00:03:57,631 --> 00:04:02,022
+La vraie moyenne visiterait chaque texel que le pixel couvre —
+
+63
+00:04:02,022 --> 00:04:06,813
+quatre cents lectures pour un pixel, des millions pour un sol —
+
+64
+00:04:06,813 --> 00:04:10,805
+et aucun budget d'image ne survit à une telle arithmétique.
+
+65
+00:04:10,805 --> 00:04:14,131
+Le problème n'a jamais été la forme de la moyenne.
+
+66
+00:04:14,131 --> 00:04:18,469
+C'est que la moyenne est prise sur le mauvais ensemble — quatre texels,
+
+67
+00:04:18,469 --> 00:04:20,805
+quand le pixel en couvre quatre cents.
+
+68
+00:04:21,478 --> 00:04:27,128
+Une machine célèbre montre à quel point l'habitude des quatre texels était ancrée :
+
+69
+00:04:27,128 --> 00:04:31,970
+la Nintendo 64 filtrait avec seulement trois texels au lieu de quatre,
+
+70
+00:04:31,970 --> 00:04:36,409
+un raccourci matériel dont les poids déséquilibrés inclinent visiblement la texture
+
+71
+00:04:36,409 --> 00:04:40,848
+— une bizarrerie connue sous le nom de biais de triangulation.
+
+72
+00:04:40,848 --> 00:04:44,456
+Trois, quatre : le nombre n'a jamais été le sujet.
+
+73
+00:04:44,456 --> 00:04:46,438
+Aucune consultation, si astucieuse soit-elle,
+
+74
+00:04:46,438 --> 00:04:51,985
+ne peut résumer des centaines de texels en en visitant quatre, pour chaque pixel,
+
+75
+00:04:51,985 --> 00:04:53,174
+à chaque image.
+
+76
+00:04:53,174 --> 00:04:57,261
+L'industrie a donc cessé d'essayer de résumer à la volée.
+
+77
+00:04:57,261 --> 00:05:01,190
+Les API gardent de toute façon les deux extrémités séparées —
+
+78
+00:05:01,190 --> 00:05:05,118
+le grossissement et la réduction prennent des réglages de filtre différents,
+
+79
+00:05:05,118 --> 00:05:09,761
+et rien n'oblige à donner la même réponse aux deux bouts du zoom.
+
+80
+00:05:09,761 --> 00:05:13,174
+C'est l'extrémité lointaine qui a besoin d'une idée nouvelle.
+
+81
+00:05:13,174 --> 00:05:18,288
+Si une surface doit être vue en petit, faites la moyenne de la texture à l'avance,
+
+82
+00:05:18,288 --> 00:05:22,443
+une fois, et gardez la copie plus petite à côté de l'original ;
+
+83
+00:05:22,443 --> 00:05:25,000
+quand la surface est loin, échantillonnez la copie.
+
+84
+00:05:25,000 --> 00:05:28,787
+Précalculez la moyenne, et payez-la une fois, en mémoire,
+
+85
+00:05:28,787 --> 00:05:32,152
+au lieu de la payer toujours, en lectures.
+
+86
+00:05:32,152 --> 00:05:35,436
+Cette famille de copies pré-moyennées est la chaîne mip —
+
+87
+00:05:35,436 --> 00:05:38,391
+et elle aura le prochain épisode pour elle seule.

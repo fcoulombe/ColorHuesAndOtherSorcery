@@ -1,0 +1,63 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:05.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 858 l 687 858 b 694 858 701 864 701 872 l 701 961 b 701 969 694 975 687 975 l 33 975 b 26 975 19 969 19 961 l 19 872 b 19 864 26 858 33 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:05.85,Cap,,0,0,0,,The first menu is the input color\Nspace: what each clip actually is.
+Dialogue: 0,0:00:05.85,0:00:09.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 102 858 l 618 858 b 625 858 632 864 632 872 l 632 961 b 632 969 625 975 618 975 l 102 975 b 95 975 88 969 88 961 l 88 872 b 88 864 95 858 102 858{\p0}
+Dialogue: 1,0:00:05.85,0:00:09.11,Cap,,0,0,0,,Resolve reads the camera\Nmetadata where it can —
+Dialogue: 0,0:00:09.11,0:00:14.76,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 689 858 695 864 695 872 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 872 b 25 864 31 858 39 858{\p0}
+Dialogue: 1,0:00:09.11,0:00:14.76,Cap,,0,0,0,,this clip is an ARRI log encoding,\Nthat one is a Sony one —
+Dialogue: 0,0:00:14.76,0:00:19.57,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 44 858 l 676 858 b 684 858 690 864 690 872 l 690 961 b 690 969 684 975 676 975 l 44 975 b 36 975 30 969 30 961 l 30 872 b 30 864 36 858 44 858{\p0}
+Dialogue: 1,0:00:14.76,0:00:19.57,Cap,,0,0,0,,and the colorist corrects the tag\Nby hand where it cannot.
+Dialogue: 0,0:00:19.57,0:00:22.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 688 858 694 864 694 872 l 694 961 b 694 969 688 975 680 975 l 40 975 b 32 975 26 969 26 961 l 26 872 b 26 864 32 858 40 858{\p0}
+Dialogue: 1,0:00:19.57,0:00:22.78,Cap,,0,0,0,,The second menu is the timeline\Ncolor space:
+Dialogue: 0,0:00:22.78,0:00:25.93,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 75 858 l 645 858 b 653 858 659 864 659 872 l 659 961 b 659 969 653 975 645 975 l 75 975 b 67 975 61 969 61 961 l 61 872 b 61 864 67 858 75 858{\p0}
+Dialogue: 1,0:00:22.78,0:00:25.93,Cap,,0,0,0,,the single working space the\Nwhole film is graded in,
+Dialogue: 0,0:00:25.93,0:00:27.93,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 78 910 l 642 910 b 649 910 656 916 656 924 l 656 961 b 656 969 649 975 642 975 l 78 975 b 71 975 64 969 64 961 l 64 924 b 64 916 71 910 78 910{\p0}
+Dialogue: 1,0:00:25.93,0:00:27.93,Cap,,0,0,0,,whatever the cameras were.
+Dialogue: 0,0:00:27.93,0:00:31.76,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 73 858 l 647 858 b 655 858 661 864 661 872 l 661 961 b 661 969 655 975 647 975 l 73 975 b 65 975 59 969 59 961 l 59 872 b 59 864 65 858 73 858{\p0}
+Dialogue: 1,0:00:27.93,0:00:31.76,Cap,,0,0,0,,Every node, every wheel and\Ncurve works in that space,
+Dialogue: 0,0:00:31.76,0:00:35.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 102 858 l 618 858 b 626 858 632 864 632 872 l 632 961 b 632 969 626 975 618 975 l 102 975 b 94 975 88 969 88 961 l 88 872 b 88 864 94 858 102 858{\p0}
+Dialogue: 1,0:00:31.76,0:00:35.59,Cap,,0,0,0,,so a timeline cut from five\Ncameras behaves like one
+Dialogue: 0,0:00:35.59,0:00:36.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 273 910 l 447 910 b 455 910 461 916 461 924 l 461 961 b 461 969 455 975 447 975 l 273 975 b 265 975 259 969 259 961 l 259 924 b 259 916 265 910 273 910{\p0}
+Dialogue: 1,0:00:35.59,0:00:36.83,Cap,,0,0,0,,camera.
+Dialogue: 0,0:00:36.83,0:00:41.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 45 858 l 675 858 b 682 858 689 864 689 872 l 689 961 b 689 969 682 975 675 975 l 45 975 b 38 975 31 969 31 961 l 31 872 b 31 864 38 858 45 858{\p0}
+Dialogue: 1,0:00:36.83,0:00:41.48,Cap,,0,0,0,,Nothing is converted twice, and\Nnothing is converted silently:
+Dialogue: 0,0:00:41.48,0:00:45.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 858 l 684 858 b 692 858 698 864 698 872 l 698 961 b 698 969 692 975 684 975 l 36 975 b 28 975 22 969 22 961 l 22 872 b 22 864 28 858 36 858{\p0}
+Dialogue: 1,0:00:41.48,0:00:45.94,Cap,,0,0,0,,for every clip, the colorist can\Nsee which space it arrived in and
+Dialogue: 0,0:00:45.94,0:00:48.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 858 l 684 858 b 692 858 698 864 698 872 l 698 961 b 698 969 692 975 684 975 l 36 975 b 28 975 22 969 22 961 l 22 872 b 22 864 28 858 36 858{\p0}
+Dialogue: 1,0:00:45.94,0:00:48.54,Cap,,0,0,0,,which space it is being graded in\N—
+Dialogue: 0,0:00:48.54,0:00:52.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 70 858 l 650 858 b 657 858 664 864 664 872 l 664 961 b 664 969 657 975 650 975 l 70 975 b 63 975 56 969 56 961 l 56 872 b 56 864 63 858 70 858{\p0}
+Dialogue: 1,0:00:48.54,0:00:52.28,Cap,,0,0,0,,the two facts the unmanaged\Nworkflow never wrote down
+Dialogue: 0,0:00:52.28,0:00:53.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 250 910 l 470 910 b 477 910 484 916 484 924 l 484 961 b 484 969 477 975 470 975 l 250 975 b 243 975 236 969 236 961 l 236 924 b 236 916 243 910 250 910{\p0}
+Dialogue: 1,0:00:52.28,0:00:53.41,Cap,,0,0,0,,anywhere.
+Dialogue: 0,0:00:53.41,0:00:57.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 60 858 l 660 858 b 668 858 674 864 674 872 l 674 961 b 674 969 668 975 660 975 l 60 975 b 52 975 46 969 46 961 l 46 872 b 46 864 52 858 60 858{\p0}
+Dialogue: 1,0:00:53.41,0:00:57.46,Cap,,0,0,0,,The third menu is the output\Ncolor space: the deliverable —
+Dialogue: 0,0:00:57.46,0:00:59.76,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 910 l 671 910 b 679 910 685 916 685 924 l 685 961 b 685 969 679 975 671 975 l 49 975 b 41 975 35 969 35 961 l 35 924 b 35 916 41 910 49 910{\p0}
+Dialogue: 1,0:00:57.46,0:00:59.76,Cap,,0,0,0,,the screen the work is going to.
+Dialogue: 0,0:00:59.76,0:01:02.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 78 858 l 642 858 b 649 858 656 864 656 872 l 656 961 b 656 969 649 975 642 975 l 78 975 b 71 975 64 969 64 961 l 64 872 b 64 864 71 858 78 858{\p0}
+Dialogue: 1,0:00:59.76,0:01:02.50,Cap,,0,0,0,,And here is the payoff of the\Nwhole design:
+Dialogue: 0,0:01:02.50,0:01:06.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 858 l 683 858 b 691 858 697 864 697 872 l 697 961 b 697 969 691 975 683 975 l 37 975 b 29 975 23 969 23 961 l 23 872 b 23 864 29 858 37 858{\p0}
+Dialogue: 1,0:01:02.50,0:01:06.74,Cap,,0,0,0,,the grade itself is never baked to\Na screen.
+Dialogue: 0,0:01:06.74,0:01:09.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 94 858 l 626 858 b 634 858 640 864 640 872 l 640 961 b 640 969 634 975 626 975 l 94 975 b 86 975 80 969 80 961 l 80 872 b 80 864 86 858 94 858{\p0}
+Dialogue: 1,0:01:06.74,0:01:09.61,Cap,,0,0,0,,Grade once, in the timeline\Nspace.
+Dialogue: 0,0:01:09.61,0:01:14.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 54 858 l 666 858 b 674 858 680 864 680 872 l 680 961 b 680 969 674 975 666 975 l 54 975 b 46 975 40 969 40 961 l 40 872 b 40 864 46 858 54 858{\p0}
+Dialogue: 1,0:01:09.61,0:01:14.54,Cap,,0,0,0,,Then change the output from a\NRec.709 television to an HDR
+Dialogue: 0,0:01:14.54,0:01:15.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 280 910 l 440 910 b 448 910 454 916 454 924 l 454 961 b 454 969 448 975 440 975 l 280 975 b 272 975 266 969 266 961 l 266 924 b 266 916 272 910 280 910{\p0}
+Dialogue: 1,0:01:14.54,0:01:15.94,Cap,,0,0,0,,master,
+Dialogue: 0,0:01:15.94,0:01:20.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 858 l 691 858 b 699 858 705 864 705 872 l 705 961 b 705 969 699 975 691 975 l 29 975 b 21 975 15 969 15 961 l 15 872 b 15 864 21 858 29 858{\p0}
+Dialogue: 1,0:01:15.94,0:01:20.52,Cap,,0,0,0,,and Resolve re-renders every\None of the colorist's decisions for
+Dialogue: 0,0:01:20.52,0:01:21.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 198 910 l 522 910 b 530 910 536 916 536 924 l 536 961 b 536 969 530 975 522 975 l 198 975 b 190 975 184 969 184 961 l 184 924 b 184 916 190 910 198 910{\p0}
+Dialogue: 1,0:01:20.52,0:01:21.98,Cap,,0,0,0,,the new screen.
+Dialogue: 0,0:01:21.98,0:01:24.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 137 858 l 583 858 b 590 858 597 864 597 872 l 597 961 b 597 969 590 975 583 975 l 137 975 b 130 975 123 969 123 961 l 123 872 b 123 864 130 858 137 858{\p0}
+Dialogue: 1,0:01:21.98,0:01:24.50,Cap,,0,0,0,,The work survives the\Ndeliverable,
+Dialogue: 0,0:01:24.50,0:01:27.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 77 858 l 643 858 b 651 858 657 864 657 872 l 657 961 b 657 969 651 975 643 975 l 77 975 b 69 975 63 969 63 961 l 63 872 b 63 864 69 858 77 858{\p0}
+Dialogue: 1,0:01:24.50,0:01:27.17,Cap,,0,0,0,,because the deliverable was\Nnever the work.

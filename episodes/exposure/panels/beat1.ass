@@ -1,0 +1,61 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 113 858 l 607 858 b 615 858 621 864 621 872 l 621 961 b 621 969 615 975 607 975 l 113 975 b 105 975 99 969 99 961 l 99 872 b 99 864 105 858 113 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:03.15,Cap,,0,0,0,,The lenses episode gave\Nexposure its definition,
+Dialogue: 0,0:00:03.15,0:00:06.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 34 910 l 686 910 b 694 910 700 916 700 924 l 700 961 b 700 969 694 975 686 975 l 34 975 b 26 975 20 969 20 961 l 20 924 b 20 916 26 910 34 910{\p0}
+Dialogue: 1,0:00:03.15,0:00:06.24,Cap,,0,0,0,,and the definition fits in a breath:
+Dialogue: 0,0:00:06.24,0:00:09.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 54 858 l 666 858 b 674 858 680 864 680 872 l 680 961 b 680 969 674 975 666 975 l 54 975 b 46 975 40 969 40 961 l 40 872 b 40 864 46 858 54 858{\p0}
+Dialogue: 1,0:00:06.24,0:00:09.70,Cap,,0,0,0,,exposure is the amount of light\Nper unit area
+Dialogue: 0,0:00:09.70,0:00:12.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 88 858 l 632 858 b 640 858 646 864 646 872 l 646 961 b 646 969 640 975 632 975 l 88 975 b 80 975 74 969 74 961 l 74 872 b 74 864 80 858 88 858{\p0}
+Dialogue: 1,0:00:09.70,0:00:12.67,Cap,,0,0,0,,that lands on the film or the\Nsensor —
+Dialogue: 0,0:00:12.67,0:00:15.06,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 63 858 l 657 858 b 665 858 671 864 671 872 l 671 961 b 671 969 665 975 657 975 l 63 975 b 55 975 49 969 49 961 l 49 872 b 49 864 55 858 63 858{\p0}
+Dialogue: 1,0:00:12.67,0:00:15.06,Cap,,0,0,0,,the brightness of the image at\Nthe surface,
+Dialogue: 0,0:00:15.06,0:00:18.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 106 858 l 614 858 b 622 858 628 864 628 872 l 628 961 b 628 969 622 975 614 975 l 106 975 b 98 975 92 969 92 961 l 92 872 b 92 864 98 858 106 858{\p0}
+Dialogue: 1,0:00:15.06,0:00:18.52,Cap,,0,0,0,,multiplied by the time it is\Nallowed to accumulate,
+Dialogue: 0,0:00:18.52,0:00:21.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 101 910 l 619 910 b 626 910 633 916 633 924 l 633 961 b 633 969 626 975 619 975 l 101 975 b 94 975 87 969 87 961 l 87 924 b 87 916 94 910 101 910{\p0}
+Dialogue: 1,0:00:18.52,0:00:21.00,Cap,,0,0,0,,measured in lux-seconds.
+Dialogue: 0,0:00:21.00,0:00:24.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 858 l 683 858 b 691 858 697 864 697 872 l 697 961 b 697 969 691 975 683 975 l 37 975 b 29 975 23 969 23 961 l 23 872 b 23 864 29 858 37 858{\p0}
+Dialogue: 1,0:00:21.00,0:00:24.87,Cap,,0,0,0,,This episode is about everything\Nthat breath leaves out:
+Dialogue: 0,0:00:24.87,0:00:27.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 62 858 l 658 858 b 666 858 672 864 672 872 l 672 961 b 672 969 666 975 658 975 l 62 975 b 54 975 48 969 48 961 l 48 872 b 48 864 54 858 62 858{\p0}
+Dialogue: 1,0:00:24.87,0:00:27.35,Cap,,0,0,0,,how a photographer buys that\Namount of light,
+Dialogue: 0,0:00:27.35,0:00:30.75,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 70 858 l 650 858 b 657 858 664 864 664 872 l 664 961 b 664 969 657 975 650 975 l 70 975 b 63 975 56 969 56 961 l 56 872 b 56 864 63 858 70 858{\p0}
+Dialogue: 1,0:00:27.35,0:00:30.75,Cap,,0,0,0,,and what each way of paying\Ncosts.
+Dialogue: 0,0:00:30.75,0:00:33.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 97 858 l 623 858 b 631 858 637 864 637 872 l 637 961 b 637 969 631 975 623 975 l 97 975 b 89 975 83 969 83 961 l 83 872 b 83 864 89 858 97 858{\p0}
+Dialogue: 1,0:00:30.75,0:00:33.41,Cap,,0,0,0,,Start with the shape of the\Nbargain.
+Dialogue: 0,0:00:33.41,0:00:37.56,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 688 858 695 864 695 872 l 695 961 b 695 969 688 975 681 975 l 39 975 b 32 975 25 969 25 961 l 25 872 b 25 864 32 858 39 858{\p0}
+Dialogue: 1,0:00:33.41,0:00:37.56,Cap,,0,0,0,,The product is all that matters —\Nbrightness times time.
+Dialogue: 0,0:00:37.56,0:00:40.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 47 858 l 673 858 b 681 858 687 864 687 872 l 687 961 b 687 969 681 975 673 975 l 47 975 b 39 975 33 969 33 961 l 33 872 b 33 864 39 858 47 858{\p0}
+Dialogue: 1,0:00:37.56,0:00:40.83,Cap,,0,0,0,,Halve the brightness reaching\Nthe sensor and double the time,
+Dialogue: 0,0:00:40.83,0:00:43.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 69 910 l 651 910 b 659 910 665 916 665 924 l 665 961 b 665 969 659 975 651 975 l 69 975 b 61 975 55 969 55 961 l 55 924 b 55 916 61 910 69 910{\p0}
+Dialogue: 1,0:00:40.83,0:00:43.72,Cap,,0,0,0,,and the exposure is identical.
+Dialogue: 0,0:00:43.72,0:00:46.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 81 858 l 639 858 b 646 858 653 864 653 872 l 653 961 b 653 969 646 975 639 975 l 81 975 b 74 975 67 969 67 961 l 67 872 b 67 864 74 858 81 858{\p0}
+Dialogue: 1,0:00:43.72,0:00:46.46,Cap,,0,0,0,,Double one, halve the other,\Nsame total,
+Dialogue: 0,0:00:46.46,0:00:49.37,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 54 910 l 666 910 b 674 910 680 916 680 924 l 680 961 b 680 969 674 975 666 975 l 54 975 b 46 975 40 969 40 961 l 40 924 b 40 916 46 910 54 910{\p0}
+Dialogue: 1,0:00:46.46,0:00:49.37,Cap,,0,0,0,,as far as the light budget goes.
+Dialogue: 0,0:00:49.37,0:00:52.23,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 71 858 l 649 858 b 657 858 663 864 663 872 l 663 961 b 663 969 657 975 649 975 l 71 975 b 63 975 57 969 57 961 l 57 872 b 57 864 63 858 71 858{\p0}
+Dialogue: 1,0:00:49.37,0:00:52.23,Cap,,0,0,0,,Photographers call that trade\Nreciprocity,
+Dialogue: 0,0:00:52.23,0:00:56.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 858 l 671 858 b 679 858 685 864 685 872 l 685 961 b 685 969 679 975 671 975 l 49 975 b 41 975 35 969 35 961 l 35 872 b 35 864 41 858 49 858{\p0}
+Dialogue: 1,0:00:52.23,0:00:56.94,Cap,,0,0,0,,and it is the engine under every\Nexposure decision ever made:
+Dialogue: 0,0:00:56.94,0:00:59.76,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 104 858 l 616 858 b 624 858 630 864 630 872 l 630 961 b 630 969 624 975 616 975 l 104 975 b 96 975 90 969 90 961 l 90 872 b 90 864 96 858 104 858{\p0}
+Dialogue: 1,0:00:56.94,0:00:59.76,Cap,,0,0,0,,there is never one correct\Nsetting,
+Dialogue: 0,0:00:59.76,0:01:04.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 858 l 683 858 b 691 858 697 864 697 872 l 697 961 b 697 969 691 975 683 975 l 37 975 b 29 975 23 969 23 961 l 23 872 b 23 864 29 858 37 858{\p0}
+Dialogue: 1,0:00:59.76,0:01:04.35,Cap,,0,0,0,,there is a family of equivalent\Nsettings, a whole ladder of them,
+Dialogue: 0,0:01:04.35,0:01:08.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 51 858 l 669 858 b 677 858 683 864 683 872 l 683 961 b 683 969 677 975 669 975 l 51 975 b 43 975 37 969 37 961 l 37 872 b 37 864 43 858 51 858{\p0}
+Dialogue: 1,0:01:04.35,0:01:08.61,Cap,,0,0,0,,and the craft is choosing which\Nrung to stand on.
+Dialogue: 0,0:01:08.61,0:01:11.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 910 l 671 910 b 679 910 685 916 685 924 l 685 961 b 685 969 679 975 671 975 l 49 975 b 41 975 35 969 35 961 l 35 924 b 35 916 41 910 49 910{\p0}
+Dialogue: 1,0:01:08.61,0:01:11.46,Cap,,0,0,0,,Because the rungs are not free.
+Dialogue: 0,0:01:11.46,0:01:12.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 231 910 l 489 910 b 496 910 503 916 503 924 l 503 961 b 503 969 496 975 489 975 l 231 975 b 224 975 217 969 217 961 l 217 924 b 217 916 224 910 231 910{\p0}
+Dialogue: 1,0:01:11.46,0:01:12.35,Cap,,0,0,0,,Each control
+Dialogue: 0,0:01:12.35,0:01:16.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 858 l 678 858 b 686 858 692 864 692 872 l 692 961 b 692 969 686 975 678 975 l 42 975 b 34 975 28 969 28 961 l 28 872 b 28 864 34 858 42 858{\p0}
+Dialogue: 1,0:01:12.35,0:01:16.24,Cap,,0,0,0,,that buys light charges for it in a\Ndifferent currency —
+Dialogue: 0,0:01:16.24,0:01:19.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 676 858 682 864 682 872 l 682 961 b 682 969 676 975 668 975 l 52 975 b 44 975 38 969 38 961 l 38 872 b 38 864 44 858 52 858{\p0}
+Dialogue: 1,0:01:16.24,0:01:19.00,Cap,,0,0,0,,and the currencies are the next\Nthree beats.

@@ -1,0 +1,339 @@
+1
+00:00:00,000 --> 00:00:01,678
+Nel mille novecento ottantatré,
+
+2
+00:00:01,678 --> 00:00:06,292
+un ricercatore di nome Lance Williams pubblicò un articolo intitolato Pyramidal
+
+3
+00:00:06,292 --> 00:00:11,326
+Parametrics, e diede al filtraggio delle texture la struttura che usa ancora.
+
+4
+00:00:11,326 --> 00:00:14,804
+La sua idea: non conservare una sola texture.
+
+5
+00:00:14,804 --> 00:00:16,500
+Conserva una piramide.
+
+6
+00:00:16,500 --> 00:00:22,174
+I livelli si chiamano mip, dal latino multum in parvo — molto in poco.
+
+7
+00:00:22,174 --> 00:00:26,196
+Il livello zero è la texture stessa, a dimensione intera.
+
+8
+00:00:26,196 --> 00:00:30,209
+Il livello uno è la stessa immagine a metà larghezza e metà altezza,
+
+9
+00:00:30,209 --> 00:00:35,457
+e ciascuno dei suoi texel è la media di un blocco due per due del livello superiore.
+
+10
+00:00:35,457 --> 00:00:39,798
+Il livello due la dimezza ancora, e così via:
+
+11
+00:00:39,798 --> 00:00:43,657
+una texture da duecentocinquantasei texel passa per duecentocinquantasei,
+
+12
+00:00:43,657 --> 00:00:47,516
+centoventotto, sessantaquattro, trentadue, sedici, otto, quattro, due —
+
+13
+00:00:47,516 --> 00:00:53,304
+e finisce in un singolo texel che contiene la media dell'intera immagine.
+
+14
+00:00:53,304 --> 00:00:57,217
+Ogni livello è prefiltrato: la media viene fatta una volta,
+
+15
+00:00:57,217 --> 00:01:01,522
+quando la texture viene creata, non per pixel a ogni fotogramma.
+
+16
+00:01:01,522 --> 00:01:05,333
+Il riassunto dell'articolo stesso la chiama una geometria di prefiltraggio
+
+17
+00:01:05,333 --> 00:01:06,476
+e campionamento —
+
+18
+00:01:06,476 --> 00:01:11,430
+un modo di risolvere la questione della texture a ogni scala in anticipo,
+
+19
+00:01:11,430 --> 00:01:14,478
+prima che il primo fotogramma venga mai disegnato.
+
+20
+00:01:14,478 --> 00:01:18,320
+La promessa di Williams per la piramide era precisamente il fallimento
+
+21
+00:01:18,320 --> 00:01:21,464
+che ci siamo lasciati alle spalle: prefiltra la texture,
+
+22
+00:01:21,464 --> 00:01:24,957
+e una superficie distante avrà qualcosa di onesto da campionare.
+
+23
+00:01:25,304 --> 00:01:28,196
+Un secondo insieme di immagini sembra costoso,
+
+24
+00:01:28,196 --> 00:01:31,500
+e l'aritmetica è più gentile di quanto sembri.
+
+25
+00:01:31,500 --> 00:01:35,580
+Ogni livello contiene un quarto dei texel di quello sopra —
+
+26
+00:01:35,580 --> 00:01:37,434
+la metà in ogni direzione.
+
+27
+00:01:37,434 --> 00:01:42,716
+Somma l'intera scala: un quarto, più un sedicesimo, più un sessantaquattresimo,
+
+28
+00:01:42,716 --> 00:01:48,478
+restringendosi per sempre, e la somma si assesta a esattamente un terzo.
+
+29
+00:01:48,478 --> 00:01:54,324
+Una texture con mip costa un terzo di memoria in più della texture nuda —
+
+30
+00:01:54,324 --> 00:01:59,001
+trentatré per cento, la cifra citata ovunque la tecnica venga insegnata —
+
+31
+00:01:59,001 --> 00:02:04,458
+e in cambio, ogni dimensione a cui la texture sarà mai disegnata esiste già,
+
+32
+00:02:04,458 --> 00:02:04,847
+pre-mediata.
+
+33
+00:02:04,847 --> 00:02:06,605
+Sull'esempio dei duecentocinquantasei,
+
+34
+00:02:06,605 --> 00:02:10,119
+otto copie più piccole accompagnano l'originale,
+
+35
+00:02:10,119 --> 00:02:15,391
+e insieme costano ancora solo quel terzo in più.
+
+36
+00:02:15,391 --> 00:02:20,824
+I livelli sono di solito generati automaticamente quando una texture viene caricata,
+
+37
+00:02:20,824 --> 00:02:24,899
+per medie successive, anche se esistono generatori più sofisticati,
+
+38
+00:02:24,899 --> 00:02:28,521
+e la differenza conta per i contenuti esigenti.
+
+39
+00:02:28,521 --> 00:02:33,075
+E il singolo texel in cima non è una voce da scherzo:
+
+40
+00:02:33,075 --> 00:02:36,110
+una texture vista da abbastanza lontano è, correttamente,
+
+41
+00:02:36,110 --> 00:02:41,043
+il suo stesso colore medio, e la piramide tiene semplicemente quel colore pronto.
+
+42
+00:02:41,348 --> 00:02:42,780
+Al momento del campionamento,
+
+43
+00:02:42,780 --> 00:02:47,434
+l'hardware sceglie il livello in cui un texel vale circa un pixel —
+
+44
+00:02:47,434 --> 00:02:50,657
+il livello la cui dimensione di texel corrisponde all'impronta
+
+45
+00:02:50,657 --> 00:02:52,805
+che questo pixel copre sulla superficie.
+
+46
+00:02:52,805 --> 00:02:56,212
+Può saperlo, perché osserva le coordinate della texture:
+
+47
+00:02:56,212 --> 00:03:02,175
+la velocità con cui cambiano da un pixel dello schermo al successivo è esattamente
+
+48
+00:03:02,175 --> 00:03:04,305
+quanta texture ogni pixel attraversa.
+
+49
+00:03:04,305 --> 00:03:08,131
+Un cambiamento rapido significa riduzione profonda e un livello piccolo;
+
+50
+00:03:08,131 --> 00:03:11,957
+un cambiamento lento mantiene il campione vicino al livello zero.
+
+51
+00:03:11,957 --> 00:03:13,266
+Mettiamoci i numeri:
+
+52
+00:03:13,266 --> 00:03:18,501
+una texture da duecentocinquantasei texel disegnata in una zona di schermo di
+
+53
+00:03:18,501 --> 00:03:22,863
+quaranta per quaranta è servita dal livello trentadue per trentadue,
+
+54
+00:03:22,863 --> 00:03:28,098
+leggermente ingrandito — o da una miscela dei livelli sessantaquattro e trentadue,
+
+55
+00:03:28,098 --> 00:03:31,152
+un raffinamento che avrà il prossimo episodio.
+
+56
+00:03:31,152 --> 00:03:35,956
+In ogni caso, i texel che un pixel tocca restano pochi e fissi,
+
+57
+00:03:35,956 --> 00:03:40,022
+dove la riduzione senza aiuto avrebbe potuto richiederli tutti e sessantacinquemila.
+
+58
+00:03:40,022 --> 00:03:45,886
+La scelta viene fatta per pixel, in silenzio, milioni di volte per fotogramma:
+
+59
+00:03:45,886 --> 00:03:50,396
+due pixel affiancati su un pavimento inclinato possono legittimamente leggere
+
+60
+00:03:50,396 --> 00:03:52,652
+livelli diversi, e lo fanno.
+
+61
+00:03:52,652 --> 00:03:55,077
+Il secondo vantaggio è più silenzioso:
+
+62
+00:03:55,077 --> 00:03:59,927
+i pixel vicini ora leggono texel vicini da un unico piccolo livello,
+
+63
+00:03:59,927 --> 00:04:03,565
+così la cache funziona come le cache amano funzionare.
+
+64
+00:04:03,565 --> 00:04:07,348
+La piramide è tanto una disposizione della memoria quanto un trucco d'immagine.
+
+65
+00:04:07,783 --> 00:04:11,388
+Con le mip, il pavimento distante smette di scintillare:
+
+66
+00:04:11,388 --> 00:04:14,994
+ogni pixel legge una texture pre-mediata alla sua scala,
+
+67
+00:04:14,994 --> 00:04:19,000
+così il colore resta fermo quando la camera si muove.
+
+68
+00:04:19,000 --> 00:04:23,653
+Ma la piramide scambia il vecchio artefatto con uno più sottile.
+
+69
+00:04:23,653 --> 00:04:29,761
+I livelli sono discreti — una scala, non una rampa — mentre la distanza è continua.
+
+70
+00:04:29,761 --> 00:04:33,614
+Cammina verso un pavimento texturizzato e la superficie attraversa,
+
+71
+00:04:33,614 --> 00:04:39,609
+una dopo l'altra, le profondità in cui l'hardware passa da un livello al successivo.
+
+72
+00:04:39,609 --> 00:04:42,901
+A ogni passaggio, la nitidezza fa un passo:
+
+73
+00:04:42,901 --> 00:04:46,193
+la texture è improvvisamente un gradino più morbida,
+
+74
+00:04:46,193 --> 00:04:51,544
+ovunque lungo una linea che attraversa il pavimento, alla stessa distanza da te.
+
+75
+00:04:51,544 --> 00:04:56,210
+Campiona dentro ogni livello nei modi costruiti finora in questa sezione —
+
+76
+00:04:56,210 --> 00:05:01,655
+il più vicino, o bilineare — e quei passi si mostrano come bande visibili,
+
+77
+00:05:01,655 --> 00:05:05,544
+una per livello, che marciano nella scena quando ti muovi.
+
+78
+00:05:05,544 --> 00:05:09,837
+È peggio esattamente dove la piramide dovrebbe brillare: il lungo pavimento,
+
+79
+00:05:09,837 --> 00:05:14,130
+la strada, il muro che arretra in prospettiva — le superfici
+
+80
+00:05:14,130 --> 00:05:19,203
+che attraversano ogni livello in una sola vista portano una banda per livello,
+
+81
+00:05:19,203 --> 00:05:22,326
+come le curve di livello di una mappa.
+
+82
+00:05:22,326 --> 00:05:23,870
+Lo scintillio è sparito.
+
+83
+00:05:23,870 --> 00:05:28,305
+Al suo posto sta una cucitura con un indirizzo regolare.
+
+84
+00:05:28,305 --> 00:05:32,699
+Sfumare quella cucitura richiede un'interpolazione in più — questa volta,
+
+85
+00:05:32,699 --> 00:05:34,457
+tra i livelli stessi.

@@ -1,0 +1,283 @@
+1
+00:00:00,000 --> 00:00:03,578
+Ogni sfocatura in questa sezione ha lo stesso difetto incorporato:
+
+2
+00:00:03,578 --> 00:00:06,799
+un kernel fisso non può distinguere un muro piatto
+
+3
+00:00:06,799 --> 00:00:09,304
+e rumoroso dal bordo di una porta.
+
+4
+00:00:09,304 --> 00:00:13,694
+Fa la media di tutto ciò che sta sotto la griglia —
+
+5
+00:00:13,694 --> 00:00:18,085
+così pulire il rumore da una regione piatta significa spalmare ogni bordo
+
+6
+00:00:18,085 --> 00:00:22,109
+che attraversa, e mantenere i bordi nitidi significa mantenere il rumore.
+
+7
+00:00:22,109 --> 00:00:28,208
+Il filtro bilaterale, pubblicato da Carlo Tomasi e Roberto Manduchi nel 1998,
+
+8
+00:00:28,208 --> 00:00:32,783
+rompe il compromesso rompendo la regola fondante della sezione.
+
+9
+00:00:32,783 --> 00:00:36,565
+La griglia è ancora lì, e così la media ponderata.
+
+10
+00:00:36,565 --> 00:00:40,848
+Ma i pesi non sono più numeri fissi stampati in una tabella.
+
+11
+00:00:40,848 --> 00:00:48,087
+Sono calcolati, a ogni pixel, dall'immagine stessa — da due domande su ogni vicino.
+
+12
+00:00:48,087 --> 00:00:49,370
+Quanto è lontano?
+
+13
+00:00:49,370 --> 00:00:52,065
+E quanto è diverso?
+
+14
+00:00:52,065 --> 00:00:56,913
+Un vicino si guadagna la parola essendo vicino, ed essendo simile.
+
+15
+00:00:56,913 --> 00:01:02,402
+Sul bordo della porta, i pixel oltre il confine sono vicini ma molto diversi —
+
+16
+00:01:02,402 --> 00:01:08,257
+così i loro voti vengono scontati a zero, la media viene presa solo dal lato vicino,
+
+17
+00:01:08,257 --> 00:01:10,087
+e il bordo attraversa intatto.
+
+18
+00:01:10,908 --> 00:01:14,408
+Il meccanismo sono due gaussiane moltiplicate.
+
+19
+00:01:14,408 --> 00:01:18,451
+La prima è la gaussiana spaziale dell'episodio sulla sfocatura.
+
+20
+00:01:18,451 --> 00:01:23,017
+La seconda è nuova: una gaussiana sulla differenza stessa.
+
+21
+00:01:23,017 --> 00:01:26,728
+Confronta la luminosità del vicino — o il suo colore —
+
+22
+00:01:26,728 --> 00:01:32,125
+con quella del pixel centrale, e il suo peso cade man mano che la differenza cresce.
+
+23
+00:01:32,125 --> 00:01:35,691
+Il peso finale di un vicino è il prodotto delle due.
+
+24
+00:01:35,691 --> 00:01:38,082
+Vicino e simile: peso pieno.
+
+25
+00:01:38,082 --> 00:01:41,995
+Vicino ma diverso: strangolato dal termine di differenza.
+
+26
+00:01:41,995 --> 00:01:46,278
+Lontano ma identico: sbiadito dal termine di distanza.
+
+27
+00:01:46,278 --> 00:01:52,011
+Su un'immagine a colori la differenza è misurata su tutti e tre i canali insieme —
+
+28
+00:01:52,011 --> 00:01:56,669
+un vicino che combacia in luminosità ma stride in tinta viene scontato anch'esso.
+
+29
+00:01:56,669 --> 00:01:58,908
+Poi viene presa la media.
+
+30
+00:01:58,908 --> 00:02:02,848
+I pesi di un kernel fisso sono normalizzati in anticipo,
+
+31
+00:02:02,848 --> 00:02:05,212
+a sommare a uno per costruzione.
+
+32
+00:02:05,212 --> 00:02:09,533
+I pesi del filtro bilaterale sono diversi a ogni pixel,
+
+33
+00:02:09,533 --> 00:02:14,718
+così vengono rinormalizzati a ogni pixel: ogni uscita è la somma ponderata,
+
+34
+00:02:14,718 --> 00:02:19,038
+divisa per la somma dei pesi propri di quel pixel.
+
+35
+00:02:19,038 --> 00:02:24,017
+È anche per questo che questa non è, rigorosamente, una convoluzione affatto.
+
+36
+00:02:24,017 --> 00:02:26,430
+Non c'è un singolo kernel da far scorrere.
+
+37
+00:02:27,315 --> 00:02:31,098
+Due manopole lo guidano, una per ciascuna gaussiana.
+
+38
+00:02:31,098 --> 00:02:35,510
+Il sigma spaziale imposta la dimensione del vicinato levigato; alzalo,
+
+39
+00:02:35,510 --> 00:02:38,598
+e i tratti più grandi si appiattiscono.
+
+40
+00:02:38,598 --> 00:02:42,488
+Il sigma di intervallo imposta ciò che conta come bordo:
+
+41
+00:02:42,488 --> 00:02:46,768
+le differenze più piccole di lui sono mediate via come rumore;
+
+42
+00:02:46,768 --> 00:02:49,880
+le differenze più grandi sono preservate come struttura.
+
+43
+00:02:49,880 --> 00:02:53,194
+Fai scorrere il sigma di intervallo verso l'infinito
+
+44
+00:02:53,194 --> 00:02:56,922
+e il termine di differenza smette di discriminare —
+
+45
+00:02:56,922 --> 00:02:59,822
+ogni vicino conta solo per la distanza,
+
+46
+00:02:59,822 --> 00:03:04,793
+e il filtro bilaterale diventa la sfocatura gaussiana di tre episodi fa.
+
+47
+00:03:04,793 --> 00:03:08,663
+Il caso speciale era dentro di lui da sempre.
+
+48
+00:03:08,663 --> 00:03:10,402
+I costi sono reali.
+
+49
+00:03:10,402 --> 00:03:13,957
+Nella sua forma diretta il filtro è lento:
+
+50
+00:03:13,957 --> 00:03:17,512
+nessun kernel fisso significa nessuna scorciatoia di separabilità,
+
+51
+00:03:17,512 --> 00:03:21,511
+così le approssimazioni rapide sono diventate un'industria di ricerca.
+
+52
+00:03:21,511 --> 00:03:23,568
+Un prodotto famoso, del 2002,
+
+53
+00:03:23,568 --> 00:03:28,504
+divide una fotografia ad alta gamma dinamica in uno strato base liscio
+
+54
+00:03:28,504 --> 00:03:30,561
+e uno strato di dettaglio,
+
+55
+00:03:30,561 --> 00:03:35,086
+così la base può essere compressa per la mappatura dei toni
+
+56
+00:03:35,086 --> 00:03:37,554
+e il dettaglio la segue intatto.
+
+57
+00:03:37,554 --> 00:03:43,353
+E spinto forte, il filtro lascia artefatti: altipiani piatti, da cartone animato —
+
+58
+00:03:43,353 --> 00:03:48,706
+l'effetto scala — e, occasionalmente, falsi bordi dove i gradienti si invertono.
+
+59
+00:03:49,655 --> 00:03:53,874
+La famiglia non si è fermata lì: sono seguiti i filtri guidati,
+
+60
+00:03:53,874 --> 00:03:57,390
+le trasformate di dominio e altri levigatori consapevoli dei bordi,
+
+61
+00:03:57,390 --> 00:04:02,313
+e la stessa idea vive ora dentro le fotocamere dei telefoni e i renderer,
+
+62
+00:04:02,313 --> 00:04:05,829
+ovunque il rumore debba morire e i bordi debbano vivere.
+
+63
+00:04:05,829 --> 00:04:10,698
+Ma il filtro bilaterale è dove la storia di questa sezione svolta.
+
+64
+00:04:10,698 --> 00:04:15,429
+La sezione sulla convoluzione è iniziata con la macchina più umile dell'elaborazione
+
+65
+00:04:15,429 --> 00:04:20,159
+delle immagini: una piccola griglia di numeri fissi, fatta scorrere su un'immagine,
+
+66
+00:04:20,159 --> 00:04:22,525
+chiedendo a ogni vicinato di votare.
+
+67
+00:04:22,525 --> 00:04:24,538
+Ha sfocato; ha aumentato la nitidezza;
+
+68
+00:04:24,538 --> 00:04:27,894
+ha imparato a segnalare i bordi che un tempo spalmava.
+
+69
+00:04:27,894 --> 00:04:29,532
+E finisce con un filtro
+
+70
+00:04:29,532 --> 00:04:33,790
+che guarda l'immagine prima di decidere quali dovrebbero essere i suoi pesi —
+
+71
+00:04:33,790 --> 00:04:37,394
+il kernel che si scrive da sé, un pixel alla volta.

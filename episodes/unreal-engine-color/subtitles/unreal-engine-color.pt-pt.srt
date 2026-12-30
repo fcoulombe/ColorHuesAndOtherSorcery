@@ -1,0 +1,331 @@
+1
+00:00:00,000 --> 00:00:01,767
+Em fevereiro de 2017,
+
+2
+00:00:01,767 --> 00:00:07,950
+o Unreal Engine 4.15 mudou o aspeto de cada jogo Unreal dali em diante,
+
+3
+00:00:07,950 --> 00:00:09,717
+com um único padrão.
+
+4
+00:00:09,717 --> 00:00:16,068
+O antigo mapeador de tons do motor — uma curva simples de uma era anterior —
+
+5
+00:00:16,068 --> 00:00:20,434
+foi substituído por um mapeador de tons fílmico correspondente ao ACES,
+
+6
+00:00:20,434 --> 00:00:22,022
+ligado para cada projeto.
+
+7
+00:00:22,022 --> 00:00:25,662
+As notas de lançamento da Epic descrevem o caminho completo
+
+8
+00:00:25,662 --> 00:00:29,666
+que a imagem agora tomava: através de uma modificação de look,
+
+9
+00:00:29,666 --> 00:00:34,399
+uma renderização de referência e um estágio de saída — o pipeline ACES,
+
+10
+00:00:34,399 --> 00:00:40,587
+a correr em tempo real — com rotas preparadas para ecrãs HDR de 1000 e 2000 nits.
+
+11
+00:00:40,587 --> 00:00:42,365
+Da noite para o dia,
+
+12
+00:00:42,365 --> 00:00:46,633
+os gráficos em tempo real adotaram a renderização da indústria do cinema:
+
+13
+00:00:46,633 --> 00:00:51,256
+brilhos que rolam em vez de cortarem, cores saturadas que mantêm as maneiras,
+
+14
+00:00:51,256 --> 00:00:54,457
+uma imagem que parece filmada em vez de calculada.
+
+15
+00:00:54,457 --> 00:00:59,339
+Os projetos podiam voltar ao comportamento antigo com um único ajuste de consola,
+
+16
+00:00:59,339 --> 00:01:01,217
+e quase ninguém o fez.
+
+17
+00:01:01,217 --> 00:01:05,348
+A curva de filme simplesmente tornou-se o aspeto do Unreal.
+
+18
+00:01:05,348 --> 00:01:06,926
+Também encerrou discretamente uma discussão:
+
+19
+00:01:06,926 --> 00:01:09,766
+os motores de jogo tratavam o mapeamento de tons
+
+20
+00:01:09,766 --> 00:01:14,500
+como um truque local de renderização, e o cinema tratava-o como o coração da imagem.
+
+21
+00:01:14,500 --> 00:01:19,978
+A 4.15 declarou-os o mesmo assunto.
+
+22
+00:01:20,500 --> 00:01:25,851
+Dentro do motor, a regra é aquela em que toda esta secção corre:
+
+23
+00:01:25,851 --> 00:01:31,613
+o renderizador trabalha em HDR linear, e o mapeador de tons é uma vista,
+
+24
+00:01:31,613 --> 00:01:32,848
+não um destino.
+
+25
+00:01:32,848 --> 00:01:35,786
+Uma cena do Unreal guarda faixas reais —
+
+26
+00:01:35,786 --> 00:01:40,560
+um interior à luz de lâmpada e uma rua ensolarada na mesma imagem,
+
+27
+00:01:40,560 --> 00:01:43,864
+superfícies emissivas muito mais brilhantes do que um —
+
+28
+00:01:43,864 --> 00:01:46,435
+e nada disso é cortado pelo renderizador.
+
+29
+00:01:46,435 --> 00:01:51,359
+A curva fílmica é aplicada no fim, quando a imagem é apresentada,
+
+30
+00:01:51,359 --> 00:01:55,872
+ao lado dos controlos de gradação nos volumes de pós-processo: exposição,
+
+31
+00:01:55,872 --> 00:02:02,848
+balanço de brancos, o lift e o ganho da gradação, tudo a operar em torno da curva.
+
+32
+00:02:02,848 --> 00:02:06,712
+A exposição também se comporta como exposição: abra um stop,
+
+33
+00:02:06,712 --> 00:02:09,804
+e o dobro da luz alcança a curva.
+
+34
+00:02:09,804 --> 00:02:12,225
+As texturas seguem a disciplina familiar:
+
+35
+00:02:12,225 --> 00:02:17,875
+as texturas de cor são criadas em sRGB e convertidas para linear à entrada;
+
+36
+00:02:17,875 --> 00:02:22,717
+as texturas de dados são marcadas como dados e deixadas em paz.
+
+37
+00:02:22,717 --> 00:02:27,766
+E como a cena em si permanece linear e sem corte,
+
+38
+00:02:27,766 --> 00:02:31,896
+a mesma cena pode ser apresentada num monitor SDR
+
+39
+00:02:31,896 --> 00:02:35,109
+ou numa televisão HDR sem ser refeita.
+
+40
+00:02:35,109 --> 00:02:37,239
+O jogo entrega um mundo.
+
+41
+00:02:37,239 --> 00:02:39,391
+O ecrã recebe uma renderização dele.
+
+42
+00:02:40,087 --> 00:02:45,489
+O Unreal 5 tornou o significado dos números do motor uma definição de projeto:
+
+43
+00:02:45,489 --> 00:02:47,804
+o espaço de cor de trabalho.
+
+44
+00:02:47,804 --> 00:02:54,293
+A predefinição é o sRGB linear — os primários Rec.709 sem codificação —
+
+45
+00:02:54,293 --> 00:02:59,783
+o que convém a jogos criados e acabados dentro do motor.
+
+46
+00:02:59,783 --> 00:03:01,040
+Mas uma produção
+
+47
+00:03:01,040 --> 00:03:07,326
+que partilha ativos com um pipeline de cinema pode definir o espaço de trabalho para
+
+48
+00:03:07,326 --> 00:03:11,517
+ACEScg: os primários ACES mais amigáveis do episódio do ACES,
+
+49
+00:03:11,517 --> 00:03:14,870
+o espaço em que as renderizações são compostas.
+
+50
+00:03:14,870 --> 00:03:18,957
+Então texturas, iluminação e renderização falam todas o mesmo espaço
+
+51
+00:03:18,957 --> 00:03:21,409
+que as outras ferramentas do estúdio,
+
+52
+00:03:21,409 --> 00:03:27,130
+e as imagens podem viajar até uma suite de gradação e voltar sem tradução.
+
+53
+00:03:27,130 --> 00:03:32,941
+É a ideia de configuração do OpenColorIO, expressa como definição de motor:
+
+54
+00:03:32,941 --> 00:03:37,783
+um espaço declarado que tudo no projeto concorda em significar.
+
+55
+00:03:37,783 --> 00:03:41,435
+A definição é uma linha numa caixa de diálogo.
+
+56
+00:03:41,435 --> 00:03:44,672
+Também é estrutural: os materiais são criados contra ela,
+
+57
+00:03:44,672 --> 00:03:48,269
+a iluminação é afinada contra ela, a gradação pressupõe-na —
+
+58
+00:03:48,269 --> 00:03:53,304
+mude-a a meio do projeto, e a interpretação de cada ativo desloca-se com ela,
+
+59
+00:03:53,304 --> 00:03:59,059
+e é por isso que as produções a escolhem antes de a primeira textura ser pintada,
+
+60
+00:03:59,059 --> 00:04:01,217
+e depois a deixam em paz.
+
+61
+00:04:01,935 --> 00:04:02,319
+E
+
+62
+00:04:02,319 --> 00:04:07,691
+quando uma produção Unreal tem de corresponder exatamente a um pipeline de cinema —
+
+63
+00:04:07,691 --> 00:04:09,610
+um palco de produção virtual,
+
+64
+00:04:09,610 --> 00:04:15,366
+onde a saída do motor enche uma parede LED e é fotografada como o cenário,
+
+65
+00:04:15,366 --> 00:04:20,739
+ou imagens renderizadas para uma longa-metragem — o motor pode ir até ao fim.
+
+66
+00:04:20,739 --> 00:04:24,435
+O Unreal vem com um plug-in do OpenColorIO.
+
+67
+00:04:24,435 --> 00:04:27,311
+A produção cria um ativo de configuração
+
+68
+00:04:27,311 --> 00:04:33,473
+e aponta-o para o mesmo ficheiro de configuração que o resto do pipeline usa —
+
+69
+00:04:33,473 --> 00:04:35,527
+configurações ACES integradas incluídas —
+
+70
+00:04:35,527 --> 00:04:40,457
+e depois escolhe quais espaços de cor e vistas de ecrã expor.
+
+71
+00:04:40,457 --> 00:04:45,270
+A viewport do editor pode mostrar a cena através da vista própria do pipeline,
+
+72
+00:04:45,270 --> 00:04:49,740
+e a fila de renderização de filme pode escrever imagens acabadas através das
+
+73
+00:04:49,740 --> 00:04:51,116
+transformações próprias do pipeline,
+
+74
+00:04:51,116 --> 00:04:57,305
+para que o que sai do motor chegue à suite de gradação já a falar a sua língua.
+
+75
+00:04:57,305 --> 00:05:00,544
+Um jogo, claro, na maioria das vezes nunca sai do motor.
+
+76
+00:05:00,544 --> 00:05:05,630
+Mas a opção estar lá mudou o que o motor é: um renderizador
+
+77
+00:05:05,630 --> 00:05:11,108
+que pode sentar-se dentro de um pipeline de cinema sem tradução em nenhuma das
+
+78
+00:05:11,108 --> 00:05:11,500
+pontas.
+
+79
+00:05:11,500 --> 00:05:17,050
+Três ferramentas, três interfaces — uma página de definições, um menu de vista,
+
+80
+00:05:17,050 --> 00:05:22,174
+um plug-in de motor — e por baixo, uma arquitetura só, sempre.
+
+81
+00:05:22,174 --> 00:05:25,671
+O último episódio desta secção deixa inteiramente o mundo do cinema,
+
+82
+00:05:25,671 --> 00:05:30,122
+pela gestão de cor mais antiga que faz funcionar a sua área de trabalho,
+
+83
+00:05:30,122 --> 00:05:32,348
+as suas fotografias e a sua impressora.

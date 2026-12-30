@@ -1,0 +1,303 @@
+1
+00:00:10,000 --> 00:00:13,391
+Start with the simplest of the three: TGA.
+
+2
+00:00:13,391 --> 00:00:18,630
+The format was defined in 1984, for video boards among the first
+
+3
+00:00:18,630 --> 00:00:22,630
+that could show true color on a personal computer.
+
+4
+00:00:22,630 --> 00:00:26,239
+A TGA file is barely a format at all.
+
+5
+00:00:26,239 --> 00:00:30,674
+It opens with a short, fixed header: how wide, how tall,
+
+6
+00:00:30,674 --> 00:00:33,435
+and how many bits each pixel carries.
+
+7
+00:00:33,435 --> 00:00:36,630
+Then come the pixels themselves, in order.
+
+8
+00:00:36,630 --> 00:00:38,783
+That is nearly all of it.
+
+9
+00:00:38,783 --> 00:00:42,109
+There is one optional trick: run-length encoding,
+
+10
+00:00:42,109 --> 00:00:44,130
+done in packets.
+
+11
+00:00:44,130 --> 00:00:47,587
+Each packet either stores its pixels literally,
+
+12
+00:00:47,587 --> 00:00:50,587
+or repeats a single pixel value up to one hundred
+
+13
+00:00:50,587 --> 00:00:53,130
+and twenty-eight times.
+
+14
+00:00:53,130 --> 00:00:58,283
+Flat color compresses well that way; photographs barely shrink,
+
+15
+00:00:58,283 --> 00:01:01,196
+and TGA does not pretend otherwise.
+
+16
+00:01:01,196 --> 00:01:05,500
+And yet it never went away: still read and written constantly,
+
+17
+00:01:05,500 --> 00:01:10,457
+for one plain reason — it is trivial to do so.
+
+18
+00:01:10,457 --> 00:01:13,185
+No tangled state, no tables;
+
+19
+00:01:13,185 --> 00:01:17,587
+a correct reader or writer is an afternoon's work.
+
+20
+00:01:17,587 --> 00:01:21,087
+When a tool needs a picture on disk, simple wins.
+
+21
+00:01:21,685 --> 00:01:25,881
+Jay-peg is the opposite bargain: a real compression standard,
+
+22
+00:01:25,881 --> 00:01:27,946
+built for photographs.
+
+23
+00:01:27,946 --> 00:01:29,576
+It arrived in 1992,
+
+24
+00:01:29,576 --> 00:01:38,315
+as ITU Recommendation T.81 and ISO standard 10918-1.
+
+25
+00:01:38,315 --> 00:01:43,228
+Baseline JPEG works the shared recipe from the last episode.
+
+26
+00:01:43,228 --> 00:01:44,685
+The picture is first written
+
+27
+00:01:44,685 --> 00:01:47,881
+as brightness plus two color-difference channels,
+
+28
+00:01:47,881 --> 00:01:50,185
+usually subsampled.
+
+29
+00:01:50,185 --> 00:01:53,663
+Then each channel is cut into eight-by-eight blocks,
+
+30
+00:01:53,663 --> 00:01:58,511
+and each block goes through the discrete cosine transform,
+
+31
+00:01:58,511 --> 00:02:00,294
+the DCT.
+
+32
+00:02:00,294 --> 00:02:04,315
+Its sixty-four pixels become sixty-four coefficients:
+
+33
+00:02:04,315 --> 00:02:08,555
+one for the average, the rest for ever finer patterns.
+
+34
+00:02:08,555 --> 00:02:12,228
+Next, quantization, the lossy step:
+
+35
+00:02:12,228 --> 00:02:16,294
+each coefficient is divided by its table entry and rounded,
+
+36
+00:02:16,294 --> 00:02:22,142
+with large steps for fine detail, so most become zero.
+
+37
+00:02:22,142 --> 00:02:25,946
+The survivors are read in a zigzag, from broad to fine,
+
+38
+00:02:25,946 --> 00:02:30,924
+and entropy coding packs the gathered zeros losslessly.
+
+39
+00:02:30,924 --> 00:02:35,228
+Decode, and you get a close picture, never the exact one.
+
+40
+00:02:35,911 --> 00:02:38,694
+PNG was built to make the opposite promise,
+
+41
+00:02:38,694 --> 00:02:40,802
+for a legal reason.
+
+42
+00:02:40,802 --> 00:02:45,672
+GIF, the web's picture format, used LZW —
+
+43
+00:02:45,672 --> 00:02:48,302
+and at the end of 1994,
+
+44
+00:02:48,302 --> 00:02:51,737
+Unisys announced royalties on its patent.
+
+45
+00:02:51,737 --> 00:02:53,041
+Within weeks,
+
+46
+00:02:53,041 --> 00:02:56,607
+developers were designing one nobody could charge for.
+
+47
+00:02:56,607 --> 00:02:59,628
+PNG, Portable Network Graphics,
+
+48
+00:02:59,628 --> 00:03:03,389
+became a Recommendation of the World Wide Web Consortium
+
+49
+00:03:03,389 --> 00:03:06,759
+on the first of October, 1996.
+
+50
+00:03:06,759 --> 00:03:09,346
+It never loses a pixel.
+
+51
+00:03:09,346 --> 00:03:11,650
+Its method has two stages.
+
+52
+00:03:11,650 --> 00:03:14,476
+First, each scanline is filtered:
+
+53
+00:03:14,476 --> 00:03:18,781
+the encoder picks one of five ways to predict each byte from
+
+54
+00:03:18,781 --> 00:03:23,368
+pixels already seen, and stores only the difference.
+
+55
+00:03:23,368 --> 00:03:31,194
+Second, Deflate — RFC 1951 — pairs LZ77,
+
+56
+00:03:31,194 --> 00:03:34,976
+which replaces repeated stretches with pointers back to
+
+57
+00:03:34,976 --> 00:03:38,215
+their earlier occurrence, with Huffman coding,
+
+58
+00:03:38,215 --> 00:03:41,324
+which gives frequent values short codes.
+
+59
+00:03:41,324 --> 00:03:46,563
+PNG carries a full alpha channel: an opacity value for every pixel.
+
+60
+00:03:47,428 --> 00:03:51,428
+Three formats, three answers to the same question:
+
+61
+00:03:51,428 --> 00:03:54,471
+what may a picture file throw away?
+
+62
+00:03:54,471 --> 00:03:58,776
+TGA throws away almost nothing and asks almost nothing:
+
+63
+00:03:58,776 --> 00:04:02,102
+a header, the pixels, a simple run-length trick —
+
+64
+00:04:02,102 --> 00:04:06,580
+for when reading the file must never be the hard part.
+
+65
+00:04:06,580 --> 00:04:10,950
+Jay-peg throws away what the eye is least likely to miss,
+
+66
+00:04:10,950 --> 00:04:12,993
+guided by its quantization tables,
+
+67
+00:04:12,993 --> 00:04:17,776
+and makes photographs small enough to store by the thousand.
+
+68
+00:04:17,776 --> 00:04:20,841
+Its damage is real, though: sharp edges,
+
+69
+00:04:20,841 --> 00:04:24,276
+flat color and text are exactly where its blocks
+
+70
+00:04:24,276 --> 00:04:26,167
+and rounding show.
+
+71
+00:04:26,167 --> 00:04:28,798
+PNG throws away nothing:
+
+72
+00:04:28,798 --> 00:04:31,493
+filtering and Deflate remove only waste,
+
+73
+00:04:31,493 --> 00:04:35,776
+so the decoded picture matches the original pixel for pixel —
+
+74
+00:04:35,776 --> 00:04:39,037
+why it suits graphics and screenshots.
+
+75
+00:04:39,037 --> 00:04:44,211
+Its price is size: on a photograph it cannot approach JPEG.
+
+76
+00:04:44,211 --> 00:04:47,471
+Each answer is right for the job it was built to do.

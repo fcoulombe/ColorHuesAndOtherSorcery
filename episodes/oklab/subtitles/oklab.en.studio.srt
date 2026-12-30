@@ -1,0 +1,251 @@
+1
+00:00:10,000 --> 00:00:13,565
+CIELAB, two episodes back,
+
+2
+00:00:13,565 --> 00:00:17,478
+bent XYZ until distance matched the eye —
+
+3
+00:00:17,478 --> 00:00:20,978
+and in the blues it still bends the wrong way.
+
+4
+00:00:20,978 --> 00:00:21,609
+For decades,
+
+5
+00:00:21,609 --> 00:00:25,565
+the answer to a flawed color space was another committee
+
+6
+00:00:25,565 --> 00:00:27,870
+and another standard.
+
+7
+00:00:27,870 --> 00:00:30,217
+OKLab took a different road.
+
+8
+00:00:30,217 --> 00:00:33,435
+In December 2020, Björn Ottosson —
+
+9
+00:00:33,435 --> 00:00:35,848
+a graphics programmer, not a committee —
+
+10
+00:00:35,848 --> 00:00:39,500
+published a complete color space in a single blog post:
+
+11
+00:00:39,500 --> 00:00:43,587
+A Perceptual Color Space for Image Processing.
+
+12
+00:00:43,587 --> 00:00:46,913
+No standard, no working group, no vote.
+
+13
+00:00:46,913 --> 00:00:50,761
+It spread the way good code spreads: people tried it,
+
+14
+00:00:50,761 --> 00:00:53,043
+measured it, and kept it.
+
+15
+00:00:53,043 --> 00:00:56,457
+This episode is about what he built, and why it works.
+
+16
+00:00:57,203 --> 00:01:01,507
+Start with linear sRGB — the light values themselves,
+
+17
+00:01:01,507 --> 00:01:04,051
+before any gamma encoding.
+
+18
+00:01:04,051 --> 00:01:09,442
+One matrix, M1, turns those three numbers into LMS:
+
+19
+00:01:09,442 --> 00:01:13,203
+the responses of the eye's three cone types, long,
+
+20
+00:01:13,203 --> 00:01:15,094
+medium and short.
+
+21
+00:01:15,094 --> 00:01:19,246
+Then comes the bend you already know from CIELAB:
+
+22
+00:01:19,246 --> 00:01:22,638
+a cube root — but a signed cube root.
+
+23
+00:01:22,638 --> 00:01:26,399
+Out-of-gamut colors can push a cone response below zero,
+
+24
+00:01:26,399 --> 00:01:30,594
+and a naive power function answers not a number;
+
+25
+00:01:30,594 --> 00:01:34,507
+the signed root carries the sign through and survives.
+
+26
+00:01:34,507 --> 00:01:36,573
+A second matrix, M2,
+
+27
+00:01:36,573 --> 00:01:41,246
+mixes the three bent responses into the coordinates themselves.
+
+28
+00:01:41,246 --> 00:01:44,116
+L is lightness, from zero to one.
+
+29
+00:01:44,116 --> 00:01:49,420
+A is the green-to-red axis, and b is the blue-to-yellow axis.
+
+30
+00:01:49,420 --> 00:01:53,203
+Two matrices and a cube root — that is the whole machine,
+
+31
+00:01:53,203 --> 00:01:55,942
+and it runs backwards just as cheaply.
+
+32
+00:01:56,690 --> 00:02:01,386
+Why bother, when CIELAB already exists?
+
+33
+00:02:01,386 --> 00:02:02,820
+Because of the blues.
+
+34
+00:02:02,820 --> 00:02:07,451
+Hold a hue fixed in CIELAB and raise its chroma,
+
+35
+00:02:07,451 --> 00:02:10,125
+and a blue slides toward purple —
+
+36
+00:02:10,125 --> 00:02:12,929
+the defect Hung and Berns measured.
+
+37
+00:02:12,929 --> 00:02:16,799
+OKLab was fitted to kill exactly that.
+
+38
+00:02:16,799 --> 00:02:20,038
+Ottosson tuned its numbers by numerical optimization,
+
+39
+00:02:20,038 --> 00:02:22,342
+against two targets:
+
+40
+00:02:22,342 --> 00:02:27,060
+lightness and chroma behavior drawn from CAM16 data,
+
+41
+00:02:27,060 --> 00:02:31,647
+and hue linearity drawn from the IPT work —
+
+42
+00:02:31,647 --> 00:02:35,277
+the constant-hue measurements of Ebner and Fairchild.
+
+43
+00:02:35,277 --> 00:02:40,516
+The structure follows IPT as well: a cone space, a cube root,
+
+44
+00:02:40,516 --> 00:02:42,473
+an opponent matrix.
+
+45
+00:02:42,473 --> 00:02:44,690
+The payoff is visible.
+
+46
+00:02:44,690 --> 00:02:48,994
+Lines of constant hue stay straight, blue stays blue,
+
+47
+00:02:48,994 --> 00:02:53,299
+and gradients mixed in OKLab cross the middle evenly,
+
+48
+00:02:53,299 --> 00:02:54,864
+instead of dipping through mud.
+
+49
+00:02:55,618 --> 00:02:58,879
+A space built for image processing should expect to be
+
+50
+00:02:58,879 --> 00:03:00,944
+used, and this one is.
+
+51
+00:03:00,944 --> 00:03:05,792
+Gradients, blending, resizing, picking and mixing colors —
+
+52
+00:03:05,792 --> 00:03:08,509
+anywhere code pushes pixels around,
+
+53
+00:03:08,509 --> 00:03:12,248
+even steps keep the in-between colors honest.
+
+54
+00:03:12,248 --> 00:03:14,292
+The web adopted it outright:
+
+55
+00:03:14,292 --> 00:03:19,553
+CSS Color 4 gives every browser oklab and oklch
+
+56
+00:03:19,553 --> 00:03:22,292
+as native functions, and design tools
+
+57
+00:03:22,292 --> 00:03:26,379
+and graphics libraries have followed since 2021.
+
+58
+00:03:26,379 --> 00:03:29,227
+And the story has a second half.
+
+59
+00:03:29,227 --> 00:03:32,292
+Everything so far is a box: one lightness,
+
+60
+00:03:32,292 --> 00:03:34,922
+and two opponent axes.
+
+61
+00:03:34,922 --> 00:03:38,944
+Spin it into polar coordinates — chroma and a hue angle,
+
+62
+00:03:38,944 --> 00:03:42,922
+instead of a and b — and you get its sibling.
+
+63
+00:03:42,922 --> 00:03:46,140
+That sibling, OKLCH, is next.

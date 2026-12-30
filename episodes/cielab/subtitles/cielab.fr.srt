@@ -1,0 +1,235 @@
+1
+00:00:00,000 --> 00:00:04,718
+XYZ, vu plus tôt dans cette série, compte la lumière comme le fait un compteur —
+
+2
+00:00:04,718 --> 00:00:09,140
+mais un compteur ne peut pas vous dire à quel point deux couleurs ont l'air
+
+3
+00:00:09,140 --> 00:00:09,435
+différentes.
+
+4
+00:00:09,435 --> 00:00:14,208
+Deux échantillons de peinture peuvent être à la même distance l'un de l'autre dans
+
+5
+00:00:14,208 --> 00:00:16,935
+XYZ et avoir l'air de jumeaux, ou d'étrangers.
+
+6
+00:00:16,935 --> 00:00:21,292
+En 1976, la CIE — la Commission internationale de l'éclairage —
+
+7
+00:00:21,292 --> 00:00:26,441
+a publié sa réponse : un espace reconstruit à partir de XYZ pour
+
+8
+00:00:26,441 --> 00:00:29,609
+que la distance elle-même veuille dire quelque chose.
+
+9
+00:00:29,609 --> 00:00:33,008
+Des pas égaux, n'importe où dans l'espace,
+
+10
+00:00:33,008 --> 00:00:35,435
+devaient avoir l'air également différents.
+
+11
+00:00:35,435 --> 00:00:41,217
+Cet espace, c'est CIELAB — presque toujours raccourci en Lab.
+
+12
+00:00:41,217 --> 00:00:43,348
+Il n'a pas remplacé XYZ.
+
+13
+00:00:43,348 --> 00:00:48,696
+Il a courbé XYZ — délibérément — jusqu'à ce que la géométrie corresponde à l'œil.
+
+14
+00:00:49,447 --> 00:00:52,584
+La recette commence par un blanc de référence :
+
+15
+00:00:52,584 --> 00:00:56,069
+le XYZ de la lumière que vous appelez blanche —
+
+16
+00:00:56,069 --> 00:00:59,904
+la lumière du jour D65 pour les écrans, D50 en imprimerie.
+
+17
+00:00:59,904 --> 00:01:03,178
+Divisez chaque valeur par son équivalent dans le blanc,
+
+18
+00:01:03,178 --> 00:01:08,273
+puis faites passer les trois rapports par la même courbure : une racine cubique.
+
+19
+00:01:08,273 --> 00:01:12,296
+La racine cubique écrase les grands rapports et étire les petits,
+
+20
+00:01:12,296 --> 00:01:16,686
+imitant la façon dont la perception de la clarté se comprime elle-même.
+
+21
+00:01:16,686 --> 00:01:19,816
+Près du noir, la racine cubique devient trop raide,
+
+22
+00:01:19,816 --> 00:01:24,686
+alors sous un certain seuil la courbure passe le relais à une droite —
+
+23
+00:01:24,686 --> 00:01:26,773
+les deux morceaux se rejoignent exactement.
+
+24
+00:01:26,773 --> 00:01:30,056
+Des trois rapports courbés viennent les coordonnées.
+
+25
+00:01:30,056 --> 00:01:36,273
+L étoile, la clarté, va de zéro pour le noir à cent pour le blanc de référence.
+
+26
+00:01:36,273 --> 00:01:41,664
+A étoile va du vert à son extrémité négative au rouge à sa positive.
+
+27
+00:01:41,664 --> 00:01:44,295
+B étoile va du bleu au jaune.
+
+28
+00:01:44,295 --> 00:01:47,793
+Deux axes d'opposition — aucune couleur n'est jamais rougeâtre-verte,
+
+29
+00:01:47,793 --> 00:01:48,570
+ni bleuâtre-jaune,
+
+30
+00:01:48,570 --> 00:01:54,012
+et les axes de Lab sont construits sur exactement ce fait de la vision.
+
+31
+00:01:54,760 --> 00:01:57,812
+Parce que les axes partagent la même échelle courbée,
+
+32
+00:01:57,812 --> 00:02:00,864
+une différence dans Lab est un seul nombre :
+
+33
+00:02:00,864 --> 00:02:04,934
+la distance en ligne droite entre les deux points — Delta E.
+
+34
+00:02:04,934 --> 00:02:09,548
+Une unité de ce nombre a été conçue pour être environ la plus petite différence
+
+35
+00:02:09,548 --> 00:02:12,624
+qu'un œil attentif puisse saisir ; deux ou trois unités,
+
+36
+00:02:12,624 --> 00:02:15,086
+c'est là qu'un client commence à se plaindre.
+
+37
+00:02:15,086 --> 00:02:19,390
+Lab est ainsi devenu la règle de travail des industries de la couleur.
+
+38
+00:02:19,390 --> 00:02:22,108
+Une usine de peinture, un atelier textile
+
+39
+00:02:22,108 --> 00:02:26,767
+et une imprimerie peuvent tous débattre d'un lot dans les mêmes nombres,
+
+40
+00:02:26,767 --> 00:02:30,651
+mesurés sur instruments, sans s'expédier des échantillons autour du monde.
+
+41
+00:02:30,651 --> 00:02:34,153
+La gestion des couleurs passe aussi par lui :
+
+42
+00:02:34,153 --> 00:02:39,211
+Lab est l'espace de connexion de profils au centre du système ICC —
+
+43
+00:02:39,211 --> 00:02:42,325
+le terrain neutre par lequel chaque profil traduit.
+
+44
+00:02:43,079 --> 00:02:44,731
+La règle se courbe, pourtant.
+
+45
+00:02:44,731 --> 00:02:46,444
+L'uniformité de Lab est approximative,
+
+46
+00:02:46,444 --> 00:02:51,584
+et elle échoue de la façon la plus visible dans les bleus : en 1995,
+
+47
+00:02:51,584 --> 00:02:56,724
+Hung et Berns ont mesuré des lignes de teinte perçue constante à l'intérieur de Lab
+
+48
+00:02:56,724 --> 00:02:59,122
+et les ont vues se courber —
+
+49
+00:02:59,122 --> 00:03:03,234
+maintenez l'angle de teinte fixe dans la région bleue et la couleur
+
+50
+00:03:03,234 --> 00:03:07,688
+que vous voyez dérive vers le violet à mesure qu'elle devient plus saturée.
+
+51
+00:03:07,688 --> 00:03:12,156
+Les nombres ne veulent aussi rien dire sans leur blanc :
+
+52
+00:03:12,156 --> 00:03:17,031
+le même échantillon donne des valeurs Lab différentes sous D65 et D50,
+
+53
+00:03:17,031 --> 00:03:21,905
+alors une valeur Lab citée seule n'est que la moitié d'une spécification.
+
+54
+00:03:21,905 --> 00:03:26,791
+Les correctifs sont venus sous forme de meilleures formules de différence —
+
+55
+00:03:26,791 --> 00:03:32,085
+CIEDE2000 évalue les différences à l'intérieur de Lab tout en pardonnant ses pires
+
+56
+00:03:32,085 --> 00:03:32,492
+courbures.
+
+57
+00:03:32,492 --> 00:03:35,699
+Et la CIE a publié un frère la même année,
+
+58
+00:03:35,699 --> 00:03:38,905
+pour les couleurs faites de lumière plutôt que de peinture.
+
+59
+00:03:38,905 --> 00:03:40,188
+Ce frère est le prochain.

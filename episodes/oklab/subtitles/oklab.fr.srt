@@ -1,0 +1,227 @@
+1
+00:00:00,000 --> 00:00:02,196
+CIELAB, il y a deux épisodes,
+
+2
+00:00:02,196 --> 00:00:08,051
+a courbé XYZ jusqu'à ce que la distance corresponde à l'œil — et dans les bleus,
+
+3
+00:00:08,051 --> 00:00:10,978
+il se courbe encore dans le mauvais sens.
+
+4
+00:00:10,978 --> 00:00:12,066
+Pendant des décennies,
+
+5
+00:00:12,066 --> 00:00:16,419
+la réponse à un espace de couleur imparfait était un autre comité
+
+6
+00:00:16,419 --> 00:00:17,870
+et une autre norme.
+
+7
+00:00:17,870 --> 00:00:20,217
+OKLab a pris une autre route.
+
+8
+00:00:20,217 --> 00:00:25,329
+En décembre 2020, Björn Ottosson — un programmeur graphique, pas un comité —
+
+9
+00:00:25,329 --> 00:00:30,834
+a publié un espace de couleur complet dans un seul article de blog :
+
+10
+00:00:30,834 --> 00:00:33,587
+A Perceptual Color Space for Image Processing.
+
+11
+00:00:33,587 --> 00:00:36,913
+Aucune norme, aucun groupe de travail, aucun vote.
+
+12
+00:00:36,913 --> 00:00:42,322
+Il s'est répandu comme se répand le bon code : les gens l'ont essayé, mesuré,
+
+13
+00:00:42,322 --> 00:00:43,043
+et gardé.
+
+14
+00:00:43,043 --> 00:00:46,457
+Cet épisode raconte ce qu'il a construit, et pourquoi ça marche.
+
+15
+00:00:47,203 --> 00:00:52,225
+Commencez par le sRGB linéaire — les valeurs de lumière elles-mêmes,
+
+16
+00:00:52,225 --> 00:00:54,051
+avant tout encodage gamma.
+
+17
+00:00:54,051 --> 00:00:58,852
+Une matrice, M1, transforme ces trois nombres en LMS :
+
+18
+00:00:58,852 --> 00:01:05,094
+les réponses des trois types de cônes de l'œil, longs, moyens et courts.
+
+19
+00:01:05,094 --> 00:01:10,752
+Vient ensuite la courbure que vous connaissez déjà de CIELAB : une racine cubique —
+
+20
+00:01:10,752 --> 00:01:12,638
+mais une racine cubique signée.
+
+21
+00:01:12,638 --> 00:01:16,954
+Les couleurs hors gamut peuvent pousser une réponse de cône sous zéro,
+
+22
+00:01:16,954 --> 00:01:21,270
+et une fonction puissance naïve répond « pas un nombre » ;
+
+23
+00:01:21,270 --> 00:01:24,507
+la racine signée fait traverser le signe et survit.
+
+24
+00:01:24,507 --> 00:01:26,432
+Une deuxième matrice, M2,
+
+25
+00:01:26,432 --> 00:01:31,246
+mélange les trois réponses courbées pour former les coordonnées elles-mêmes.
+
+26
+00:01:31,246 --> 00:01:34,116
+L est la clarté, de zéro à un.
+
+27
+00:01:34,116 --> 00:01:39,420
+A est l'axe du vert au rouge, et b est l'axe du bleu au jaune.
+
+28
+00:01:39,420 --> 00:01:43,007
+Deux matrices et une racine cubique — voilà toute la machine,
+
+29
+00:01:43,007 --> 00:01:45,942
+et elle fonctionne à l'envers pour le même prix.
+
+30
+00:01:46,690 --> 00:01:51,386
+Pourquoi se donner ce mal, quand CIELAB existe déjà ?
+
+31
+00:01:51,386 --> 00:01:52,820
+À cause des bleus.
+
+32
+00:01:52,820 --> 00:01:56,708
+Maintenez une teinte fixe dans CIELAB et augmentez sa chroma,
+
+33
+00:01:56,708 --> 00:02:02,929
+et un bleu glisse vers le violet — le défaut que Hung et Berns ont mesuré.
+
+34
+00:02:02,929 --> 00:02:06,799
+OKLab a été ajusté pour tuer exactement cela.
+
+35
+00:02:06,799 --> 00:02:12,518
+Ottosson a réglé ses nombres par optimisation numérique, face à deux cibles :
+
+36
+00:02:12,518 --> 00:02:17,357
+un comportement de clarté et de chroma tiré des données CAM16,
+
+37
+00:02:17,357 --> 00:02:21,757
+et une linéarité de teinte tirée des travaux IPT —
+
+38
+00:02:21,757 --> 00:02:25,277
+les mesures de teinte constante d'Ebner et Fairchild.
+
+39
+00:02:25,277 --> 00:02:31,203
+La structure suit IPT elle aussi : un espace de cônes, une racine cubique,
+
+40
+00:02:31,203 --> 00:02:32,473
+une matrice d'opposition.
+
+41
+00:02:32,473 --> 00:02:34,690
+Le gain est visible.
+
+42
+00:02:34,690 --> 00:02:38,420
+Les lignes de teinte constante restent droites, le bleu reste bleu,
+
+43
+00:02:38,420 --> 00:02:42,490
+et les dégradés mélangés dans OKLab traversent le milieu de façon régulière,
+
+44
+00:02:42,490 --> 00:02:44,864
+au lieu de plonger dans la boue.
+
+45
+00:02:45,618 --> 00:02:49,879
+Un espace construit pour le traitement d'images doit s'attendre à être utilisé,
+
+46
+00:02:49,879 --> 00:02:50,944
+et celui-ci l'est.
+
+47
+00:02:50,944 --> 00:02:55,183
+Dégradés, mélanges, redimensionnements, choix et mélanges de couleurs —
+
+48
+00:02:55,183 --> 00:02:58,480
+partout où le code pousse des pixels,
+
+49
+00:02:58,480 --> 00:03:02,248
+des pas réguliers gardent honnêtes les couleurs intermédiaires.
+
+50
+00:03:02,248 --> 00:03:05,246
+Le web l'a adopté sans détour :
+
+51
+00:03:05,246 --> 00:03:10,813
+CSS Color 4 donne à chaque navigateur oklab et oklch comme fonctions natives,
+
+52
+00:03:10,813 --> 00:03:16,379
+et les outils de design et les bibliothèques graphiques ont suivi depuis 2021.
+
+53
+00:03:16,379 --> 00:03:19,227
+Et l'histoire a une deuxième moitié.
+
+54
+00:03:19,227 --> 00:03:24,922
+Tout jusqu'ici est une boîte : une clarté, et deux axes d'opposition.
+
+55
+00:03:24,922 --> 00:03:29,082
+Faites-le tourner en coordonnées polaires — une chroma et un angle de teinte,
+
+56
+00:03:29,082 --> 00:03:32,922
+au lieu de a et b — et vous obtenez son frère.
+
+57
+00:03:32,922 --> 00:03:36,140
+Ce frère, OKLCH, est le prochain.

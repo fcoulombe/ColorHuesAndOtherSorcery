@@ -1,0 +1,55 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 858 l 682 858 b 689 858 696 864 696 872 l 696 961 b 696 969 689 975 682 975 l 38 975 b 31 975 24 969 24 961 l 24 872 b 24 864 31 858 38 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:02.96,Cap,,0,0,0,,Every blur in this section has the\Nsame flaw,
+Dialogue: 0,0:00:02.96,0:00:05.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 58 910 l 662 910 b 670 910 676 916 676 924 l 676 961 b 676 969 670 975 662 975 l 58 975 b 50 975 44 969 44 961 l 44 924 b 44 916 50 910 58 910{\p0}
+Dialogue: 1,0:00:02.96,0:00:05.74,Cap,,0,0,0,,and it is built into the machine:
+Dialogue: 0,0:00:05.74,0:00:11.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 688 858 694 864 694 872 l 694 961 b 694 969 688 975 680 975 l 40 975 b 32 975 26 969 26 961 l 26 872 b 26 864 32 858 40 858{\p0}
+Dialogue: 1,0:00:05.74,0:00:11.20,Cap,,0,0,0,,a fixed kernel cannot tell a noisy\Nflat wall from the edge of a door.
+Dialogue: 0,0:00:11.20,0:00:13.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 858 l 671 858 b 679 858 685 864 685 872 l 685 961 b 685 969 679 975 671 975 l 49 975 b 41 975 35 969 35 961 l 35 872 b 35 864 41 858 49 858{\p0}
+Dialogue: 1,0:00:11.20,0:00:13.83,Cap,,0,0,0,,It averages whatever sits under\Nthe grid —
+Dialogue: 0,0:00:13.83,0:00:18.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 65 858 l 655 858 b 662 858 669 864 669 872 l 669 961 b 669 969 662 975 655 975 l 65 975 b 58 975 51 969 51 961 l 51 872 b 51 864 58 858 65 858{\p0}
+Dialogue: 1,0:00:13.83,0:00:18.20,Cap,,0,0,0,,so cleaning noise out of a flat\Nregion means smearing every
+Dialogue: 0,0:00:18.20,0:00:20.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 136 910 l 584 910 b 592 910 598 916 598 924 l 598 961 b 598 969 592 975 584 975 l 136 975 b 128 975 122 969 122 961 l 122 924 b 122 916 128 910 136 910{\p0}
+Dialogue: 1,0:00:18.20,0:00:20.15,Cap,,0,0,0,,edge the grid crosses,
+Dialogue: 0,0:00:20.15,0:00:23.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 72 858 l 648 858 b 655 858 662 864 662 872 l 662 961 b 662 969 655 975 648 975 l 72 975 b 65 975 58 969 58 961 l 58 872 b 58 864 65 858 72 858{\p0}
+Dialogue: 1,0:00:20.15,0:00:23.85,Cap,,0,0,0,,and keeping the edges sharp\Nmeans keeping the noise.
+Dialogue: 0,0:00:23.85,0:00:25.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 177 910 l 543 910 b 551 910 557 916 557 924 l 557 961 b 557 969 551 975 543 975 l 177 975 b 169 975 163 969 163 961 l 163 924 b 163 916 169 910 177 910{\p0}
+Dialogue: 1,0:00:23.85,0:00:25.54,Cap,,0,0,0,,The bilateral filter,
+Dialogue: 0,0:00:25.54,0:00:30.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 55 858 l 665 858 b 673 858 679 864 679 872 l 679 961 b 679 969 673 975 665 975 l 55 975 b 47 975 41 969 41 961 l 41 872 b 41 864 47 858 55 858{\p0}
+Dialogue: 1,0:00:25.54,0:00:30.74,Cap,,0,0,0,,published by Carlo Tomasi and\NRoberto Manduchi in 1998,
+Dialogue: 0,0:00:30.74,0:00:34.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 689 858 695 864 695 872 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 872 b 25 864 31 858 39 858{\p0}
+Dialogue: 1,0:00:30.74,0:00:34.87,Cap,,0,0,0,,breaks the trade by breaking the\Nsection's founding rule.
+Dialogue: 0,0:00:34.87,0:00:38.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 59 858 l 661 858 b 669 858 675 864 675 872 l 675 961 b 675 969 669 975 661 975 l 59 975 b 51 975 45 969 45 961 l 45 872 b 45 864 51 858 59 858{\p0}
+Dialogue: 1,0:00:34.87,0:00:38.74,Cap,,0,0,0,,The grid is still there, and so is\Nthe weighted average.
+Dialogue: 0,0:00:38.74,0:00:43.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 688 858 694 864 694 872 l 694 961 b 694 969 688 975 680 975 l 40 975 b 32 975 26 969 26 961 l 26 872 b 26 864 32 858 40 858{\p0}
+Dialogue: 1,0:00:38.74,0:00:43.02,Cap,,0,0,0,,But the weights are no longer\Nfixed numbers printed in a table.
+Dialogue: 0,0:00:43.02,0:00:47.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 71 858 l 649 858 b 656 858 663 864 663 872 l 663 961 b 663 969 656 975 649 975 l 71 975 b 64 975 57 969 57 961 l 57 872 b 57 864 64 858 71 858{\p0}
+Dialogue: 1,0:00:43.02,0:00:47.48,Cap,,0,0,0,,They are computed, at every\Npixel, from the image itself —
+Dialogue: 0,0:00:47.48,0:00:50.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 858 l 678 858 b 686 858 692 864 692 872 l 692 961 b 692 969 686 975 678 975 l 42 975 b 34 975 28 969 28 961 l 28 872 b 28 864 34 858 42 858{\p0}
+Dialogue: 1,0:00:47.48,0:00:50.74,Cap,,0,0,0,,from two questions asked about\Neach neighbor.
+Dialogue: 0,0:00:50.74,0:00:52.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 171 910 l 549 910 b 557 910 563 916 563 924 l 563 961 b 563 969 557 975 549 975 l 171 975 b 163 975 157 969 157 961 l 157 924 b 157 916 163 910 171 910{\p0}
+Dialogue: 1,0:00:50.74,0:00:52.50,Cap,,0,0,0,,How far away is it?
+Dialogue: 0,0:00:52.50,0:00:54.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 130 910 l 590 910 b 598 910 604 916 604 924 l 604 961 b 604 969 598 975 590 975 l 130 975 b 122 975 116 969 116 961 l 116 924 b 116 916 122 910 130 910{\p0}
+Dialogue: 1,0:00:52.50,0:00:54.83,Cap,,0,0,0,,And how different is it?
+Dialogue: 0,0:00:54.83,0:00:59.77,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 697 858 704 864 704 872 l 704 961 b 704 969 697 975 690 975 l 30 975 b 23 975 16 969 16 961 l 16 872 b 16 864 23 858 30 858{\p0}
+Dialogue: 1,0:00:54.83,0:00:59.77,Cap,,0,0,0,,A neighbor earns its say by being\Nclose, and by being similar.
+Dialogue: 0,0:00:59.77,0:01:01.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 125 910 l 595 910 b 603 910 609 916 609 924 l 609 961 b 609 969 603 975 595 975 l 125 975 b 117 975 111 969 111 961 l 111 924 b 111 916 117 910 125 910{\p0}
+Dialogue: 1,0:00:59.77,0:01:01.67,Cap,,0,0,0,,At the edge of the door,
+Dialogue: 0,0:01:01.67,0:01:05.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 55 858 l 665 858 b 673 858 679 864 679 872 l 679 961 b 679 969 673 975 665 975 l 55 975 b 47 975 41 969 41 961 l 41 872 b 41 864 47 858 55 858{\p0}
+Dialogue: 1,0:01:01.67,0:01:05.85,Cap,,0,0,0,,the pixels across the boundary\Nare close but very different —
+Dialogue: 0,0:01:05.85,0:01:09.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 48 858 l 672 858 b 680 858 686 864 686 872 l 686 961 b 686 969 680 975 672 975 l 48 975 b 40 975 34 969 34 961 l 34 872 b 34 864 40 858 48 858{\p0}
+Dialogue: 1,0:01:05.85,0:01:09.39,Cap,,0,0,0,,so their votes are discounted to\Nnearly nothing,
+Dialogue: 0,0:01:09.39,0:01:12.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 71 858 l 649 858 b 657 858 663 864 663 872 l 663 961 b 663 969 657 975 649 975 l 71 975 b 63 975 57 969 57 961 l 57 872 b 57 864 63 858 71 858{\p0}
+Dialogue: 1,0:01:09.39,0:01:12.46,Cap,,0,0,0,,the average is taken from the\Nnear side only,
+Dialogue: 0,0:01:12.46,0:01:15.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 689 858 695 864 695 872 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 872 b 25 864 31 858 39 858{\p0}
+Dialogue: 1,0:01:12.46,0:01:15.22,Cap,,0,0,0,,and the edge comes through the\Nblur untouched.

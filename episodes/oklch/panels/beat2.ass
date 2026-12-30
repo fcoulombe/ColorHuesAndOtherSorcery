@@ -1,0 +1,39 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 74 858 l 646 858 b 654 858 660 864 660 872 l 660 961 b 660 969 654 975 646 975 l 74 975 b 66 975 60 969 60 961 l 60 872 b 60 864 66 858 74 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:04.09,Cap,,0,0,0,,Once hue is a single number,\Nwhole jobs become direct.
+Dialogue: 0,0:00:04.09,0:00:08.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 858 l 683 858 b 691 858 697 864 697 872 l 697 961 b 697 969 691 975 683 975 l 37 975 b 29 975 23 969 23 961 l 23 872 b 23 864 29 858 37 858{\p0}
+Dialogue: 1,0:00:04.09,0:00:08.35,Cap,,0,0,0,,Hold the hue angle fixed and\Nwalk lightness from dark to light,
+Dialogue: 0,0:00:08.35,0:00:12.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 50 858 l 670 858 b 678 858 684 864 684 872 l 684 961 b 684 969 678 975 670 975 l 50 975 b 42 975 36 969 36 961 l 36 872 b 36 864 42 858 50 858{\p0}
+Dialogue: 1,0:00:08.35,0:00:12.74,Cap,,0,0,0,,and the ramp stays in one color\Nfamily the whole way —
+Dialogue: 0,0:00:12.74,0:00:14.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 67 858 l 653 858 b 661 858 667 864 667 872 l 667 961 b 667 969 661 975 653 975 l 67 975 b 59 975 53 969 53 961 l 53 872 b 53 864 59 858 67 858{\p0}
+Dialogue: 1,0:00:12.74,0:00:14.96,Cap,,0,0,0,,exactly what a design system\Nneeds
+Dialogue: 0,0:00:14.96,0:00:17.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 74 910 l 646 910 b 653 910 660 916 660 924 l 660 961 b 660 969 653 975 646 975 l 74 975 b 67 975 60 969 60 961 l 60 924 b 60 916 67 910 74 910{\p0}
+Dialogue: 1,0:00:14.96,0:00:17.28,Cap,,0,0,0,,when it builds a shade scale.
+Dialogue: 0,0:00:17.28,0:00:21.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 41 858 l 679 858 b 687 858 693 864 693 872 l 693 961 b 693 969 687 975 679 975 l 41 975 b 33 975 27 969 27 961 l 27 872 b 27 864 33 858 41 858{\p0}
+Dialogue: 1,0:00:17.28,0:00:21.48,Cap,,0,0,0,,Hold lightness and chroma fixed\Nand walk the angle instead,
+Dialogue: 0,0:00:21.48,0:00:25.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 54 858 l 666 858 b 674 858 680 864 680 872 l 680 961 b 680 969 674 975 666 975 l 54 975 b 46 975 40 969 40 961 l 40 872 b 40 864 46 858 54 858{\p0}
+Dialogue: 1,0:00:21.48,0:00:25.20,Cap,,0,0,0,,and you circle the hue wheel in\Neven steps.
+Dialogue: 0,0:00:25.20,0:00:28.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 858 l 689 858 b 697 858 703 864 703 872 l 703 961 b 703 969 697 975 689 975 l 31 975 b 23 975 17 969 17 961 l 17 872 b 17 864 23 858 31 858{\p0}
+Dialogue: 1,0:00:25.20,0:00:28.67,Cap,,0,0,0,,Palette tools live on exactly these\Nwalks.
+Dialogue: 0,0:00:28.67,0:00:35.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 62 858 l 658 858 b 666 858 672 864 672 872 l 672 961 b 672 969 666 975 658 975 l 62 975 b 54 975 48 969 48 961 l 48 872 b 48 864 54 858 62 858{\p0}
+Dialogue: 1,0:00:28.67,0:00:35.83,Cap,,0,0,0,,CSS writes the space directly:\Noklch, lightness, chroma, hue.
+Dialogue: 0,0:00:35.83,0:00:39.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 688 858 695 864 695 872 l 695 961 b 695 969 688 975 681 975 l 39 975 b 32 975 25 969 25 961 l 25 872 b 25 864 32 858 39 858{\p0}
+Dialogue: 1,0:00:35.83,0:00:39.70,Cap,,0,0,0,,Lightness runs from zero to one,\Nor as a percentage;
+Dialogue: 0,0:00:39.70,0:00:43.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 858 l 674 858 b 681 858 688 864 688 872 l 688 961 b 688 969 681 975 674 975 l 46 975 b 39 975 32 969 32 961 l 32 872 b 32 864 39 858 46 858{\p0}
+Dialogue: 1,0:00:39.70,0:00:43.91,Cap,,0,0,0,,chroma for colors a screen can\Nshow usually stays under about
+Dialogue: 0,0:00:43.91,0:00:45.56,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 314 910 l 406 910 b 414 910 420 916 420 924 l 420 961 b 420 969 414 975 406 975 l 314 975 b 306 975 300 969 300 961 l 300 924 b 300 916 306 910 314 910{\p0}
+Dialogue: 1,0:00:43.91,0:00:45.56,Cap,,0,0,0,,0.4.
+Dialogue: 0,0:00:45.56,0:00:51.30,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 858 l 683 858 b 690 858 697 864 697 872 l 697 961 b 697 969 690 975 683 975 l 37 975 b 30 975 23 969 23 961 l 23 872 b 23 864 30 858 37 858{\p0}
+Dialogue: 1,0:00:45.56,0:00:51.30,Cap,,0,0,0,,And a gray has no hue to give: at\Nzero chroma, hue is powerless,
+Dialogue: 0,0:00:51.30,0:00:53.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 100 910 l 620 910 b 627 910 634 916 634 924 l 634 961 b 634 969 627 975 620 975 l 100 975 b 93 975 86 969 86 961 l 86 924 b 86 916 93 910 100 910{\p0}
+Dialogue: 1,0:00:51.30,0:00:53.52,Cap,,0,0,0,,and CSS writes it as none.

@@ -1,0 +1,45 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 133 910 l 587 910 b 595 910 601 916 601 924 l 601 961 b 601 969 595 975 587 975 l 133 975 b 125 975 119 969 119 961 l 119 924 b 119 916 125 910 133 910{\p0}
+Dialogue: 1,0:00:00.00,0:00:03.35,Cap,,0,0,0,,CAM16 arrived in 2017,
+Dialogue: 0,0:00:03.35,0:00:07.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 67 858 l 653 858 b 661 858 667 864 667 872 l 667 961 b 667 969 661 975 653 975 l 67 975 b 59 975 53 969 53 961 l 53 872 b 53 864 59 858 67 858{\p0}
+Dialogue: 1,0:00:03.35,0:00:07.72,Cap,,0,0,0,,in a paper by Changjun Li and\Nnine co-authors,
+Dialogue: 0,0:00:07.72,0:00:12.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 110 910 l 610 910 b 618 910 624 916 624 924 l 624 961 b 624 969 618 975 610 975 l 110 975 b 102 975 96 969 96 961 l 96 924 b 96 916 102 910 110 910{\p0}
+Dialogue: 1,0:00:07.72,0:00:12.94,Cap,,0,0,0,,as a repair of CIECAM02.
+Dialogue: 0,0:00:12.94,0:00:16.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 34 858 l 686 858 b 693 858 700 864 700 872 l 700 961 b 700 969 693 975 686 975 l 34 975 b 27 975 20 969 20 961 l 20 872 b 20 864 27 858 34 858{\p0}
+Dialogue: 1,0:00:12.94,0:00:16.04,Cap,,0,0,0,,The older model adapted color in\None space
+Dialogue: 0,0:00:16.04,0:00:20.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 41 858 l 679 858 b 686 858 693 864 693 872 l 693 961 b 693 969 686 975 679 975 l 41 975 b 34 975 27 969 27 961 l 27 872 b 27 864 34 858 41 858{\p0}
+Dialogue: 1,0:00:16.04,0:00:20.67,Cap,,0,0,0,,and lightness in another, and for\Nsome saturated colors —
+Dialogue: 0,0:00:20.67,0:00:24.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 45 858 l 675 858 b 682 858 689 864 689 872 l 689 961 b 689 969 682 975 675 975 l 45 975 b 38 975 31 969 31 961 l 31 872 b 31 864 38 858 45 858{\p0}
+Dialogue: 1,0:00:20.67,0:00:24.72,Cap,,0,0,0,,famously some blues — it could\Nreturn implausible,
+Dialogue: 0,0:00:24.72,0:00:27.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 133 910 l 587 910 b 595 910 601 916 601 924 l 601 961 b 601 969 595 975 587 975 l 133 975 b 125 975 119 969 119 961 l 119 924 b 119 916 125 910 133 910{\p0}
+Dialogue: 1,0:00:24.72,0:00:27.41,Cap,,0,0,0,,even negative, results.
+Dialogue: 0,0:00:27.41,0:00:31.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 104 858 l 616 858 b 624 858 630 864 630 872 l 630 961 b 630 969 624 975 616 975 l 104 975 b 96 975 90 969 90 961 l 90 872 b 90 864 96 858 104 858{\p0}
+Dialogue: 1,0:00:27.41,0:00:31.74,Cap,,0,0,0,,CAM16 performs both\Nadaptations in one space,
+Dialogue: 0,0:00:31.74,0:00:35.30,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 114 858 l 606 858 b 614 858 620 864 620 872 l 620 961 b 620 969 614 975 606 975 l 114 975 b 106 975 100 969 100 961 l 100 872 b 100 864 106 858 114 858{\p0}
+Dialogue: 1,0:00:31.74,0:00:35.30,Cap,,0,0,0,,which is simpler, and the\Nbreakdowns go away.
+Dialogue: 0,0:00:35.30,0:00:38.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 71 858 l 649 858 b 657 858 663 864 663 872 l 663 961 b 663 969 657 975 649 975 l 71 975 b 63 975 57 969 57 961 l 57 872 b 57 864 63 858 71 858{\p0}
+Dialogue: 1,0:00:35.30,0:00:38.96,Cap,,0,0,0,,On the visual data, it predicts\Nappearance as well as,
+Dialogue: 0,0:00:38.96,0:00:42.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 55 910 l 665 910 b 672 910 679 916 679 924 l 679 961 b 679 969 672 975 665 975 l 55 975 b 48 975 41 969 41 961 l 41 924 b 41 916 48 910 55 910{\p0}
+Dialogue: 1,0:00:38.96,0:00:42.09,Cap,,0,0,0,,or better than, its predecessor.
+Dialogue: 0,0:00:42.09,0:00:47.56,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 55 858 l 665 858 b 672 858 679 864 679 872 l 679 961 b 679 969 672 975 665 975 l 55 975 b 48 975 41 969 41 961 l 41 872 b 41 864 48 858 55 858{\p0}
+Dialogue: 1,0:00:42.09,0:00:47.56,Cap,,0,0,0,,The package ships three tools:\Nthe model itself; CAT16,
+Dialogue: 0,0:00:47.56,0:00:52.37,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 79 858 l 641 858 b 649 858 655 864 655 872 l 655 961 b 655 969 649 975 641 975 l 79 975 b 71 975 65 969 65 961 l 65 872 b 65 864 71 858 79 858{\p0}
+Dialogue: 1,0:00:47.56,0:00:52.37,Cap,,0,0,0,,its chromatic adaptation\Ntransform, replacing CAT02;
+Dialogue: 0,0:00:52.37,0:00:59.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 58 858 l 662 858 b 670 858 676 864 676 872 l 676 961 b 676 969 670 975 662 975 l 58 975 b 50 975 44 969 44 961 l 44 872 b 44 864 50 858 58 858{\p0}
+Dialogue: 1,0:00:52.37,0:00:59.22,Cap,,0,0,0,,and CAM16-UCS, a uniform\Nspace built from its correlates,
+Dialogue: 0,0:00:59.22,0:01:02.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 41 910 l 679 910 b 686 910 693 916 693 924 l 693 961 b 693 969 686 975 679 975 l 41 975 b 34 975 27 969 27 961 l 27 924 b 27 916 34 910 41 910{\p0}
+Dialogue: 1,0:00:59.22,0:01:02.20,Cap,,0,0,0,,for measuring color differences.
+Dialogue: 0,0:01:02.20,0:01:06.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 858 l 682 858 b 690 858 696 864 696 872 l 696 961 b 696 969 690 975 682 975 l 38 975 b 30 975 24 969 24 961 l 24 872 b 24 864 30 858 38 858{\p0}
+Dialogue: 1,0:01:02.20,0:01:06.28,Cap,,0,0,0,,That transform is what modern\Ncolor management uses to move
+Dialogue: 0,0:01:06.28,0:01:08.37,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 910 l 681 910 b 689 910 695 916 695 924 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 924 b 25 916 31 910 39 910{\p0}
+Dialogue: 1,0:01:06.28,0:01:08.37,Cap,,0,0,0,,colors honestly between whites.

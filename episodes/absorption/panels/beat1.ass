@@ -1,0 +1,61 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 55 910 l 665 910 b 673 910 679 916 679 924 l 679 961 b 679 969 673 975 665 975 l 55 975 b 47 975 41 969 41 961 l 41 924 b 41 916 47 910 55 910{\p0}
+Dialogue: 1,0:00:00.00,0:00:02.17,Cap,,0,0,0,,Scattering moved light around.
+Dialogue: 0,0:00:02.17,0:00:04.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 132 910 l 588 910 b 595 910 602 916 602 924 l 602 961 b 602 969 595 975 588 975 l 132 975 b 125 975 118 969 118 961 l 118 924 b 118 916 125 910 132 910{\p0}
+Dialogue: 1,0:00:02.17,0:00:04.17,Cap,,0,0,0,,Absorption removes it.
+Dialogue: 0,0:00:04.17,0:00:05.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 123 910 l 597 910 b 605 910 611 916 611 924 l 611 961 b 611 969 605 975 597 975 l 123 975 b 115 975 109 969 109 961 l 109 924 b 109 916 115 910 123 910{\p0}
+Dialogue: 1,0:00:04.17,0:00:05.67,Cap,,0,0,0,,When light is absorbed,
+Dialogue: 0,0:00:05.67,0:00:09.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 76 858 l 644 858 b 652 858 658 864 658 872 l 658 961 b 658 969 652 975 644 975 l 76 975 b 68 975 62 969 62 961 l 62 872 b 62 864 68 858 76 858{\p0}
+Dialogue: 1,0:00:05.67,0:00:09.00,Cap,,0,0,0,,matter takes up the photon's\Nenergy and keeps it —
+Dialogue: 0,0:00:09.00,0:00:12.56,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 76 858 l 644 858 b 652 858 658 864 658 872 l 658 961 b 658 969 652 975 644 975 l 76 975 b 68 975 62 969 62 961 l 62 872 b 62 864 68 858 76 858{\p0}
+Dialogue: 1,0:00:09.00,0:00:12.56,Cap,,0,0,0,,the energy becomes internal\Nenergy of the material,
+Dialogue: 0,0:00:12.56,0:00:14.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 143 910 l 577 910 b 585 910 591 916 591 924 l 591 961 b 591 969 585 975 577 975 l 143 975 b 135 975 129 969 129 961 l 129 924 b 129 916 135 910 143 910{\p0}
+Dialogue: 1,0:00:12.56,0:00:14.70,Cap,,0,0,0,,most often plain heat.
+Dialogue: 0,0:00:14.70,0:00:19.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 858 l 689 858 b 697 858 703 864 703 872 l 703 961 b 703 969 697 975 689 975 l 31 975 b 23 975 17 969 17 961 l 17 872 b 17 864 23 858 31 858{\p0}
+Dialogue: 1,0:00:14.70,0:00:19.22,Cap,,0,0,0,,A black car roof in summer sun is\Nabsorption you can feel.
+Dialogue: 0,0:00:19.22,0:00:23.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 48 858 l 672 858 b 679 858 686 864 686 872 l 686 961 b 686 969 679 975 672 975 l 48 975 b 41 975 34 969 34 961 l 34 872 b 34 864 41 858 48 858{\p0}
+Dialogue: 1,0:00:19.22,0:00:23.85,Cap,,0,0,0,,But absorption is picky, and the\Npickiness is the whole story.
+Dialogue: 0,0:00:23.85,0:00:24.93,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 146 910 l 574 910 b 582 910 588 916 588 924 l 588 961 b 588 969 582 975 574 975 l 146 975 b 138 975 132 969 132 961 l 132 924 b 132 916 138 910 146 910{\p0}
+Dialogue: 1,0:00:23.85,0:00:24.93,Cap,,0,0,0,,A photon is absorbed
+Dialogue: 0,0:00:24.93,0:00:29.07,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 858 l 674 858 b 682 858 688 864 688 872 l 688 961 b 688 969 682 975 674 975 l 46 975 b 38 975 32 969 32 961 l 32 872 b 32 864 38 858 46 858{\p0}
+Dialogue: 1,0:00:24.93,0:00:29.07,Cap,,0,0,0,,when its energy matches a step\Nthe material's molecules can
+Dialogue: 0,0:00:29.07,0:00:34.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 51 858 l 669 858 b 676 858 683 864 683 872 l 683 961 b 683 969 676 975 669 975 l 51 975 b 44 975 37 969 37 961 l 37 872 b 37 864 44 858 51 858{\p0}
+Dialogue: 1,0:00:29.07,0:00:34.20,Cap,,0,0,0,,make — a jump an electron can\Ntake, a vibration it can start.
+Dialogue: 0,0:00:34.20,0:00:37.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 53 910 l 667 910 b 675 910 681 916 681 924 l 681 961 b 681 969 675 975 667 975 l 53 975 b 45 975 39 969 39 961 l 39 924 b 39 916 45 910 53 910{\p0}
+Dialogue: 1,0:00:34.20,0:00:37.02,Cap,,0,0,0,,Match, and the photon is gone.
+Dialogue: 0,0:00:37.02,0:00:37.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 300 910 l 420 910 b 428 910 434 916 434 924 l 434 961 b 434 969 428 975 420 975 l 300 975 b 292 975 286 969 286 961 l 286 924 b 286 916 292 910 300 910{\p0}
+Dialogue: 1,0:00:37.02,0:00:37.41,Cap,,0,0,0,,Miss,
+Dialogue: 0,0:00:37.41,0:00:41.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 676 858 682 864 682 872 l 682 961 b 682 969 676 975 668 975 l 52 975 b 44 975 38 969 38 961 l 38 872 b 38 864 44 858 52 858{\p0}
+Dialogue: 1,0:00:37.41,0:00:41.80,Cap,,0,0,0,,and the light passes through or\Nbounces off untouched.
+Dialogue: 0,0:00:41.80,0:00:46.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 44 858 l 676 858 b 684 858 690 864 690 872 l 690 961 b 690 969 684 975 676 975 l 44 975 b 36 975 30 969 30 961 l 30 872 b 30 864 36 858 44 858{\p0}
+Dialogue: 1,0:00:41.80,0:00:46.15,Cap,,0,0,0,,So every material carries a\Nprivate list of the wavelengths it
+Dialogue: 0,0:00:46.15,0:00:49.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 45 910 l 675 910 b 683 910 689 916 689 924 l 689 961 b 689 969 683 975 675 975 l 45 975 b 37 975 31 969 31 961 l 31 924 b 31 916 37 910 45 910{\p0}
+Dialogue: 1,0:00:46.15,0:00:49.35,Cap,,0,0,0,,will absorb, and lets the rest go.
+Dialogue: 0,0:00:49.35,0:00:51.76,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 675 858 682 864 682 872 l 682 961 b 682 969 675 975 668 975 l 52 975 b 45 975 38 969 38 961 l 38 872 b 38 864 45 858 52 858{\p0}
+Dialogue: 1,0:00:49.35,0:00:51.76,Cap,,0,0,0,,That list is called its absorption\Nspectrum,
+Dialogue: 0,0:00:51.76,0:00:56.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 44 858 l 676 858 b 684 858 690 864 690 872 l 690 961 b 690 969 684 975 676 975 l 44 975 b 36 975 30 969 30 961 l 30 872 b 30 864 36 858 44 858{\p0}
+Dialogue: 1,0:00:51.76,0:00:56.17,Cap,,0,0,0,,and it is as close to a fingerprint\Nas matter gets:
+Dialogue: 0,0:00:56.17,0:00:58.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 60 858 l 660 858 b 668 858 674 864 674 872 l 674 961 b 674 969 668 975 660 975 l 60 975 b 52 975 46 969 46 961 l 46 872 b 46 864 52 858 60 858{\p0}
+Dialogue: 1,0:00:56.17,0:00:58.85,Cap,,0,0,0,,measure which wavelengths a\Nsubstance absorbs,
+Dialogue: 0,0:00:58.85,0:01:01.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 140 858 l 580 858 b 588 858 594 864 594 872 l 594 961 b 594 969 588 975 580 975 l 140 975 b 132 975 126 969 126 961 l 126 872 b 126 864 132 858 140 858{\p0}
+Dialogue: 1,0:00:58.85,0:01:01.61,Cap,,0,0,0,,and you can name the\Nsubstance.
+Dialogue: 0,0:01:01.61,0:01:04.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 693 858 699 864 699 872 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 872 b 21 864 27 858 35 858{\p0}
+Dialogue: 1,0:01:01.61,0:01:04.96,Cap,,0,0,0,,Light arrives, and matter decides\Nwhat to keep.
+Dialogue: 0,0:01:04.96,0:01:09.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 698 858 704 864 704 872 l 704 961 b 704 969 698 975 690 975 l 30 975 b 22 975 16 969 16 961 l 16 872 b 16 864 22 858 30 858{\p0}
+Dialogue: 1,0:01:04.96,0:01:09.50,Cap,,0,0,0,,Almost every color you have ever\Nseen on an object is this list,
+Dialogue: 0,0:01:09.50,0:01:10.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 191 910 l 529 910 b 537 910 543 916 543 924 l 543 961 b 543 969 537 975 529 975 l 191 975 b 183 975 177 969 177 961 l 177 924 b 177 916 183 910 191 910{\p0}
+Dialogue: 1,0:01:09.50,0:01:10.96,Cap,,0,0,0,,read backwards.
+Dialogue: 0,0:01:10.96,0:01:14.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 693 858 699 864 699 872 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 872 b 21 864 27 858 35 858{\p0}
+Dialogue: 1,0:01:10.96,0:01:14.22,Cap,,0,0,0,,You never see the wavelengths a\Nthing absorbed.
+Dialogue: 0,0:01:14.22,0:01:15.63,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 84 910 l 636 910 b 644 910 650 916 650 924 l 650 961 b 650 969 644 975 636 975 l 84 975 b 76 975 70 969 70 961 l 70 924 b 70 916 76 910 84 910{\p0}
+Dialogue: 1,0:01:14.22,0:01:15.63,Cap,,0,0,0,,You see the ones it refused.

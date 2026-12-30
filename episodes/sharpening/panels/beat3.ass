@@ -1,0 +1,49 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 51 858 l 669 858 b 677 858 683 864 683 872 l 683 961 b 683 969 677 975 669 975 l 51 975 b 43 975 37 969 37 961 l 37 872 b 37 864 43 858 51 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:03.94,Cap,,0,0,0,,Every unsharp mask tool offers\Nthe same three dials,
+Dialogue: 0,0:00:03.94,0:00:07.07,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 99 858 l 621 858 b 629 858 635 864 635 872 l 635 961 b 635 969 629 975 621 975 l 99 975 b 91 975 85 969 85 961 l 85 872 b 85 864 91 858 99 858{\p0}
+Dialogue: 1,0:00:03.94,0:00:07.07,Cap,,0,0,0,,and each guards against a\Ndifferent failure.
+Dialogue: 0,0:00:07.07,0:00:10.13,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 71 858 l 649 858 b 657 858 663 864 663 872 l 663 961 b 663 969 657 975 649 975 l 71 975 b 63 975 57 969 57 961 l 57 872 b 57 864 63 858 71 858{\p0}
+Dialogue: 1,0:00:07.07,0:00:10.13,Cap,,0,0,0,,Amount is the strength of the\Novershoot —
+Dialogue: 0,0:00:10.13,0:00:13.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 858 l 682 858 b 690 858 696 864 696 872 l 696 961 b 696 969 690 975 682 975 l 38 975 b 30 975 24 969 24 961 l 24 872 b 24 864 30 858 38 858{\p0}
+Dialogue: 1,0:00:10.13,0:00:13.85,Cap,,0,0,0,,how far the two sides of an edge\Nget pushed apart.
+Dialogue: 0,0:00:13.85,0:00:17.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 858 l 674 858 b 681 858 688 864 688 872 l 688 961 b 688 969 681 975 674 975 l 46 975 b 39 975 32 969 32 961 l 32 872 b 32 864 39 858 46 858{\p0}
+Dialogue: 1,0:00:13.85,0:00:17.89,Cap,,0,0,0,,Amount changes the size of the\Neffect, not its width.
+Dialogue: 0,0:00:17.89,0:00:21.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 64 858 l 656 858 b 663 858 670 864 670 872 l 670 961 b 670 969 663 975 656 975 l 64 975 b 57 975 50 969 50 961 l 50 872 b 50 864 57 858 64 858{\p0}
+Dialogue: 1,0:00:17.89,0:00:21.74,Cap,,0,0,0,,Radius is the width: it sets the\Nblur's scale,
+Dialogue: 0,0:00:21.74,0:00:23.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 72 910 l 648 910 b 656 910 662 916 662 924 l 662 961 b 662 969 656 975 648 975 l 72 975 b 64 975 58 969 58 961 l 58 924 b 58 916 64 910 72 910{\p0}
+Dialogue: 1,0:00:21.74,0:00:23.85,Cap,,0,0,0,,deciding how wide the bright
+Dialogue: 0,0:00:23.85,0:00:26.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 67 858 l 653 858 b 660 858 667 864 667 872 l 667 961 b 667 969 660 975 653 975 l 67 975 b 60 975 53 969 53 961 l 53 872 b 53 864 60 858 67 858{\p0}
+Dialogue: 1,0:00:23.85,0:00:26.89,Cap,,0,0,0,,and dark rims beside an edge\Nbecome.
+Dialogue: 0,0:00:26.89,0:00:30.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 67 858 l 653 858 b 661 858 667 864 667 872 l 667 961 b 667 969 661 975 653 975 l 67 975 b 59 975 53 969 53 961 l 53 872 b 53 864 59 858 67 858{\p0}
+Dialogue: 1,0:00:26.89,0:00:30.33,Cap,,0,0,0,,Half a pixel to two pixels suits\Nfine detail.
+Dialogue: 0,0:00:30.33,0:00:34.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 48 858 l 672 858 b 680 858 686 864 686 872 l 686 961 b 686 969 680 975 672 975 l 48 975 b 40 975 34 969 34 961 l 34 872 b 34 864 40 858 48 858{\p0}
+Dialogue: 1,0:00:30.33,0:00:34.65,Cap,,0,0,0,,Push the radius up and the rims\Nfatten into halos —
+Dialogue: 0,0:00:34.65,0:00:35.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 168 910 l 552 910 b 559 910 566 916 566 924 l 566 961 b 566 969 559 975 552 975 l 168 975 b 161 975 154 969 154 961 l 154 924 b 154 916 161 910 168 910{\p0}
+Dialogue: 1,0:00:34.65,0:00:35.85,Cap,,0,0,0,,the glowing outline
+Dialogue: 0,0:00:35.85,0:00:39.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 97 858 l 623 858 b 631 858 637 864 637 872 l 637 961 b 637 969 631 975 623 975 l 97 975 b 89 975 83 969 83 961 l 83 872 b 83 864 89 858 97 858{\p0}
+Dialogue: 1,0:00:35.85,0:00:39.24,Cap,,0,0,0,,that gives over-sharpened\Nphotographs away.
+Dialogue: 0,0:00:39.24,0:00:42.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 688 858 695 864 695 872 l 695 961 b 695 969 688 975 681 975 l 39 975 b 32 975 25 969 25 961 l 25 872 b 25 864 32 858 39 858{\p0}
+Dialogue: 1,0:00:39.24,0:00:42.98,Cap,,0,0,0,,Threshold is the gatekeeper: the\Nminimum brightness difference
+Dialogue: 0,0:00:42.98,0:00:45.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 101 910 l 619 910 b 627 910 633 916 633 924 l 633 961 b 633 969 627 975 619 975 l 101 975 b 93 975 87 969 87 961 l 87 924 b 87 916 93 910 101 910{\p0}
+Dialogue: 1,0:00:42.98,0:00:45.17,Cap,,0,0,0,,that gets sharpened at all.
+Dialogue: 0,0:00:45.17,0:00:50.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 84 858 l 636 858 b 644 858 650 864 650 872 l 650 961 b 650 969 644 975 636 975 l 84 975 b 76 975 70 969 70 961 l 70 872 b 70 864 76 858 84 858{\p0}
+Dialogue: 1,0:00:45.17,0:00:50.26,Cap,,0,0,0,,Set it above zero and gentle\Nvariations — skin, sky —
+Dialogue: 0,0:00:50.26,0:00:54.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 59 858 l 661 858 b 669 858 675 864 675 872 l 675 961 b 675 969 669 975 661 975 l 59 975 b 51 975 45 969 45 961 l 45 872 b 45 864 51 858 59 858{\p0}
+Dialogue: 1,0:00:50.26,0:00:54.41,Cap,,0,0,0,,are left alone, while real edges\Nstill qualify.
+Dialogue: 0,0:00:54.41,0:00:55.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 192 910 l 528 910 b 536 910 542 916 542 924 l 542 961 b 542 969 536 975 528 975 l 192 975 b 184 975 178 969 178 961 l 178 924 b 178 916 184 910 192 910{\p0}
+Dialogue: 1,0:00:54.41,0:00:55.41,Cap,,0,0,0,,Threshold exists
+Dialogue: 0,0:00:55.41,0:00:59.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 61 858 l 659 858 b 666 858 673 864 673 872 l 673 961 b 673 969 666 975 659 975 l 61 975 b 54 975 47 969 47 961 l 47 872 b 47 864 54 858 61 858{\p0}
+Dialogue: 1,0:00:55.41,0:00:59.00,Cap,,0,0,0,,because the recipe cannot tell\Ndetail from noise,
+Dialogue: 0,0:00:59.00,0:01:02.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 61 858 l 659 858 b 667 858 673 864 673 872 l 673 961 b 673 969 667 975 659 975 l 61 975 b 53 975 47 969 47 961 l 47 872 b 47 864 53 858 61 858{\p0}
+Dialogue: 1,0:00:59.00,0:01:02.72,Cap,,0,0,0,,and without a gate it sharpens\Nboth, happily.

@@ -1,0 +1,347 @@
+1
+00:00:00,000 --> 00:00:06,522
+El filtrado trilineal existe por una vergüenza específica: la banda.
+
+2
+00:00:06,522 --> 00:00:11,696
+Toma el suelo del episodio anterior: con mipmaps, bilineal dentro de cada nivel.
+
+3
+00:00:11,696 --> 00:00:13,978
+Cerca de la cámara es nítido.
+
+4
+00:00:13,978 --> 00:00:16,761
+Lejos es suave, correctamente.
+
+5
+00:00:16,761 --> 00:00:18,328
+Pero entre los dos,
+
+6
+00:00:18,328 --> 00:00:23,812
+exactamente a la distancia donde el hardware entrega de un nivel mip al siguiente,
+
+7
+00:00:23,812 --> 00:00:25,770
+la calidad cambia de golpe:
+
+8
+00:00:25,770 --> 00:00:30,471
+una línea visible cruza la superficie donde la textura baja un peldaño,
+
+9
+00:00:30,471 --> 00:00:33,996
+y cuando te mueves, la línea se mueve contigo,
+
+10
+00:00:33,996 --> 00:00:37,130
+barriendo el mundo como una línea de marea.
+
+11
+00:00:37,130 --> 00:00:39,543
+Nada está mal en ninguna de las dos regiones.
+
+12
+00:00:39,543 --> 00:00:43,391
+El artefacto vive enteramente en la transición.
+
+13
+00:00:43,391 --> 00:00:47,421
+Los niveles mip son una escalera; la distancia es una rampa;
+
+14
+00:00:47,421 --> 00:00:53,283
+y el ojo es muy bueno encontrando el borde donde una escalera finge ser una rampa.
+
+15
+00:00:53,283 --> 00:00:57,328
+Cada filtro hasta ahora en esta sección ha suavizado una elección
+
+16
+00:00:57,328 --> 00:01:02,109
+que antes era un salto: de téxel a téxel, en el Episodio 95.
+
+17
+00:01:02,109 --> 00:01:05,087
+El nivel es el salto que queda.
+
+18
+00:01:05,087 --> 00:01:06,137
+Quédate perfectamente quieto
+
+19
+00:01:06,137 --> 00:01:10,339
+y la línea puede esconderse dentro del propio detalle de la textura;
+
+20
+00:01:10,339 --> 00:01:15,241
+en el momento en que la cámara respira —un lento avance, una deriva panorámica—
+
+21
+00:01:15,241 --> 00:01:21,543
+las bandas reptan, y un artefacto que repta es uno que el ojo no puede dejar de ver.
+
+22
+00:01:21,826 --> 00:01:27,250
+La solución trata el nivel como el bilineal trató el téxel: no como una elección,
+
+23
+00:01:27,250 --> 00:01:28,696
+sino como un peso.
+
+24
+00:01:28,696 --> 00:01:33,518
+El hardware ya calcula un nivel continuo para cada píxel:
+
+25
+00:01:33,518 --> 00:01:39,304
+una posición fraccionaria entre dos niveles vecinos; llámalo nivel tres punto seis.
+
+26
+00:01:39,304 --> 00:01:42,630
+El filtrado trilineal simplemente honra la fracción.
+
+27
+00:01:42,630 --> 00:01:47,987
+Ejecuta la consulta bilineal en el nivel inferior: nivel tres, cuatro téxeles,
+
+28
+00:01:47,987 --> 00:01:49,326
+ponderados por distancia.
+
+29
+00:01:49,326 --> 00:01:54,956
+Ejecuta la consulta bilineal en el nivel superior: nivel cuatro, cuatro téxeles más.
+
+30
+00:01:54,956 --> 00:01:57,695
+Luego mezcla los dos resultados según la fracción:
+
+31
+00:01:57,695 --> 00:02:02,489
+tres punto seis está al sesenta por ciento del camino hacia el nivel cuatro,
+
+32
+00:02:02,489 --> 00:02:07,283
+así que el color final se apoya en las dos consultas en esa proporción.
+
+33
+00:02:07,283 --> 00:02:11,435
+Ocho téxeles por muestra: dos consultas bilineales y una mezcla.
+
+34
+00:02:11,435 --> 00:02:18,201
+Como la fracción se honra, una superficie que se aleja de la cámara ahora se suaviza
+
+35
+00:02:18,201 --> 00:02:21,583
+como la distancia misma suaviza las cosas: continuamente,
+
+36
+00:02:21,583 --> 00:02:24,543
+sin una dirección donde viva el cambio.
+
+37
+00:02:24,543 --> 00:02:28,952
+Ese es todo el mecanismo, y el nombre es la cuenta de sus amabilidades:
+
+38
+00:02:28,952 --> 00:02:33,046
+lineal a lo largo de un eje, lineal a lo largo del otro,
+
+39
+00:02:33,046 --> 00:02:35,565
+y ahora lineal a través de los niveles.
+
+40
+00:02:35,565 --> 00:02:37,652
+Tres lineales: trilineal.
+
+41
+00:02:37,870 --> 00:02:39,894
+Visto desde el lado del muestreador,
+
+42
+00:02:39,894 --> 00:02:44,280
+el trilineal es menos un invento que la esquina lejana de un menú
+
+43
+00:02:44,280 --> 00:02:46,305
+que estuvo ahí todo el tiempo.
+
+44
+00:02:46,305 --> 00:02:48,913
+El muestreador hace tres preguntas.
+
+45
+00:02:48,913 --> 00:02:52,522
+El filtro de magnificación: ¿el más cercano, o lineal?
+
+46
+00:02:52,522 --> 00:02:56,283
+El filtro de minificación: ¿el más cercano, o lineal?
+
+47
+00:02:56,283 --> 00:03:02,039
+Y una vez que entran los mipmaps, una tercera: cuando un píxel cae entre niveles,
+
+48
+00:03:02,039 --> 00:03:06,261
+¿saltar al nivel más cercano, o mezclar los dos más cercanos?
+
+49
+00:03:06,261 --> 00:03:09,272
+El más cercano o lineal, tres veces,
+
+50
+00:03:09,272 --> 00:03:12,283
+y las combinaciones deletrean toda esta sección.
+
+51
+00:03:12,283 --> 00:03:16,044
+El muestreo puntual con un salto de nivel duro es una esquina.
+
+52
+00:03:16,044 --> 00:03:20,500
+Bilineal dentro de un nivel, con los niveles aún saltando, es el medio.
+
+53
+00:03:20,500 --> 00:03:26,259
+Lineal por dentro, lineal entre: eso es el trilineal, la esquina suave,
+
+54
+00:03:26,259 --> 00:03:32,979
+y su nombre completo en OpenGL se lee como la receta: lineal mipmap lineal.
+
+55
+00:03:32,979 --> 00:03:39,180
+Vulkan corta el mismo menú en un filtro y un modo mipmap: mismas elecciones,
+
+56
+00:03:39,180 --> 00:03:40,066
+dos diales.
+
+57
+00:03:40,066 --> 00:03:42,283
+Dos notas al pie lo acompañan.
+
+58
+00:03:42,283 --> 00:03:48,985
+Más cerca que el nivel cero no hay nada arriba con qué mezclar, así que de cerca,
+
+59
+00:03:48,985 --> 00:03:50,957
+el trilineal tranquilamente es bilineal.
+
+60
+00:03:50,957 --> 00:03:55,720
+Y el coste es real —ocho téxeles donde el bilineal lee cuatro—
+
+61
+00:03:55,720 --> 00:04:00,087
+por lo que las esquinas más baratas del menú nunca desaparecieron.
+
+62
+00:04:00,087 --> 00:04:05,788
+Durante una generación de juegos, el menú de calidad gráfica fue, en gran parte,
+
+63
+00:04:05,788 --> 00:04:09,046
+este menú: bilineal para velocidad, trilineal para calidad,
+
+64
+00:04:09,046 --> 00:04:12,305
+el ajuste que los jugadores aprendieron a marcar.
+
+65
+00:04:12,696 --> 00:04:15,805
+Y aun así el suelo no ha terminado con nosotros.
+
+66
+00:04:15,805 --> 00:04:18,075
+Cada filtro de esta sección supone
+
+67
+00:04:18,075 --> 00:04:22,615
+que la huella del píxel sobre la textura es aproximadamente un cuadrado:
+
+68
+00:04:22,615 --> 00:04:27,913
+un bloque de dos por dos téxeles, un nivel mip cuadrado, una mezcla cuadrada.
+
+69
+00:04:27,913 --> 00:04:31,935
+Un suelo en ángulo rasante no ofrece cuadrados.
+
+70
+00:04:31,935 --> 00:04:37,525
+La perspectiva aprieta la textura con fuerza a lo largo de la dirección de la vista
+
+71
+00:04:37,525 --> 00:04:43,815
+y apenas a través de ella, así que la huella se estira en una forma larga y fina:
+
+72
+00:04:43,815 --> 00:04:46,261
+muchos téxeles de largo, pocos de ancho.
+
+73
+00:04:46,261 --> 00:04:49,392
+Un filtro cuadrado debe elegir su veneno.
+
+74
+00:04:49,392 --> 00:04:53,109
+Toma el nivel suficientemente fino para la dirección ancha,
+
+75
+00:04:53,109 --> 00:04:56,413
+y la dirección larga brilla, hambrienta de promedio.
+
+76
+00:04:56,413 --> 00:04:59,854
+Toma el nivel suficientemente grueso para la dirección larga,
+
+77
+00:04:59,854 --> 00:05:02,913
+y la dirección ancha se ahoga en borrosidad.
+
+78
+00:05:02,913 --> 00:05:09,291
+En una pista, la proporción entre las dos direcciones de la huella no es dos o tres:
+
+79
+00:05:09,291 --> 00:05:12,292
+llega a decenas, y peor hacia el horizonte,
+
+80
+00:05:12,292 --> 00:05:16,044
+más allá de la capacidad de compromiso de cualquier cuadrado.
+
+81
+00:05:16,044 --> 00:05:19,721
+El trilineal, dócilmente isótropo —el mismo en todas direcciones—
+
+82
+00:05:19,721 --> 00:05:25,441
+elige el compromiso y paga ambos impuestos a la vez: un poco de brillo,
+
+83
+00:05:25,441 --> 00:05:27,893
+cambiado por un poco de suavidad,
+
+84
+00:05:27,893 --> 00:05:31,979
+en todas partes donde la superficie huye de la cámara.
+
+85
+00:05:31,979 --> 00:05:35,272
+La salida es dejar de exigir un cuadrado:
+
+86
+00:05:35,272 --> 00:05:38,566
+muestrear la huella que el píxel realmente tiene.
+
+87
+00:05:38,566 --> 00:05:40,979
+Ese es el último filtro de la sección.

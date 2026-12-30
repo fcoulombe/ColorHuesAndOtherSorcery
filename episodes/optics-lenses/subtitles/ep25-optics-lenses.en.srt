@@ -1,0 +1,239 @@
+1
+00:00:00,000 --> 00:00:01,987
+Before color ever becomes numbers,
+
+2
+00:00:01,987 --> 00:00:03,577
+it passes through glass.
+
+3
+00:00:03,577 --> 00:00:07,155
+More often than not, light travels through one lens,
+
+4
+00:00:07,155 --> 00:00:10,732
+or many lenses, and they bend it, reshape it,
+
+5
+00:00:10,732 --> 00:00:13,117
+on its way to the sensor.
+
+6
+00:00:13,117 --> 00:00:15,899
+Lenses are interesting in their own right,
+
+7
+00:00:15,899 --> 00:00:19,874
+and they come with their own set of color behaviors.
+
+8
+00:00:19,874 --> 00:00:24,643
+So before displays and files, we need the language of light itself,
+
+9
+00:00:24,643 --> 00:00:26,233
+measured at the lens.
+
+10
+00:00:26,233 --> 00:00:27,386
+Start with luminance.
+
+11
+00:00:27,386 --> 00:00:29,306
+Luminance is a photometric measure:
+
+12
+00:00:29,306 --> 00:00:33,915
+the luminous intensity per unit area of light travelling in a given
+
+13
+00:00:33,915 --> 00:00:37,756
+direction.
+
+14
+00:00:37,756 --> 00:00:41,597
+It describes how much light passes through, is emitted from,
+
+15
+00:00:41,597 --> 00:00:46,206
+or is reflected from a particular area, inside a given solid angle.
+
+16
+00:00:46,206 --> 00:00:48,895
+And it is not a loose idea.
+
+17
+00:00:48,895 --> 00:00:51,968
+Converting spectral radiance into luminance follows a procedure
+
+18
+00:00:51,968 --> 00:00:54,272
+standardized by the CIE and ISO.
+
+19
+00:00:54,272 --> 00:00:57,822
+The unit behind that is the candela.
+
+20
+00:00:57,822 --> 00:01:03,401
+The candela, symbol cd, is the SI unit of luminous intensity.
+
+21
+00:01:03,401 --> 00:01:07,457
+It measures luminous power per unit solid angle,
+
+22
+00:01:07,457 --> 00:01:09,993
+emitted in a particular direction.
+
+23
+00:01:09,993 --> 00:01:14,050
+A common wax candle gives you the scale:
+
+24
+00:01:14,050 --> 00:01:17,600
+its luminous intensity is roughly one candela.
+
+25
+00:01:17,600 --> 00:01:22,164
+Luminance itself is measured in candelas per square metre,
+
+26
+00:01:22,164 --> 00:01:27,742
+also called the nit, from the Latin word nitere, to shine.
+
+27
+00:01:27,742 --> 00:01:32,360
+Exposure is what actually lands on the film or the sensor:
+
+28
+00:01:32,360 --> 00:01:37,398
+the amount of light per unit area reaching a frame of film,
+
+29
+00:01:37,398 --> 00:01:40,756
+or the surface of an electronic image sensor.
+
+30
+00:01:40,756 --> 00:01:44,115
+Three things determine it: how long you expose,
+
+31
+00:01:44,115 --> 00:01:47,893
+the lens f-number, and the luminance of the scene.
+
+32
+00:01:47,893 --> 00:01:50,412
+It is measured in lux seconds,
+
+33
+00:01:50,412 --> 00:01:53,770
+and can be computed from exposure value, EV,
+
+34
+00:01:53,770 --> 00:01:56,709
+and scene luminance in a chosen region.
+
+35
+00:01:56,709 --> 00:01:59,235
+That f-number deserves a closer look.
+
+36
+00:01:59,235 --> 00:02:03,444
+An f-number measures the light gathering ability of an optical
+
+37
+00:02:03,444 --> 00:02:05,549
+system, like a camera lens.
+
+38
+00:02:05,549 --> 00:02:11,442
+It is the ratio of the system's focal length to the diameter of its
+
+39
+00:02:11,442 --> 00:02:13,547
+entrance pupil, its clear aperture.
+
+40
+00:02:13,547 --> 00:02:16,073
+Written as f/N, it is dimensionless.
+
+41
+00:02:16,073 --> 00:02:21,545
+And it is key to three things at once: the depth of field,
+
+42
+00:02:21,545 --> 00:02:24,492
+diffraction, and the exposure of a photograph.
+
+43
+00:02:24,492 --> 00:02:28,187
+Exposure range is the span a system can capture.
+
+44
+00:02:28,187 --> 00:02:32,703
+It can mean the sensitivity range of film or a sensor,
+
+45
+00:02:32,703 --> 00:02:35,988
+or the luminosity range of the scene itself.
+
+46
+00:02:35,988 --> 00:02:38,451
+It is usually expressed in stops,
+
+47
+00:02:38,451 --> 00:02:41,325
+from the logarithm of the contrast ratio.
+
+48
+00:02:41,325 --> 00:02:45,430
+Average digital video covers about five and a half stops.
+
+49
+00:02:45,430 --> 00:02:47,073
+Film reaches roughly fourteen.
+
+50
+00:02:47,073 --> 00:02:50,357
+Changing your exposure moves you inside that range.
+
+51
+00:02:50,357 --> 00:02:53,231
+It does not change the range itself.
+
+52
+00:02:53,231 --> 00:02:56,542
+Finally, not all light is the same color.
+
+53
+00:02:56,542 --> 00:02:59,439
+Sunlight is quoted as pure white light.
+
+54
+00:02:59,439 --> 00:03:02,335
+Some household fixtures give a warmer light,
+
+55
+00:03:02,335 --> 00:03:03,577
+tending toward yellow.
+
+56
+00:03:03,577 --> 00:03:05,646
+White balance is about interpreting
+
+57
+00:03:05,646 --> 00:03:10,198
+that light signal correctly, when you remap it into digital colors.
+
+58
+00:03:10,198 --> 00:03:13,095
+Often, the goal is natural looking skin.
+
+59
+00:03:13,095 --> 00:03:18,889
+But it can also be a creative tool, used to push a certain mood,
+
+60
+00:03:18,889 --> 00:03:20,544
+and a certain style.

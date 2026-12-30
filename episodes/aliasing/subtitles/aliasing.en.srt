@@ -1,0 +1,315 @@
+1
+00:00:00,000 --> 00:00:03,630
+A rendered picture is not a window onto the scene.
+
+2
+00:00:03,630 --> 00:00:06,761
+It is a grid of answers, one per pixel,
+
+3
+00:00:06,761 --> 00:00:10,717
+each from asking a single question at a single point:
+
+4
+00:00:10,717 --> 00:00:12,370
+what is here?
+
+5
+00:00:12,370 --> 00:00:15,783
+A diagonal edge crossing that grid cannot say,
+
+6
+00:00:15,783 --> 00:00:18,674
+I pass through the corner of this square.
+
+7
+00:00:18,674 --> 00:00:22,217
+It can only be in or out, pixel by pixel —
+
+8
+00:00:22,217 --> 00:00:25,304
+so the edge comes out as a staircase.
+
+9
+00:00:25,304 --> 00:00:28,261
+Those stairs are the famous jaggies.
+
+10
+00:00:28,261 --> 00:00:31,826
+Render a brick wall or a striped shirt from far away,
+
+11
+00:00:31,826 --> 00:00:34,891
+and the pattern buckles into broad bands
+
+12
+00:00:34,891 --> 00:00:38,674
+that were never in the scene: a moiré pattern.
+
+13
+00:00:38,674 --> 00:00:39,457
+Both appear
+
+14
+00:00:39,457 --> 00:00:43,696
+when the scene's detail is finer than the grid of samples sent to
+
+15
+00:00:43,696 --> 00:00:47,000
+capture it — and both have the same name.
+
+16
+00:00:47,000 --> 00:00:49,304
+This is aliasing.
+
+17
+00:00:49,304 --> 00:00:54,739
+Notice what the grid never does: it never looks between its points.
+
+18
+00:00:54,739 --> 00:00:58,043
+Everything between two neighboring samples is never
+
+19
+00:00:58,043 --> 00:01:02,587
+asked about — so the picture lies: stairs for a slope,
+
+20
+00:01:02,587 --> 00:01:04,022
+stripes for a weave.
+
+21
+00:01:04,822 --> 00:01:07,887
+Aliasing is not only about space.
+
+22
+00:01:07,887 --> 00:01:10,496
+Sample anything in time, too coarsely,
+
+23
+00:01:10,496 --> 00:01:13,105
+and it lies the same way.
+
+24
+00:01:13,105 --> 00:01:16,648
+A film camera takes its samples twenty-four times a second,
+
+25
+00:01:16,648 --> 00:01:21,344
+and a spoked wheel spinning fast enough breaks the bargain:
+
+26
+00:01:21,344 --> 00:01:22,626
+between frames,
+
+27
+00:01:22,626 --> 00:01:25,844
+each spoke lands almost where the next spoke was,
+
+28
+00:01:25,844 --> 00:01:31,235
+and the wheel appears to slow, to stop — even to turn backward.
+
+29
+00:01:31,235 --> 00:01:36,474
+That is the wagon-wheel effect, and it is aliasing wearing a clock.
+
+30
+00:01:36,474 --> 00:01:39,257
+You have seen its cousins in phone footage:
+
+31
+00:01:39,257 --> 00:01:43,561
+propellers frozen mid-spin when they should be screaming.
+
+32
+00:01:43,561 --> 00:01:46,409
+The camera's frame rate is the sampling rate,
+
+33
+00:01:46,409 --> 00:01:47,648
+the spin is the signal,
+
+34
+00:01:47,648 --> 00:01:52,148
+and the bargain breaks exactly as it does for the wheel.
+
+35
+00:01:52,148 --> 00:01:55,452
+Edges that sit still behave; nudge the camera,
+
+36
+00:01:55,452 --> 00:01:58,887
+and the staircase crawls, textures shimmer,
+
+37
+00:01:58,887 --> 00:02:02,257
+thin lines blink in and out of existence.
+
+38
+00:02:02,257 --> 00:02:05,061
+The samples are retaken, frame after frame,
+
+39
+00:02:05,061 --> 00:02:09,713
+and each new grid disagrees slightly with the last.
+
+40
+00:02:09,713 --> 00:02:12,844
+Motion does not create a new artifact.
+
+41
+00:02:12,844 --> 00:02:14,757
+It animates the old one.
+
+42
+00:02:15,513 --> 00:02:17,404
+Here is why it happens.
+
+43
+00:02:17,404 --> 00:02:21,752
+Take a fine, fast wiggle and sample it sparsely:
+
+44
+00:02:21,752 --> 00:02:26,122
+the dots can be joined into the true wiggle — or into a slower,
+
+45
+00:02:26,122 --> 00:02:29,817
+smoother wave through the very same dots.
+
+46
+00:02:29,817 --> 00:02:33,383
+Two different signals, identical samples.
+
+47
+00:02:33,383 --> 00:02:35,448
+The picture is rebuilt from the dots —
+
+48
+00:02:35,448 --> 00:02:39,622
+and the dots cannot tell you which signal sent them.
+
+49
+00:02:39,622 --> 00:02:44,035
+So the rebuild picks a candidate — and past a certain fineness,
+
+50
+00:02:44,035 --> 00:02:49,252
+it picks the impostor: the slow wave, not the fast one.
+
+51
+00:02:49,252 --> 00:02:51,622
+The false pattern is called an alias,
+
+52
+00:02:51,622 --> 00:02:56,926
+in the old sense of the word: an assumed name, a false identity.
+
+53
+00:02:56,926 --> 00:02:59,687
+Push the true wiggle finer and finer,
+
+54
+00:02:59,687 --> 00:03:04,535
+and the impostor does something telling: it gets slower.
+
+55
+00:03:04,535 --> 00:03:08,078
+Added fineness, past the point your samples can describe,
+
+56
+00:03:08,078 --> 00:03:14,122
+reads back as added slowness — the spectrum folds over on itself.
+
+57
+00:03:14,122 --> 00:03:19,187
+That is why a moiré's stripes are so convincing, and so wrong:
+
+58
+00:03:19,187 --> 00:03:22,904
+a real reconstruction, of a signal that was never there.
+
+59
+00:03:23,565 --> 00:03:27,695
+There is a hard line, and it has a name: Nyquist.
+
+60
+00:03:27,695 --> 00:03:29,891
+To capture a wiggle honestly,
+
+61
+00:03:29,891 --> 00:03:34,065
+you need at least two samples per wiggle — one near the crest,
+
+62
+00:03:34,065 --> 00:03:35,522
+one near the trough.
+
+63
+00:03:35,522 --> 00:03:39,000
+Sample slower than twice the finest detail present,
+
+64
+00:03:39,000 --> 00:03:42,500
+and the impostors move in; sample faster,
+
+65
+00:03:42,500 --> 00:03:45,608
+and the reconstruction can be true.
+
+66
+00:03:45,608 --> 00:03:49,500
+Music is sampled a little over twice the highest pitch we can
+
+67
+00:03:49,500 --> 00:03:54,174
+hear, with a filter shaving off everything above the line first.
+
+68
+00:03:54,174 --> 00:03:59,956
+A hard edge is no tidy wiggle; it carries detail at every scale,
+
+69
+00:03:59,956 --> 00:04:05,130
+finer without limit, so no pixel grid samples it fast enough.
+
+70
+00:04:05,130 --> 00:04:08,022
+Some aliasing always survives.
+
+71
+00:04:08,022 --> 00:04:11,782
+In principle there are only two defenses: sample faster,
+
+72
+00:04:11,782 --> 00:04:16,304
+or remove the too-fine detail before you sample —
+
+73
+00:04:16,304 --> 00:04:19,456
+every cure in this section is one of those moves,
+
+74
+00:04:19,456 --> 00:04:21,500
+or a fake of them.
+
+75
+00:04:21,500 --> 00:04:25,695
+The filtering episodes fought this same law inside textures,
+
+76
+00:04:25,695 --> 00:04:28,761
+at the moment a texture is read.
+
+77
+00:04:28,761 --> 00:04:32,913
+This section fights it at the moment the image itself is drawn
+
+78
+00:04:32,913 --> 00:04:38,108
+— and it starts, next episode, with the bluntest cure of all:
+
+79
+00:04:38,108 --> 00:04:39,195
+take more samples.

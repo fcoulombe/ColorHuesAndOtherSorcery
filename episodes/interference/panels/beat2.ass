@@ -1,0 +1,63 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 92 910 l 628 910 b 636 910 642 916 642 924 l 642 961 b 642 969 636 975 628 975 l 92 975 b 84 975 78 969 78 961 l 78 924 b 78 916 84 910 92 910{\p0}
+Dialogue: 1,0:00:00.00,0:00:01.44,Cap,,0,0,0,,Start with the soap bubble,
+Dialogue: 0,0:00:01.44,0:00:05.76,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 34 858 l 686 858 b 694 858 700 864 700 872 l 700 961 b 700 969 694 975 686 975 l 34 975 b 26 975 20 969 20 961 l 20 872 b 20 864 26 858 34 858{\p0}
+Dialogue: 1,0:00:01.44,0:00:05.76,Cap,,0,0,0,,whose wall is a film of soapy\Nwater a few hundred nanometres
+Dialogue: 0,0:00:05.76,0:00:09.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 62 858 l 658 858 b 665 858 672 864 672 872 l 672 961 b 672 969 665 975 658 975 l 62 975 b 55 975 48 969 48 961 l 48 872 b 48 864 55 858 62 858{\p0}
+Dialogue: 1,0:00:05.76,0:00:09.67,Cap,,0,0,0,,thick — the thickness of a few\Nwavelengths of light.
+Dialogue: 0,0:00:09.67,0:00:13.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 32 858 l 688 858 b 696 858 702 864 702 872 l 702 961 b 702 969 696 975 688 975 l 32 975 b 24 975 18 969 18 961 l 18 872 b 18 864 24 858 32 858{\p0}
+Dialogue: 1,0:00:09.67,0:00:13.78,Cap,,0,0,0,,Light strikes it and reflects twice:\Nonce off the front surface,
+Dialogue: 0,0:00:13.78,0:00:18.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 676 858 682 864 682 872 l 682 961 b 682 969 676 975 668 975 l 52 975 b 44 975 38 969 38 961 l 38 872 b 38 864 44 858 52 858{\p0}
+Dialogue: 1,0:00:13.78,0:00:18.70,Cap,,0,0,0,,and again off the back surface,\Nafter crossing the film twice.
+Dialogue: 0,0:00:18.70,0:00:21.07,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 858 l 691 858 b 699 858 705 864 705 872 l 705 961 b 705 969 699 975 691 975 l 29 975 b 21 975 15 969 15 961 l 15 872 b 15 864 21 858 29 858{\p0}
+Dialogue: 1,0:00:18.70,0:00:21.07,Cap,,0,0,0,,Those two reflections are the two\Nwaves,
+Dialogue: 0,0:00:21.07,0:00:25.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 858 l 691 858 b 699 858 705 864 705 872 l 705 961 b 705 969 699 975 691 975 l 29 975 b 21 975 15 969 15 961 l 15 872 b 15 864 21 858 29 858{\p0}
+Dialogue: 1,0:00:21.07,0:00:25.28,Cap,,0,0,0,,and their path difference is set by\Nthe film's thickness.
+Dialogue: 0,0:00:25.28,0:00:29.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 34 858 l 686 858 b 693 858 700 864 700 872 l 700 961 b 700 969 693 975 686 975 l 34 975 b 27 975 20 969 20 961 l 20 872 b 20 864 27 858 34 858{\p0}
+Dialogue: 1,0:00:25.28,0:00:29.02,Cap,,0,0,0,,There is one twist, and it decides\Neverything:
+Dialogue: 0,0:00:29.02,0:00:33.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 698 858 704 864 704 872 l 704 961 b 704 969 698 975 690 975 l 30 975 b 22 975 16 969 16 961 l 16 872 b 16 864 22 858 30 858{\p0}
+Dialogue: 1,0:00:29.02,0:00:33.26,Cap,,0,0,0,,a wave reflecting off a material of\Nhigher refractive index flips,
+Dialogue: 0,0:00:33.26,0:00:34.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 195 910 l 525 910 b 532 910 539 916 539 924 l 539 961 b 539 969 532 975 525 975 l 195 975 b 188 975 181 969 181 961 l 181 924 b 181 916 188 910 195 910{\p0}
+Dialogue: 1,0:00:33.26,0:00:34.89,Cap,,0,0,0,,crest for trough,
+Dialogue: 0,0:00:34.89,0:00:38.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 689 858 695 864 695 872 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 872 b 25 864 31 858 39 858{\p0}
+Dialogue: 1,0:00:34.89,0:00:38.65,Cap,,0,0,0,,as if it had travelled an extra half\Nwavelength.
+Dialogue: 0,0:00:38.65,0:00:41.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 76 858 l 644 858 b 652 858 658 864 658 872 l 658 961 b 658 969 652 975 644 975 l 76 975 b 68 975 62 969 62 961 l 62 872 b 62 864 68 858 76 858{\p0}
+Dialogue: 1,0:00:38.65,0:00:41.48,Cap,,0,0,0,,The front reflection flips; the\Nback one,
+Dialogue: 0,0:00:41.48,0:00:46.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 89 858 l 631 858 b 639 858 645 864 645 872 l 645 961 b 645 969 639 975 631 975 l 89 975 b 81 975 75 969 75 961 l 75 872 b 75 864 81 858 89 858{\p0}
+Dialogue: 1,0:00:41.48,0:00:46.17,Cap,,0,0,0,,bouncing inside the film off\Nlower-index air, does not.
+Dialogue: 0,0:00:46.17,0:00:48.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 111 858 l 609 858 b 617 858 623 864 623 872 l 623 961 b 623 969 617 975 609 975 l 111 975 b 103 975 97 969 97 961 l 97 872 b 97 864 103 858 111 858{\p0}
+Dialogue: 1,0:00:46.17,0:00:48.67,Cap,,0,0,0,,So even where the film is\Nthinnest,
+Dialogue: 0,0:00:48.67,0:00:51.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 58 858 l 662 858 b 670 858 676 864 676 872 l 676 961 b 676 969 670 975 662 975 l 58 975 b 50 975 44 969 44 961 l 44 872 b 44 864 50 858 58 858{\p0}
+Dialogue: 1,0:00:48.67,0:00:51.52,Cap,,0,0,0,,the two reflections are already\Nopposed —
+Dialogue: 0,0:00:51.52,0:00:54.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 48 858 l 672 858 b 680 858 686 864 686 872 l 686 961 b 686 969 680 975 672 975 l 48 975 b 40 975 34 969 34 961 l 34 872 b 34 864 40 858 48 858{\p0}
+Dialogue: 1,0:00:51.52,0:00:54.85,Cap,,0,0,0,,which is why a draining bubble,\Njust before it bursts,
+Dialogue: 0,0:00:54.85,0:00:57.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 693 858 699 864 699 872 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 872 b 21 864 27 858 35 858{\p0}
+Dialogue: 1,0:00:54.85,0:00:57.70,Cap,,0,0,0,,grows a black spot at its thinnest\Npoint:
+Dialogue: 0,0:00:57.70,0:01:01.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 84 858 l 636 858 b 644 858 650 864 650 872 l 650 961 b 650 969 644 975 636 975 l 84 975 b 76 975 70 969 70 961 l 70 872 b 70 864 76 858 84 858{\p0}
+Dialogue: 1,0:00:57.70,0:01:01.22,Cap,,0,0,0,,every color cancels there at\Nonce.
+Dialogue: 0,0:01:01.22,0:01:01.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 202 910 l 518 910 b 525 910 532 916 532 924 l 532 961 b 532 969 525 975 518 975 l 202 975 b 195 975 188 969 188 961 l 188 924 b 188 916 195 910 202 910{\p0}
+Dialogue: 1,0:01:01.22,0:01:01.94,Cap,,0,0,0,,Slightly thicker,
+Dialogue: 0,0:01:01.94,0:01:05.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 69 858 l 651 858 b 659 858 665 864 665 872 l 665 961 b 665 969 659 975 651 975 l 69 975 b 61 975 55 969 55 961 l 55 872 b 55 864 61 858 69 858{\p0}
+Dialogue: 1,0:01:01.94,0:01:05.26,Cap,,0,0,0,,and the arithmetic favors one\Nwavelength:
+Dialogue: 0,0:01:05.26,0:01:08.56,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 858 l 671 858 b 679 858 685 864 685 872 l 685 961 b 685 969 679 975 671 975 l 49 975 b 41 975 35 969 35 961 l 35 872 b 35 864 41 858 49 858{\p0}
+Dialogue: 1,0:01:05.26,0:01:08.56,Cap,,0,0,0,,green reinforces here, magenta\Nthere,
+Dialogue: 0,0:01:08.56,0:01:11.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 81 858 l 639 858 b 647 858 653 864 653 872 l 653 961 b 653 969 647 975 639 975 l 81 975 b 73 975 67 969 67 961 l 67 872 b 67 864 73 858 81 858{\p0}
+Dialogue: 1,0:01:08.56,0:01:11.78,Cap,,0,0,0,,the colors sliding across the\Nsurface as the film drains
+Dialogue: 0,0:01:11.78,0:01:13.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 257 910 l 463 910 b 471 910 477 916 477 924 l 477 961 b 477 969 471 975 463 975 l 257 975 b 249 975 243 969 243 961 l 243 924 b 243 916 249 910 257 910{\p0}
+Dialogue: 1,0:01:11.78,0:01:13.48,Cap,,0,0,0,,and thins.
+Dialogue: 0,0:01:13.48,0:01:17.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 28 858 l 692 858 b 699 858 706 864 706 872 l 706 961 b 706 969 699 975 692 975 l 28 975 b 21 975 14 969 14 961 l 14 872 b 14 864 21 858 28 858{\p0}
+Dialogue: 1,0:01:13.48,0:01:17.59,Cap,,0,0,0,,An oil slick on wet pavement runs\Nthe same display with a different
+Dialogue: 0,0:01:17.59,0:01:18.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 309 910 l 411 910 b 418 910 425 916 425 924 l 425 961 b 425 969 418 975 411 975 l 309 975 b 302 975 295 969 295 961 l 295 924 b 295 916 302 910 309 910{\p0}
+Dialogue: 1,0:01:17.59,0:01:18.67,Cap,,0,0,0,,film.
+Dialogue: 0,0:01:18.67,0:01:22.06,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 61 858 l 659 858 b 667 858 673 864 673 872 l 673 961 b 673 969 667 975 659 975 l 61 975 b 53 975 47 969 47 961 l 47 872 b 47 864 53 858 61 858{\p0}
+Dialogue: 1,0:01:18.67,0:01:22.06,Cap,,0,0,0,,No pigment anywhere — color\Nwritten by a thickness.

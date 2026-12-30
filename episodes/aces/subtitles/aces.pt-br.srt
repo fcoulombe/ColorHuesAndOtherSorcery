@@ -1,0 +1,323 @@
+1
+00:00:00,000 --> 00:00:02,046
+No início dos anos dois mil,
+
+2
+00:00:02,046 --> 00:00:05,798
+um mesmo filme podia ser rodado com três câmeras digitais diferentes
+
+3
+00:00:05,798 --> 00:00:10,913
+e um scanner de filme, e cada um deles codificava a cor do seu jeito.
+
+4
+00:00:10,913 --> 00:00:14,711
+Cada produção inventava seu próprio pipeline para domá-los —
+
+5
+00:00:14,711 --> 00:00:20,196
+e o pipeline morria com a produção, seu conhecimento disperso com a equipe.
+
+6
+00:00:20,196 --> 00:00:24,475
+O intermediário digital havia ensinado a indústria a finalizar filmes inteiramente
+
+7
+00:00:24,475 --> 00:00:28,365
+no computador, mas cada empresa os finalizava de um jeito,
+
+8
+00:00:28,365 --> 00:00:34,978
+e a cor de um filme não podia passar de uma casa para outra sem uma negociação.
+
+9
+00:00:34,978 --> 00:00:38,507
+A Academy of Motion Picture Arts and Sciences decidiu
+
+10
+00:00:38,507 --> 00:00:43,605
+que a indústria precisava de um único sistema, projetado uma vez, às claras,
+
+11
+00:00:43,605 --> 00:00:45,174
+que todos pudessem compartilhar.
+
+12
+00:00:45,174 --> 00:00:51,130
+O trabalho começou em 2004, com cerca de cinquenta tecnólogos da indústria à mesa.
+
+13
+00:00:51,130 --> 00:00:55,500
+O resultado é o ACES — o Academy Color Encoding System.
+
+14
+00:00:55,500 --> 00:01:00,522
+Sua promessa é simples de enunciar e difícil de cumprir: qualquer imagem,
+
+15
+00:01:00,522 --> 00:01:03,870
+de qualquer fonte, entra em uma codificação comum,
+
+16
+00:01:03,870 --> 00:01:09,728
+é trabalhada em um espaço comum e pode ser renderizada para qualquer tela —
+
+17
+00:01:09,728 --> 00:01:12,239
+incluindo telas que ainda não existem.
+
+18
+00:01:12,239 --> 00:01:15,885
+O sistema recebeu um Primetime Engineering Emmy em 2012,
+
+19
+00:01:15,885 --> 00:01:21,152
+dois anos antes de a versão um ser lançada, em dezembro de 2014.
+
+20
+00:01:21,882 --> 00:01:27,570
+Uma imagem entra no ACES por uma transformação de entrada: uma por câmera,
+
+21
+00:01:27,570 --> 00:01:32,382
+geralmente escrita pelo fabricante da câmera segundo as diretrizes da Academy.
+
+22
+00:01:32,382 --> 00:01:34,476
+Uma tomada em luz do dia
+
+23
+00:01:34,476 --> 00:01:38,663
+e uma em tungstênio da mesma câmera podem até tomar transformações diferentes,
+
+24
+00:01:38,663 --> 00:01:43,897
+porque o objetivo não é preservar os números da câmera — é recuperar a cena:
+
+25
+00:01:43,897 --> 00:01:45,991
+o que a luz realmente era.
+
+26
+00:01:45,991 --> 00:01:57,360
+Tudo chega ao espaço central do sistema, o ACES2065-1, registrado como padrão SMPTE.
+
+27
+00:01:57,360 --> 00:02:02,135
+Seus primários são imaginários — eles encerram todo o locus espectral,
+
+28
+00:02:02,135 --> 00:02:06,042
+cada cor que um observador padrão pode ver —
+
+29
+00:02:06,042 --> 00:02:10,382
+então nenhuma cor real pode cair fora e ser cortada.
+
+30
+00:02:10,382 --> 00:02:17,299
+Os valores são referidos à cena e lineares: um cartão cinza de 18% fica em 0,18,
+
+31
+00:02:17,299 --> 00:02:23,352
+um difusor branco perfeito em um, e os brilhos correm muito acima de um,
+
+32
+00:02:23,352 --> 00:02:27,243
+em uma faixa de projeto de uns trinta stops,
+
+33
+00:02:27,243 --> 00:02:32,431
+armazenados como half floats de 16 bits, geralmente em arquivos OpenEXR —
+
+34
+00:02:32,431 --> 00:02:37,186
+o contêiner ACES é esse formato, vestindo uma etiqueta com nome.
+
+35
+00:02:37,186 --> 00:02:39,165
+O arquivo da câmera se foi.
+
+36
+00:02:39,165 --> 00:02:41,621
+O que resta é uma medição do set.
+
+37
+00:02:42,356 --> 00:02:46,325
+O espaço central é para intercâmbio e para o arquivo —
+
+38
+00:02:46,325 --> 00:02:49,212
+deliberadamente largo demais para trabalhar nele com conforto,
+
+39
+00:02:49,212 --> 00:02:53,182
+seus primários estranhos demais para as ferramentas do dia a dia.
+
+40
+00:02:53,182 --> 00:02:58,551
+Então o ACES define espaços de trabalho sobre um segundo conjunto de primários,
+
+41
+00:02:58,551 --> 00:03:01,856
+mais amigáveis, ainda mais largos que o Rec.2020.
+
+42
+00:03:01,856 --> 00:03:06,891
+Para renderização e composição há o ACEScg: linear, como o central,
+
+43
+00:03:06,891 --> 00:03:13,300
+e o espaço onde a matemática de composição da seção anterior se comporta —
+
+44
+00:03:13,300 --> 00:03:17,878
+luz soma com luz, máscaras permanecem honestas, e nada corta.
+
+45
+00:03:17,878 --> 00:03:21,528
+Para a gradação há o ACEScc e o ACEScct,
+
+46
+00:03:21,528 --> 00:03:23,961
+que codificam as mesmas cores logaritmicamente,
+
+47
+00:03:23,961 --> 00:03:28,017
+do jeito que o negativo de filme respondia à luz,
+
+48
+00:03:28,017 --> 00:03:32,883
+para que as rodas do colorista se comportem como sempre se comportaram;
+
+49
+00:03:32,883 --> 00:03:38,561
+a versão T acrescenta um pé perto do preto, emprestado da antiga codificação Cineon,
+
+50
+00:03:38,561 --> 00:03:42,617
+para que as sombras se levantem em vez de quebrar.
+
+51
+00:03:42,617 --> 00:03:46,713
+E sobre qualquer um deles, uma produção pode pendurar um look:
+
+52
+00:03:46,713 --> 00:03:50,810
+uma transformação de modificação de look, um ajuste criativo sistemático —
+
+53
+00:03:50,810 --> 00:03:55,652
+o caráter de um filme fotográfico, o contraste assinatura de uma obra —
+
+54
+00:03:55,652 --> 00:03:59,749
+aplicada do mesmo jeito a cada tomada, como parte do pipeline,
+
+55
+00:03:59,749 --> 00:04:02,356
+em vez de pintada quadro a quadro.
+
+56
+00:04:03,087 --> 00:04:06,174
+Nada no ACES é exibido cru.
+
+57
+00:04:06,174 --> 00:04:09,870
+Para ser vista, a cena passa pela renderização.
+
+58
+00:04:09,870 --> 00:04:11,130
+No ACES 1,
+
+59
+00:04:11,130 --> 00:04:16,592
+uma transformação de renderização de referência dá à imagem seu caráter fílmico —
+
+60
+00:04:16,592 --> 00:04:21,214
+uma curva em S, suave nos brilhos, suave nas sombras —
+
+61
+00:04:21,214 --> 00:04:26,676
+e uma transformação de dispositivo de saída então ajusta essa renderização a uma
+
+62
+00:04:26,676 --> 00:04:32,138
+tela real: esta para uma televisão Rec.709, aquela para um projetor de cinema,
+
+63
+00:04:32,138 --> 00:04:34,239
+outra para uma tela HDR.
+
+64
+00:04:34,239 --> 00:04:39,500
+O master por baixo nunca muda; só a renderização muda.
+
+65
+00:04:39,500 --> 00:04:44,593
+É por isso que um arquivo ACES pode ser re-renderizado, décadas depois,
+
+66
+00:04:44,593 --> 00:04:47,565
+para uma tela que ninguém inventou ainda.
+
+67
+00:04:47,565 --> 00:04:51,451
+Em abril de 2025, o ACES 2 reconstruiu essa saída:
+
+68
+00:04:51,451 --> 00:04:55,726
+os dois estágios se fundiram em uma única transformação de saída,
+
+69
+00:04:55,726 --> 00:04:58,835
+construída sobre um modelo de aparência de cor,
+
+70
+00:04:58,835 --> 00:05:03,887
+para que cores ferozmente saturadas — letreiros de neon, luzes de emergência —
+
+71
+00:05:03,887 --> 00:05:08,551
+rolem suavemente em direção ao branco em vez de mudar de matiz,
+
+72
+00:05:08,551 --> 00:05:13,991
+e para que as versões SDR e HDR de um filme sejam projetadas juntas,
+
+73
+00:05:13,991 --> 00:05:15,935
+para parecer o mesmo filme.
+
+74
+00:05:15,935 --> 00:05:19,609
+As codificações não mudaram; o arquivo está seguro.
+
+75
+00:05:19,609 --> 00:05:21,761
+Só a renderização cresceu.
+
+76
+00:05:21,761 --> 00:05:25,187
+E o sistema é mantido às claras —
+
+77
+00:05:25,187 --> 00:05:29,469
+suas transformações alcançam a maioria das produções dentro das configurações
+
+78
+00:05:29,469 --> 00:05:30,754
+integradas do OpenColorIO,
+
+79
+00:05:30,754 --> 00:05:34,609
+o encanamento do episódio anterior entregando a carga deste.
+
+80
+00:05:34,609 --> 00:05:39,841
+A seguir, a ferramenta de gradação que roda tudo isso — ou sua própria versão —
+
+81
+00:05:39,841 --> 00:05:42,457
+a partir de uma única página de configurações.

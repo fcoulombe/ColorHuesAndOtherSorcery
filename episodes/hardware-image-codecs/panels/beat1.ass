@@ -1,0 +1,59 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 34 858 l 686 858 b 694 858 700 864 700 872 l 700 961 b 700 969 694 975 686 975 l 34 975 b 26 975 20 969 20 961 l 20 872 b 20 864 26 858 34 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:03.67,Cap,,0,0,0,,Every picture format so far was a\Nfile format.
+Dialogue: 0,0:00:03.67,0:00:09.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 698 858 704 864 704 872 l 704 961 b 704 969 698 975 690 975 l 30 975 b 22 975 16 969 16 961 l 16 872 b 16 864 22 858 30 858{\p0}
+Dialogue: 1,0:00:03.67,0:00:09.78,Cap,,0,0,0,,A JPEG or a PNG sits on disk, and\Nbefore the GPU can use it,
+Dialogue: 0,0:00:09.78,0:00:13.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 85 858 l 635 858 b 642 858 649 864 649 872 l 649 961 b 649 969 642 975 635 975 l 85 975 b 78 975 71 969 71 961 l 71 872 b 71 864 78 858 85 858{\p0}
+Dialogue: 1,0:00:09.78,0:00:13.48,Cap,,0,0,0,,the CPU decodes the whole\Npicture, start to finish,
+Dialogue: 0,0:00:13.48,0:00:16.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 195 910 l 525 910 b 533 910 539 916 539 924 l 539 961 b 539 969 533 975 525 975 l 195 975 b 187 975 181 969 181 961 l 181 924 b 181 916 187 910 195 910{\p0}
+Dialogue: 1,0:00:13.48,0:00:16.09,Cap,,0,0,0,,into plain texels.
+Dialogue: 0,0:00:16.09,0:00:20.07,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 34 858 l 686 858 b 693 858 700 864 700 872 l 700 961 b 700 969 693 975 686 975 l 34 975 b 27 975 20 969 20 961 l 20 872 b 20 864 27 858 34 858{\p0}
+Dialogue: 1,0:00:16.09,0:00:20.07,Cap,,0,0,0,,That works because a file is read\Nonce, in order.
+Dialogue: 0,0:00:20.07,0:00:22.76,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 64 910 l 656 910 b 663 910 670 916 670 924 l 670 961 b 670 969 663 975 656 975 l 64 975 b 57 975 50 969 50 961 l 50 924 b 50 916 57 910 64 910{\p0}
+Dialogue: 1,0:00:20.07,0:00:22.76,Cap,,0,0,0,,A texture is not read that way.
+Dialogue: 0,0:00:22.76,0:00:26.30,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 44 858 l 676 858 b 683 858 690 864 690 872 l 690 961 b 690 969 683 975 676 975 l 44 975 b 37 975 30 969 30 961 l 30 872 b 30 864 37 858 44 858{\p0}
+Dialogue: 1,0:00:22.76,0:00:26.30,Cap,,0,0,0,,A shader asks for a texel now —\Nany texel,
+Dialogue: 0,0:00:26.30,0:00:28.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 91 858 l 629 858 b 637 858 643 864 643 872 l 643 961 b 643 969 637 975 629 975 l 91 975 b 83 975 77 969 77 961 l 77 872 b 77 864 83 858 91 858{\p0}
+Dialogue: 1,0:00:26.30,0:00:28.70,Cap,,0,0,0,,chosen by perspective and\Nmotion,
+Dialogue: 0,0:00:28.70,0:00:31.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 96 858 l 624 858 b 632 858 638 864 638 872 l 638 961 b 638 969 632 975 624 975 l 96 975 b 88 975 82 969 82 961 l 82 872 b 82 864 88 858 96 858{\p0}
+Dialogue: 1,0:00:28.70,0:00:31.98,Cap,,0,0,0,,with thousands of shaders\Nasking at once,
+Dialogue: 0,0:00:31.98,0:00:34.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 32 858 l 688 858 b 696 858 702 864 702 872 l 702 961 b 702 969 696 975 688 975 l 32 975 b 24 975 18 969 18 961 l 18 872 b 18 864 24 858 32 858{\p0}
+Dialogue: 1,0:00:31.98,0:00:34.85,Cap,,0,0,0,,and filtering needs the neighbors\Ntoo.
+Dialogue: 0,0:00:34.85,0:00:37.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 93 858 l 627 858 b 635 858 641 864 641 872 l 641 961 b 641 969 635 975 627 975 l 93 975 b 85 975 79 969 79 961 l 79 872 b 79 864 85 858 93 858{\p0}
+Dialogue: 1,0:00:34.85,0:00:37.44,Cap,,0,0,0,,Nobody knows which texel\Ncomes next,
+Dialogue: 0,0:00:37.44,0:00:42.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 689 858 695 864 695 872 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 872 b 25 864 31 858 39 858{\p0}
+Dialogue: 1,0:00:37.44,0:00:42.00,Cap,,0,0,0,,and nobody can wait for a whole\Npicture to decode first.
+Dialogue: 0,0:00:42.00,0:00:46.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 858 l 674 858 b 682 858 688 864 688 872 l 688 961 b 688 969 682 975 674 975 l 46 975 b 38 975 32 969 32 961 l 32 872 b 32 864 38 858 46 858{\p0}
+Dialogue: 1,0:00:42.00,0:00:46.85,Cap,,0,0,0,,So the GPU refuses the deal the\Nfile formats offer.
+Dialogue: 0,0:00:46.85,0:00:49.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 69 858 l 651 858 b 659 858 665 864 665 872 l 665 961 b 665 969 659 975 651 975 l 69 975 b 61 975 55 969 55 961 l 55 872 b 55 864 61 858 69 858{\p0}
+Dialogue: 1,0:00:46.85,0:00:49.80,Cap,,0,0,0,,Its own image codecs run the\Nother way:
+Dialogue: 0,0:00:49.80,0:00:53.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 50 858 l 670 858 b 678 858 684 864 684 872 l 684 961 b 684 969 678 975 670 975 l 50 975 b 42 975 36 969 36 961 l 36 872 b 36 864 42 858 50 858{\p0}
+Dialogue: 1,0:00:49.80,0:00:53.50,Cap,,0,0,0,,the texture never gets decoded\Ninto memory at all.
+Dialogue: 0,0:00:53.50,0:00:55.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 910 l 683 910 b 691 910 697 916 697 924 l 697 961 b 697 969 691 975 683 975 l 37 975 b 29 975 23 969 23 961 l 23 924 b 23 916 29 910 37 910{\p0}
+Dialogue: 1,0:00:53.50,0:00:55.35,Cap,,0,0,0,,It stays compressed on the card,
+Dialogue: 0,0:00:55.35,0:00:58.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 110 858 l 610 858 b 618 858 624 864 624 872 l 624 961 b 624 969 618 975 610 975 l 110 975 b 102 975 96 969 96 961 l 96 872 b 96 864 102 858 110 858{\p0}
+Dialogue: 1,0:00:55.35,0:00:58.83,Cap,,0,0,0,,and the texture hardware\Ndecodes just the piece it
+Dialogue: 0,0:00:58.83,0:01:01.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 107 858 l 613 858 b 621 858 627 864 627 872 l 627 961 b 627 969 621 975 613 975 l 107 975 b 99 975 93 969 93 961 l 93 872 b 93 864 99 858 107 858{\p0}
+Dialogue: 1,0:00:58.83,0:01:01.39,Cap,,0,0,0,,touches, at the moment it\Ntouches it,
+Dialogue: 0,0:01:01.39,0:01:04.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 86 910 l 634 910 b 641 910 648 916 648 924 l 648 961 b 648 969 641 975 634 975 l 86 975 b 79 975 72 969 72 961 l 72 924 b 72 916 79 910 86 910{\p0}
+Dialogue: 1,0:01:01.39,0:01:04.17,Cap,,0,0,0,,before filtering ever sees it.
+Dialogue: 0,0:01:04.17,0:01:07.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 50 858 l 670 858 b 677 858 684 864 684 872 l 684 961 b 684 969 677 975 670 975 l 50 975 b 43 975 36 969 36 961 l 36 872 b 36 864 43 858 50 858{\p0}
+Dialogue: 1,0:01:04.17,0:01:07.39,Cap,,0,0,0,,Compression stops being\Nsomething you undo before the
+Dialogue: 0,0:01:07.39,0:01:08.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 256 910 l 464 910 b 472 910 478 916 478 924 l 478 961 b 478 969 472 975 464 975 l 256 975 b 248 975 242 969 242 961 l 242 924 b 242 916 248 910 256 910{\p0}
+Dialogue: 1,0:01:07.39,0:01:08.54,Cap,,0,0,0,,real work.
+Dialogue: 0,0:01:08.54,0:01:11.37,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 48 858 l 672 858 b 679 858 686 864 686 872 l 686 961 b 686 969 679 975 672 975 l 48 975 b 41 975 34 969 34 961 l 34 872 b 34 864 41 858 48 858{\p0}
+Dialogue: 1,0:01:08.54,0:01:11.37,Cap,,0,0,0,,It becomes the form the texture\Nlives in —
+Dialogue: 0,0:01:11.37,0:01:15.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 58 858 l 662 858 b 670 858 676 864 676 872 l 676 961 b 676 969 670 975 662 975 l 58 975 b 50 975 44 969 44 961 l 44 872 b 44 864 50 858 58 858{\p0}
+Dialogue: 1,0:01:11.37,0:01:15.70,Cap,,0,0,0,,and the savings are paid out in\Nmemory and in bandwidth,
+Dialogue: 0,0:01:15.70,0:01:19.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 75 858 l 645 858 b 653 858 659 864 659 872 l 659 961 b 659 969 653 975 645 975 l 75 975 b 67 975 61 969 61 961 l 61 872 b 61 864 67 858 75 858{\p0}
+Dialogue: 1,0:01:15.70,0:01:19.91,Cap,,0,0,0,,the bill the half-float episode\Ncounted, every single frame.

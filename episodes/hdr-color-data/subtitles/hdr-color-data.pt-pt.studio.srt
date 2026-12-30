@@ -1,0 +1,303 @@
+1
+00:00:10,000 --> 00:00:14,652
+Começa com a textura comum em que todas as imagens viveram até agora.
+
+2
+00:00:14,652 --> 00:00:18,444
+Oito bits por canal: duzentos e cinquenta e seis passos,
+
+3
+00:00:18,444 --> 00:00:21,478
+distribuídos de forma uniforme entre zero e um.
+
+4
+00:00:21,478 --> 00:00:24,130
+Para uma imagem terminada, isso é mais do que suficiente.
+
+5
+00:00:24,130 --> 00:00:27,783
+Para a própria luz, falha nas duas extremidades.
+
+6
+00:00:27,783 --> 00:00:30,761
+No topo, a luz não para em um.
+
+7
+00:00:30,761 --> 00:00:36,137
+Num pipeline linear, um é apenas o brilho que escolheste chamar referência —
+
+8
+00:00:36,137 --> 00:00:39,859
+um disco solar pode ficar mil vezes mais alto.
+
+9
+00:00:39,859 --> 00:00:44,652
+Uma textura de inteiros corta tudo isso para o mesmo valor plano.
+
+10
+00:00:44,652 --> 00:00:49,238
+Na parte de baixo, o espaçamento uniforme está a esgotar-se: nas sombras,
+
+11
+00:00:49,238 --> 00:00:53,825
+cada passo é uma fração grande da luz que realmente lá está,
+
+12
+00:00:53,825 --> 00:00:56,500
+e os gradientes suaves quebram-se em bandas.
+
+13
+00:00:56,500 --> 00:01:01,585
+Mais bits inteiros só deslocam a parede: os passos mantêm-se uniformes,
+
+14
+00:01:01,585 --> 00:01:05,283
+desperdiçados nos valores enormes e esfomeados nos minúsculos.
+
+15
+00:01:05,283 --> 00:01:10,347
+Aquilo de que a luz precisa é de um passo que cresça com o valor que está a medir:
+
+16
+00:01:10,347 --> 00:01:11,413
+uma precisão que flutua.
+
+17
+00:01:12,143 --> 00:01:15,817
+Por isso, pega em dezasseis bits e gasta-os de outra forma.
+
+18
+00:01:15,817 --> 00:01:19,698
+Um bit guarda o sinal, cinco bits guardam um expoente —
+
+19
+00:01:19,698 --> 00:01:25,342
+uma potência de dois que escala tudo o resto — e dez bits guardam a mantissa,
+
+20
+00:01:25,342 --> 00:01:26,752
+os dígitos do valor.
+
+21
+00:01:26,752 --> 00:01:31,531
+Isso é um meio flutuante: o membro de dezasseis bits da família de vírgula flutuante
+
+22
+00:01:31,531 --> 00:01:35,034
+que os teus shaders já usam com trinta e dois bits.
+
+23
+00:01:35,034 --> 00:01:36,968
+O expoente compra a gama:
+
+24
+00:01:36,968 --> 00:01:41,607
+de quase zero até sessenta e cinco mil quinhentos e quatro —
+
+25
+00:01:41,607 --> 00:01:43,926
+cerca de trinta stops de luz.
+
+26
+00:01:43,926 --> 00:01:51,083
+A mantissa define o preço: mil e vinte e quatro passos dentro de cada duplicação,
+
+27
+00:01:51,083 --> 00:01:52,991
+aproximadamente três dígitos decimais.
+
+28
+00:01:52,991 --> 00:01:57,556
+Mas os passos não são uniformes — e essa é a troca certa para a luz.
+
+29
+00:01:57,556 --> 00:02:02,731
+Duplica o valor e o passo duplica com ele — em toda a sua gama de trabalho,
+
+30
+00:02:02,731 --> 00:02:07,905
+a distância entre vizinhos nunca é superior a cerca de um décimo de um por cento do
+
+31
+00:02:07,905 --> 00:02:08,513
+próprio valor.
+
+32
+00:02:08,513 --> 00:02:12,643
+Passos finos nas sombras, onde o teu olho está a contar cada um deles.
+
+33
+00:02:12,643 --> 00:02:17,643
+Passos grosseiros nas altas luzes, onde um décimo de um por cento é invisível.
+
+34
+00:02:17,643 --> 00:02:21,187
+A luz mede-se em proporções — stops, duplicações —
+
+35
+00:02:21,187 --> 00:02:24,730
+e a precisão deste número funciona da mesma forma.
+
+36
+00:02:25,459 --> 00:02:31,188
+Na GPU, é um formato de textura de primeira classe — RGBA16F,
+
+37
+00:02:31,188 --> 00:02:34,530
+quatro canais de meio flutuante — amostrado,
+
+38
+00:02:34,530 --> 00:02:37,394
+filtrado e misturado nativamente pelo hardware.
+
+39
+00:02:37,394 --> 00:02:41,640
+Renderiza para ele, e o brilho está a acumular-se muito para além de um,
+
+40
+00:02:41,640 --> 00:02:43,459
+à espera do mapeamento de tons.
+
+41
+00:02:43,459 --> 00:02:48,707
+É também o scRGB do episódio do swapchain: vírgula flutuante, linear,
+
+42
+00:02:48,707 --> 00:02:52,046
+abaixo de zero e acima de um.
+
+43
+00:02:52,046 --> 00:02:56,068
+Esse abaixo de zero não é um erro: no scRGB,
+
+44
+00:02:56,068 --> 00:03:02,101
+um valor negativo é a forma de o formato nomear uma cor mais saturada do
+
+45
+00:03:02,101 --> 00:03:07,329
+que os seus próprios primários, por isso a gama estica-se nas duas direções.
+
+46
+00:03:07,329 --> 00:03:12,742
+E como os valores são lineares, a aritmética da renderização simplesmente funciona.
+
+47
+00:03:12,742 --> 00:03:17,762
+A luz soma-se à luz; uma centena de lâmpadas empilha-se num único píxel;
+
+48
+00:03:17,762 --> 00:03:20,850
+nada é cortado até decidires que o seja.
+
+49
+00:03:20,850 --> 00:03:23,446
+Exposição, bloom, mapeamento de tons —
+
+50
+00:03:23,446 --> 00:03:28,204
+toda a cadeia de acabamento HDR corre sobre números como estes,
+
+51
+00:03:28,204 --> 00:03:33,394
+em buffers como estes, antes de um ecrã ver um único valor.
+
+52
+00:03:33,394 --> 00:03:38,680
+É também por isso que o swapchain pôde oferecer este formato ao ecrã:
+
+53
+00:03:38,680 --> 00:03:44,372
+aquilo que o renderizador produziu já é aquilo que a cadeia de exibição espera.
+
+54
+00:03:44,372 --> 00:03:48,981
+O número não é uma codificação que o hardware tenha primeiro de desempacotar.
+
+55
+00:03:48,981 --> 00:03:52,263
+É a forma própria do hardware de segurar a luz.
+
+56
+00:03:52,997 --> 00:03:54,519
+Nada disto é gratuito.
+
+57
+00:03:54,519 --> 00:03:58,993
+Quatro canais com dois bytes cada um são oito bytes por píxel —
+
+58
+00:03:58,993 --> 00:04:01,747
+o dobro da textura comum de oito bits,
+
+59
+00:04:01,747 --> 00:04:06,910
+e um único fotograma 4K ocupa cerca de sessenta e seis megabytes antes dos mipmaps.
+
+60
+00:04:06,910 --> 00:04:11,116
+Pior: as texturas não são apenas armazenadas; estão constantemente a ser amostradas,
+
+61
+00:04:11,116 --> 00:04:15,323
+por isso a fatura da largura de banda vence a cada fotograma.
+
+62
+00:04:15,323 --> 00:04:18,954
+E o hardware nem sempre esteve disposto a pagar.
+
+63
+00:04:18,954 --> 00:04:24,526
+As GPU mais antigas e móveis não tinham texturas de meio flutuante de todo,
+
+64
+00:04:24,526 --> 00:04:26,914
+ou armazenavam-nas mas não as filtravam,
+
+65
+00:04:26,914 --> 00:04:30,497
+ou cobravam tanto que o orçamento rebentava na mesma.
+
+66
+00:04:30,497 --> 00:04:34,301
+É nessa lacuna que vive o resto desta família.
+
+67
+00:04:34,301 --> 00:04:38,939
+Onde o meio flutuante está disponível, é simplesmente a resposta — luz,
+
+68
+00:04:38,939 --> 00:04:41,258
+armazenada como luz, nada para descodificar.
+
+69
+00:04:41,258 --> 00:04:46,040
+E em disco, a luz armazenada como luz ainda precisa de um sítio onde viver.
+
+70
+00:04:46,040 --> 00:04:50,447
+Um formato de trabalho não é um ficheiro: um ficheiro é guardado,
+
+71
+00:04:50,447 --> 00:04:51,548
+enviado e arquivado,
+
+72
+00:04:51,548 --> 00:04:56,323
+e anos depois será aberto por ferramentas que nunca conheceram o teu renderizador.
+
+73
+00:04:56,323 --> 00:04:58,867
+O meio flutuante encontrou essa casa cedo —
+
+74
+00:04:58,867 --> 00:05:02,683
+um formato de ficheiro desenhado à volta dele desde o primeiro byte,
+
+75
+00:05:02,683 --> 00:05:04,910
+construído dentro de um estúdio de cinema.
+
+76
+00:05:04,910 --> 00:05:10,845
+A história HDR termina com o próprio número: luz, armazenada como luz.

@@ -1,0 +1,247 @@
+1
+00:00:00,000 --> 00:00:04,352
+La confession de l'épisode précédent avait un reste : la clôture grillagée,
+
+2
+00:00:04,352 --> 00:00:07,978
+la branche découpée dans une texture par un test alpha.
+
+3
+00:00:07,978 --> 00:00:12,566
+La découpe se décide par pixel — chaque échantillon survit, ou aucun —
+
+4
+00:00:12,566 --> 00:00:18,565
+donc le bord de la découpe ne reçoit aucun fondu, et il rampe quand la vue bouge.
+
+5
+00:00:18,565 --> 00:00:21,739
+Mais regardez ce que le test alpha jette.
+
+6
+00:00:21,739 --> 00:00:27,264
+Le pixel de bord de la texture n'a jamais été simplement feuille ou pas feuille :
+
+7
+00:00:27,264 --> 00:00:32,098
+son alpha enregistre une fraction — la feuille couvre autant du pixel, pas plus.
+
+8
+00:00:32,098 --> 00:00:36,174
+Le test arrondit cette fraction à tout ou rien.
+
+9
+00:00:36,174 --> 00:00:39,696
+L'alpha-to-coverage est le refus d'arrondir.
+
+10
+00:00:39,696 --> 00:00:41,119
+Il garde la fraction,
+
+11
+00:00:41,119 --> 00:00:46,455
+et la paie dans la seule monnaie que l'épisode précédent a frappée : la couverture,
+
+12
+00:00:46,455 --> 00:00:47,522
+échantillon par échantillon.
+
+13
+00:00:48,250 --> 00:00:53,758
+La clôture se dessine exactement comme avant — un ombrage par pixel,
+
+14
+00:00:53,758 --> 00:00:56,054
+le marché du MSAA intact.
+
+15
+00:00:56,054 --> 00:00:57,399
+Mais activez l'alpha-to-coverage,
+
+16
+00:00:57,399 --> 00:01:02,781
+et l'alpha de l'ombrage cesse d'être une note de passage ou d'échec
+
+17
+00:01:02,781 --> 00:01:04,576
+et devient un budget.
+
+18
+00:01:04,576 --> 00:01:08,434
+Le matériel le convertit en un masque de couverture :
+
+19
+00:01:08,434 --> 00:01:12,293
+une part des échantillons du pixel, en proportion de l'alpha.
+
+20
+00:01:12,293 --> 00:01:15,076
+Un alpha de un couvre chaque échantillon.
+
+21
+00:01:15,076 --> 00:01:17,446
+Un alpha de zéro n'en couvre aucun.
+
+22
+00:01:17,446 --> 00:01:21,815
+Un alpha d'un demi, à quatre échantillons, en couvre deux.
+
+23
+00:01:21,815 --> 00:01:25,864
+Ce masque se combine avec la couverture propre du triangle —
+
+24
+00:01:25,864 --> 00:01:31,017
+un échantillon doit être à l'intérieur de la géométrie et choisi par l'alpha —
+
+25
+00:01:31,017 --> 00:01:35,066
+et les échantillons choisis sont écrits avec la couleur du pixel
+
+26
+00:01:35,066 --> 00:01:38,011
+et leur propre profondeur, comme une géométrie opaque.
+
+27
+00:01:38,011 --> 00:01:41,772
+Aucune spécification ne dicte quels échantillons sont choisis.
+
+28
+00:01:41,772 --> 00:01:46,647
+Les garanties ne portent que sur le nombre : aucun à zéro, tous à un,
+
+29
+00:01:46,647 --> 00:01:48,598
+et ça monte entre les deux.
+
+30
+00:01:48,598 --> 00:01:52,239
+Le motif appartient au matériel — habituellement un tramage —
+
+31
+00:01:52,239 --> 00:01:55,880
+donc les échantillons choisis se dispersent au lieu de s'agglutiner.
+
+32
+00:01:56,607 --> 00:01:58,351
+Maintenant, la résolution —
+
+33
+00:01:58,351 --> 00:02:03,150
+la moyenne qui termine chaque pixel multi-échantillonné — fait le reste.
+
+34
+00:02:03,150 --> 00:02:08,032
+Un pixel de bord dont l'alpha couvrait trois de ses huit échantillons aboutit dans
+
+35
+00:02:08,032 --> 00:02:12,217
+l'image finie à trois huitièmes de feuille et cinq huitièmes de ce
+
+36
+00:02:12,217 --> 00:02:17,448
+qui se tient derrière : le fondu que le test alpha ne pouvait pas donner,
+
+37
+00:02:17,448 --> 00:02:19,890
+calculé sans une seule opération de mélange.
+
+38
+00:02:19,890 --> 00:02:23,030
+Et parce que les échantillons couverts portent une profondeur,
+
+39
+00:02:23,030 --> 00:02:25,821
+les découpes qui se chevauchent se trient d'elles-mêmes,
+
+40
+00:02:25,821 --> 00:02:26,868
+échantillon par échantillon.
+
+41
+00:02:26,868 --> 00:02:31,564
+Dessinez la clôture avant la haie ou après elle — l'image qui en sort est la même.
+
+42
+00:02:31,564 --> 00:02:35,281
+Aucun tri, aucun ordre de dessin, aucune passe spéciale.
+
+43
+00:02:35,281 --> 00:02:39,337
+C'est le truc de la porte moustiquaire de l'épisode vingt-huit,
+
+44
+00:02:39,337 --> 00:02:42,176
+reconstruit à l'intérieur du pixel : là,
+
+45
+00:02:42,176 --> 00:02:46,232
+un motif de pixels entiers feignait une transparence ; ici,
+
+46
+00:02:46,232 --> 00:02:50,694
+le motif est tissé d'échantillons, et l'alpha lui-même tient le pochoir.
+
+47
+00:02:50,694 --> 00:02:54,853
+Le feuillage dense, les clôtures, les cheveux — des surfaces faites de trous —
+
+48
+00:02:54,853 --> 00:02:56,933
+sont là où il gagne sa place.
+
+49
+00:02:57,665 --> 00:02:59,861
+La facture arrive par niveaux.
+
+50
+00:02:59,861 --> 00:03:05,481
+Quatre échantillons achètent cinq alphas et pas un de plus — zéro, un quart,
+
+51
+00:03:05,481 --> 00:03:07,890
+un demi, trois quarts, un —
+
+52
+00:03:07,890 --> 00:03:11,904
+donc un doux dégradé d'alpha gravit un escalier de couverture.
+
+53
+00:03:11,904 --> 00:03:17,090
+Le tramage qui disperse les échantillons transforme les fondus doux en un grain fin
+
+54
+00:03:17,090 --> 00:03:21,535
+et visible, et une vue en mouvement peut faire scintiller le motif.
+
+55
+00:03:21,535 --> 00:03:26,198
+Deux couches translucides sur un même pixel se partagent ses échantillons par la
+
+56
+00:03:26,198 --> 00:03:29,067
+profondeur, et non par l'équation de mélange —
+
+57
+00:03:29,067 --> 00:03:31,937
+une approximation qui ne devient honnête qu'à mesure
+
+58
+00:03:31,937 --> 00:03:33,730
+que le nombre d'échantillons grimpe.
+
+59
+00:03:33,730 --> 00:03:38,498
+Et il n'en existe aucune version sans multi-échantillonnage : pas d'échantillons,
+
+60
+00:03:38,498 --> 00:03:40,665
+pas de couverture à dépenser.
+
+61
+00:03:40,665 --> 00:03:44,099
+La méthode suivante abandonne entièrement les échantillons,
+
+62
+00:03:44,099 --> 00:03:48,513
+et répare l'image une fois terminée : le FXAA.

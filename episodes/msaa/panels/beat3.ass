@@ -1,0 +1,55 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 61 858 l 659 858 b 667 858 673 864 673 872 l 673 961 b 673 969 667 975 659 975 l 61 975 b 53 975 47 969 47 961 l 47 872 b 47 864 53 858 61 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:03.89,Cap,,0,0,0,,That is the whole trick, and\Nnotice where the money went.
+Dialogue: 0,0:00:03.89,0:00:08.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 32 858 l 688 858 b 696 858 702 864 702 872 l 702 961 b 702 969 696 975 688 975 l 32 975 b 24 975 18 969 18 961 l 18 872 b 18 864 24 858 32 858{\p0}
+Dialogue: 1,0:00:03.89,0:00:08.44,Cap,,0,0,0,,The interiors of triangles — most\Nof the screen, most of the time —
+Dialogue: 0,0:00:08.44,0:00:12.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 45 858 l 675 858 b 682 858 689 864 689 872 l 689 961 b 689 969 682 975 675 975 l 45 975 b 38 975 31 969 31 961 l 31 872 b 31 864 38 858 45 858{\p0}
+Dialogue: 1,0:00:08.44,0:00:12.65,Cap,,0,0,0,,cost barely more than no\Nanti-aliasing at all: one shading,
+Dialogue: 0,0:00:12.65,0:00:15.30,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 57 910 l 663 910 b 671 910 677 916 677 924 l 677 961 b 677 969 671 975 663 975 l 57 975 b 49 975 43 969 43 961 l 43 924 b 43 916 49 910 57 910{\p0}
+Dialogue: 1,0:00:12.65,0:00:15.30,Cap,,0,0,0,,replicated across the samples.
+Dialogue: 0,0:00:15.30,0:00:18.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 72 858 l 648 858 b 656 858 662 864 662 872 l 662 961 b 662 969 656 975 648 975 l 72 975 b 64 975 58 969 58 961 l 58 872 b 58 864 64 858 72 858{\p0}
+Dialogue: 1,0:00:15.30,0:00:18.41,Cap,,0,0,0,,Only edge pixels do anything\Ninteresting,
+Dialogue: 0,0:00:18.41,0:00:20.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 910 l 668 910 b 675 910 682 916 682 924 l 682 961 b 682 969 675 975 668 975 l 52 975 b 45 975 38 969 38 961 l 38 924 b 38 916 45 910 52 910{\p0}
+Dialogue: 1,0:00:18.41,0:00:20.98,Cap,,0,0,0,,and even they shade just once.
+Dialogue: 0,0:00:20.98,0:00:23.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 86 858 l 634 858 b 642 858 648 864 648 872 l 648 961 b 648 969 642 975 634 975 l 86 975 b 78 975 72 969 72 961 l 72 872 b 72 864 78 858 86 858{\p0}
+Dialogue: 1,0:00:20.98,0:00:23.50,Cap,,0,0,0,,What you buy is exactly the\Nartifact
+Dialogue: 0,0:00:23.50,0:00:27.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 55 858 l 665 858 b 673 858 679 864 679 872 l 679 961 b 679 969 673 975 665 975 l 55 975 b 47 975 41 969 41 961 l 41 872 b 41 864 47 858 55 858{\p0}
+Dialogue: 1,0:00:23.50,0:00:27.22,Cap,,0,0,0,,that shouted loudest in the last\Ntwo episodes:
+Dialogue: 0,0:00:27.22,0:00:29.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 102 858 l 618 858 b 625 858 632 864 632 872 l 632 961 b 632 969 625 975 618 975 l 102 975 b 95 975 88 969 88 961 l 88 872 b 88 864 95 858 102 858{\p0}
+Dialogue: 1,0:00:27.22,0:00:29.72,Cap,,0,0,0,,the geometric edge — the\Nsilhouette,
+Dialogue: 0,0:00:29.72,0:00:33.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 67 858 l 653 858 b 661 858 667 864 667 872 l 667 961 b 667 969 661 975 653 975 l 67 975 b 59 975 53 969 53 961 l 53 872 b 53 864 59 858 67 858{\p0}
+Dialogue: 1,0:00:29.72,0:00:33.78,Cap,,0,0,0,,the staircase on every model,\Nbuilding and railing.
+Dialogue: 0,0:00:33.78,0:00:36.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 67 858 l 653 858 b 660 858 667 864 667 872 l 667 961 b 667 969 660 975 653 975 l 67 975 b 60 975 53 969 53 961 l 53 872 b 53 864 60 858 67 858{\p0}
+Dialogue: 1,0:00:33.78,0:00:36.54,Cap,,0,0,0,,Even geometry thinner than a\Npixel,
+Dialogue: 0,0:00:36.54,0:00:38.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 60 910 l 660 910 b 667 910 674 916 674 924 l 674 961 b 674 969 667 975 660 975 l 60 975 b 53 975 46 969 46 961 l 46 924 b 46 916 53 910 60 910{\p0}
+Dialogue: 1,0:00:36.54,0:00:38.87,Cap,,0,0,0,,the distant mast or railing wire
+Dialogue: 0,0:00:38.87,0:00:42.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 103 858 l 617 858 b 625 858 631 864 631 872 l 631 961 b 631 969 625 975 617 975 l 103 975 b 95 975 89 969 89 961 l 89 872 b 89 864 95 858 103 858{\p0}
+Dialogue: 1,0:00:38.87,0:00:42.94,Cap,,0,0,0,,that plain rendering drops\Nentirely, can survive:
+Dialogue: 0,0:00:42.94,0:00:45.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 83 910 l 637 910 b 645 910 651 916 651 924 l 651 961 b 651 969 645 975 637 975 l 83 975 b 75 975 69 969 69 961 l 69 924 b 69 916 75 910 83 910{\p0}
+Dialogue: 1,0:00:42.94,0:00:45.15,Cap,,0,0,0,,if a sample point lands on it,
+Dialogue: 0,0:00:45.15,0:00:49.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 693 858 699 864 699 872 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 872 b 21 864 27 858 35 858{\p0}
+Dialogue: 1,0:00:45.15,0:00:49.96,Cap,,0,0,0,,it registers its fraction in the final\Naverage instead of vanishing.
+Dialogue: 0,0:00:49.96,0:00:52.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 910 l 683 910 b 691 910 697 916 697 924 l 697 961 b 697 969 691 975 683 975 l 37 975 b 29 975 23 969 23 961 l 23 924 b 23 916 29 910 37 910{\p0}
+Dialogue: 1,0:00:49.96,0:00:52.39,Cap,,0,0,0,,For the era of forward rendering,
+Dialogue: 0,0:00:52.39,0:00:56.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 64 858 l 656 858 b 664 858 670 864 670 872 l 670 961 b 670 969 664 975 656 975 l 64 975 b 56 975 50 969 50 961 l 50 872 b 50 864 56 858 64 858{\p0}
+Dialogue: 1,0:00:52.39,0:00:56.04,Cap,,0,0,0,,this was the sweet spot of the\Nentire section:
+Dialogue: 0,0:00:56.04,0:01:00.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 858 l 689 858 b 697 858 703 864 703 872 l 703 961 b 703 969 697 975 689 975 l 31 975 b 23 975 17 969 17 961 l 17 872 b 17 864 23 858 31 858{\p0}
+Dialogue: 1,0:00:56.04,0:01:00.59,Cap,,0,0,0,,most of supersampling's edge\Nquality at a small multiple of plain
+Dialogue: 0,0:01:00.59,0:01:04.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 68 858 l 652 858 b 660 858 666 864 666 872 l 666 961 b 666 969 660 975 652 975 l 68 975 b 60 975 54 969 54 961 l 54 872 b 54 864 60 858 68 858{\p0}
+Dialogue: 1,0:01:00.59,0:01:04.67,Cap,,0,0,0,,rendering's cost — the extra\Nmemory traffic stays modest,
+Dialogue: 0,0:01:04.67,0:01:09.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 47 858 l 673 858 b 680 858 687 864 687 872 l 687 961 b 687 969 680 975 673 975 l 47 975 b 40 975 33 969 33 961 l 33 872 b 33 864 40 858 47 858{\p0}
+Dialogue: 1,0:01:04.67,0:01:09.15,Cap,,0,0,0,,because depth and color at the\Nsample points compress well —
+Dialogue: 0,0:01:09.15,0:01:13.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 75 858 l 645 858 b 652 858 659 864 659 872 l 659 961 b 659 969 652 975 645 975 l 75 975 b 68 975 61 969 61 961 l 61 872 b 61 864 68 858 75 858{\p0}
+Dialogue: 1,0:01:09.15,0:01:13.22,Cap,,0,0,0,,built into the hardware,\Nessentially free to switch on.
+Dialogue: 0,0:01:13.22,0:01:17.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 858 l 684 858 b 692 858 698 864 698 872 l 698 961 b 698 969 692 975 684 975 l 36 975 b 28 975 22 969 22 961 l 22 872 b 22 864 28 858 36 858{\p0}
+Dialogue: 1,0:01:13.22,0:01:17.35,Cap,,0,0,0,,Geometry edges, solved — as\Nlong as the problem is geometry.

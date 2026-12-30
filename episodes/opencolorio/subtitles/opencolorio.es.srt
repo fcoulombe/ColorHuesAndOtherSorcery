@@ -1,0 +1,291 @@
+1
+00:00:00,000 --> 00:00:03,286
+La composición en luz lineal solo funciona
+
+2
+00:00:03,286 --> 00:00:10,326
+si cada programa de la cadena está de acuerdo en lo que significan los números.
+
+3
+00:00:10,326 --> 00:00:15,312
+Un render salía del renderizador y pasaba por el compositor,
+
+4
+00:00:15,312 --> 00:00:21,794
+la herramienta de pintura, la suite de etalonaje y la pantalla de revisión,
+
+5
+00:00:21,794 --> 00:00:25,783
+y en cada entrega algo tenía que adivinar.
+
+6
+00:00:25,783 --> 00:00:30,851
+El mismo fotograma podía verse bien en una ventana y mal en la siguiente,
+
+7
+00:00:30,851 --> 00:00:34,109
+y nadie podía decir qué ventana decía la verdad.
+
+8
+00:00:34,109 --> 00:00:41,601
+Un cielo ajustado en la revisión de la mañana podía ser un cielo ligeramente
+
+9
+00:00:41,601 --> 00:00:48,022
+distinto por la tarde, y la diferencia nunca estaba en el cielo.
+
+10
+00:00:48,022 --> 00:00:53,795
+Una textura pintada en una máquina llegaba a otra con sus colores discretamente
+
+11
+00:00:53,795 --> 00:00:56,904
+desplazados, y la corrección era saber popular,
+
+12
+00:00:56,904 --> 00:01:00,457
+transmitido de artista en artista como un rumor.
+
+13
+00:01:00,457 --> 00:01:04,151
+Cada estudio tapaba los huecos con su propio pegamento,
+
+14
+00:01:04,151 --> 00:01:08,667
+y el pegamento nunca viajaba: envía el plano a otra empresa,
+
+15
+00:01:08,667 --> 00:01:11,130
+y el parcheo empezaba de nuevo.
+
+16
+00:01:11,130 --> 00:01:15,152
+Lo que la industria necesitaba no era otro espacio de color.
+
+17
+00:01:15,152 --> 00:01:17,650
+Necesitaba una pieza de maquinaria compartida:
+
+18
+00:01:17,650 --> 00:01:20,563
+una biblioteca que cada aplicación pudiera integrar,
+
+19
+00:01:20,563 --> 00:01:26,391
+para que la conversión entre dos espacios fuera la misma conversión en todas partes.
+
+20
+00:01:26,391 --> 00:01:29,261
+Esa maquinaria es OpenColorIO.
+
+21
+00:01:29,993 --> 00:01:38,613
+El corazón de OpenColorIO es un solo archivo de texto plano: la configuración,
+
+22
+00:01:38,613 --> 00:01:39,276
+config.ocio.
+
+23
+00:01:39,276 --> 00:01:43,841
+Una configuración escribe todo lo que una producción ha decidido sobre el color.
+
+24
+00:01:43,841 --> 00:01:48,726
+Enumera los espacios de color en juego (los espacios de cámara,
+
+25
+00:01:48,726 --> 00:01:54,055
+el espacio de trabajo, los espacios de visualización) y, para cada espacio,
+
+26
+00:01:54,055 --> 00:01:56,276
+lo que significan sus números.
+
+27
+00:01:56,276 --> 00:02:02,223
+Asigna roles: este espacio es el espacio lineal de escena,
+
+28
+00:02:02,223 --> 00:02:11,145
+ese es para elegir colores, este otro guarda datos que no son color en absoluto.
+
+29
+00:02:11,145 --> 00:02:16,691
+Describe las pantallas que posee el estudio y las vistas que ofrece cada pantalla:
+
+30
+00:02:16,691 --> 00:02:19,464
+el renderizado estilo cine para la revisión,
+
+31
+00:02:19,464 --> 00:02:22,236
+la vista log para comprobar los números,
+
+32
+00:02:22,236 --> 00:02:25,406
+la vista cruda que muestra la escena intacta.
+
+33
+00:02:25,406 --> 00:02:29,902
+Puede llevar looks: transformaciones creativas con nombre que pertenecen a la obra,
+
+34
+00:02:29,902 --> 00:02:31,776
+no a un solo plano.
+
+35
+00:02:31,776 --> 00:02:36,789
+Y guarda reglas para adivinar el espacio de un archivo por su nombre,
+
+36
+00:02:36,789 --> 00:02:42,189
+para que una textura que llega etiquetada se lea como lo que dice ser.
+
+37
+00:02:42,189 --> 00:02:46,770
+Una aplicación carga la configuración (normalmente dirigida a ella por una sola
+
+38
+00:02:46,770 --> 00:02:49,824
+variable de entorno) y, a partir de ahí,
+
+39
+00:02:49,824 --> 00:02:54,406
+la aplicación ya no decide las cuestiones de color por sí misma.
+
+40
+00:02:54,406 --> 00:02:58,854
+Pide a OpenColorIO que convierta este espacio en ese otro,
+
+41
+00:02:58,854 --> 00:03:05,971
+y compila la cadena de transformaciones en el acto, optimizada para la CPU o la GPU.
+
+42
+00:03:05,971 --> 00:03:09,297
+Cambia la obra, y cambias la configuración.
+
+43
+00:03:09,297 --> 00:03:09,993
+No el software.
+
+44
+00:03:10,720 --> 00:03:14,429
+OpenColorIO comenzó en 2003, dentro de Sony Pictures Imageworks,
+
+45
+00:03:14,429 --> 00:03:20,198
+como la respuesta de ese estudio al problema con el que abrió este episodio.
+
+46
+00:03:20,198 --> 00:03:25,148
+Se ganó su lugar en las películas del estudio (Spider-Man 2, Surf's Up,
+
+47
+00:03:25,148 --> 00:03:26,290
+Lluvia de albóndigas,
+
+48
+00:03:26,290 --> 00:03:32,382
+Alicia en el país de las maravillas) y en 2011 el estudio publicó la versión 1.0,
+
+49
+00:03:32,382 --> 00:03:34,285
+con su código fuente, abiertamente.
+
+50
+00:03:34,285 --> 00:03:43,929
+El trabajo recogió un Premio de la Academia al logro científico y técnico,
+
+51
+00:03:43,929 --> 00:03:52,090
+y el resto de la industria hizo el resto: Nuke, Maya,
+
+52
+00:03:52,090 --> 00:03:58,024
+Blender y Unreal Engine funcionan hoy con él.
+
+53
+00:03:58,024 --> 00:04:03,209
+En 2019 el proyecto se trasladó a terreno neutral,
+
+54
+00:04:03,209 --> 00:04:08,970
+convirtiéndose en el segundo proyecto de la Academy Software Foundation,
+
+55
+00:04:08,970 --> 00:04:10,698
+junto a OpenEXR.
+
+56
+00:04:10,698 --> 00:04:13,887
+Ya ningún estudio es dueño de la maquinaria;
+
+57
+00:04:13,887 --> 00:04:19,068
+los desarrolladores y las empresas que la usan cada día la dirigen juntos.
+
+58
+00:04:19,799 --> 00:04:27,438
+La versión dos, publicada en 2021, reconstruyó la sala de máquinas:
+
+59
+00:04:27,438 --> 00:04:31,604
+procesamiento más rápido en la GPU,
+
+60
+00:04:31,604 --> 00:04:37,159
+transformaciones descritas matemáticamente y no solo como tablas,
+
+61
+00:04:37,159 --> 00:04:44,103
+pantallas y vistas declaradas como funcionan realmente los pipelines modernos.
+
+62
+00:04:44,103 --> 00:04:46,586
+Es indiferente a los formatos de LUT:
+
+63
+00:04:46,586 --> 00:04:50,842
+sean cuales sean las tablas que un estudio ya posee, puede leerlas.
+
+64
+00:04:50,842 --> 00:04:53,878
+E hizo algo discretamente radical:
+
+65
+00:04:53,878 --> 00:04:58,734
+incluyó configuraciones terminadas dentro de la propia biblioteca.
+
+66
+00:04:58,734 --> 00:05:05,567
+Un estudio sigue escribiendo su propia configuración para su propia obra,
+
+67
+00:05:05,567 --> 00:05:13,022
+pero un equipo pequeño puede ahora partir de las configuraciones ACES integradas,
+
+68
+00:05:13,022 --> 00:05:19,234
+una compacta y otra más completa, y crecer desde ahí.
+
+69
+00:05:19,234 --> 00:05:24,360
+Ese último punto importa, porque una configuración es un vehículo,
+
+70
+00:05:24,360 --> 00:05:28,973
+y su carga más importante merece un episodio propio.
+
+71
+00:05:28,973 --> 00:05:31,821
+OpenColorIO es la fontanería.
+
+72
+00:05:31,821 --> 00:05:36,054
+Lo que fluye por ella, en la mayoría de las producciones cinematográficas de hoy,
+
+73
+00:05:36,054 --> 00:05:38,473
+es ACES, y ACES es el siguiente episodio.

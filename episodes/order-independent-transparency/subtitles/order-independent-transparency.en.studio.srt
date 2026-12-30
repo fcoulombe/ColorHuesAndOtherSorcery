@@ -1,0 +1,279 @@
+1
+00:00:10,000 --> 00:00:11,348
+Three episodes ago,
+
+2
+00:00:11,348 --> 00:00:14,957
+the painter's algorithm gave transparency its rule:
+
+3
+00:00:14,957 --> 00:00:19,326
+draw back to front, and the over operator does the rest.
+
+4
+00:00:19,326 --> 00:00:24,217
+A renderer sorts objects — one depth per object, its center —
+
+5
+00:00:24,217 --> 00:00:26,891
+while the correct order is per-pixel,
+
+6
+00:00:26,891 --> 00:00:31,065
+and the two disagree the moment surfaces intersect.
+
+7
+00:00:31,065 --> 00:00:34,717
+Two panes of glass crossing each other trade places along the
+
+8
+00:00:34,717 --> 00:00:38,283
+seam: each is in front of the other, somewhere.
+
+9
+00:00:38,283 --> 00:00:42,848
+Add a third and the order can cycle — this pane over that one,
+
+10
+00:00:42,848 --> 00:00:45,891
+that one over the third, the third over the first —
+
+11
+00:00:45,891 --> 00:00:48,239
+a loop with no beginning.
+
+12
+00:00:48,239 --> 00:00:52,870
+Particles inside a glass volume interleave with its faces the same
+
+13
+00:00:52,870 --> 00:00:53,826
+way.
+
+14
+00:00:53,826 --> 00:00:56,565
+For these pixels every order is wrong —
+
+15
+00:00:56,565 --> 00:00:59,413
+differently with each draw order.
+
+16
+00:00:59,413 --> 00:01:03,022
+The family that answers anyway: order-independent transparency.
+
+17
+00:01:03,746 --> 00:01:07,529
+The exact answers exist; they bill by the layer.
+
+18
+00:01:07,529 --> 00:01:11,485
+Depth peeling re-renders the scene, pass after pass:
+
+19
+00:01:11,485 --> 00:01:15,116
+each pass keeps the nearest surface unclaimed —
+
+20
+00:01:15,116 --> 00:01:18,616
+pass one peels the front layer, pass two the next —
+
+21
+00:01:18,616 --> 00:01:23,420
+until every layer stands in a row, to composite back to front.
+
+22
+00:01:23,420 --> 00:01:27,942
+The price: one full pass over the scene for every layer.
+
+23
+00:01:27,942 --> 00:01:30,898
+Per-pixel linked lists take the other road:
+
+24
+00:01:30,898 --> 00:01:34,876
+one pass stores every fragment — color, alpha, depth —
+
+25
+00:01:34,876 --> 00:01:37,224
+on a list for its pixel;
+
+26
+00:01:37,224 --> 00:01:40,855
+a second pass sorts each list and composites it.
+
+27
+00:01:40,855 --> 00:01:45,442
+Exact again, and the memory grows with the fragment count:
+
+28
+00:01:45,442 --> 00:01:49,050
+size the pool for the worst frame and it sits empty;
+
+29
+00:01:49,050 --> 00:01:52,246
+size it for the average and a busy frame overflows
+
+30
+00:01:52,246 --> 00:01:54,094
+and drops fragments.
+
+31
+00:01:54,094 --> 00:01:56,181
+Correct is not the problem.
+
+32
+00:01:56,181 --> 00:01:59,181
+Correct, at sixty frames a second, is.
+
+33
+00:01:59,906 --> 00:02:03,819
+What ships is an approximation with a beautiful property.
+
+34
+00:02:03,819 --> 00:02:05,167
+In twenty thirteen,
+
+35
+00:02:05,167 --> 00:02:09,776
+McGuire and Bavoil published weighted blended transparency.
+
+36
+00:02:09,776 --> 00:02:12,080
+Draw them in any order at all.
+
+37
+00:02:12,080 --> 00:02:14,971
+Each fragment adds its premultiplied color,
+
+38
+00:02:14,971 --> 00:02:17,754
+scaled by a depth-shrinking weight,
+
+39
+00:02:17,754 --> 00:02:22,058
+to an accumulation buffer — its weighted alpha with it.
+
+40
+00:02:22,058 --> 00:02:23,906
+A second buffer starts at one
+
+41
+00:02:23,906 --> 00:02:28,297
+and multiplies in one minus alpha for every fragment,
+
+42
+00:02:28,297 --> 00:02:30,710
+ending with the background's surviving share,
+
+43
+00:02:30,710 --> 00:02:34,080
+the one exact part of the answer.
+
+44
+00:02:34,080 --> 00:02:38,276
+McGuire and Bavoil named that share the revealage.
+
+45
+00:02:38,276 --> 00:02:40,080
+A final pass divides them
+
+46
+00:02:40,080 --> 00:02:44,167
+and lays the result over the background by the revealage.
+
+47
+00:02:44,167 --> 00:02:47,819
+Sums and products do not care about arrival order,
+
+48
+00:02:47,819 --> 00:02:50,710
+so the image cannot depend on it.
+
+49
+00:02:50,710 --> 00:02:54,580
+The honesty: an average wearing depth as a hint,
+
+50
+00:02:54,580 --> 00:02:56,558
+not true occlusion.
+
+51
+00:02:56,558 --> 00:03:00,558
+A faint far layer can bleed through a nearly opaque near
+
+52
+00:03:00,558 --> 00:03:04,754
+one: nothing multiplied it by one minus the near alpha.
+
+53
+00:03:05,476 --> 00:03:08,324
+This is the transparency that ships.
+
+54
+00:03:08,324 --> 00:03:11,019
+Particle systems — smoke, sparks, spray —
+
+55
+00:03:11,019 --> 00:03:13,715
+are drawn this way in real engines,
+
+56
+00:03:13,715 --> 00:03:16,193
+because particles intersect constantly,
+
+57
+00:03:16,193 --> 00:03:18,672
+and sorting them pops.
+
+58
+00:03:18,672 --> 00:03:22,824
+Glass and hair cards lean on the same family of tricks:
+
+59
+00:03:22,824 --> 00:03:25,759
+geometry that crosses itself cannot be sorted,
+
+60
+00:03:25,759 --> 00:03:28,063
+so it is accumulated.
+
+61
+00:03:28,063 --> 00:03:30,498
+One idea, three costumes:
+
+62
+00:03:30,498 --> 00:03:33,280
+peeling buys the true order layer by layer,
+
+63
+00:03:33,280 --> 00:03:38,541
+lists buy it fragment by fragment, and the weighted blend declines,
+
+64
+00:03:38,541 --> 00:03:40,715
+approximating it from sums.
+
+65
+00:03:40,715 --> 00:03:44,085
+All three chase the composite Porter-Duff wrote down in
+
+66
+00:03:44,085 --> 00:03:47,715
+Episode Twenty-Four — the over operator —
+
+67
+00:03:47,715 --> 00:03:51,346
+without ever producing the order over demands.
+
+68
+00:03:51,346 --> 00:03:54,911
+And one blend family never needed the order at all:
+
+69
+00:03:54,911 --> 00:03:59,585
+addition commutes — swap the layers and the sum is the sum.
+
+70
+00:03:59,585 --> 00:04:01,063
+That is the next episode.

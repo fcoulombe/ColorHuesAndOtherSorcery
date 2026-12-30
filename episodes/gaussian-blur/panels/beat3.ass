@@ -1,0 +1,63 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 115 858 l 605 858 b 612 858 619 864 619 872 l 619 961 b 619 969 612 975 605 975 l 115 975 b 108 975 101 969 101 961 l 101 872 b 101 864 108 858 115 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:02.85,Cap,,0,0,0,,A wide Gaussian sounds\Nexpensive.
+Dialogue: 0,0:00:02.85,0:00:07.43,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 71 858 l 649 858 b 657 858 663 864 663 872 l 663 961 b 663 969 657 975 649 975 l 71 975 b 63 975 57 969 57 961 l 57 872 b 57 864 63 858 71 858{\p0}
+Dialogue: 1,0:00:02.85,0:00:07.43,Cap,,0,0,0,,A sigma of eight wants a grid\Nsome forty-nine cells across,
+Dialogue: 0,0:00:07.43,0:00:10.37,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 108 858 l 612 858 b 619 858 626 864 626 872 l 626 961 b 626 969 619 975 612 975 l 108 975 b 101 975 94 969 94 961 l 94 872 b 94 864 101 858 108 858{\p0}
+Dialogue: 1,0:00:07.43,0:00:10.37,Cap,,0,0,0,,and forty-nine squared is\Ntwenty-four hundred
+Dialogue: 0,0:00:10.37,0:00:12.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 116 910 l 604 910 b 612 910 618 916 618 924 l 618 961 b 618 969 612 975 604 975 l 116 975 b 108 975 102 969 102 961 l 102 924 b 102 916 108 910 116 910{\p0}
+Dialogue: 1,0:00:10.37,0:00:12.61,Cap,,0,0,0,,multiplications per pixel.
+Dialogue: 0,0:00:12.61,0:00:15.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 51 858 l 669 858 b 676 858 683 864 683 872 l 683 961 b 683 969 676 975 669 975 l 51 975 b 44 975 37 969 37 961 l 37 872 b 37 864 44 858 51 858{\p0}
+Dialogue: 1,0:00:12.61,0:00:15.70,Cap,,0,0,0,,The rescue is the bell's neatest\Ntrick.
+Dialogue: 0,0:00:15.70,0:00:19.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 858 l 689 858 b 697 858 703 864 703 872 l 703 961 b 703 969 697 975 689 975 l 31 975 b 23 975 17 969 17 961 l 17 872 b 17 864 23 858 31 858{\p0}
+Dialogue: 1,0:00:15.70,0:00:19.83,Cap,,0,0,0,,The two-dimensional Gaussian is\Nexactly the product of two
+Dialogue: 0,0:00:19.83,0:00:23.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 858 l 684 858 b 691 858 698 864 698 872 l 698 961 b 698 969 691 975 684 975 l 36 975 b 29 975 22 969 22 961 l 22 872 b 22 864 29 858 36 858{\p0}
+Dialogue: 1,0:00:19.83,0:00:23.15,Cap,,0,0,0,,one-dimensional Gaussians, one\Nper axis —
+Dialogue: 0,0:00:23.15,0:00:26.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 910 l 687 910 b 695 910 701 916 701 924 l 701 961 b 701 969 695 975 687 975 l 33 975 b 25 975 19 969 19 961 l 19 924 b 19 916 25 910 33 910{\p0}
+Dialogue: 1,0:00:23.15,0:00:26.15,Cap,,0,0,0,,so the big grid never has to exist.
+Dialogue: 0,0:00:26.15,0:00:29.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 130 858 l 590 858 b 598 858 604 864 604 872 l 604 961 b 604 969 598 975 590 975 l 130 975 b 122 975 116 969 116 961 l 116 872 b 116 864 122 858 130 858{\p0}
+Dialogue: 1,0:00:26.15,0:00:29.70,Cap,,0,0,0,,Blur every row with the\None-dimensional bell,
+Dialogue: 0,0:00:29.70,0:00:33.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 68 858 l 652 858 b 660 858 666 864 666 872 l 666 961 b 666 969 660 975 652 975 l 68 975 b 60 975 54 969 54 961 l 54 872 b 54 864 60 858 68 858{\p0}
+Dialogue: 1,0:00:29.70,0:00:33.48,Cap,,0,0,0,,then blur every column of the\Nresult with the same bell,
+Dialogue: 0,0:00:33.48,0:00:37.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 57 858 l 663 858 b 671 858 677 864 677 872 l 677 961 b 677 969 671 975 663 975 l 57 975 b 49 975 43 969 43 961 l 43 872 b 43 864 49 858 57 858{\p0}
+Dialogue: 1,0:00:33.48,0:00:37.00,Cap,,0,0,0,,and the outcome is identical to\Nthe full two-dimensional
+Dialogue: 0,0:00:37.00,0:00:38.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 213 910 l 507 910 b 514 910 521 916 521 924 l 521 961 b 521 969 514 975 507 975 l 213 975 b 206 975 199 969 199 961 l 199 924 b 199 916 206 910 213 910{\p0}
+Dialogue: 1,0:00:37.00,0:00:38.22,Cap,,0,0,0,,convolution —
+Dialogue: 0,0:00:38.22,0:00:41.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 83 858 l 637 858 b 645 858 651 864 651 872 l 651 961 b 651 969 645 975 637 975 l 83 975 b 75 975 69 969 69 961 l 69 872 b 69 864 75 858 83 858{\p0}
+Dialogue: 1,0:00:38.22,0:00:41.98,Cap,,0,0,0,,at forty-nine plus forty-nine\Nmultiplications instead of
+Dialogue: 0,0:00:41.98,0:00:43.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 144 910 l 576 910 b 584 910 590 916 590 924 l 590 961 b 590 969 584 975 576 975 l 144 975 b 136 975 130 969 130 961 l 130 924 b 130 916 136 910 144 910{\p0}
+Dialogue: 1,0:00:41.98,0:00:43.96,Cap,,0,0,0,,twenty-four hundred.
+Dialogue: 0,0:00:43.96,0:00:47.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 66 858 l 654 858 b 662 858 668 864 668 872 l 668 961 b 668 969 662 975 654 975 l 66 975 b 58 975 52 969 52 961 l 52 872 b 52 864 58 858 66 858{\p0}
+Dialogue: 1,0:00:43.96,0:00:47.24,Cap,,0,0,0,,A kernel that splits this way is\Ncalled separable,
+Dialogue: 0,0:00:47.24,0:00:50.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 127 858 l 593 858 b 600 858 607 864 607 872 l 607 961 b 607 969 600 975 593 975 l 127 975 b 120 975 113 969 113 961 l 113 872 b 113 864 120 858 127 858{\p0}
+Dialogue: 1,0:00:47.24,0:00:50.70,Cap,,0,0,0,,and the Gaussian is the\Nshowcase for it.
+Dialogue: 0,0:00:50.70,0:00:53.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 28 858 l 692 858 b 699 858 706 864 706 872 l 706 961 b 706 969 699 975 692 975 l 28 975 b 21 975 14 969 14 961 l 14 872 b 14 864 21 858 28 858{\p0}
+Dialogue: 1,0:00:50.70,0:00:53.50,Cap,,0,0,0,,Two bookkeeping gifts come with\Nthe bell.
+Dialogue: 0,0:00:53.50,0:00:56.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 34 858 l 686 858 b 694 858 700 864 700 872 l 700 961 b 700 969 694 975 686 975 l 34 975 b 26 975 20 969 20 961 l 20 872 b 20 864 26 858 34 858{\p0}
+Dialogue: 1,0:00:53.50,0:00:56.61,Cap,,0,0,0,,Blurs compose by a Pythagorean\Nrule:
+Dialogue: 0,0:00:56.61,0:01:02.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 689 858 695 864 695 872 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 872 b 25 864 31 858 39 858{\p0}
+Dialogue: 1,0:00:56.61,0:01:02.54,Cap,,0,0,0,,a blur of six followed by a blur of\Neight equals a single blur of ten,
+Dialogue: 0,0:01:02.54,0:01:04.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 67 910 l 653 910 b 661 910 667 916 667 924 l 667 961 b 667 969 661 975 653 975 l 67 975 b 59 975 53 969 53 961 l 53 924 b 53 916 59 910 67 910{\p0}
+Dialogue: 1,0:01:02.54,0:01:04.98,Cap,,0,0,0,,the radii adding as squares —
+Dialogue: 0,0:01:04.98,0:01:08.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 858 l 687 858 b 694 858 701 864 701 872 l 701 961 b 701 969 694 975 687 975 l 33 975 b 26 975 19 969 19 961 l 19 872 b 19 864 26 858 33 858{\p0}
+Dialogue: 1,0:01:04.98,0:01:08.24,Cap,,0,0,0,,so chaining small blurs is never a\Nshortcut,
+Dialogue: 0,0:01:08.24,0:01:11.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 107 858 l 613 858 b 621 858 627 864 627 872 l 627 961 b 627 969 621 975 613 975 l 107 975 b 99 975 93 969 93 961 l 93 872 b 93 864 99 858 107 858{\p0}
+Dialogue: 1,0:01:08.24,0:01:11.44,Cap,,0,0,0,,just the same cost paid in\Ninstallments.
+Dialogue: 0,0:01:11.44,0:01:15.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 697 858 704 864 704 872 l 704 961 b 704 969 697 975 690 975 l 30 975 b 23 975 16 969 16 961 l 16 872 b 16 864 23 858 30 858{\p0}
+Dialogue: 1,0:01:11.44,0:01:15.15,Cap,,0,0,0,,And since the kernel is computed\Nfrom a formula rather than
+Dialogue: 0,0:01:15.15,0:01:20.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 858 l 687 858 b 695 858 701 864 701 872 l 701 961 b 701 969 695 975 687 975 l 33 975 b 25 975 19 969 19 961 l 19 872 b 19 864 25 858 33 858{\p0}
+Dialogue: 1,0:01:15.15,0:01:20.74,Cap,,0,0,0,,stored, one dial — sigma — is the\Nentire user interface.
+Dialogue: 0,0:01:20.74,0:01:23.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 45 858 l 675 858 b 683 858 689 864 689 872 l 689 961 b 689 969 683 975 675 975 l 45 975 b 37 975 31 969 31 961 l 31 872 b 31 864 37 858 45 858{\p0}
+Dialogue: 1,0:01:20.74,0:01:23.98,Cap,,0,0,0,,Every Gaussian blur control you\Nhave ever touched is
+Dialogue: 0,0:01:23.98,0:01:26.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 89 858 l 631 858 b 639 858 645 864 645 872 l 645 961 b 645 969 639 975 631 975 l 89 975 b 81 975 75 969 75 961 l 75 872 b 75 864 81 858 89 858{\p0}
+Dialogue: 1,0:01:23.98,0:01:26.54,Cap,,0,0,0,,that one number, wearing a\Nslider.

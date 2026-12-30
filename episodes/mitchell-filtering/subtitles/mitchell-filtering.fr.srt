@@ -1,0 +1,243 @@
+1
+00:00:00,000 --> 00:00:04,080
+Tous les filtres de cette section vivent dans l'unité de texture,
+
+2
+00:00:04,080 --> 00:00:05,935
+à la vitesse du matériel.
+
+3
+00:00:05,935 --> 00:00:09,959
+Mais les images se reconstruisent aussi hors de cette voie —
+
+4
+00:00:09,959 --> 00:00:12,886
+agrandies pour une impression, réduites pour une miniature,
+
+5
+00:00:12,886 --> 00:00:17,276
+reconstruites dans un moteur de rendu — et la question revient :
+
+6
+00:00:17,276 --> 00:00:20,935
+étant donnés les échantillons, quelle est l'image entre eux ?
+
+7
+00:00:20,935 --> 00:00:24,398
+La reconstruction répond par une somme pondérée :
+
+8
+00:00:24,398 --> 00:00:27,860
+chaque échantillon proche vote pour le nouveau pixel,
+
+9
+00:00:27,860 --> 00:00:30,457
+son poids diminuant avec la distance.
+
+10
+00:00:30,457 --> 00:00:33,522
+Cette courbe de poids, c'est le filtre.
+
+11
+00:00:33,522 --> 00:00:37,790
+La tente du bilinéaire est la courbe la plus simple de toutes —
+
+12
+00:00:37,790 --> 00:00:41,730
+des droites qui descendent à zéro, à un échantillon de distance —
+
+13
+00:00:41,730 --> 00:00:46,326
+et ces droites sont sa douceur : une tente ne peut qu'arrondir un bord.
+
+14
+00:00:46,326 --> 00:00:48,585
+En mille neuf cent quatre-vingt-huit, Don Mitchell
+
+15
+00:00:48,585 --> 00:00:52,779
+et Arun Netravali ont demandé quelle serait la meilleure courbe de ce genre,
+
+16
+00:00:52,779 --> 00:00:57,296
+si c'était une cubique — et ils sont revenus non pas avec une réponse,
+
+17
+00:00:57,296 --> 00:00:58,587
+mais avec une famille.
+
+18
+00:00:59,303 --> 00:01:00,173
+La famille,
+
+19
+00:01:00,173 --> 00:01:04,520
+c'est toutes les courbes cubiques symétriques qui satisfont quatre exigences.
+
+20
+00:01:04,520 --> 00:01:08,433
+Elle est lisse — valeur et pente sans rupture.
+
+21
+00:01:08,433 --> 00:01:11,244
+Elle atteint zéro exactement deux échantillons plus loin,
+
+22
+00:01:11,244 --> 00:01:15,107
+donc chaque nouveau pixel lit un voisinage de quatre par quatre.
+
+23
+00:01:15,107 --> 00:01:19,993
+Et elle reconstruit un champ plat à plat : des échantillons constants à l'entrée,
+
+24
+00:01:19,993 --> 00:01:22,086
+la même constante à la sortie.
+
+25
+00:01:22,086 --> 00:01:25,798
+Ces exigences fixent tous les nombres sauf deux des huit,
+
+26
+00:01:25,798 --> 00:01:29,510
+et les survivants sont les boutons : B et C.
+
+27
+00:01:29,510 --> 00:01:37,520
+Tournez B à un et C à zéro : la B-spline cubique — dodue, positive partout, douce.
+
+28
+00:01:37,520 --> 00:01:43,613
+Mettez B à zéro et C à un demi, et c'est la spline de Catmull-Rom —
+
+29
+00:01:43,613 --> 00:01:49,325
+qui passe par chaque échantillon dont elle part, et plonge sous zéro de chaque côté.
+
+30
+00:01:49,325 --> 00:01:54,160
+Et avec les deux boutons à un tiers se trouve le réglage célèbre de l'article :
+
+31
+00:01:54,160 --> 00:01:55,368
+le filtre de Mitchell.
+
+32
+00:01:56,085 --> 00:01:59,868
+Les boutons échangent les deux façons dont une reconstruction peut échouer.
+
+33
+00:01:59,868 --> 00:02:04,672
+Vers la B-spline, la courbe reste positive — rien ne peut dépasser —
+
+34
+00:02:04,672 --> 00:02:09,846
+et rien ne reste net : sur ce mur de lierre, réduit au tiers,
+
+35
+00:02:09,846 --> 00:02:13,172
+elle garde à peine un cinquième du détail fin.
+
+36
+00:02:13,172 --> 00:02:17,320
+Vers Catmull-Rom, les lobes s'approfondissent, le bord se resserre —
+
+37
+00:02:17,320 --> 00:02:22,712
+et la reconstruction plonge sous l'échantillon le plus sombre près du bord :
+
+38
+00:02:22,712 --> 00:02:23,542
+des rebonds.
+
+39
+00:02:23,542 --> 00:02:23,901
+Mitchell
+
+40
+00:02:23,901 --> 00:02:28,209
+et Netravali ont cartographié le plan en montrant des reconstructions à neuf
+
+41
+00:02:28,209 --> 00:02:31,799
+observateurs experts, jusqu'à ce qu'il se trie de lui-même :
+
+42
+00:02:31,799 --> 00:02:35,389
+du flou dans une région, des rebonds dans une autre.
+
+43
+00:02:35,389 --> 00:02:39,524
+Une ligne à travers la carte a mérité leur recommandation —
+
+44
+00:02:39,524 --> 00:02:44,411
+B plus deux fois C égale un — là où l'ajustement converge quadratiquement.
+
+45
+00:02:44,411 --> 00:02:49,802
+Les deux filtres célèbres sont sur cette ligne, et le compromis aussi : à un tiers,
+
+46
+00:02:49,802 --> 00:02:53,846
+un tiers, les lobes descendent moitié moins profond que ceux de Catmull-Rom,
+
+47
+00:02:53,846 --> 00:02:58,900
+le bord reste aussi serré que celui du bilinéaire, et sur ce bord de toit,
+
+48
+00:02:58,900 --> 00:03:00,585
+rien ne rebondit du tout.
+
+49
+00:03:01,300 --> 00:03:03,148
+La famille n'est jamais partie.
+
+50
+00:03:03,148 --> 00:03:08,181
+Dans le moteur de rendu pbrt, c'est un filtre de reconstruction intégré,
+
+51
+00:03:08,181 --> 00:03:13,213
+et ses paramètres valent par défaut exactement un tiers et un tiers.
+
+52
+00:03:13,213 --> 00:03:16,527
+Le bicubique de l'outil de mise à l'échelle de ffmpeg,
+
+53
+00:03:16,527 --> 00:03:21,496
+c'est cette famille avec les boutons visibles : ses deux paramètres sont B et C.
+
+54
+00:03:21,496 --> 00:03:25,921
+Et agrandissez une photographie dans ImageMagick sans choisir de filtre,
+
+55
+00:03:25,921 --> 00:03:29,017
+et Mitchell est le filtre qu'il choisit.
+
+56
+00:03:29,017 --> 00:03:33,054
+Ce qu'elle n'est jamais devenue, c'est un réglage de texture —
+
+57
+00:03:33,054 --> 00:03:36,723
+la voie des textures garde ses cinq filtres matériels —
+
+58
+00:03:36,723 --> 00:03:41,126
+et elle lit seize échantillons par pixel, contre quatre pour le bilinéaire.
+
+59
+00:03:41,126 --> 00:03:46,634
+Il y a un rival, pourtant : un filtre bâti non pas sur une cubique,
+
+60
+00:03:46,634 --> 00:03:51,039
+mais sur la seule courbe théoriquement parfaite, réduite à une taille abordable.
+
+61
+00:03:51,039 --> 00:03:52,909
+C'est le prochain épisode.

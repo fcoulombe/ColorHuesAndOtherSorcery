@@ -1,0 +1,307 @@
+1
+00:00:00,000 --> 00:00:04,928
+L'épisode d'ouverture de cette section a terminé son histoire de mélange par un aveu
+
+2
+00:00:04,928 --> 00:00:08,447
+: multipliez les spectres, comme le dit le modèle idéal,
+
+3
+00:00:08,447 --> 00:00:11,263
+et la peinture réelle refuse d'être d'accord —
+
+4
+00:00:11,263 --> 00:00:16,543
+le bleu et le jaune sortent gris sur le papier et verts sur le mur.
+
+5
+00:00:16,543 --> 00:00:18,681
+En dix-neuf cent trente et un,
+
+6
+00:00:18,681 --> 00:00:22,957
+Paul Kubelka et Franz Munk ont publié le modèle qui est d'accord.
+
+7
+00:00:22,957 --> 00:00:25,739
+Ils ne posaient pas une question abstraite.
+
+8
+00:00:25,739 --> 00:00:28,923
+Leur article pose une question de peintre en bâtiment :
+
+9
+00:00:28,923 --> 00:00:33,699
+si je sais de quoi une peinture est faite et en quelle épaisseur je l'étale,
+
+10
+00:00:33,699 --> 00:00:35,928
+quelle couleur la surface couverte montrera-t-elle —
+
+11
+00:00:35,928 --> 00:00:39,112
+et quelle épaisseur la couche doit-elle avoir avant que ce
+
+12
+00:00:39,112 --> 00:00:41,978
+qui se trouve en dessous cesse de transparaître ?
+
+13
+00:00:41,978 --> 00:00:46,408
+Cette seconde moitié a un nom dans le métier : le pouvoir couvrant,
+
+14
+00:00:46,408 --> 00:00:50,497
+la capacité de la peinture à masquer un fond de couleur contrastée,
+
+15
+00:00:50,497 --> 00:00:55,609
+et l'article de dix-neuf cent trente et un le définit en chemin vers la réponse.
+
+16
+00:00:55,609 --> 00:00:58,972
+Tout ce que l'ordinateur d'un magasin de peinture fait aujourd'hui,
+
+17
+00:00:58,972 --> 00:01:02,671
+quand il promet d'assortir la couleur de votre tissu de rideau,
+
+18
+00:01:02,671 --> 00:01:06,370
+c'est la question de cet article, répondue à une vitesse industrielle.
+
+19
+00:01:07,126 --> 00:01:10,573
+Le modèle idéal a échoué pour une raison physique :
+
+20
+00:01:10,573 --> 00:01:14,365
+il traite une couche de peinture comme une pile de filtres,
+
+21
+00:01:14,365 --> 00:01:16,778
+la lumière traversant chacun d'eux tout droit.
+
+22
+00:01:16,778 --> 00:01:21,148
+À l'intérieur d'un vrai film de peinture, la lumière ne fait rien de tel.
+
+23
+00:01:21,148 --> 00:01:24,076
+Le film est bondé de particules de pigment,
+
+24
+00:01:24,076 --> 00:01:29,201
+et chaque particule est un parcours d'obstacles — la lumière est absorbée un peu,
+
+25
+00:01:29,201 --> 00:01:29,933
+diffusée beaucoup,
+
+26
+00:01:29,933 --> 00:01:35,057
+rebondie dans toutes les directions jusqu'à ce que le film luise de façon diffuse,
+
+27
+00:01:35,057 --> 00:01:36,887
+comme un brouillard à midi.
+
+28
+00:01:36,887 --> 00:01:41,568
+Kubelka et Munk ont modélisé ce brouillard avec l'image la moins chère
+
+29
+00:01:41,568 --> 00:01:43,909
+qui puisse fonctionner : deux flux.
+
+30
+00:01:43,909 --> 00:01:48,656
+Un courant diffus de lumière voyageant vers le bas à travers la couche,
+
+31
+00:01:48,656 --> 00:01:51,942
+un voyageant vers le haut, chacun nourrissant l'autre —
+
+32
+00:01:51,942 --> 00:01:56,323
+le courant descendant perd de la lumière par absorption et par rétrodiffusion,
+
+33
+00:01:56,323 --> 00:01:59,974
+ce qui est exactement ce qui nourrit le courant montant.
+
+34
+00:01:59,974 --> 00:02:05,147
+Et chaque pigment dans le film est résumé, longueur d'onde par longueur d'onde,
+
+35
+00:02:05,147 --> 00:02:10,717
+par juste deux nombres : K, la force avec laquelle il absorbe, et S,
+
+36
+00:02:10,717 --> 00:02:13,104
+la force avec laquelle il diffuse.
+
+37
+00:02:13,104 --> 00:02:15,843
+Deux flux, deux constantes.
+
+38
+00:02:15,843 --> 00:02:20,496
+C'est toute la machine — le reste de l'épisode est ce qui en découle.
+
+39
+00:02:20,925 --> 00:02:26,002
+Interrogez une couche assez épaisse pour cacher entièrement ce qui est en dessous —
+
+40
+00:02:26,002 --> 00:02:27,816
+et la réponse se simplifie.
+
+41
+00:02:27,816 --> 00:02:33,621
+La réflectance de cette couche opaque ne dépend pas de K et S séparément.
+
+42
+00:02:33,621 --> 00:02:37,903
+Elle ne dépend que de leur rapport, K sur S.
+
+43
+00:02:37,903 --> 00:02:41,694
+Il existe même une fonction nette de la réflectance mesurée —
+
+44
+00:02:41,694 --> 00:02:47,898
+un moins R au carré sur deux R — qui vous rend le rapport : mesurez une couche,
+
+45
+00:02:47,898 --> 00:02:49,621
+lisez son K sur S.
+
+46
+00:02:49,621 --> 00:02:50,990
+Maintenant mélangez.
+
+47
+00:02:50,990 --> 00:02:54,992
+Dans un mélange, les absorptions s'additionnent en proportion de la concentration,
+
+48
+00:02:54,992 --> 00:02:56,811
+et les diffusions aussi —
+
+49
+00:02:56,811 --> 00:03:03,360
+le K sur S du mélange est la somme des K pondérés sur la somme des S pondérés.
+
+50
+00:03:03,360 --> 00:03:07,149
+Et dans le cas qui fait tourner l'industrie de la peinture —
+
+51
+00:03:07,149 --> 00:03:12,202
+un peu de pigment dans une base blanche — le blanc fait presque toute la diffusion,
+
+52
+00:03:12,202 --> 00:03:14,729
+alors le résultat est proportionnel au pigment ajouté.
+
+53
+00:03:14,729 --> 00:03:18,931
+La prédiction, enfin : à partir de deux nombres par ingrédient,
+
+54
+00:03:18,931 --> 00:03:22,751
+la couleur de n'importe quel mélange, avant qu'un pot s'ouvre.
+
+55
+00:03:23,569 --> 00:03:27,282
+Cette additivité est la raison pour laquelle le modèle est passé du papier au
+
+56
+00:03:27,282 --> 00:03:27,547
+travail.
+
+57
+00:03:27,547 --> 00:03:32,959
+Mesurez chaque pigment une fois — son K et son S à chaque longueur d'onde —
+
+58
+00:03:32,959 --> 00:03:36,003
+et un ordinateur fait tourner l'arithmétique à l'envers :
+
+59
+00:03:36,003 --> 00:03:39,047
+étant donné une couleur cible, résoudre pour les concentrations.
+
+60
+00:03:39,047 --> 00:03:41,436
+C'est l'appariement de couleur par ordinateur —
+
+61
+00:03:41,436 --> 00:03:45,873
+l'outil quotidien des industries de la peinture et du papier depuis des décennies.
+
+62
+00:03:45,873 --> 00:03:48,385
+Les papeteries font tourner l'arithmétique à l'envers :
+
+63
+00:03:48,385 --> 00:03:52,154
+connaissez les nombres de chaque pâte, charge et teinture dans la cuve,
+
+64
+00:03:52,154 --> 00:03:55,608
+et la réflectance et l'opacité de la feuille sont prédites avant
+
+65
+00:03:55,608 --> 00:03:57,178
+que le lot soit fabriqué.
+
+66
+00:03:57,178 --> 00:04:00,917
+L'honnêteté exige les limites, et le modèle en a.
+
+67
+00:04:00,917 --> 00:04:04,532
+C'est une approximation à deux flux d'un désordre tridimensionnel,
+
+68
+00:04:04,532 --> 00:04:06,540
+ses constantes supposées indépendantes —
+
+69
+00:04:06,540 --> 00:04:11,761
+et dans les matériaux fortement absorbants elles cessent de bien se comporter :
+
+70
+00:04:11,761 --> 00:04:16,982
+la théorie y échoue, et une étagère d'extensions existe à cause de cela.
+
+71
+00:04:16,982 --> 00:04:20,417
+Mais les extensions sont pour l'essentiel restées sur l'étagère.
+
+72
+00:04:20,417 --> 00:04:23,036
+La simplicité, et une précision assez bonne,
+
+73
+00:04:23,036 --> 00:04:27,526
+ont gardé le modèle à deux flux comme défaut pendant quatre-vingt-dix ans.
+
+74
+00:04:27,526 --> 00:04:31,494
+Ce qui est la bonne note pour terminer : la peinture a commencé,
+
+75
+00:04:31,494 --> 00:04:35,156
+il y a cinq épisodes, comme de la lumière que l'on retire.
+
+76
+00:04:35,156 --> 00:04:38,763
+Elle se termine comme de la lumière dont on tient les comptes —
+
+77
+00:04:38,763 --> 00:04:40,982
+deux nombres par pigment, et les comptes s'équilibrent.

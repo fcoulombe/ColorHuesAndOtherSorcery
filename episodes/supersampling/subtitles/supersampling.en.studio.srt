@@ -1,0 +1,335 @@
+1
+00:00:10,000 --> 00:00:14,674
+Supersampling is the cure that asks for no cleverness at all.
+
+2
+00:00:14,674 --> 00:00:19,630
+If one sample per pixel is too few, take more: four, eight,
+
+3
+00:00:19,630 --> 00:00:24,783
+sixteen questions inside every pixel, each answered in full —
+
+4
+00:00:24,783 --> 00:00:28,022
+geometry, textures, shading, everything —
+
+5
+00:00:28,022 --> 00:00:31,196
+then average them into the pixel's color.
+
+6
+00:00:31,196 --> 00:00:35,087
+An edge covering a quarter of the pixel reports honestly:
+
+7
+00:00:35,087 --> 00:00:37,391
+one sample in four lands beyond it,
+
+8
+00:00:37,391 --> 00:00:41,043
+and the pixel takes a quarter-strength dose of the far
+
+9
+00:00:41,043 --> 00:00:42,630
+side's color.
+
+10
+00:00:42,630 --> 00:00:45,609
+In practice it wears a simpler costume:
+
+11
+00:00:45,609 --> 00:00:48,630
+render the scene at double width and double height —
+
+12
+00:00:48,630 --> 00:00:53,304
+four times the pixels — then shrink it down to the screen.
+
+13
+00:00:53,304 --> 00:00:58,239
+Understand what each sample is: not a peek, not a shortcut —
+
+14
+00:00:58,239 --> 00:01:01,130
+a complete miniature rendering.
+
+15
+00:01:01,130 --> 00:01:04,239
+The triangle is tested, the texture is read,
+
+16
+00:01:04,239 --> 00:01:08,413
+the lighting is computed — the whole pipeline, at that point,
+
+17
+00:01:08,413 --> 00:01:10,130
+for that point.
+
+18
+00:01:10,130 --> 00:01:13,674
+It goes by its initials, SSAA,
+
+19
+00:01:13,674 --> 00:01:17,848
+and by the older name full-scene anti-aliasing.
+
+20
+00:01:17,848 --> 00:01:21,522
+It is simply what the picture actually looks like,
+
+21
+00:01:21,522 --> 00:01:22,457
+sampled properly.
+
+22
+00:01:23,190 --> 00:01:26,690
+Where the extra samples sit matters almost as much
+
+23
+00:01:26,690 --> 00:01:28,081
+as how many.
+
+24
+00:01:28,081 --> 00:01:32,712
+The lazy choice is a regular grid — split the pixel into squares,
+
+25
+00:01:32,712 --> 00:01:34,799
+sample each center — and it works,
+
+26
+00:01:34,799 --> 00:01:38,277
+until an edge runs nearly parallel to the grid,
+
+27
+00:01:38,277 --> 00:01:41,364
+and the stairs come back in miniature.
+
+28
+00:01:41,364 --> 00:01:42,451
+Rotate the grid,
+
+29
+00:01:42,451 --> 00:01:47,299
+so no row of samples lines up with the edges pictures have:
+
+30
+00:01:47,299 --> 00:01:51,451
+a near-horizontal edge crosses each row at a different point,
+
+31
+00:01:51,451 --> 00:01:56,147
+handing coverage over gradually, sample by sample, row by row,
+
+32
+00:01:56,147 --> 00:01:58,842
+instead of flipping a row at once.
+
+33
+00:01:58,842 --> 00:02:00,581
+Or scatter them at random,
+
+34
+00:02:00,581 --> 00:02:03,973
+trading the stairs for a fine grain of noise —
+
+35
+00:02:03,973 --> 00:02:05,429
+often the better bargain,
+
+36
+00:02:05,429 --> 00:02:09,647
+because the eye forgives noise sooner than pattern.
+
+37
+00:02:09,647 --> 00:02:12,364
+The refined version keeps the randomness
+
+38
+00:02:12,364 --> 00:02:17,081
+but enforces a minimum distance between samples — a scatter,
+
+39
+00:02:17,081 --> 00:02:21,168
+no clumps, no deserts: a Poisson disk pattern.
+
+40
+00:02:21,168 --> 00:02:23,733
+Or split the difference: keep the grid,
+
+41
+00:02:23,733 --> 00:02:27,799
+but jitter each sample off center randomly.
+
+42
+00:02:27,799 --> 00:02:29,820
+Every pattern is a wager about
+
+43
+00:02:29,820 --> 00:02:35,690
+which lie the eye will mind least — a faint pattern, or a faint noise.
+
+44
+00:02:36,373 --> 00:02:39,003
+What makes supersampling the reference is
+
+45
+00:02:39,003 --> 00:02:41,286
+that nothing is exempt.
+
+46
+00:02:41,286 --> 00:02:45,221
+Every other method in this section chooses a battlefield:
+
+47
+00:02:45,221 --> 00:02:48,243
+edges, the finished image, or time.
+
+48
+00:02:48,243 --> 00:02:51,873
+Supersampling computes the picture at the finer rate,
+
+49
+00:02:51,873 --> 00:02:56,547
+so everything that can alias gets sampled: the silhouette,
+
+50
+00:02:56,547 --> 00:02:59,764
+a texture's weave, a highlight's sparkle,
+
+51
+00:02:59,764 --> 00:03:03,199
+the railing that would otherwise blink in and out.
+
+52
+00:03:03,199 --> 00:03:06,634
+That is why new techniques are still judged against a
+
+53
+00:03:06,634 --> 00:03:08,395
+supersampled image:
+
+54
+00:03:08,395 --> 00:03:11,851
+show me you match the brute-force answer.
+
+55
+00:03:11,851 --> 00:03:14,069
+Perfection it is not —
+
+56
+00:03:14,069 --> 00:03:17,764
+an edge carries detail finer than any finite grid,
+
+57
+00:03:17,764 --> 00:03:20,699
+so the folding never reaches zero.
+
+58
+00:03:20,699 --> 00:03:23,743
+But the residue shrinks with every doubling,
+
+59
+00:03:23,743 --> 00:03:27,047
+and it shrinks everywhere at once.
+
+60
+00:03:27,047 --> 00:03:30,134
+It calms the crawling from Episode One Hundred Nine —
+
+61
+00:03:30,134 --> 00:03:32,395
+not by remembering anything,
+
+62
+00:03:32,395 --> 00:03:36,264
+but because each frame's answer is an average of many,
+
+63
+00:03:36,264 --> 00:03:39,721
+so consecutive frames disagree far less.
+
+64
+00:03:40,713 --> 00:03:43,148
+Then the invoice arrives.
+
+65
+00:03:43,148 --> 00:03:47,083
+Four samples per pixel means four times the framebuffer,
+
+66
+00:03:47,083 --> 00:03:49,083
+four times the memory traffic,
+
+67
+00:03:49,083 --> 00:03:52,104
+and shading cost paid at every sample —
+
+68
+00:03:52,104 --> 00:03:54,735
+including the vast interiors of triangles,
+
+69
+00:03:54,735 --> 00:03:57,256
+where one answer would have done.
+
+70
+00:03:57,256 --> 00:03:58,561
+Put numbers on it:
+
+71
+00:03:58,561 --> 00:04:02,974
+a four K frame already holds over eight million pixels.
+
+72
+00:04:02,974 --> 00:04:04,952
+Supersample it four ways
+
+73
+00:04:04,952 --> 00:04:07,930
+and the hardware is juggling some thirty-three million
+
+74
+00:04:07,930 --> 00:04:10,909
+samples, each carrying color and depth,
+
+75
+00:04:10,909 --> 00:04:13,583
+before the screen sees a thing.
+
+76
+00:04:13,583 --> 00:04:18,539
+Offline rendering pays the bill gladly; a film frame has hours.
+
+77
+00:04:18,539 --> 00:04:21,561
+Real-time rendering mostly cannot.
+
+78
+00:04:21,561 --> 00:04:25,430
+So a compromise appeared: adaptive supersampling.
+
+79
+00:04:25,430 --> 00:04:30,322
+Take a few samples; where they agree, stop — the pixel is settled;
+
+80
+00:04:30,322 --> 00:04:34,626
+where they disagree, an edge is present, so spend more.
+
+81
+00:04:34,626 --> 00:04:37,735
+Spend the budget where the aliasing lives.
+
+82
+00:04:37,735 --> 00:04:39,517
+The next episode is what happened
+
+83
+00:04:39,517 --> 00:04:41,452
+when the hardware learned that trick —
+
+84
+00:04:41,452 --> 00:04:46,191
+and learned to stop shading every sample: MSAA.

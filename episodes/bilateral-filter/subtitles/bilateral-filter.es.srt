@@ -1,0 +1,299 @@
+1
+00:00:00,000 --> 00:00:03,578
+Cada desenfoque de esta sección tiene el mismo defecto integrado:
+
+2
+00:00:03,578 --> 00:00:08,946
+un núcleo fijo no puede distinguir una pared plana con ruido del borde de una
+
+3
+00:00:08,946 --> 00:00:09,304
+puerta.
+
+4
+00:00:09,304 --> 00:00:12,195
+Promedia lo que haya bajo la rejilla,
+
+5
+00:00:12,195 --> 00:00:17,565
+así que limpiar el ruido de una región plana significa emborronar cada borde
+
+6
+00:00:17,565 --> 00:00:22,109
+que cruza, y mantener los bordes nítidos significa mantener el ruido.
+
+7
+00:00:22,109 --> 00:00:27,931
+El filtro bilateral, publicado por Carlo Tomasi y Roberto Manduchi en 1998,
+
+8
+00:00:27,931 --> 00:00:32,783
+rompe ese trato rompiendo la regla fundadora de la sección.
+
+9
+00:00:32,783 --> 00:00:36,565
+La rejilla sigue ahí, y el promedio ponderado también.
+
+10
+00:00:36,565 --> 00:00:40,848
+Pero los pesos ya no son números fijos impresos en una tabla.
+
+11
+00:00:40,848 --> 00:00:45,039
+Se calculan, en cada píxel, a partir de la propia imagen:
+
+12
+00:00:45,039 --> 00:00:48,087
+a partir de dos preguntas sobre cada vecino.
+
+13
+00:00:48,087 --> 00:00:49,370
+¿A qué distancia está?
+
+14
+00:00:49,370 --> 00:00:52,065
+¿Y qué tan diferente es?
+
+15
+00:00:52,065 --> 00:00:56,913
+Un vecino se gana su voto siendo cercano, y siendo similar.
+
+16
+00:00:56,913 --> 00:00:58,889
+En el borde de la puerta,
+
+17
+00:00:58,889 --> 00:01:03,171
+los píxeles del otro lado del límite están cerca pero son muy diferentes,
+
+18
+00:01:03,171 --> 00:01:05,805
+así que sus votos se descuentan hasta nada,
+
+19
+00:01:05,805 --> 00:01:10,087
+el promedio se toma solo del lado cercano, y el borde atraviesa intacto.
+
+20
+00:01:10,908 --> 00:01:14,408
+La maquinaria son dos gaussianas multiplicadas.
+
+21
+00:01:14,408 --> 00:01:18,451
+La primera es la gaussiana espacial del episodio del desenfoque.
+
+22
+00:01:18,451 --> 00:01:23,017
+La segunda es nueva: una gaussiana sobre la diferencia misma.
+
+23
+00:01:23,017 --> 00:01:28,165
+Compara el brillo del vecino —o su color— con el del píxel central,
+
+24
+00:01:28,165 --> 00:01:32,125
+y su peso cae a medida que crece la diferencia.
+
+25
+00:01:32,125 --> 00:01:35,691
+El peso final de un vecino es el producto de las dos.
+
+26
+00:01:35,691 --> 00:01:38,082
+Cercano y similar: peso completo.
+
+27
+00:01:38,082 --> 00:01:41,995
+Cercano pero diferente: estrangulado por el término de diferencia.
+
+28
+00:01:41,995 --> 00:01:46,278
+Lejano pero idéntico: atenuado por el término de distancia.
+
+29
+00:01:46,278 --> 00:01:52,166
+En una imagen en color, la diferencia se mide en los tres canales a la vez —
+
+30
+00:01:52,166 --> 00:01:56,669
+un vecino que coincide en brillo pero choca en tono también se descuenta.
+
+31
+00:01:56,669 --> 00:01:58,908
+Luego se toma el promedio.
+
+32
+00:01:58,908 --> 00:02:03,111
+Los pesos de un núcleo fijo se normalizan por adelantado,
+
+33
+00:02:03,111 --> 00:02:05,212
+para sumar uno por construcción.
+
+34
+00:02:05,212 --> 00:02:09,279
+Los pesos del filtro bilateral son distintos en cada píxel,
+
+35
+00:02:09,279 --> 00:02:14,565
+así que se renormalizan en cada píxel: cada salida es la suma ponderada,
+
+36
+00:02:14,565 --> 00:02:19,038
+dividida por la suma de los pesos propios de ese píxel.
+
+37
+00:02:19,038 --> 00:02:22,773
+Esa es también la razón por la que esto no es, estrictamente,
+
+38
+00:02:22,773 --> 00:02:24,017
+una convolución en absoluto.
+
+39
+00:02:24,017 --> 00:02:26,430
+No hay un único núcleo que deslizar.
+
+40
+00:02:27,315 --> 00:02:31,098
+Dos diales lo dirigen, uno para cada gaussiana.
+
+41
+00:02:31,098 --> 00:02:35,510
+El sigma espacial fija el tamaño del vecindario suavizado; súbelo,
+
+42
+00:02:35,510 --> 00:02:38,598
+y los rasgos más grandes se aplanan.
+
+43
+00:02:38,598 --> 00:02:42,659
+El sigma de rango fija qué cuenta como borde:
+
+44
+00:02:42,659 --> 00:02:46,721
+las diferencias menores que él se promedian como ruido;
+
+45
+00:02:46,721 --> 00:02:49,880
+las diferencias mayores se conservan como estructura.
+
+46
+00:02:49,880 --> 00:02:53,104
+Desliza el sigma de rango hacia el infinito
+
+47
+00:02:53,104 --> 00:02:56,329
+y el término de diferencia deja de discriminar:
+
+48
+00:02:56,329 --> 00:02:59,150
+cada vecino cuenta solo por la distancia,
+
+49
+00:02:59,150 --> 00:03:04,390
+y el filtro bilateral se convierte en el desenfoque gaussiano de hace tres
+
+50
+00:03:04,390 --> 00:03:04,793
+episodios.
+
+51
+00:03:04,793 --> 00:03:08,663
+El caso especial estuvo dentro de él todo el tiempo.
+
+52
+00:03:08,663 --> 00:03:10,402
+Los costos son reales.
+
+53
+00:03:10,402 --> 00:03:13,693
+En su forma directa, el filtro es lento:
+
+54
+00:03:13,693 --> 00:03:16,985
+sin núcleo fijo no hay atajo de separabilidad,
+
+55
+00:03:16,985 --> 00:03:21,511
+así que las aproximaciones rápidas se volvieron una industria de investigación.
+
+56
+00:03:21,511 --> 00:03:23,679
+Un producto famoso, de 2002,
+
+57
+00:03:23,679 --> 00:03:28,882
+divide una fotografía de alto rango dinámico en una capa base suave
+
+58
+00:03:28,882 --> 00:03:31,050
+y una capa de detalle,
+
+59
+00:03:31,050 --> 00:03:37,554
+para que la base pueda comprimirse para el mapeo tonal y el detalle sigue intacto.
+
+60
+00:03:37,554 --> 00:03:41,843
+Y forzado al máximo, el filtro deja artefactos: mesetas planas,
+
+61
+00:03:41,843 --> 00:03:45,703
+como de dibujos animados —el efecto escalera— y, ocasionalmente,
+
+62
+00:03:45,703 --> 00:03:48,706
+bordes falsos donde los degradados se invierten.
+
+63
+00:03:49,655 --> 00:03:52,826
+La familia no se detuvo ahí: siguieron los filtros guiados,
+
+64
+00:03:52,826 --> 00:03:56,315
+las transformadas de dominio y otros suavizadores conscientes de los bordes,
+
+65
+00:03:56,315 --> 00:04:00,437
+y la misma idea vive ahora dentro de las cámaras de los teléfonos
+
+66
+00:04:00,437 --> 00:04:02,023
+y los motores de renderizado,
+
+67
+00:04:02,023 --> 00:04:05,829
+donde sea que el ruido deba morir y los bordes deban vivir.
+
+68
+00:04:05,829 --> 00:04:10,698
+Pero el filtro bilateral es donde gira la historia de esta sección.
+
+69
+00:04:10,698 --> 00:04:15,823
+La sección de convolución empezó con la máquina más humilde del procesamiento de
+
+70
+00:04:15,823 --> 00:04:20,159
+imágenes: una pequeña rejilla de números fijos, deslizada sobre una imagen,
+
+71
+00:04:20,159 --> 00:04:22,525
+pidiendo a cada vecindario que vote.
+
+72
+00:04:22,525 --> 00:04:27,894
+Desenfocó; enfocó; aprendió a señalar los bordes que antes emborronaba.
+
+73
+00:04:27,894 --> 00:04:29,477
+Y termina con un filtro
+
+74
+00:04:29,477 --> 00:04:33,277
+que mira la imagen antes de decidir cuáles deberían ser sus pesos:
+
+75
+00:04:33,277 --> 00:04:37,394
+el núcleo que se escribe a sí mismo, un píxel a la vez.

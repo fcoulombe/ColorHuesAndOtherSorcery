@@ -1,0 +1,251 @@
+1
+00:00:00,000 --> 00:00:05,000
+La caja de una pantalla dice: 100% DCI-P3.
+
+2
+00:00:05,000 --> 00:00:08,043
+Suena como una medición — una puntuación perfecta.
+
+3
+00:00:08,043 --> 00:00:13,870
+Pero ¿100% de qué, medido cómo, y comparado contra qué forma?
+
+4
+00:00:13,870 --> 00:00:17,593
+La cobertura de gama es la última medición de esta sección,
+
+5
+00:00:17,593 --> 00:00:20,978
+y la que a menudo se cita con menos documentación.
+
+6
+00:00:20,978 --> 00:00:25,489
+Una gama es el conjunto de colores que un dispositivo puede producir —
+
+7
+00:00:25,489 --> 00:00:30,348
+en el diagrama de cromaticidad, el triángulo de sus primarios rojo, verde y azul.
+
+8
+00:00:30,348 --> 00:00:36,022
+La cobertura pregunta cuánto de alguna forma de referencia abarca ese triángulo.
+
+9
+00:00:36,022 --> 00:00:39,217
+La referencia podría ser el triángulo de otro estándar.
+
+10
+00:00:39,217 --> 00:00:43,261
+Podría ser el conjunto de colores que aparecen en superficies reales.
+
+11
+00:00:43,261 --> 00:00:49,642
+La respuesta es un porcentaje — pero cambia con el diagrama en el que lo dibujes,
+
+12
+00:00:49,642 --> 00:00:52,034
+con si cuentas área o volumen,
+
+13
+00:00:52,034 --> 00:00:56,022
+y con una confusión entre cubrir una forma y solaparla.
+
+14
+00:00:56,022 --> 00:00:58,696
+El número de la caja no es una mentira.
+
+15
+00:00:58,696 --> 00:01:04,239
+Es un resumen con las condiciones retiradas — y esta sección las vuelve a poner.
+
+16
+00:01:05,306 --> 00:01:08,545
+La forma honesta no es otro triángulo.
+
+17
+00:01:08,545 --> 00:01:14,694
+En 1980, Michael Pointer midió superficies — miles de muestras de pintura, tela,
+
+18
+00:01:14,694 --> 00:01:20,371
+piel y follaje — y trazó el límite de todo lo aparecido.
+
+19
+00:01:20,371 --> 00:01:24,328
+El resultado, la gama de Pointer, no es un triángulo.
+
+20
+00:01:24,328 --> 00:01:30,295
+Es una mancha irregular, ancha en los cianes y verdes, pinzada en los rojos,
+
+21
+00:01:30,295 --> 00:01:34,132
+porque el mundo no está obligado a ser triangular.
+
+22
+00:01:34,132 --> 00:01:41,710
+Contra esa forma, los triángulos puntúan — en el diagrama xy CIE 1931,
+
+23
+00:01:41,710 --> 00:01:49,871
+según el estudio de TFTCentral: sRGB cubre el 69,4% de la gama de Pointer.
+
+24
+00:01:49,871 --> 00:01:53,676
+DCI-P3 cubre el 86,9%.
+
+25
+00:01:53,676 --> 00:01:54,436
+Y Rec.
+
+26
+00:01:54,436 --> 00:02:01,784
+2020, el triángulo más amplio, cubre 99,9 — casi todos los colores de superficie.
+
+27
+00:02:01,784 --> 00:02:03,934
+Léelos con la referencia nombrada:
+
+28
+00:02:03,934 --> 00:02:09,526
+casi un tercio de los colores del mundo se sienta fuera de sRGB,
+
+29
+00:02:09,526 --> 00:02:13,828
+no porque sean exóticos, sino porque el triángulo es pequeño.
+
+30
+00:02:13,828 --> 00:02:16,023
+Para eso sirve la cobertura.
+
+31
+00:02:16,023 --> 00:02:18,589
+Ahora, las tres maneras en que puede engañar.
+
+32
+00:02:19,437 --> 00:02:22,785
+Primero: el diagrama miente por omisión.
+
+33
+00:02:22,785 --> 00:02:27,698
+El gráfico xy muestra solo cromaticidad — color con el brillo retirado.
+
+34
+00:02:27,698 --> 00:02:33,841
+Una gama es un sólido tridimensional que crece y se encoge con la luminosidad:
+
+35
+00:02:33,841 --> 00:02:37,350
+pantallas con triángulos idénticos pueden encerrar volúmenes diferentes.
+
+36
+00:02:37,350 --> 00:02:41,328
+Cuenta volumen, no área, y los números cambian.
+
+37
+00:02:41,328 --> 00:02:44,198
+Segundo: el diagrama no es neutral.
+
+38
+00:02:44,198 --> 00:02:49,506
+El gráfico xy estira los verdes y aplasta los azules,
+
+39
+00:02:49,506 --> 00:02:53,752
+así que las áreas ponderan los colores desigualmente;
+
+40
+00:02:53,752 --> 00:02:59,590
+redibujados en el diagrama u'v', uniforme, los porcentajes se mueven —
+
+41
+00:02:59,590 --> 00:03:05,959
+DCI-P3 sobre Pointer se lee 86,9% en xy, y 85,5 en u'v'.
+
+42
+00:03:05,959 --> 00:03:09,275
+La misma pantalla, la misma referencia, números honestos,
+
+43
+00:03:09,275 --> 00:03:12,176
+que difieren por la proyección del mapa.
+
+44
+00:03:12,176 --> 00:03:16,350
+Tercero — el de la caja — la cobertura no es solapamiento.
+
+45
+00:03:16,350 --> 00:03:21,461
+Un triángulo puede cubrir el 90% de una gama de referencia mientras sobresale,
+
+46
+00:03:21,461 --> 00:03:23,426
+gastando colores que nadie pidió;
+
+47
+00:03:23,426 --> 00:03:30,109
+y una cobertura del 100% no dice nada sobre el territorio más allá del borde de la
+
+48
+00:03:30,109 --> 00:03:30,502
+referencia.
+
+49
+00:03:30,502 --> 00:03:33,046
+La cobertura cuenta lo que está dentro.
+
+50
+00:03:33,046 --> 00:03:35,111
+Es silenciosa sobre lo que está fuera.
+
+51
+00:03:36,265 --> 00:03:43,613
+Lee «100% DCI-P3» como una afirmación cuya documentación falta en su mayor parte.
+
+52
+00:03:43,613 --> 00:03:49,367
+Cien por ciento del área del triángulo P3, en el diagrama xy,
+
+53
+00:03:49,367 --> 00:03:55,601
+por la prueba del fabricante — un triángulo, no los colores del mundo;
+
+54
+00:03:55,601 --> 00:03:59,917
+contra las superficies de Pointer, esa puntuación es 86,9.
+
+55
+00:03:59,917 --> 00:04:02,569
+Nada de esto hace inútil la cobertura.
+
+56
+00:04:02,569 --> 00:04:08,308
+La hace condicional, como cada medición: un delta E bajo una luz,
+
+57
+00:04:08,308 --> 00:04:13,091
+un PSNR en una imagen, una coincidencia para un observador.
+
+58
+00:04:13,091 --> 00:04:18,975
+El número honesto viaja con su referencia, su diagrama y su método; sin ellos,
+
+59
+00:04:18,975 --> 00:04:21,917
+el porcentaje es un resumen no comprobado.
+
+60
+00:04:21,917 --> 00:04:27,343
+Esta serie deja la medición con un hábito: preguntar qué se midió, en qué espacio,
+
+61
+00:04:27,343 --> 00:04:30,961
+bajo la luz de quién, para los ojos de quién.
+
+62
+00:04:30,961 --> 00:04:32,222
+El color es complicado.
+
+63
+00:04:32,222 --> 00:04:38,178
+Medido con cuidado, leído con sospecha, es al menos honestamente complicado.

@@ -1,0 +1,227 @@
+1
+00:00:00,000 --> 00:00:03,652
+Réduisez un capteur d'appareil photo à ses pièces utiles
+
+2
+00:00:03,652 --> 00:00:06,087
+et il ne voit aucune couleur.
+
+3
+00:00:06,087 --> 00:00:10,989
+C'est une grille de photosites — des millions de minuscules puits,
+
+4
+00:00:10,989 --> 00:00:14,109
+chacun comptant les photons qui y tombent.
+
+5
+00:00:14,109 --> 00:00:17,335
+Le compte est une luminosité et rien de plus :
+
+6
+00:00:17,335 --> 00:00:20,561
+demandez à un photosite de quelle couleur était la lumière,
+
+7
+00:00:20,561 --> 00:00:22,174
+et il n'a aucune réponse.
+
+8
+00:00:22,174 --> 00:00:25,065
+Le silicium ne garde aucune trace de la longueur d'onde.
+
+9
+00:00:25,065 --> 00:00:29,243
+Alors chaque photographie en couleur commence par une fiction polie :
+
+10
+00:00:29,243 --> 00:00:31,522
+la couleur n'est pas mesurée partout.
+
+11
+00:00:31,522 --> 00:00:37,000
+Elle est attribuée — par une feuille de filtres colorés posée sur la grille,
+
+12
+00:00:37,000 --> 00:00:38,565
+un filtre par photosite,
+
+13
+00:00:38,565 --> 00:00:43,261
+décidant à l'avance quelle couleur chaque puits a le droit de voir.
+
+14
+00:00:43,962 --> 00:00:48,766
+La feuille est une mosaïque, et son motif a été fixé en 1975.
+
+15
+00:00:48,766 --> 00:00:50,977
+Bryce Bayer, chez Eastman Kodak,
+
+16
+00:00:50,977 --> 00:00:57,170
+a breveté une matrice d'imagerie couleur qui répète une tuile de quatre filtres :
+
+17
+00:00:57,170 --> 00:00:58,940
+rouge, vert, vert, bleu.
+
+18
+00:00:58,940 --> 00:01:03,226
+La moitié des photosites sont derrière du vert, un quart derrière du rouge,
+
+19
+00:01:03,226 --> 00:01:04,875
+un quart derrière du bleu.
+
+20
+00:01:04,875 --> 00:01:07,397
+Le déséquilibre est le dessein même.
+
+21
+00:01:07,397 --> 00:01:11,600
+Dans le brevet de Bayer, les éléments verts sont les éléments de luminance —
+
+22
+00:01:11,600 --> 00:01:15,804
+le canal de luminosité — et le rouge et le bleu sont la chrominance,
+
+23
+00:01:15,804 --> 00:01:17,005
+la différence de couleur.
+
+24
+00:01:17,005 --> 00:01:20,125
+La vision humaine fonctionne de la même façon :
+
+25
+00:01:20,125 --> 00:01:25,327
+nous résolvons les détails fins surtout grâce à un signal de luminance dominé par le
+
+26
+00:01:25,327 --> 00:01:25,673
+vert,
+
+27
+00:01:25,673 --> 00:01:29,834
+et nous sommes comparativement négligents sur l'endroit exact où tombent le rouge
+
+28
+00:01:29,834 --> 00:01:30,875
+et le bleu.
+
+29
+00:01:30,875 --> 00:01:36,106
+Alors le motif dépense ses échantillons là où l'œil dépense son attention : le vert,
+
+30
+00:01:36,106 --> 00:01:39,245
+échantillonné deux fois plus densément que chacun des autres.
+
+31
+00:01:39,947 --> 00:01:44,251
+Suivez l'arithmétique et une spécification change de sens.
+
+32
+00:01:44,251 --> 00:01:49,012
+Un capteur de vingt-quatre mégapixels derrière un filtre de Bayer mesure douze
+
+33
+00:01:49,012 --> 00:01:53,773
+millions d'échantillons verts, six millions de rouges et six millions de bleus.
+
+34
+00:01:53,773 --> 00:01:58,445
+Chaque pixel du fichier qu'il alimente contient exactement une couleur mesurée ;
+
+35
+00:01:58,445 --> 00:02:02,338
+les deux autres n'ont jamais été enregistrées à cet endroit.
+
+36
+00:02:02,338 --> 00:02:06,197
+La tuile de Bayer n'est pas le seul arrangement —
+
+37
+00:02:06,197 --> 00:02:08,512
+c'est le membre dominant d'une famille.
+
+38
+00:02:08,512 --> 00:02:13,321
+Le X-Trans de Fujifilm brouille le motif en un bloc de six par six,
+
+39
+00:02:13,321 --> 00:02:17,099
+de sorte qu'aucune rangée ni aucune colonne ne manque d'une couleur.
+
+40
+00:02:17,099 --> 00:02:21,490
+Certains capteurs de téléphone regroupent quatre sites de même couleur ensemble.
+
+41
+00:02:21,490 --> 00:02:24,698
+Les capteurs Foveon refusent entièrement la mosaïque
+
+42
+00:02:24,698 --> 00:02:27,447
+et empilent leurs couleurs en couches.
+
+43
+00:02:27,447 --> 00:02:32,798
+Mais le marché est le même partout : un capteur, une couleur par site,
+
+44
+00:02:32,798 --> 00:02:34,708
+et une dette d'information manquante.
+
+45
+00:02:35,412 --> 00:02:37,760
+La mosaïque n'est pas gratuite.
+
+46
+00:02:37,760 --> 00:02:41,951
+Chaque filtre laisse passer sa propre couleur et absorbe le reste,
+
+47
+00:02:41,951 --> 00:02:46,142
+alors à chaque photosite environ les deux tiers de la lumière
+
+48
+00:02:46,142 --> 00:02:49,952
+qui arrive sont rejetés avant de pouvoir être comptés —
+
+49
+00:02:49,952 --> 00:02:52,238
+la couleur s'achète avec la sensibilité.
+
+50
+00:02:52,238 --> 00:02:55,955
+Et ce que le capteur remet n'est pas une image.
+
+51
+00:02:55,955 --> 00:02:59,158
+C'est un damier de mesures d'une seule couleur,
+
+52
+00:02:59,158 --> 00:03:03,962
+un champ d'allure grise dont seul un ordinateur peut lire le motif
+
+53
+00:03:03,962 --> 00:03:05,564
+comme de la couleur.
+
+54
+00:03:05,564 --> 00:03:08,238
+La photographie n'existe pas encore.
+
+55
+00:03:08,238 --> 00:03:14,016
+Deux valeurs de couleur sur trois doivent encore y être estimées — inventées,
+
+56
+00:03:14,016 --> 00:03:16,238
+soigneusement, à partir des voisins.
+
+57
+00:03:16,238 --> 00:03:19,760
+Ensuite, l'estimation elle-même : le dématriçage.

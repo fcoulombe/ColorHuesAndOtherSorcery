@@ -1,0 +1,267 @@
+1
+00:00:10,000 --> 00:00:13,826
+Every filter in this section lives inside the texture unit,
+
+2
+00:00:13,826 --> 00:00:15,935
+at hardware speed.
+
+3
+00:00:15,935 --> 00:00:21,065
+But images also get rebuilt off that path — enlarged for a print,
+
+4
+00:00:21,065 --> 00:00:22,630
+shrunk for a thumbnail,
+
+5
+00:00:22,630 --> 00:00:26,717
+reconstructed inside a renderer — and the question returns:
+
+6
+00:00:26,717 --> 00:00:30,935
+given the samples, what is the picture between them?
+
+7
+00:00:30,935 --> 00:00:34,130
+Reconstruction answers with a weighted sum:
+
+8
+00:00:34,130 --> 00:00:37,348
+each nearby sample votes on the new pixel,
+
+9
+00:00:37,348 --> 00:00:40,457
+its weight falling as its distance grows.
+
+10
+00:00:40,457 --> 00:00:43,522
+That curve of weights is the filter.
+
+11
+00:00:43,522 --> 00:00:46,739
+Bilinear's tent is the simplest curve of all —
+
+12
+00:00:46,739 --> 00:00:50,283
+straight lines down to zero, one sample away —
+
+13
+00:00:50,283 --> 00:00:53,109
+and the straight lines are its softness:
+
+14
+00:00:53,109 --> 00:00:56,326
+a tent can only round an edge off.
+
+15
+00:00:56,326 --> 00:00:58,348
+In nineteen eighty-eight, Don Mitchell
+
+16
+00:00:58,348 --> 00:01:02,957
+and Arun Netravali asked what the best such curve could be,
+
+17
+00:01:02,957 --> 00:01:07,391
+if it were a cubic — and came back not with one answer,
+
+18
+00:01:07,391 --> 00:01:08,587
+but with a family.
+
+19
+00:01:09,303 --> 00:01:12,303
+The family is every symmetric cubic curve
+
+20
+00:01:12,303 --> 00:01:14,520
+that meets four demands.
+
+21
+00:01:14,520 --> 00:01:18,433
+It is smooth — value and slope unbroken.
+
+22
+00:01:18,433 --> 00:01:21,564
+It reaches zero exactly two samples out,
+
+23
+00:01:21,564 --> 00:01:25,107
+so each new pixel reads a four-by-four neighborhood.
+
+24
+00:01:25,107 --> 00:01:30,020
+And it rebuilds a flat field flat: constant samples in,
+
+25
+00:01:30,020 --> 00:01:32,086
+the same constant out.
+
+26
+00:01:32,086 --> 00:01:35,499
+Those demands fix all but two of the eight numbers,
+
+27
+00:01:35,499 --> 00:01:39,510
+and the survivors are the knobs: B and C.
+
+28
+00:01:39,510 --> 00:01:44,955
+Turn B to one and C to zero: the cubic B-spline — plump,
+
+29
+00:01:44,955 --> 00:01:47,520
+positive everywhere, gentle.
+
+30
+00:01:47,520 --> 00:01:53,129
+Set B to zero and C to a half, and it is the Catmull-Rom spline —
+
+31
+00:01:53,129 --> 00:01:56,086
+passing through every sample it rebuilds from,
+
+32
+00:01:56,086 --> 00:01:59,325
+dipping below zero on each side.
+
+33
+00:01:59,325 --> 00:02:04,390
+And with both knobs at one third sits the paper's famous setting:
+
+34
+00:02:04,390 --> 00:02:05,368
+the Mitchell filter.
+
+35
+00:02:06,085 --> 00:02:09,868
+The knobs trade the two ways a reconstruction can fail.
+
+36
+00:02:09,868 --> 00:02:13,194
+Toward the B-spline, the curve stays positive —
+
+37
+00:02:13,194 --> 00:02:16,911
+nothing can overshoot — and nothing stays sharp:
+
+38
+00:02:16,911 --> 00:02:19,868
+on this ivy wall, shrunk to a third,
+
+39
+00:02:19,868 --> 00:02:23,172
+it keeps barely a fifth of the fine detail.
+
+40
+00:02:23,172 --> 00:02:27,650
+Toward Catmull-Rom, the lobes deepen, the edge tightens —
+
+41
+00:02:27,650 --> 00:02:31,302
+and the reconstruction dips below the darkest sample beside
+
+42
+00:02:31,302 --> 00:02:33,542
+the edge: ringing.
+
+43
+00:02:33,542 --> 00:02:33,911
+Mitchell
+
+44
+00:02:33,911 --> 00:02:37,889
+and Netravali mapped the plane by showing reconstructions to
+
+45
+00:02:37,889 --> 00:02:43,694
+nine expert observers, until it sorted itself: blur in one region,
+
+46
+00:02:43,694 --> 00:02:45,389
+ringing in another.
+
+47
+00:02:45,389 --> 00:02:48,889
+One line across the map earned their recommendation —
+
+48
+00:02:48,889 --> 00:02:51,607
+B plus twice C equals one —
+
+49
+00:02:51,607 --> 00:02:54,411
+where the fit converges quadratically.
+
+50
+00:02:54,411 --> 00:02:57,150
+Both famous filters sit on that line,
+
+51
+00:02:57,150 --> 00:03:01,259
+and so does the compromise: at one third, one third,
+
+52
+00:03:01,259 --> 00:03:04,498
+the lobes run half as deep as Catmull-Rom's,
+
+53
+00:03:04,498 --> 00:03:06,998
+the edge stays as tight as bilinear's,
+
+54
+00:03:06,998 --> 00:03:10,585
+and on this rooftop edge nothing rings at all.
+
+55
+00:03:11,300 --> 00:03:13,148
+The family never left.
+
+56
+00:03:13,148 --> 00:03:18,191
+In the renderer pbrt it is a built-in reconstruction filter,
+
+57
+00:03:18,191 --> 00:03:23,213
+and its parameters default to exactly one third and one third.
+
+58
+00:03:23,213 --> 00:03:27,517
+The bicubic in FFmpeg's scaler is this family with the knobs
+
+59
+00:03:27,517 --> 00:03:31,496
+showing: its two parameters are B and C.
+
+60
+00:03:31,496 --> 00:03:35,039
+And enlarge a photograph in ImageMagick without choosing a
+
+61
+00:03:35,039 --> 00:03:39,017
+filter, and Mitchell is the filter it reaches for.
+
+62
+00:03:39,017 --> 00:03:42,409
+What it never became is a texture setting —
+
+63
+00:03:42,409 --> 00:03:46,343
+the texture path still runs its five hardware filters —
+
+64
+00:03:46,343 --> 00:03:51,126
+and it reads sixteen samples a pixel, against bilinear's four.
+
+65
+00:03:51,126 --> 00:03:55,322
+There is a rival, though — a filter built not from a cubic at all,
+
+66
+00:03:55,322 --> 00:04:01,039
+but from the one theoretically perfect curve, cut down to size.
+
+67
+00:04:01,039 --> 00:04:02,909
+That is the next episode.

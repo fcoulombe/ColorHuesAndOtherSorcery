@@ -1,0 +1,239 @@
+1
+00:00:00,000 --> 00:00:02,652
+Open a raw capture before any processing
+
+2
+00:00:02,652 --> 00:00:07,000
+and there is no photograph — only the mosaic:
+
+3
+00:00:07,000 --> 00:00:11,130
+each photosite holding one color's brightness, red here,
+
+4
+00:00:11,130 --> 00:00:13,674
+green there, blue further on.
+
+5
+00:00:13,674 --> 00:00:16,478
+A finished pixel needs all three.
+
+6
+00:00:16,478 --> 00:00:20,674
+So two of the three values at every single pixel are missing,
+
+7
+00:00:20,674 --> 00:00:22,978
+and they are missing in a pattern:
+
+8
+00:00:22,978 --> 00:00:25,848
+a red site has green neighbors on four sides
+
+9
+00:00:25,848 --> 00:00:28,000
+and blue on the diagonals.
+
+10
+00:00:28,000 --> 00:00:30,326
+Demosaicing is the reconstruction —
+
+11
+00:00:30,326 --> 00:00:31,630
+the set of algorithms
+
+12
+00:00:31,630 --> 00:00:36,109
+that estimates the two absent colors at every photosite,
+
+13
+00:00:36,109 --> 00:00:38,522
+turning a checkerboard of measurements into the
+
+14
+00:00:38,522 --> 00:00:40,652
+continuous image the eye expects.
+
+15
+00:00:41,351 --> 00:00:44,308
+The simplest estimate is an average.
+
+16
+00:00:44,308 --> 00:00:47,503
+To find the green value at a red photosite,
+
+17
+00:00:47,503 --> 00:00:50,242
+average the four green neighbors around it;
+
+18
+00:00:50,242 --> 00:00:53,786
+the blue comes from the four diagonal blues.
+
+19
+00:00:53,786 --> 00:00:56,112
+That is bilinear demosaicing,
+
+20
+00:00:56,112 --> 00:01:00,134
+and it works because the world is locally smooth —
+
+21
+00:01:00,134 --> 00:01:04,047
+a surface rarely changes its color between one photosite
+
+22
+00:01:04,047 --> 00:01:05,068
+and the next.
+
+23
+00:01:05,068 --> 00:01:09,938
+Green is the easy channel: it was sampled twice as densely,
+
+24
+00:01:09,938 --> 00:01:12,786
+so its reconstruction is nearly a formality,
+
+25
+00:01:12,786 --> 00:01:15,525
+and with it the image's detail,
+
+26
+00:01:15,525 --> 00:01:19,090
+since detail rides on the green-fed luminance.
+
+27
+00:01:19,090 --> 00:01:23,764
+Red and blue, sampled at half the density, come back softer —
+
+28
+00:01:23,764 --> 00:01:24,655
+the first hint
+
+29
+00:01:24,655 --> 00:01:27,590
+that this reconstruction has failure modes.
+
+30
+00:01:28,287 --> 00:01:31,983
+Averaging fails exactly where the picture gets interesting:
+
+31
+00:01:31,983 --> 00:01:33,265
+at edges.
+
+32
+00:01:33,265 --> 00:01:37,244
+Blend across a hard border and the estimate invents colors
+
+33
+00:01:37,244 --> 00:01:38,939
+that were never there —
+
+34
+00:01:38,939 --> 00:01:42,548
+false color fringes along high-contrast edges,
+
+35
+00:01:42,548 --> 00:01:47,461
+and a zipper of alternating tints crawling down straight lines.
+
+36
+00:01:47,461 --> 00:01:51,091
+Better algorithms refuse to average blindly.
+
+37
+00:01:51,091 --> 00:01:53,526
+They measure the gradients around each site
+
+38
+00:01:53,526 --> 00:01:57,809
+and interpolate along an edge, never across it,
+
+39
+00:01:57,809 --> 00:02:00,852
+so the border survives the reconstruction.
+
+40
+00:02:00,852 --> 00:02:04,287
+Fine repeating detail defeats even that:
+
+41
+00:02:04,287 --> 00:02:07,657
+photograph a fabric weave near the pattern's own frequency
+
+42
+00:02:07,657 --> 00:02:11,896
+and the two grids beat against each other into moiré —
+
+43
+00:02:11,896 --> 00:02:16,417
+rainbow ripples that belong to no thread in the cloth.
+
+44
+00:02:16,417 --> 00:02:20,852
+It is why many cameras lay an optical low-pass filter over the
+
+45
+00:02:20,852 --> 00:02:23,830
+sensor, a deliberate slight blur,
+
+46
+00:02:23,830 --> 00:02:27,548
+trading a whisper of sharpness for silence from the artifacts.
+
+47
+00:02:28,250 --> 00:02:30,750
+None of this is visible in the finished picture,
+
+48
+00:02:30,750 --> 00:02:33,641
+and all of it is in there.
+
+49
+00:02:33,641 --> 00:02:37,554
+Every JPEG a camera has ever written passed through a
+
+50
+00:02:37,554 --> 00:02:38,576
+demosaicing —
+
+51
+00:02:38,576 --> 00:02:43,141
+in the camera's processor if the shot was saved as JPEG,
+
+52
+00:02:43,141 --> 00:02:47,315
+in a converter if it was saved raw — and the quality of
+
+53
+00:02:47,315 --> 00:02:52,489
+that one step is written into the edges of everything you shoot.
+
+54
+00:02:52,489 --> 00:02:56,859
+Two converters fed the same raw file will hand back visibly
+
+55
+00:02:56,859 --> 00:02:59,924
+different pictures, because the measurements are fixed
+
+56
+00:02:59,924 --> 00:03:03,054
+but the estimates are a choice.
+
+57
+00:03:03,054 --> 00:03:07,054
+The sensor proposes; demosaicing disposes.
+
+58
+00:03:07,054 --> 00:03:11,098
+And there is a way to keep the proposal itself, untouched,
+
+59
+00:03:11,098 --> 00:03:13,772
+and make the choices later.
+
+60
+00:03:13,772 --> 00:03:17,837
+Next: the file that keeps the mosaic — camera raw.

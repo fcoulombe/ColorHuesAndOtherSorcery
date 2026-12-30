@@ -1,0 +1,65 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 113 910 l 607 910 b 614 910 621 916 621 924 l 621 961 b 621 969 614 975 607 975 l 113 975 b 106 975 99 969 99 961 l 99 924 b 99 916 106 910 113 910{\p0}
+Dialogue: 1,0:00:00.00,0:00:01.87,Cap,,0,0,0,,Then the invoice arrives.
+Dialogue: 0,0:00:01.87,0:00:06.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 65 858 l 655 858 b 663 858 669 864 669 872 l 669 961 b 669 969 663 975 655 975 l 65 975 b 57 975 51 969 51 961 l 51 872 b 51 864 57 858 65 858{\p0}
+Dialogue: 1,0:00:01.87,0:00:06.09,Cap,,0,0,0,,Four samples per pixel means\Nfour times the framebuffer,
+Dialogue: 0,0:00:06.09,0:00:10.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 63 858 l 657 858 b 664 858 671 864 671 872 l 671 961 b 671 969 664 975 657 975 l 63 975 b 56 975 49 969 49 961 l 49 872 b 49 864 56 858 63 858{\p0}
+Dialogue: 1,0:00:06.09,0:00:10.26,Cap,,0,0,0,,four times the memory traffic,\Nand the full cost of shading —
+Dialogue: 0,0:00:10.26,0:00:14.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 858 l 684 858 b 692 858 698 864 698 872 l 698 961 b 698 969 692 975 684 975 l 36 975 b 28 975 22 969 22 961 l 22 872 b 22 864 28 858 36 858{\p0}
+Dialogue: 1,0:00:10.26,0:00:14.72,Cap,,0,0,0,,lights, textures, materials — paid\Nat every sample,
+Dialogue: 0,0:00:14.72,0:00:18.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 70 858 l 650 858 b 658 858 664 864 664 872 l 664 961 b 664 969 658 975 650 975 l 70 975 b 62 975 56 969 56 961 l 56 872 b 56 864 62 858 70 858{\p0}
+Dialogue: 1,0:00:14.72,0:00:18.87,Cap,,0,0,0,,including the vast interiors of\Ntriangles where one answer
+Dialogue: 0,0:00:18.87,0:00:20.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 182 910 l 538 910 b 546 910 552 916 552 924 l 552 961 b 552 969 546 975 538 975 l 182 975 b 174 975 168 969 168 961 l 168 924 b 168 916 174 910 182 910{\p0}
+Dialogue: 1,0:00:18.87,0:00:20.41,Cap,,0,0,0,,would have done.
+Dialogue: 0,0:00:20.41,0:00:23.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 45 858 l 675 858 b 683 858 689 864 689 872 l 689 961 b 689 969 683 975 675 975 l 45 975 b 37 975 31 969 31 961 l 31 872 b 31 864 37 858 45 858{\p0}
+Dialogue: 1,0:00:20.41,0:00:23.48,Cap,,0,0,0,,Double the width and the height\Nof a modern frame
+Dialogue: 0,0:00:23.48,0:00:24.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 76 910 l 644 910 b 651 910 658 916 658 924 l 658 961 b 658 969 651 975 644 975 l 76 975 b 69 975 62 969 62 961 l 62 924 b 62 916 69 910 76 910{\p0}
+Dialogue: 1,0:00:23.48,0:00:24.83,Cap,,0,0,0,,and you have built a second,
+Dialogue: 0,0:00:24.83,0:00:30.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 693 858 699 864 699 872 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 872 b 21 864 27 858 35 858{\p0}
+Dialogue: 1,0:00:24.83,0:00:30.04,Cap,,0,0,0,,larger game for your hardware to\Nrun, every single frame.
+Dialogue: 0,0:00:30.04,0:00:31.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 176 910 l 544 910 b 552 910 558 916 558 924 l 558 961 b 558 969 552 975 544 975 l 176 975 b 168 975 162 969 162 961 l 162 924 b 162 916 168 910 176 910{\p0}
+Dialogue: 1,0:00:30.04,0:00:31.65,Cap,,0,0,0,,Put numbers on it:
+Dialogue: 0,0:00:31.65,0:00:36.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 858 l 689 858 b 696 858 703 864 703 872 l 703 961 b 703 969 696 975 689 975 l 31 975 b 24 975 17 969 17 961 l 17 872 b 17 864 24 858 31 858{\p0}
+Dialogue: 1,0:00:31.65,0:00:36.35,Cap,,0,0,0,,a four K frame already holds over\Neight million pixels.
+Dialogue: 0,0:00:36.35,0:00:38.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 107 910 l 613 910 b 621 910 627 916 627 924 l 627 961 b 627 969 621 975 613 975 l 107 975 b 99 975 93 969 93 961 l 93 924 b 93 916 99 910 107 910{\p0}
+Dialogue: 1,0:00:36.35,0:00:38.44,Cap,,0,0,0,,Supersample it four ways
+Dialogue: 0,0:00:38.44,0:00:41.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 79 858 l 641 858 b 648 858 655 864 655 872 l 655 961 b 655 969 648 975 641 975 l 79 975 b 72 975 65 969 65 961 l 65 872 b 65 864 72 858 79 858{\p0}
+Dialogue: 1,0:00:38.44,0:00:41.67,Cap,,0,0,0,,and the hardware is juggling\Nsome thirty-three million
+Dialogue: 0,0:00:41.67,0:00:44.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 858 l 689 858 b 697 858 703 864 703 872 l 703 961 b 703 969 697 975 689 975 l 31 975 b 23 975 17 969 17 961 l 17 872 b 17 864 23 858 31 858{\p0}
+Dialogue: 1,0:00:41.67,0:00:44.48,Cap,,0,0,0,,samples, each carrying color and\Ndepth,
+Dialogue: 0,0:00:44.48,0:00:47.76,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 54 910 l 666 910 b 674 910 680 916 680 924 l 680 961 b 680 969 674 975 666 975 l 54 975 b 46 975 40 969 40 961 l 40 924 b 40 916 46 910 54 910{\p0}
+Dialogue: 1,0:00:44.48,0:00:47.76,Cap,,0,0,0,,before the screen sees a thing.
+Dialogue: 0,0:00:47.76,0:00:52.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 60 858 l 660 858 b 668 858 674 864 674 872 l 674 961 b 674 969 668 975 660 975 l 60 975 b 52 975 46 969 46 961 l 46 872 b 46 864 52 858 60 858{\p0}
+Dialogue: 1,0:00:47.76,0:00:52.98,Cap,,0,0,0,,Offline rendering pays the bill\Ngladly; a film frame has hours.
+Dialogue: 0,0:00:52.98,0:00:55.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 90 858 l 630 858 b 638 858 644 864 644 872 l 644 961 b 644 969 638 975 630 975 l 90 975 b 82 975 76 969 76 961 l 76 872 b 76 864 82 858 90 858{\p0}
+Dialogue: 1,0:00:52.98,0:00:55.96,Cap,,0,0,0,,Real-time rendering mostly\Ncannot.
+Dialogue: 0,0:00:55.96,0:01:00.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 82 858 l 638 858 b 646 858 652 864 652 872 l 652 961 b 652 969 646 975 638 975 l 82 975 b 74 975 68 969 68 961 l 68 872 b 68 864 74 858 82 858{\p0}
+Dialogue: 1,0:00:55.96,0:01:00.11,Cap,,0,0,0,,So a compromise appeared:\Nadaptive supersampling.
+Dialogue: 0,0:01:00.11,0:01:04.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 47 858 l 673 858 b 681 858 687 864 687 872 l 687 961 b 687 969 681 975 673 975 l 47 975 b 39 975 33 969 33 961 l 33 872 b 33 864 39 858 47 858{\p0}
+Dialogue: 1,0:01:00.11,0:01:04.26,Cap,,0,0,0,,Take a few samples first; where\Nthey agree, stop —
+Dialogue: 0,0:01:04.26,0:01:05.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 171 910 l 549 910 b 556 910 563 916 563 924 l 563 961 b 563 969 556 975 549 975 l 171 975 b 164 975 157 969 157 961 l 157 924 b 157 916 164 910 171 910{\p0}
+Dialogue: 1,0:01:04.26,0:01:05.94,Cap,,0,0,0,,the pixel is settled.
+Dialogue: 0,0:01:05.94,0:01:09.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 858 l 682 858 b 690 858 696 864 696 872 l 696 961 b 696 969 690 975 682 975 l 38 975 b 30 975 24 969 24 961 l 24 872 b 24 864 30 858 38 858{\p0}
+Dialogue: 1,0:01:05.94,0:01:09.74,Cap,,0,0,0,,Where they disagree, an edge or\Na detail is present,
+Dialogue: 0,0:01:09.74,0:01:12.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 61 910 l 659 910 b 666 910 673 916 673 924 l 673 961 b 673 969 666 975 659 975 l 61 975 b 54 975 47 969 47 961 l 47 924 b 47 916 54 910 61 910{\p0}
+Dialogue: 1,0:01:09.74,0:01:12.35,Cap,,0,0,0,,so spend more samples there.
+Dialogue: 0,0:01:12.35,0:01:15.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 79 858 l 641 858 b 649 858 655 864 655 872 l 655 961 b 655 969 649 975 641 975 l 79 975 b 71 975 65 969 65 961 l 65 872 b 65 864 71 858 79 858{\p0}
+Dialogue: 1,0:01:12.35,0:01:15.48,Cap,,0,0,0,,Spend the budget where the\Naliasing lives.
+Dialogue: 0,0:01:15.48,0:01:16.76,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 173 910 l 547 910 b 555 910 561 916 561 924 l 561 961 b 561 969 555 975 547 975 l 173 975 b 165 975 159 969 159 961 l 159 924 b 159 916 165 910 173 910{\p0}
+Dialogue: 1,0:01:15.48,0:01:16.76,Cap,,0,0,0,,Keep that thought.
+Dialogue: 0,0:01:16.76,0:01:18.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 111 858 l 609 858 b 616 858 623 864 623 872 l 623 961 b 623 969 616 975 609 975 l 111 975 b 104 975 97 969 97 961 l 97 872 b 97 864 104 858 111 858{\p0}
+Dialogue: 1,0:01:16.76,0:01:18.65,Cap,,0,0,0,,The next episode is what\Nhappened
+Dialogue: 0,0:01:18.65,0:01:21.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 693 858 699 864 699 872 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 872 b 21 864 27 858 35 858{\p0}
+Dialogue: 1,0:01:18.65,0:01:21.50,Cap,,0,0,0,,when the hardware itself learned\Nthat trick —
+Dialogue: 0,0:01:21.50,0:01:26.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 83 858 l 637 858 b 644 858 651 864 651 872 l 651 961 b 651 969 644 975 637 975 l 83 975 b 76 975 69 969 69 961 l 69 872 b 69 864 76 858 83 858{\p0}
+Dialogue: 1,0:01:21.50,0:01:26.22,Cap,,0,0,0,,and learned to stop shading\Nevery sample: MSAA.

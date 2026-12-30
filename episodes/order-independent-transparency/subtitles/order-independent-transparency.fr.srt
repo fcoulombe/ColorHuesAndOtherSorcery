@@ -1,0 +1,255 @@
+1
+00:00:00,000 --> 00:00:05,739
+Il y a trois épisodes, l'algorithme du peintre a donné sa règle à la transparence :
+
+2
+00:00:05,739 --> 00:00:09,326
+dessiner d'arrière en avant, et l'opérateur over fait le reste.
+
+3
+00:00:09,326 --> 00:00:14,505
+Un moteur de rendu trie les objets — une profondeur par objet, son centre —
+
+4
+00:00:14,505 --> 00:00:16,922
+alors que l'ordre correct est par pixel,
+
+5
+00:00:16,922 --> 00:00:21,065
+et les deux cessent de s'accorder dès que des surfaces se croisent.
+
+6
+00:00:21,065 --> 00:00:26,118
+Deux vitres qui se croisent échangent leurs places le long de la couture :
+
+7
+00:00:26,118 --> 00:00:28,283
+chacune est devant l'autre, quelque part.
+
+8
+00:00:28,283 --> 00:00:32,878
+Ajoutez-en une troisième et l'ordre peut boucler — cette vitre sur celle-là,
+
+9
+00:00:32,878 --> 00:00:36,707
+celle-là sur la troisième, la troisième sur la première —
+
+10
+00:00:36,707 --> 00:00:38,239
+une boucle sans commencement.
+
+11
+00:00:38,239 --> 00:00:43,128
+Les particules à l'intérieur d'un volume de verre s'entrelacent avec ses faces de la
+
+12
+00:00:43,128 --> 00:00:43,826
+même façon.
+
+13
+00:00:43,826 --> 00:00:49,413
+Pour ces pixels, tout ordre est faux — différemment à chaque ordre de dessin.
+
+14
+00:00:49,413 --> 00:00:53,022
+La famille qui répond quand même : la transparence indépendante de l'ordre.
+
+15
+00:00:53,746 --> 00:00:57,529
+Les réponses exactes existent ; elles facturent à la couche.
+
+16
+00:00:57,529 --> 00:01:00,772
+Le depth peeling re-rend la scène, passe après passe :
+
+17
+00:01:00,772 --> 00:01:04,663
+chaque passe garde la surface la plus proche non encore réclamée —
+
+18
+00:01:04,663 --> 00:01:08,879
+la passe un épluche la couche avant, la passe deux la suivante —
+
+19
+00:01:08,879 --> 00:01:13,420
+jusqu'à ce que chaque couche se tienne en rang, à composer d'arrière en avant.
+
+20
+00:01:13,420 --> 00:01:17,942
+Le prix : une passe complète sur la scène pour chaque couche.
+
+21
+00:01:17,942 --> 00:01:21,262
+Les listes chaînées par pixel prennent l'autre route :
+
+22
+00:01:21,262 --> 00:01:24,952
+une passe stocke chaque fragment — couleur, alpha, profondeur —
+
+23
+00:01:24,952 --> 00:01:30,855
+sur une liste pour son pixel ; une seconde passe trie chaque liste et la compose.
+
+24
+00:01:30,855 --> 00:01:35,148
+Exact encore, et la mémoire grandit avec le nombre de fragments :
+
+25
+00:01:35,148 --> 00:01:39,442
+dimensionnez le réservoir pour la pire image et il reste vide ;
+
+26
+00:01:39,442 --> 00:01:44,094
+dimensionnez-le pour la moyenne et une image chargée déborde et perd des fragments.
+
+27
+00:01:44,094 --> 00:01:46,181
+Le correct n'est pas le problème.
+
+28
+00:01:46,181 --> 00:01:49,181
+Le correct, à soixante images par seconde, l'est.
+
+29
+00:01:49,906 --> 00:01:53,819
+Ce qui est livré est une approximation avec une belle propriété.
+
+30
+00:01:53,819 --> 00:01:55,521
+En deux mille treize,
+
+31
+00:01:55,521 --> 00:01:59,776
+McGuire et Bavoil ont publié la transparence à mélange pondéré.
+
+32
+00:01:59,776 --> 00:02:02,080
+Dessinez-les dans n'importe quel ordre.
+
+33
+00:02:02,080 --> 00:02:04,474
+Chaque fragment ajoute sa couleur prémultipliée,
+
+34
+00:02:04,474 --> 00:02:10,062
+pondérée par un poids qui rétrécit avec la profondeur, à un tampon d'accumulation —
+
+35
+00:02:10,062 --> 00:02:12,058
+son alpha pondéré avec elle.
+
+36
+00:02:12,058 --> 00:02:18,069
+Un second tampon commence à un et multiplie par un moins alpha pour chaque fragment,
+
+37
+00:02:18,069 --> 00:02:21,275
+pour finir avec la part survivante de l'arrière-plan,
+
+38
+00:02:21,275 --> 00:02:24,080
+la seule partie exacte de la réponse.
+
+39
+00:02:24,080 --> 00:02:28,276
+McGuire et Bavoil ont nommé cette part le revealage.
+
+40
+00:02:28,276 --> 00:02:30,380
+Une passe finale les divise
+
+41
+00:02:30,380 --> 00:02:34,167
+et pose le résultat sur l'arrière-plan selon le revealage.
+
+42
+00:02:34,167 --> 00:02:38,015
+Les sommes et les produits se moquent de l'ordre d'arrivée,
+
+43
+00:02:38,015 --> 00:02:40,710
+alors l'image ne peut pas en dépendre.
+
+44
+00:02:40,710 --> 00:02:44,998
+L'honnêteté : une moyenne qui porte la profondeur comme un indice,
+
+45
+00:02:44,998 --> 00:02:46,558
+pas une vraie occlusion.
+
+46
+00:02:46,558 --> 00:02:47,582
+Une couche lointaine
+
+47
+00:02:47,582 --> 00:02:51,680
+et faible peut saigner à travers une couche proche presque opaque :
+
+48
+00:02:51,680 --> 00:02:54,754
+rien ne l'a multipliée par un moins l'alpha proche.
+
+49
+00:02:55,476 --> 00:02:58,324
+C'est la transparence qui est livrée.
+
+50
+00:02:58,324 --> 00:03:01,536
+Les systèmes de particules — fumée, étincelles, embruns —
+
+51
+00:03:01,536 --> 00:03:04,033
+sont dessinés ainsi dans les vrais moteurs,
+
+52
+00:03:04,033 --> 00:03:08,672
+parce que les particules se croisent constamment, et les trier fait des sauts.
+
+53
+00:03:08,672 --> 00:03:13,206
+Le verre et les cartes de cheveux s'appuient sur la même famille d'astuces :
+
+54
+00:03:13,206 --> 00:03:16,768
+une géométrie qui se croise elle-même ne peut pas être triée,
+
+55
+00:03:16,768 --> 00:03:18,063
+alors elle est accumulée.
+
+56
+00:03:18,063 --> 00:03:23,546
+Une idée, trois costumes : l'épluchage achète le vrai ordre couche par couche,
+
+57
+00:03:23,546 --> 00:03:28,606
+les listes l'achètent fragment par fragment, et le mélange pondéré le décline,
+
+58
+00:03:28,606 --> 00:03:30,715
+l'approchant à partir de sommes.
+
+59
+00:03:30,715 --> 00:03:33,692
+Les trois poursuivent le composite que Porter
+
+60
+00:03:33,692 --> 00:03:38,369
+et Duff ont écrit dans l'épisode vingt-quatre — l'opérateur over —
+
+61
+00:03:38,369 --> 00:03:41,346
+sans jamais produire l'ordre que over exige.
+
+62
+00:03:41,346 --> 00:03:45,782
+Et une famille de mélanges n'a jamais eu besoin de l'ordre du tout :
+
+63
+00:03:45,782 --> 00:03:49,585
+l'addition commute — échangez les couches et la somme est la somme.
+
+64
+00:03:49,585 --> 00:03:51,063
+C'est l'épisode suivant.

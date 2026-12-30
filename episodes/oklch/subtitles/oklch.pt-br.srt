@@ -1,0 +1,199 @@
+1
+00:00:00,000 --> 00:00:05,605
+O episódio anterior nos deu o OKLab: a luminosidade L e dois eixos oponentes,
+
+2
+00:00:05,605 --> 00:00:09,609
+a e b — cada cor, um ponto numa caixa.
+
+3
+00:00:09,609 --> 00:00:15,957
+O OKLCH mantém exatamente o mesmo espaço e muda só as coordenadas.
+
+4
+00:00:15,957 --> 00:00:19,615
+No lugar da caixa, imagine um cilindro: mantenha a luminosidade
+
+5
+00:00:19,615 --> 00:00:24,004
+e depois localize o ponto pela distância dele ao eixo dos cinzas
+
+6
+00:00:24,004 --> 00:00:26,565
+e pelo ângulo em torno desse eixo.
+
+7
+00:00:26,565 --> 00:00:32,152
+A distância é o croma, C: a raiz quadrada de a ao quadrado mais b ao quadrado.
+
+8
+00:00:32,152 --> 00:00:38,560
+O ângulo é o matiz, h: o arco tangente de dois argumentos de b e a,
+
+9
+00:00:38,560 --> 00:00:39,761
+expresso em graus.
+
+10
+00:00:39,761 --> 00:00:44,109
+Nada na cor muda — só o endereço dela muda.
+
+11
+00:00:44,109 --> 00:00:49,201
+Mas o endereço é como as pessoas realmente pedem uma cor: não por a e b,
+
+12
+00:00:49,201 --> 00:00:52,065
+mas um azul, com esta força, com esta luz.
+
+13
+00:00:52,812 --> 00:00:56,899
+Quando o matiz vira um único número, trabalhos inteiros ficam diretos.
+
+14
+00:00:56,899 --> 00:01:01,405
+Mantenha o ângulo do matiz fixo e caminhe a luminosidade do escuro ao claro,
+
+15
+00:01:01,405 --> 00:01:05,589
+e a rampa fica numa única família de cor o caminho todo —
+
+16
+00:01:05,589 --> 00:01:10,095
+exatamente o que um sistema de design precisa quando monta uma escala de tons.
+
+17
+00:01:10,095 --> 00:01:14,567
+Mantenha a luminosidade e o croma fixos e caminhe o ângulo no lugar,
+
+18
+00:01:14,567 --> 00:01:18,008
+e você gira a roda de matizes em passos iguais.
+
+19
+00:01:18,008 --> 00:01:21,486
+As ferramentas de paleta vivem exatamente dessas caminhadas.
+
+20
+00:01:21,486 --> 00:01:28,638
+O CSS escreve o espaço diretamente: oklch, luminosidade, croma, matiz.
+
+21
+00:01:28,638 --> 00:01:33,882
+A luminosidade vai de zero a um, ou como porcentagem; o croma das cores
+
+22
+00:01:33,882 --> 00:01:38,377
+que uma tela consegue mostrar costuma ficar abaixo de cerca de 0,4.
+
+23
+00:01:38,377 --> 00:01:43,802
+E um cinza não tem matiz para dar: com croma zero, o matiz é impotente,
+
+24
+00:01:43,802 --> 00:01:46,334
+e o CSS o escreve como none.
+
+25
+00:01:47,082 --> 00:01:49,212
+O cilindro promete demais.
+
+26
+00:01:49,212 --> 00:01:51,777
+Ele sugere que qualquer luminosidade, qualquer croma,
+
+27
+00:01:51,777 --> 00:01:55,075
+em qualquer matiz deveria ser uma cor real —
+
+28
+00:01:55,075 --> 00:01:59,473
+mas a maioria dessas triplas está fora de qualquer gama de tela.
+
+29
+00:01:59,473 --> 00:02:07,162
+A gama sRGB, desenhada dentro do OKLCH, é um sólido irregular, apertado e torto,
+
+30
+00:02:07,162 --> 00:02:09,908
+nada parecido com um cilindro.
+
+31
+00:02:09,908 --> 00:02:15,618
+O sólido também encolhe nas duas pontas: perto do preto e perto do branco,
+
+32
+00:02:15,618 --> 00:02:18,473
+quase nenhum croma cabe, em nenhum matiz.
+
+33
+00:02:18,473 --> 00:02:23,973
+Quanto croma existe, afinal, depende fortemente do matiz e da luminosidade.
+
+34
+00:02:23,973 --> 00:02:28,675
+O amarelo alcança seu croma mais alto lá em cima, com luminosidade alta;
+
+35
+00:02:28,675 --> 00:02:31,930
+o azul alcança o dele lá embaixo, no escuro.
+
+36
+00:02:31,930 --> 00:02:36,114
+Peça um amarelo profundo e vivo, ou um azul pálido e brilhante,
+
+37
+00:02:36,114 --> 00:02:40,995
+e a tripla nomeia uma cor que a sua tela simplesmente não consegue mostrar.
+
+38
+00:02:41,746 --> 00:02:46,811
+Então, quando uma cor cai fora da gama, alguma coisa precisa ceder.
+
+39
+00:02:46,811 --> 00:02:50,150
+A correção antiga cortava cada canal RGB separadamente —
+
+40
+00:02:50,150 --> 00:02:53,859
+e o corte arrastava o matiz e a luminosidade junto,
+
+41
+00:02:53,859 --> 00:02:58,311
+então a cor que você recebia não era a que você pediu.
+
+42
+00:02:58,311 --> 00:03:01,429
+O CSS Color 4 mapeia no lugar:
+
+43
+00:03:01,429 --> 00:03:07,663
+mantenha a luminosidade e o matiz exatamente onde estão e reduza só o croma,
+
+44
+00:03:07,663 --> 00:03:13,898
+buscando para baixo até o resultado ficar dentro de uma diferença mal perceptível da
+
+45
+00:03:13,898 --> 00:03:14,789
+cor cortada.
+
+46
+00:03:14,789 --> 00:03:19,333
+O matiz sobrevive; a luminosidade sobrevive; o croma paga.
+
+47
+00:03:19,333 --> 00:03:22,572
+É o acordo polar, cobrado.
+
+48
+00:03:22,572 --> 00:03:28,553
+E o acordo é mais velho que a matemática: um século antes do OKLCH,
+
+49
+00:03:28,553 --> 00:03:32,398
+um pintor construiu a mesma ideia com amostras pintadas.
+
+50
+00:03:32,398 --> 00:03:34,572
+O sistema dele é o próximo: Munsell.

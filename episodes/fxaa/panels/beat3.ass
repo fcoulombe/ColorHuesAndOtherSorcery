@@ -1,0 +1,59 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:05.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 94 858 l 626 858 b 634 858 640 864 640 872 l 640 961 b 640 969 634 975 626 975 l 94 975 b 86 975 80 969 80 961 l 80 872 b 80 864 86 858 94 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:05.50,Cap,,0,0,0,,The payoff is real, and it is\Nexactly MSAA's blind spot.
+Dialogue: 0,0:00:05.50,0:00:09.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 77 858 l 643 858 b 651 858 657 864 657 872 l 657 961 b 657 969 651 975 643 975 l 77 975 b 69 975 63 969 63 961 l 63 872 b 63 864 69 858 77 858{\p0}
+Dialogue: 1,0:00:05.50,0:00:09.85,Cap,,0,0,0,,An edge is an edge to FXAA,\Nwhatever made it.
+Dialogue: 0,0:00:09.85,0:00:13.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 858 l 677 858 b 685 858 691 864 691 872 l 691 961 b 691 969 685 975 677 975 l 43 975 b 35 975 29 969 29 961 l 29 872 b 29 864 35 858 43 858{\p0}
+Dialogue: 1,0:00:09.85,0:00:13.94,Cap,,0,0,0,,The shimmering cut edge inside\Nan alpha-blended texture,
+Dialogue: 0,0:00:13.94,0:00:17.30,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 91 858 l 629 858 b 637 858 643 864 643 872 l 643 961 b 643 969 637 975 629 975 l 91 975 b 83 975 77 969 77 961 l 77 872 b 77 864 83 858 91 858{\p0}
+Dialogue: 1,0:00:13.94,0:00:17.30,Cap,,0,0,0,,the hard line a shader drew\Ninside a triangle,
+Dialogue: 0,0:00:17.30,0:00:22.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 698 858 704 864 704 872 l 704 961 b 704 969 698 975 690 975 l 30 975 b 22 975 16 969 16 961 l 16 872 b 16 864 22 858 30 858{\p0}
+Dialogue: 1,0:00:17.30,0:00:22.39,Cap,,0,0,0,,the glitter of a specular artifact —\Nnone of these exist as geometry,
+Dialogue: 0,0:00:22.39,0:00:26.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 858 l 674 858 b 682 858 688 864 688 872 l 688 961 b 688 969 682 975 674 975 l 46 975 b 38 975 32 969 32 961 l 32 872 b 32 864 38 858 46 858{\p0}
+Dialogue: 1,0:00:22.39,0:00:26.22,Cap,,0,0,0,,and all of them exist as contrast\Nin the finished frame,
+Dialogue: 0,0:00:26.22,0:00:28.63,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 89 910 l 631 910 b 638 910 645 916 645 924 l 645 961 b 645 969 638 975 631 975 l 89 975 b 82 975 75 969 75 961 l 75 924 b 75 916 82 910 89 910{\p0}
+Dialogue: 1,0:00:26.22,0:00:28.63,Cap,,0,0,0,,so all of them get softened.
+Dialogue: 0,0:00:28.63,0:00:32.06,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 47 858 l 673 858 b 681 858 687 864 687 872 l 687 961 b 687 969 681 975 673 975 l 47 975 b 39 975 33 969 33 961 l 33 872 b 33 864 39 858 47 858{\p0}
+Dialogue: 1,0:00:28.63,0:00:32.06,Cap,,0,0,0,,That is something no amount of\Ncoverage sampling could ever
+Dialogue: 0,0:00:32.06,0:00:33.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 321 910 l 399 910 b 407 910 413 916 413 924 l 413 961 b 413 969 407 975 399 975 l 321 975 b 313 975 307 969 307 961 l 307 924 b 307 916 313 910 321 910{\p0}
+Dialogue: 1,0:00:32.06,0:00:33.11,Cap,,0,0,0,,do.
+Dialogue: 0,0:00:33.11,0:00:37.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 858 l 684 858 b 692 858 698 864 698 872 l 698 961 b 698 969 692 975 684 975 l 36 975 b 28 975 22 969 22 961 l 22 872 b 22 864 28 858 36 858{\p0}
+Dialogue: 1,0:00:33.11,0:00:37.04,Cap,,0,0,0,,Feed the pass a photograph, or a\Npre-rendered cutscene,
+Dialogue: 0,0:00:37.04,0:00:40.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 73 858 l 647 858 b 655 858 661 864 661 872 l 661 961 b 661 969 655 975 647 975 l 73 975 b 65 975 59 969 59 961 l 59 872 b 59 864 65 858 73 858{\p0}
+Dialogue: 1,0:00:37.04,0:00:40.80,Cap,,0,0,0,,and it will treat those too — it\Ncannot tell the difference,
+Dialogue: 0,0:00:40.80,0:00:44.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 63 858 l 657 858 b 665 858 671 864 671 872 l 671 961 b 671 969 665 975 657 975 l 63 975 b 55 975 49 969 49 961 l 49 872 b 49 864 55 858 63 858{\p0}
+Dialogue: 1,0:00:40.80,0:00:44.67,Cap,,0,0,0,,because as far as the finished\Ngrid of pixels is concerned,
+Dialogue: 0,0:00:44.67,0:00:45.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 220 910 l 500 910 b 507 910 514 916 514 924 l 514 961 b 514 969 507 975 500 975 l 220 975 b 213 975 206 969 206 961 l 206 924 b 206 916 213 910 220 910{\p0}
+Dialogue: 1,0:00:44.67,0:00:45.96,Cap,,0,0,0,,there is none.
+Dialogue: 0,0:00:45.96,0:00:48.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 70 858 l 650 858 b 658 858 664 864 664 872 l 664 961 b 664 969 658 975 650 975 l 70 975 b 62 975 56 969 56 961 l 56 872 b 56 864 62 858 70 858{\p0}
+Dialogue: 1,0:00:45.96,0:00:48.83,Cap,,0,0,0,,But the same blindness is the\Nprice.
+Dialogue: 0,0:00:48.83,0:00:51.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 67 858 l 653 858 b 661 858 667 864 667 872 l 667 961 b 667 969 661 975 653 975 l 67 975 b 59 975 53 969 53 961 l 53 872 b 53 864 59 858 67 858{\p0}
+Dialogue: 1,0:00:48.83,0:00:51.80,Cap,,0,0,0,,A high-contrast edge inside a\Ntexture —
+Dialogue: 0,0:00:51.80,0:00:55.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 57 858 l 663 858 b 671 858 677 864 677 872 l 677 961 b 677 969 671 975 663 975 l 57 975 b 49 975 43 969 43 961 l 43 872 b 43 864 49 858 57 858{\p0}
+Dialogue: 1,0:00:51.80,0:00:55.54,Cap,,0,0,0,,the mortar lines in a brick wall,\Nthe lettering on a sign —
+Dialogue: 0,0:00:55.54,0:00:58.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 72 858 l 648 858 b 656 858 662 864 662 872 l 662 961 b 662 969 656 975 648 975 l 72 975 b 64 975 58 969 58 961 l 58 872 b 58 864 64 858 72 858{\p0}
+Dialogue: 1,0:00:55.54,0:00:58.72,Cap,,0,0,0,,looks exactly like a geometry\Nedge to a reader
+Dialogue: 0,0:00:58.72,0:01:00.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 98 910 l 622 910 b 629 910 636 916 636 924 l 636 961 b 636 969 629 975 622 975 l 98 975 b 91 975 84 969 84 961 l 84 924 b 84 916 91 910 98 910{\p0}
+Dialogue: 1,0:00:58.72,0:01:00.98,Cap,,0,0,0,,who only sees brightness.
+Dialogue: 0,0:01:00.98,0:01:04.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 87 910 l 633 910 b 641 910 647 916 647 924 l 647 961 b 647 969 641 975 633 975 l 87 975 b 79 975 73 969 73 961 l 73 924 b 73 916 79 910 87 910{\p0}
+Dialogue: 1,0:01:00.98,0:01:04.44,Cap,,0,0,0,,So FXAA softens those too.
+Dialogue: 0,0:01:04.44,0:01:08.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 28 858 l 692 858 b 699 858 706 864 706 872 l 706 961 b 706 969 699 975 692 975 l 28 975 b 21 975 14 969 14 961 l 14 872 b 14 864 21 858 28 858{\p0}
+Dialogue: 1,0:01:04.44,0:01:08.83,Cap,,0,0,0,,Textures come out a little blurred,\Nfine detail a little smeared,
+Dialogue: 0,0:01:08.83,0:01:12.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 858 l 671 858 b 679 858 685 864 685 872 l 685 961 b 685 969 679 975 671 975 l 49 975 b 41 975 35 969 35 961 l 35 872 b 35 864 41 858 49 858{\p0}
+Dialogue: 1,0:01:08.83,0:01:12.61,Cap,,0,0,0,,and the whole image takes on a\Nsoftness the sampling methods
+Dialogue: 0,0:01:12.61,0:01:14.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 203 910 l 517 910 b 525 910 531 916 531 924 l 531 961 b 531 969 525 975 517 975 l 203 975 b 195 975 189 969 189 961 l 189 924 b 189 916 195 910 203 910{\p0}
+Dialogue: 1,0:01:12.61,0:01:14.48,Cap,,0,0,0,,never imposed.
+Dialogue: 0,0:01:14.48,0:01:17.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 67 910 l 653 910 b 660 910 667 916 667 924 l 667 961 b 667 969 660 975 653 975 l 67 975 b 60 975 53 969 53 961 l 53 924 b 53 916 60 910 67 910{\p0}
+Dialogue: 1,0:01:14.48,0:01:17.00,Cap,,0,0,0,,It is not smoothing the scene.
+Dialogue: 0,0:01:17.00,0:01:20.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 77 858 l 643 858 b 650 858 657 864 657 872 l 657 961 b 657 969 650 975 643 975 l 77 975 b 70 975 63 969 63 961 l 63 872 b 63 864 70 858 77 858{\p0}
+Dialogue: 1,0:01:17.00,0:01:20.00,Cap,,0,0,0,,It is smoothing anything that\Nresembles a stair.

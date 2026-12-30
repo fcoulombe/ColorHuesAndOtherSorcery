@@ -1,0 +1,199 @@
+1
+00:00:00,000 --> 00:00:06,087
+Reduza um sensor de câmera às suas peças básicas e ele não consegue ver cor alguma.
+
+2
+00:00:06,087 --> 00:00:10,544
+É uma grade de fotossítios — milhões de pocinhos minúsculos,
+
+3
+00:00:10,544 --> 00:00:14,109
+cada um contando os fótons que caem nele.
+
+4
+00:00:14,109 --> 00:00:20,421
+A contagem é um brilho e nada mais: pergunte a um fotossítio qual era a cor da luz,
+
+5
+00:00:20,421 --> 00:00:22,174
+e ele não tem resposta.
+
+6
+00:00:22,174 --> 00:00:25,065
+O silício não guarda nenhum registro do comprimento de onda.
+
+7
+00:00:25,065 --> 00:00:28,294
+Então toda fotografia colorida começa com uma ficção educada:
+
+8
+00:00:28,294 --> 00:00:31,522
+a cor não é medida em todos os lugares.
+
+9
+00:00:31,522 --> 00:00:37,609
+Ela é atribuída — por uma folha de filtros coloridos colocada sobre a grade,
+
+10
+00:00:37,609 --> 00:00:43,261
+um filtro por fotossítio, decidindo com antecedência qual cor cada pocinho pode ver.
+
+11
+00:00:43,962 --> 00:00:48,766
+A folha é um mosaico, e seu padrão foi definido em 1975.
+
+12
+00:00:48,766 --> 00:00:51,078
+Bryce Bayer, na Eastman Kodak,
+
+13
+00:00:51,078 --> 00:00:57,090
+patenteou uma matriz de imagem colorida que repete um bloco de quatro filtros:
+
+14
+00:00:57,090 --> 00:00:58,940
+vermelho, verde, verde, azul.
+
+15
+00:00:58,940 --> 00:01:03,129
+Metade dos fotossítios fica atrás do verde, um quarto atrás do vermelho,
+
+16
+00:01:03,129 --> 00:01:04,875
+um quarto atrás do azul.
+
+17
+00:01:04,875 --> 00:01:07,397
+O desequilíbrio é o projeto.
+
+18
+00:01:07,397 --> 00:01:11,426
+Na patente de Bayer, os elementos verdes são os elementos de luminância —
+
+19
+00:01:11,426 --> 00:01:17,005
+o canal de brilho — e o vermelho e o azul são a crominância, a diferença de cor.
+
+20
+00:01:17,005 --> 00:01:19,947
+A visão humana funciona do mesmo jeito:
+
+21
+00:01:19,947 --> 00:01:24,990
+resolvemos os detalhes finos principalmente por um sinal de luminância dominado pelo
+
+22
+00:01:24,990 --> 00:01:25,411
+verde,
+
+23
+00:01:25,411 --> 00:01:30,875
+e somos comparativamente descuidados sobre onde exatamente o vermelho e o azul caem.
+
+24
+00:01:30,875 --> 00:01:35,562
+Então o padrão gasta suas amostras onde o olho gasta sua atenção: o verde,
+
+25
+00:01:35,562 --> 00:01:39,245
+amostrado com o dobro da densidade de qualquer um dos outros.
+
+26
+00:01:39,947 --> 00:01:44,251
+Siga a aritmética e uma especificação muda de significado.
+
+27
+00:01:44,251 --> 00:01:45,775
+Um sensor de vinte
+
+28
+00:01:45,775 --> 00:01:51,107
+e quatro megapixels atrás de um filtro Bayer mede doze milhões de amostras verdes,
+
+29
+00:01:51,107 --> 00:01:53,773
+seis milhões vermelhas e seis milhões azuis.
+
+30
+00:01:53,773 --> 00:01:58,912
+Cada pixel do arquivo que ele alimenta contém exatamente uma cor medida;
+
+31
+00:01:58,912 --> 00:02:02,338
+as outras duas nunca foram registradas naquele ponto.
+
+32
+00:02:02,338 --> 00:02:08,512
+O bloco de Bayer não é o único arranjo — é o membro dominante de uma família.
+
+33
+00:02:08,512 --> 00:02:13,521
+O X-Trans da Fujifilm embaralha o padrão em um bloco de seis por seis,
+
+34
+00:02:13,521 --> 00:02:17,099
+para que nenhuma linha nem coluna fique sem alguma cor.
+
+35
+00:02:17,099 --> 00:02:21,490
+Alguns sensores de celular agrupam quatro sítios da mesma cor.
+
+36
+00:02:21,490 --> 00:02:27,447
+Os sensores Foveon recusam o mosaico por completo e empilham suas cores em camadas.
+
+37
+00:02:27,447 --> 00:02:32,398
+Mas o acordo é o mesmo em todo lugar: um sensor, uma cor por sítio,
+
+38
+00:02:32,398 --> 00:02:34,708
+e uma dívida de informação que falta.
+
+39
+00:02:35,412 --> 00:02:37,760
+O mosaico não é grátis.
+
+40
+00:02:37,760 --> 00:02:42,064
+Cada filtro deixa passar sua própria cor e absorve o resto,
+
+41
+00:02:42,064 --> 00:02:45,977
+então em cada fotossítio cerca de dois terços da luz
+
+42
+00:02:45,977 --> 00:02:49,890
+que chega são rejeitados antes de poderem ser contados —
+
+43
+00:02:49,890 --> 00:02:52,238
+a cor é comprada com sensibilidade.
+
+44
+00:02:52,238 --> 00:02:55,955
+E o que o sensor entrega não é uma imagem.
+
+45
+00:02:55,955 --> 00:03:00,183
+É um tabuleiro de xadrez de medições de uma só cor,
+
+46
+00:03:00,183 --> 00:03:05,564
+um campo de aparência cinza cujo padrão só um computador consegue ler como cor.
+
+47
+00:03:05,564 --> 00:03:08,238
+A fotografia ainda não existe.
+
+48
+00:03:08,238 --> 00:03:13,838
+Dois de cada três valores de cor ainda precisam ser estimados nela — inventados,
+
+49
+00:03:13,838 --> 00:03:16,238
+com cuidado, a partir dos vizinhos.
+
+50
+00:03:16,238 --> 00:03:19,760
+A seguir, a própria estimativa: a demosaicação.

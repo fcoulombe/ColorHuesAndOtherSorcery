@@ -1,0 +1,243 @@
+1
+00:00:00,000 --> 00:00:02,870
+Existe un filtro de reconstrucción perfecto.
+
+2
+00:00:02,870 --> 00:00:05,614
+Si las muestras guardaron todo lo más lento
+
+3
+00:00:05,614 --> 00:00:08,359
+que la mitad de la frecuencia de muestreo,
+
+4
+00:00:08,359 --> 00:00:14,191
+una curva reconstruye la señal exactamente: el sinc — seno de pi x sobre pi x —
+
+5
+00:00:14,191 --> 00:00:16,935
+una ondulación infinita de lóbulos que se encogen.
+
+6
+00:00:16,935 --> 00:00:21,983
+Coloca una copia en cada muestra, escalada por su valor, súmalas todas,
+
+7
+00:00:21,983 --> 00:00:25,348
+y la señal original reaparece entre las muestras.
+
+8
+00:00:25,348 --> 00:00:30,852
+Toda esta sección ha ido gastando esa perfección: la tienda, las cúbicas —
+
+9
+00:00:30,852 --> 00:00:34,239
+cada filtro un sustituto más barato del sinc.
+
+10
+00:00:34,239 --> 00:00:39,587
+El sinc en sí es inutilizable por una razón: nunca termina.
+
+11
+00:00:39,587 --> 00:00:41,749
+Sus lóbulos decaen tan despacio
+
+12
+00:00:41,749 --> 00:00:47,370
+que cada píxel de salida necesitaría cada muestra de la imagen, cada vez.
+
+13
+00:00:47,370 --> 00:00:49,087
+La perfección necesita una ventana.
+
+14
+00:00:49,812 --> 00:00:52,203
+La ventana es un segundo sinc.
+
+15
+00:00:52,203 --> 00:00:57,391
+Multiplica el sinc por otro sinc, estirado — positivo en el centro,
+
+16
+00:00:57,391 --> 00:01:00,849
+cruzando cero exactamente a muestras de distancia —
+
+17
+00:01:00,849 --> 00:01:05,172
+y el producto conserva la forma del sinc verdadero dentro,
+
+18
+00:01:05,172 --> 00:01:07,334
+y es exactamente cero fuera.
+
+19
+00:01:07,334 --> 00:01:12,529
+El estiramiento, a, es la única elección, y es un entero pequeño.
+
+20
+00:01:12,529 --> 00:01:18,409
+A igual a dos conserva el lóbulo central y un lóbulo negativo a cada lado:
+
+21
+00:01:18,409 --> 00:01:21,153
+una curva de cuatro muestras de ancho,
+
+22
+00:01:21,153 --> 00:01:24,290
+dieciséis muestras bajo cada píxel de una imagen.
+
+23
+00:01:24,290 --> 00:01:29,849
+A igual a tres conserva un lóbulo más a cada lado: seis muestras de ancho,
+
+24
+00:01:29,849 --> 00:01:32,073
+treinta y seis bajo un píxel.
+
+25
+00:01:32,073 --> 00:01:36,742
+Ambos llevan el nombre de Cornelius Lanczos, cuya ventana es esta —
+
+26
+00:01:36,742 --> 00:01:39,466
+y ambos atraviesan las muestras sin tocarlas,
+
+27
+00:01:39,466 --> 00:01:44,136
+porque el kernel es cero en cada muestra entera salvo el centro:
+
+28
+00:01:44,136 --> 00:01:47,638
+una salida que cae sobre una entrada la copia.
+
+29
+00:01:48,356 --> 00:01:51,573
+Los lóbulos negativos son el producto y el precio.
+
+30
+00:01:51,573 --> 00:01:56,341
+Son lo que permite a Lanczos conservar el detalle que las cúbicas disuelven:
+
+31
+00:01:56,341 --> 00:01:57,808
+reducida a un tercio,
+
+32
+00:01:57,808 --> 00:02:03,310
+la pared de hiedra conserva cuatro quintos de su detalle fino bajo dos lóbulos —
+
+33
+00:02:03,310 --> 00:02:05,878
+y todo, y algo más, bajo tres.
+
+34
+00:02:05,878 --> 00:02:10,575
+Pero un peso negativo puede empujar un valor reconstruido por debajo de la muestra
+
+35
+00:02:10,575 --> 00:02:16,279
+más oscura a su lado, o por encima de la más brillante: en este borde de tejado,
+
+36
+00:02:16,279 --> 00:02:21,313
+tres lóbulos caen un tres y medio por ciento bajo la muestra más oscura leída.
+
+37
+00:02:21,313 --> 00:02:25,247
+Eso es ringing, y las herramientas reales lo limitan de vuelta al rango.
+
+38
+00:02:25,247 --> 00:02:31,327
+Reducir también cuesta más: reduce por tres, y el kernel se estira el triple —
+
+39
+00:02:31,327 --> 00:02:37,408
+la huella de dos lóbulos bajo cada píxel de salida crece de dieciséis muestras a
+
+40
+00:02:37,408 --> 00:02:39,030
+ciento cuarenta y cuatro.
+
+41
+00:02:39,030 --> 00:02:40,471
+En mil novecientos noventa,
+
+42
+00:02:40,471 --> 00:02:45,156
+las tablas de Turkowski encontraron a Lanczos conservando más de la banda pasante
+
+43
+00:02:45,156 --> 00:02:47,318
+que todo salvo el filtro caja,
+
+44
+00:02:47,318 --> 00:02:52,003
+y cortando más de la banda rechazada que todo salvo una gaussiana —
+
+45
+00:02:52,003 --> 00:02:55,247
+tres lóbulos lo más cerca de la forma ideal.
+
+46
+00:02:55,963 --> 00:02:57,506
+El campo lo conservó.
+
+47
+00:02:57,506 --> 00:03:02,555
+Experimentos en Ampex en mil novecientos setenta y nueve, reportados por Turkowski,
+
+48
+00:03:02,555 --> 00:03:08,445
+ya habían encontrado el sinc con ventana de Lanczos el mejor compromiso de aliasing,
+
+49
+00:03:08,445 --> 00:03:11,811
+nitidez y ringing mínimo de los filtros probados.
+
+50
+00:03:11,811 --> 00:03:15,782
+Reduce una fotografía en ImageMagick sin elegir un filtro,
+
+51
+00:03:15,782 --> 00:03:19,311
+y Lanczos es el predeterminado al que recurre.
+
+52
+00:03:19,311 --> 00:03:22,268
+El scaler de FFmpeg lo ofrece por su nombre,
+
+53
+00:03:22,268 --> 00:03:25,224
+su ancho un parámetro con valor tres por defecto.
+
+54
+00:03:25,224 --> 00:03:30,732
+En la tarjeta gráfica corre como un shader: mpv escala con él —
+
+55
+00:03:30,732 --> 00:03:34,968
+y cuando AMD construyó el upscaler de FidelityFX Super Resolution,
+
+56
+00:03:34,968 --> 00:03:39,628
+su kernel empezó como una aproximación al Lanczos de dos lóbulos,
+
+57
+00:03:39,628 --> 00:03:43,441
+limitado al rango del propio vecindario contra el ringing.
+
+58
+00:03:43,441 --> 00:03:46,137
+La unidad de texturas todavía no puede permitírselo.
+
+59
+00:03:46,137 --> 00:03:48,485
+Todo lo que tiene presupuesto puede.
+
+60
+00:03:48,485 --> 00:03:53,658
+Lo que el muestreo descartó antes de que corriera cualquier filtro tiene un nombre —
+
+61
+00:03:53,658 --> 00:03:56,072
+y abre el próximo episodio: el aliasing.

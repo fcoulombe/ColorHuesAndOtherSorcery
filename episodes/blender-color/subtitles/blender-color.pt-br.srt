@@ -1,0 +1,339 @@
+1
+00:00:00,000 --> 00:00:05,123
+O Blender é gratuito, de código aberto e — isso surpreende as pessoas —
+
+2
+00:00:05,123 --> 00:00:08,783
+gerenciado em cores pela mesma maquinaria da indústria do cinema.
+
+3
+00:00:08,783 --> 00:00:13,319
+O gerenciamento de cor do Blender é construído sobre o OpenColorIO:
+
+4
+00:00:13,319 --> 00:00:17,029
+a biblioteca de três episódios atrás vem dentro dele,
+
+5
+00:00:17,029 --> 00:00:21,565
+junto com uma configuração que desempenha os papéis usuais da configuração.
+
+6
+00:00:21,565 --> 00:00:24,565
+As imagens entram por espaços de cor nomeados.
+
+7
+00:00:24,565 --> 00:00:28,609
+A renderização e a composição acontecem em um espaço linear de cena.
+
+8
+00:00:28,609 --> 00:00:33,745
+E o que você vê no monitor é uma visualização — uma renderização da cena,
+
+9
+00:00:33,745 --> 00:00:35,457
+não a cena em si.
+
+10
+00:00:35,457 --> 00:00:41,056
+O espaço de trabalho do Blender é o Rec.709 linear: os primários da televisão comum,
+
+11
+00:00:41,056 --> 00:00:43,296
+com a curva de codificação removida,
+
+12
+00:00:43,296 --> 00:00:48,522
+para que a luz em um render se comporte como a luz no mundo.
+
+13
+00:00:48,522 --> 00:00:51,783
+Dobre os fótons, e os valores dobram.
+
+14
+00:00:51,783 --> 00:00:57,000
+Some dois renders de uma lâmpada cada, e você obtém o render das duas lâmpadas.
+
+15
+00:00:57,000 --> 00:01:02,613
+Tudo neste episódio é esse único projeto, vestindo uma interface amigável —
+
+16
+00:01:02,613 --> 00:01:08,694
+a mesma arquitetura que os últimos três episódios construíram, rodando em um laptop,
+
+17
+00:01:08,694 --> 00:01:09,630
+sem custo.
+
+18
+00:01:09,630 --> 00:01:13,348
+Nada disso é um plug-in ou um acréscimo tardio:
+
+19
+00:01:13,348 --> 00:01:17,478
+é como o programa trata cada pixel de cada render,
+
+20
+00:01:17,478 --> 00:01:22,022
+tenha o artista já feito uma pergunta sobre cor ou não.
+
+21
+00:01:22,848 --> 00:01:26,478
+A disciplina cotidiana é a disciplina de estúdio.
+
+22
+00:01:26,478 --> 00:01:32,105
+Uma textura de cor — uma fotografia enrolada em torno de um modelo —
+
+23
+00:01:32,105 --> 00:01:34,517
+chega codificada para exibição, em sRGB,
+
+24
+00:01:34,517 --> 00:01:39,341
+e o Blender a converte para o espaço de trabalho linear antes
+
+25
+00:01:39,341 --> 00:01:41,752
+que um único raio seja traçado;
+
+26
+00:01:41,752 --> 00:01:46,174
+deixe-a sem converter e o render fica discreta e matematicamente errado.
+
+27
+00:01:46,174 --> 00:01:52,402
+Dados que não são cor de forma alguma — um mapa de normais, um mapa de rugosidade,
+
+28
+00:01:52,402 --> 00:01:54,967
+uma máscara — são marcados como não-cor,
+
+29
+00:01:54,967 --> 00:01:57,532
+para que nenhuma transformação jamais os toque:
+
+30
+00:01:57,532 --> 00:02:01,196
+gerenciar cor também significa saber o que não é cor.
+
+31
+00:02:01,196 --> 00:02:07,208
+O próprio render é mantido em ponto flutuante, no espaço linear de cena,
+
+32
+00:02:07,208 --> 00:02:12,295
+e o arquivo intermediário que o manual recomenda é o OpenEXR,
+
+33
+00:02:12,295 --> 00:02:16,457
+que armazena essa cena exatamente, sem renderizar nada fora.
+
+34
+00:02:16,457 --> 00:02:21,781
+O artista também declara o monitor para o qual a visualização é calculada:
+
+35
+00:02:21,781 --> 00:02:26,695
+a maioria dos monitores é sRGB, um monitor Apple é Display P3,
+
+36
+00:02:26,695 --> 00:02:31,609
+e a renderização é feita para a tela realmente à sua frente.
+
+37
+00:02:31,609 --> 00:02:36,587
+Salve um PNG para a web, e a visualização é aplicada na saída.
+
+38
+00:02:36,587 --> 00:02:41,780
+Guarde o EXR, e a cena sobrevive intacta — pronta para ser composta,
+
+39
+00:02:41,780 --> 00:02:44,576
+ou graduada na ferramenta do episódio anterior,
+
+40
+00:02:44,576 --> 00:02:49,370
+ou renderizada de novo para uma tela que ainda não foi inventada.
+
+41
+00:02:49,370 --> 00:02:51,718
+O arquivo sobrevive ao monitor.
+
+42
+00:02:52,435 --> 00:02:57,669
+Por anos, a visualização padrão do Blender foi uma conversão simples —
+
+43
+00:02:57,669 --> 00:02:58,978
+e isso aparecia.
+
+44
+00:02:58,978 --> 00:03:04,396
+Um render linear de cena contém muito mais brilho do que qualquer monitor,
+
+45
+00:03:04,396 --> 00:03:07,730
+e a conversão simples o cortava em plano:
+
+46
+00:03:07,730 --> 00:03:12,314
+céus brilhantes ficavam brancos e sem feições, lâmpadas explodiam em manchas,
+
+47
+00:03:12,314 --> 00:03:16,065
+cores saturadas desviavam ao se amontoar contra o teto.
+
+48
+00:03:16,065 --> 00:03:17,019
+Em 2017,
+
+49
+00:03:17,019 --> 00:03:22,743
+um colaborador chamado Troy Sobotka deu ao Blender uma transformação de visualização
+
+50
+00:03:22,743 --> 00:03:24,174
+diferente: o Filmic.
+
+51
+00:03:24,174 --> 00:03:29,319
+O Filmic trata a cena como o filme trata a luz —
+
+52
+00:03:29,319 --> 00:03:34,036
+uma resposta que rola os brilhos suavemente em vez de amputá-los,
+
+53
+00:03:34,036 --> 00:03:38,753
+mantém contraste agradável nos tons médios e deixa cores brilhantes dessaturarem
+
+54
+00:03:38,753 --> 00:03:41,326
+como as câmeras as veem dessaturar.
+
+55
+00:03:41,326 --> 00:03:43,465
+Ele se tornou a visualização padrão,
+
+56
+00:03:43,465 --> 00:03:47,030
+e uma geração de artistas do Blender aprendeu a lição
+
+57
+00:03:47,030 --> 00:03:49,883
+que a indústria do cinema havia aprendido antes,
+
+58
+00:03:49,883 --> 00:03:53,805
+geralmente se perguntando por que seus renders de repente pareciam fotografias.
+
+59
+00:03:53,805 --> 00:03:55,783
+O renderizador não havia mudado.
+
+60
+00:03:55,783 --> 00:03:57,739
+A visualização havia.
+
+61
+00:03:57,739 --> 00:03:59,761
+O render não é a imagem.
+
+62
+00:03:59,761 --> 00:04:02,409
+A imagem é o render, renderizado —
+
+63
+00:04:02,409 --> 00:04:05,435
+por uma transformação que alguém escolheu de propósito.
+
+64
+00:04:06,170 --> 00:04:10,531
+O Filmic manteve um defeito famoso: empurre uma cor com força suficiente —
+
+65
+00:04:10,531 --> 00:04:15,563
+um letreiro de neon, um pôr do sol saturado — e, a caminho do branco,
+
+66
+00:04:15,563 --> 00:04:18,583
+ela vagava por matizes que nunca estiveram na cena.
+
+67
+00:04:18,583 --> 00:04:24,745
+Em 2023, o Blender 4 o substituiu como padrão pelo AgX, o sucessor de Sobotka:
+
+68
+00:04:24,745 --> 00:04:27,621
+uns dezesseis stops e meio de faixa,
+
+69
+00:04:27,621 --> 00:04:33,783
+com cores superexpostas indo em direção ao branco como o filme e as câmeras reais
+
+70
+00:04:33,783 --> 00:04:34,605
+se comportam.
+
+71
+00:04:34,605 --> 00:04:37,438
+O Filmic permanece na lista, marcado como obsoleto,
+
+72
+00:04:37,438 --> 00:04:40,980
+mantido para que arquivos antigos continuem combinando consigo mesmos —
+
+73
+00:04:40,980 --> 00:04:44,877
+um arquivo antigo abre sob a visualização com que foi feito,
+
+74
+00:04:44,877 --> 00:04:46,648
+e continua parecendo ele mesmo.
+
+75
+00:04:46,648 --> 00:04:50,411
+Há também uma transformação de visualização neutra do Khronos Group,
+
+76
+00:04:50,411 --> 00:04:52,292
+construída para trabalho de produto,
+
+77
+00:04:52,292 --> 00:04:57,561
+para que um material renderizado combine com a cor sRGB que lhe foi dada.
+
+78
+00:04:57,561 --> 00:05:02,029
+E o pipeline de cinema está a uma configuração de distância:
+
+79
+00:05:02,029 --> 00:05:05,686
+aponte o Blender para outra configuração do OpenColorIO —
+
+80
+00:05:05,686 --> 00:05:11,779
+pela variável de ambiente padrão — e ele executa essa configuração em vez da sua,
+
+81
+00:05:11,779 --> 00:05:12,998
+configurações ACES incluídas,
+
+82
+00:05:12,998 --> 00:05:17,061
+com os espaços e visualizações do estúdio em seus menus.
+
+83
+00:05:17,061 --> 00:05:20,127
+A ferramenta gratuita nunca esteve fora do pipeline.
+
+84
+00:05:20,127 --> 00:05:24,083
+Ela era o pipeline, com a etiqueta de preço removida.
+
+85
+00:05:24,083 --> 00:05:27,779
+A seguir, a mesma maquinaria a sessenta quadros por segundo.

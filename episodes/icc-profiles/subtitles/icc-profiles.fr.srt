@@ -1,0 +1,351 @@
+1
+00:00:00,000 --> 00:00:04,406
+Il existe un monde de gestion des couleurs plus ancien que celui du film,
+
+2
+00:00:04,406 --> 00:00:06,609
+et vous y vivez depuis des années.
+
+3
+00:00:06,609 --> 00:00:08,236
+Au début des années quatre-vingt-dix,
+
+4
+00:00:08,236 --> 00:00:11,165
+la publication assistée par ordinateur a mis un scanner,
+
+5
+00:00:11,165 --> 00:00:14,093
+un moniteur et une imprimante sur chaque bureau —
+
+6
+00:00:14,093 --> 00:00:17,022
+et aucun des deux ne s'entendait sur la couleur.
+
+7
+00:00:17,022 --> 00:00:20,911
+Le rouge à l'écran n'était pas le rouge sur le papier,
+
+8
+00:00:20,911 --> 00:00:23,739
+et la solution de chaque vendeur était privée.
+
+9
+00:00:23,739 --> 00:00:30,565
+En 1993, huit entreprises — Adobe, Agfa, Apple, Kodak, Microsoft, Silicon Graphics,
+
+10
+00:00:30,565 --> 00:00:32,840
+Sun et Taligent —
+
+11
+00:00:32,840 --> 00:00:39,097
+ont fondé l'International Color Consortium pour construire une réponse ouverte :
+
+12
+00:00:39,097 --> 00:00:40,804
+le profil ICC.
+
+13
+00:00:40,804 --> 00:00:45,348
+Un profil est un petit fichier qui écrit comment un appareil,
+
+14
+00:00:45,348 --> 00:00:50,718
+ou un espace colorimétrique, se comporte réellement : quel rouge est son rouge,
+
+15
+00:00:50,718 --> 00:00:54,022
+comment ses tons montent, où son gamut finit.
+
+16
+00:00:54,022 --> 00:00:56,635
+Les premiers profils sont arrivés en 1994,
+
+17
+00:00:56,635 --> 00:01:01,860
+bâtis sur le format de profil qu'Apple avait conçu pour son système ColorSync —
+
+18
+00:01:01,860 --> 00:01:06,339
+et ColorSync a adopté le format partagé en retour, et c'est ainsi
+
+19
+00:01:06,339 --> 00:01:11,565
+que le format de fichier d'un consortium est devenu la langue commune du bureau.
+
+20
+00:01:12,283 --> 00:01:18,109
+Un profil ne décrit jamais son appareil dans les seuls termes de l'appareil.
+
+21
+00:01:18,109 --> 00:01:22,359
+Chaque profil fait la correspondance entre l'espace de son appareil
+
+22
+00:01:22,359 --> 00:01:26,609
+et une référence partagée : l'espace de connexion de profil.
+
+23
+00:01:26,609 --> 00:01:30,402
+L'espace de connexion est CIELAB ou CIEXYZ —
+
+24
+00:01:30,402 --> 00:01:34,196
+la colorimétrie des fondamentaux de cette série —
+
+25
+00:01:34,196 --> 00:01:37,989
+ancré à un seul blanc de référence, D50,
+
+26
+00:01:37,989 --> 00:01:41,783
+la lumière du jour standard des arts graphiques.
+
+27
+00:01:41,783 --> 00:01:47,077
+Donc une conversion n'est jamais un saut direct du scanner à l'imprimante :
+
+28
+00:01:47,077 --> 00:01:51,150
+le profil du scanner emporte l'image dans l'espace de connexion,
+
+29
+00:01:51,150 --> 00:01:55,631
+et le profil de l'imprimante la fait sortir de l'autre côté.
+
+30
+00:01:55,631 --> 00:01:58,418
+Deux appareils profilés quels qu'ils soient peuvent se rencontrer,
+
+31
+00:01:58,418 --> 00:02:01,826
+parce que les deux ont accepté de se rencontrer au milieu.
+
+32
+00:02:01,826 --> 00:02:07,575
+Là où les deux extrémités étaient éclairées par des blancs différents,
+
+33
+00:02:07,575 --> 00:02:12,802
+une transformation d'adaptation chromatique — la transformation de Bradford —
+
+34
+00:02:12,802 --> 00:02:14,370
+traduit entre eux.
+
+35
+00:02:14,370 --> 00:02:19,102
+Et le logiciel qui fait ce travail, le module de gestion des couleurs,
+
+36
+00:02:19,102 --> 00:02:22,378
+est partout désormais : ColorSync dans les systèmes d'Apple,
+
+37
+00:02:22,378 --> 00:02:24,562
+le moteur propre d'Adobe dans Photoshop,
+
+38
+00:02:24,562 --> 00:02:30,023
+et un module à code source ouvert nommé Little CMS portant les mêmes idées sur
+
+39
+00:02:30,023 --> 00:02:31,479
+toutes les autres plateformes.
+
+40
+00:02:31,479 --> 00:02:35,183
+Les profils voyagent aussi avec l'œuvre : un JPEG,
+
+41
+00:02:35,183 --> 00:02:40,535
+un PNG ou un PDF peut emporter son profil intégré dans le fichier,
+
+42
+00:02:40,535 --> 00:02:44,240
+pour que l'image arrive avec sa propre description attachée.
+
+43
+00:02:44,970 --> 00:02:49,057
+Aucune conversion entre appareils réels ne peut être parfaite.
+
+44
+00:02:49,057 --> 00:02:53,025
+Le gamut de l'imprimante est plus petit que celui du moniteur,
+
+45
+00:02:53,025 --> 00:02:55,190
+et quelque chose doit céder —
+
+46
+00:02:55,190 --> 00:02:58,798
+donc un profil emporte non pas une correspondance mais plusieurs,
+
+47
+00:02:58,798 --> 00:03:01,323
+une pour chaque intention de rendu :
+
+48
+00:03:01,323 --> 00:03:04,209
+une politique déclarée pour savoir comment se tromper.
+
+49
+00:03:04,209 --> 00:03:07,313
+Perceptuel comprime tout le gamut pour qu'il tienne,
+
+50
+00:03:07,313 --> 00:03:11,970
+gardant les relations entre couleurs intactes — le choix de la photographie.
+
+51
+00:03:11,970 --> 00:03:17,156
+Colorimétrique relatif garde chaque couleur qui tient exactement comme elle est,
+
+52
+00:03:17,156 --> 00:03:20,927
+et écrête celles qui ne peuvent pas suivre.
+
+53
+00:03:20,927 --> 00:03:24,698
+Colorimétrique absolu refuse même d'adapter le point blanc,
+
+54
+00:03:24,698 --> 00:03:29,883
+pour qu'un appareil puisse épreuver un autre, teinte du papier comprise.
+
+55
+00:03:29,883 --> 00:03:32,790
+Saturation protège l'éclat plutôt que l'exactitude,
+
+56
+00:03:32,790 --> 00:03:36,666
+pour les graphiques et diagrammes qui doivent crier.
+
+57
+00:03:36,666 --> 00:03:43,274
+Le profil lui-même est un objet binaire soigné : un en-tête fixe de 128 octets,
+
+58
+00:03:43,274 --> 00:03:47,680
+puis une table des matières, puis les données étiquetées —
+
+59
+00:03:47,680 --> 00:03:50,323
+courbes et tables de correspondance —
+
+60
+00:03:50,323 --> 00:03:54,729
+avec les lettres acsp écrites en son sein comme signature,
+
+61
+00:03:54,729 --> 00:03:58,253
+pour que le logiciel sache ce qu'il tient.
+
+62
+00:03:58,253 --> 00:04:03,526
+Le format est toujours maintenu aujourd'hui : la spécification actuelle, de 2022,
+
+63
+00:04:03,526 --> 00:04:10,557
+est la version de profil 4.4 — et le même texte est publié comme norme ISO.
+
+64
+00:04:11,283 --> 00:04:15,025
+Mettez les deux mondes de cette section côte à côte,
+
+65
+00:04:15,025 --> 00:04:18,392
+et les philosophies se font face en directions opposées.
+
+66
+00:04:18,392 --> 00:04:24,929
+Un profil ICC décrit un appareil — ce scanner, cette imprimante, votre moniteur —
+
+67
+00:04:24,929 --> 00:04:29,131
+dans la langue de l'espace de connexion, à D50.
+
+68
+00:04:29,131 --> 00:04:35,653
+Il gère des images finies : une conversion à la fois, entre deux extrémités connues.
+
+69
+00:04:35,653 --> 00:04:41,392
+Son foyer est l'image fixe — la photographie, l'épreuve, la page imprimée.
+
+70
+00:04:41,392 --> 00:04:43,910
+OpenColorIO décrit plutôt une chaîne :
+
+71
+00:04:43,910 --> 00:04:50,205
+une configuration d'espaces référés à la scène, où l'image n'est pas finie du tout —
+
+72
+00:04:50,205 --> 00:04:53,142
+c'est encore de la lumière d'une scène,
+
+73
+00:04:53,142 --> 00:04:59,017
+traversant une douzaine d'outils en route vers un rendu qui se fait une fois,
+
+74
+00:04:59,017 --> 00:05:00,696
+tout à la fin.
+
+75
+00:05:00,696 --> 00:05:04,500
+ICC demande : quel est cet appareil ?
+
+76
+00:05:04,500 --> 00:05:08,935
+OpenColorIO demande : quelle est cette production ?
+
+77
+00:05:08,935 --> 00:05:13,392
+Aucun n'a remplacé l'autre, parce qu'ils n'ont jamais été la même question.
+
+78
+00:05:13,392 --> 00:05:18,222
+Votre éditeur de photos convertit toujours à travers des profils pendant qu'une
+
+79
+00:05:18,222 --> 00:05:20,637
+chaîne film tourne sur des configurations,
+
+80
+00:05:20,637 --> 00:05:25,064
+et un artiste qui travaille traverse les deux mondes chaque jour,
+
+81
+00:05:25,064 --> 00:05:26,674
+habituellement sans le remarquer.
+
+82
+00:05:26,674 --> 00:05:29,946
+C'est le vrai sujet de cette section :
+
+83
+00:05:29,946 --> 00:05:33,218
+la couleur dans les logiciels n'est jamais automatique.
+
+84
+00:05:33,218 --> 00:05:37,931
+Quelque part, quelqu'un a écrit ce que les nombres signifient — dans un profil,
+
+85
+00:05:37,931 --> 00:05:40,960
+dans une configuration, dans une page de réglages —
+
+86
+00:05:40,960 --> 00:05:44,326
+et chaque outil en aval a accepté de le lire.
+
+87
+00:05:44,326 --> 00:05:46,269
+Quand les couleurs sont fausses,
+
+88
+00:05:46,269 --> 00:05:50,544
+c'est presque toujours parce que cet accord n'a jamais été fait.

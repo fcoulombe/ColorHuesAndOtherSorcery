@@ -1,0 +1,299 @@
+1
+00:00:00,000 --> 00:00:03,891
+The last episodes followed two families: the MPEG line,
+
+2
+00:00:03,891 --> 00:00:09,087
+from H.264 to H.265, and the open line,
+
+3
+00:00:09,087 --> 00:00:12,261
+from VP9 and its relatives.
+
+4
+00:00:12,261 --> 00:00:17,739
+AV1 is where the open line answers H.265 head on.
+
+5
+00:00:17,739 --> 00:00:20,043
+It comes from the Alliance for Open Media,
+
+6
+00:00:20,043 --> 00:00:25,783
+an industry consortium launched in 2015 to build media technology
+
+7
+00:00:25,783 --> 00:00:28,891
+anyone could use without paying royalties.
+
+8
+00:00:28,891 --> 00:00:32,043
+Its members, as the Alliance names them,
+
+9
+00:00:32,043 --> 00:00:34,848
+span streaming services, browser makers,
+
+10
+00:00:34,848 --> 00:00:39,891
+and chip companies — the whole chain a web codec has to travel.
+
+11
+00:00:39,891 --> 00:00:45,217
+AV1 was designed as the royalty-free successor to VP9:
+
+12
+00:00:45,217 --> 00:00:47,870
+the same job, moving pictures over the internet,
+
+13
+00:00:47,870 --> 00:00:53,413
+at 4K and beyond, on any modern device at any bandwidth,
+
+14
+00:00:53,413 --> 00:00:56,174
+but a generation more efficient.
+
+15
+00:00:56,174 --> 00:01:00,130
+Its bitstream specification was released in 2018,
+
+16
+00:01:00,130 --> 00:01:04,239
+frozen so chip makers could build it in silicon.
+
+17
+00:01:04,239 --> 00:01:08,196
+No licence fee to encode, no licence fee to decode,
+
+18
+00:01:08,196 --> 00:01:10,174
+no fee to distribute.
+
+19
+00:01:10,174 --> 00:01:13,739
+That freedom was the point, as much as the compression itself.
+
+20
+00:01:14,561 --> 00:01:17,518
+The compression comes from giving the encoder more,
+
+21
+00:01:17,518 --> 00:01:23,278
+and finer, choices at every step the earlier episodes described.
+
+22
+00:01:23,278 --> 00:01:27,713
+Where VP9 started from 64×64 blocks,
+
+23
+00:01:27,713 --> 00:01:33,474
+AV1 starts from superblocks up to 128×128,
+
+24
+00:01:33,474 --> 00:01:36,583
+and splits them in many more shapes,
+
+25
+00:01:36,583 --> 00:01:39,974
+T shapes and long thin strips among them,
+
+26
+00:01:39,974 --> 00:01:43,018
+so flat areas stay in one big block,
+
+27
+00:01:43,018 --> 00:01:44,822
+saving bits on describing them,
+
+28
+00:01:44,822 --> 00:01:49,583
+and busy edges get small ones that follow the picture.
+
+29
+00:01:49,583 --> 00:01:54,322
+Inside a frame, prediction can point in 56 directions,
+
+30
+00:01:54,322 --> 00:01:56,822
+against 8 in VP9,
+
+31
+00:01:56,822 --> 00:02:00,909
+so an edge at almost any angle can be guessed well from its
+
+32
+00:02:00,909 --> 00:02:02,018
+neighbours.
+
+33
+00:02:02,018 --> 00:02:03,191
+Between frames,
+
+34
+00:02:03,191 --> 00:02:07,561
+motion is no longer just sliding sideways in straight lines:
+
+35
+00:02:07,561 --> 00:02:10,887
+warped motion can follow a zoom, a rotation,
+
+36
+00:02:10,887 --> 00:02:14,626
+or a camera pan that changes shape as it moves,
+
+37
+00:02:14,626 --> 00:02:18,626
+and overlapped block motion compensation blends
+
+38
+00:02:18,626 --> 00:02:20,757
+neighbouring predictions at the edges,
+
+39
+00:02:20,757 --> 00:02:24,583
+so block borders do not show as seams.
+
+40
+00:02:24,583 --> 00:02:28,257
+Every extra choice is a chance to guess the picture better —
+
+41
+00:02:28,257 --> 00:02:30,800
+and less left over to store.
+
+42
+00:02:31,360 --> 00:02:32,577
+After prediction,
+
+43
+00:02:32,577 --> 00:02:36,664
+AV1 cleans up its work inside the decoding loop.
+
+44
+00:02:36,664 --> 00:02:41,143
+Loop restoration repairs detail lost before the frame becomes a
+
+45
+00:02:41,143 --> 00:02:44,534
+reference, so errors are not copied forward.
+
+46
+00:02:44,534 --> 00:02:47,664
+Then comes the trick film lovers should know.
+
+47
+00:02:47,664 --> 00:02:49,208
+Grain is almost random,
+
+48
+00:02:49,208 --> 00:02:53,382
+and random detail is the most expensive to store.
+
+49
+00:02:53,382 --> 00:02:56,882
+So AV1 strips grain, sends the clean picture,
+
+50
+00:02:56,882 --> 00:03:01,317
+and carries a description of it — its strength and its texture.
+
+51
+00:03:01,317 --> 00:03:04,708
+The decoder synthesizes grain from that description
+
+52
+00:03:04,708 --> 00:03:07,251
+and lays it over the picture.
+
+53
+00:03:07,251 --> 00:03:10,903
+The grain you see is not the filmed grain, but looks like it,
+
+54
+00:03:10,903 --> 00:03:13,317
+and costs almost nothing.
+
+55
+00:03:13,317 --> 00:03:17,882
+Its makers claim about 30% better compression than VP9
+
+56
+00:03:17,882 --> 00:03:21,121
+and H.265 at the same quality,
+
+57
+00:03:21,121 --> 00:03:25,273
+though the exact gain depends on the picture and the encoder.
+
+58
+00:03:25,273 --> 00:03:26,817
+The price was speed:
+
+59
+00:03:26,817 --> 00:03:29,621
+the first encoder was an unoptimized reference,
+
+60
+00:03:29,621 --> 00:03:31,817
+far slower than what it replaced.
+
+61
+00:03:32,787 --> 00:03:41,004
+An AV1 frame is a still picture: AVIF, the AV1 image file format.
+
+62
+00:03:41,004 --> 00:03:46,961
+It stores an AV1 intra frame inside an HEIF style box,
+
+63
+00:03:46,961 --> 00:03:49,917
+picking up where WebP left off.
+
+64
+00:03:49,917 --> 00:03:54,070
+AVIF is lossless or lossy, carries transparency,
+
+65
+00:03:54,070 --> 00:04:01,091
+and keeps its range: up to 12-bit color, with HDR and wide gamut.
+
+66
+00:04:01,091 --> 00:04:02,939
+Adoption took the hardware.
+
+67
+00:04:02,939 --> 00:04:07,874
+Netflix first streamed AV1 to phones in 2020,
+
+68
+00:04:07,874 --> 00:04:10,504
+and to televisions the year after.
+
+69
+00:04:10,504 --> 00:04:13,004
+As of late 2026,
+
+70
+00:04:13,004 --> 00:04:17,396
+Netflix reports more than a third of its viewing streams in AV1,
+
+71
+00:04:17,396 --> 00:04:20,178
+and hardware decoding sits in chips,
+
+72
+00:04:20,178 --> 00:04:27,635
+from Apple's A17 Pro to NVIDIA's RTX 40 series cards,
+
+73
+00:04:27,635 --> 00:04:29,917
+which encode it in hardware.
+
+74
+00:04:29,917 --> 00:04:31,917
+The pictures now travel small.
+
+75
+00:04:31,917 --> 00:04:35,287
+What they mean is a labelling question.

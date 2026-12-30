@@ -1,0 +1,223 @@
+1
+00:00:00,000 --> 00:00:04,027
+O CIELAB do episódio anterior reconstruiu o XYZ para
+
+2
+00:00:04,027 --> 00:00:07,607
+que a distância significasse algo — para tinta,
+
+3
+00:00:07,607 --> 00:00:10,739
+impressão e superfícies que refletem a luz.
+
+4
+00:00:10,739 --> 00:00:17,778
+Mas a CIE publicou um irmão no mesmo ano, em 1976: o CIELUV,
+
+5
+00:00:17,778 --> 00:00:22,109
+construído para cores que produzem a própria luz.
+
+6
+00:00:22,109 --> 00:00:26,549
+Os dois espaços compartilham o mesmo L estrela — uma luminosidade idêntica,
+
+7
+00:00:26,549 --> 00:00:31,728
+da mesma dobra de raiz cúbica de Y sobre o seu branco de referência.
+
+8
+00:00:31,728 --> 00:00:35,696
+Conheça a luminosidade do Lab e você já conhece a do Luv.
+
+9
+00:00:35,696 --> 00:00:38,932
+O que difere é tudo o que fica de lado:
+
+10
+00:00:38,932 --> 00:00:42,167
+onde o Lab dobra eixos oponentes a partir de razões,
+
+11
+00:00:42,167 --> 00:00:45,726
+o Luv constrói o seu plano a partir da cromaticidade —
+
+12
+00:00:45,726 --> 00:00:49,609
+a cor de uma luz com o seu brilho fatorado para fora.
+
+13
+00:00:49,609 --> 00:00:54,739
+Ele também aposentou uma tentativa mais antiga, o CIEUVW de 1964,
+
+14
+00:00:54,739 --> 00:00:59,870
+cujo diagrama deformava demais as misturas de cores para ser confiável.
+
+15
+00:01:00,624 --> 00:01:08,436
+Comece do XYZ e divida: u primo é quatro X sobre X mais quinze Y mais três Z,
+
+16
+00:01:08,436 --> 00:01:12,776
+e v primo é nove Y sobre a mesma soma.
+
+17
+00:01:12,776 --> 00:01:13,324
+Traçados,
+
+18
+00:01:13,324 --> 00:01:20,990
+esses dois números formam o diagrama de escala de cromaticidade uniforme CIE 1976 —
+
+19
+00:01:20,990 --> 00:01:25,918
+um reescalonamento projetivo do diagrama x y de 1931,
+
+20
+00:01:25,918 --> 00:01:30,298
+esticado para que passos iguais pareçam quase iguais.
+
+21
+00:01:30,298 --> 00:01:33,921
+As coordenadas então se medem a partir do branco:
+
+22
+00:01:33,921 --> 00:01:39,959
+u estrela é treze L estrela vezes u primo menos o u primo do branco,
+
+23
+00:01:39,959 --> 00:01:42,776
+e v estrela funciona da mesma forma.
+
+24
+00:01:42,776 --> 00:01:44,403
+O treze é deliberado:
+
+25
+00:01:44,403 --> 00:01:50,501
+um passo de cromaticidade de um treze avos deve corresponder a um passo de L
+
+26
+00:01:50,501 --> 00:01:50,907
+estrela.
+
+27
+00:01:50,907 --> 00:01:55,524
+E aqui está o prêmio: como o diagrama é projetivo,
+
+28
+00:01:55,524 --> 00:01:59,678
+misturar duas luzes viaja em linha reta entre elas.
+
+29
+00:01:59,678 --> 00:02:04,084
+Essa é a geometria que a mistura aditiva realmente segue —
+
+30
+00:02:04,084 --> 00:02:07,689
+e o plano oponente do Lab não pode prometê-la.
+
+31
+00:02:07,689 --> 00:02:13,295
+Um aviso: no espaço completo, a linha só permanece reta com L estrela constante,
+
+32
+00:02:13,295 --> 00:02:16,098
+quando as duas luzes compartilham uma luminosidade;
+
+33
+00:02:16,098 --> 00:02:20,102
+misture luzes de luminosidades diferentes e o caminho se curva.
+
+34
+00:02:20,851 --> 00:02:23,677
+Mude o branco e os irmãos se separam de novo.
+
+35
+00:02:23,677 --> 00:02:29,683
+O Lab se adapta por razão, dividindo X, Y e Z pelos valores do próprio branco —
+
+36
+00:02:29,683 --> 00:02:32,155
+um escalonamento no espírito de von Kries.
+
+37
+00:02:32,155 --> 00:02:36,316
+O Luv se adapta por translação, subtraindo a cromaticidade do branco
+
+38
+00:02:36,316 --> 00:02:41,234
+e deslizando todo o diagrama até o novo branco ficar na origem —
+
+39
+00:02:41,234 --> 00:02:43,503
+um deslocamento no espírito de Judd.
+
+40
+00:02:43,503 --> 00:02:45,837
+As distâncias mantêm a forma familiar:
+
+41
+00:02:45,837 --> 00:02:50,894
+Delta E no Luv é a distância em linha reta entre dois pontos,
+
+42
+00:02:50,894 --> 00:02:54,394
+a fórmula de 1976 vestindo as coordenadas do Luv.
+
+43
+00:02:54,394 --> 00:02:59,457
+Então a orientação segue a geometria: Luv para cor autoluminosa — telas,
+
+44
+00:02:59,457 --> 00:03:05,786
+televisão e iluminação, onde as luzes se somam — e Lab para superfícies e impressão.
+
+45
+00:03:06,533 --> 00:03:11,663
+O Luv não é mais uniforme que o Lab; ele é uniforme de outro jeito.
+
+46
+00:03:11,663 --> 00:03:14,276
+Suas linhas de matiz também se dobram,
+
+47
+00:03:14,276 --> 00:03:19,503
+e em nenhum dos dois espaços de 1976 passos iguais parecem perfeitamente iguais em
+
+48
+00:03:19,503 --> 00:03:20,250
+todo lugar.
+
+49
+00:03:20,250 --> 00:03:23,967
+E suas famosas linhas retas governam o diagrama plano;
+
+50
+00:03:23,967 --> 00:03:28,924
+levante uma mistura através do espaço com luminosidade variável e o caminho
+
+51
+00:03:28,924 --> 00:03:30,990
+se curva, exatamente como avisado.
+
+52
+00:03:30,990 --> 00:03:36,120
+Por décadas, a dupla dividiu o mundo: Lab para as superfícies que você segura,
+
+53
+00:03:36,120 --> 00:03:38,685
+Luv para as luzes que você assiste.
+
+54
+00:03:38,685 --> 00:03:44,910
+Então, em 2020, um novo espaço mirou nos dois — construído sobre dados modernos,
+
+55
+00:03:44,910 --> 00:03:48,468
+mantendo a forma oponente, livrando-se das piores dobras.
+
+56
+00:03:48,468 --> 00:03:51,555
+Esse espaço é o OKLab, e é o próximo.

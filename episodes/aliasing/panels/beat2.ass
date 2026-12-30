@@ -1,0 +1,59 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 910 l 680 910 b 688 910 694 916 694 924 l 694 961 b 694 969 688 975 680 975 l 40 975 b 32 975 26 969 26 961 l 26 924 b 26 916 32 910 40 910{\p0}
+Dialogue: 1,0:00:00.00,0:00:03.00,Cap,,0,0,0,,Aliasing is not only about space.
+Dialogue: 0,0:00:03.00,0:00:06.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 78 858 l 642 858 b 650 858 656 864 656 872 l 656 961 b 656 969 650 975 642 975 l 78 975 b 70 975 64 969 64 961 l 64 872 b 64 864 70 858 78 858{\p0}
+Dialogue: 1,0:00:03.00,0:00:06.46,Cap,,0,0,0,,Sample anything in time, too\Ncoarsely,
+Dialogue: 0,0:00:06.46,0:00:08.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 116 910 l 604 910 b 611 910 618 916 618 924 l 618 961 b 618 969 611 975 604 975 l 116 975 b 109 975 102 969 102 961 l 102 924 b 102 916 109 910 116 910{\p0}
+Dialogue: 1,0:00:06.46,0:00:08.72,Cap,,0,0,0,,and it lies the same way.
+Dialogue: 0,0:00:08.72,0:00:12.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 47 858 l 673 858 b 681 858 687 864 687 872 l 687 961 b 687 969 681 975 673 975 l 47 975 b 39 975 33 969 33 961 l 33 872 b 33 864 39 858 47 858{\p0}
+Dialogue: 1,0:00:08.72,0:00:12.52,Cap,,0,0,0,,A film camera takes its samples\Ntwenty-four times a second,
+Dialogue: 0,0:00:12.52,0:00:17.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 698 858 704 864 704 872 l 704 961 b 704 969 698 975 690 975 l 30 975 b 22 975 16 969 16 961 l 16 872 b 16 864 22 858 30 858{\p0}
+Dialogue: 1,0:00:12.52,0:00:17.15,Cap,,0,0,0,,and a spoked wheel spinning fast\Nenough breaks the bargain:
+Dialogue: 0,0:00:17.15,0:00:19.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 910 l 687 910 b 694 910 701 916 701 924 l 701 961 b 701 969 694 975 687 975 l 33 975 b 26 975 19 969 19 961 l 19 924 b 19 916 26 910 33 910{\p0}
+Dialogue: 1,0:00:17.15,0:00:19.17,Cap,,0,0,0,,between one frame and the next,
+Dialogue: 0,0:00:19.17,0:00:22.57,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 48 858 l 672 858 b 679 858 686 864 686 872 l 686 961 b 686 969 679 975 672 975 l 48 975 b 41 975 34 969 34 961 l 34 872 b 34 864 41 858 48 858{\p0}
+Dialogue: 1,0:00:19.17,0:00:22.57,Cap,,0,0,0,,each spoke lands almost where\Nthe following spoke was,
+Dialogue: 0,0:00:22.57,0:00:27.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 698 858 704 864 704 872 l 704 961 b 704 969 698 975 690 975 l 30 975 b 22 975 16 969 16 961 l 16 872 b 16 864 22 858 30 858{\p0}
+Dialogue: 1,0:00:22.57,0:00:27.85,Cap,,0,0,0,,and the wheel appears to slow, to\Nstop — even to turn backward.
+Dialogue: 0,0:00:27.85,0:00:33.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 693 858 699 864 699 872 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 872 b 21 864 27 858 35 858{\p0}
+Dialogue: 1,0:00:27.85,0:00:33.33,Cap,,0,0,0,,That is the wagon-wheel effect,\Nand it is aliasing wearing a clock.
+Dialogue: 0,0:00:33.33,0:00:36.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 80 858 l 640 858 b 647 858 654 864 654 872 l 654 961 b 654 969 647 975 640 975 l 80 975 b 73 975 66 969 66 961 l 66 872 b 66 864 73 858 80 858{\p0}
+Dialogue: 1,0:00:33.33,0:00:36.11,Cap,,0,0,0,,You have seen its cousins in\Nphone footage:
+Dialogue: 0,0:00:36.11,0:00:38.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 63 858 l 657 858 b 665 858 671 864 671 872 l 671 961 b 671 969 665 975 657 975 l 63 975 b 55 975 49 969 49 961 l 49 872 b 49 864 55 858 63 858{\p0}
+Dialogue: 1,0:00:36.11,0:00:38.87,Cap,,0,0,0,,helicopter blades bending like\Nrubber,
+Dialogue: 0,0:00:38.87,0:00:42.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 858 l 682 858 b 690 858 696 864 696 872 l 696 961 b 696 969 690 975 682 975 l 38 975 b 30 975 24 969 24 961 l 24 872 b 24 864 30 858 38 858{\p0}
+Dialogue: 1,0:00:38.87,0:00:42.74,Cap,,0,0,0,,propellers frozen mid-spin when\Nthey should be screaming.
+Dialogue: 0,0:00:42.74,0:00:45.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 58 858 l 662 858 b 670 858 676 864 676 872 l 676 961 b 676 969 670 975 662 975 l 58 975 b 50 975 44 969 44 961 l 44 872 b 44 864 50 858 58 858{\p0}
+Dialogue: 1,0:00:42.74,0:00:45.78,Cap,,0,0,0,,The camera's frame rate is the\Nsampling rate,
+Dialogue: 0,0:00:45.78,0:00:47.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 148 910 l 572 910 b 579 910 586 916 586 924 l 586 961 b 586 969 579 975 572 975 l 148 975 b 141 975 134 969 134 961 l 134 924 b 134 916 141 910 148 910{\p0}
+Dialogue: 1,0:00:45.78,0:00:47.04,Cap,,0,0,0,,the spin is the signal,
+Dialogue: 0,0:00:47.04,0:00:51.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 55 858 l 665 858 b 672 858 679 864 679 872 l 679 961 b 679 969 672 975 665 975 l 55 975 b 48 975 41 969 41 961 l 41 872 b 41 864 48 858 55 858{\p0}
+Dialogue: 1,0:00:47.04,0:00:51.26,Cap,,0,0,0,,and the bargain breaks exactly\Nas it does for the wheel.
+Dialogue: 0,0:00:51.26,0:00:55.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 858 l 683 858 b 690 858 697 864 697 872 l 697 961 b 697 969 690 975 683 975 l 37 975 b 30 975 23 969 23 961 l 23 872 b 23 864 30 858 37 858{\p0}
+Dialogue: 1,0:00:51.26,0:00:55.33,Cap,,0,0,0,,A still image set in motion shows\Nthe same lie.
+Dialogue: 0,0:00:55.33,0:00:58.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 858 l 687 858 b 695 858 701 864 701 872 l 701 961 b 701 969 695 975 687 975 l 33 975 b 25 975 19 969 19 961 l 19 872 b 19 864 25 858 33 858{\p0}
+Dialogue: 1,0:00:55.33,0:00:58.48,Cap,,0,0,0,,Edges that sit still behave; nudge\Nthe camera,
+Dialogue: 0,0:00:58.48,0:01:02.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 858 l 683 858 b 691 858 697 864 697 872 l 697 961 b 697 969 691 975 683 975 l 37 975 b 29 975 23 969 23 961 l 23 872 b 23 864 29 858 37 858{\p0}
+Dialogue: 1,0:00:58.48,0:01:02.72,Cap,,0,0,0,,and the staircase starts to crawl,\Ntextures shimmer,
+Dialogue: 0,0:01:02.72,0:01:05.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 88 858 l 632 858 b 640 858 646 864 646 872 l 646 961 b 646 969 640 975 632 975 l 88 975 b 80 975 74 969 74 961 l 74 872 b 74 864 80 858 88 858{\p0}
+Dialogue: 1,0:01:02.72,0:01:05.65,Cap,,0,0,0,,thin lines blink in and out of\Nexistence.
+Dialogue: 0,0:01:05.65,0:01:08.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 858 l 683 858 b 691 858 697 864 697 872 l 697 961 b 697 969 691 975 683 975 l 37 975 b 29 975 23 969 23 961 l 23 872 b 23 864 29 858 37 858{\p0}
+Dialogue: 1,0:01:05.65,0:01:08.89,Cap,,0,0,0,,Nothing in the scene is changing\Nthat fast.
+Dialogue: 0,0:01:08.89,0:01:12.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 65 858 l 655 858 b 663 858 669 864 669 872 l 669 961 b 669 969 663 975 655 975 l 65 975 b 57 975 51 969 51 961 l 51 872 b 51 864 57 858 65 858{\p0}
+Dialogue: 1,0:01:08.89,0:01:12.52,Cap,,0,0,0,,The samples are simply being\Nretaken, frame after frame,
+Dialogue: 0,0:01:12.52,0:01:17.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 53 858 l 667 858 b 675 858 681 864 681 872 l 681 961 b 681 969 675 975 667 975 l 53 975 b 45 975 39 969 39 961 l 39 872 b 39 864 45 858 53 858{\p0}
+Dialogue: 1,0:01:12.52,0:01:17.87,Cap,,0,0,0,,and each new grid of answers\Ndisagrees slightly with the last.
+Dialogue: 0,0:01:17.87,0:01:20.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 67 858 l 653 858 b 661 858 667 864 667 872 l 667 961 b 667 969 661 975 653 975 l 67 975 b 59 975 53 969 53 961 l 53 872 b 53 864 59 858 67 858{\p0}
+Dialogue: 1,0:01:17.87,0:01:20.85,Cap,,0,0,0,,Motion does not create a new\Nartifact.
+Dialogue: 0,0:01:20.85,0:01:22.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 127 910 l 593 910 b 601 910 607 916 607 924 l 607 961 b 607 969 601 975 593 975 l 127 975 b 119 975 113 969 113 961 l 113 924 b 113 916 119 910 127 910{\p0}
+Dialogue: 1,0:01:20.85,0:01:22.44,Cap,,0,0,0,,It animates the old one.

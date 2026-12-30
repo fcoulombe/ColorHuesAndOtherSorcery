@@ -1,0 +1,379 @@
+1
+00:00:10,000 --> 00:00:14,522
+Blender is free, open source, and — this surprises people —
+
+2
+00:00:14,522 --> 00:00:18,783
+color managed by the same machinery as the film industry.
+
+3
+00:00:18,783 --> 00:00:22,957
+Blender's color management is built on OpenColorIO:
+
+4
+00:00:22,957 --> 00:00:26,587
+the library from three episodes ago ships inside it,
+
+5
+00:00:26,587 --> 00:00:31,565
+together with a configuration that plays the config's usual roles.
+
+6
+00:00:31,565 --> 00:00:34,565
+Images enter through named color spaces.
+
+7
+00:00:34,565 --> 00:00:38,609
+Rendering and compositing happen in a scene-linear space.
+
+8
+00:00:38,609 --> 00:00:41,239
+And what you see on the monitor is a view —
+
+9
+00:00:41,239 --> 00:00:45,457
+a rendering of the scene, not the scene itself.
+
+10
+00:00:45,457 --> 00:00:49,804
+Blender's working space is linear Rec.709:
+
+11
+00:00:49,804 --> 00:00:51,848
+the primaries of ordinary television,
+
+12
+00:00:51,848 --> 00:00:54,022
+with the encoding curve removed,
+
+13
+00:00:54,022 --> 00:00:58,522
+so that light in a render behaves like light in the world.
+
+14
+00:00:58,522 --> 00:01:01,783
+Double the photons, and the values double.
+
+15
+00:01:01,783 --> 00:01:04,087
+Add two renders of one lamp each,
+
+16
+00:01:04,087 --> 00:01:07,000
+and you get the render of both lamps.
+
+17
+00:01:07,000 --> 00:01:10,783
+Everything in this episode is that one design,
+
+18
+00:01:10,783 --> 00:01:12,957
+wearing a friendly interface —
+
+19
+00:01:12,957 --> 00:01:16,609
+the same architecture the last three episodes built,
+
+20
+00:01:16,609 --> 00:01:19,630
+running on a laptop, at no charge.
+
+21
+00:01:19,630 --> 00:01:23,413
+None of it is a plug-in or an afterthought, either:
+
+22
+00:01:23,413 --> 00:01:28,174
+it is how the program handles every pixel of every render,
+
+23
+00:01:28,174 --> 00:01:32,022
+whether the artist has ever asked a question about color or not.
+
+24
+00:01:32,848 --> 00:01:36,478
+The everyday discipline is the studio discipline.
+
+25
+00:01:36,478 --> 00:01:40,348
+A color texture — a photograph wrapped around a model —
+
+26
+00:01:40,348 --> 00:01:44,283
+arrives encoded for display, in sRGB,
+
+27
+00:01:44,283 --> 00:01:48,500
+and Blender converts it into the linear working space before a
+
+28
+00:01:48,500 --> 00:01:50,674
+single ray is traced;
+
+29
+00:01:50,674 --> 00:01:53,631
+leave it unconverted and the render is quietly,
+
+30
+00:01:53,631 --> 00:01:56,174
+mathematically wrong.
+
+31
+00:01:56,174 --> 00:02:00,957
+Data that is not color at all — a normal map, a roughness map,
+
+32
+00:02:00,957 --> 00:02:07,065
+a mask — is flagged non-color, so no transform ever touches it:
+
+33
+00:02:07,065 --> 00:02:11,196
+managing color also means knowing what is not color.
+
+34
+00:02:11,196 --> 00:02:14,044
+The render itself is kept in floating point,
+
+35
+00:02:14,044 --> 00:02:16,565
+in the scene-linear space,
+
+36
+00:02:16,565 --> 00:02:19,848
+and the intermediate file the manual recommends is
+
+37
+00:02:19,848 --> 00:02:23,805
+OpenEXR, which stores that scene exactly,
+
+38
+00:02:23,805 --> 00:02:26,457
+with nothing rendered away.
+
+39
+00:02:26,457 --> 00:02:30,739
+The artist also declares the display the view is computed for:
+
+40
+00:02:30,739 --> 00:02:37,065
+most monitors are sRGB, an Apple display is Display P3,
+
+41
+00:02:37,065 --> 00:02:41,609
+and the rendering is made for the screen actually in front of them.
+
+42
+00:02:41,609 --> 00:02:46,587
+Save a PNG for the web, and the view is applied on the way out.
+
+43
+00:02:46,587 --> 00:02:50,783
+Keep the EXR, and the scene survives intact —
+
+44
+00:02:50,783 --> 00:02:52,087
+ready to be composited,
+
+45
+00:02:52,087 --> 00:02:55,326
+or graded in the previous episode's tool,
+
+46
+00:02:55,326 --> 00:02:59,370
+or rendered again for a screen that has not been invented yet.
+
+47
+00:02:59,370 --> 00:03:01,718
+The file outlives the display.
+
+48
+00:03:02,435 --> 00:03:07,218
+For years, Blender's standard view was a plain conversion —
+
+49
+00:03:07,218 --> 00:03:08,978
+and it showed.
+
+50
+00:03:08,978 --> 00:03:13,000
+A scene-linear render holds far more brightness than any
+
+51
+00:03:13,000 --> 00:03:17,000
+monitor, and the plain conversion clipped it flat:
+
+52
+00:03:17,000 --> 00:03:19,870
+bright skies went white and featureless,
+
+53
+00:03:19,870 --> 00:03:22,261
+lamps blew out into blobs,
+
+54
+00:03:22,261 --> 00:03:26,065
+saturated colors skewed as they piled against the ceiling.
+
+55
+00:03:26,065 --> 00:03:31,565
+In 2017, a contributor named Troy Sobotka gave Blender a different
+
+56
+00:03:31,565 --> 00:03:34,174
+view transform: Filmic.
+
+57
+00:03:34,174 --> 00:03:38,631
+Filmic treats the scene the way film treats light — a response
+
+58
+00:03:38,631 --> 00:03:43,196
+that rolls highlights off gently instead of amputating them,
+
+59
+00:03:43,196 --> 00:03:46,131
+keeps pleasing contrast through the middle tones,
+
+60
+00:03:46,131 --> 00:03:50,044
+and lets bright colors desaturate the way cameras watch them
+
+61
+00:03:50,044 --> 00:03:51,326
+desaturate.
+
+62
+00:03:51,326 --> 00:03:53,370
+It became the default view,
+
+63
+00:03:53,370 --> 00:03:57,196
+and a generation of Blender artists learned the lesson the film
+
+64
+00:03:57,196 --> 00:03:59,500
+industry had learned before them,
+
+65
+00:03:59,500 --> 00:04:03,805
+usually by wondering why their renders suddenly looked like
+
+66
+00:04:03,805 --> 00:04:03,805
+photographs.
+
+67
+00:04:03,805 --> 00:04:05,783
+The renderer had not changed.
+
+68
+00:04:05,783 --> 00:04:07,739
+The view had.
+
+69
+00:04:07,739 --> 00:04:09,761
+The render is not the picture.
+
+70
+00:04:09,761 --> 00:04:12,065
+The picture is the render, rendered —
+
+71
+00:04:12,065 --> 00:04:15,435
+through a transform somebody chose on purpose.
+
+72
+00:04:16,170 --> 00:04:20,431
+Filmic kept one famous flaw: push a color hard enough —
+
+73
+00:04:20,431 --> 00:04:23,213
+a neon sign, a saturated sunset —
+
+74
+00:04:23,213 --> 00:04:26,387
+and on its way to white it would wander through hues
+
+75
+00:04:26,387 --> 00:04:28,583
+that were never in the scene.
+
+76
+00:04:28,583 --> 00:04:33,931
+In 2023, Blender 4 replaced it as the default with AgX,
+
+77
+00:04:33,931 --> 00:04:37,996
+Sobotka's successor: some sixteen and a half stops of range,
+
+78
+00:04:37,996 --> 00:04:42,148
+with overexposed colors heading toward white the way film
+
+79
+00:04:42,148 --> 00:04:44,605
+and real cameras behave.
+
+80
+00:04:44,605 --> 00:04:48,105
+Filmic remains in the list, marked deprecated,
+
+81
+00:04:48,105 --> 00:04:51,213
+kept so old files still match themselves —
+
+82
+00:04:51,213 --> 00:04:54,018
+an old file opens under the view it was made with,
+
+83
+00:04:54,018 --> 00:04:56,648
+and still looks like itself.
+
+84
+00:04:56,648 --> 00:05:00,192
+There is also a neutral view transform from the Khronos
+
+85
+00:05:00,192 --> 00:05:02,670
+Group, built for product work,
+
+86
+00:05:02,670 --> 00:05:07,561
+so a rendered material matches the sRGB color it was fed.
+
+87
+00:05:07,561 --> 00:05:11,213
+And the film pipeline is one setting away:
+
+88
+00:05:11,213 --> 00:05:14,648
+point Blender at a different OpenColorIO config —
+
+89
+00:05:14,648 --> 00:05:17,648
+through the standard environment variable —
+
+90
+00:05:17,648 --> 00:05:20,866
+and it runs that configuration instead of its own,
+
+91
+00:05:20,866 --> 00:05:22,627
+ACES configurations included,
+
+92
+00:05:22,627 --> 00:05:27,061
+with the studio's spaces and views in its menus.
+
+93
+00:05:27,061 --> 00:05:30,127
+The free tool was never outside the pipeline.
+
+94
+00:05:30,127 --> 00:05:34,083
+It was the pipeline, with the price tag removed.
+
+95
+00:05:34,083 --> 00:05:37,779
+Next, the same machinery at sixty frames per second.

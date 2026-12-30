@@ -1,0 +1,323 @@
+1
+00:00:10,000 --> 00:00:11,000
+Start with the question
+
+2
+00:00:11,000 --> 00:00:14,630
+that splits this whole end of the series in two.
+
+3
+00:00:14,630 --> 00:00:18,087
+Is multisampling a kind of filtering?
+
+4
+00:00:18,087 --> 00:00:21,022
+No — and the difference is the point.
+
+5
+00:00:21,022 --> 00:00:24,783
+The filtering episodes were about how a texture is read:
+
+6
+00:00:24,783 --> 00:00:29,152
+many texels under one pixel, combined into one color.
+
+7
+00:00:29,152 --> 00:00:31,957
+MSAA never touches that.
+
+8
+00:00:31,957 --> 00:00:34,043
+It answers a different question:
+
+9
+00:00:34,043 --> 00:00:36,283
+not what color the surface is here,
+
+10
+00:00:36,283 --> 00:00:39,543
+but how much of this pixel it covers.
+
+11
+00:00:39,543 --> 00:00:44,413
+Supersampling, last episode, paid full price at every sample —
+
+12
+00:00:44,413 --> 00:00:45,957
+shading included.
+
+13
+00:00:45,957 --> 00:00:49,935
+The geometry is tested at several points inside the pixel.
+
+14
+00:00:49,935 --> 00:00:52,435
+The shading — the expensive part —
+
+15
+00:00:52,435 --> 00:00:56,761
+is computed once per pixel, as if nothing had changed.
+
+16
+00:00:56,761 --> 00:00:58,891
+Coverage is supersampled.
+
+17
+00:00:58,891 --> 00:01:00,543
+Color is not.
+
+18
+00:01:00,543 --> 00:01:05,304
+So when a settings menu offers two, four, eight times MSAA,
+
+19
+00:01:05,304 --> 00:01:08,957
+the multiplier counts coverage questions;
+
+20
+00:01:08,957 --> 00:01:11,848
+color questions stay at one times, always.
+
+21
+00:01:12,535 --> 00:01:15,992
+Here is the machinery, which lives in the graphics hardware
+
+22
+00:01:15,992 --> 00:01:20,600
+and follows the OpenGL multisample specification.
+
+23
+00:01:20,600 --> 00:01:24,970
+Scatter a handful of sample points inside the pixel — two,
+
+24
+00:01:24,970 --> 00:01:26,578
+four, eight.
+
+25
+00:01:26,578 --> 00:01:28,644
+As each triangle is drawn,
+
+26
+00:01:28,644 --> 00:01:33,013
+the hardware asks every sample point: are you inside?
+
+27
+00:01:33,013 --> 00:01:35,992
+The samples that pass are marked covered,
+
+28
+00:01:35,992 --> 00:01:38,057
+each with its own depth —
+
+29
+00:01:38,057 --> 00:01:41,513
+so two triangles crossing one pixel sort correctly,
+
+30
+00:01:41,513 --> 00:01:44,600
+at finer than pixel precision.
+
+31
+00:01:44,600 --> 00:01:48,861
+The pixel's single shading is then written to the covered samples
+
+32
+00:01:48,861 --> 00:01:49,926
+only.
+
+33
+00:01:49,926 --> 00:01:54,078
+A pixel inside one triangle has every sample covered by the
+
+34
+00:01:54,078 --> 00:01:59,644
+same surface, in the same color — nothing gained, nothing spent.
+
+35
+00:01:59,644 --> 00:02:03,926
+A pixel on the silhouette has five of eight samples covered:
+
+36
+00:02:03,926 --> 00:02:06,644
+those five carry the surface's color,
+
+37
+00:02:06,644 --> 00:02:08,948
+the other three what's behind.
+
+38
+00:02:08,948 --> 00:02:12,905
+At the end, the samples are averaged — resolved —
+
+39
+00:02:12,905 --> 00:02:16,122
+into the color you see: five-eighths surface,
+
+40
+00:02:16,122 --> 00:02:18,035
+three-eighths background.
+
+41
+00:02:18,035 --> 00:02:21,252
+Once resolved, the extra samples are gone —
+
+42
+00:02:21,252 --> 00:02:25,948
+everything downstream sees the same flat grid as any image.
+
+43
+00:02:25,948 --> 00:02:29,709
+Remember that; it is the world the next method is built for.
+
+44
+00:02:30,443 --> 00:02:34,400
+That is the whole trick, and notice where the money went.
+
+45
+00:02:34,400 --> 00:02:38,117
+The interiors — most of the screen, most of the time —
+
+46
+00:02:38,117 --> 00:02:43,030
+cost barely more than no anti-aliasing at all: one shading,
+
+47
+00:02:43,030 --> 00:02:45,508
+copied across the samples.
+
+48
+00:02:45,508 --> 00:02:47,530
+What you buy is the artifact
+
+49
+00:02:47,530 --> 00:02:51,160
+that shouted loudest in the last two episodes:
+
+50
+00:02:51,160 --> 00:02:54,030
+the geometric edge — the silhouette,
+
+51
+00:02:54,030 --> 00:02:56,704
+the staircase on every model.
+
+52
+00:02:56,704 --> 00:02:59,160
+Even geometry thinner than a pixel —
+
+53
+00:02:59,160 --> 00:03:04,052
+the mast or railing wire plain rendering drops — can survive:
+
+54
+00:03:04,052 --> 00:03:06,986
+if a sample point lands on it,
+
+55
+00:03:06,986 --> 00:03:10,747
+it registers in the final average instead of vanishing.
+
+56
+00:03:10,747 --> 00:03:14,921
+For the era of forward rendering, this was the sweet spot:
+
+57
+00:03:14,921 --> 00:03:19,334
+most of supersampling's edge quality at a small multiple of its
+
+58
+00:03:19,334 --> 00:03:21,834
+cost — the extra traffic modest,
+
+59
+00:03:21,834 --> 00:03:24,660
+because depth and color compress well —
+
+60
+00:03:24,660 --> 00:03:29,052
+built into the hardware, essentially free to switch on.
+
+61
+00:03:29,052 --> 00:03:33,095
+Geometry edges, solved — as long as the problem is geometry.
+
+62
+00:03:33,823 --> 00:03:38,040
+But one shading per pixel is also the confession.
+
+63
+00:03:38,040 --> 00:03:42,366
+Anything wrong inside that single shading stays wrong.
+
+64
+00:03:42,366 --> 00:03:46,823
+A specular highlight that sparkles and crawls as the view moves —
+
+65
+00:03:46,823 --> 00:03:49,932
+shader aliasing — is computed once,
+
+66
+00:03:49,932 --> 00:03:53,432
+written to every covered sample, unfiltered.
+
+67
+00:03:53,432 --> 00:03:55,953
+A chain-link fence, or a branch drawn
+
+68
+00:03:55,953 --> 00:04:00,866
+as a texture with holes cut out by an alpha test, fares worse:
+
+69
+00:04:00,866 --> 00:04:05,975
+the cut is decided per pixel — every sample survives or none —
+
+70
+00:04:05,975 --> 00:04:09,193
+and its edge gets no blend at all.
+
+71
+00:04:09,193 --> 00:04:10,562
+And texture shimmer —
+
+72
+00:04:10,562 --> 00:04:13,932
+the minified brick wall from Episode One Hundred Nine —
+
+73
+00:04:13,932 --> 00:04:17,736
+is not MSAA's department at all.
+
+74
+00:04:17,736 --> 00:04:20,627
+That is a texture read too coarsely;
+
+75
+00:04:20,627 --> 00:04:24,453
+it belongs to the filtering episodes and their mipmaps.
+
+76
+00:04:24,453 --> 00:04:30,627
+MSAA smooths the outlines of things; it cannot see inside them.
+
+77
+00:04:30,627 --> 00:04:33,693
+Then the industry changed how it renders:
+
+78
+00:04:33,693 --> 00:04:36,888
+deferred shading made multisample buffers awkward
+
+79
+00:04:36,888 --> 00:04:38,606
+and expensive.
+
+80
+00:04:38,606 --> 00:04:41,627
+The next cure gives up on samples entirely —
+
+81
+00:04:41,627 --> 00:04:45,301
+and just fixes the finished picture: FXAA.

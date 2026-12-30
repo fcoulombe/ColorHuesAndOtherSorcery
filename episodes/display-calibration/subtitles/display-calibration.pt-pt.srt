@@ -1,0 +1,267 @@
+1
+00:00:00,000 --> 00:00:05,692
+Doze episódios de ecrãs, e todas as tecnologias partilham um defeito silencioso:
+
+2
+00:00:05,692 --> 00:00:10,435
+não há duas unidades iguais, e nenhuma está exatamente certa.
+
+3
+00:00:10,435 --> 00:00:14,717
+O branco de um painel pende para o quente; o do seguinte pende para o frio.
+
+4
+00:00:14,717 --> 00:00:17,782
+Os tons médios ficam escuros, uma primária ultrapassa,
+
+5
+00:00:17,782 --> 00:00:20,848
+e os painéis derivam à medida que envelhecem.
+
+6
+00:00:20,848 --> 00:00:23,826
+Os números na caixa descrevem a tecnologia.
+
+7
+00:00:23,826 --> 00:00:28,304
+Não descrevem a sua unidade, na sua sala, hoje.
+
+8
+00:00:28,304 --> 00:00:33,372
+A calibração é a correção: ajustar o ecrã até corresponder a um alvo —
+
+9
+00:00:33,372 --> 00:00:36,630
+e depois medir outra vez, para provar que correspondeu.
+
+10
+00:00:36,630 --> 00:00:42,875
+A sua parceira é a perfilagem: medir o ecrã e escrever isso como um perfil ICC,
+
+11
+00:00:42,875 --> 00:00:45,217
+para que o software possa traduzir.
+
+12
+00:00:45,217 --> 00:00:47,674
+A calibração muda o ecrã.
+
+13
+00:00:47,674 --> 00:00:49,848
+Um perfil descreve-o.
+
+14
+00:00:49,848 --> 00:00:53,642
+Confunda os dois, e obtém a falha mais comum:
+
+15
+00:00:53,642 --> 00:00:57,435
+uma descrição perfeita de um ecrã nunca ajustado corretamente.
+
+16
+00:00:57,435 --> 00:01:00,783
+O perfil terá o seu próprio episódio mais tarde na série.
+
+17
+00:01:00,783 --> 00:01:03,848
+Este é sobre o ajuste — e a prova.
+
+18
+00:01:04,691 --> 00:01:08,387
+Um alvo são três escolhas e um brilho.
+
+19
+00:01:08,387 --> 00:01:13,821
+Primeiro, o ponto branco: D65, a âncora de cada neutro.
+
+20
+00:01:13,821 --> 00:01:19,800
+Segundo, a curva de tom, a EOTF: como os valores de código se tornam luz.
+
+21
+00:01:19,800 --> 00:01:28,863
+Para a maioria dos ecrãs, a curva sRGB; para a difusão, a BT.1886; para HDR, a PQ —
+
+22
+00:01:28,863 --> 00:01:32,387
+absoluta, em candelas, não relativa ao painel.
+
+23
+00:01:32,387 --> 00:01:35,778
+Terceiro, a gama: sRGB, Rec.
+
+24
+00:01:35,778 --> 00:01:40,561
+709, ou DCI-P3, consoante o destino.
+
+25
+00:01:40,561 --> 00:01:45,376
+E o brilho: cem candelas por metro quadrado numa sala escura,
+
+26
+00:01:45,376 --> 00:01:47,126
+mais numa sala brilhante.
+
+27
+00:01:47,126 --> 00:01:50,561
+O alvo pertence ao trabalho, não ao gosto.
+
+28
+00:01:50,561 --> 00:01:54,843
+Depois, a primeira passagem não custa nada: os controlos do ecrã.
+
+29
+00:01:54,843 --> 00:01:59,262
+O brilho define o nível de preto, o contraste define o nível de branco,
+
+30
+00:01:59,262 --> 00:02:02,734
+e os controlos de cor levam o ponto branco ao alvo.
+
+31
+00:02:02,734 --> 00:02:07,778
+Aproxime à mão: cada correção que o software salta é precisão conservada.
+
+32
+00:02:08,557 --> 00:02:13,050
+Nada disto pode ser julgado a olho: a calibração precisa de um medidor,
+
+33
+00:02:13,050 --> 00:02:15,470
+e os medidores apresentam-se em dois tipos.
+
+34
+00:02:15,470 --> 00:02:18,979
+Um colorímetro lê a luz através de três filtros
+
+35
+00:02:18,979 --> 00:02:21,709
+que imitam as três respostas do olho.
+
+36
+00:02:21,709 --> 00:02:25,992
+Nunca aprende o espetro; aprende três somas.
+
+37
+00:02:25,992 --> 00:02:31,774
+Rápido, barato e forte na escuridão — onde os ecrãs são mais difíceis de julgar.
+
+38
+00:02:31,774 --> 00:02:35,927
+Mas os seus filtros presumem o aspeto da luz de um ecrã.
+
+39
+00:02:35,927 --> 00:02:40,586
+Mostre-lhe os picos de um ponto quântico ou de uma primária OLED,
+
+40
+00:02:40,586 --> 00:02:44,470
+e as suas somas saem erradas, relatadas com confiança total.
+
+41
+00:02:44,470 --> 00:02:45,417
+A reparação:
+
+42
+00:02:45,417 --> 00:02:51,100
+um espetro medido da família de ecrãs reafina a matemática do colorímetro.
+
+43
+00:02:51,100 --> 00:02:54,405
+O segundo tipo de medidor faz essa medição.
+
+44
+00:02:54,405 --> 00:02:59,025
+Um espetrofotómetro divide a luz em fatias de comprimento de onda
+
+45
+00:02:59,025 --> 00:03:02,385
+e relata o espetro: mais lento, mais caro,
+
+46
+00:03:02,385 --> 00:03:06,166
+a referência contra a qual o outro é corrigido.
+
+47
+00:03:06,166 --> 00:03:10,209
+Uma oficina corrige o seu colorímetro contra um, no seu próprio painel.
+
+48
+00:03:10,209 --> 00:03:13,057
+E ambos os tipos envelhecem.
+
+49
+00:03:13,057 --> 00:03:17,338
+Os filtros desvanecem, as referências derivam — por isso o medidor é verificado,
+
+50
+00:03:17,338 --> 00:03:19,644
+ou as suas leituras tornam-se o erro.
+
+51
+00:03:20,248 --> 00:03:26,030
+Alvo escolhido, medidor de confiança, o ciclo: mostrar uma mancha, medir, ajustar,
+
+52
+00:03:26,030 --> 00:03:28,922
+repetir, até o erro ser pequeno.
+
+53
+00:03:28,922 --> 00:03:34,181
+O software executa-o e guarda dois resultados: um perfil que descreve o ecrã,
+
+54
+00:03:34,181 --> 00:03:40,249
+e uma correção numa tabela de consulta — a da placa gráfica, onde custa precisão,
+
+55
+00:03:40,249 --> 00:03:45,104
+ou, melhor, um 3D LUT dentro, a corrigir a cor em volume,
+
+56
+00:03:45,104 --> 00:03:47,531
+não ao longo de três curvas.
+
+57
+00:03:47,531 --> 00:03:51,226
+Depois vem o passo que as pessoas saltam: a verificação.
+
+58
+00:03:51,226 --> 00:03:56,096
+Meça outra vez, manchas novas, e leia o erro como um número.
+
+59
+00:03:56,096 --> 00:04:00,422
+Esse número é o delta E — e terá um episódio só seu.
+
+60
+00:04:00,422 --> 00:04:03,096
+Dois limites honestos fecham a secção.
+
+61
+00:04:03,096 --> 00:04:09,170
+A calibração HDR deixa um ecrã seguir a PQ apenas até à luz que ele tem;
+
+62
+00:04:09,170 --> 00:04:13,726
+além do seu pico, ela escolhe a precisão em vez do brilho.
+
+63
+00:04:13,726 --> 00:04:18,719
+E um relatório de fábrica descreve uma unidade, num dia, num modo —
+
+64
+00:04:18,719 --> 00:04:22,944
+antes do camião e de um ano de horas de retroiluminação.
+
+65
+00:04:22,944 --> 00:04:25,205
+A calibração não é uma cerimónia.
+
+66
+00:04:25,205 --> 00:04:27,031
+É manutenção.
+
+67
+00:04:27,031 --> 00:04:31,596
+A seguir, os projetores: os ecrãs que lançam a sua luz através de uma sala.

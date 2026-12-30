@@ -1,0 +1,319 @@
+1
+00:00:00,000 --> 00:00:05,000
+A display box says: 100% DCI-P3.
+
+2
+00:00:05,000 --> 00:00:08,043
+It sounds like a measurement — a perfect score.
+
+3
+00:00:08,043 --> 00:00:11,022
+But 100% of what, measured how,
+
+4
+00:00:11,022 --> 00:00:13,870
+and compared against which shape?
+
+5
+00:00:13,870 --> 00:00:16,891
+Gamut coverage is the last measurement in this section,
+
+6
+00:00:16,891 --> 00:00:20,978
+and the one often quoted with the least paperwork.
+
+7
+00:00:20,978 --> 00:00:24,522
+A gamut is the set of colors a device can produce —
+
+8
+00:00:24,522 --> 00:00:28,413
+on the chromaticity diagram, the triangle of its red,
+
+9
+00:00:28,413 --> 00:00:30,348
+green and blue primaries.
+
+10
+00:00:30,348 --> 00:00:33,739
+Coverage asks how much of some reference shape
+
+11
+00:00:33,739 --> 00:00:36,022
+that triangle takes in.
+
+12
+00:00:36,022 --> 00:00:39,217
+The reference might be another standard's triangle.
+
+13
+00:00:39,217 --> 00:00:43,261
+It might be the set of colors that occur on real surfaces.
+
+14
+00:00:43,261 --> 00:00:45,065
+The answer is a percentage —
+
+15
+00:00:45,065 --> 00:00:48,435
+but it changes with the diagram you draw it on,
+
+16
+00:00:48,435 --> 00:00:50,739
+with whether you count area or volume,
+
+17
+00:00:50,739 --> 00:00:54,109
+and with a confusion between covering a shape
+
+18
+00:00:54,109 --> 00:00:56,022
+and overlapping it.
+
+19
+00:00:56,022 --> 00:00:58,696
+The number on the box is not a lie.
+
+20
+00:00:58,696 --> 00:01:02,348
+It is a summary with the conditions stripped off —
+
+21
+00:01:02,348 --> 00:01:04,239
+and this section puts them back.
+
+22
+00:01:05,306 --> 00:01:08,545
+The honest shape is not another triangle.
+
+23
+00:01:08,545 --> 00:01:12,480
+In 1980, Michael Pointer measured surfaces —
+
+24
+00:01:12,480 --> 00:01:16,958
+thousands of samples of paint, fabric, skin and foliage —
+
+25
+00:01:16,958 --> 00:01:20,371
+and plotted the boundary of everything shown.
+
+26
+00:01:20,371 --> 00:01:24,328
+The result, Pointer's gamut, is not a triangle.
+
+27
+00:01:24,328 --> 00:01:28,676
+It is an irregular blob, wide in cyans and greens,
+
+28
+00:01:28,676 --> 00:01:29,784
+pinched in reds,
+
+29
+00:01:29,784 --> 00:01:34,132
+because the world is not obliged to be triangular.
+
+30
+00:01:34,132 --> 00:01:37,067
+Against that shape, the triangles score —
+
+31
+00:01:37,067 --> 00:01:44,154
+in the CIE 1931 xy diagram, from the TFTCentral study:
+
+32
+00:01:44,154 --> 00:01:49,871
+sRGB covers 69.4% of Pointer's gamut.
+
+33
+00:01:49,871 --> 00:01:53,676
+DCI-P3 covers 86.9%.
+
+34
+00:01:53,676 --> 00:01:54,436
+And Rec.
+
+35
+00:01:54,436 --> 00:01:59,241
+2020, the widest triangle, covers 99.9 —
+
+36
+00:01:59,241 --> 00:02:01,784
+nearly every surface color.
+
+37
+00:02:01,784 --> 00:02:04,089
+Read them with the reference named:
+
+38
+00:02:04,089 --> 00:02:08,893
+nearly a third of the world's colors sit outside sRGB,
+
+39
+00:02:08,893 --> 00:02:13,828
+not because they are exotic, but because the triangle is small.
+
+40
+00:02:13,828 --> 00:02:16,023
+That is what coverage is for.
+
+41
+00:02:16,023 --> 00:02:18,589
+Now, the three ways it can mislead.
+
+42
+00:02:19,437 --> 00:02:22,785
+First: the diagram lies by omission.
+
+43
+00:02:22,785 --> 00:02:27,698
+The xy chart shows chromaticity — color with brightness stripped.
+
+44
+00:02:27,698 --> 00:02:30,850
+A gamut is a three-dimensional solid growing
+
+45
+00:02:30,850 --> 00:02:32,785
+and shrinking with lightness:
+
+46
+00:02:32,785 --> 00:02:37,350
+displays with identical triangles can enclose different volumes.
+
+47
+00:02:37,350 --> 00:02:41,328
+Count volume, not area, and numbers change.
+
+48
+00:02:41,328 --> 00:02:44,198
+Second: the diagram is not neutral.
+
+49
+00:02:44,198 --> 00:02:48,220
+The xy chart stretches greens and crushes blues,
+
+50
+00:02:48,220 --> 00:02:54,285
+so areas weight colors unevenly; redrawn in the even u'v',
+
+51
+00:02:54,285 --> 00:03:01,807
+percentages move — DCI-P3 over Pointer reads 86.9% in xy,
+
+52
+00:03:01,807 --> 00:03:05,959
+and 85.5 in u'v'.
+
+53
+00:03:05,959 --> 00:03:09,372
+Same display, same reference, honest numbers,
+
+54
+00:03:09,372 --> 00:03:12,176
+differing by map projection.
+
+55
+00:03:12,176 --> 00:03:16,350
+Third — the one on the box — coverage is not overlap.
+
+56
+00:03:16,350 --> 00:03:21,828
+A triangle can cover 90% of a reference gamut while bulging,
+
+57
+00:03:21,828 --> 00:03:24,307
+spending colors nobody asked for;
+
+58
+00:03:24,307 --> 00:03:28,937
+and 100% coverage says nothing about the territory beyond the
+
+59
+00:03:28,937 --> 00:03:30,502
+reference's edge.
+
+60
+00:03:30,502 --> 00:03:33,046
+Coverage counts what is inside.
+
+61
+00:03:33,046 --> 00:03:35,111
+It is silent about what is outside.
+
+62
+00:03:36,265 --> 00:03:39,830
+Read '100% DCI-P3'
+
+63
+00:03:39,830 --> 00:03:43,613
+as a claim whose paperwork is mostly missing.
+
+64
+00:03:43,613 --> 00:03:49,395
+One hundred percent of the P3 triangle's area, in the xy diagram,
+
+65
+00:03:49,395 --> 00:03:52,591
+by the manufacturer's test — a triangle,
+
+66
+00:03:52,591 --> 00:03:56,330
+not the colors of the world; against Pointer's surfaces,
+
+67
+00:03:56,330 --> 00:03:59,917
+that score is 86.9.
+
+68
+00:03:59,917 --> 00:04:02,569
+None of this makes coverage useless.
+
+69
+00:04:02,569 --> 00:04:05,895
+It makes it conditional, like every measurement:
+
+70
+00:04:05,895 --> 00:04:10,613
+a delta E under one light, a P S N R on one picture,
+
+71
+00:04:10,613 --> 00:04:13,091
+a match for one observer.
+
+72
+00:04:13,091 --> 00:04:16,091
+The honest number travels with its reference,
+
+73
+00:04:16,091 --> 00:04:18,656
+diagram and method; without them,
+
+74
+00:04:18,656 --> 00:04:21,917
+the percentage is an unchecked summary.
+
+75
+00:04:21,917 --> 00:04:24,722
+This series leaves measurement with a habit:
+
+76
+00:04:24,722 --> 00:04:29,156
+ask what was measured, in what space, under whose light,
+
+77
+00:04:29,156 --> 00:04:30,961
+for whose eyes.
+
+78
+00:04:30,961 --> 00:04:32,222
+Color is complicated.
+
+79
+00:04:32,222 --> 00:04:35,895
+Measured carefully, read suspiciously,
+
+80
+00:04:35,895 --> 00:04:38,178
+it is at least honestly complicated.

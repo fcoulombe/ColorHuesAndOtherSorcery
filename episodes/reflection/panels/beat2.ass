@@ -1,0 +1,61 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 688 858 694 864 694 872 l 694 961 b 694 969 688 975 680 975 l 40 975 b 32 975 26 969 26 961 l 26 872 b 26 864 32 858 40 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:03.39,Cap,,0,0,0,,Most surfaces are not smooth at\Nthat scale,
+Dialogue: 0,0:00:03.39,0:00:07.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 32 858 l 688 858 b 696 858 702 864 702 872 l 702 961 b 702 969 696 975 688 975 l 32 975 b 24 975 18 969 18 961 l 18 872 b 18 864 24 858 32 858{\p0}
+Dialogue: 1,0:00:03.39,0:00:07.72,Cap,,0,0,0,,and most of what you see arrives\Nby the untidy kind:
+Dialogue: 0,0:00:07.72,0:00:09.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 181 910 l 539 910 b 547 910 553 916 553 924 l 553 961 b 553 969 547 975 539 975 l 181 975 b 173 975 167 969 167 961 l 167 924 b 167 916 173 910 181 910{\p0}
+Dialogue: 1,0:00:07.72,0:00:09.41,Cap,,0,0,0,,diffuse reflection.
+Dialogue: 0,0:00:09.41,0:00:13.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 61 858 l 659 858 b 667 858 673 864 673 872 l 673 961 b 673 969 667 975 659 975 l 61 975 b 53 975 47 969 47 961 l 47 872 b 47 864 53 858 61 858{\p0}
+Dialogue: 1,0:00:09.41,0:00:13.89,Cap,,0,0,0,,On a non-metal, light does not\Nsimply rebound off the top.
+Dialogue: 0,0:00:13.89,0:00:16.63,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 66 858 l 654 858 b 662 858 668 864 668 872 l 668 961 b 668 969 662 975 654 975 l 66 975 b 58 975 52 969 52 961 l 52 872 b 52 864 58 858 66 858{\p0}
+Dialogue: 1,0:00:13.89,0:00:16.63,Cap,,0,0,0,,Some of it slips just under the\Nsurface,
+Dialogue: 0,0:00:16.63,0:00:19.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 60 858 l 660 858 b 668 858 674 864 674 872 l 674 961 b 674 969 668 975 660 975 l 60 975 b 52 975 46 969 46 961 l 46 872 b 46 864 52 858 60 858{\p0}
+Dialogue: 1,0:00:16.63,0:00:19.02,Cap,,0,0,0,,rattles among the microscopic\Ngrains
+Dialogue: 0,0:00:19.02,0:00:20.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 65 910 l 655 910 b 662 910 669 916 669 924 l 669 961 b 669 969 662 975 655 975 l 65 975 b 58 975 51 969 51 961 l 51 924 b 51 916 58 910 65 910{\p0}
+Dialogue: 1,0:00:19.02,0:00:20.96,Cap,,0,0,0,,and fibers inside the material,
+Dialogue: 0,0:00:20.96,0:00:25.63,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 41 858 l 679 858 b 687 858 693 864 693 872 l 693 961 b 693 969 687 975 679 975 l 41 975 b 33 975 27 969 27 961 l 27 872 b 27 864 33 858 41 858{\p0}
+Dialogue: 1,0:00:20.96,0:00:25.63,Cap,,0,0,0,,and climbs back out in whatever\Ndirection chance gives it.
+Dialogue: 0,0:00:25.63,0:00:29.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 858 l 687 858 b 695 858 701 864 701 872 l 701 961 b 701 969 695 975 687 975 l 33 975 b 25 975 19 969 19 961 l 19 872 b 19 864 25 858 33 858{\p0}
+Dialogue: 1,0:00:25.63,0:00:29.98,Cap,,0,0,0,,The law of reflection still holds at\Nevery microscopic facet —
+Dialogue: 0,0:00:29.98,0:00:33.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 858 l 678 858 b 686 858 692 864 692 872 l 692 961 b 692 969 686 975 678 975 l 42 975 b 34 975 28 969 28 961 l 28 872 b 28 864 34 858 42 858{\p0}
+Dialogue: 1,0:00:29.98,0:00:33.35,Cap,,0,0,0,,but the facets point every which\Nway,
+Dialogue: 0,0:00:33.35,0:00:36.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 689 858 695 864 695 872 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 872 b 25 864 31 858 39 858{\p0}
+Dialogue: 1,0:00:33.35,0:00:36.65,Cap,,0,0,0,,so the returning light goes every\Nwhich way too,
+Dialogue: 0,0:00:36.65,0:00:39.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 54 910 l 666 910 b 674 910 680 916 680 924 l 680 961 b 680 969 674 975 666 975 l 54 975 b 46 975 40 969 40 961 l 40 924 b 40 916 46 910 54 910{\p0}
+Dialogue: 1,0:00:36.65,0:00:39.52,Cap,,0,0,0,,and no image survives the trip.
+Dialogue: 0,0:00:39.52,0:00:43.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 34 858 l 686 858 b 694 858 700 864 700 872 l 700 961 b 700 969 694 975 686 975 l 34 975 b 26 975 20 969 20 961 l 20 872 b 20 864 26 858 34 858{\p0}
+Dialogue: 1,0:00:39.52,0:00:43.09,Cap,,0,0,0,,What survives is information of a\Ndifferent kind.
+Dialogue: 0,0:00:43.09,0:00:47.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 698 858 704 864 704 872 l 704 961 b 704 969 698 975 690 975 l 30 975 b 22 975 16 969 16 961 l 16 872 b 16 864 22 858 30 858{\p0}
+Dialogue: 1,0:00:43.09,0:00:47.39,Cap,,0,0,0,,On its wander inside the material,\Nthe light is partly absorbed,
+Dialogue: 0,0:00:47.39,0:00:49.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 204 910 l 516 910 b 524 910 530 916 530 924 l 530 961 b 530 969 524 975 516 975 l 204 975 b 196 975 190 969 190 961 l 190 924 b 190 916 196 910 204 910{\p0}
+Dialogue: 1,0:00:47.39,0:00:49.41,Cap,,0,0,0,,and not evenly:
+Dialogue: 0,0:00:49.41,0:00:53.13,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 62 858 l 658 858 b 666 858 672 864 672 872 l 672 961 b 672 969 666 975 658 975 l 62 975 b 54 975 48 969 48 961 l 48 872 b 48 864 54 858 62 858{\p0}
+Dialogue: 1,0:00:49.41,0:00:53.13,Cap,,0,0,0,,the wavelengths the material\Ndrinks stay missing from what
+Dialogue: 0,0:00:53.13,0:00:54.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 192 910 l 528 910 b 536 910 542 916 542 924 l 542 961 b 542 969 536 975 528 975 l 192 975 b 184 975 178 969 178 961 l 178 924 b 178 916 184 910 192 910{\p0}
+Dialogue: 1,0:00:53.13,0:00:54.65,Cap,,0,0,0,,comes back out.
+Dialogue: 0,0:00:54.65,0:00:57.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 28 858 l 692 858 b 699 858 706 864 706 872 l 706 961 b 706 969 699 975 692 975 l 28 975 b 21 975 14 969 14 961 l 14 872 b 14 864 21 858 28 858{\p0}
+Dialogue: 1,0:00:54.65,0:00:57.89,Cap,,0,0,0,,That missing share is the object's\Ncolor.
+Dialogue: 0,0:00:57.89,0:00:59.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 189 910 l 531 910 b 539 910 545 916 545 924 l 545 961 b 545 969 539 975 531 975 l 189 975 b 181 975 175 969 175 961 l 175 924 b 175 916 181 910 189 910{\p0}
+Dialogue: 1,0:00:57.89,0:00:59.26,Cap,,0,0,0,,A red book is red
+Dialogue: 0,0:00:59.26,0:01:03.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 62 858 l 658 858 b 665 858 672 864 672 872 l 672 961 b 672 969 665 975 658 975 l 62 975 b 55 975 48 969 48 961 l 48 872 b 48 864 55 858 62 858{\p0}
+Dialogue: 1,0:00:59.26,0:01:03.02,Cap,,0,0,0,,because its diffuse bounce\Nsends back the red part of the
+Dialogue: 0,0:01:03.02,0:01:05.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 120 910 l 600 910 b 607 910 614 916 614 924 l 614 961 b 614 969 607 975 600 975 l 120 975 b 113 975 106 969 106 961 l 106 924 b 106 916 113 910 120 910{\p0}
+Dialogue: 1,0:01:03.02,0:01:05.54,Cap,,0,0,0,,light and keeps the rest.
+Dialogue: 0,0:01:05.54,0:01:09.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 58 858 l 662 858 b 670 858 676 864 676 872 l 676 961 b 676 969 670 975 662 975 l 58 975 b 50 975 44 969 44 961 l 44 872 b 44 864 50 858 58 858{\p0}
+Dialogue: 1,0:01:05.54,0:01:09.65,Cap,,0,0,0,,The simplest surfaces spread\Nthis light perfectly evenly in all
+Dialogue: 0,0:01:09.65,0:01:13.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 83 858 l 637 858 b 645 858 651 864 651 872 l 651 961 b 651 969 645 975 637 975 l 83 975 b 75 975 69 969 69 961 l 69 872 b 69 864 75 858 83 858{\p0}
+Dialogue: 1,0:01:09.65,0:01:13.48,Cap,,0,0,0,,directions — the matte ideal\Nnamed for Lambert —
+Dialogue: 0,0:01:13.48,0:01:17.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 48 858 l 672 858 b 680 858 686 864 686 872 l 686 961 b 686 969 680 975 672 975 l 48 975 b 40 975 34 969 34 961 l 34 872 b 34 864 40 858 48 858{\p0}
+Dialogue: 1,0:01:13.48,0:01:17.65,Cap,,0,0,0,,and nearly everything you have\Never looked at, faces, pages,
+Dialogue: 0,0:01:17.65,0:01:21.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 858 l 677 858 b 684 858 691 864 691 872 l 691 961 b 691 969 684 975 677 975 l 43 975 b 36 975 29 969 29 961 l 29 872 b 29 864 36 858 43 858{\p0}
+Dialogue: 1,0:01:17.65,0:01:21.80,Cap,,0,0,0,,walls, is lit for you by this untidy\Nbounce.

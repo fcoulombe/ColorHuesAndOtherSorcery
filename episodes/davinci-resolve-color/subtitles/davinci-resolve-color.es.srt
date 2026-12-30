@@ -1,0 +1,343 @@
+1
+00:00:00,000 --> 00:00:03,178
+DaVinci Resolve comenzó como un sistema de etalonaje,
+
+2
+00:00:03,178 --> 00:00:08,739
+y el etalonaje es donde la gestión del color deja de ser una teoría.
+
+3
+00:00:08,739 --> 00:00:12,349
+La forma no gestionada de etalonnar es un caos silencioso:
+
+4
+00:00:12,349 --> 00:00:15,960
+cada clip reposa en la codificación de su propia cámara,
+
+5
+00:00:15,960 --> 00:00:19,570
+el colorista etalona lo que el monitor muestra por casualidad,
+
+6
+00:00:19,570 --> 00:00:24,986
+y en el momento en que la película se entrega a otra pantalla (un proyector,
+
+7
+00:00:24,986 --> 00:00:28,957
+un televisor, un teléfono) el etalonaje se convierte en un rumor.
+
+8
+00:00:28,957 --> 00:00:34,130
+La respuesta de Resolve es gestionar todo el proyecto desde una sola página de
+
+9
+00:00:34,130 --> 00:00:34,500
+ajustes.
+
+10
+00:00:34,500 --> 00:00:36,288
+Activa Resolve Color Management,
+
+11
+00:00:36,288 --> 00:00:40,759
+y la aplicación se hace cargo de las tres conversiones
+
+12
+00:00:40,759 --> 00:00:44,782
+que todo pipeline gestionado necesita: identifica lo que entra,
+
+13
+00:00:44,782 --> 00:00:51,935
+decide dónde ocurre el etalonaje y renderiza para la pantalla a la que va la obra.
+
+14
+00:00:51,935 --> 00:00:56,391
+Ningún archivo de configuración externo, ninguna biblioteca que integrar.
+
+15
+00:00:56,391 --> 00:01:00,284
+La maquinaria está integrada en la propia herramienta,
+
+16
+00:01:00,284 --> 00:01:06,609
+y el colorista la encuentra como tres menús: entrada, línea de tiempo, salida.
+
+17
+00:01:06,609 --> 00:01:10,196
+Importa aquí más que en ningún otro lugar de esta sección:
+
+18
+00:01:10,196 --> 00:01:12,478
+el etalonaje es la última pasada creativa,
+
+19
+00:01:12,478 --> 00:01:16,391
+el lugar donde el color de una película se decide por fin,
+
+20
+00:01:16,391 --> 00:01:20,630
+y una decisión solo vale lo que valen los números que tiene debajo.
+
+21
+00:01:21,239 --> 00:01:27,087
+El primer menú es el espacio de color de entrada: lo que cada clip es en realidad.
+
+22
+00:01:27,087 --> 00:01:32,906
+Resolve lee los metadatos de la cámara donde puede (este clip es una codificación
+
+23
+00:01:32,906 --> 00:01:34,153
+log de ARRI,
+
+24
+00:01:34,153 --> 00:01:40,804
+ese es una de Sony) y el colorista corrige la etiqueta a mano donde no puede.
+
+25
+00:01:40,804 --> 00:01:44,314
+El segundo menú es el espacio de color de la línea de tiempo:
+
+26
+00:01:44,314 --> 00:01:47,824
+el único espacio de trabajo en el que se etalona toda la película,
+
+27
+00:01:47,824 --> 00:01:49,174
+sean cuales sean las cámaras.
+
+28
+00:01:49,174 --> 00:01:52,594
+Cada nodo, cada rueda y curva trabaja en ese espacio,
+
+29
+00:01:52,594 --> 00:01:56,697
+así que una línea de tiempo cortada de cinco cámaras se comporta
+
+30
+00:01:56,697 --> 00:01:58,065
+como una sola cámara.
+
+31
+00:01:58,065 --> 00:02:03,594
+Nada se convierte dos veces, y nada se convierte en silencio: para cada clip,
+
+32
+00:02:03,594 --> 00:02:09,518
+el colorista puede ver en qué espacio llegó y en qué espacio se está etalonando,
+
+33
+00:02:09,518 --> 00:02:14,652
+los dos datos que el flujo no gestionado nunca escribió en ninguna parte.
+
+34
+00:02:14,652 --> 00:02:18,461
+El tercer menú es el espacio de color de salida: el entregable,
+
+35
+00:02:18,461 --> 00:02:21,000
+la pantalla a la que va la obra.
+
+36
+00:02:21,000 --> 00:02:24,305
+Y aquí está la recompensa de todo el diseño:
+
+37
+00:02:24,305 --> 00:02:27,978
+el etalonaje en sí nunca queda fijado a una pantalla.
+
+38
+00:02:27,978 --> 00:02:30,848
+Etalona una vez, en el espacio de la línea de tiempo.
+
+39
+00:02:30,848 --> 00:02:36,149
+Después cambia la salida de un televisor Rec.709 a un máster HDR,
+
+40
+00:02:36,149 --> 00:02:42,775
+y Resolve vuelve a renderizar cada una de las decisiones del colorista para la nueva
+
+41
+00:02:42,775 --> 00:02:43,217
+pantalla.
+
+42
+00:02:43,217 --> 00:02:48,413
+El trabajo sobrevive al entregable, porque el entregable nunca fue el trabajo.
+
+43
+00:02:49,130 --> 00:02:55,388
+El espacio de línea de tiempo por defecto es el propio de Resolve,
+
+44
+00:02:55,388 --> 00:02:59,720
+introducido con Resolve 17 en 2020: DaVinci Wide Gamut,
+
+45
+00:02:59,720 --> 00:03:02,608
+con su codificación compañera, DaVinci Intermediate.
+
+46
+00:03:02,608 --> 00:03:05,239
+Son dos mitades de un mismo diseño.
+
+47
+00:03:05,239 --> 00:03:10,075
+La gama es el contenedor: Blackmagic lo construyó más grande que lo
+
+48
+00:03:10,075 --> 00:03:13,702
+que las cámaras pueden capturar (más grande que Rec.2020,
+
+49
+00:03:13,702 --> 00:03:16,926
+más grande que la amplia gama de ARRI,
+
+50
+00:03:16,926 --> 00:03:22,165
+más grande incluso que los primarios AP1 en los que etalona ACES) para
+
+51
+00:03:22,165 --> 00:03:26,195
+que el material de cualquier fuente quepa dentro sin recortes.
+
+52
+00:03:26,195 --> 00:03:31,119
+El Intermediate es cómo se guardan los valores dentro de ese contenedor:
+
+53
+00:03:31,119 --> 00:03:35,223
+una codificación estilo log, que reparte los valores de código
+
+54
+00:03:35,223 --> 00:03:38,916
+como a las herramientas de etalonaje les gusta sentirlos,
+
+55
+00:03:38,916 --> 00:03:42,608
+manteniendo sombras y brillos trabajables en un rango enorme.
+
+56
+00:03:42,608 --> 00:03:46,522
+Y como el espacio es el de la propia aplicación,
+
+57
+00:03:46,522 --> 00:03:50,826
+sus herramientas conocen el espacio de color: un cualificador, una ventana,
+
+58
+00:03:50,826 --> 00:03:54,739
+un juego de ruedas sabe lo que significan los números,
+
+59
+00:03:54,739 --> 00:03:58,652
+y se comporta igual con el material de cada cámara.
+
+60
+00:03:58,652 --> 00:04:01,706
+Es un espacio diseñado como ACES diseñó el suyo:
+
+61
+00:04:01,706 --> 00:04:04,420
+más grande de lo que el trabajo exige,
+
+62
+00:04:04,420 --> 00:04:08,152
+para que el trabajo nunca tenga que pensar en las paredes.
+
+63
+00:04:08,152 --> 00:04:11,673
+Un solo espacio, diseñado por el fabricante de la herramienta, para la herramienta.
+
+64
+00:04:12,326 --> 00:04:15,978
+Resolve también ofrece la alternativa directamente.
+
+65
+00:04:15,978 --> 00:04:18,699
+Pon la ciencia del color en ACES,
+
+66
+00:04:18,699 --> 00:04:23,751
+y los mismos tres menús se convierten en el sistema del episodio anterior,
+
+67
+00:04:23,751 --> 00:04:26,083
+ejecutado por la implementación de Blackmagic:
+
+68
+00:04:26,083 --> 00:04:29,970
+cada clip toma la transformación de entrada de su cámara,
+
+69
+00:04:29,970 --> 00:04:35,800
+la línea de tiempo trabaja en ACEScct (el espacio de etalonaje log con el pie
+
+70
+00:04:35,800 --> 00:04:36,189
+fílmico)
+
+71
+00:04:36,189 --> 00:04:41,630
+y la salida es una transformación de salida ACES dirigida a la pantalla elegida.
+
+72
+00:04:41,630 --> 00:04:44,881
+Y para los coloristas que quieren la maquinaria visible,
+
+73
+00:04:44,881 --> 00:04:48,132
+hay una tercera forma de sostener el mismo pipeline:
+
+74
+00:04:48,132 --> 00:04:51,022
+construirlo a mano en el grafo de nodos.
+
+75
+00:04:51,022 --> 00:04:55,836
+Un nodo de transformación de espacio de color de entrada a la cabeza del grafo,
+
+76
+00:04:55,836 --> 00:05:00,007
+el etalonaje en el medio, un nodo de transformación de salida al final:
+
+77
+00:05:00,007 --> 00:05:04,500
+el pipeline gestionado, dibujado como el árbol de nodos que hizo famoso a Resolve.
+
+78
+00:05:04,500 --> 00:05:09,367
+Una misma línea de tiempo etalonada puede renderizarse después como máster de cine,
+
+79
+00:05:09,367 --> 00:05:11,988
+archivo de emisión y versión para streaming,
+
+80
+00:05:11,988 --> 00:05:14,609
+cada uno re-renderizado desde las mismas decisiones.
+
+81
+00:05:14,609 --> 00:05:18,522
+Página de ajustes, modo ACES o sándwich de nodos:
+
+82
+00:05:18,522 --> 00:05:24,174
+la arquitectura de debajo es la que esta sección no deja de encontrarse.
+
+83
+00:05:24,174 --> 00:05:25,804
+Identifica la fuente.
+
+84
+00:05:25,804 --> 00:05:28,304
+Trabaja en un espacio honesto.
+
+85
+00:05:28,304 --> 00:05:31,565
+Renderiza al final, para la pantalla que tienes delante.
+
+86
+00:05:31,565 --> 00:05:35,587
+A continuación, las mismas ideas en la herramienta que no cuesta nada.

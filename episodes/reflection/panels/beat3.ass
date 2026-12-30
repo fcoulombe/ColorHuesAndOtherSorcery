@@ -1,0 +1,63 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 858 l 682 858 b 689 858 696 864 696 872 l 696 961 b 696 969 689 975 682 975 l 38 975 b 31 975 24 969 24 961 l 24 872 b 24 864 31 858 38 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:03.26,Cap,,0,0,0,,The law of reflection says where\Nthe bounce goes.
+Dialogue: 0,0:00:03.26,0:00:06.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 45 858 l 675 858 b 683 858 689 864 689 872 l 689 961 b 689 969 683 975 675 975 l 45 975 b 37 975 31 969 31 961 l 31 872 b 31 864 37 858 45 858{\p0}
+Dialogue: 1,0:00:03.26,0:00:06.24,Cap,,0,0,0,,It says nothing about how much\Nlight bounces —
+Dialogue: 0,0:00:06.24,0:00:09.56,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 56 858 l 664 858 b 672 858 678 864 678 872 l 678 961 b 678 969 672 975 664 975 l 56 975 b 48 975 42 969 42 961 l 42 872 b 42 864 48 858 56 858{\p0}
+Dialogue: 1,0:00:06.24,0:00:09.56,Cap,,0,0,0,,and the answer is: surprisingly\Nlittle, head-on,
+Dialogue: 0,0:00:09.56,0:00:12.56,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 910 l 678 910 b 686 910 692 916 692 924 l 692 961 b 692 969 686 975 678 975 l 42 975 b 34 975 28 969 28 961 l 28 924 b 28 916 34 910 42 910{\p0}
+Dialogue: 1,0:00:09.56,0:00:12.56,Cap,,0,0,0,,and nearly everything at a slant.
+Dialogue: 0,0:00:12.56,0:00:16.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 858 l 691 858 b 699 858 705 864 705 872 l 705 961 b 705 969 699 975 691 975 l 29 975 b 21 975 15 969 15 961 l 15 872 b 15 864 21 858 29 858{\p0}
+Dialogue: 1,0:00:12.56,0:00:16.04,Cap,,0,0,0,,The bookkeeping is done by a set\Nof relations called the Fresnel
+Dialogue: 0,0:00:16.04,0:00:17.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 250 910 l 470 910 b 478 910 484 916 484 924 l 484 961 b 484 969 478 975 470 975 l 250 975 b 242 975 236 969 236 961 l 236 924 b 236 916 242 910 250 910{\p0}
+Dialogue: 1,0:00:16.04,0:00:17.24,Cap,,0,0,0,,equations,
+Dialogue: 0,0:00:17.24,0:00:21.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 44 858 l 676 858 b 684 858 690 864 690 872 l 690 961 b 690 969 684 975 676 975 l 44 975 b 36 975 30 969 30 961 l 30 872 b 30 864 36 858 44 858{\p0}
+Dialogue: 1,0:00:17.24,0:00:21.15,Cap,,0,0,0,,and for light arriving straight-on\Nthey collapse into one small
+Dialogue: 0,0:00:21.15,0:00:22.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 271 910 l 449 910 b 457 910 463 916 463 924 l 463 961 b 463 969 457 975 449 975 l 271 975 b 263 975 257 969 257 961 l 257 924 b 257 916 263 910 271 910{\p0}
+Dialogue: 1,0:00:21.15,0:00:22.28,Cap,,0,0,0,,formula:
+Dialogue: 0,0:00:22.28,0:00:26.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 41 858 l 679 858 b 687 858 693 864 693 872 l 693 961 b 693 969 687 975 679 975 l 41 975 b 33 975 27 969 27 961 l 27 872 b 27 864 33 858 41 858{\p0}
+Dialogue: 1,0:00:22.28,0:00:26.11,Cap,,0,0,0,,the reflected share is the square\Nof the difference of the two
+Dialogue: 0,0:00:26.11,0:00:30.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 858 l 684 858 b 692 858 698 864 698 872 l 698 961 b 698 969 692 975 684 975 l 36 975 b 28 975 22 969 22 961 l 22 872 b 22 864 28 858 36 858{\p0}
+Dialogue: 1,0:00:26.11,0:00:30.61,Cap,,0,0,0,,refractive indices, divided by the\Nsquare of their sum.
+Dialogue: 0,0:00:30.61,0:00:33.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 65 858 l 655 858 b 663 858 669 864 669 872 l 669 961 b 669 969 663 975 655 975 l 65 975 b 57 975 51 969 51 961 l 51 872 b 51 864 57 858 65 858{\p0}
+Dialogue: 1,0:00:30.61,0:00:33.26,Cap,,0,0,0,,Run it for air meeting ordinary\Nglass
+Dialogue: 0,0:00:33.26,0:00:35.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 47 910 l 673 910 b 680 910 687 916 687 924 l 687 961 b 687 969 680 975 673 975 l 47 975 b 40 975 33 969 33 961 l 33 924 b 33 916 40 910 47 910{\p0}
+Dialogue: 1,0:00:33.26,0:00:35.28,Cap,,0,0,0,,and you get about four percent.
+Dialogue: 0,0:00:35.28,0:00:38.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 74 858 l 646 858 b 653 858 660 864 660 872 l 660 961 b 660 969 653 975 646 975 l 74 975 b 67 975 60 969 60 961 l 60 872 b 60 864 67 858 74 858{\p0}
+Dialogue: 1,0:00:35.28,0:00:38.87,Cap,,0,0,0,,Only four percent of the light\Nbounces off a window
+Dialogue: 0,0:00:38.87,0:00:43.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 61 858 l 659 858 b 666 858 673 864 673 872 l 673 961 b 673 969 666 975 659 975 l 61 975 b 54 975 47 969 47 961 l 47 872 b 47 864 54 858 61 858{\p0}
+Dialogue: 1,0:00:38.87,0:00:43.00,Cap,,0,0,0,,or a lens surface head-on; the\Nrest goes through.
+Dialogue: 0,0:00:43.00,0:00:46.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 61 858 l 659 858 b 667 858 673 864 673 872 l 673 961 b 673 969 667 975 659 975 l 61 975 b 53 975 47 969 47 961 l 47 872 b 47 864 53 858 61 858{\p0}
+Dialogue: 1,0:00:43.00,0:00:46.72,Cap,,0,0,0,,Off water it is even less, about\Ntwo percent.
+Dialogue: 0,0:00:46.72,0:00:48.56,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 163 910 l 557 910 b 564 910 571 916 571 924 l 571 961 b 571 969 564 975 557 975 l 163 975 b 156 975 149 969 149 961 l 149 924 b 149 916 156 910 163 910{\p0}
+Dialogue: 1,0:00:46.72,0:00:48.56,Cap,,0,0,0,,But tilt the meeting.
+Dialogue: 0,0:00:48.56,0:00:52.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 34 858 l 686 858 b 694 858 700 864 700 872 l 700 961 b 700 969 694 975 686 975 l 34 975 b 26 975 20 969 20 961 l 20 872 b 20 864 26 858 34 858{\p0}
+Dialogue: 1,0:00:48.56,0:00:52.87,Cap,,0,0,0,,As the angle of arrival grows, the\Nreflected share climbs —
+Dialogue: 0,0:00:52.87,0:00:58.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 698 858 704 864 704 872 l 704 961 b 704 969 698 975 690 975 l 30 975 b 22 975 16 969 16 961 l 16 872 b 16 864 22 858 30 858{\p0}
+Dialogue: 1,0:00:52.87,0:00:58.09,Cap,,0,0,0,,slowly at first, then fast — until at\Na grazing angle,
+Dialogue: 0,0:00:58.09,0:01:00.13,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 910 l 689 910 b 697 910 703 916 703 924 l 703 961 b 703 969 697 975 689 975 l 31 975 b 23 975 17 969 17 961 l 17 924 b 17 916 23 910 31 910{\p0}
+Dialogue: 1,0:00:58.09,0:01:00.13,Cap,,0,0,0,,light skimming along the surface,
+Dialogue: 0,0:01:00.13,0:01:03.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 99 858 l 621 858 b 629 858 635 864 635 872 l 635 961 b 635 969 629 975 621 975 l 99 975 b 91 975 85 969 85 961 l 85 872 b 85 864 91 858 99 858{\p0}
+Dialogue: 1,0:01:00.13,0:01:03.59,Cap,,0,0,0,,the reflection reaches one\Nhundred percent.
+Dialogue: 0,0:01:03.59,0:01:07.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 688 858 694 864 694 872 l 694 961 b 694 969 688 975 680 975 l 40 975 b 32 975 26 969 26 961 l 26 872 b 26 864 32 858 40 858{\p0}
+Dialogue: 1,0:01:03.59,0:01:07.83,Cap,,0,0,0,,Every surface turns into a mirror\Nat a shallow enough angle.
+Dialogue: 0,0:01:07.83,0:01:11.56,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 858 l 674 858 b 682 858 688 864 688 872 l 688 961 b 688 969 682 975 674 975 l 46 975 b 38 975 32 969 32 961 l 32 872 b 32 864 38 858 46 858{\p0}
+Dialogue: 1,0:01:07.83,0:01:11.56,Cap,,0,0,0,,That is why a wet road ahead of\Nyou mirrors the sky,
+Dialogue: 0,0:01:11.56,0:01:14.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 693 858 699 864 699 872 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 872 b 21 864 27 858 35 858{\p0}
+Dialogue: 1,0:01:11.56,0:01:14.65,Cap,,0,0,0,,why a lake at sunset is a sheet of\Nglare
+Dialogue: 0,0:01:14.65,0:01:18.56,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 64 858 l 656 858 b 664 858 670 864 670 872 l 670 961 b 670 969 664 975 656 975 l 64 975 b 56 975 50 969 50 961 l 50 872 b 50 864 56 858 64 858{\p0}
+Dialogue: 1,0:01:14.65,0:01:18.56,Cap,,0,0,0,,while the same lake at noon is\Nnearly transparent,
+Dialogue: 0,0:01:18.56,0:01:22.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 689 858 695 864 695 872 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 872 b 25 864 31 858 39 858{\p0}
+Dialogue: 1,0:01:18.56,0:01:22.39,Cap,,0,0,0,,and why a shop window you can\Nsee through face-on becomes a
+Dialogue: 0,0:01:22.39,0:01:23.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 154 910 l 566 910 b 573 910 580 916 580 924 l 580 961 b 580 969 573 975 566 975 l 154 975 b 147 975 140 969 140 961 l 140 924 b 140 916 147 910 154 910{\p0}
+Dialogue: 1,0:01:22.39,0:01:23.78,Cap,,0,0,0,,mirror from the side.

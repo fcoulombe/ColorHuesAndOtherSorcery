@@ -1,0 +1,43 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 59 910 l 661 910 b 669 910 675 916 675 924 l 675 961 b 675 969 669 975 661 975 l 59 975 b 51 975 45 969 45 961 l 45 924 b 45 916 51 910 59 910{\p0}
+Dialogue: 1,0:00:00.00,0:00:02.09,Cap,,0,0,0,,The Munsell system, last time,
+Dialogue: 0,0:00:02.09,0:00:06.30,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 858 l 687 858 b 695 858 701 864 701 872 l 701 961 b 701 969 695 975 687 975 l 33 975 b 25 975 19 969 19 961 l 19 872 b 19 864 25 858 33 858{\p0}
+Dialogue: 1,0:00:02.09,0:00:06.30,Cap,,0,0,0,,orders color with measured paint\Nchips, matched by eye.
+Dialogue: 0,0:00:06.30,0:00:10.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 48 858 l 672 858 b 680 858 686 864 686 872 l 686 961 b 686 969 680 975 672 975 l 48 975 b 40 975 34 969 34 961 l 34 872 b 34 864 40 858 48 858{\p0}
+Dialogue: 1,0:00:06.30,0:00:10.11,Cap,,0,0,0,,The Natural Color System, from\NSweden, skips the chips:
+Dialogue: 0,0:00:10.11,0:00:13.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 76 858 l 644 858 b 652 858 658 864 658 872 l 658 961 b 658 969 652 975 644 975 l 76 975 b 68 975 62 969 62 961 l 62 872 b 62 864 68 858 76 858{\p0}
+Dialogue: 1,0:00:10.11,0:00:13.09,Cap,,0,0,0,,it describes a color by how it\Nlooks.
+Dialogue: 0,0:00:13.09,0:00:18.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 69 858 l 651 858 b 659 858 665 864 665 872 l 665 961 b 665 969 659 975 651 975 l 69 975 b 61 975 55 969 55 961 l 55 872 b 55 864 61 858 69 858{\p0}
+Dialogue: 1,0:00:13.09,0:00:18.04,Cap,,0,0,0,,It rests on physiologist Ewald\NHering's idea from the 1870s:
+Dialogue: 0,0:00:18.04,0:00:21.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 858 l 684 858 b 692 858 698 864 698 872 l 698 961 b 698 969 692 975 684 975 l 36 975 b 28 975 22 969 22 961 l 22 872 b 22 864 28 858 36 858{\p0}
+Dialogue: 1,0:00:18.04,0:00:21.33,Cap,,0,0,0,,vision starts from six elementary\Ncolors.
+Dialogue: 0,0:00:21.33,0:00:27.93,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 44 858 l 676 858 b 684 858 690 864 690 872 l 690 961 b 690 969 684 975 676 975 l 44 975 b 36 975 30 969 30 961 l 30 872 b 30 864 36 858 44 858{\p0}
+Dialogue: 1,0:00:21.33,0:00:27.93,Cap,,0,0,0,,White, black, yellow, red, green,\Nand blue — W, S, Y, R, G,
+Dialogue: 0,0:00:27.93,0:00:32.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 74 858 l 646 858 b 654 858 660 864 660 872 l 660 961 b 660 969 654 975 646 975 l 74 975 b 66 975 60 969 60 961 l 60 872 b 60 864 66 858 74 858{\p0}
+Dialogue: 1,0:00:27.93,0:00:32.44,Cap,,0,0,0,,and B in the system's letters,\Nwhere S stands for svart,
+Dialogue: 0,0:00:32.44,0:00:34.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 174 910 l 546 910 b 554 910 560 916 560 924 l 560 961 b 560 969 554 975 546 975 l 174 975 b 166 975 160 969 160 961 l 160 924 b 160 916 166 910 174 910{\p0}
+Dialogue: 1,0:00:32.44,0:00:34.33,Cap,,0,0,0,,Swedish for black.
+Dialogue: 0,0:00:34.33,0:00:38.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 78 858 l 642 858 b 650 858 656 864 656 872 l 656 961 b 656 969 650 975 642 975 l 78 975 b 70 975 64 969 64 961 l 64 872 b 64 864 70 858 78 858{\p0}
+Dialogue: 1,0:00:34.33,0:00:38.52,Cap,,0,0,0,,The six form three opponent\Npairs: white against black,
+Dialogue: 0,0:00:38.52,0:00:41.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 69 858 l 651 858 b 659 858 665 864 665 872 l 665 961 b 665 969 659 975 651 975 l 69 975 b 61 975 55 969 55 961 l 55 872 b 55 864 61 858 69 858{\p0}
+Dialogue: 1,0:00:38.52,0:00:41.94,Cap,,0,0,0,,green against red, and yellow\Nagainst blue.
+Dialogue: 0,0:00:41.94,0:00:44.30,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 84 910 l 636 910 b 644 910 650 916 650 924 l 650 961 b 650 969 644 975 636 975 l 84 975 b 76 975 70 969 70 961 l 70 924 b 70 916 76 910 84 910{\p0}
+Dialogue: 1,0:00:41.94,0:00:44.30,Cap,,0,0,0,,Opponent means exclusive:
+Dialogue: 0,0:00:44.30,0:00:47.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 65 858 l 655 858 b 662 858 669 864 669 872 l 669 961 b 669 969 662 975 655 975 l 65 975 b 58 975 51 969 51 961 l 51 872 b 51 864 58 858 65 858{\p0}
+Dialogue: 1,0:00:44.30,0:00:47.46,Cap,,0,0,0,,no color is both members of a\Npair at once —
+Dialogue: 0,0:00:47.46,0:00:51.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 47 858 l 673 858 b 681 858 687 864 687 872 l 687 961 b 687 969 681 975 673 975 l 47 975 b 39 975 33 969 33 961 l 33 872 b 33 864 39 858 47 858{\p0}
+Dialogue: 1,0:00:47.46,0:00:51.09,Cap,,0,0,0,,nothing looks reddish-green, or\Nbluish-yellow.
+Dialogue: 0,0:00:51.09,0:00:53.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 90 858 l 630 858 b 638 858 644 864 644 872 l 644 961 b 644 969 638 975 630 975 l 90 975 b 82 975 76 969 76 961 l 76 872 b 76 864 82 858 90 858{\p0}
+Dialogue: 1,0:00:51.09,0:00:53.78,Cap,,0,0,0,,Every color is described by\Nresemblance:
+Dialogue: 0,0:00:53.78,0:00:57.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 60 858 l 660 858 b 668 858 674 864 674 872 l 674 961 b 674 969 668 975 660 975 l 60 975 b 52 975 46 969 46 961 l 46 872 b 46 864 52 858 60 858{\p0}
+Dialogue: 1,0:00:53.78,0:00:57.59,Cap,,0,0,0,,how much of each elementary\Ncolor you see in it.

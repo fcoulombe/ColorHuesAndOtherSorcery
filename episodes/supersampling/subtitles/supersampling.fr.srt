@@ -1,0 +1,283 @@
+1
+00:00:00,000 --> 00:00:04,674
+Le suréchantillonnage est le remède qui ne demande aucune astuce.
+
+2
+00:00:04,674 --> 00:00:10,326
+Si un échantillon par pixel ne suffit pas, prenez-en plus : quatre, huit,
+
+3
+00:00:10,326 --> 00:00:15,544
+seize questions dans chaque pixel, chacune traitée en entier — géométrie, textures,
+
+4
+00:00:15,544 --> 00:00:21,196
+éclairage, tout — puis faites la moyenne pour obtenir la couleur du pixel.
+
+5
+00:00:21,196 --> 00:00:25,484
+Une arête qui couvre un quart du pixel se déclare honnêtement :
+
+6
+00:00:25,484 --> 00:00:27,628
+un échantillon sur quatre tombe au-delà,
+
+7
+00:00:27,628 --> 00:00:32,630
+et le pixel reçoit un quart de dose de la couleur de l'autre côté.
+
+8
+00:00:32,630 --> 00:00:35,729
+En pratique, il porte un costume plus simple :
+
+9
+00:00:35,729 --> 00:00:40,205
+rendez la scène au double de largeur et au double de hauteur —
+
+10
+00:00:40,205 --> 00:00:43,304
+quatre fois les pixels — puis réduisez-la à l'écran.
+
+11
+00:00:43,304 --> 00:00:49,391
+Comprenez ce qu'est chaque échantillon : pas un coup d'œil, pas un raccourci —
+
+12
+00:00:49,391 --> 00:00:51,130
+un rendu miniature complet.
+
+13
+00:00:51,130 --> 00:00:56,273
+Le triangle est testé, la texture est lue, l'éclairage est calculé —
+
+14
+00:00:56,273 --> 00:01:00,130
+tout le pipeline, à ce point, pour ce point.
+
+15
+00:01:00,130 --> 00:01:06,401
+On le connaît sous ses initiales, SSAA, et sous son nom plus ancien,
+
+16
+00:01:06,401 --> 00:01:07,848
+anti-crénelage pleine scène.
+
+17
+00:01:07,848 --> 00:01:12,457
+C'est simplement l'aspect réel de l'image, échantillonnée correctement.
+
+18
+00:01:13,190 --> 00:01:16,952
+L'endroit où se placent les échantillons supplémentaires compte presque autant
+
+19
+00:01:16,952 --> 00:01:18,081
+que leur nombre.
+
+20
+00:01:18,081 --> 00:01:22,748
+Le choix paresseux est une grille régulière — divisez le pixel en carrés,
+
+21
+00:01:22,748 --> 00:01:25,261
+échantillonnez chaque centre — et cela fonctionne,
+
+22
+00:01:25,261 --> 00:01:29,210
+jusqu'à ce qu'une arête cours presque parallèlement à la grille et
+
+23
+00:01:29,210 --> 00:01:31,364
+que les marches reviennent en miniature.
+
+24
+00:01:31,364 --> 00:01:32,456
+Tournez la grille,
+
+25
+00:01:32,456 --> 00:01:36,825
+pour qu'aucune rangée d'échantillons ne s'aligne avec les arêtes des images :
+
+26
+00:01:36,825 --> 00:01:41,195
+une arête presque horizontale croise désormais chaque rangée en un point différent,
+
+27
+00:01:41,195 --> 00:01:44,836
+si bien qu'au lieu de basculer une rangée d'un coup,
+
+28
+00:01:44,836 --> 00:01:47,749
+elle cède sa couverture graduellement, échantillon par échantillon,
+
+29
+00:01:47,749 --> 00:01:48,842
+rangée par rangée.
+
+30
+00:01:48,842 --> 00:01:54,244
+Ou dispersez-les au hasard, échangeant les marches contre un fin grain de bruit —
+
+31
+00:01:54,244 --> 00:01:59,647
+souvent le meilleur marché, car l'œil pardonne le bruit plus vite que les motifs.
+
+32
+00:01:59,647 --> 00:02:02,115
+La version raffinée garde le hasard
+
+33
+00:02:02,115 --> 00:02:05,819
+mais impose une distance minimale entre les échantillons —
+
+34
+00:02:05,819 --> 00:02:11,168
+une dispersion sans amas ni déserts : un motif en disque de Poisson.
+
+35
+00:02:11,168 --> 00:02:14,658
+Ou coupez la poire en deux : gardez la grille,
+
+36
+00:02:14,658 --> 00:02:17,799
+mais déplacez chaque échantillon de son centre au hasard.
+
+37
+00:02:17,799 --> 00:02:23,059
+Chaque motif est un pari sur le mensonge que l'œil pardonnera le mieux —
+
+38
+00:02:23,059 --> 00:02:25,690
+un motif léger, ou un bruit léger.
+
+39
+00:02:26,373 --> 00:02:31,286
+Ce qui fait du suréchantillonnage la référence, c'est que rien n'y échappe.
+
+40
+00:02:31,286 --> 00:02:36,412
+Chaque autre méthode de cette section choisit un champ de bataille : les arêtes,
+
+41
+00:02:36,412 --> 00:02:38,243
+l'image terminée, ou le temps.
+
+42
+00:02:38,243 --> 00:02:41,608
+Le suréchantillonnage calcule l'image au taux le plus fin,
+
+43
+00:02:41,608 --> 00:02:46,843
+si bien que tout ce qui peut se replier est échantillonné : la silhouette,
+
+44
+00:02:46,843 --> 00:02:49,460
+le tissage d'une texture, l'éclat d'un reflet,
+
+45
+00:02:49,460 --> 00:02:53,199
+la balustrade qui sinon clignoterait en entrant et en sortant.
+
+46
+00:02:53,199 --> 00:02:57,713
+Voilà pourquoi les techniques nouvelles sont toujours jugées face à une image
+
+47
+00:02:57,713 --> 00:03:01,851
+suréchantillonnée : montrez-moi que vous égalez la réponse en force brute.
+
+48
+00:03:01,851 --> 00:03:04,159
+Ce n'est pas la perfection —
+
+49
+00:03:04,159 --> 00:03:08,391
+une arête porte un détail plus fin que toute grille finie,
+
+50
+00:03:08,391 --> 00:03:10,699
+donc le repliement n'atteint jamais zéro.
+
+51
+00:03:10,699 --> 00:03:17,047
+Mais le résidu diminue à chaque doublement, et il diminue partout à la fois.
+
+52
+00:03:17,047 --> 00:03:19,927
+Il calme même le rampement de l'épisode cent neuf —
+
+53
+00:03:19,927 --> 00:03:23,384
+non pas en se souvenant de quoi que ce soit, mais parce
+
+54
+00:03:23,384 --> 00:03:26,841
+que la réponse de chaque image est une moyenne de beaucoup d'échantillons,
+
+55
+00:03:26,841 --> 00:03:29,721
+si bien que les images consécutives se contredisent bien moins.
+
+56
+00:03:30,713 --> 00:03:33,148
+Puis la facture arrive.
+
+57
+00:03:33,148 --> 00:03:36,860
+Quatre échantillons par pixel signifient quatre fois le tampon d'image,
+
+58
+00:03:36,860 --> 00:03:42,058
+quatre fois le trafic mémoire, et le coût de l'ombrage payé à chaque échantillon,
+
+59
+00:03:42,058 --> 00:03:47,256
+y compris dans les vastes intérieurs de triangles où une seule réponse aurait suffi.
+
+60
+00:03:47,256 --> 00:03:52,974
+Chiffrons : une image 4K contient déjà plus de huit millions de pixels.
+
+61
+00:03:52,974 --> 00:03:54,545
+Suréchantillonnez-la en quatre fois
+
+62
+00:03:54,545 --> 00:03:58,082
+et le matériel jongle avec quelque trente-trois millions d'échantillons,
+
+63
+00:03:58,082 --> 00:04:03,583
+chacun portant couleur et profondeur, avant que l'écran ne voie quoi que ce soit.
+
+64
+00:04:03,583 --> 00:04:08,539
+Le rendu hors ligne paie la facture volontiers ; une image de film a des heures.
+
+65
+00:04:08,539 --> 00:04:11,561
+Le rendu en temps réel, le plus souvent, ne le peut pas.
+
+66
+00:04:11,561 --> 00:04:15,430
+Un compromis est donc apparu : le suréchantillonnage adaptatif.
+
+67
+00:04:15,430 --> 00:04:20,735
+Prenez quelques échantillons ; là où ils s'accordent, arrêtez — le pixel est réglé ;
+
+68
+00:04:20,735 --> 00:04:24,626
+là où ils divergent, une arête est présente, alors dépensez-en plus.
+
+69
+00:04:24,626 --> 00:04:27,735
+Dépensez le budget là où vit le crénelage.
+
+70
+00:04:27,735 --> 00:04:32,808
+L'épisode suivant raconte ce qui s'est passé quand le matériel a appris ce tour —
+
+71
+00:04:32,808 --> 00:04:36,191
+et appris à cesser d'ombrer chaque échantillon : le MSAA.

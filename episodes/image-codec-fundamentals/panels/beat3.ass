@@ -1,0 +1,61 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 858 l 684 858 b 691 858 698 864 698 872 l 698 961 b 698 969 691 975 684 975 l 36 975 b 29 975 22 969 22 961 l 22 872 b 22 864 29 858 36 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:04.09,Cap,,0,0,0,,Compression works at all\Nbecause a picture is not random.
+Dialogue: 0,0:00:04.09,0:00:07.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 858 l 677 858 b 684 858 691 864 691 872 l 691 961 b 691 969 684 975 677 975 l 43 975 b 36 975 29 969 29 961 l 29 872 b 29 864 36 858 43 858{\p0}
+Dialogue: 1,0:00:04.09,0:00:07.22,Cap,,0,0,0,,If every pixel were a fresh roll of\Nthe dice,
+Dialogue: 0,0:00:07.22,0:00:11.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 675 858 682 864 682 872 l 682 961 b 682 969 675 975 668 975 l 52 975 b 45 975 38 969 38 961 l 38 872 b 38 864 45 858 52 858{\p0}
+Dialogue: 1,0:00:07.22,0:00:11.72,Cap,,0,0,0,,no shorter description would\Nexist, and no codec could help.
+Dialogue: 0,0:00:11.72,0:00:14.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 130 858 l 590 858 b 598 858 604 864 604 872 l 604 961 b 604 969 598 975 590 975 l 130 975 b 122 975 116 969 116 961 l 116 872 b 116 864 122 858 130 858{\p0}
+Dialogue: 1,0:00:11.72,0:00:14.44,Cap,,0,0,0,,Real pictures are full of\Nredundancy.
+Dialogue: 0,0:00:14.44,0:00:18.63,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 60 858 l 660 858 b 668 858 674 864 674 872 l 674 961 b 674 969 668 975 660 975 l 60 975 b 52 975 46 969 46 961 l 46 872 b 46 864 52 858 60 858{\p0}
+Dialogue: 1,0:00:14.44,0:00:18.63,Cap,,0,0,0,,Neighboring pixels are usually\Nclose in value: skies,
+Dialogue: 0,0:00:18.63,0:00:21.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 67 910 l 653 910 b 661 910 667 916 667 924 l 667 961 b 667 969 661 975 653 975 l 67 975 b 59 975 53 969 53 961 l 53 924 b 53 916 59 910 67 910{\p0}
+Dialogue: 1,0:00:18.63,0:00:21.09,Cap,,0,0,0,,walls and skin change slowly,
+Dialogue: 0,0:00:21.09,0:00:24.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 119 858 l 601 858 b 609 858 615 864 615 872 l 615 961 b 615 969 609 975 601 975 l 119 975 b 111 975 105 969 105 961 l 105 872 b 105 864 111 858 119 858{\p0}
+Dialogue: 1,0:00:21.09,0:00:24.80,Cap,,0,0,0,,and sharp edges are the\Nexception, not the rule.
+Dialogue: 0,0:00:24.80,0:00:29.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 56 858 l 664 858 b 672 858 678 864 678 872 l 678 961 b 678 969 672 975 664 975 l 56 975 b 48 975 42 969 42 961 l 42 872 b 42 864 48 858 56 858{\p0}
+Dialogue: 1,0:00:24.80,0:00:29.83,Cap,,0,0,0,,That is spatial redundancy, the\Nsameness inside one picture.
+Dialogue: 0,0:00:29.83,0:00:32.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 55 858 l 665 858 b 673 858 679 864 679 872 l 679 961 b 679 969 673 975 665 975 l 55 975 b 47 975 41 969 41 961 l 41 872 b 41 864 47 858 55 858{\p0}
+Dialogue: 1,0:00:29.83,0:00:32.61,Cap,,0,0,0,,There is statistical redundancy\Ntoo:
+Dialogue: 0,0:00:32.61,0:00:36.56,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 858 l 691 858 b 699 858 705 864 705 872 l 705 961 b 705 969 699 975 691 975 l 29 975 b 21 975 15 969 15 961 l 15 872 b 15 864 21 858 29 858{\p0}
+Dialogue: 1,0:00:32.61,0:00:36.56,Cap,,0,0,0,,some values and patterns turn up\Nfar more often than others,
+Dialogue: 0,0:00:36.56,0:00:38.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 78 858 l 642 858 b 650 858 656 864 656 872 l 656 961 b 656 969 650 975 642 975 l 78 975 b 70 975 64 969 64 961 l 64 872 b 64 864 70 858 78 858{\p0}
+Dialogue: 1,0:00:36.56,0:00:38.72,Cap,,0,0,0,,so they can be given shorter\Ncodes,
+Dialogue: 0,0:00:38.72,0:00:42.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 68 910 l 652 910 b 660 910 666 916 666 924 l 666 961 b 666 969 660 975 652 975 l 68 975 b 60 975 54 969 54 961 l 54 924 b 54 916 60 910 68 910{\p0}
+Dialogue: 1,0:00:38.72,0:00:42.11,Cap,,0,0,0,,while rare ones pay full price.
+Dialogue: 0,0:00:42.11,0:00:45.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 67 858 l 653 858 b 661 858 667 864 667 872 l 667 961 b 667 969 661 975 653 975 l 67 975 b 59 975 53 969 53 961 l 53 872 b 53 864 59 858 67 858{\p0}
+Dialogue: 1,0:00:42.11,0:00:45.70,Cap,,0,0,0,,Lossless compression lives\Nentirely on those two kinds of
+Dialogue: 0,0:00:45.70,0:00:47.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 288 910 l 432 910 b 440 910 446 916 446 924 l 446 961 b 446 969 440 975 432 975 l 288 975 b 280 975 274 969 274 961 l 274 924 b 274 916 280 910 288 910{\p0}
+Dialogue: 1,0:00:45.70,0:00:47.00,Cap,,0,0,0,,waste.
+Dialogue: 0,0:00:47.00,0:00:50.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 858 l 674 858 b 682 858 688 864 688 872 l 688 961 b 688 969 682 975 674 975 l 46 975 b 38 975 32 969 32 961 l 32 872 b 32 864 38 858 46 858{\p0}
+Dialogue: 1,0:00:47.00,0:00:50.94,Cap,,0,0,0,,Lossy compression adds a third\Nlever: perception.
+Dialogue: 0,0:00:50.94,0:00:51.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 135 910 l 585 910 b 593 910 599 916 599 924 l 599 961 b 599 969 593 975 585 975 l 135 975 b 127 975 121 969 121 961 l 121 924 b 121 916 127 910 135 910{\p0}
+Dialogue: 1,0:00:50.94,0:00:51.91,Cap,,0,0,0,,You have already seen
+Dialogue: 0,0:00:51.91,0:00:54.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 56 858 l 664 858 b 672 858 678 864 678 872 l 678 961 b 678 969 672 975 664 975 l 56 975 b 48 975 42 969 42 961 l 42 872 b 42 864 48 858 56 858{\p0}
+Dialogue: 1,0:00:51.91,0:00:54.78,Cap,,0,0,0,,that the eye is not a measuring\Ninstrument.
+Dialogue: 0,0:00:54.78,0:00:58.37,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 80 858 l 640 858 b 648 858 654 864 654 872 l 654 961 b 654 969 648 975 640 975 l 80 975 b 72 975 66 969 66 961 l 66 872 b 66 864 72 858 80 858{\p0}
+Dialogue: 1,0:00:54.78,0:00:58.37,Cap,,0,0,0,,It is far more sensitive to\Nbrightness than to fine color
+Dialogue: 0,0:00:58.37,0:01:02.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 858 l 677 858 b 685 858 691 864 691 872 l 691 961 b 691 969 685 975 677 975 l 43 975 b 35 975 29 969 29 961 l 29 872 b 29 864 35 858 43 858{\p0}
+Dialogue: 1,0:00:58.37,0:01:02.65,Cap,,0,0,0,,detail, and to broad shapes than\Nto fine texture.
+Dialogue: 0,0:01:02.65,0:01:07.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 59 858 l 661 858 b 669 858 675 864 675 872 l 675 961 b 675 969 669 975 661 975 l 59 975 b 51 975 45 969 45 961 l 45 872 b 45 864 51 858 59 858{\p0}
+Dialogue: 1,0:01:02.65,0:01:07.11,Cap,,0,0,0,,So a lossy coder can spend its\Nbits where the eye is strict,
+Dialogue: 0,0:01:07.11,0:01:10.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 34 858 l 686 858 b 694 858 700 864 700 872 l 700 961 b 700 969 694 975 686 975 l 34 975 b 26 975 20 969 20 961 l 20 872 b 20 864 26 858 34 858{\p0}
+Dialogue: 1,0:01:07.11,0:01:10.52,Cap,,0,0,0,,and save its bits where the eye is\Nforgiving,
+Dialogue: 0,0:01:10.52,0:01:14.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 41 858 l 679 858 b 686 858 693 864 693 872 l 693 961 b 693 969 686 975 679 975 l 41 975 b 34 975 27 969 27 961 l 27 872 b 27 864 34 858 41 858{\p0}
+Dialogue: 1,0:01:10.52,0:01:14.70,Cap,,0,0,0,,discarding detail the viewer was\Nnever going to see.
+Dialogue: 0,0:01:14.70,0:01:17.63,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 76 858 l 644 858 b 652 858 658 864 658 872 l 658 961 b 658 969 652 975 644 975 l 76 975 b 68 975 62 969 62 961 l 62 872 b 62 864 68 858 76 858{\p0}
+Dialogue: 1,0:01:14.70,0:01:17.63,Cap,,0,0,0,,Compression, in short, is not\Nmagic.
+Dialogue: 0,0:01:17.63,0:01:21.13,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 51 858 l 669 858 b 677 858 683 864 683 872 l 683 961 b 683 969 677 975 669 975 l 51 975 b 43 975 37 969 37 961 l 37 872 b 37 864 43 858 51 858{\p0}
+Dialogue: 1,0:01:17.63,0:01:21.13,Cap,,0,0,0,,It is a careful account of what a\Npicture repeats,
+Dialogue: 0,0:01:21.13,0:01:22.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 83 910 l 637 910 b 645 910 651 916 651 924 l 651 961 b 651 969 645 975 637 975 l 83 975 b 75 975 69 969 69 961 l 69 924 b 69 916 75 910 83 910{\p0}
+Dialogue: 1,0:01:21.13,0:01:22.87,Cap,,0,0,0,,and what a viewer will miss.

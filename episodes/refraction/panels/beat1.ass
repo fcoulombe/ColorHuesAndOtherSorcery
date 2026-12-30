@@ -1,0 +1,57 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 45 858 l 675 858 b 683 858 689 864 689 872 l 689 961 b 689 969 683 975 675 975 l 45 975 b 37 975 31 969 31 961 l 31 872 b 31 864 37 858 45 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:03.20,Cap,,0,0,0,,Reflection kept a few percent of\Nthe light.
+Dialogue: 0,0:00:03.20,0:00:07.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 51 858 l 669 858 b 677 858 683 864 683 872 l 683 961 b 683 969 677 975 669 975 l 51 975 b 43 975 37 969 37 961 l 37 872 b 37 864 43 858 51 858{\p0}
+Dialogue: 1,0:00:03.20,0:00:07.74,Cap,,0,0,0,,The rest crosses the surface —\Nand crossing costs it speed.
+Dialogue: 0,0:00:07.74,0:00:12.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 858 l 677 858 b 685 858 691 864 691 872 l 691 961 b 691 969 685 975 677 975 l 43 975 b 35 975 29 969 29 961 l 29 872 b 29 864 35 858 43 858{\p0}
+Dialogue: 1,0:00:07.74,0:00:12.17,Cap,,0,0,0,,Light in empty space runs at the\Nfastest speed there is;
+Dialogue: 0,0:00:12.17,0:00:14.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 54 910 l 666 910 b 674 910 680 916 680 924 l 680 961 b 680 969 674 975 666 975 l 54 975 b 46 975 40 969 40 961 l 40 924 b 40 916 46 910 54 910{\p0}
+Dialogue: 1,0:00:12.17,0:00:14.39,Cap,,0,0,0,,inside a material it runs slower,
+Dialogue: 0,0:00:14.39,0:00:18.93,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 56 858 l 664 858 b 672 858 678 864 678 872 l 678 961 b 678 969 672 975 664 975 l 56 975 b 48 975 42 969 42 961 l 42 872 b 42 864 48 858 56 858{\p0}
+Dialogue: 1,0:00:14.39,0:00:18.93,Cap,,0,0,0,,and the slowdown is the whole\Nstory of this episode.
+Dialogue: 0,0:00:18.93,0:00:22.30,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 126 858 l 594 858 b 602 858 608 864 608 872 l 608 961 b 608 969 602 975 594 975 l 126 975 b 118 975 112 969 112 961 l 112 872 b 112 864 118 858 126 858{\p0}
+Dialogue: 1,0:00:18.93,0:00:22.30,Cap,,0,0,0,,The measure of it is the\Nrefractive index:
+Dialogue: 0,0:00:22.30,0:00:25.93,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 79 858 l 641 858 b 649 858 655 864 655 872 l 655 961 b 655 969 649 975 641 975 l 79 975 b 71 975 65 969 65 961 l 65 872 b 65 864 71 858 79 858{\p0}
+Dialogue: 1,0:00:22.30,0:00:25.93,Cap,,0,0,0,,the speed of light in vacuum\Ndivided by its speed in the
+Dialogue: 0,0:00:25.93,0:00:27.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 267 910 l 453 910 b 460 910 467 916 467 924 l 467 961 b 467 969 460 975 453 975 l 267 975 b 260 975 253 969 253 961 l 253 924 b 253 916 260 910 267 910{\p0}
+Dialogue: 1,0:00:25.93,0:00:27.15,Cap,,0,0,0,,material.
+Dialogue: 0,0:00:27.15,0:00:32.30,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 76 858 l 644 858 b 652 858 658 864 658 872 l 658 961 b 658 969 652 975 644 975 l 76 975 b 68 975 62 969 62 961 l 62 872 b 62 864 68 858 76 858{\p0}
+Dialogue: 1,0:00:27.15,0:00:32.30,Cap,,0,0,0,,Air barely slows it at all — an\Nindex of almost exactly one.
+Dialogue: 0,0:00:32.30,0:00:38.06,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 64 858 l 656 858 b 664 858 670 864 670 872 l 670 961 b 670 969 664 975 656 975 l 64 975 b 56 975 50 969 50 961 l 50 872 b 50 864 56 858 64 858{\p0}
+Dialogue: 1,0:00:32.30,0:00:38.06,Cap,,0,0,0,,Diamond slows it to 2.42, well\Nunder half speed.
+Dialogue: 0,0:00:38.06,0:00:41.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 117 858 l 603 858 b 611 858 617 864 617 872 l 617 961 b 617 969 611 975 603 975 l 117 975 b 109 975 103 969 103 961 l 103 872 b 103 864 109 858 117 858{\p0}
+Dialogue: 1,0:00:38.06,0:00:41.50,Cap,,0,0,0,,Now send a ray across a\Nboundary at an angle.
+Dialogue: 0,0:00:41.50,0:00:45.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 858 l 691 858 b 699 858 705 864 705 872 l 705 961 b 705 969 699 975 691 975 l 29 975 b 21 975 15 969 15 961 l 15 872 b 15 864 21 858 29 858{\p0}
+Dialogue: 1,0:00:41.50,0:00:45.04,Cap,,0,0,0,,The part of the wave that crosses\Nfirst slows first,
+Dialogue: 0,0:00:45.04,0:00:47.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 104 858 l 616 858 b 624 858 630 864 630 872 l 630 961 b 630 969 624 975 616 975 l 104 975 b 96 975 90 969 90 961 l 90 872 b 90 864 96 858 104 858{\p0}
+Dialogue: 1,0:00:45.04,0:00:47.65,Cap,,0,0,0,,and the whole front slews\Naround,
+Dialogue: 0,0:00:47.65,0:00:52.13,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 57 858 l 663 858 b 670 858 677 864 677 872 l 677 961 b 677 969 670 975 663 975 l 57 975 b 50 975 43 969 43 961 l 43 872 b 43 864 50 858 57 858{\p0}
+Dialogue: 1,0:00:47.65,0:00:52.13,Cap,,0,0,0,,the way a cart veers when one\Nwheel drops into mud.
+Dialogue: 0,0:00:52.13,0:00:56.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 96 858 l 624 858 b 632 858 638 864 638 872 l 638 961 b 638 969 632 975 624 975 l 96 975 b 88 975 82 969 82 961 l 82 872 b 82 864 88 858 96 858{\p0}
+Dialogue: 1,0:00:52.13,0:00:56.83,Cap,,0,0,0,,That slewing is refraction:\Nentering a slower material,
+Dialogue: 0,0:00:56.83,0:01:00.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 858 l 687 858 b 695 858 701 864 701 872 l 701 961 b 701 969 695 975 687 975 l 33 975 b 25 975 19 969 19 961 l 19 872 b 19 864 25 858 33 858{\p0}
+Dialogue: 1,0:00:56.83,0:01:00.54,Cap,,0,0,0,,the ray bends toward the normal;\Nentering a faster one,
+Dialogue: 0,0:01:00.54,0:01:01.63,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 227 910 l 493 910 b 501 910 507 916 507 924 l 507 961 b 507 969 501 975 493 975 l 227 975 b 219 975 213 969 213 961 l 213 924 b 213 916 219 910 227 910{\p0}
+Dialogue: 1,0:01:00.54,0:01:01.63,Cap,,0,0,0,,away from it.
+Dialogue: 0,0:01:01.63,0:01:05.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 910 l 674 910 b 681 910 688 916 688 924 l 688 961 b 688 969 681 975 674 975 l 46 975 b 39 975 32 969 32 961 l 32 924 b 32 916 39 910 46 910{\p0}
+Dialogue: 1,0:01:01.63,0:01:05.22,Cap,,0,0,0,,The exact trade is Snell's law —
+Dialogue: 0,0:01:05.22,0:01:09.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 858 l 671 858 b 679 858 685 864 685 872 l 685 961 b 685 969 679 975 671 975 l 49 975 b 41 975 35 969 35 961 l 35 872 b 35 864 41 858 49 858{\p0}
+Dialogue: 1,0:01:05.22,0:01:09.83,Cap,,0,0,0,,the index times the sine of the\Nangle is the same on both sides
+Dialogue: 0,0:01:09.83,0:01:11.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 211 910 l 509 910 b 517 910 523 916 523 924 l 523 961 b 523 969 517 975 509 975 l 211 975 b 203 975 197 969 197 961 l 197 924 b 197 916 203 910 211 910{\p0}
+Dialogue: 1,0:01:09.83,0:01:11.24,Cap,,0,0,0,,of the surface.
+Dialogue: 0,0:01:11.24,0:01:15.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 34 858 l 686 858 b 694 858 700 864 700 872 l 700 961 b 700 969 694 975 686 975 l 34 975 b 26 975 20 969 20 961 l 20 872 b 20 864 26 858 34 858{\p0}
+Dialogue: 1,0:01:11.24,0:01:15.94,Cap,,0,0,0,,One thing never changes at the\Nboundary: the wave's frequency,
+Dialogue: 0,0:01:15.94,0:01:20.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 64 858 l 656 858 b 664 858 670 864 670 872 l 670 961 b 670 969 664 975 656 975 l 64 975 b 56 975 50 969 50 961 l 50 872 b 50 864 56 858 64 858{\p0}
+Dialogue: 1,0:01:15.94,0:01:20.11,Cap,,0,0,0,,set by its source, survives the\Ncrossing untouched;
+Dialogue: 0,0:01:20.11,0:01:24.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 858 l 683 858 b 691 858 697 864 697 872 l 697 961 b 697 969 691 975 683 975 l 37 975 b 29 975 23 969 23 961 l 23 872 b 23 864 29 858 37 858{\p0}
+Dialogue: 1,0:01:20.11,0:01:24.00,Cap,,0,0,0,,only its wavelength squeezes, to\Nmatch the slower speed.

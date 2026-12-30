@@ -1,0 +1,235 @@
+1
+00:00:00,000 --> 00:00:02,978
+Strip a camera sensor down to its working parts
+
+2
+00:00:02,978 --> 00:00:06,087
+and it cannot see color at all.
+
+3
+00:00:06,087 --> 00:00:10,543
+It is a grid of photosites — millions of tiny wells,
+
+4
+00:00:10,543 --> 00:00:14,109
+each one counting the photons that fall into it.
+
+5
+00:00:14,109 --> 00:00:17,370
+The count is a brightness and nothing more:
+
+6
+00:00:17,370 --> 00:00:22,174
+ask a photosite what color the light was, and it has no answer.
+
+7
+00:00:22,174 --> 00:00:25,065
+Silicon keeps no record of wavelength.
+
+8
+00:00:25,065 --> 00:00:29,391
+So every color photograph begins with a polite fiction:
+
+9
+00:00:29,391 --> 00:00:31,522
+the color is not measured everywhere.
+
+10
+00:00:31,522 --> 00:00:36,761
+It is assigned — by a sheet of colored filters laid over the grid,
+
+11
+00:00:36,761 --> 00:00:38,957
+one filter per photosite,
+
+12
+00:00:38,957 --> 00:00:43,261
+deciding in advance which color each well is allowed to see.
+
+13
+00:00:43,962 --> 00:00:48,766
+The sheet is a mosaic, and its pattern was settled in 1975.
+
+14
+00:00:48,766 --> 00:00:50,853
+Bryce Bayer, at Eastman Kodak,
+
+15
+00:00:50,853 --> 00:00:56,136
+patented a color imaging array that repeats a tile of four filters:
+
+16
+00:00:56,136 --> 00:00:58,940
+red, green, green, blue.
+
+17
+00:00:58,940 --> 00:01:03,114
+Half the photosites sit behind green, a quarter behind red,
+
+18
+00:01:03,114 --> 00:01:04,875
+a quarter behind blue.
+
+19
+00:01:04,875 --> 00:01:07,397
+The imbalance is the design.
+
+20
+00:01:07,397 --> 00:01:10,636
+In Bayer's patent the green elements are the luminance
+
+21
+00:01:10,636 --> 00:01:12,353
+elements — the brightness channel —
+
+22
+00:01:12,353 --> 00:01:15,419
+and the red and blue are chrominance,
+
+23
+00:01:15,419 --> 00:01:17,005
+the color difference.
+
+24
+00:01:17,005 --> 00:01:19,114
+Human vision works the same way:
+
+25
+00:01:19,114 --> 00:01:23,049
+we resolve fine detail mostly through a luminance signal
+
+26
+00:01:23,049 --> 00:01:24,375
+dominated by green,
+
+27
+00:01:24,375 --> 00:01:28,853
+and we are comparatively careless about where exactly the
+
+28
+00:01:28,853 --> 00:01:30,875
+red and the blue fall.
+
+29
+00:01:30,875 --> 00:01:34,136
+So the pattern spends its samples where the eye spends
+
+30
+00:01:34,136 --> 00:01:35,853
+its attention: green,
+
+31
+00:01:35,853 --> 00:01:39,245
+sampled twice as densely as either of the others.
+
+32
+00:01:39,947 --> 00:01:40,730
+Follow the arithmetic
+
+33
+00:01:40,730 --> 00:01:44,251
+and a specification changes its meaning.
+
+34
+00:01:44,251 --> 00:01:48,360
+A twenty-four megapixel sensor behind a Bayer filter measures
+
+35
+00:01:48,360 --> 00:01:53,773
+twelve million green samples, six million red and six million blue.
+
+36
+00:01:53,773 --> 00:01:58,230
+Every pixel in the file it feeds holds exactly one measured
+
+37
+00:01:58,230 --> 00:02:02,338
+color; the other two were never recorded at that spot.
+
+38
+00:02:02,338 --> 00:02:05,425
+Bayer's tile is not the only arrangement —
+
+39
+00:02:05,425 --> 00:02:08,512
+it is the dominant member of a family.
+
+40
+00:02:08,512 --> 00:02:13,599
+Fujifilm's X-Trans scrambles the pattern into a six-by-six block
+
+41
+00:02:13,599 --> 00:02:17,099
+so no row or column lacks any color.
+
+42
+00:02:17,099 --> 00:02:21,490
+Some phone sensors group four same-colored sites together.
+
+43
+00:02:21,490 --> 00:02:24,621
+Foveon sensors refuse the mosaic entirely
+
+44
+00:02:24,621 --> 00:02:27,447
+and stack their colors in layers.
+
+45
+00:02:27,447 --> 00:02:31,230
+But the bargain is the same everywhere: one sensor,
+
+46
+00:02:31,230 --> 00:02:34,708
+one color per site, and a debt of missing information.
+
+47
+00:02:35,412 --> 00:02:37,760
+The mosaic is not free.
+
+48
+00:02:37,760 --> 00:02:41,869
+Each filter passes its own color and absorbs the rest,
+
+49
+00:02:41,869 --> 00:02:46,477
+so at every photosite roughly two-thirds of the arriving light is
+
+50
+00:02:46,477 --> 00:02:49,238
+turned away before it can be counted —
+
+51
+00:02:49,238 --> 00:02:52,238
+color is bought with sensitivity.
+
+52
+00:02:52,238 --> 00:02:55,955
+And what the sensor hands over is not a picture.
+
+53
+00:02:55,955 --> 00:02:59,542
+It is a checkerboard of single-color measurements,
+
+54
+00:02:59,542 --> 00:03:04,260
+a grayscale-looking field whose pattern only a computer can read
+
+55
+00:03:04,260 --> 00:03:05,564
+as color.
+
+56
+00:03:05,564 --> 00:03:08,238
+The photograph does not exist yet.
+
+57
+00:03:08,238 --> 00:03:13,108
+Two of every three color values in it still have to be estimated —
+
+58
+00:03:13,108 --> 00:03:16,238
+invented, carefully, from the neighbors.
+
+59
+00:03:16,238 --> 00:03:19,760
+Next, the estimation itself: demosaicing.

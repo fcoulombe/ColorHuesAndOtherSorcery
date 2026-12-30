@@ -1,0 +1,311 @@
+1
+00:00:10,000 --> 00:00:15,826
+An image, stored plainly, is just numbers: a value for every pixel,
+
+2
+00:00:15,826 --> 00:00:19,435
+red, green and blue, row after row.
+
+3
+00:00:19,435 --> 00:00:22,674
+That is honest, and it is huge.
+
+4
+00:00:22,674 --> 00:00:27,152
+A codec is the pair of programs that deals with that size:
+
+5
+00:00:27,152 --> 00:00:30,804
+the encoder rewrites the plain numbers in a smaller form,
+
+6
+00:00:30,804 --> 00:00:33,304
+following a fixed set of rules,
+
+7
+00:00:33,304 --> 00:00:37,500
+and the decoder follows the same rules backwards to rebuild
+
+8
+00:00:37,500 --> 00:00:38,913
+the picture.
+
+9
+00:00:38,913 --> 00:00:43,522
+Codec is simply coder and decoder said in one word.
+
+10
+00:00:43,522 --> 00:00:46,783
+The rules matter more than either program.
+
+11
+00:00:46,783 --> 00:00:49,609
+If two programs follow the same rules,
+
+12
+00:00:49,609 --> 00:00:52,435
+they can talk across decades and machines,
+
+13
+00:00:52,435 --> 00:00:56,935
+and the small form becomes a format others can rely on.
+
+14
+00:00:56,935 --> 00:01:00,870
+Everything here is a variation on that bargain.
+
+15
+00:01:00,870 --> 00:01:04,761
+But the bargain comes in two very different kinds.
+
+16
+00:01:04,761 --> 00:01:09,424
+One kind promises every number back, exactly as it went in;
+
+17
+00:01:09,424 --> 00:01:13,609
+the other promises only a picture that looks the same.
+
+18
+00:01:13,609 --> 00:01:15,761
+Those are not the same promise at all.
+
+19
+00:01:16,447 --> 00:01:19,382
+A lossless codec loses nothing.
+
+20
+00:01:19,382 --> 00:01:22,969
+Decode its output, and you recover the original numbers,
+
+21
+00:01:22,969 --> 00:01:26,599
+bit for bit, pixel for pixel, every time.
+
+22
+00:01:26,599 --> 00:01:30,643
+That is the right promise for work you will edit again.
+
+23
+00:01:30,643 --> 00:01:34,056
+A lossy codec loses something on purpose.
+
+24
+00:01:34,056 --> 00:01:37,686
+Decode its output, and you get numbers close to the original,
+
+25
+00:01:37,686 --> 00:01:42,077
+but not equal, and the difference is gone for good:
+
+26
+00:01:42,077 --> 00:01:46,458
+encode the decoded picture again, and you lose a little more.
+
+27
+00:01:46,458 --> 00:01:50,512
+That sounds like a flaw, and used carelessly it is.
+
+28
+00:01:50,512 --> 00:01:54,447
+But loss is also the whole source of its power.
+
+29
+00:01:54,447 --> 00:01:57,773
+A lossless coder can only remove waste:
+
+30
+00:01:57,773 --> 00:02:00,686
+patterns it can describe more briefly.
+
+31
+00:02:00,686 --> 00:02:04,012
+A lossy coder can also remove information,
+
+32
+00:02:04,012 --> 00:02:08,425
+and information is most of what a photograph is made of.
+
+33
+00:02:08,425 --> 00:02:13,990
+So lossy files can be many times smaller, at a cost you choose.
+
+34
+00:02:13,990 --> 00:02:18,577
+Turn the quality up, keep more, pay more bytes; turn it down,
+
+35
+00:02:18,577 --> 00:02:22,273
+pay less, until the damage steps into view —
+
+36
+00:02:22,273 --> 00:02:24,990
+every codec sits somewhere on that line.
+
+37
+00:02:25,803 --> 00:02:29,520
+Compression works at all because a picture is not random.
+
+38
+00:02:29,520 --> 00:02:32,346
+Real pictures are full of redundancy.
+
+39
+00:02:32,346 --> 00:02:36,151
+Neighboring pixels are usually close in value: skies,
+
+40
+00:02:36,151 --> 00:02:38,520
+walls and skin change slowly,
+
+41
+00:02:38,520 --> 00:02:42,107
+and sharp edges are the exception, not the rule.
+
+42
+00:02:42,107 --> 00:02:47,107
+That is spatial redundancy, the sameness inside one picture.
+
+43
+00:02:47,107 --> 00:02:49,803
+There is statistical redundancy too:
+
+44
+00:02:49,803 --> 00:02:53,673
+some values and patterns turn up far more often than others,
+
+45
+00:02:53,673 --> 00:02:58,781
+so they earn shorter codes, while rare ones pay full price.
+
+46
+00:02:58,781 --> 00:03:02,390
+Lossless compression lives entirely on those two kinds of
+
+47
+00:03:02,390 --> 00:03:03,629
+waste.
+
+48
+00:03:03,629 --> 00:03:07,607
+Lossy compression adds a third lever: perception.
+
+49
+00:03:07,607 --> 00:03:11,346
+It is far more sensitive to brightness than to fine color
+
+50
+00:03:11,346 --> 00:03:15,912
+detail, and to broad shapes than to fine texture.
+
+51
+00:03:15,912 --> 00:03:19,564
+So a lossy coder spends its bits where the eye is strict
+
+52
+00:03:19,564 --> 00:03:22,846
+and saves them where the eye is forgiving.
+
+53
+00:03:22,846 --> 00:03:24,999
+Compression is not magic:
+
+54
+00:03:24,999 --> 00:03:27,673
+a careful account of what a picture repeats,
+
+55
+00:03:27,673 --> 00:03:29,651
+and what a viewer will miss.
+
+56
+00:03:30,408 --> 00:03:32,473
+Different codecs differ in detail,
+
+57
+00:03:32,473 --> 00:03:36,951
+but most lossy image codecs follow one shared recipe,
+
+58
+00:03:36,951 --> 00:03:38,908
+in four steps.
+
+59
+00:03:38,908 --> 00:03:39,930
+First,
+
+60
+00:03:39,930 --> 00:03:44,082
+split the picture into small blocks and work on one block at a time,
+
+61
+00:03:44,082 --> 00:03:47,951
+because sameness is strongest close up.
+
+62
+00:03:47,951 --> 00:03:53,278
+Second, transform each block: rewrite its pixels as coefficients,
+
+63
+00:03:53,278 --> 00:03:56,517
+most describing broad, smooth change,
+
+64
+00:03:56,517 --> 00:03:58,886
+a few describing fine detail.
+
+65
+00:03:58,886 --> 00:04:03,299
+A good transform packs a typical block's energy into a handful of
+
+66
+00:04:03,299 --> 00:04:05,343
+large coefficients.
+
+67
+00:04:05,343 --> 00:04:07,191
+Third, quantize:
+
+68
+00:04:07,191 --> 00:04:11,734
+divide those coefficients by chosen step sizes and round.
+
+69
+00:04:11,734 --> 00:04:13,582
+This is the lossy step,
+
+70
+00:04:13,582 --> 00:04:17,386
+the one place information is deliberately thrown away,
+
+71
+00:04:17,386 --> 00:04:21,886
+coarsely for fine detail, gently for the broad shapes.
+
+72
+00:04:21,886 --> 00:04:24,712
+Fourth, entropy-code what remains:
+
+73
+00:04:24,712 --> 00:04:28,995
+common values in short codes, rare ones in longer codes,
+
+74
+00:04:28,995 --> 00:04:30,365
+losing nothing at all.
+
+75
+00:04:30,365 --> 00:04:32,691
+Hold on to that recipe.
+
+76
+00:04:32,691 --> 00:04:35,517
+We will meet it in still pictures first,
+
+77
+00:04:35,517 --> 00:04:40,082
+then in the compressed textures a GPU samples directly,
+
+78
+00:04:40,082 --> 00:04:43,995
+then in video, where the same ideas learn to use time.

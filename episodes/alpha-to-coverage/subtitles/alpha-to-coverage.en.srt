@@ -1,0 +1,275 @@
+1
+00:00:00,000 --> 00:00:04,565
+Last episode's confession had a leftover: the chain-link fence,
+
+2
+00:00:04,565 --> 00:00:07,978
+the branch cut out of a texture by an alpha test.
+
+3
+00:00:07,978 --> 00:00:11,696
+The cut is decided per pixel — every sample survives,
+
+4
+00:00:11,696 --> 00:00:15,609
+or none — so the cut edge gets no blend at all,
+
+5
+00:00:15,609 --> 00:00:18,565
+and it crawls as the view moves.
+
+6
+00:00:18,565 --> 00:00:21,739
+But look at what the alpha test throws away.
+
+7
+00:00:21,739 --> 00:00:26,565
+The texture's edge pixel was never simply leaf or not-leaf:
+
+8
+00:00:26,565 --> 00:00:28,761
+its alpha records a fraction —
+
+9
+00:00:28,761 --> 00:00:32,098
+the leaf covers this much of the pixel, no more.
+
+10
+00:00:32,098 --> 00:00:36,174
+The test rounds that fraction to all or nothing.
+
+11
+00:00:36,174 --> 00:00:39,696
+Alpha-to-coverage is the refusal to round.
+
+12
+00:00:39,696 --> 00:00:40,674
+It keeps the fraction,
+
+13
+00:00:40,674 --> 00:00:45,435
+and pays it out in the one currency the last episode minted:
+
+14
+00:00:45,435 --> 00:00:47,522
+coverage, sample by sample.
+
+15
+00:00:48,250 --> 00:00:52,924
+The fence is drawn exactly as before — one shading per pixel,
+
+16
+00:00:52,924 --> 00:00:56,054
+the MSAA bargain untouched.
+
+17
+00:00:56,054 --> 00:00:58,054
+But switch alpha-to-coverage on,
+
+18
+00:00:58,054 --> 00:01:02,511
+and the shading's alpha stops being a pass-or-fail grade
+
+19
+00:01:02,511 --> 00:01:04,576
+and becomes a budget.
+
+20
+00:01:04,576 --> 00:01:08,033
+The hardware converts it into a coverage mask:
+
+21
+00:01:08,033 --> 00:01:12,293
+a share of the pixel's samples, in proportion to the alpha.
+
+22
+00:01:12,293 --> 00:01:15,076
+Alpha of one covers every sample.
+
+23
+00:01:15,076 --> 00:01:17,446
+Alpha of zero covers none.
+
+24
+00:01:17,446 --> 00:01:21,815
+Alpha of a half, at four samples, covers two of them.
+
+25
+00:01:21,815 --> 00:01:26,054
+That mask is combined with the triangle's own coverage —
+
+26
+00:01:26,054 --> 00:01:28,554
+a sample must be inside the geometry
+
+27
+00:01:28,554 --> 00:01:30,772
+and chosen by the alpha —
+
+28
+00:01:30,772 --> 00:01:34,250
+and the chosen samples are written with the pixel's color
+
+29
+00:01:34,250 --> 00:01:38,011
+and their own depth, like opaque geometry.
+
+30
+00:01:38,011 --> 00:01:41,772
+No specification dictates which samples are chosen.
+
+31
+00:01:41,772 --> 00:01:46,859
+The guarantees are only the count: none at zero, all at one,
+
+32
+00:01:46,859 --> 00:01:48,598
+rising in between.
+
+33
+00:01:48,598 --> 00:01:52,859
+The pattern is the hardware's own — usually a dither —
+
+34
+00:01:52,859 --> 00:01:55,880
+so the chosen samples scatter instead of clumping.
+
+35
+00:01:56,607 --> 00:01:58,150
+Now the resolve —
+
+36
+00:01:58,150 --> 00:02:01,846
+the averaging that ends every multisample pixel —
+
+37
+00:02:01,846 --> 00:02:03,150
+does the rest.
+
+38
+00:02:03,150 --> 00:02:06,346
+An edge pixel whose alpha covered three of its eight
+
+39
+00:02:06,346 --> 00:02:10,259
+samples lands in the finished image as three-eighths leaf
+
+40
+00:02:10,259 --> 00:02:13,846
+and five-eighths whatever stands behind it:
+
+41
+00:02:13,846 --> 00:02:16,672
+the blend the alpha test could not give,
+
+42
+00:02:16,672 --> 00:02:19,890
+computed without a single blending operation.
+
+43
+00:02:19,890 --> 00:02:22,846
+And because the covered samples carry depth,
+
+44
+00:02:22,846 --> 00:02:26,868
+overlapping cutouts sort themselves, sample by sample.
+
+45
+00:02:26,868 --> 00:02:29,694
+Draw the fence before the hedge or after it —
+
+46
+00:02:29,694 --> 00:02:31,564
+the picture comes out the same.
+
+47
+00:02:31,564 --> 00:02:35,281
+No sorting, no draw order, no special pass.
+
+48
+00:02:35,281 --> 00:02:38,759
+It is the screen-door trick from Episode Twenty-Eight,
+
+49
+00:02:38,759 --> 00:02:41,390
+rebuilt inside the pixel: there,
+
+50
+00:02:41,390 --> 00:02:44,868
+a pattern of whole pixels faked a transparency;
+
+51
+00:02:44,868 --> 00:02:47,346
+here the pattern is woven from samples,
+
+52
+00:02:47,346 --> 00:02:50,694
+and the alpha itself holds the stencil.
+
+53
+00:02:50,694 --> 00:02:54,933
+Dense foliage, fences, hair — surfaces made of holes —
+
+54
+00:02:54,933 --> 00:02:56,933
+are where it earns its keep.
+
+55
+00:02:57,665 --> 00:02:59,861
+The bill arrives in levels.
+
+56
+00:02:59,861 --> 00:03:05,252
+Four samples buy five alphas and no more — zero, a quarter, a half,
+
+57
+00:03:05,252 --> 00:03:06,991
+three quarters, one —
+
+58
+00:03:06,991 --> 00:03:11,904
+so a soft gradient of alpha climbs a staircase of coverage.
+
+59
+00:03:11,904 --> 00:03:12,491
+The dither
+
+60
+00:03:12,491 --> 00:03:16,295
+that scatters the samples turns smooth fades into a fine,
+
+61
+00:03:16,295 --> 00:03:21,535
+visible grain, and a moving view can set the pattern shimmering.
+
+62
+00:03:21,535 --> 00:03:26,165
+Two translucent layers over one pixel share its samples by depth,
+
+63
+00:03:26,165 --> 00:03:28,513
+not by the blending equation —
+
+64
+00:03:28,513 --> 00:03:31,295
+an approximation that only grows honest
+
+65
+00:03:31,295 --> 00:03:33,730
+as the sample count climbs.
+
+66
+00:03:33,730 --> 00:03:37,535
+And there is no version of it without multisampling:
+
+67
+00:03:37,535 --> 00:03:40,665
+no samples, no coverage to spend.
+
+68
+00:03:40,665 --> 00:03:43,708
+The next method walks away from samples altogether,
+
+69
+00:03:43,708 --> 00:03:48,513
+and repairs the picture after it is finished: FXAA.

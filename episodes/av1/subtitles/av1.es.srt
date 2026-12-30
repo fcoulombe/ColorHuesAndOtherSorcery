@@ -1,0 +1,263 @@
+1
+00:00:00,000 --> 00:00:07,245
+Los últimos episodios siguieron dos familias: la línea MPEG, de H.264 a H.265,
+
+2
+00:00:07,245 --> 00:00:12,261
+y la línea abierta, de VP9 y sus parientes.
+
+3
+00:00:12,261 --> 00:00:17,739
+AV1 es donde la línea abierta se enfrenta a H.265 de frente.
+
+4
+00:00:17,739 --> 00:00:20,862
+Viene de la Alliance for Open Media,
+
+5
+00:00:20,862 --> 00:00:25,768
+un consorcio industrial lanzado en 2015 para construir tecnología de medios
+
+6
+00:00:25,768 --> 00:00:28,891
+que cualquiera pudiera usar sin pagar regalías.
+
+7
+00:00:28,891 --> 00:00:33,443
+Sus miembros, tal como la Alianza los nombra, abarcan servicios de streaming,
+
+8
+00:00:33,443 --> 00:00:36,098
+fabricantes de navegadores y empresas de chips:
+
+9
+00:00:36,098 --> 00:00:39,891
+toda la cadena que un códec web tiene que recorrer.
+
+10
+00:00:39,891 --> 00:00:46,052
+AV1 fue diseñado como el sucesor libre de regalías de VP9: el mismo trabajo,
+
+11
+00:00:46,052 --> 00:00:50,013
+mover imágenes por internet, en 4K y más allá,
+
+12
+00:00:50,013 --> 00:00:53,974
+en cualquier dispositivo moderno con cualquier ancho de banda,
+
+13
+00:00:53,974 --> 00:00:56,174
+pero una generación más eficiente.
+
+14
+00:00:56,174 --> 00:01:00,014
+Su especificación de flujo de bits se publicó en 2018,
+
+15
+00:01:00,014 --> 00:01:04,239
+congelada para que los fabricantes de chips pudieran construirla en silicio.
+
+16
+00:01:04,239 --> 00:01:08,690
+Sin tarifa de licencia para codificar, sin tarifa de licencia para decodificar,
+
+17
+00:01:08,690 --> 00:01:10,174
+sin tarifa para distribuir.
+
+18
+00:01:10,174 --> 00:01:13,739
+Esa libertad era el punto, tanto como la propia compresión.
+
+19
+00:01:14,561 --> 00:01:19,791
+La compresión viene de darle al codificador más opciones, y más finas,
+
+20
+00:01:19,791 --> 00:01:23,278
+en cada paso que describieron los episodios anteriores.
+
+21
+00:01:23,278 --> 00:01:29,520
+Donde VP9 partía de bloques de 64×64, AV1 parte de superbloques de hasta 128×128,
+
+22
+00:01:29,520 --> 00:01:37,099
+y los divide en muchas más formas, formas en T y tiras largas y finas entre ellas,
+
+23
+00:01:37,099 --> 00:01:42,895
+de modo que las áreas planas se quedan en un solo bloque grande,
+
+24
+00:01:42,895 --> 00:01:44,679
+ahorrando bits al describirlas,
+
+25
+00:01:44,679 --> 00:01:49,583
+y los bordes ocupados reciben bloques pequeños que siguen la imagen.
+
+26
+00:01:49,583 --> 00:01:53,995
+Dentro de un fotograma, la predicción puede apuntar en 56 direcciones,
+
+27
+00:01:53,995 --> 00:01:56,803
+frente a 8 en VP9, de modo
+
+28
+00:01:56,803 --> 00:02:02,018
+que un borde en casi cualquier ángulo puede adivinarse bien desde sus vecinos.
+
+29
+00:02:02,018 --> 00:02:07,197
+Entre fotogramas, el movimiento ya no es solo deslizarse de lado en líneas rectas:
+
+30
+00:02:07,197 --> 00:02:09,786
+el movimiento deformado puede seguir un zoom,
+
+31
+00:02:09,786 --> 00:02:14,595
+una rotación o un paneo de cámara que cambia de forma al moverse,
+
+32
+00:02:14,595 --> 00:02:19,034
+y la compensación de movimiento de bloques solapados mezcla las predicciones vecinas
+
+33
+00:02:19,034 --> 00:02:24,583
+en los bordes, de modo que las fronteras de bloque no se muestran como costuras.
+
+34
+00:02:24,583 --> 00:02:28,971
+Cada opción extra es una oportunidad de adivinar mejor la imagen —
+
+35
+00:02:28,971 --> 00:02:30,800
+y menos sobra que almacenar.
+
+36
+00:02:31,360 --> 00:02:36,664
+Tras la predicción, AV1 limpia su trabajo dentro del bucle de decodificación.
+
+37
+00:02:36,664 --> 00:02:39,578
+La restauración de bucle repara el detalle perdido antes de
+
+38
+00:02:39,578 --> 00:02:41,619
+que el fotograma se convierta en referencia,
+
+39
+00:02:41,619 --> 00:02:44,534
+de modo que los errores no se copian hacia adelante.
+
+40
+00:02:44,534 --> 00:02:47,664
+Luego viene el truco que los amantes del cine deberían conocer.
+
+41
+00:02:47,664 --> 00:02:53,382
+El grano es casi aleatorio, y el detalle aleatorio es lo más caro de almacenar.
+
+42
+00:02:53,382 --> 00:02:56,988
+Así que AV1 quita el grano, envía la imagen limpia,
+
+43
+00:02:56,988 --> 00:03:01,317
+y lleva solo una descripción de él: su fuerza y su textura.
+
+44
+00:03:01,317 --> 00:03:04,877
+El decodificador sintetiza grano a partir de esa descripción
+
+45
+00:03:04,877 --> 00:03:07,251
+y lo coloca sobre la imagen.
+
+46
+00:03:07,251 --> 00:03:13,317
+El grano que ves no es el grano filmado, pero se le parece, y cuesta casi nada.
+
+47
+00:03:13,317 --> 00:03:18,014
+Sus creadores afirman alrededor de un 30% mejor compresión que VP9
+
+48
+00:03:18,014 --> 00:03:20,576
+y H.265 a la misma calidad,
+
+49
+00:03:20,576 --> 00:03:25,273
+aunque la ganancia exacta depende de la imagen y del codificador.
+
+50
+00:03:25,273 --> 00:03:29,526
+El precio fue la velocidad: el primer codificador era una referencia sin optimizar,
+
+51
+00:03:29,526 --> 00:03:31,817
+mucho más lento que lo que reemplazaba.
+
+52
+00:03:32,787 --> 00:03:41,004
+Un fotograma AV1 es una imagen fija: AVIF, el formato de archivo de imagen AV1.
+
+53
+00:03:41,004 --> 00:03:47,295
+Almacena un fotograma intra de AV1 dentro de una caja estilo HEIF,
+
+54
+00:03:47,295 --> 00:03:49,917
+retomando donde WebP lo dejó.
+
+55
+00:03:49,917 --> 00:03:56,232
+AVIF es sin pérdidas o con pérdidas, lleva transparencia, y mantiene su rango:
+
+56
+00:03:56,232 --> 00:04:01,091
+color de hasta 12 bits, con HDR y amplia gama.
+
+57
+00:04:01,091 --> 00:04:02,939
+La adopción esperó al hardware.
+
+58
+00:04:02,939 --> 00:04:07,667
+Netflix transmitió AV1 por primera vez a teléfonos en 2020,
+
+59
+00:04:07,667 --> 00:04:10,504
+y a televisores al año siguiente.
+
+60
+00:04:10,504 --> 00:04:12,156
+A finales de 2026,
+
+61
+00:04:12,156 --> 00:04:18,351
+Netflix informa de que más de un tercio de su visionado se transmite en AV1,
+
+62
+00:04:18,351 --> 00:04:22,069
+y la decodificación por hardware está en los chips,
+
+63
+00:04:22,069 --> 00:04:27,438
+desde el A17 Pro de Apple hasta las tarjetas RTX 40 de NVIDIA,
+
+64
+00:04:27,438 --> 00:04:29,917
+que también lo codifican por hardware.
+
+65
+00:04:29,917 --> 00:04:31,917
+Las imágenes ahora viajan pequeñas.
+
+66
+00:04:31,917 --> 00:04:35,287
+Lo que significan es una cuestión de etiquetado.

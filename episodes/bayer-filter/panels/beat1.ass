@@ -1,0 +1,35 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 697 858 704 864 704 872 l 704 961 b 704 969 697 975 690 975 l 30 975 b 23 975 16 969 16 961 l 16 872 b 16 864 23 858 30 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:02.98,Cap,,0,0,0,,Strip a camera sensor down to its\Nworking parts
+Dialogue: 0,0:00:02.98,0:00:06.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 76 910 l 644 910 b 652 910 658 916 658 924 l 658 961 b 658 969 652 975 644 975 l 76 975 b 68 975 62 969 62 961 l 62 924 b 62 916 68 910 76 910{\p0}
+Dialogue: 1,0:00:02.98,0:00:06.09,Cap,,0,0,0,,and it cannot see color at all.
+Dialogue: 0,0:00:06.09,0:00:10.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 101 858 l 619 858 b 627 858 633 864 633 872 l 633 961 b 633 969 627 975 619 975 l 101 975 b 93 975 87 969 87 961 l 87 872 b 87 864 93 858 101 858{\p0}
+Dialogue: 1,0:00:06.09,0:00:10.54,Cap,,0,0,0,,It is a grid of photosites —\Nmillions of tiny wells,
+Dialogue: 0,0:00:10.54,0:00:14.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 675 858 682 864 682 872 l 682 961 b 682 969 675 975 668 975 l 52 975 b 45 975 38 969 38 961 l 38 872 b 38 864 45 858 52 858{\p0}
+Dialogue: 1,0:00:10.54,0:00:14.11,Cap,,0,0,0,,each one counting the photons\Nthat fall into it.
+Dialogue: 0,0:00:14.11,0:00:17.37,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 67 858 l 653 858 b 661 858 667 864 667 872 l 667 961 b 667 969 661 975 653 975 l 67 975 b 59 975 53 969 53 961 l 53 872 b 53 864 59 858 67 858{\p0}
+Dialogue: 1,0:00:14.11,0:00:17.37,Cap,,0,0,0,,The count is a brightness and\Nnothing more:
+Dialogue: 0,0:00:17.37,0:00:22.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 51 858 l 669 858 b 677 858 683 864 683 872 l 683 961 b 683 969 677 975 669 975 l 51 975 b 43 975 37 969 37 961 l 37 872 b 37 864 43 858 51 858{\p0}
+Dialogue: 1,0:00:17.37,0:00:22.17,Cap,,0,0,0,,ask a photosite what color the\Nlight was, and it has no answer.
+Dialogue: 0,0:00:22.17,0:00:25.07,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 101 858 l 619 858 b 626 858 633 864 633 872 l 633 961 b 633 969 626 975 619 975 l 101 975 b 94 975 87 969 87 961 l 87 872 b 87 864 94 858 101 858{\p0}
+Dialogue: 1,0:00:22.17,0:00:25.07,Cap,,0,0,0,,Silicon keeps no record of\Nwavelength.
+Dialogue: 0,0:00:25.07,0:00:29.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 92 858 l 628 858 b 636 858 642 864 642 872 l 642 961 b 642 969 636 975 628 975 l 92 975 b 84 975 78 969 78 961 l 78 872 b 78 864 84 858 92 858{\p0}
+Dialogue: 1,0:00:25.07,0:00:29.39,Cap,,0,0,0,,So every color photograph\Nbegins with a polite fiction:
+Dialogue: 0,0:00:29.39,0:00:31.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 107 858 l 613 858 b 621 858 627 864 627 872 l 627 961 b 627 969 621 975 613 975 l 107 975 b 99 975 93 969 93 961 l 93 872 b 93 864 99 858 107 858{\p0}
+Dialogue: 1,0:00:29.39,0:00:31.52,Cap,,0,0,0,,the color is not measured\Neverywhere.
+Dialogue: 0,0:00:31.52,0:00:36.76,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 44 858 l 676 858 b 684 858 690 864 690 872 l 690 961 b 690 969 684 975 676 975 l 44 975 b 36 975 30 969 30 961 l 30 872 b 30 864 36 858 44 858{\p0}
+Dialogue: 1,0:00:31.52,0:00:36.76,Cap,,0,0,0,,It is assigned — by a sheet of\Ncolored filters laid over the grid,
+Dialogue: 0,0:00:36.76,0:00:38.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 126 910 l 594 910 b 602 910 608 916 608 924 l 608 961 b 608 969 602 975 594 975 l 126 975 b 118 975 112 969 112 961 l 112 924 b 112 916 118 910 126 910{\p0}
+Dialogue: 1,0:00:36.76,0:00:38.96,Cap,,0,0,0,,one filter per photosite,
+Dialogue: 0,0:00:38.96,0:00:43.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 687 858 694 864 694 872 l 694 961 b 694 969 687 975 680 975 l 40 975 b 33 975 26 969 26 961 l 26 872 b 26 864 33 858 40 858{\p0}
+Dialogue: 1,0:00:38.96,0:00:43.26,Cap,,0,0,0,,deciding in advance which color\Neach well is allowed to see.

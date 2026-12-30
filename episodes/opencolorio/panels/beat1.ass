@@ -1,0 +1,61 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 54 858 l 666 858 b 674 858 680 864 680 872 l 680 961 b 680 969 674 975 666 975 l 54 975 b 46 975 40 969 40 961 l 40 872 b 40 864 46 858 54 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:02.78,Cap,,0,0,0,,Compositing in linear light only\Nworks
+Dialogue: 0,0:00:02.78,0:00:06.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 76 858 l 644 858 b 652 858 658 864 658 872 l 658 961 b 658 969 652 975 644 975 l 76 975 b 68 975 62 969 62 961 l 62 872 b 62 864 68 858 76 858{\p0}
+Dialogue: 1,0:00:02.78,0:00:06.67,Cap,,0,0,0,,if every program in the chain\Nagrees on what the numbers
+Dialogue: 0,0:00:06.67,0:00:10.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 676 858 682 864 682 872 l 682 961 b 682 969 676 975 668 975 l 52 975 b 44 975 38 969 38 961 l 38 872 b 38 864 44 858 52 858{\p0}
+Dialogue: 1,0:00:06.67,0:00:10.33,Cap,,0,0,0,,mean — and for years, they did\Nnot.
+Dialogue: 0,0:00:10.33,0:00:13.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 44 858 l 676 858 b 683 858 690 864 690 872 l 690 961 b 690 969 683 975 676 975 l 44 975 b 37 975 30 969 30 961 l 30 872 b 30 864 37 858 44 858{\p0}
+Dialogue: 1,0:00:10.33,0:00:13.98,Cap,,0,0,0,,A render left the renderer and\Npassed through the compositor,
+Dialogue: 0,0:00:13.98,0:00:16.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 910 l 674 910 b 682 910 688 916 688 924 l 688 961 b 688 969 682 975 674 975 l 46 975 b 38 975 32 969 32 961 l 32 924 b 32 916 38 910 46 910{\p0}
+Dialogue: 1,0:00:13.98,0:00:16.15,Cap,,0,0,0,,the paint tool, the grading suite,
+Dialogue: 0,0:00:16.15,0:00:21.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 858 l 678 858 b 686 858 692 864 692 872 l 692 961 b 692 969 686 975 678 975 l 42 975 b 34 975 28 969 28 961 l 28 872 b 28 864 34 858 42 858{\p0}
+Dialogue: 1,0:00:16.15,0:00:21.04,Cap,,0,0,0,,and every application carried its\Nown private idea of color:
+Dialogue: 0,0:00:21.04,0:00:25.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 68 858 l 652 858 b 660 858 666 864 666 872 l 666 961 b 666 969 660 975 652 975 l 68 975 b 60 975 54 969 54 961 l 54 872 b 54 864 60 858 68 858{\p0}
+Dialogue: 1,0:00:21.04,0:00:25.78,Cap,,0,0,0,,its own lookup tables, its own\Nassumptions, its own math.
+Dialogue: 0,0:00:25.78,0:00:28.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 687 858 694 864 694 872 l 694 961 b 694 969 687 975 680 975 l 40 975 b 33 975 26 969 26 961 l 26 872 b 26 864 33 858 40 858{\p0}
+Dialogue: 1,0:00:25.78,0:00:28.72,Cap,,0,0,0,,The same frame could look right\Nin one window
+Dialogue: 0,0:00:28.72,0:00:30.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 137 910 l 583 910 b 591 910 597 916 597 924 l 597 961 b 597 969 591 975 583 975 l 137 975 b 129 975 123 969 123 961 l 123 924 b 123 916 129 910 137 910{\p0}
+Dialogue: 1,0:00:28.72,0:00:30.20,Cap,,0,0,0,,and wrong in the next,
+Dialogue: 0,0:00:30.20,0:00:34.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 76 858 l 644 858 b 651 858 658 864 658 872 l 658 961 b 658 969 651 975 644 975 l 76 975 b 69 975 62 969 62 961 l 62 872 b 62 864 69 858 76 858{\p0}
+Dialogue: 1,0:00:30.20,0:00:34.11,Cap,,0,0,0,,and nobody could say which\Nwindow was lying.
+Dialogue: 0,0:00:34.11,0:00:37.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 47 858 l 673 858 b 681 858 687 864 687 872 l 687 961 b 687 969 681 975 673 975 l 47 975 b 39 975 33 969 33 961 l 33 872 b 33 864 39 858 47 858{\p0}
+Dialogue: 1,0:00:34.11,0:00:37.87,Cap,,0,0,0,,A sky matched in the morning's\Nreview could be a slightly
+Dialogue: 0,0:00:37.87,0:00:40.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 858 l 671 858 b 679 858 685 864 685 872 l 685 961 b 685 969 679 975 671 975 l 49 975 b 41 975 35 969 35 961 l 35 872 b 35 864 41 858 49 858{\p0}
+Dialogue: 1,0:00:37.87,0:00:40.20,Cap,,0,0,0,,different sky by the afternoon's\N—
+Dialogue: 0,0:00:40.20,0:00:43.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 65 858 l 655 858 b 662 858 669 864 669 872 l 669 961 b 669 969 662 975 655 975 l 65 975 b 58 975 51 969 51 961 l 51 872 b 51 864 58 858 65 858{\p0}
+Dialogue: 1,0:00:40.20,0:00:43.87,Cap,,0,0,0,,and the difference would only\Nsurface on the final screen,
+Dialogue: 0,0:00:43.87,0:00:48.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 697 858 704 864 704 872 l 704 961 b 704 969 697 975 690 975 l 30 975 b 23 975 16 969 16 961 l 16 872 b 16 864 23 858 30 858{\p0}
+Dialogue: 1,0:00:43.87,0:00:48.02,Cap,,0,0,0,,in front of the client, where it was\Nmost expensive.
+Dialogue: 0,0:00:48.02,0:00:51.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 688 858 694 864 694 872 l 694 961 b 694 969 688 975 680 975 l 40 975 b 32 975 26 969 26 961 l 26 872 b 26 864 32 858 40 858{\p0}
+Dialogue: 1,0:00:48.02,0:00:51.78,Cap,,0,0,0,,A texture painted on one\Nmachine arrived on another with
+Dialogue: 0,0:00:51.78,0:00:57.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 858 l 683 858 b 690 858 697 864 697 872 l 697 961 b 697 969 690 975 683 975 l 37 975 b 30 975 23 969 23 961 l 23 872 b 23 864 30 858 37 858{\p0}
+Dialogue: 1,0:00:51.78,0:00:57.65,Cap,,0,0,0,,its colors quietly shifted, and the\Nfix was always local — an artist,
+Dialogue: 0,0:00:57.65,0:01:00.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 112 910 l 608 910 b 616 910 622 916 622 924 l 622 961 b 622 969 616 975 608 975 l 112 975 b 104 975 98 969 98 961 l 98 924 b 98 916 104 910 112 910{\p0}
+Dialogue: 1,0:00:57.65,0:01:00.46,Cap,,0,0,0,,a LUT, a note in an email.
+Dialogue: 0,0:01:00.46,0:01:03.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 66 858 l 654 858 b 661 858 668 864 668 872 l 668 961 b 668 969 661 975 654 975 l 66 975 b 59 975 52 969 52 961 l 52 872 b 52 864 59 858 66 858{\p0}
+Dialogue: 1,0:01:00.46,0:01:03.67,Cap,,0,0,0,,Each studio patched the gaps\Nwith its own glue,
+Dialogue: 0,0:01:03.67,0:01:08.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 698 858 704 864 704 872 l 704 961 b 704 969 698 975 690 975 l 30 975 b 22 975 16 969 16 961 l 16 872 b 16 864 22 858 30 858{\p0}
+Dialogue: 1,0:01:03.67,0:01:08.20,Cap,,0,0,0,,and the glue never traveled: send\Nthe shot to another facility,
+Dialogue: 0,0:01:08.20,0:01:11.13,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 54 910 l 666 910 b 673 910 680 916 680 924 l 680 961 b 680 969 673 975 666 975 l 54 975 b 47 975 40 969 40 961 l 40 924 b 40 916 47 910 54 910{\p0}
+Dialogue: 1,0:01:08.20,0:01:11.13,Cap,,0,0,0,,and the argument started over.
+Dialogue: 0,0:01:11.13,0:01:15.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 57 858 l 663 858 b 670 858 677 864 677 872 l 677 961 b 677 969 670 975 663 975 l 57 975 b 50 975 43 969 43 961 l 43 872 b 43 864 50 858 57 858{\p0}
+Dialogue: 1,0:01:11.13,0:01:15.15,Cap,,0,0,0,,What the industry needed was\Nnot another color space.
+Dialogue: 0,0:01:15.15,0:01:18.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 65 858 l 655 858 b 662 858 669 864 669 872 l 669 961 b 669 969 662 975 655 975 l 65 975 b 58 975 51 969 51 961 l 51 872 b 51 864 58 858 65 858{\p0}
+Dialogue: 1,0:01:15.15,0:01:18.61,Cap,,0,0,0,,It needed one shared piece of\Nmachinery —
+Dialogue: 0,0:01:18.61,0:01:21.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 34 858 l 686 858 b 694 858 700 864 700 872 l 700 961 b 700 969 694 975 686 975 l 34 975 b 26 975 20 969 20 961 l 20 872 b 20 864 26 858 34 858{\p0}
+Dialogue: 1,0:01:18.61,0:01:21.83,Cap,,0,0,0,,one library that every application\Ncould embed,
+Dialogue: 0,0:01:21.83,0:01:26.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 76 858 l 644 858 b 652 858 658 864 658 872 l 658 961 b 658 969 652 975 644 975 l 76 975 b 68 975 62 969 62 961 l 62 872 b 62 864 68 858 76 858{\p0}
+Dialogue: 1,0:01:21.83,0:01:26.39,Cap,,0,0,0,,so the conversions would be\Nidentical everywhere.
+Dialogue: 0,0:01:26.39,0:01:29.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 910 l 677 910 b 685 910 691 916 691 924 l 691 961 b 691 969 685 975 677 975 l 43 975 b 35 975 29 969 29 961 l 29 924 b 29 916 35 910 43 910{\p0}
+Dialogue: 1,0:01:26.39,0:01:29.26,Cap,,0,0,0,,That machinery is OpenColorIO.

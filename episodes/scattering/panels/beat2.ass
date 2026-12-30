@@ -1,0 +1,65 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 141 910 l 579 910 b 586 910 593 916 593 924 l 593 961 b 593 969 586 975 579 975 l 141 975 b 134 975 127 969 127 961 l 127 924 b 127 916 134 910 141 910{\p0}
+Dialogue: 1,0:00:00.00,0:00:01.72,Cap,,0,0,0,,Start at the small end,
+Dialogue: 0,0:00:01.72,0:00:05.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 676 858 682 864 682 872 l 682 961 b 682 969 676 975 668 975 l 52 975 b 44 975 38 969 38 961 l 38 872 b 38 864 44 858 52 858{\p0}
+Dialogue: 1,0:00:01.72,0:00:05.52,Cap,,0,0,0,,with scatterers far smaller than\Nthe wavelength —
+Dialogue: 0,0:00:05.52,0:00:07.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 910 l 668 910 b 676 910 682 916 682 924 l 682 961 b 682 969 676 975 668 975 l 52 975 b 44 975 38 969 38 961 l 38 924 b 38 916 44 910 52 910{\p0}
+Dialogue: 1,0:00:05.52,0:00:07.96,Cap,,0,0,0,,smaller than about a tenth of it.
+Dialogue: 0,0:00:07.96,0:00:09.82,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 138 910 l 582 910 b 590 910 596 916 596 924 l 596 961 b 596 969 590 975 582 975 l 138 975 b 130 975 124 969 124 961 l 124 924 b 124 916 130 910 138 910{\p0}
+Dialogue: 1,0:00:07.96,0:00:09.82,Cap,,0,0,0,,The air itself qualifies:
+Dialogue: 0,0:00:09.82,0:00:13.53,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 60 858 l 660 858 b 668 858 674 864 674 872 l 674 961 b 674 969 668 975 660 975 l 60 975 b 52 975 46 969 46 961 l 46 872 b 46 864 52 858 60 858{\p0}
+Dialogue: 1,0:00:09.82,0:00:13.53,Cap,,0,0,0,,its molecules are tiny next to a\Nwavelength of light.
+Dialogue: 0,0:00:13.53,0:00:16.84,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 92 858 l 628 858 b 636 858 642 864 642 872 l 642 961 b 642 969 636 975 628 975 l 92 975 b 84 975 78 969 78 961 l 78 872 b 78 864 84 858 92 858{\p0}
+Dialogue: 1,0:00:13.53,0:00:16.84,Cap,,0,0,0,,This is Rayleigh scattering,\Nnamed for Lord Rayleigh,
+Dialogue: 0,0:00:16.84,0:00:20.37,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 858 l 689 858 b 697 858 703 864 703 872 l 703 961 b 703 969 697 975 689 975 l 31 975 b 23 975 17 969 17 961 l 17 872 b 17 864 23 858 31 858{\p0}
+Dialogue: 1,0:00:16.84,0:00:20.37,Cap,,0,0,0,,who worked out the mathematics\Nof skylight in the eighteen
+Dialogue: 0,0:00:20.37,0:00:21.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 253 910 l 467 910 b 475 910 481 916 481 924 l 481 961 b 481 969 475 975 467 975 l 253 975 b 245 975 239 969 239 961 l 239 924 b 239 916 245 910 253 910{\p0}
+Dialogue: 1,0:00:20.37,0:00:21.09,Cap,,0,0,0,,seventies.
+Dialogue: 0,0:00:21.09,0:00:23.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 910 l 689 910 b 697 910 703 916 703 924 l 703 961 b 703 969 697 975 689 975 l 31 975 b 23 975 17 969 17 961 l 17 924 b 17 916 23 910 31 910{\p0}
+Dialogue: 1,0:00:21.09,0:00:23.48,Cap,,0,0,0,,And the mathematics has a sting.
+Dialogue: 0,0:00:23.48,0:00:27.45,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 64 858 l 656 858 b 663 858 670 864 670 872 l 670 961 b 670 969 663 975 656 975 l 64 975 b 57 975 50 969 50 961 l 50 872 b 50 864 57 858 64 858{\p0}
+Dialogue: 1,0:00:23.48,0:00:27.45,Cap,,0,0,0,,The strength of the scattering\Nclimbs with the inverse fourth
+Dialogue: 0,0:00:27.45,0:00:29.05,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 106 910 l 614 910 b 621 910 628 916 628 924 l 628 961 b 628 969 621 975 614 975 l 106 975 b 99 975 92 969 92 961 l 92 924 b 92 916 99 910 106 910{\p0}
+Dialogue: 1,0:00:27.45,0:00:29.05,Cap,,0,0,0,,power of the wavelength.
+Dialogue: 0,0:00:29.05,0:00:31.49,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 122 858 l 598 858 b 606 858 612 864 612 872 l 612 961 b 612 969 606 975 598 975 l 122 975 b 114 975 108 969 108 961 l 108 872 b 108 864 114 858 122 858{\p0}
+Dialogue: 1,0:00:29.05,0:00:31.49,Cap,,0,0,0,,In plain terms: halve the\Nwavelength,
+Dialogue: 0,0:00:31.49,0:00:34.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 88 858 l 632 858 b 640 858 646 864 646 872 l 646 961 b 646 969 640 975 632 975 l 88 975 b 80 975 74 969 74 961 l 74 872 b 74 864 80 858 88 858{\p0}
+Dialogue: 1,0:00:31.49,0:00:34.70,Cap,,0,0,0,,and the scattering does not\Ndouble, or quadruple —
+Dialogue: 0,0:00:34.70,0:00:36.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 101 910 l 619 910 b 627 910 633 916 633 924 l 633 961 b 633 969 627 975 619 975 l 101 975 b 93 975 87 969 87 961 l 87 924 b 87 916 93 910 101 910{\p0}
+Dialogue: 1,0:00:34.70,0:00:36.61,Cap,,0,0,0,,it multiplies sixteen times.
+Dialogue: 0,0:00:36.61,0:00:41.55,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 693 858 699 864 699 872 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 872 b 21 864 27 858 35 858{\p0}
+Dialogue: 1,0:00:36.61,0:00:41.55,Cap,,0,0,0,,So the short end of the spectrum\Nis scattered far more strongly
+Dialogue: 0,0:00:41.55,0:00:42.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 178 910 l 542 910 b 550 910 556 916 556 924 l 556 961 b 556 969 550 975 542 975 l 178 975 b 170 975 164 969 164 961 l 164 924 b 164 916 170 910 178 910{\p0}
+Dialogue: 1,0:00:41.55,0:00:42.98,Cap,,0,0,0,,than the long end.
+Dialogue: 0,0:00:42.98,0:00:46.55,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 69 858 l 651 858 b 658 858 665 864 665 872 l 665 961 b 665 969 658 975 651 975 l 69 975 b 62 975 55 969 55 961 l 55 872 b 55 864 62 858 69 858{\p0}
+Dialogue: 1,0:00:42.98,0:00:46.55,Cap,,0,0,0,,Blue light is scattered several\Ntimes more than red
+Dialogue: 0,0:00:46.55,0:00:48.55,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 95 910 l 625 910 b 633 910 639 916 639 924 l 639 961 b 639 969 633 975 625 975 l 95 975 b 87 975 81 969 81 961 l 81 924 b 81 916 87 910 95 910{\p0}
+Dialogue: 1,0:00:46.55,0:00:48.55,Cap,,0,0,0,,as sunlight crosses the air.
+Dialogue: 0,0:00:48.55,0:00:53.88,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 53 858 l 667 858 b 675 858 681 864 681 872 l 681 961 b 681 969 675 975 667 975 l 53 975 b 45 975 39 969 39 961 l 39 872 b 39 864 45 858 53 858{\p0}
+Dialogue: 1,0:00:48.55,0:00:53.88,Cap,,0,0,0,,That scattered blue arrives at\Nyour eye from every part of the
+Dialogue: 0,0:00:53.88,0:00:56.90,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 65 858 l 655 858 b 663 858 669 864 669 872 l 669 961 b 669 969 663 975 655 975 l 65 975 b 57 975 51 969 51 961 l 51 872 b 51 864 57 858 65 858{\p0}
+Dialogue: 1,0:00:53.88,0:00:56.90,Cap,,0,0,0,,sky, and that is why the sky is\Nblue.
+Dialogue: 0,0:00:56.90,0:01:01.86,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 858 l 691 858 b 699 858 705 864 705 872 l 705 961 b 705 969 699 975 691 975 l 29 975 b 21 975 15 969 15 961 l 15 872 b 15 864 21 858 29 858{\p0}
+Dialogue: 1,0:00:56.90,0:01:01.86,Cap,,0,0,0,,Violet is scattered even more, but\Nsunlight carries less of it,
+Dialogue: 0,0:01:01.86,0:01:04.84,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 45 858 l 675 858 b 683 858 689 864 689 872 l 689 961 b 689 969 683 975 675 975 l 45 975 b 37 975 31 969 31 961 l 31 872 b 31 864 37 858 45 858{\p0}
+Dialogue: 1,0:01:01.86,0:01:04.84,Cap,,0,0,0,,and your eyes are less sensitive\Nto it,
+Dialogue: 0,0:01:04.84,0:01:07.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 69 858 l 651 858 b 659 858 665 864 665 872 l 665 961 b 665 969 659 975 651 975 l 69 975 b 61 975 55 969 55 961 l 55 872 b 55 864 61 858 69 858{\p0}
+Dialogue: 1,0:01:04.84,0:01:07.65,Cap,,0,0,0,,so the sky reads blue and not\Nviolet.
+Dialogue: 0,0:01:07.65,0:01:13.03,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 45 858 l 675 858 b 683 858 689 864 689 872 l 689 961 b 689 969 683 975 675 975 l 45 975 b 37 975 31 969 31 961 l 31 872 b 31 864 37 858 45 858{\p0}
+Dialogue: 1,0:01:07.65,0:01:13.03,Cap,,0,0,0,,Only a tiny share of the light is\Nscattered in each meter of air —
+Dialogue: 0,0:01:13.03,0:01:16.25,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 86 858 l 634 858 b 642 858 648 864 648 872 l 648 961 b 648 969 642 975 634 975 l 86 975 b 78 975 72 969 72 961 l 72 872 b 72 864 78 858 86 858{\p0}
+Dialogue: 1,0:01:13.03,0:01:16.25,Cap,,0,0,0,,about one part in a hundred\Nthousand —
+Dialogue: 0,0:01:16.25,0:01:19.77,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 50 858 l 670 858 b 678 858 684 864 684 872 l 684 961 b 684 969 678 975 670 975 l 50 975 b 42 975 36 969 36 961 l 36 872 b 36 864 42 858 50 858{\p0}
+Dialogue: 1,0:01:16.25,0:01:19.77,Cap,,0,0,0,,but sunlight crosses kilometers\Nof air,
+Dialogue: 0,0:01:19.77,0:01:22.77,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 858 l 678 858 b 686 858 692 864 692 872 l 692 961 b 692 969 686 975 678 975 l 42 975 b 34 975 28 969 28 961 l 28 872 b 28 864 34 858 42 858{\p0}
+Dialogue: 1,0:01:19.77,0:01:22.77,Cap,,0,0,0,,and the small shares add up to a\Nsky.

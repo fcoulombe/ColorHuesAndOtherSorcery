@@ -1,0 +1,63 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 57 858 l 663 858 b 671 858 677 864 677 872 l 677 961 b 677 969 671 975 663 975 l 57 975 b 49 975 43 969 43 961 l 43 872 b 43 864 49 858 57 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:03.67,Cap,,0,0,0,,Two dials steer it, one for each\NGaussian.
+Dialogue: 0,0:00:03.67,0:00:06.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 858 l 689 858 b 696 858 703 864 703 872 l 703 961 b 703 969 696 975 689 975 l 31 975 b 24 975 17 969 17 961 l 17 872 b 17 864 24 858 31 858{\p0}
+Dialogue: 1,0:00:03.67,0:00:06.74,Cap,,0,0,0,,The spatial sigma sets the size of\Nthe neighborhood
+Dialogue: 0,0:00:06.74,0:00:11.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 60 858 l 660 858 b 668 858 674 864 674 872 l 674 961 b 674 969 668 975 660 975 l 60 975 b 52 975 46 969 46 961 l 46 872 b 46 864 52 858 60 858{\p0}
+Dialogue: 1,0:00:06.74,0:00:11.46,Cap,,0,0,0,,that gets smoothed; turn it up,\Nand larger features flatten.
+Dialogue: 0,0:00:11.46,0:00:14.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 92 858 l 628 858 b 635 858 642 864 642 872 l 642 961 b 642 969 635 975 628 975 l 92 975 b 85 975 78 969 78 961 l 78 872 b 78 864 85 858 92 858{\p0}
+Dialogue: 1,0:00:11.46,0:00:14.89,Cap,,0,0,0,,The range sigma sets what\Ncounts as an edge:
+Dialogue: 0,0:00:14.89,0:00:17.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 65 858 l 655 858 b 663 858 669 864 669 872 l 669 961 b 669 969 663 975 655 975 l 65 975 b 57 975 51 969 51 961 l 51 872 b 51 864 57 858 65 858{\p0}
+Dialogue: 1,0:00:14.89,0:00:17.50,Cap,,0,0,0,,differences smaller than it are\Ntreated as noise
+Dialogue: 0,0:00:17.50,0:00:19.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 159 910 l 561 910 b 569 910 575 916 575 924 l 575 961 b 575 969 569 975 561 975 l 159 975 b 151 975 145 969 145 961 l 145 924 b 145 916 151 910 159 910{\p0}
+Dialogue: 1,0:00:17.50,0:00:19.52,Cap,,0,0,0,,and averaged away,
+Dialogue: 0,0:00:19.52,0:00:23.63,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 858 l 677 858 b 685 858 691 864 691 872 l 691 961 b 691 969 685 975 677 975 l 43 975 b 35 975 29 969 29 961 l 29 872 b 29 864 35 858 43 858{\p0}
+Dialogue: 1,0:00:19.52,0:00:23.63,Cap,,0,0,0,,differences larger are treated as\Nstructure and preserved.
+Dialogue: 0,0:00:23.63,0:00:26.25,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 858 l 684 858 b 692 858 698 864 698 872 l 698 961 b 698 969 692 975 684 975 l 36 975 b 28 975 22 969 22 961 l 22 872 b 22 864 28 858 36 858{\p0}
+Dialogue: 1,0:00:23.63,0:00:26.25,Cap,,0,0,0,,Slide the range sigma toward the\Ninfinite
+Dialogue: 0,0:00:26.25,0:00:29.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 67 858 l 653 858 b 660 858 667 864 667 872 l 667 961 b 667 969 660 975 653 975 l 67 975 b 60 975 53 969 53 961 l 53 872 b 53 864 60 858 67 858{\p0}
+Dialogue: 1,0:00:26.25,0:00:29.17,Cap,,0,0,0,,and the difference term stops\Ndiscriminating —
+Dialogue: 0,0:00:29.17,0:00:32.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 105 858 l 615 858 b 622 858 629 864 629 872 l 629 961 b 629 969 622 975 615 975 l 105 975 b 98 975 91 969 91 961 l 91 872 b 91 864 98 858 105 858{\p0}
+Dialogue: 1,0:00:29.17,0:00:32.09,Cap,,0,0,0,,every neighbor counts by\Ndistance alone,
+Dialogue: 0,0:00:32.09,0:00:36.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 858 l 683 858 b 690 858 697 864 697 872 l 697 961 b 697 969 690 975 683 975 l 37 975 b 30 975 23 969 23 961 l 23 872 b 23 864 30 858 37 858{\p0}
+Dialogue: 1,0:00:32.09,0:00:36.72,Cap,,0,0,0,,and the bilateral filter quietly\Nbecomes the plain Gaussian blur
+Dialogue: 0,0:00:36.72,0:00:38.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 110 910 l 610 910 b 617 910 624 916 624 924 l 624 961 b 624 969 617 975 610 975 l 110 975 b 103 975 96 969 96 961 l 96 924 b 96 916 103 910 110 910{\p0}
+Dialogue: 1,0:00:36.72,0:00:38.80,Cap,,0,0,0,,from three episodes ago.
+Dialogue: 0,0:00:38.80,0:00:41.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 858 l 682 858 b 690 858 696 864 696 872 l 696 961 b 696 969 690 975 682 975 l 38 975 b 30 975 24 969 24 961 l 24 872 b 24 864 30 858 38 858{\p0}
+Dialogue: 1,0:00:38.80,0:00:41.96,Cap,,0,0,0,,The special case was inside it all\Nalong.
+Dialogue: 0,0:00:41.96,0:00:43.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 173 910 l 547 910 b 554 910 561 916 561 924 l 561 961 b 561 969 554 975 547 975 l 173 975 b 166 975 159 969 159 961 l 159 924 b 159 916 166 910 173 910{\p0}
+Dialogue: 1,0:00:41.96,0:00:43.87,Cap,,0,0,0,,The costs are real.
+Dialogue: 0,0:00:43.87,0:00:47.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 910 l 689 910 b 697 910 703 916 703 924 l 703 961 b 703 969 697 975 689 975 l 31 975 b 23 975 17 969 17 961 l 17 924 b 17 916 23 910 31 910{\p0}
+Dialogue: 1,0:00:43.87,0:00:47.02,Cap,,0,0,0,,In its direct form the filter is slow:
+Dialogue: 0,0:00:47.02,0:00:50.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 110 858 l 610 858 b 618 858 624 864 624 872 l 624 961 b 624 969 618 975 610 975 l 110 975 b 102 975 96 969 96 961 l 96 872 b 96 864 102 858 110 858{\p0}
+Dialogue: 1,0:00:47.02,0:00:50.48,Cap,,0,0,0,,no fixed kernel means no\Nseparability shortcut,
+Dialogue: 0,0:00:50.48,0:00:55.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 858 l 687 858 b 694 858 701 864 701 872 l 701 961 b 701 969 694 975 687 975 l 33 975 b 26 975 19 969 19 961 l 19 872 b 19 864 26 858 33 858{\p0}
+Dialogue: 1,0:00:50.48,0:00:55.41,Cap,,0,0,0,,so fast approximations became a\Nresearch industry of their own.
+Dialogue: 0,0:00:55.41,0:00:59.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 87 858 l 633 858 b 641 858 647 864 647 872 l 647 961 b 647 969 641 975 633 975 l 87 975 b 79 975 73 969 73 961 l 73 872 b 73 864 79 858 87 858{\p0}
+Dialogue: 1,0:00:55.41,0:00:59.67,Cap,,0,0,0,,One famous product of that\Nwork, from 2002,
+Dialogue: 0,0:00:59.67,0:01:03.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 676 858 682 864 682 872 l 682 961 b 682 969 676 975 668 975 l 52 975 b 44 975 38 969 38 961 l 38 872 b 38 864 44 858 52 858{\p0}
+Dialogue: 1,0:00:59.67,0:01:03.83,Cap,,0,0,0,,splits a high-dynamic-range\Nphotograph into a smooth base
+Dialogue: 0,0:01:03.83,0:01:05.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 130 910 l 590 910 b 597 910 604 916 604 924 l 604 961 b 604 969 597 975 590 975 l 130 975 b 123 975 116 969 116 961 l 116 924 b 116 916 123 910 130 910{\p0}
+Dialogue: 1,0:01:03.83,0:01:05.78,Cap,,0,0,0,,layer and a detail layer,
+Dialogue: 0,0:01:05.78,0:01:08.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 858 l 674 858 b 682 858 688 864 688 872 l 688 961 b 688 969 682 975 674 975 l 46 975 b 38 975 32 969 32 961 l 32 872 b 32 864 38 858 46 858{\p0}
+Dialogue: 1,0:01:05.78,0:01:08.74,Cap,,0,0,0,,so the base can be compressed\Nfor tone mapping
+Dialogue: 0,0:01:08.74,0:01:12.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 94 858 l 626 858 b 634 858 640 864 640 872 l 640 961 b 640 969 634 975 626 975 l 94 975 b 86 975 80 969 80 961 l 80 872 b 80 864 86 858 94 858{\p0}
+Dialogue: 1,0:01:08.74,0:01:12.02,Cap,,0,0,0,,while the detail rides along\Nuntouched.
+Dialogue: 0,0:01:12.02,0:01:16.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 55 858 l 665 858 b 672 858 679 864 679 872 l 679 961 b 679 969 672 975 665 975 l 55 975 b 48 975 41 969 41 961 l 41 872 b 41 864 48 858 55 858{\p0}
+Dialogue: 1,0:01:12.02,0:01:16.52,Cap,,0,0,0,,And pushed hard, the filter\Nleaves artifacts of its own: flat,
+Dialogue: 0,0:01:16.52,0:01:20.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 85 858 l 635 858 b 642 858 649 864 649 872 l 649 961 b 649 969 642 975 635 975 l 85 975 b 78 975 71 969 71 961 l 71 872 b 71 864 78 858 85 858{\p0}
+Dialogue: 1,0:01:16.52,0:01:20.78,Cap,,0,0,0,,cartoon-like plateaus — the\Nstaircase effect — and,
+Dialogue: 0,0:01:20.78,0:01:25.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 858 l 677 858 b 684 858 691 864 691 872 l 691 961 b 691 969 684 975 677 975 l 43 975 b 36 975 29 969 29 961 l 29 872 b 29 864 36 858 43 858{\p0}
+Dialogue: 1,0:01:20.78,0:01:25.09,Cap,,0,0,0,,occasionally, false edges where\Ngradients reverse.
+Dialogue: 0,0:01:25.09,0:01:29.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 44 858 l 676 858 b 684 858 690 864 690 872 l 690 961 b 690 969 684 975 676 975 l 44 975 b 36 975 30 969 30 961 l 30 872 b 30 864 36 858 44 858{\p0}
+Dialogue: 1,0:01:25.09,0:01:29.09,Cap,,0,0,0,,Restraint, as with sharpening, is\Nthe operating instruction.

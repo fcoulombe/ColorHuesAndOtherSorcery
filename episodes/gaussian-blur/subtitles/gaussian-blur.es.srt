@@ -1,0 +1,295 @@
+1
+00:00:00,000 --> 00:00:04,652
+El desenfoque de caja del episodio anterior le da a cada vecino el mismo voto.
+
+2
+00:00:04,652 --> 00:00:08,165
+El desenfoque gaussiano pondera el voto según la distancia,
+
+3
+00:00:08,165 --> 00:00:11,288
+usando la curva de campana, la función gaussiana,
+
+4
+00:00:11,288 --> 00:00:13,630
+llamada así por Carl Friedrich Gauss.
+
+5
+00:00:13,630 --> 00:00:17,652
+Imagina una colina baja aparcada sobre el píxel que se está reemplazando.
+
+6
+00:00:17,652 --> 00:00:22,729
+El centro de la colina, el propio píxel, recibe el peso más alto;
+
+7
+00:00:22,729 --> 00:00:28,587
+los vecinos reciben menos a cada paso, y la caída es suave, sin ningún precipicio.
+
+8
+00:00:28,587 --> 00:00:31,630
+Un solo número fija el ancho de la colina: sigma.
+
+9
+00:00:31,630 --> 00:00:36,155
+Sigma pequeña, una colina estrecha, un desenfoque suave; sigma grande,
+
+10
+00:00:36,155 --> 00:00:38,870
+una colina ancha, un desenfoque fuerte.
+
+11
+00:00:38,870 --> 00:00:44,222
+La colina se corta donde ya se desvaneció hasta casi nada —más allá de unas tres
+
+12
+00:00:44,222 --> 00:00:47,568
+sigma— y los pesos se escalan para que sumen uno,
+
+13
+00:00:47,568 --> 00:00:50,913
+lo que mantiene el brillo de la imagen donde estaba.
+
+14
+00:00:50,913 --> 00:00:57,318
+La versión más pequeña cabe en la cuadrícula de tres por tres de la tabla del
+
+15
+00:00:57,318 --> 00:01:00,120
+episodio anterior: filas de uno-dos-uno, dos-cuatro-dos, uno-dos-uno,
+
+16
+00:01:00,120 --> 00:01:02,522
+toda la cuadrícula dividida entre dieciséis.
+
+17
+00:01:02,522 --> 00:01:05,739
+Esa pequeña cuadrícula es la campana, muestreada.
+
+18
+00:01:06,567 --> 00:01:10,197
+¿Para qué molestarse, si el desenfoque de caja es más simple?
+
+19
+00:01:10,197 --> 00:01:13,263
+Porque los pesos iguales dejan huellas.
+
+20
+00:01:13,263 --> 00:01:19,142
+Una caja le da a un píxel a dos pasos exactamente la misma voz que al propio píxel,
+
+21
+00:01:19,142 --> 00:01:22,735
+y luego corta a cero en el borde de la cuadrícula,
+
+22
+00:01:22,735 --> 00:01:26,654
+y ese corte duro aparece en el desenfoque como artefactos en bloques.
+
+23
+00:01:26,654 --> 00:01:30,412
+La campana no tiene corte: la influencia se desvanece continuamente:
+
+24
+00:01:30,412 --> 00:01:33,794
+la imagen vista a través de una pantalla translúcida,
+
+25
+00:01:33,794 --> 00:01:37,176
+el detalle disuelto en vez de cortado en dados.
+
+26
+00:01:37,176 --> 00:01:40,146
+Un desenfoque es un filtro paso bajo:
+
+27
+00:01:40,146 --> 00:01:44,813
+deja pasar los cambios lentos —el sombreado amplio, las formas grandes—
+
+28
+00:01:44,813 --> 00:01:49,480
+y elimina los rápidos: el detalle fino, el grano, el ruido.
+
+29
+00:01:49,480 --> 00:01:50,939
+Todo desenfoque hace esto,
+
+30
+00:01:50,939 --> 00:01:54,950
+pero la respuesta en frecuencia de la gaussiana es otra gaussiana:
+
+31
+00:01:54,950 --> 00:01:57,502
+el intercambio más suave posible, sin ondulaciones.
+
+32
+00:01:57,502 --> 00:02:02,511
+Los filtros de borde afilado resuenan, sobrepasando junto a los bordes fuertes;
+
+33
+00:02:02,511 --> 00:02:07,937
+la gaussiana nunca resuena, porque no hay ningún borde afilado en sus matemáticas.
+
+34
+00:02:07,937 --> 00:02:13,610
+Mejor, no perfectamente: a través de un borde, aun así mezcla ambos lados.
+
+35
+00:02:13,610 --> 00:02:17,110
+El filtro que se niega a mezclarlos cierra esta sección.
+
+36
+00:02:18,007 --> 00:02:20,746
+Una gaussiana ancha suena cara.
+
+37
+00:02:20,746 --> 00:02:26,264
+Una sigma de ocho quiere una cuadrícula de unas cuarenta y nueve celdas de ancho:
+
+38
+00:02:26,264 --> 00:02:30,311
+cuarenta y nueve al cuadrado, dos mil cuatrocientas multiplicaciones por píxel.
+
+39
+00:02:30,311 --> 00:02:33,681
+El rescate es el truco más elegante de la campana.
+
+40
+00:02:33,681 --> 00:02:38,664
+La gaussiana bidimensional es el producto de dos gaussianas unidimensionales,
+
+41
+00:02:38,664 --> 00:02:40,159
+una por eje.
+
+42
+00:02:40,159 --> 00:02:43,073
+Desenfoca cada fila con la campana unidimensional,
+
+43
+00:02:43,073 --> 00:02:45,988
+luego cada columna con la misma campana,
+
+44
+00:02:45,988 --> 00:02:50,152
+y el resultado es idéntico a la convolución bidimensional completa,
+
+45
+00:02:50,152 --> 00:02:52,650
+a cuarenta y nueve más cuarenta
+
+46
+00:02:52,650 --> 00:02:56,398
+y nueve multiplicaciones en lugar de dos mil cuatrocientas.
+
+47
+00:02:56,398 --> 00:03:02,529
+Un núcleo que se divide así se llama separable, y la gaussiana es su escaparate.
+
+48
+00:03:02,529 --> 00:03:05,333
+Con la campana vienen dos regalos de contabilidad.
+
+49
+00:03:05,333 --> 00:03:08,243
+Los desenfoques se componen con una regla pitagórica:
+
+50
+00:03:08,243 --> 00:03:14,063
+un desenfoque de seis seguido de uno de ocho equivale a un solo desenfoque de diez,
+
+51
+00:03:14,063 --> 00:03:16,246
+con los radios sumándose como cuadrados.
+
+52
+00:03:16,246 --> 00:03:22,567
+Y como el núcleo se calcula desde una fórmula en vez de almacenarse, un solo mando,
+
+53
+00:03:22,567 --> 00:03:25,333
+sigma, es toda la interfaz de usuario.
+
+54
+00:03:25,333 --> 00:03:30,550
+Cada control de desenfoque gaussiano que has tocado en tu vida es ese único número,
+
+55
+00:03:30,550 --> 00:03:31,594
+disfrazado de deslizador.
+
+56
+00:03:32,400 --> 00:03:36,863
+La gaussiana es el desenfoque por defecto del software de imagen;
+
+57
+00:03:36,863 --> 00:03:38,487
+sus trabajos son discretos.
+
+58
+00:03:38,487 --> 00:03:43,234
+Es el reductor de ruido estándar: el grano es alta frecuencia,
+
+59
+00:03:43,234 --> 00:03:48,845
+la campana elimina las frecuencias altas, y una fotografía ruidosa sale más calmada,
+
+60
+00:03:48,845 --> 00:03:53,161
+al precio honesto del detalle fino en la misma banda.
+
+61
+00:03:53,161 --> 00:03:58,348
+Prepara las imágenes para medir: los detectores de bordes son máquinas de derivadas,
+
+62
+00:03:58,348 --> 00:04:00,742
+y las derivadas amplifican el ruido,
+
+63
+00:04:00,742 --> 00:04:05,131
+así que la imagen se desenfoca primero y se mide después;
+
+64
+00:04:05,131 --> 00:04:09,520
+el desenfoque y el laplaciano viajan juntos bajo un solo nombre,
+
+65
+00:04:09,520 --> 00:04:11,117
+el laplaciano de gaussiana.
+
+66
+00:04:11,117 --> 00:04:13,970
+Es la manera educada de encoger una imagen:
+
+67
+00:04:13,970 --> 00:04:16,110
+desenfoca antes de reducir la resolución,
+
+68
+00:04:16,110 --> 00:04:21,103
+y el detalle que la cuadrícula más pequeña no puede contener se elimina limpiamente,
+
+69
+00:04:21,103 --> 00:04:24,313
+en vez de plegarse de vuelta como aliasing brillante.
+
+70
+00:04:24,313 --> 00:04:26,250
+Y tiene un trabajo más:
+
+71
+00:04:26,250 --> 00:04:30,900
+es la mitad de la herramienta de enfoque más usada que existe.
+
+72
+00:04:30,900 --> 00:04:34,086
+El enfoque está construido a partir de un desenfoque:
+
+73
+00:04:34,086 --> 00:04:38,335
+de la diferencia entre una imagen y su gemela desenfocada con gaussiana.
+
+74
+00:04:38,335 --> 00:04:40,748
+Esa diferencia es el episodio siguiente.

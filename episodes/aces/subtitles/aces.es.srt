@@ -1,0 +1,339 @@
+1
+00:00:00,000 --> 00:00:02,464
+A principios de los años dos mil,
+
+2
+00:00:02,464 --> 00:00:05,985
+una misma película podía rodarse con tres cámaras digitales distintas
+
+3
+00:00:05,985 --> 00:00:10,913
+y un escáner de película, y cada uno codificaba el color a su manera.
+
+4
+00:00:10,913 --> 00:00:14,449
+Cada producción inventaba su propio pipeline para domarlos,
+
+5
+00:00:14,449 --> 00:00:20,196
+y el pipeline moría con la producción, su conocimiento disperso con el equipo.
+
+6
+00:00:20,196 --> 00:00:24,522
+El intermedio digital había enseñado a la industria a terminar las películas
+
+7
+00:00:24,522 --> 00:00:28,849
+enteramente en el ordenador, pero cada empresa las terminaba de forma distinta,
+
+8
+00:00:28,849 --> 00:00:34,978
+y el color de una película no podía pasar de una casa a otra sin una negociación.
+
+9
+00:00:34,978 --> 00:00:37,999
+La Academia de Artes y Ciencias Cinematográficas decidió
+
+10
+00:00:37,999 --> 00:00:43,663
+que la industria necesitaba un solo sistema, diseñado una vez, a la vista de todos,
+
+11
+00:00:43,663 --> 00:00:45,174
+que todos pudieran compartir.
+
+12
+00:00:45,174 --> 00:00:47,159
+El trabajo comenzó en 2004,
+
+13
+00:00:47,159 --> 00:00:51,130
+con unos cincuenta tecnólogos de la industria en la mesa.
+
+14
+00:00:51,130 --> 00:00:55,500
+El resultado es ACES: el Academy Color Encoding System.
+
+15
+00:00:55,500 --> 00:01:00,786
+Su promesa es sencilla de enunciar y difícil de cumplir: cualquier imagen,
+
+16
+00:01:00,786 --> 00:01:04,310
+de cualquier fuente, entra en una codificación común,
+
+17
+00:01:04,310 --> 00:01:09,596
+se trabaja en un espacio común y puede renderizarse para cualquier pantalla,
+
+18
+00:01:09,596 --> 00:01:12,239
+incluidas pantallas que aún no existen.
+
+19
+00:01:12,239 --> 00:01:15,885
+El sistema recogió un Primetime Engineering Emmy en 2012,
+
+20
+00:01:15,885 --> 00:01:21,152
+dos años antes de que la versión uno saliera, en diciembre de 2014.
+
+21
+00:01:21,882 --> 00:01:27,313
+Una imagen entra en ACES a través de una transformación de entrada: una por cámara,
+
+22
+00:01:27,313 --> 00:01:32,020
+normalmente escrita por el fabricante de la cámara según las directrices de la
+
+23
+00:01:32,020 --> 00:01:32,382
+Academia.
+
+24
+00:01:32,382 --> 00:01:34,326
+Un plano con luz de día
+
+25
+00:01:34,326 --> 00:01:38,539
+y un plano con tungsteno de la misma cámara pueden incluso tomar transformaciones
+
+26
+00:01:38,539 --> 00:01:42,427
+distintas, porque el objetivo no es preservar los números de la cámara:
+
+27
+00:01:42,427 --> 00:01:45,991
+es recuperar la escena, lo que la luz era en realidad.
+
+28
+00:01:45,991 --> 00:01:57,360
+Todo llega al espacio central del sistema, ACES2065-1, recogido como estándar SMPTE.
+
+29
+00:01:57,360 --> 00:02:01,546
+Sus primarios son imaginarios: encierran todo el locus espectral,
+
+30
+00:02:01,546 --> 00:02:05,266
+cada color que un observador estándar puede ver,
+
+31
+00:02:05,266 --> 00:02:10,382
+así que ningún color real puede caer fuera y ser recortado.
+
+32
+00:02:10,382 --> 00:02:14,037
+Los valores son referidos a la escena y lineales:
+
+33
+00:02:14,037 --> 00:02:20,941
+una carta de gris al 18 % se sitúa en 0,18, un difusor blanco perfecto en uno,
+
+34
+00:02:20,941 --> 00:02:24,596
+y los brillos llegan muy por encima de uno,
+
+35
+00:02:24,596 --> 00:02:28,252
+en un rango de diseño de unos treinta pasos,
+
+36
+00:02:28,252 --> 00:02:32,719
+almacenados como medios flotantes de 16 bits, normalmente en archivos OpenEXR:
+
+37
+00:02:32,719 --> 00:02:37,186
+el contenedor ACES es ese formato con una etiqueta de nombre.
+
+38
+00:02:37,186 --> 00:02:39,165
+El archivo de la cámara ha desaparecido.
+
+39
+00:02:39,165 --> 00:02:41,621
+Lo que queda es una medición del plató.
+
+40
+00:02:42,356 --> 00:02:46,519
+El espacio central es para el intercambio y el archivo,
+
+41
+00:02:46,519 --> 00:02:49,851
+deliberadamente demasiado amplio para trabajar cómodamente en él,
+
+42
+00:02:49,851 --> 00:02:53,182
+con primarios demasiado extraños para las herramientas cotidianas.
+
+43
+00:02:53,182 --> 00:02:58,820
+Así que ACES define espacios de trabajo sobre un segundo conjunto de primarios,
+
+44
+00:02:58,820 --> 00:03:01,856
+más amables, todavía más amplios que Rec.2020.
+
+45
+00:03:01,856 --> 00:03:05,861
+Para renderizar y componer está ACEScg: lineal, como el central,
+
+46
+00:03:05,861 --> 00:03:11,068
+y el espacio donde las matemáticas de composición de la sección anterior se
+
+47
+00:03:11,068 --> 00:03:14,273
+comportan: la luz se suma a la luz,
+
+48
+00:03:14,273 --> 00:03:17,878
+las máscaras se mantienen honestas y nada se recorta.
+
+49
+00:03:17,878 --> 00:03:20,764
+Para el etalonaje están ACEScc y ACEScct,
+
+50
+00:03:20,764 --> 00:03:23,238
+que codifican los mismos colores logarítmicamente,
+
+51
+00:03:23,238 --> 00:03:26,949
+como el negativo de película respondía a la luz,
+
+52
+00:03:26,949 --> 00:03:32,309
+para que las ruedas del colorista se sientan como siempre se han sentido;
+
+53
+00:03:32,309 --> 00:03:38,493
+la versión T añade un pie cerca del negro, tomado de la antigua codificación Cineon,
+
+54
+00:03:38,493 --> 00:03:42,617
+para que las sombras se levanten en vez de romperse.
+
+55
+00:03:42,617 --> 00:03:47,236
+Y sobre cualquiera de ellos, una producción puede colgar un look:
+
+56
+00:03:47,236 --> 00:03:49,756
+una transformación de modificación de look,
+
+57
+00:03:49,756 --> 00:03:53,536
+un ajuste creativo sistemático (el carácter de una emulsión,
+
+58
+00:03:53,536 --> 00:03:58,156
+el contraste distintivo de una obra) aplicado igual a cada plano,
+
+59
+00:03:58,156 --> 00:04:02,356
+como parte del pipeline y no pintado fotograma a fotograma.
+
+60
+00:04:03,087 --> 00:04:06,174
+Nada en ACES se muestra nunca crudo.
+
+61
+00:04:06,174 --> 00:04:09,870
+Para verse, la escena pasa por el renderizado.
+
+62
+00:04:09,870 --> 00:04:11,109
+En ACES 1,
+
+63
+00:04:11,109 --> 00:04:16,478
+una transformación de renderizado de referencia da a la imagen su carácter fílmico
+
+64
+00:04:16,478 --> 00:04:21,434
+(una curva en S, suave en los brillos, suave en las sombras)
+
+65
+00:04:21,434 --> 00:04:26,804
+y una transformación de dispositivo de salida ajusta después ese renderizado a una
+
+66
+00:04:26,804 --> 00:04:32,173
+pantalla real: esta para un televisor Rec.709, aquella para un proyector de cine,
+
+67
+00:04:32,173 --> 00:04:34,239
+otra para una pantalla HDR.
+
+68
+00:04:34,239 --> 00:04:39,500
+El máster de debajo nunca cambia; solo cambia el renderizado.
+
+69
+00:04:39,500 --> 00:04:43,769
+Por eso un archivo ACES puede re-renderizarse, décadas después,
+
+70
+00:04:43,769 --> 00:04:47,565
+para una pantalla que nadie ha inventado aún.
+
+71
+00:04:47,565 --> 00:04:51,161
+En abril de 2025, ACES 2 reconstruyó esa salida:
+
+72
+00:04:51,161 --> 00:04:55,556
+las dos etapas se fusionaron en una sola transformación de salida,
+
+73
+00:04:55,556 --> 00:04:58,753
+construida sobre un modelo de apariencia del color,
+
+74
+00:04:58,753 --> 00:05:02,349
+para que los colores ferozmente saturados (letreros de neón,
+
+75
+00:05:02,349 --> 00:05:08,343
+luces de emergencia) rueden hacia el blanco con suavidad en vez de cambiar de tono,
+
+76
+00:05:08,343 --> 00:05:13,937
+y para que las versiones SDR y HDR de una película se diseñen juntas,
+
+77
+00:05:13,937 --> 00:05:15,935
+para parecer la misma película.
+
+78
+00:05:15,935 --> 00:05:19,609
+Las codificaciones no cambiaron; el archivo está a salvo.
+
+79
+00:05:19,609 --> 00:05:21,761
+Solo el renderizado maduró.
+
+80
+00:05:21,761 --> 00:05:25,329
+Y el sistema se mantiene a la vista de todos:
+
+81
+00:05:25,329 --> 00:05:29,612
+sus transformaciones llegan a la mayoría de las producciones dentro de las
+
+82
+00:05:29,612 --> 00:05:31,040
+configuraciones integradas de OpenColorIO,
+
+83
+00:05:31,040 --> 00:05:34,609
+la fontanería del episodio anterior entregando la carga de este.
+
+84
+00:05:34,609 --> 00:05:36,963
+A continuación, la herramienta de etalonaje
+
+85
+00:05:36,963 --> 00:05:42,457
+que ejecuta todo esto (o su propia versión) desde una sola página de ajustes.

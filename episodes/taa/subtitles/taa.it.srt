@@ -1,0 +1,303 @@
+1
+00:00:00,000 --> 00:00:05,565
+L'anti-aliasing temporale ha un problema di identità, quindi risolviamolo per primo.
+
+2
+00:00:05,565 --> 00:00:08,652
+Il nome è stato usato per due cose diverse.
+
+3
+00:00:08,652 --> 00:00:14,766
+La più antica è un'intera classe di tecniche contro l'aliasing temporale stesso —
+
+4
+00:00:14,766 --> 00:00:19,469
+l'effetto ruota di carro dell'episodio centonove, ruote che girano all'indietro,
+
+5
+00:00:19,469 --> 00:00:22,761
+movimento che stroba di fotogramma in fotogramma.
+
+6
+00:00:22,761 --> 00:00:25,921
+La sua cassetta degli attrezzi era esposizione e sfocatura:
+
+7
+00:00:25,921 --> 00:00:29,783
+fingere la scia che una fotocamera dà a una ruota veloce.
+
+8
+00:00:29,783 --> 00:00:33,819
+La tecnica moderna che porta il nome — formalmente,
+
+9
+00:00:33,819 --> 00:00:38,304
+supersampling ammortizzato temporalmente — è un metodo di anti-aliasing spaziale.
+
+10
+00:00:38,304 --> 00:00:42,338
+Il suo riassunto in una riga: il supersampling è il riferimento,
+
+11
+00:00:42,338 --> 00:00:46,739
+e nessuno può permetterselo — quindi spalma il suo costo nel tempo.
+
+12
+00:00:46,739 --> 00:00:50,735
+Prendi alcuni campioni in questo fotogramma, alcuni in più nel prossimo,
+
+13
+00:00:50,735 --> 00:00:55,457
+e conserva il lavoro di ogni fotogramma, fuso nell'immagine che stai guardando ora.
+
+14
+00:00:55,457 --> 00:00:59,587
+Le prime vetrine furono Halo: Reach e Crysis 2.
+
+15
+00:00:59,587 --> 00:01:04,442
+Nel giro di un decennio era diventata la risposta predefinita nel rendering in tempo
+
+16
+00:01:04,442 --> 00:01:07,217
+reale — l'anti-aliasing più comune nei motori moderni.
+
+17
+00:01:07,949 --> 00:01:12,645
+Il suo motore è un'imperfezione deliberata chiamata jitter.
+
+18
+00:01:12,645 --> 00:01:17,344
+Ogni fotogramma, la scena viene renderizzata spostata di una frazione di pixel —
+
+19
+00:01:17,344 --> 00:01:20,236
+una spintarella, di lato e su o giù,
+
+20
+00:01:20,236 --> 00:01:23,490
+seguendo uno schema progettato per distribuire le spinte uniformemente,
+
+21
+00:01:23,490 --> 00:01:25,297
+come la sequenza di Halton.
+
+22
+00:01:25,297 --> 00:01:26,377
+Fotogramma dopo fotogramma,
+
+23
+00:01:26,377 --> 00:01:30,697
+ogni pixel viene campionato in una posizione leggermente diversa dentro di sé:
+
+24
+00:01:30,697 --> 00:01:34,297
+questo fotogramma vicino al centro, il prossimo verso un angolo.
+
+25
+00:01:34,297 --> 00:01:37,232
+Da solo, farebbe semplicemente tremare l'immagine.
+
+26
+00:01:37,232 --> 00:01:40,869
+Invece, il renderer conserva un buffer di storia —
+
+27
+00:01:40,869 --> 00:01:43,294
+l'immagine accumulata dai fotogrammi precedenti —
+
+28
+00:01:43,294 --> 00:01:46,123
+e fonde ogni nuovo fotogramma in esso.
+
+29
+00:01:46,123 --> 00:01:49,638
+I campioni sono ammortizzati — pagati a rate —
+
+30
+00:01:49,638 --> 00:01:55,887
+e una scena ferma converge verso la risposta a forza bruta a appena più di un
+
+31
+00:01:55,887 --> 00:01:57,058
+campione per fotogramma.
+
+32
+00:01:57,058 --> 00:02:00,586
+Tieni ferma la fotocamera e, in una manciata di fotogrammi,
+
+33
+00:02:00,586 --> 00:02:04,819
+l'immagine ha raccolto le sue dozzine di campioni e si è stabilizzata.
+
+34
+00:02:04,819 --> 00:02:08,367
+Taglia a una nuova inquadratura e il buffer riparte da zero —
+
+35
+00:02:08,367 --> 00:02:11,914
+ecco perché il primo fotogramma dopo un taglio è l'immagine più ruvida
+
+36
+00:02:11,914 --> 00:02:13,688
+che il TAA ti mostrerà mai.
+
+37
+00:02:14,372 --> 00:02:18,024
+Il problema è che il mondo non sta fermo.
+
+38
+00:02:18,024 --> 00:02:22,325
+La superficie sotto un pixel in questo fotogramma era altrove il fotogramma scorso —
+
+39
+00:02:22,325 --> 00:02:25,089
+la fotocamera si è mossa, il personaggio ha corso.
+
+40
+00:02:25,089 --> 00:02:27,437
+Quindi il renderer riproietta.
+
+41
+00:02:27,437 --> 00:02:30,963
+Ogni pixel porta una velocità, registrata mentre viene disegnato,
+
+42
+00:02:30,963 --> 00:02:35,273
+che indica dove era la sua superficie un fotogramma fa —
+
+43
+00:02:35,273 --> 00:02:37,232
+e quella contabilità copre tutto,
+
+44
+00:02:37,232 --> 00:02:42,325
+incluso il movimento che nulla nella scena ha fatto: quando la fotocamera oscilla,
+
+45
+00:02:42,325 --> 00:02:45,459
+ogni superficie guadagna una velocità dalla sola oscillazione.
+
+46
+00:02:45,459 --> 00:02:48,276
+La storia viene prelevata da quel vecchio indirizzo,
+
+47
+00:02:48,276 --> 00:02:50,389
+non dalla stessa posizione sullo schermo,
+
+48
+00:02:50,389 --> 00:02:54,263
+così la storia di un personaggio che corre segue il personaggio.
+
+49
+00:02:54,263 --> 00:02:56,546
+Ma la storia mente anche.
+
+50
+00:02:56,546 --> 00:02:58,633
+Un muro rivelato in questo fotogramma,
+
+51
+00:02:58,633 --> 00:03:03,155
+nascosto dietro un camion il fotogramma scorso, non ha un passato onesto —
+
+52
+00:03:03,155 --> 00:03:06,981
+prelevala comunque, e i colori del camion si spalmano sul muro.
+
+53
+00:03:06,981 --> 00:03:08,633
+Questo è il ghosting.
+
+54
+00:03:08,633 --> 00:03:12,466
+Quindi ogni campione di storia viene controinterrogato prima di essere creduto —
+
+55
+00:03:12,466 --> 00:03:15,021
+la sua profondità contro le profondità ora registrate,
+
+56
+00:03:15,021 --> 00:03:18,854
+il suo colore contro i colori che circondano il pixel oggi —
+
+57
+00:03:18,854 --> 00:03:22,368
+e in caso di fallimento, la storia viene respinta, o frenata,
+
+58
+00:03:22,368 --> 00:03:25,242
+e il pixel riparte da questo fotogramma da solo.
+
+59
+00:03:26,080 --> 00:03:28,505
+Sbaglia il controinterrogatorio in una direzione,
+
+60
+00:03:28,505 --> 00:03:32,950
+e i fantasmi si trascinano dietro tutto ciò che si muove.
+
+61
+00:03:32,950 --> 00:03:36,231
+Sbaglialo nell'altra — respingi troppo avidamente —
+
+62
+00:03:36,231 --> 00:03:40,450
+e l'accumulo non si costruisce mai: torni alle scale.
+
+63
+00:03:40,450 --> 00:03:45,113
+Fondere la storia è una specie di media, e mediare ammorbidisce:
+
+64
+00:03:45,113 --> 00:03:49,776
+le immagini TAA sono notoriamente morbide, un po' spalate in movimento.
+
+65
+00:03:49,776 --> 00:03:54,610
+E le cose trasparenti — fumo, vetro, particelle, riflessi —
+
+66
+00:03:54,610 --> 00:03:59,928
+portano velocità inaffidabili, quindi è lì che gli artefatti si raccolgono.
+
+67
+00:03:59,928 --> 00:04:02,960
+Richiede anche taratura — per gioco, per scena, per effetto —
+
+68
+00:04:02,960 --> 00:04:06,819
+in un modo che i metodi più vecchi non hanno mai chiesto a nessuno.
+
+69
+00:04:06,819 --> 00:04:08,645
+Eppure ha vinto.
+
+70
+00:04:08,645 --> 00:04:13,884
+Lavora mano nella mano con il rendering differito che ha spezzato l'MSAA.
+
+71
+00:04:13,884 --> 00:04:17,645
+Leviga l'aliasing da shader insieme alle sagome.
+
+72
+00:04:17,645 --> 00:04:23,775
+Questo chiude l'arco di questa sezione: forza bruta, poi copertura, poi indovinello,
+
+73
+00:04:23,775 --> 00:04:24,797
+poi memoria.
+
+74
+00:04:24,797 --> 00:04:27,223
+Quattro risposte a una legge —
+
+75
+00:04:27,223 --> 00:04:30,863
+non puoi mostrare dettaglio più fine dei tuoi campioni.
+
+76
+00:04:30,863 --> 00:04:34,602
+Puoi solo scegliere dove, e quando, spenderli.

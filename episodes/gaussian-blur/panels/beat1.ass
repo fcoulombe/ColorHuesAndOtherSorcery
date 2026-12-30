@@ -1,0 +1,53 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 58 858 l 662 858 b 669 858 676 864 676 872 l 676 961 b 676 969 669 975 662 975 l 58 975 b 51 975 44 969 44 961 l 44 872 b 44 864 51 858 58 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:04.65,Cap,,0,0,0,,Last episode's box blur gives\Nevery neighbor the same vote.
+Dialogue: 0,0:00:04.65,0:00:07.76,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 60 858 l 660 858 b 668 858 674 864 674 872 l 674 961 b 674 969 668 975 660 975 l 60 975 b 52 975 46 969 46 961 l 46 872 b 46 864 52 858 60 858{\p0}
+Dialogue: 1,0:00:04.65,0:00:07.76,Cap,,0,0,0,,The Gaussian blur weights the\Nvote by distance,
+Dialogue: 0,0:00:07.76,0:00:12.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 858 l 671 858 b 679 858 685 864 685 872 l 685 961 b 685 969 679 975 671 975 l 49 975 b 41 975 35 969 35 961 l 35 872 b 35 864 41 858 49 858{\p0}
+Dialogue: 1,0:00:07.76,0:00:12.20,Cap,,0,0,0,,using the most famous curve in\Nstatistics: the bell curve —
+Dialogue: 0,0:00:12.20,0:00:13.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 134 910 l 586 910 b 594 910 600 916 600 924 l 600 961 b 600 969 594 975 586 975 l 134 975 b 126 975 120 969 120 961 l 120 924 b 120 916 126 910 134 910{\p0}
+Dialogue: 1,0:00:12.20,0:00:13.72,Cap,,0,0,0,,the Gaussian function,
+Dialogue: 0,0:00:13.72,0:00:17.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 69 858 l 651 858 b 659 858 665 864 665 872 l 665 961 b 665 969 659 975 651 975 l 69 975 b 61 975 55 969 55 961 l 55 872 b 55 864 61 858 69 858{\p0}
+Dialogue: 1,0:00:13.72,0:00:17.48,Cap,,0,0,0,,named for the mathematician\NCarl Friedrich Gauss.
+Dialogue: 0,0:00:17.48,0:00:21.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 858 l 682 858 b 690 858 696 864 696 872 l 696 961 b 696 969 690 975 682 975 l 38 975 b 30 975 24 969 24 961 l 24 872 b 24 864 30 858 38 858{\p0}
+Dialogue: 1,0:00:17.48,0:00:21.17,Cap,,0,0,0,,Picture a low hill parked over the\Npixel being replaced.
+Dialogue: 0,0:00:21.17,0:00:26.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 60 858 l 660 858 b 668 858 674 864 674 872 l 674 961 b 674 969 668 975 660 975 l 60 975 b 52 975 46 969 46 961 l 46 872 b 46 864 52 858 60 858{\p0}
+Dialogue: 1,0:00:21.17,0:00:26.11,Cap,,0,0,0,,The center of the hill, the pixel\Nitself, gets the tallest weight.
+Dialogue: 0,0:00:26.11,0:00:30.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 62 858 l 658 858 b 665 858 672 864 672 872 l 672 961 b 672 969 665 975 658 975 l 62 975 b 55 975 48 969 48 961 l 48 872 b 48 864 55 858 62 858{\p0}
+Dialogue: 1,0:00:26.11,0:00:30.22,Cap,,0,0,0,,Neighbors one step away get\Nless, two steps away less still,
+Dialogue: 0,0:00:30.22,0:00:34.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 64 858 l 656 858 b 663 858 670 864 670 872 l 670 961 b 670 969 663 975 656 975 l 64 975 b 57 975 50 969 50 961 l 50 872 b 50 864 57 858 64 858{\p0}
+Dialogue: 1,0:00:30.22,0:00:34.65,Cap,,0,0,0,,and the fall is smooth, with no\Ncliff anywhere.
+Dialogue: 0,0:00:34.65,0:00:37.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 693 858 699 864 699 872 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 872 b 21 864 27 858 35 858{\p0}
+Dialogue: 1,0:00:34.65,0:00:37.85,Cap,,0,0,0,,One number sets the hill's width:\Nsigma.
+Dialogue: 0,0:00:37.85,0:00:42.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 858 l 671 858 b 678 858 685 864 685 872 l 685 961 b 685 969 678 975 671 975 l 49 975 b 42 975 35 969 35 961 l 35 872 b 35 864 42 858 49 858{\p0}
+Dialogue: 1,0:00:37.85,0:00:42.48,Cap,,0,0,0,,Small sigma, a narrow hill and a\Ngentle blur; large sigma,
+Dialogue: 0,0:00:42.48,0:00:44.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 87 910 l 633 910 b 641 910 647 916 647 924 l 647 961 b 647 969 641 975 633 975 l 87 975 b 79 975 73 969 73 961 l 73 924 b 73 916 79 910 87 910{\p0}
+Dialogue: 1,0:00:42.48,0:00:44.91,Cap,,0,0,0,,a wide hill and a heavy one.
+Dialogue: 0,0:00:44.91,0:00:48.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 80 858 l 640 858 b 648 858 654 864 654 872 l 654 961 b 654 969 648 975 640 975 l 80 975 b 72 975 66 969 66 961 l 66 872 b 66 864 72 858 80 858{\p0}
+Dialogue: 1,0:00:44.91,0:00:48.35,Cap,,0,0,0,,In practice the hill is cut off\Nwhere it has faded to almost
+Dialogue: 0,0:00:48.35,0:00:51.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 60 858 l 660 858 b 668 858 674 864 674 872 l 674 961 b 674 969 668 975 660 975 l 60 975 b 52 975 46 969 46 961 l 46 872 b 46 864 52 858 60 858{\p0}
+Dialogue: 1,0:00:48.35,0:00:51.33,Cap,,0,0,0,,nothing — beyond about three\Nsigma,
+Dialogue: 0,0:00:51.33,0:00:54.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 54 858 l 666 858 b 674 858 680 864 680 872 l 680 961 b 680 969 674 975 666 975 l 54 975 b 46 975 40 969 40 961 l 40 872 b 40 864 46 858 54 858{\p0}
+Dialogue: 1,0:00:51.33,0:00:54.20,Cap,,0,0,0,,a neighbor's pull is too small to\Nmatter —
+Dialogue: 0,0:00:54.20,0:00:58.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 67 858 l 653 858 b 660 858 667 864 667 872 l 667 961 b 667 969 660 975 653 975 l 67 975 b 60 975 53 969 53 961 l 53 872 b 53 864 60 858 67 858{\p0}
+Dialogue: 1,0:00:54.20,0:00:58.09,Cap,,0,0,0,,and the surviving weights are\Nscaled so they sum to one,
+Dialogue: 0,0:00:58.09,0:01:01.13,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 113 858 l 607 858 b 614 858 621 864 621 872 l 621 961 b 621 969 614 975 607 975 l 113 975 b 106 975 99 969 99 961 l 99 872 b 99 864 106 858 113 858{\p0}
+Dialogue: 1,0:00:58.09,0:01:01.13,Cap,,0,0,0,,which keeps the image's\Nbrightness where it was.
+Dialogue: 0,0:01:01.13,0:01:06.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 688 858 695 864 695 872 l 695 961 b 695 969 688 975 681 975 l 39 975 b 32 975 25 969 25 961 l 25 872 b 25 864 32 858 39 858{\p0}
+Dialogue: 1,0:01:01.13,0:01:06.02,Cap,,0,0,0,,The smallest useful version fits\Nthe three-by-three grid from last
+Dialogue: 0,0:01:06.02,0:01:10.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 78 858 l 642 858 b 650 858 656 864 656 872 l 656 961 b 656 969 650 975 642 975 l 78 975 b 70 975 64 969 64 961 l 64 872 b 64 864 70 858 78 858{\p0}
+Dialogue: 1,0:01:06.02,0:01:10.33,Cap,,0,0,0,,episode's table: rows of\None-two-one, two-four-two,
+Dialogue: 0,0:01:10.33,0:01:14.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 76 858 l 644 858 b 652 858 658 864 658 872 l 658 961 b 658 969 652 975 644 975 l 76 975 b 68 975 62 969 62 961 l 62 872 b 62 864 68 858 76 858{\p0}
+Dialogue: 1,0:01:10.33,0:01:14.54,Cap,,0,0,0,,one-two-one, the whole grid\Ndivided by sixteen.
+Dialogue: 0,0:01:14.54,0:01:17.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 115 858 l 605 858 b 613 858 619 864 619 872 l 619 961 b 619 969 613 975 605 975 l 115 975 b 107 975 101 969 101 961 l 101 872 b 101 864 107 858 115 858{\p0}
+Dialogue: 1,0:01:14.54,0:01:17.20,Cap,,0,0,0,,That little grid is the bell,\Nsampled.

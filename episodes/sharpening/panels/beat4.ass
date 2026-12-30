@@ -1,0 +1,53 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 88 858 l 632 858 b 640 858 646 864 646 872 l 646 961 b 646 969 640 975 632 975 l 88 975 b 80 975 74 969 74 961 l 74 872 b 74 864 80 858 88 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:03.72,Cap,,0,0,0,,The overshoot is effect and\Nartifact in one.
+Dialogue: 0,0:00:03.72,0:00:08.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 41 858 l 679 858 b 687 858 693 864 693 872 l 693 961 b 693 969 687 975 679 975 l 41 975 b 33 975 27 969 27 961 l 27 872 b 27 864 33 858 41 858{\p0}
+Dialogue: 1,0:00:03.72,0:00:08.24,Cap,,0,0,0,,Strong, it draws a light rim down\None side of every edge
+Dialogue: 0,0:00:08.24,0:00:13.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 858 l 682 858 b 690 858 696 864 696 872 l 696 961 b 696 969 690 975 682 975 l 38 975 b 30 975 24 969 24 961 l 24 872 b 24 864 30 858 38 858{\p0}
+Dialogue: 1,0:00:08.24,0:00:13.61,Cap,,0,0,0,,and a dark rim down the other —\Nhalos — and amplifies noise,
+Dialogue: 0,0:00:13.61,0:00:16.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 63 910 l 657 910 b 664 910 671 916 671 924 l 671 961 b 671 969 664 975 657 975 l 63 975 b 56 975 49 969 49 961 l 49 924 b 49 916 56 910 63 910{\p0}
+Dialogue: 1,0:00:13.61,0:00:16.33,Cap,,0,0,0,,speckling skies and shadows.
+Dialogue: 0,0:00:16.33,0:00:20.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 858 l 674 858 b 682 858 688 864 688 872 l 688 961 b 688 969 682 975 674 975 l 46 975 b 38 975 32 969 32 961 l 32 872 b 32 864 38 858 46 858{\p0}
+Dialogue: 1,0:00:16.33,0:00:20.50,Cap,,0,0,0,,The defenses are the dials, plus\Ntwo refinements:
+Dialogue: 0,0:00:20.50,0:00:23.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 81 858 l 639 858 b 647 858 653 864 653 872 l 653 961 b 653 969 647 975 639 975 l 81 975 b 73 975 67 969 67 961 l 67 872 b 67 864 73 858 81 858{\p0}
+Dialogue: 1,0:00:20.50,0:00:23.11,Cap,,0,0,0,,sharpen only the brightness\Nchannel,
+Dialogue: 0,0:00:23.11,0:00:25.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 66 858 l 654 858 b 662 858 668 864 668 872 l 668 961 b 668 969 662 975 654 975 l 66 975 b 58 975 52 969 52 961 l 52 872 b 52 864 58 858 66 858{\p0}
+Dialogue: 1,0:00:23.11,0:00:25.70,Cap,,0,0,0,,so edges do not grow colored\Nfringes;
+Dialogue: 0,0:00:25.70,0:00:30.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 56 858 l 664 858 b 671 858 678 864 678 872 l 678 961 b 678 969 671 975 664 975 l 56 975 b 49 975 42 969 42 961 l 42 872 b 42 864 49 858 56 858{\p0}
+Dialogue: 1,0:00:25.70,0:00:30.46,Cap,,0,0,0,,or sharpen only where an\Nedge-detection pass finds real
+Dialogue: 0,0:00:30.46,0:00:35.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 50 858 l 670 858 b 678 858 684 864 684 872 l 684 961 b 684 969 678 975 670 975 l 50 975 b 42 975 36 969 36 961 l 36 872 b 36 864 42 858 50 858{\p0}
+Dialogue: 1,0:00:30.46,0:00:35.52,Cap,,0,0,0,,edges — smart sharpening, the\Nnext episode's whole subject.
+Dialogue: 0,0:00:35.52,0:00:38.13,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 55 910 l 665 910 b 673 910 679 916 679 924 l 679 961 b 679 969 673 975 665 975 l 55 975 b 47 975 41 969 41 961 l 41 924 b 41 916 47 910 55 910{\p0}
+Dialogue: 1,0:00:35.52,0:00:38.13,Cap,,0,0,0,,One contrast is worth drawing.
+Dialogue: 0,0:00:38.13,0:00:41.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 28 910 l 692 910 b 699 910 706 916 706 924 l 706 961 b 706 969 699 975 692 975 l 28 975 b 21 975 14 969 14 961 l 14 924 b 14 916 21 910 28 910{\p0}
+Dialogue: 1,0:00:38.13,0:00:41.02,Cap,,0,0,0,,Unsharp masking sharpens blind:
+Dialogue: 0,0:00:41.02,0:00:43.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 73 858 l 647 858 b 655 858 661 864 661 872 l 661 961 b 661 969 655 975 647 975 l 73 975 b 65 975 59 969 59 961 l 59 872 b 59 864 65 858 73 858{\p0}
+Dialogue: 1,0:00:41.02,0:00:43.65,Cap,,0,0,0,,it assumes nothing about the\Nblur.
+Dialogue: 0,0:00:43.65,0:00:47.56,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 63 858 l 657 858 b 665 858 671 864 671 872 l 671 961 b 671 969 665 975 657 975 l 63 975 b 55 975 49 969 49 961 l 49 872 b 49 864 55 858 63 858{\p0}
+Dialogue: 1,0:00:43.65,0:00:47.56,Cap,,0,0,0,,Deconvolution tries to invert a\Nknown blur —
+Dialogue: 0,0:00:47.56,0:00:49.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 113 858 l 607 858 b 615 858 621 864 621 872 l 621 961 b 621 969 615 975 607 975 l 113 975 b 105 975 99 969 99 961 l 99 872 b 99 864 105 858 113 858{\p0}
+Dialogue: 1,0:00:47.56,0:00:49.41,Cap,,0,0,0,,a measured point spread\Nfunction —
+Dialogue: 0,0:00:49.41,0:00:54.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 858 l 689 858 b 697 858 703 864 703 872 l 703 961 b 703 969 697 975 689 975 l 31 975 b 23 975 17 969 17 961 l 17 872 b 17 864 23 858 31 858{\p0}
+Dialogue: 1,0:00:49.41,0:00:54.83,Cap,,0,0,0,,and can genuinely recover detail,\Nat a far higher price —
+Dialogue: 0,0:00:54.83,0:00:58.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 60 858 l 660 858 b 668 858 674 864 674 872 l 674 961 b 674 969 668 975 660 975 l 60 975 b 52 975 46 969 46 961 l 46 872 b 46 864 52 858 60 858{\p0}
+Dialogue: 1,0:00:54.83,0:00:58.22,Cap,,0,0,0,,the approach that repaired\NHubble's flawed early images.
+Dialogue: 0,0:00:58.22,0:01:00.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 109 910 l 611 910 b 619 910 625 916 625 924 l 625 961 b 625 969 619 975 611 975 l 109 975 b 101 975 95 969 95 961 l 95 924 b 95 916 101 910 109 910{\p0}
+Dialogue: 1,0:00:58.22,0:01:00.48,Cap,,0,0,0,,And the recipe stretches:
+Dialogue: 0,0:01:00.48,0:01:03.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 104 858 l 616 858 b 624 858 630 864 630 872 l 630 961 b 630 969 624 975 616 975 l 104 975 b 96 975 90 969 90 961 l 90 872 b 90 864 96 858 104 858{\p0}
+Dialogue: 1,0:01:00.48,0:01:03.98,Cap,,0,0,0,,turn the radius up and the\Namount down,
+Dialogue: 0,0:01:03.98,0:01:07.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 102 858 l 618 858 b 626 858 632 864 632 872 l 632 961 b 632 969 626 975 618 975 l 102 975 b 94 975 88 969 88 961 l 88 872 b 88 864 94 858 102 858{\p0}
+Dialogue: 1,0:01:03.98,0:01:07.96,Cap,,0,0,0,,and the same arithmetic\Nbecomes local contrast —
+Dialogue: 0,0:01:07.96,0:01:12.37,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 858 l 687 858 b 694 858 701 864 701 872 l 701 961 b 701 969 694 975 687 975 l 33 975 b 26 975 19 969 19 961 l 19 872 b 19 864 26 858 33 858{\p0}
+Dialogue: 1,0:01:07.96,0:01:12.37,Cap,,0,0,0,,broad tonal separation instead of\Nfine detail.
+Dialogue: 0,0:01:12.37,0:01:16.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 858 l 674 858 b 682 858 688 864 688 872 l 688 961 b 688 969 682 975 674 975 l 46 975 b 38 975 32 969 32 961 l 32 872 b 32 864 38 858 46 858{\p0}
+Dialogue: 1,0:01:12.37,0:01:16.94,Cap,,0,0,0,,Next, the kernels stop polishing\Nedges and start reporting them.

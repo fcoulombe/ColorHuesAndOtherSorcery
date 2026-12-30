@@ -1,0 +1,63 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 132 858 l 588 858 b 595 858 602 864 602 872 l 602 961 b 602 969 595 975 588 975 l 132 975 b 125 975 118 969 118 961 l 118 872 b 118 864 125 858 132 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:03.65,Cap,,0,0,0,,Resolve also offers the\Nalternative outright.
+Dialogue: 0,0:00:03.65,0:00:05.63,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 60 910 l 660 910 b 668 910 674 916 674 924 l 674 961 b 674 969 668 975 660 975 l 60 975 b 52 975 46 969 46 961 l 46 924 b 46 916 52 910 60 910{\p0}
+Dialogue: 1,0:00:03.65,0:00:05.63,Cap,,0,0,0,,Set the color science to ACES,
+Dialogue: 0,0:00:05.63,0:00:09.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 50 858 l 670 858 b 678 858 684 864 684 872 l 684 961 b 684 969 678 975 670 975 l 50 975 b 42 975 36 969 36 961 l 36 872 b 36 864 42 858 50 858{\p0}
+Dialogue: 1,0:00:05.63,0:00:09.22,Cap,,0,0,0,,and the same three menus\Nbecome the previous episode's
+Dialogue: 0,0:00:09.22,0:00:13.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 75 858 l 645 858 b 652 858 659 864 659 872 l 659 961 b 659 969 652 975 645 975 l 75 975 b 68 975 61 969 61 961 l 61 872 b 61 864 68 858 75 858{\p0}
+Dialogue: 1,0:00:09.22,0:00:13.61,Cap,,0,0,0,,system, run by Blackmagic's\Nimplementation of it:
+Dialogue: 0,0:00:13.61,0:00:16.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 697 858 704 864 704 872 l 704 961 b 704 969 697 975 690 975 l 30 975 b 23 975 16 969 16 961 l 16 872 b 16 864 23 858 30 858{\p0}
+Dialogue: 1,0:00:13.61,0:00:16.91,Cap,,0,0,0,,each clip takes its camera's input\Ntransform,
+Dialogue: 0,0:00:16.91,0:00:20.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 910 l 682 910 b 690 910 696 916 696 924 l 696 961 b 696 969 690 975 682 975 l 38 975 b 30 975 24 969 24 961 l 24 924 b 24 916 30 910 38 910{\p0}
+Dialogue: 1,0:00:16.91,0:00:20.15,Cap,,0,0,0,,the timeline works in ACEScct —
+Dialogue: 0,0:00:20.15,0:00:23.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 60 858 l 660 858 b 667 858 674 864 674 872 l 674 961 b 674 969 667 975 660 975 l 60 975 b 53 975 46 969 46 961 l 46 872 b 46 864 53 858 60 858{\p0}
+Dialogue: 1,0:00:20.15,0:00:23.72,Cap,,0,0,0,,the log grading space with the\Nfilm-like toe —
+Dialogue: 0,0:00:23.72,0:00:27.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 34 858 l 686 858 b 693 858 700 864 700 872 l 700 961 b 700 969 693 975 686 975 l 34 975 b 27 975 20 969 20 961 l 20 872 b 20 864 27 858 34 858{\p0}
+Dialogue: 1,0:00:23.72,0:00:27.98,Cap,,0,0,0,,and the output is an ACES output\Ntransform aimed at the chosen
+Dialogue: 0,0:00:27.98,0:00:29.30,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 280 910 l 440 910 b 448 910 454 916 454 924 l 454 961 b 454 969 448 975 440 975 l 280 975 b 272 975 266 969 266 961 l 266 924 b 266 916 272 910 280 910{\p0}
+Dialogue: 1,0:00:27.98,0:00:29.30,Cap,,0,0,0,,screen.
+Dialogue: 0,0:00:29.30,0:00:32.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 57 858 l 663 858 b 671 858 677 864 677 872 l 677 961 b 677 969 671 975 663 975 l 57 975 b 49 975 43 969 43 961 l 43 872 b 43 864 49 858 57 858{\p0}
+Dialogue: 1,0:00:29.30,0:00:32.09,Cap,,0,0,0,,And for colorists who want the\Nmachinery visible,
+Dialogue: 0,0:00:32.09,0:00:36.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 62 858 l 658 858 b 666 858 672 864 672 872 l 672 961 b 672 969 666 975 658 975 l 62 975 b 54 975 48 969 48 961 l 48 872 b 48 864 54 858 62 858{\p0}
+Dialogue: 1,0:00:32.09,0:00:36.11,Cap,,0,0,0,,there is a third way to hold the\Nsame pipeline:
+Dialogue: 0,0:00:36.11,0:00:38.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 92 858 l 628 858 b 636 858 642 864 642 872 l 642 961 b 642 969 636 975 628 975 l 92 975 b 84 975 78 969 78 961 l 78 872 b 78 864 84 858 92 858{\p0}
+Dialogue: 1,0:00:36.11,0:00:38.70,Cap,,0,0,0,,build it by hand in the node\Ngraph.
+Dialogue: 0,0:00:38.70,0:00:42.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 53 858 l 667 858 b 675 858 681 864 681 872 l 681 961 b 681 969 675 975 667 975 l 53 975 b 45 975 39 969 39 961 l 39 872 b 39 864 45 858 53 858{\p0}
+Dialogue: 1,0:00:38.70,0:00:42.61,Cap,,0,0,0,,An input color space transform\Nnode at the head of the graph,
+Dialogue: 0,0:00:42.61,0:00:44.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 124 910 l 596 910 b 603 910 610 916 610 924 l 610 961 b 610 969 603 975 596 975 l 124 975 b 117 975 110 969 110 961 l 110 924 b 110 916 117 910 124 910{\p0}
+Dialogue: 1,0:00:42.61,0:00:44.33,Cap,,0,0,0,,the grade in the middle,
+Dialogue: 0,0:00:44.33,0:00:48.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 858 l 674 858 b 682 858 688 864 688 872 l 688 961 b 688 969 682 975 674 975 l 46 975 b 38 975 32 969 32 961 l 32 872 b 32 864 38 858 46 858{\p0}
+Dialogue: 1,0:00:44.33,0:00:48.59,Cap,,0,0,0,,an output transform node at the\Nend — the managed pipeline,
+Dialogue: 0,0:00:48.59,0:00:52.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 858 l 671 858 b 679 858 685 864 685 872 l 685 961 b 685 969 679 975 671 975 l 49 975 b 41 975 35 969 35 961 l 35 872 b 35 864 41 858 49 858{\p0}
+Dialogue: 1,0:00:48.59,0:00:52.17,Cap,,0,0,0,,drawn as the node tree Resolve\Nis famous for.
+Dialogue: 0,0:00:52.17,0:00:56.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 858 l 689 858 b 697 858 703 864 703 872 l 703 961 b 703 969 697 975 689 975 l 31 975 b 23 975 17 969 17 961 l 17 872 b 17 864 23 858 31 858{\p0}
+Dialogue: 1,0:00:52.17,0:00:56.85,Cap,,0,0,0,,One graded timeline can then be\Nrendered out as a cinema master,
+Dialogue: 0,0:00:56.85,0:00:59.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 858 l 677 858 b 685 858 691 864 691 872 l 691 961 b 691 969 685 975 677 975 l 43 975 b 35 975 29 969 29 961 l 29 872 b 29 864 35 858 43 858{\p0}
+Dialogue: 1,0:00:56.85,0:00:59.78,Cap,,0,0,0,,a broadcast file and a streaming\Nversion,
+Dialogue: 0,0:00:59.78,0:01:02.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 689 858 695 864 695 872 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 872 b 25 864 31 858 39 858{\p0}
+Dialogue: 1,0:00:59.78,0:01:02.28,Cap,,0,0,0,,each re-rendered from the same\Ndecisions.
+Dialogue: 0,0:01:02.28,0:01:07.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 47 858 l 673 858 b 680 858 687 864 687 872 l 687 961 b 687 969 680 975 673 975 l 47 975 b 40 975 33 969 33 961 l 33 872 b 33 864 40 858 47 858{\p0}
+Dialogue: 1,0:01:02.28,0:01:07.44,Cap,,0,0,0,,Settings page, ACES mode, or a\Nsandwich of nodes:
+Dialogue: 0,0:01:07.44,0:01:10.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 60 858 l 660 858 b 667 858 674 864 674 872 l 674 961 b 674 969 667 975 660 975 l 60 975 b 53 975 46 969 46 961 l 46 872 b 46 864 53 858 60 858{\p0}
+Dialogue: 1,0:01:07.44,0:01:10.54,Cap,,0,0,0,,the architecture underneath is\Nthe one this section keeps
+Dialogue: 0,0:01:10.54,0:01:11.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 267 910 l 453 910 b 461 910 467 916 467 924 l 467 961 b 467 969 461 975 453 975 l 267 975 b 259 975 253 969 253 961 l 253 924 b 253 916 259 910 267 910{\p0}
+Dialogue: 1,0:01:10.54,0:01:11.85,Cap,,0,0,0,,meeting.
+Dialogue: 0,0:01:11.85,0:01:13.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 164 910 l 556 910 b 564 910 570 916 570 924 l 570 961 b 570 969 564 975 556 975 l 164 975 b 156 975 150 969 150 961 l 150 924 b 150 916 156 910 164 910{\p0}
+Dialogue: 1,0:01:11.85,0:01:13.48,Cap,,0,0,0,,Identify the source.
+Dialogue: 0,0:01:13.48,0:01:15.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 95 910 l 625 910 b 632 910 639 916 639 924 l 639 961 b 639 969 632 975 625 975 l 95 975 b 88 975 81 969 81 961 l 81 924 b 81 916 88 910 95 910{\p0}
+Dialogue: 1,0:01:13.48,0:01:15.98,Cap,,0,0,0,,Work in one honest space.
+Dialogue: 0,0:01:15.98,0:01:19.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 858 l 684 858 b 692 858 698 864 698 872 l 698 961 b 698 969 692 975 684 975 l 36 975 b 28 975 22 969 22 961 l 22 872 b 22 864 28 858 36 858{\p0}
+Dialogue: 1,0:01:15.98,0:01:19.24,Cap,,0,0,0,,Render at the end, for the screen\Nin front of you.
+Dialogue: 0,0:01:19.24,0:01:23.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 50 858 l 670 858 b 678 858 684 864 684 872 l 684 961 b 684 969 678 975 670 975 l 50 975 b 42 975 36 969 36 961 l 36 872 b 36 864 42 858 50 858{\p0}
+Dialogue: 1,0:01:19.24,0:01:23.26,Cap,,0,0,0,,Next, the same ideas in the tool\Nthat costs nothing at all.

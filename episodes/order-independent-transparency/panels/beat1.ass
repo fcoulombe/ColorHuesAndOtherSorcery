@@ -1,0 +1,43 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 155 910 l 565 910 b 573 910 579 916 579 924 l 579 961 b 579 969 573 975 565 975 l 155 975 b 147 975 141 969 141 961 l 141 924 b 141 916 147 910 155 910{\p0}
+Dialogue: 1,0:00:00.00,0:00:01.35,Cap,,0,0,0,,Three episodes ago,
+Dialogue: 0,0:00:01.35,0:00:04.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 81 858 l 639 858 b 647 858 653 864 653 872 l 653 961 b 653 969 647 975 639 975 l 81 975 b 73 975 67 969 67 961 l 67 872 b 67 864 73 858 81 858{\p0}
+Dialogue: 1,0:00:01.35,0:00:04.96,Cap,,0,0,0,,the painter's algorithm gave\Ntransparency its rule:
+Dialogue: 0,0:00:04.96,0:00:09.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 44 858 l 676 858 b 684 858 690 864 690 872 l 690 961 b 690 969 684 975 676 975 l 44 975 b 36 975 30 969 30 961 l 30 872 b 30 864 36 858 44 858{\p0}
+Dialogue: 1,0:00:04.96,0:00:09.33,Cap,,0,0,0,,draw back to front, and the over\Noperator does the rest.
+Dialogue: 0,0:00:09.33,0:00:14.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 675 858 682 864 682 872 l 682 961 b 682 969 675 975 668 975 l 52 975 b 45 975 38 969 38 961 l 38 872 b 38 864 45 858 52 858{\p0}
+Dialogue: 1,0:00:09.33,0:00:14.22,Cap,,0,0,0,,A renderer sorts objects — one\Ndepth per object, its center —
+Dialogue: 0,0:00:14.22,0:00:16.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 111 858 l 609 858 b 617 858 623 864 623 872 l 623 961 b 623 969 617 975 609 975 l 111 975 b 103 975 97 969 97 961 l 97 872 b 97 864 103 858 111 858{\p0}
+Dialogue: 1,0:00:14.22,0:00:16.89,Cap,,0,0,0,,while the correct order is\Nper-pixel,
+Dialogue: 0,0:00:16.89,0:00:21.07,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 858 l 691 858 b 699 858 705 864 705 872 l 705 961 b 705 969 699 975 691 975 l 29 975 b 21 975 15 969 15 961 l 15 872 b 15 864 21 858 29 858{\p0}
+Dialogue: 1,0:00:16.89,0:00:21.07,Cap,,0,0,0,,and the two disagree the moment\Nsurfaces intersect.
+Dialogue: 0,0:00:21.07,0:00:24.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 858 l 691 858 b 699 858 705 864 705 872 l 705 961 b 705 969 699 975 691 975 l 29 975 b 21 975 15 969 15 961 l 15 872 b 15 864 21 858 29 858{\p0}
+Dialogue: 1,0:00:21.07,0:00:24.72,Cap,,0,0,0,,Two panes of glass crossing\Neach other trade places along the
+Dialogue: 0,0:00:24.72,0:00:28.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 84 858 l 636 858 b 644 858 650 864 650 872 l 650 961 b 650 969 644 975 636 975 l 84 975 b 76 975 70 969 70 961 l 70 872 b 70 864 76 858 84 858{\p0}
+Dialogue: 1,0:00:24.72,0:00:28.28,Cap,,0,0,0,,seam: each is in front of the\Nother, somewhere.
+Dialogue: 0,0:00:28.28,0:00:32.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 858 l 677 858 b 685 858 691 864 691 872 l 691 961 b 691 969 685 975 677 975 l 43 975 b 35 975 29 969 29 961 l 29 872 b 29 864 35 858 43 858{\p0}
+Dialogue: 1,0:00:28.28,0:00:32.85,Cap,,0,0,0,,Add a third and the order can\Ncycle — this pane over that one,
+Dialogue: 0,0:00:32.85,0:00:35.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 47 858 l 673 858 b 681 858 687 864 687 872 l 687 961 b 687 969 681 975 673 975 l 47 975 b 39 975 33 969 33 961 l 33 872 b 33 864 39 858 47 858{\p0}
+Dialogue: 1,0:00:32.85,0:00:35.89,Cap,,0,0,0,,that one over the third, the third\Nover the first —
+Dialogue: 0,0:00:35.89,0:00:38.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 110 910 l 610 910 b 618 910 624 916 624 924 l 624 961 b 624 969 618 975 610 975 l 110 975 b 102 975 96 969 96 961 l 96 924 b 96 916 102 910 110 910{\p0}
+Dialogue: 1,0:00:35.89,0:00:38.24,Cap,,0,0,0,,a loop with no beginning.
+Dialogue: 0,0:00:38.24,0:00:42.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 858 l 691 858 b 698 858 705 864 705 872 l 705 961 b 705 969 698 975 691 975 l 29 975 b 22 975 15 969 15 961 l 15 872 b 15 864 22 858 29 858{\p0}
+Dialogue: 1,0:00:38.24,0:00:42.87,Cap,,0,0,0,,Particles inside a glass volume\Ninterleave with its faces the same
+Dialogue: 0,0:00:42.87,0:00:43.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 307 910 l 413 910 b 421 910 427 916 427 924 l 427 961 b 427 969 421 975 413 975 l 307 975 b 299 975 293 969 293 961 l 293 924 b 293 916 299 910 307 910{\p0}
+Dialogue: 1,0:00:42.87,0:00:43.83,Cap,,0,0,0,,way.
+Dialogue: 0,0:00:43.83,0:00:46.56,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 62 858 l 658 858 b 666 858 672 864 672 872 l 672 961 b 672 969 666 975 658 975 l 62 975 b 54 975 48 969 48 961 l 48 872 b 48 864 54 858 62 858{\p0}
+Dialogue: 1,0:00:43.83,0:00:46.56,Cap,,0,0,0,,For these pixels every order is\Nwrong —
+Dialogue: 0,0:00:46.56,0:00:49.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 910 l 682 910 b 690 910 696 916 696 924 l 696 961 b 696 969 690 975 682 975 l 38 975 b 30 975 24 969 24 961 l 24 924 b 24 916 30 910 38 910{\p0}
+Dialogue: 1,0:00:46.56,0:00:49.41,Cap,,0,0,0,,differently with each draw order.
+Dialogue: 0,0:00:49.41,0:00:53.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 858 l 689 858 b 697 858 703 864 703 872 l 703 961 b 703 969 697 975 689 975 l 31 975 b 23 975 17 969 17 961 l 17 872 b 17 864 23 858 31 858{\p0}
+Dialogue: 1,0:00:49.41,0:00:53.02,Cap,,0,0,0,,The family that answers anyway:\Norder-independent transparency.

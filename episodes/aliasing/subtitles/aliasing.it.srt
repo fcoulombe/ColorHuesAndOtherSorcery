@@ -1,0 +1,291 @@
+1
+00:00:00,000 --> 00:00:03,630
+Un'immagine renderizzata non è una finestra sulla scena.
+
+2
+00:00:03,630 --> 00:00:06,543
+È una griglia di risposte, una per pixel,
+
+3
+00:00:06,543 --> 00:00:12,370
+e ogni risposta viene dal porre una sola domanda in un solo punto: cosa c'è qui?
+
+4
+00:00:12,370 --> 00:00:16,310
+Un bordo diagonale che attraversa quella griglia non può dire:
+
+5
+00:00:16,310 --> 00:00:18,674
+passo per l'angolo di questo quadrato.
+
+6
+00:00:18,674 --> 00:00:25,304
+Può solo essere dentro o fuori, pixel per pixel — così il bordo esce come una scala.
+
+7
+00:00:25,304 --> 00:00:28,261
+Quei gradini sono i famosi scalettamenti.
+
+8
+00:00:28,261 --> 00:00:32,426
+Renderizza un muro di mattoni o una camicia a righe da lontano,
+
+9
+00:00:32,426 --> 00:00:37,633
+e il motivo si deforma in ampie bande che non sono mai state nella scena:
+
+10
+00:00:37,633 --> 00:00:38,674
+un motivo moiré.
+
+11
+00:00:38,674 --> 00:00:39,368
+Entrambi compaiono
+
+12
+00:00:39,368 --> 00:00:44,225
+quando il dettaglio nella scena è più fine della griglia di campioni mandata a
+
+13
+00:00:44,225 --> 00:00:47,000
+catturarlo — ed entrambi hanno lo stesso nome.
+
+14
+00:00:47,000 --> 00:00:49,304
+Questo è l'aliasing.
+
+15
+00:00:49,304 --> 00:00:54,739
+Nota ciò che la griglia non fa mai: non guarda mai tra i suoi punti.
+
+16
+00:00:54,739 --> 00:00:59,767
+Tutto ciò che sta tra due campioni vicini non viene mai interrogato —
+
+17
+00:00:59,767 --> 00:01:04,022
+così l'immagine mente: scale per una pendenza, righe per una trama.
+
+18
+00:01:04,822 --> 00:01:07,887
+L'aliasing non riguarda solo lo spazio.
+
+19
+00:01:07,887 --> 00:01:13,105
+Campiona qualsiasi cosa nel tempo, troppo grossolanamente, e mente allo stesso modo.
+
+20
+00:01:13,105 --> 00:01:16,962
+Una cinepresa prende i suoi campioni ventiquattro volte al secondo,
+
+21
+00:01:16,962 --> 00:01:21,591
+e una ruota a raggi che gira abbastanza veloce rompe il patto:
+
+22
+00:01:21,591 --> 00:01:23,520
+tra un fotogramma e l'altro,
+
+23
+00:01:23,520 --> 00:01:27,377
+ogni raggio atterra quasi dove si trovava il raggio seguente,
+
+24
+00:01:27,377 --> 00:01:31,235
+e la ruota sembra rallentare, fermarsi — perfino girare all'indietro.
+
+25
+00:01:31,235 --> 00:01:36,474
+Questo è l'effetto ruota di carro, ed è l'aliasing con indosso un orologio.
+
+26
+00:01:36,474 --> 00:01:40,226
+Hai visto i suoi cugini nei video da telefono:
+
+27
+00:01:40,226 --> 00:01:43,561
+eliche congelate a metà rotazione quando dovrebbero urlare.
+
+28
+00:01:43,561 --> 00:01:47,194
+La frequenza dei fotogrammi della camera è la frequenza di campionamento,
+
+29
+00:01:47,194 --> 00:01:52,148
+la rotazione è il segnale, e il patto si rompe esattamente come per la ruota.
+
+30
+00:01:52,148 --> 00:01:57,623
+I bordi fermi si comportano bene; spingi la camera, e la scala striscia,
+
+31
+00:01:57,623 --> 00:02:02,257
+le texture scintillano, le linee sottili lampeggiano dentro e fuori dall'esistenza.
+
+32
+00:02:02,257 --> 00:02:05,156
+I campioni vengono ripresi, fotogramma dopo fotogramma,
+
+33
+00:02:05,156 --> 00:02:09,713
+e ogni nuova griglia è in lieve disaccordo con la precedente.
+
+34
+00:02:09,713 --> 00:02:12,844
+Il movimento non crea un nuovo artefatto.
+
+35
+00:02:12,844 --> 00:02:14,757
+Anima quello vecchio.
+
+36
+00:02:15,513 --> 00:02:17,404
+Ecco perché succede.
+
+37
+00:02:17,404 --> 00:02:20,714
+Prendi un'ondulazione fine e veloce e campionela sparsamente:
+
+38
+00:02:20,714 --> 00:02:24,024
+i punti possono essere uniti nell'ondulazione vera —
+
+39
+00:02:24,024 --> 00:02:29,817
+o in un'onda più lenta e liscia che passa per gli stessi identici punti.
+
+40
+00:02:29,817 --> 00:02:33,383
+Due segnali diversi, campioni identici.
+
+41
+00:02:33,383 --> 00:02:35,585
+L'immagine viene ricostruita dai punti —
+
+42
+00:02:35,585 --> 00:02:39,622
+e i punti non possono dirti quale segnale li ha mandati.
+
+43
+00:02:39,622 --> 00:02:45,704
+Così la ricostruzione sceglie un candidato — e oltre una certa finezza,
+
+44
+00:02:45,704 --> 00:02:49,252
+sceglie l'impostore: l'onda lenta, non quella veloce.
+
+45
+00:02:49,252 --> 00:02:55,571
+Il motivo falso si chiama alias, nel senso antico della parola: un nome assunto,
+
+46
+00:02:55,571 --> 00:02:56,926
+una falsa identità.
+
+47
+00:02:56,926 --> 00:03:03,013
+Spingi l'ondulazione vera sempre più fine, e l'impostore fa qualcosa di rivelatore:
+
+48
+00:03:03,013 --> 00:03:04,535
+diventa più lento.
+
+49
+00:03:04,535 --> 00:03:09,136
+La finezza aggiunta, oltre il punto che i tuoi campioni possono descrivere,
+
+50
+00:03:09,136 --> 00:03:14,122
+si rilegge come lentezza aggiunta — lo spettro si ripiega su sé stesso.
+
+51
+00:03:14,122 --> 00:03:18,879
+Ecco perché le righe di un moiré sono così convincenti, e così false:
+
+52
+00:03:18,879 --> 00:03:22,904
+una ricostruzione reale, di un segnale che non c'è mai stato.
+
+53
+00:03:23,565 --> 00:03:27,695
+C'è una linea dura, e ha un nome: Nyquist.
+
+54
+00:03:27,695 --> 00:03:29,343
+Per catturare un'ondulazione onestamente,
+
+55
+00:03:29,343 --> 00:03:33,874
+servono almeno due campioni per ondulazione — uno vicino alla cresta,
+
+56
+00:03:33,874 --> 00:03:35,522
+uno vicino al ventre.
+
+57
+00:03:35,522 --> 00:03:39,724
+Campiona più lentamente del doppio del dettaglio più fine presente,
+
+58
+00:03:39,724 --> 00:03:43,086
+e gli impostori si insediano; campiona più velocemente,
+
+59
+00:03:43,086 --> 00:03:45,608
+e la ricostruzione può essere vera.
+
+60
+00:03:45,608 --> 00:03:49,891
+La musica viene campionata poco più del doppio del tono più alto che possiamo udire,
+
+61
+00:03:49,891 --> 00:03:54,174
+con un filtro che rade via tutto ciò che sta sopra la linea per primo.
+
+62
+00:03:54,174 --> 00:03:59,433
+Un bordo duro non è un'ondulazione ordinata; porta dettaglio a ogni scala,
+
+63
+00:03:59,433 --> 00:04:01,186
+più fine senza limite,
+
+64
+00:04:01,186 --> 00:04:05,130
+così nessuna griglia di pixel lo campiona abbastanza velocemente.
+
+65
+00:04:05,130 --> 00:04:08,022
+Un po' di aliasing sopravvive sempre.
+
+66
+00:04:08,022 --> 00:04:11,873
+In principio ci sono solo due difese: campionare più velocemente,
+
+67
+00:04:11,873 --> 00:04:15,723
+o rimuovere il dettaglio troppo fine prima di campionare —
+
+68
+00:04:15,723 --> 00:04:21,500
+ogni cura in questa sezione è una di queste due mosse, o una loro imitazione.
+
+69
+00:04:21,500 --> 00:04:25,856
+Gli episodi sul filtraggio hanno combattuto questa stessa legge dentro le texture,
+
+70
+00:04:25,856 --> 00:04:28,761
+nel momento in cui una texture viene letta.
+
+71
+00:04:28,761 --> 00:04:33,605
+Questa sezione la combatte nel momento in cui l'immagine stessa viene disegnata —
+
+72
+00:04:33,605 --> 00:04:38,077
+e inizia, nel prossimo episodio, con la cura più brutale di tutte:
+
+73
+00:04:38,077 --> 00:04:39,195
+prendere più campioni.

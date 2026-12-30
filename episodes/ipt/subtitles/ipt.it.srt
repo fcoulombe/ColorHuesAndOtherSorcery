@@ -1,0 +1,227 @@
+1
+00:00:00,000 --> 00:00:04,681
+Si parte dal fallimento che questa serie ha già incontrato:
+
+2
+00:00:04,681 --> 00:00:07,957
+in CIELAB la tonalità non resta ferma.
+
+3
+00:00:07,957 --> 00:00:10,417
+Tieni fisso l'angolo di tonalità nei blu
+
+4
+00:00:10,417 --> 00:00:13,228
+e spingi il colore verso una maggiore saturazione,
+
+5
+00:00:13,228 --> 00:00:16,391
+e il blu che vedi deriva verso il viola.
+
+6
+00:00:16,391 --> 00:00:19,815
+Uno spazio può azzeccare quasi del tutto luminosità e distanza
+
+7
+00:00:19,815 --> 00:00:21,184
+e fallire comunque qui:
+
+8
+00:00:21,184 --> 00:00:25,978
+la tonalità è ciò che il tuo occhio segue per primo lungo un gradiente.
+
+9
+00:00:25,978 --> 00:00:30,841
+Negli anni Novanta, Hung e Berns misurarono quella deriva —
+
+10
+00:00:30,841 --> 00:00:35,217
+linee di tonalità percepita costante, disegnate curve dentro Lab.
+
+11
+00:00:35,217 --> 00:00:40,217
+Fritz Ebner e Mark Fairchild si misero a correggere esattamente quello.
+
+12
+00:00:40,217 --> 00:00:47,108
+Il loro spazio, pubblicato nel 1998, è IPT — e ha un compito sopra tutti gli altri:
+
+13
+00:00:47,108 --> 00:00:47,919
+i colori
+
+14
+00:00:47,919 --> 00:00:53,189
+che sembrano di un'unica tonalità devono stare su un'unica linea retta a partire
+
+15
+00:00:53,189 --> 00:00:54,000
+dall'asse neutro.
+
+16
+00:00:54,745 --> 00:00:56,919
+Le lettere nominano la ricetta.
+
+17
+00:00:56,919 --> 00:01:02,524
+I è l'intensità, la dimensione di luminosità; P è la dimensione rosso-verde,
+
+18
+00:01:02,524 --> 00:01:07,662
+dominata dalla risposta protana — la dimensione che i protanopi perdono;
+
+19
+00:01:07,662 --> 00:01:13,267
+e T è la dimensione giallo-blu, chiamata così per la risposta tritana.
+
+20
+00:01:13,267 --> 00:01:17,312
+Il nome si legge anche come Image Processing Transform — appropriato,
+
+21
+00:01:17,312 --> 00:01:22,093
+perché fu costruito per essere usato, in lavori come la mappatura della gamma.
+
+22
+00:01:22,093 --> 00:01:28,049
+Si parte da XYZ, già adattato alla luce diurna D65.
+
+23
+00:01:28,049 --> 00:01:33,369
+Una matrice di Hunt-Pointer-Estevez trasforma XYZ in LMS,
+
+24
+00:01:33,369 --> 00:01:36,028
+segnali modellati sui coni.
+
+25
+00:01:36,028 --> 00:01:42,531
+Ogni risposta viene elevata alla potenza con segno 0,43 — segno mantenuto,
+
+26
+00:01:42,531 --> 00:01:43,615
+dimensione compressa.
+
+27
+00:01:43,615 --> 00:01:49,540
+Una matrice finale le mescola in I, P e T: I va da zero a uno,
+
+28
+00:01:49,540 --> 00:01:53,984
+e P e T vanno approssimativamente da meno uno a più uno.
+
+29
+00:01:54,737 --> 00:01:55,824
+Ora il test.
+
+30
+00:01:55,824 --> 00:02:00,569
+Prendi una rampa di colori che sembrano tutti di un'unica tonalità,
+
+31
+00:02:00,569 --> 00:02:04,020
+solo sempre più saturi, e traccia dove atterrano.
+
+32
+00:02:04,020 --> 00:02:10,607
+Nel piano a* b* di Lab, la linea si piega — soprattutto nei blu.
+
+33
+00:02:10,607 --> 00:02:16,711
+Nel piano P–T di IPT, la stessa rampa atterra su una linea retta dal centro neutro,
+
+34
+00:02:16,711 --> 00:02:22,052
+perché lo spazio fu adattato a quei dati: le misure di Hung e Berns,
+
+35
+00:02:22,052 --> 00:02:25,867
+e gli insiemi a tonalità costante di Ebner e Fairchild.
+
+36
+00:02:25,867 --> 00:02:30,379
+In quei test eguagliò le correzioni di tonalità basate su tabelle,
+
+37
+00:02:30,379 --> 00:02:32,020
+costruite direttamente dai dati.
+
+38
+00:02:32,020 --> 00:02:35,148
+La correzione non ruppe il resto: luminosità,
+
+39
+00:02:35,148 --> 00:02:40,063
+croma e spaziatura di Munsell erano controlli di progetto, e tennero.
+
+40
+00:02:40,063 --> 00:02:43,201
+Quella rettilineità non è cosmetica: una mappatura di gamma
+
+41
+00:02:43,201 --> 00:02:47,734
+che sposta un colore lungo una linea di tonalità piegata cambia la tonalità
+
+42
+00:02:47,734 --> 00:02:48,780
+che intendeva proteggere.
+
+43
+00:02:49,526 --> 00:02:54,830
+IPT non è mai diventato lo standard industriale che è diventato CIELAB.
+
+44
+00:02:54,830 --> 00:02:56,736
+Nessun sistema di profili ci passa attraverso,
+
+45
+00:02:56,736 --> 00:03:00,004
+e la maggior parte del software non ne ha mai sentito parlare.
+
+46
+00:03:00,004 --> 00:03:02,178
+Ma la sua forma è sopravvissuta.
+
+47
+00:03:02,178 --> 00:03:05,499
+L'episodio precedente ha incontrato il suo discendente:
+
+48
+00:03:05,499 --> 00:03:11,668
+Dolby prese la struttura di IPT — coni, una potenza, assi opponenti —
+
+49
+00:03:11,668 --> 00:03:15,939
+e la ricostruì per il video HDR come ICtCp.
+
+50
+00:03:15,939 --> 00:03:20,230
+E OKLab, prima in questo atlante, segue la stessa architettura,
+
+51
+00:03:20,230 --> 00:03:25,380
+con il suo comportamento di tonalità adattato nella stessa tradizione della tonalità
+
+52
+00:03:25,380 --> 00:03:25,809
+costante.
+
+53
+00:03:25,809 --> 00:03:30,396
+È un'ombra lunga per uno spazio che quasi nessuno distribuisce.
+
+54
+00:03:30,396 --> 00:03:32,989
+IPT fa anche un'omissione deliberata:
+
+55
+00:03:32,989 --> 00:03:37,656
+presume che l'adattamento sia gestito prima che esso inizi.
+
+56
+00:03:37,656 --> 00:03:41,995
+Modellare le condizioni di osservazione stesse è un lavoro più grande —
+
+57
+00:03:41,995 --> 00:03:44,526
+e quel lavoro è il prossimo: CAM16.

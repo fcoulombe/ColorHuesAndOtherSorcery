@@ -1,0 +1,61 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.13,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 66 858 l 654 858 b 662 858 668 864 668 872 l 668 961 b 668 969 662 975 654 975 l 66 975 b 58 975 52 969 52 961 l 52 872 b 52 864 58 858 66 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:04.13,Cap,,0,0,0,,The correction itself is almost\Ndisappointingly simple.
+Dialogue: 0,0:00:04.13,0:00:06.93,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 110 858 l 610 858 b 618 858 624 864 624 872 l 624 961 b 624 969 618 975 610 975 l 110 975 b 102 975 96 969 96 961 l 96 872 b 96 864 102 858 110 858{\p0}
+Dialogue: 1,0:00:04.13,0:00:06.93,Cap,,0,0,0,,Warm light drives the red\Nchannel hard
+Dialogue: 0,0:00:06.93,0:00:12.06,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 45 858 l 675 858 b 683 858 689 864 689 872 l 689 961 b 689 969 683 975 675 975 l 45 975 b 37 975 31 969 31 961 l 31 872 b 31 864 37 858 45 858{\p0}
+Dialogue: 1,0:00:06.93,0:00:12.06,Cap,,0,0,0,,and starves the blue; the fix is\Ngains — green as the reference,
+Dialogue: 0,0:00:12.06,0:00:14.06,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 54 910 l 666 910 b 674 910 680 916 680 924 l 680 961 b 680 969 674 975 666 975 l 54 975 b 46 975 40 969 40 961 l 40 924 b 40 916 46 910 54 910{\p0}
+Dialogue: 1,0:00:12.06,0:00:14.06,Cap,,0,0,0,,blue multiplied up, red down —
+Dialogue: 0,0:00:14.06,0:00:19.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 67 858 l 653 858 b 661 858 667 864 667 872 l 667 961 b 667 969 661 975 653 975 l 67 975 b 59 975 53 969 53 961 l 53 872 b 53 864 59 858 67 858{\p0}
+Dialogue: 1,0:00:14.06,0:00:19.09,Cap,,0,0,0,,until a neutral surface returns\Nequal values in all three.
+Dialogue: 0,0:00:19.09,0:00:22.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 29 858 l 691 858 b 699 858 705 864 705 872 l 705 961 b 705 969 699 975 691 975 l 29 975 b 21 975 15 969 15 961 l 15 872 b 15 864 21 858 29 858{\p0}
+Dialogue: 1,0:00:19.09,0:00:22.80,Cap,,0,0,0,,Three volume knobs, set once for\Nthe whole picture.
+Dialogue: 0,0:00:22.80,0:00:25.43,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 72 910 l 648 910 b 656 910 662 916 662 924 l 662 961 b 662 969 656 975 648 975 l 72 975 b 64 975 58 969 58 961 l 58 924 b 58 916 64 910 72 910{\p0}
+Dialogue: 1,0:00:22.80,0:00:25.43,Cap,,0,0,0,,The craft is in the estimating.
+Dialogue: 0,0:00:25.43,0:00:29.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 58 858 l 662 858 b 670 858 676 864 676 872 l 676 961 b 676 969 670 975 662 975 l 58 975 b 50 975 44 969 44 961 l 44 872 b 44 864 50 858 58 858{\p0}
+Dialogue: 1,0:00:25.43,0:00:29.28,Cap,,0,0,0,,A camera on automatic white\Nbalance must guess the light's
+Dialogue: 0,0:00:29.28,0:00:31.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 79 910 l 641 910 b 649 910 655 916 655 924 l 655 961 b 655 969 649 975 641 975 l 79 975 b 71 975 65 969 65 961 l 65 924 b 65 916 71 910 79 910{\p0}
+Dialogue: 1,0:00:29.28,0:00:31.17,Cap,,0,0,0,,color from the picture alone,
+Dialogue: 0,0:00:31.17,0:00:35.30,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 54 858 l 666 858 b 674 858 680 864 680 872 l 680 961 b 680 969 674 975 666 975 l 54 975 b 46 975 40 969 40 961 l 40 872 b 40 864 46 858 54 858{\p0}
+Dialogue: 1,0:00:31.17,0:00:35.30,Cap,,0,0,0,,and its founding bet is the gray\Nworld assumption:
+Dialogue: 0,0:00:35.30,0:00:37.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 125 858 l 595 858 b 603 858 609 864 609 872 l 609 961 b 609 969 603 975 595 975 l 125 975 b 117 975 111 969 111 961 l 111 872 b 111 864 117 858 125 858{\p0}
+Dialogue: 1,0:00:35.30,0:00:37.91,Cap,,0,0,0,,a whole scene's colors,\Naveraged,
+Dialogue: 0,0:00:37.91,0:00:39.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 118 910 l 602 910 b 610 910 616 916 616 924 l 616 961 b 616 969 610 975 602 975 l 118 975 b 110 975 104 969 104 961 l 104 924 b 104 916 110 910 118 910{\p0}
+Dialogue: 1,0:00:37.91,0:00:39.54,Cap,,0,0,0,,should come out gray —
+Dialogue: 0,0:00:39.54,0:00:43.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 858 l 682 858 b 690 858 696 864 696 872 l 696 961 b 696 969 690 975 682 975 l 38 975 b 30 975 24 969 24 961 l 24 872 b 24 864 30 858 38 858{\p0}
+Dialogue: 1,0:00:39.54,0:00:43.04,Cap,,0,0,0,,so whatever tint the average has\Nmust be the light's,
+Dialogue: 0,0:00:43.04,0:00:45.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 108 910 l 612 910 b 620 910 626 916 626 924 l 626 961 b 626 969 620 975 612 975 l 108 975 b 100 975 94 969 94 961 l 94 924 b 94 916 100 910 108 910{\p0}
+Dialogue: 1,0:00:43.04,0:00:45.74,Cap,,0,0,0,,and can be divided away.
+Dialogue: 0,0:00:45.74,0:00:47.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 910 l 674 910 b 682 910 688 916 688 924 l 688 961 b 688 969 682 975 674 975 l 46 975 b 38 975 32 969 32 961 l 32 924 b 32 916 38 910 46 910{\p0}
+Dialogue: 1,0:00:45.74,0:00:47.91,Cap,,0,0,0,,The bet wins surprisingly often,
+Dialogue: 0,0:00:47.91,0:00:51.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 32 858 l 688 858 b 695 858 702 864 702 872 l 702 961 b 702 969 695 975 688 975 l 32 975 b 25 975 18 969 18 961 l 18 872 b 18 864 25 858 32 858{\p0}
+Dialogue: 1,0:00:47.91,0:00:51.98,Cap,,0,0,0,,and its failures are a catalogue of\Ngood photographs:
+Dialogue: 0,0:00:51.98,0:00:55.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 66 858 l 654 858 b 662 858 668 864 668 872 l 668 961 b 668 969 662 975 654 975 l 66 975 b 58 975 52 969 52 961 l 52 872 b 52 864 58 858 66 858{\p0}
+Dialogue: 1,0:00:51.98,0:00:55.00,Cap,,0,0,0,,fill the frame with green lawn,\Nand the camera,
+Dialogue: 0,0:00:55.00,0:00:57.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 858 l 687 858 b 695 858 701 864 701 872 l 701 961 b 701 969 695 975 687 975 l 33 975 b 25 975 19 969 19 961 l 19 872 b 19 864 25 858 33 858{\p0}
+Dialogue: 1,0:00:55.00,0:00:57.78,Cap,,0,0,0,,certain the world cannot average\Ngreen,
+Dialogue: 0,0:00:57.78,0:01:02.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 687 858 694 864 694 872 l 694 961 b 694 969 687 975 680 975 l 40 975 b 33 975 26 969 26 961 l 26 872 b 26 864 33 858 40 858{\p0}
+Dialogue: 1,0:00:57.78,0:01:02.22,Cap,,0,0,0,,drags the grass toward gray and\Npushes skin the opposite way.
+Dialogue: 0,0:01:02.22,0:01:07.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 63 858 l 657 858 b 665 858 671 864 671 872 l 671 961 b 671 969 665 975 657 975 l 63 975 b 55 975 49 969 49 961 l 49 872 b 49 864 55 858 63 858{\p0}
+Dialogue: 1,0:01:02.22,0:01:07.20,Cap,,0,0,0,,Or the failure no single setting\Ncan fix: mixed light.
+Dialogue: 0,0:01:07.20,0:01:11.06,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 51 858 l 669 858 b 677 858 683 864 683 872 l 683 961 b 683 969 677 975 669 975 l 51 975 b 43 975 37 969 37 961 l 37 872 b 37 864 43 858 51 858{\p0}
+Dialogue: 1,0:01:07.20,0:01:11.06,Cap,,0,0,0,,Stand a subject between a\Ntungsten lamp and a window —
+Dialogue: 0,0:01:11.06,0:01:13.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 910 l 674 910 b 681 910 688 916 688 924 l 688 961 b 688 969 681 975 674 975 l 46 975 b 39 975 32 969 32 961 l 32 924 b 32 916 39 910 46 910{\p0}
+Dialogue: 1,0:01:11.06,0:01:13.15,Cap,,0,0,0,,two colors of light in one frame,
+Dialogue: 0,0:01:13.15,0:01:18.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 75 858 l 645 858 b 653 858 659 864 659 872 l 659 961 b 659 969 653 975 645 975 l 75 975 b 67 975 61 969 61 961 l 61 872 b 61 864 67 858 75 858{\p0}
+Dialogue: 1,0:01:13.15,0:01:18.50,Cap,,0,0,0,,and one pair of gains can\Nneutralize either, never both.
+Dialogue: 0,0:01:18.50,0:01:22.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 41 858 l 679 858 b 686 858 693 864 693 872 l 693 961 b 693 969 686 975 679 975 l 41 975 b 34 975 27 969 27 961 l 27 872 b 27 864 34 858 41 858{\p0}
+Dialogue: 1,0:01:18.50,0:01:22.39,Cap,,0,0,0,,The professional's gray card,\Nheld up in the scene's own light,
+Dialogue: 0,0:01:22.39,0:01:28.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 689 858 695 864 695 872 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 872 b 25 864 31 858 39 858{\p0}
+Dialogue: 1,0:01:22.39,0:01:28.04,Cap,,0,0,0,,exists to end the guessing:\Nmeasure the light, do not infer it.

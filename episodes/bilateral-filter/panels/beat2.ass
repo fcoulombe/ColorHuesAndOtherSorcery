@@ -1,0 +1,67 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 689 858 695 864 695 872 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 872 b 25 864 31 858 39 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:03.35,Cap,,0,0,0,,The machinery is two Gaussians\Nmultiplied.
+Dialogue: 0,0:00:03.35,0:00:05.13,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 117 910 l 603 910 b 611 910 617 916 617 924 l 617 961 b 617 969 611 975 603 975 l 117 975 b 109 975 103 969 103 961 l 103 924 b 103 916 109 910 117 910{\p0}
+Dialogue: 1,0:00:03.35,0:00:05.13,Cap,,0,0,0,,The first is an old friend:
+Dialogue: 0,0:00:05.13,0:00:08.23,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 70 858 l 650 858 b 658 858 664 864 664 872 l 664 961 b 664 969 658 975 650 975 l 70 975 b 62 975 56 969 56 961 l 56 872 b 56 864 62 858 70 858{\p0}
+Dialogue: 1,0:00:05.13,0:00:08.23,Cap,,0,0,0,,the spatial Gaussian from the\Nblur episode,
+Dialogue: 0,0:00:08.23,0:00:10.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 120 910 l 600 910 b 608 910 614 916 614 924 l 614 961 b 614 969 608 975 600 975 l 120 975 b 112 975 106 969 106 961 l 106 924 b 106 916 112 910 120 910{\p0}
+Dialogue: 1,0:00:08.23,0:00:10.33,Cap,,0,0,0,,falling off with distance.
+Dialogue: 0,0:00:10.33,0:00:14.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 54 858 l 666 858 b 674 858 680 864 680 872 l 680 961 b 680 969 674 975 666 975 l 54 975 b 46 975 40 969 40 961 l 40 872 b 40 864 46 858 54 858{\p0}
+Dialogue: 1,0:00:10.33,0:00:14.87,Cap,,0,0,0,,The second is new: a Gaussian\Nover difference itself.
+Dialogue: 0,0:00:14.87,0:00:17.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 91 858 l 629 858 b 637 858 643 864 643 872 l 643 961 b 643 969 637 975 629 975 l 91 975 b 83 975 77 969 77 961 l 77 872 b 77 864 83 858 91 858{\p0}
+Dialogue: 1,0:00:14.87,0:00:17.91,Cap,,0,0,0,,It compares the neighbor's\Nbrightness — or its color —
+Dialogue: 0,0:00:17.91,0:00:20.05,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 132 910 l 588 910 b 595 910 602 916 602 924 l 602 961 b 602 969 595 975 588 975 l 132 975 b 125 975 118 969 118 961 l 118 924 b 118 916 125 910 132 910{\p0}
+Dialogue: 1,0:00:17.91,0:00:20.05,Cap,,0,0,0,,with the center pixel's,
+Dialogue: 0,0:00:20.05,0:00:23.12,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 108 858 l 612 858 b 620 858 626 864 626 872 l 626 961 b 626 969 620 975 612 975 l 108 975 b 100 975 94 969 94 961 l 94 872 b 94 864 100 858 108 858{\p0}
+Dialogue: 1,0:00:20.05,0:00:23.12,Cap,,0,0,0,,and its weight falls as the\Ndifference grows,
+Dialogue: 0,0:00:23.12,0:00:26.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 71 858 l 649 858 b 657 858 663 864 663 872 l 663 961 b 663 969 657 975 649 975 l 71 975 b 63 975 57 969 57 961 l 57 872 b 57 864 63 858 71 858{\p0}
+Dialogue: 1,0:00:23.12,0:00:26.50,Cap,,0,0,0,,on its own scale, with its own\Nsigma.
+Dialogue: 0,0:00:26.50,0:00:30.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 53 858 l 667 858 b 674 858 681 864 681 872 l 681 961 b 681 969 674 975 667 975 l 53 975 b 46 975 39 969 39 961 l 39 872 b 39 864 46 858 53 858{\p0}
+Dialogue: 1,0:00:26.50,0:00:30.02,Cap,,0,0,0,,A neighbor's final weight is the\Nproduct of the two.
+Dialogue: 0,0:00:30.02,0:00:32.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 76 910 l 644 910 b 651 910 658 916 658 924 l 658 961 b 658 969 651 975 644 975 l 76 975 b 69 975 62 969 62 961 l 62 924 b 62 916 69 910 76 910{\p0}
+Dialogue: 1,0:00:30.02,0:00:32.91,Cap,,0,0,0,,Near and similar: full weight.
+Dialogue: 0,0:00:32.91,0:00:36.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 858 l 671 858 b 679 858 685 864 685 872 l 685 961 b 685 969 679 975 671 975 l 49 975 b 41 975 35 969 35 961 l 35 872 b 35 864 41 858 49 858{\p0}
+Dialogue: 1,0:00:32.91,0:00:36.67,Cap,,0,0,0,,Near but different: strangled by\Nthe difference term.
+Dialogue: 0,0:00:36.67,0:00:40.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 64 858 l 656 858 b 663 858 670 864 670 872 l 670 961 b 670 969 663 975 656 975 l 64 975 b 57 975 50 969 50 961 l 50 872 b 50 864 57 858 64 858{\p0}
+Dialogue: 1,0:00:36.67,0:00:40.98,Cap,,0,0,0,,Far but identical: faded by the\Ndistance term.
+Dialogue: 0,0:00:40.98,0:00:44.56,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 41 858 l 679 858 b 687 858 693 864 693 872 l 693 961 b 693 969 687 975 679 975 l 41 975 b 33 975 27 969 27 961 l 27 872 b 27 864 33 858 41 858{\p0}
+Dialogue: 1,0:00:40.98,0:00:44.56,Cap,,0,0,0,,On a color picture the difference\Nis measured across all three
+Dialogue: 0,0:00:44.56,0:00:48.13,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 692 858 699 864 699 872 l 699 961 b 699 969 692 975 685 975 l 35 975 b 28 975 21 969 21 961 l 21 872 b 21 864 28 858 35 858{\p0}
+Dialogue: 1,0:00:44.56,0:00:48.13,Cap,,0,0,0,,channels together, so a neighbor\Nthat matches in brightness
+Dialogue: 0,0:00:48.13,0:00:52.06,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 858 l 678 858 b 685 858 692 864 692 872 l 692 961 b 692 969 685 975 678 975 l 42 975 b 35 975 28 969 28 961 l 28 872 b 28 864 35 858 42 858{\p0}
+Dialogue: 1,0:00:48.13,0:00:52.06,Cap,,0,0,0,,but clashes in hue is discounted\Ntoo.
+Dialogue: 0,0:00:52.06,0:00:53.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 78 910 l 642 910 b 649 910 656 916 656 924 l 656 961 b 656 969 649 975 642 975 l 78 975 b 71 975 64 969 64 961 l 64 924 b 64 916 71 910 78 910{\p0}
+Dialogue: 1,0:00:52.06,0:00:53.59,Cap,,0,0,0,,Then the average is taken —
+Dialogue: 0,0:00:53.59,0:00:57.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 140 858 l 580 858 b 588 858 594 864 594 872 l 594 961 b 594 969 588 975 580 975 l 140 975 b 132 975 126 969 126 961 l 126 872 b 126 864 132 858 140 858{\p0}
+Dialogue: 1,0:00:53.59,0:00:57.24,Cap,,0,0,0,,and here the per-pixel\Nbookkeeping shows.
+Dialogue: 0,0:00:57.24,0:01:00.76,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 84 858 l 636 858 b 643 858 650 864 650 872 l 650 961 b 650 969 643 975 636 975 l 84 975 b 77 975 70 969 70 961 l 70 872 b 70 864 77 858 84 858{\p0}
+Dialogue: 1,0:00:57.24,0:01:00.76,Cap,,0,0,0,,A fixed kernel's weights are\Nnormalized in advance,
+Dialogue: 0,0:01:00.76,0:01:04.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 99 858 l 621 858 b 628 858 635 864 635 872 l 635 961 b 635 969 628 975 621 975 l 99 975 b 92 975 85 969 85 961 l 85 872 b 85 864 92 858 99 858{\p0}
+Dialogue: 1,0:01:00.76,0:01:04.11,Cap,,0,0,0,,arranged to sum to one by\Nconstruction.
+Dialogue: 0,0:01:04.11,0:01:07.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 47 858 l 673 858 b 680 858 687 864 687 872 l 687 961 b 687 969 680 975 673 975 l 47 975 b 40 975 33 969 33 961 l 33 872 b 33 864 40 858 47 858{\p0}
+Dialogue: 1,0:01:04.11,0:01:07.87,Cap,,0,0,0,,The bilateral filter's weights are\Ndifferent at every pixel,
+Dialogue: 0,0:01:07.87,0:01:11.56,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 80 858 l 640 858 b 647 858 654 864 654 872 l 654 961 b 654 969 647 975 640 975 l 80 975 b 73 975 66 969 66 961 l 66 872 b 66 864 73 858 80 858{\p0}
+Dialogue: 1,0:01:07.87,0:01:11.56,Cap,,0,0,0,,so they are re-normalized at\Nevery pixel:
+Dialogue: 0,0:01:11.56,0:01:13.56,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 32 910 l 688 910 b 696 910 702 916 702 924 l 702 961 b 702 969 696 975 688 975 l 32 975 b 24 975 18 969 18 961 l 18 924 b 18 916 24 910 32 910{\p0}
+Dialogue: 1,0:01:11.56,0:01:13.56,Cap,,0,0,0,,each output is the weighted sum,
+Dialogue: 0,0:01:13.56,0:01:17.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 858 l 687 858 b 695 858 701 864 701 872 l 701 961 b 701 969 695 975 687 975 l 33 975 b 25 975 19 969 19 961 l 19 872 b 19 864 25 858 33 858{\p0}
+Dialogue: 1,0:01:13.56,0:01:17.54,Cap,,0,0,0,,divided by the sum of that pixel's\Nown weights.
+Dialogue: 0,0:01:17.54,0:01:22.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 88 858 l 632 858 b 640 858 646 864 646 872 l 646 961 b 646 969 640 975 632 975 l 88 975 b 80 975 74 969 74 961 l 74 872 b 74 864 80 858 88 858{\p0}
+Dialogue: 1,0:01:17.54,0:01:22.46,Cap,,0,0,0,,That is also why this is not,\Nstrictly, a convolution at all.
+Dialogue: 0,0:01:22.46,0:01:25.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 910 l 685 910 b 693 910 699 916 699 924 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 924 b 21 916 27 910 35 910{\p0}
+Dialogue: 1,0:01:22.46,0:01:25.44,Cap,,0,0,0,,There is no single kernel to slide.
+Dialogue: 0,0:01:25.44,0:01:28.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 77 858 l 643 858 b 651 858 657 864 657 872 l 657 961 b 657 969 651 975 643 975 l 77 975 b 69 975 63 969 63 961 l 63 872 b 63 864 69 858 77 858{\p0}
+Dialogue: 1,0:01:25.44,0:01:28.98,Cap,,0,0,0,,The filter carries a recipe for\Ninventing a kernel —
+Dialogue: 0,0:01:28.98,0:01:32.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 858 l 687 858 b 695 858 701 864 701 872 l 701 961 b 701 969 695 975 687 975 l 33 975 b 25 975 19 969 19 961 l 19 872 b 19 864 25 858 33 858{\p0}
+Dialogue: 1,0:01:28.98,0:01:32.98,Cap,,0,0,0,,and invents a new one millions of\Ntimes per picture.

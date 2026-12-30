@@ -1,0 +1,303 @@
+1
+00:00:00,000 --> 00:00:03,142
+Demandez à un peintre comment poser un paysage sur une toile,
+
+2
+00:00:03,142 --> 00:00:06,283
+et la méthode est plus vieille que la peinture à l'huile.
+
+3
+00:00:06,283 --> 00:00:09,717
+Peignez d'abord le ciel et les montagnes lointaines.
+
+4
+00:00:09,717 --> 00:00:11,783
+Puis les prairies devant elles.
+
+5
+00:00:11,783 --> 00:00:14,261
+Puis les arbres devant celles-ci.
+
+6
+00:00:14,261 --> 00:00:17,171
+Là où une chose plus proche a sa place,
+
+7
+00:00:17,171 --> 00:00:22,022
+elle recouvre simplement ce qui est déjà là — le peintre n'a jamais à effacer.
+
+8
+00:00:22,022 --> 00:00:24,784
+En mille neuf cent soixante-douze, Martin Newell,
+
+9
+00:00:24,784 --> 00:00:29,912
+Richard Newell et Tom Sancha ont proposé la même méthode pour les ordinateurs,
+
+10
+00:00:29,912 --> 00:00:32,674
+pour résoudre le problème des surfaces cachées.
+
+11
+00:00:32,674 --> 00:00:37,054
+Leur algorithme trie la scène par profondeur et la dessine d'arrière en avant,
+
+12
+00:00:37,054 --> 00:00:40,087
+le plus lointain d'abord, le plus proche en dernier.
+
+13
+00:00:40,087 --> 00:00:44,152
+La méthode a pris le nom du peintre : l'algorithme du peintre.
+
+14
+00:00:44,152 --> 00:00:45,854
+On l'appelle tri par profondeur,
+
+15
+00:00:45,854 --> 00:00:49,598
+et il répond à la question posée par l'épisode précédent :
+
+16
+00:00:49,598 --> 00:00:54,022
+étant donné des couches qui se chevauchent, dans quel ordre les dessine-t-on ?
+
+17
+00:00:54,965 --> 00:01:00,095
+Le tri a l'air d'exiger des distances exactes, et ce n'est pas le cas.
+
+18
+00:01:00,095 --> 00:01:03,766
+Il pose une question plus simple, encore et encore :
+
+19
+00:01:03,766 --> 00:01:06,704
+cet objet cache-t-il une partie de celui-là ?
+
+20
+00:01:06,704 --> 00:01:10,965
+Si oui, l'objet qui cache doit être peint plus tard.
+
+21
+00:01:10,965 --> 00:01:13,921
+L'ordre résultant s'appelle un ordre de profondeur,
+
+22
+00:01:13,921 --> 00:01:16,878
+et il n'a qu'à respecter l'occlusion —
+
+23
+00:01:16,878 --> 00:01:19,412
+montagnes avant prairies avant arbres fonctionne,
+
+24
+00:01:19,412 --> 00:01:22,791
+parce qu'aucune prairie ne cache jamais un arbre.
+
+25
+00:01:22,791 --> 00:01:24,495
+Aucune comptabilité par pixel,
+
+26
+00:01:24,495 --> 00:01:28,330
+aucune profondeur stockée pour chaque point de l'écran —
+
+27
+00:01:28,330 --> 00:01:31,313
+juste une liste triée et une toile.
+
+28
+00:01:31,313 --> 00:01:34,248
+Le prix se paie en travail, à la place.
+
+29
+00:01:34,248 --> 00:01:37,421
+L'algorithme peint chaque partie de chaque polygone,
+
+30
+00:01:37,421 --> 00:01:40,595
+y compris les parties qui finiront enterrées.
+
+31
+00:01:40,595 --> 00:01:41,665
+Dans une scène dense,
+
+32
+00:01:41,665 --> 00:01:45,678
+la plupart de ce qui se dessine ne se dessine que pour être recouvert —
+
+33
+00:01:45,678 --> 00:01:46,748
+de la peinture gaspillée.
+
+34
+00:01:47,676 --> 00:01:51,905
+L'ordre d'arrière en avant cache une hypothèse silencieuse :
+
+35
+00:01:51,905 --> 00:01:53,785
+qu'un ordre valide existe.
+
+36
+00:01:53,785 --> 00:01:55,524
+Parfois, il n'existe pas.
+
+37
+00:01:55,524 --> 00:01:58,871
+Trois longs polygones peuvent se chevaucher en anneau —
+
+38
+00:01:58,871 --> 00:02:03,705
+le premier couvre le deuxième, le deuxième couvre le troisième, et le troisième,
+
+39
+00:02:03,705 --> 00:02:05,937
+bouclant la boucle, couvre le premier.
+
+40
+00:02:05,937 --> 00:02:11,081
+Demandez lequel se peint en dernier et chaque réponse est fausse ;
+
+41
+00:02:11,081 --> 00:02:13,654
+l'anneau n'a ni arrière ni avant.
+
+42
+00:02:13,654 --> 00:02:15,214
+Deux polygones peuvent se transpercer,
+
+43
+00:02:15,214 --> 00:02:18,023
+se croisant comme deux cartes enfoncées l'une dans l'autre,
+
+44
+00:02:18,023 --> 00:02:21,767
+de sorte que chacun est devant sur une partie de leur chevauchement
+
+45
+00:02:21,767 --> 00:02:23,328
+et derrière sur le reste.
+
+46
+00:02:23,328 --> 00:02:26,244
+Aucun tri ne répare ni l'un ni l'autre cas,
+
+47
+00:02:26,244 --> 00:02:30,133
+parce que le problème n'est pas l'ordre — ce sont les pièces.
+
+48
+00:02:30,133 --> 00:02:32,655
+Le sauvetage standard consiste à couper :
+
+49
+00:02:32,655 --> 00:02:36,619
+diviser les polygones fautifs le long de leurs intersections jusqu'à ce
+
+50
+00:02:36,619 --> 00:02:39,502
+que chaque pièce ait une place sans ambiguïté.
+
+51
+00:02:39,502 --> 00:02:43,402
+La version étendue de l'algorithme, celle de Newell lui-même, fait exactement cela,
+
+52
+00:02:43,402 --> 00:02:46,002
+testant et coupant au fur et à mesure.
+
+53
+00:02:47,032 --> 00:02:50,858
+Alors, pourquoi un algorithme qui peut se briser survit-il ?
+
+54
+00:02:50,858 --> 00:02:54,141
+Parce que dès que l'alpha entre en scène,
+
+55
+00:02:54,141 --> 00:02:58,246
+l'ordre du peintre n'est pas une option parmi d'autres —
+
+56
+00:02:58,246 --> 00:03:01,119
+c'est le seul ordre que l'arithmétique permette.
+
+57
+00:03:01,119 --> 00:03:05,604
+Pour une surface opaque, la couleur la plus proche est toute la réponse,
+
+58
+00:03:05,604 --> 00:03:09,054
+dans n'importe quel ordre — sans qu'aucune séquence soit requise.
+
+59
+00:03:09,054 --> 00:03:13,867
+Une surface transparente n'a pas de réponse entière : sa couleur est un mélange,
+
+60
+00:03:13,867 --> 00:03:17,649
+en partie la sienne et en partie ce qui transparaît —
+
+61
+00:03:17,649 --> 00:03:22,119
+et un mélange ne peut pas se calculer avant que ses ingrédients existent.
+
+62
+00:03:22,119 --> 00:03:25,121
+Imaginez un verre teinté devant l'intérieur d'une voiture :
+
+63
+00:03:25,121 --> 00:03:29,458
+la couleur du pixel du verre est sa teinte fondue avec le siège
+
+64
+00:03:29,458 --> 00:03:31,793
+et le tableau de bord derrière lui.
+
+65
+00:03:31,793 --> 00:03:36,554
+La couleur de fond est une entrée de l'arithmétique, pas un décor.
+
+66
+00:03:36,554 --> 00:03:42,162
+Peignez d'abord l'intérieur, le verre par-dessus, et le mélange a ce qu'il lui faut.
+
+67
+00:03:42,162 --> 00:03:47,284
+Peignez le verre d'abord et il n'a rien avec quoi se fondre —
+
+68
+00:03:47,284 --> 00:03:51,619
+peignez l'intérieur après, et la peinture opaque enterre le verre complètement.
+
+69
+00:03:51,619 --> 00:03:56,327
+Over n'est pas commutative — échangez les couches et le résultat change,
+
+70
+00:03:56,327 --> 00:03:59,858
+parce que la couverture avant se dépense en premier.
+
+71
+00:03:59,858 --> 00:04:07,063
+Alors, partout où l'alpha est en jeu — verre, fumée, sprites — l'ordre est forcé :
+
+72
+00:04:07,063 --> 00:04:09,315
+d'arrière en avant, puis fondre.
+
+73
+00:04:09,315 --> 00:04:14,124
+Les moteurs de rendu règlent le monde opaque avec le tampon Z, pixel par pixel,
+
+74
+00:04:14,124 --> 00:04:17,010
+puis font cela pour tout ce qui est transparent.
+
+75
+00:04:17,010 --> 00:04:21,708
+L'algorithme de mille neuf cent soixante-douze survit partout où les images
+
+76
+00:04:21,708 --> 00:04:24,271
+s'empilent au lieu de se sculpter.

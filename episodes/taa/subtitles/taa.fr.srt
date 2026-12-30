@@ -1,0 +1,303 @@
+1
+00:00:00,000 --> 00:00:05,565
+L'anti-crénelage temporel a un problème d'identité, alors réglons-le d'abord.
+
+2
+00:00:05,565 --> 00:00:08,652
+Le nom a servi à deux choses différentes.
+
+3
+00:00:08,652 --> 00:00:13,609
+La plus ancienne est toute une classe de techniques contre le crénelage temporel
+
+4
+00:00:13,609 --> 00:00:17,804
+lui-même — l'effet de roue de chariot de l'épisode cent neuf,
+
+5
+00:00:17,804 --> 00:00:22,761
+les roues qui tournent à l'envers, le mouvement qui stroboscope d'image en image.
+
+6
+00:00:22,761 --> 00:00:26,272
+Sa boîte à outils était l'exposition et le flou :
+
+7
+00:00:26,272 --> 00:00:29,783
+simuler la traînée qu'un appareil donne à une roue rapide.
+
+8
+00:00:29,783 --> 00:00:33,819
+La technique moderne qui porte le nom — formellement,
+
+9
+00:00:33,819 --> 00:00:36,062
+le suréchantillonnage amorti temporellement —
+
+10
+00:00:36,062 --> 00:00:38,304
+est une méthode d'anti-crénelage spatial.
+
+11
+00:00:38,304 --> 00:00:41,873
+Son résumé en une ligne : le suréchantillonnage est la référence,
+
+12
+00:00:41,873 --> 00:00:46,739
+et personne ne peut se le payer — alors étalez son coût dans le temps.
+
+13
+00:00:46,739 --> 00:00:50,150
+Prenez quelques échantillons cette image, quelques autres la suivante,
+
+14
+00:00:50,150 --> 00:00:52,804
+et gardez le travail de chaque image,
+
+15
+00:00:52,804 --> 00:00:55,457
+fondu dans l'image que vous regardez maintenant.
+
+16
+00:00:55,457 --> 00:00:59,587
+Les premières vitrines furent Halo: Reach et Crysis 2.
+
+17
+00:00:59,587 --> 00:01:04,563
+En une décennie, elle était devenue la réponse par défaut du rendu temps réel —
+
+18
+00:01:04,563 --> 00:01:07,217
+l'anti-crénelage le plus répandu dans les moteurs modernes.
+
+19
+00:01:07,949 --> 00:01:12,645
+Son moteur est une imperfection délibérée appelée jitter.
+
+20
+00:01:12,645 --> 00:01:17,836
+À chaque image, la scène est rendue décalée d'une fraction de pixel — un petit coup,
+
+21
+00:01:17,836 --> 00:01:20,755
+de côté et vers le haut ou le bas,
+
+22
+00:01:20,755 --> 00:01:23,675
+suivant un motif conçu pour répartir les coups uniformément,
+
+23
+00:01:23,675 --> 00:01:25,297
+comme la suite de Halton.
+
+24
+00:01:25,297 --> 00:01:26,377
+Image après image,
+
+25
+00:01:26,377 --> 00:01:30,697
+chaque pixel est échantillonné à une position légèrement différente en lui-même :
+
+26
+00:01:30,697 --> 00:01:34,297
+cette image près du centre, la suivante vers un coin.
+
+27
+00:01:34,297 --> 00:01:37,232
+Seul, cela ferait simplement trembler l'image.
+
+28
+00:01:37,232 --> 00:01:41,678
+À la place, le moteur de rendu garde un tampon d'historique —
+
+29
+00:01:41,678 --> 00:01:46,123
+l'image accumulée des images précédentes — et fond chaque nouvelle image dedans.
+
+30
+00:01:46,123 --> 00:01:49,638
+Les échantillons sont amortis — payés par versements —
+
+31
+00:01:49,638 --> 00:01:55,887
+et une scène immobile converge vers la réponse en force brute à à peine plus d'un
+
+32
+00:01:55,887 --> 00:01:57,058
+échantillon par image.
+
+33
+00:01:57,058 --> 00:02:00,710
+Gardez la caméra immobile et, en quelques images,
+
+34
+00:02:00,710 --> 00:02:04,819
+l'image a rassemblé ses dizaines d'échantillons et s'est stabilisée.
+
+35
+00:02:04,819 --> 00:02:08,367
+Coupez vers un nouveau plan et le tampon repart de zéro —
+
+36
+00:02:08,367 --> 00:02:11,914
+voilà pourquoi la première image après une coupure est la plus rugueuse
+
+37
+00:02:11,914 --> 00:02:13,688
+que le TAA vous montrera jamais.
+
+38
+00:02:14,372 --> 00:02:18,024
+Le hic, c'est que le monde ne reste pas en place.
+
+39
+00:02:18,024 --> 00:02:22,263
+La surface sous un pixel cette image était ailleurs l'image d'avant —
+
+40
+00:02:22,263 --> 00:02:25,089
+la caméra a bougé, le personnage a couru.
+
+41
+00:02:25,089 --> 00:02:27,437
+Alors le moteur de rendu reprojette.
+
+42
+00:02:27,437 --> 00:02:31,518
+Chaque pixel porte une vélocité, enregistrée au moment où il est dessiné,
+
+43
+00:02:31,518 --> 00:02:34,918
+indiquant où sa surface était une image plus tôt —
+
+44
+00:02:34,918 --> 00:02:36,618
+et cette comptabilité couvre tout,
+
+45
+00:02:36,618 --> 00:02:42,059
+y compris le mouvement que rien dans la scène n'a fait : quand la caméra pivote,
+
+46
+00:02:42,059 --> 00:02:45,459
+chaque surface gagne une vélocité du seul fait du pivotement.
+
+47
+00:02:45,459 --> 00:02:50,228
+L'historique est récupéré à cette ancienne adresse, pas à la même position d'écran,
+
+48
+00:02:50,228 --> 00:02:54,263
+si bien que l'historique d'un personnage qui court suit le personnage.
+
+49
+00:02:54,263 --> 00:02:56,546
+Mais l'historique ment aussi.
+
+50
+00:02:56,546 --> 00:03:00,372
+Un mur révélé cette image, caché derrière un camion l'image d'avant,
+
+51
+00:03:00,372 --> 00:03:03,851
+n'a aucun passé honnête — allez le chercher quand même,
+
+52
+00:03:03,851 --> 00:03:06,981
+et les couleurs du camion s'étalent sur le mur.
+
+53
+00:03:06,981 --> 00:03:08,633
+C'est le ghosting.
+
+54
+00:03:08,633 --> 00:03:12,324
+Alors chaque échantillon d'historique est contre-interrogé avant d'être cru —
+
+55
+00:03:12,324 --> 00:03:14,908
+sa profondeur contre les profondeurs désormais enregistrées,
+
+56
+00:03:14,908 --> 00:03:18,968
+sa couleur contre les couleurs qui entourent le pixel aujourd'hui —
+
+57
+00:03:18,968 --> 00:03:22,289
+et en cas d'échec, l'historique est rejeté, ou bridé,
+
+58
+00:03:22,289 --> 00:03:25,242
+et le pixel repart de cette image seule.
+
+59
+00:03:26,080 --> 00:03:28,828
+Ratez le contre-interrogatoire dans un sens,
+
+60
+00:03:28,828 --> 00:03:32,950
+et des fantômes traînent derrière tout ce qui bouge.
+
+61
+00:03:32,950 --> 00:03:35,950
+Ratez-le dans l'autre — rejetez trop avidement —
+
+62
+00:03:35,950 --> 00:03:40,450
+et l'accumulation ne se construit jamais : vous voilà revenu aux escaliers.
+
+63
+00:03:40,450 --> 00:03:45,113
+Fondre l'historique est une sorte de moyenne, et moyenner adoucit :
+
+64
+00:03:45,113 --> 00:03:49,776
+les images TAA sont notoirement molles, un peu étalées en mouvement.
+
+65
+00:03:49,776 --> 00:03:54,190
+Et les choses transparentes — fumée, verre, particules, reflets —
+
+66
+00:03:54,190 --> 00:03:59,928
+portent des vélocités peu fiables, alors c'est là que les artefacts se rassemblent.
+
+67
+00:03:59,928 --> 00:04:03,661
+Elle exige aussi des réglages — par jeu, par scène, par effet —
+
+68
+00:04:03,661 --> 00:04:06,819
+comme les méthodes plus anciennes ne l'ont jamais demandé à personne.
+
+69
+00:04:06,819 --> 00:04:08,645
+Et pourtant elle a gagné.
+
+70
+00:04:08,645 --> 00:04:13,884
+Elle travaille main dans la main avec le rendu différé qui a brisé le MSAA.
+
+71
+00:04:13,884 --> 00:04:17,645
+Elle lisse le crénelage de shader en même temps que les silhouettes.
+
+72
+00:04:17,645 --> 00:04:22,651
+Voilà qui clôt l'arc de cette section : la force brute, puis la couverture,
+
+73
+00:04:22,651 --> 00:04:24,797
+puis la devinette, puis la mémoire.
+
+74
+00:04:24,797 --> 00:04:26,819
+Quatre réponses à une loi —
+
+75
+00:04:26,819 --> 00:04:30,863
+vous ne pouvez pas montrer un détail plus fin que vos échantillons.
+
+76
+00:04:30,863 --> 00:04:34,602
+Vous pouvez seulement choisir où, et quand, les dépenser.

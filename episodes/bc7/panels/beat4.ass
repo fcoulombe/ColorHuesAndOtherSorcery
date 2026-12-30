@@ -1,0 +1,61 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 858 l 684 858 b 692 858 698 864 698 872 l 698 961 b 698 969 692 975 684 975 l 36 975 b 28 975 22 969 22 961 l 22 872 b 22 864 28 858 36 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:04.09,Cap,,0,0,0,,Alpha gets three treatments, and\Nthe mode chooses among them.
+Dialogue: 0,0:00:04.09,0:00:08.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 858 l 689 858 b 697 858 703 864 703 872 l 703 961 b 703 969 697 975 689 975 l 31 975 b 23 975 17 969 17 961 l 17 872 b 17 864 23 858 31 858{\p0}
+Dialogue: 1,0:00:04.09,0:00:08.17,Cap,,0,0,0,,Some blocks spend nothing on it:\Nalpha decodes as fully opaque,
+Dialogue: 0,0:00:08.17,0:00:10.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 90 910 l 630 910 b 637 910 644 916 644 924 l 644 961 b 644 969 637 975 630 975 l 90 975 b 83 975 76 969 76 961 l 76 924 b 76 916 83 910 90 910{\p0}
+Dialogue: 1,0:00:08.17,0:00:10.80,Cap,,0,0,0,,and every bit goes to color.
+Dialogue: 0,0:00:10.80,0:00:13.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 858 l 678 858 b 686 858 692 864 692 872 l 692 961 b 692 969 686 975 678 975 l 42 975 b 34 975 28 969 28 961 l 28 872 b 28 864 34 858 42 858{\p0}
+Dialogue: 1,0:00:10.80,0:00:13.46,Cap,,0,0,0,,Some interpolate alpha together\Nwith color,
+Dialogue: 0,0:00:13.46,0:00:17.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 858 l 687 858 b 694 858 701 864 701 872 l 701 961 b 701 969 694 975 687 975 l 33 975 b 26 975 19 969 19 961 l 19 872 b 19 864 26 858 33 858{\p0}
+Dialogue: 1,0:00:13.46,0:00:17.89,Cap,,0,0,0,,from the same endpoints, when\Ntransparency follows the picture.
+Dialogue: 0,0:00:17.89,0:00:20.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 119 858 l 601 858 b 608 858 615 864 615 872 l 615 961 b 615 969 608 975 601 975 l 119 975 b 112 975 105 969 105 961 l 105 872 b 105 864 112 858 119 858{\p0}
+Dialogue: 1,0:00:17.89,0:00:20.00,Cap,,0,0,0,,And some encode alpha\Nseparately,
+Dialogue: 0,0:00:20.00,0:00:24.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 693 858 699 864 699 872 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 872 b 21 864 27 858 35 858{\p0}
+Dialogue: 1,0:00:20.00,0:00:24.15,Cap,,0,0,0,,as its own scalar channel with its\Nown endpoints and indices —
+Dialogue: 0,0:00:24.15,0:00:28.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 858 l 671 858 b 679 858 685 864 685 872 l 685 961 b 685 969 679 975 671 975 l 49 975 b 41 975 35 969 35 961 l 35 872 b 35 864 41 858 49 858{\p0}
+Dialogue: 1,0:00:24.15,0:00:28.02,Cap,,0,0,0,,with two rotation bits that swap\Nwhich channel plays
+Dialogue: 0,0:00:28.02,0:00:31.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 70 858 l 650 858 b 658 858 664 864 664 872 l 664 961 b 664 969 658 975 650 975 l 70 975 b 62 975 56 969 56 961 l 56 872 b 56 864 62 858 70 858{\p0}
+Dialogue: 1,0:00:28.02,0:00:31.39,Cap,,0,0,0,,that separate role, so the odd\Nchannel out is handled,
+Dialogue: 0,0:00:31.39,0:00:33.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 206 910 l 514 910 b 521 910 528 916 528 924 l 528 961 b 528 969 521 975 514 975 l 206 975 b 199 975 192 969 192 961 l 192 924 b 192 916 199 910 206 910{\p0}
+Dialogue: 1,0:00:31.39,0:00:33.24,Cap,,0,0,0,,whichever it is.
+Dialogue: 0,0:00:33.24,0:00:36.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 688 858 694 864 694 872 l 694 961 b 694 969 688 975 680 975 l 40 975 b 32 975 26 969 26 961 l 26 872 b 26 864 32 858 40 858{\p0}
+Dialogue: 1,0:00:33.24,0:00:36.72,Cap,,0,0,0,,Put the toolbox together — eight\Nmodes, partitions,
+Dialogue: 0,0:00:36.72,0:00:39.37,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 858 l 677 858 b 684 858 691 864 691 872 l 691 961 b 691 969 684 975 677 975 l 43 975 b 36 975 29 969 29 961 l 29 872 b 29 864 36 858 43 858{\p0}
+Dialogue: 1,0:00:36.72,0:00:39.37,Cap,,0,0,0,,precise endpoints, honest alpha\N—
+Dialogue: 0,0:00:39.37,0:00:43.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 79 858 l 641 858 b 649 858 655 864 655 872 l 655 961 b 655 969 649 975 641 975 l 79 975 b 71 975 65 969 65 961 l 65 872 b 65 864 71 858 79 858{\p0}
+Dialogue: 1,0:00:39.37,0:00:43.11,Cap,,0,0,0,,and the result is the desktop\Nquality standard for color
+Dialogue: 0,0:00:43.11,0:00:46.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 53 910 l 667 910 b 675 910 681 916 681 924 l 681 961 b 681 969 675 975 667 975 l 53 975 b 45 975 39 969 39 961 l 39 924 b 39 916 45 910 53 910{\p0}
+Dialogue: 1,0:00:43.11,0:00:46.52,Cap,,0,0,0,,textures: at eight bits per texel,
+Dialogue: 0,0:00:46.52,0:00:49.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 50 858 l 670 858 b 677 858 684 864 684 872 l 684 961 b 684 969 677 975 670 975 l 50 975 b 43 975 36 969 36 961 l 36 872 b 36 864 43 858 50 858{\p0}
+Dialogue: 1,0:00:46.52,0:00:49.17,Cap,,0,0,0,,an encoder lands close enough\Nto the original
+Dialogue: 0,0:00:49.17,0:00:53.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 45 858 l 675 858 b 683 858 689 864 689 872 l 689 961 b 689 969 683 975 675 975 l 45 975 b 37 975 31 969 31 961 l 31 872 b 31 864 37 858 45 858{\p0}
+Dialogue: 1,0:00:49.17,0:00:53.85,Cap,,0,0,0,,that albedo maps in engines are\Nstored this way by default.
+Dialogue: 0,0:00:53.85,0:00:54.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 207 910 l 513 910 b 520 910 527 916 527 924 l 527 961 b 527 969 520 975 513 975 l 207 975 b 200 975 193 969 193 961 l 193 924 b 193 916 200 910 207 910{\p0}
+Dialogue: 1,0:00:53.85,0:00:54.74,Cap,,0,0,0,,It has a sibling.
+Dialogue: 0,0:00:54.74,0:00:59.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 54 858 l 666 858 b 673 858 680 864 680 872 l 680 961 b 680 969 673 975 666 975 l 54 975 b 47 975 40 969 40 961 l 40 872 b 40 864 47 858 54 858{\p0}
+Dialogue: 1,0:00:54.74,0:00:59.24,Cap,,0,0,0,,BC6H, from the HDR color data\Nstory,
+Dialogue: 0,0:00:59.24,0:01:04.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 858 l 684 858 b 692 858 698 864 698 872 l 698 961 b 698 969 692 975 684 975 l 36 975 b 28 975 22 969 22 961 l 22 872 b 22 864 28 858 36 858{\p0}
+Dialogue: 1,0:00:59.24,0:01:04.61,Cap,,0,0,0,,is the BPTC family turned toward\Nlight itself,
+Dialogue: 0,0:01:04.61,0:01:08.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 858 l 671 858 b 678 858 685 864 685 872 l 685 961 b 685 969 678 975 671 975 l 49 975 b 42 975 35 969 35 961 l 35 872 b 35 864 42 858 49 858{\p0}
+Dialogue: 1,0:01:04.61,0:01:08.24,Cap,,0,0,0,,its endpoints half floats instead\Nof fixed point.
+Dialogue: 0,0:01:08.24,0:01:11.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 67 858 l 653 858 b 661 858 667 864 667 872 l 667 961 b 667 969 661 975 653 975 l 67 975 b 59 975 53 969 53 961 l 53 872 b 53 864 59 858 67 858{\p0}
+Dialogue: 1,0:01:08.24,0:01:11.91,Cap,,0,0,0,,BC7 is the counterpart for the\Nfinished picture —
+Dialogue: 0,0:01:11.91,0:01:14.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 98 910 l 622 910 b 629 910 636 916 636 924 l 636 961 b 636 969 629 975 622 975 l 98 975 b 91 975 84 969 84 961 l 84 924 b 84 916 91 910 98 910{\p0}
+Dialogue: 1,0:01:11.91,0:01:14.70,Cap,,0,0,0,,color as the eye will see it.
+Dialogue: 0,0:01:14.70,0:01:18.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 858 l 689 858 b 696 858 703 864 703 872 l 703 961 b 703 969 696 975 689 975 l 31 975 b 24 975 17 969 17 961 l 17 872 b 17 864 24 858 31 858{\p0}
+Dialogue: 1,0:01:14.70,0:01:18.44,Cap,,0,0,0,,Everything so far has squeezed a\Nstill picture.
+Dialogue: 0,0:01:18.44,0:01:21.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 858 l 689 858 b 697 858 703 864 703 872 l 703 961 b 703 969 697 975 689 975 l 31 975 b 23 975 17 969 17 961 l 17 872 b 17 864 23 858 31 858{\p0}
+Dialogue: 1,0:01:18.44,0:01:21.17,Cap,,0,0,0,,Video has one more dimension to\Nsqueeze —
+Dialogue: 0,0:01:21.17,0:01:23.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 676 858 682 864 682 872 l 682 961 b 682 969 676 975 668 975 l 52 975 b 44 975 38 969 38 961 l 38 872 b 38 864 44 858 52 858{\p0}
+Dialogue: 1,0:01:21.17,0:01:23.98,Cap,,0,0,0,,and that is where video codecs\Ncome in.

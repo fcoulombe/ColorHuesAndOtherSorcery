@@ -1,0 +1,411 @@
+1
+00:00:10,000 --> 00:00:14,283
+Every texture in this series — the photographs of Episode 8,
+
+2
+00:00:14,283 --> 00:00:18,957
+the video planes of Episode 13 — ends up in the same place:
+
+3
+00:00:18,957 --> 00:00:22,239
+a shader asks, for one screen pixel,
+
+4
+00:00:22,239 --> 00:00:25,370
+what color does the texture have right here?
+
+5
+00:00:25,370 --> 00:00:30,348
+And right here almost never means exactly on a texel.
+
+6
+00:00:30,348 --> 00:00:34,391
+A texture is a grid of stored samples — texels —
+
+7
+00:00:34,391 --> 00:00:36,413
+each one a single color.
+
+8
+00:00:36,413 --> 00:00:40,652
+A pixel on a 3D surface lands wherever perspective puts it:
+
+9
+00:00:40,652 --> 00:00:44,261
+between texels, usually, at some angle,
+
+10
+00:00:44,261 --> 00:00:45,935
+covering a patch of the texture
+
+11
+00:00:45,935 --> 00:00:49,543
+that is almost never one texel square.
+
+12
+00:00:49,543 --> 00:00:52,652
+So every lookup has to answer a question:
+
+13
+00:00:52,652 --> 00:00:57,500
+which texels stand for this pixel, and in what proportion?
+
+14
+00:00:57,500 --> 00:00:59,957
+The question comes in two shapes.
+
+15
+00:00:59,957 --> 00:01:00,804
+Up close,
+
+16
+00:01:00,804 --> 00:01:05,696
+the surface looms large and each texel covers many screen pixels.
+
+17
+00:01:05,696 --> 00:01:09,935
+That is magnification, and the problem is too little data:
+
+18
+00:01:09,935 --> 00:01:13,087
+one texel must paint a whole region.
+
+19
+00:01:13,087 --> 00:01:14,087
+Far away,
+
+20
+00:01:14,087 --> 00:01:18,283
+the surface shrinks until one pixel covers many texels.
+
+21
+00:01:18,283 --> 00:01:22,000
+That is minification, and the problem is too much:
+
+22
+00:01:22,000 --> 00:01:25,413
+dozens of texels must become one color.
+
+23
+00:01:25,413 --> 00:01:29,957
+Even at exactly matched size the grids need not agree:
+
+24
+00:01:29,957 --> 00:01:32,630
+shift the surface half a texel, or turn it,
+
+25
+00:01:32,630 --> 00:01:37,543
+and one pixel covers parts of up to four texels at once.
+
+26
+00:01:37,543 --> 00:01:41,935
+Every filter in this section is an answer to that one question,
+
+27
+00:01:41,935 --> 00:01:43,957
+tuned to one shape or the other.
+
+28
+00:01:43,957 --> 00:01:47,543
+The first answer is the simplest imaginable.
+
+29
+00:01:48,273 --> 00:01:50,621
+Point sampling asks nothing.
+
+30
+00:01:50,621 --> 00:01:54,751
+Find the texel whose center is nearest the pixel's landing point,
+
+31
+00:01:54,751 --> 00:01:57,208
+take its color, and stop.
+
+32
+00:01:57,208 --> 00:02:00,969
+The method's other name gives it away: nearest neighbor.
+
+33
+00:02:00,969 --> 00:02:04,751
+The neighbors exist; it ignores them on principle.
+
+34
+00:02:04,751 --> 00:02:08,447
+One fetch, one texel, no arithmetic.
+
+35
+00:02:08,447 --> 00:02:12,056
+The result is a picture built from flat cells:
+
+36
+00:02:12,056 --> 00:02:14,990
+everywhere inside one texel's territory,
+
+37
+00:02:14,990 --> 00:02:18,251
+the color is that texel's color, unmixed —
+
+38
+00:02:18,251 --> 00:02:22,143
+and at the territory's edge it steps, all at once,
+
+39
+00:02:22,143 --> 00:02:24,403
+to the next texel's.
+
+40
+00:02:24,403 --> 00:02:27,838
+Mathematicians call that shape piecewise constant,
+
+41
+00:02:27,838 --> 00:02:32,425
+and each texel's territory is exactly its cell in a Voronoi
+
+42
+00:02:32,425 --> 00:02:33,577
+diagram:
+
+43
+00:02:33,577 --> 00:02:38,338
+every point in the cell is closer to its texel than to any other.
+
+44
+00:02:38,338 --> 00:02:40,751
+You have met this choice once already,
+
+45
+00:02:40,751 --> 00:02:42,621
+wearing a different uniform:
+
+46
+00:02:42,621 --> 00:02:47,230
+the video sampler of Episode 13 rebuilds its missing chroma
+
+47
+00:02:47,230 --> 00:02:52,056
+samples one of two ways, and one of them is nearest.
+
+48
+00:02:52,056 --> 00:02:55,316
+It is the oldest answer, the cheapest answer,
+
+49
+00:02:55,316 --> 00:02:59,643
+and the one every graphics API keeps on the menu under the
+
+50
+00:02:59,643 --> 00:03:03,664
+name nearest — a filter you choose on purpose,
+
+51
+00:03:03,664 --> 00:03:06,295
+not a fallback you suffer.
+
+52
+00:03:06,295 --> 00:03:10,012
+And up close and far away, for opposite reasons,
+
+53
+00:03:10,012 --> 00:03:11,990
+it is a visibly wrong one.
+
+54
+00:03:12,716 --> 00:03:15,433
+Magnify a texture with point sampling
+
+55
+00:03:15,433 --> 00:03:18,890
+and every texel becomes a rectangle of flat color,
+
+56
+00:03:18,890 --> 00:03:21,890
+as large as the surface demands.
+
+57
+00:03:21,890 --> 00:03:23,868
+Edges stair-step.
+
+58
+00:03:23,868 --> 00:03:26,346
+Gradients turn into terraces.
+
+59
+00:03:26,346 --> 00:03:30,216
+Detail painted inside the texture vanishes into blocks,
+
+60
+00:03:30,216 --> 00:03:34,042
+because no in-between color is ever computed.
+
+61
+00:03:34,042 --> 00:03:37,738
+And yet this is sometimes exactly right.
+
+62
+00:03:37,738 --> 00:03:41,738
+Pixel art is drawn texel by texel, on purpose;
+
+63
+00:03:41,738 --> 00:03:44,281
+smear it and you have destroyed the artwork,
+
+64
+00:03:44,281 --> 00:03:47,694
+so retro-styled games sample with nearest
+
+65
+00:03:47,694 --> 00:03:51,651
+and keep every pixel hard and honest.
+
+66
+00:03:51,651 --> 00:03:55,042
+Charts, maps and interfaces lean on it too:
+
+67
+00:03:55,042 --> 00:03:59,129
+a border drawn one texel wide stays one texel wide,
+
+68
+00:03:59,129 --> 00:04:01,738
+exactly where it was drawn.
+
+69
+00:04:01,738 --> 00:04:03,825
+Data has the same need.
+
+70
+00:04:03,825 --> 00:04:07,999
+A texture storing labels — this texel is object seven,
+
+71
+00:04:07,999 --> 00:04:11,607
+that one is object nine — cannot be averaged:
+
+72
+00:04:11,607 --> 00:04:16,890
+seven and nine do not average into an object eight that exists.
+
+73
+00:04:16,890 --> 00:04:20,629
+Episode 8 made the matching point from the other side:
+
+74
+00:04:20,629 --> 00:04:23,086
+data textures are not colors.
+
+75
+00:04:23,086 --> 00:04:27,433
+Where a value is a name or a measurement rather than a color,
+
+76
+00:04:27,433 --> 00:04:31,129
+the nearest texel is not the crude answer.
+
+77
+00:04:31,129 --> 00:04:33,846
+It is the only one that never invents.
+
+78
+00:04:34,575 --> 00:04:38,466
+Minification is where point sampling falls apart.
+
+79
+00:04:38,466 --> 00:04:42,075
+A distant floor, a fence, a page of text:
+
+80
+00:04:42,075 --> 00:04:45,466
+one screen pixel can cover ten texels, a hundred,
+
+81
+00:04:45,466 --> 00:04:49,140
+on a long floor effectively all of them —
+
+82
+00:04:49,140 --> 00:04:53,858
+and the honest color is some average of everything it covers.
+
+83
+00:04:53,858 --> 00:04:55,532
+Point sampling picks one,
+
+84
+00:04:55,532 --> 00:04:58,423
+whichever texel's center falls nearest, and
+
+85
+00:04:58,423 --> 00:05:02,814
+as the camera drifts the winner changes from pixel to pixel
+
+86
+00:05:02,814 --> 00:05:04,521
+and frame to frame.
+
+87
+00:05:04,521 --> 00:05:06,640
+The surface sparkles.
+
+88
+00:05:06,640 --> 00:05:08,662
+Fine detail crawls.
+
+89
+00:05:08,662 --> 00:05:12,510
+Regular patterns suffer worst of all: a checkerboard,
+
+90
+00:05:12,510 --> 00:05:13,597
+a striped fabric,
+
+91
+00:05:13,597 --> 00:05:18,597
+collapses into broad false waves that belong to no texture —
+
+92
+00:05:18,597 --> 00:05:20,923
+only to the sampling.
+
+93
+00:05:20,923 --> 00:05:26,618
+The picture is not blurred; it is lying, differently every frame.
+
+94
+00:05:26,618 --> 00:05:29,336
+And here is the twist: far away,
+
+95
+00:05:29,336 --> 00:05:33,227
+the cheap method is not even reliably fast.
+
+96
+00:05:33,227 --> 00:05:36,597
+Neighboring pixels land on texels scattered across the whole
+
+97
+00:05:36,597 --> 00:05:41,445
+texture, so fetches jump instead of sweeping, caches miss,
+
+98
+00:05:41,445 --> 00:05:44,771
+and point sampling can end up less efficient than the
+
+99
+00:05:44,771 --> 00:05:47,792
+mipmapped methods built to replace it.
+
+100
+00:05:47,792 --> 00:05:52,814
+So the simplest answer fails at both ends — blocks up close,
+
+101
+00:05:52,814 --> 00:05:54,640
+shimmer far away.
+
+102
+00:05:54,640 --> 00:05:58,075
+The next episode fixes the close end first:
+
+103
+00:05:58,075 --> 00:05:59,923
+it smooths the lookup itself.

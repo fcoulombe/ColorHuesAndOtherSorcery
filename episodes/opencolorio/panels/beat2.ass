@@ -1,0 +1,71 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 65 858 l 655 858 b 662 858 669 864 669 872 l 669 961 b 669 969 662 975 655 975 l 65 975 b 58 975 51 969 51 961 l 51 872 b 51 864 58 858 65 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:04.78,Cap,,0,0,0,,The heart of OpenColorIO is a\Nsingle plain-text file:
+Dialogue: 0,0:00:04.78,0:00:09.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 108 910 l 612 910 b 619 910 626 916 626 924 l 626 961 b 626 969 619 975 612 975 l 108 975 b 101 975 94 969 94 961 l 94 924 b 94 916 101 910 108 910{\p0}
+Dialogue: 1,0:00:04.78,0:00:09.28,Cap,,0,0,0,,the config — config.ocio.
+Dialogue: 0,0:00:09.28,0:00:12.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 858 l 682 858 b 690 858 696 864 696 872 l 696 961 b 696 969 690 975 682 975 l 38 975 b 30 975 24 969 24 961 l 24 872 b 24 864 30 858 38 858{\p0}
+Dialogue: 1,0:00:09.28,0:00:12.89,Cap,,0,0,0,,A config writes down everything\Na production has decided about
+Dialogue: 0,0:00:12.89,0:00:13.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 298 910 l 422 910 b 430 910 436 916 436 924 l 436 961 b 436 969 430 975 422 975 l 298 975 b 290 975 284 969 284 961 l 284 924 b 284 916 290 910 298 910{\p0}
+Dialogue: 1,0:00:12.89,0:00:13.85,Cap,,0,0,0,,color.
+Dialogue: 0,0:00:13.85,0:00:17.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 858 l 684 858 b 691 858 698 864 698 872 l 698 961 b 698 969 691 975 684 975 l 36 975 b 29 975 22 969 22 961 l 22 872 b 22 864 29 858 36 858{\p0}
+Dialogue: 1,0:00:13.85,0:00:17.80,Cap,,0,0,0,,It lists the color spaces in play —\Nthe camera spaces,
+Dialogue: 0,0:00:17.80,0:00:22.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 57 858 l 663 858 b 670 858 677 864 677 872 l 677 961 b 677 969 670 975 663 975 l 57 975 b 50 975 43 969 43 961 l 43 872 b 43 864 50 858 57 858{\p0}
+Dialogue: 1,0:00:17.80,0:00:22.24,Cap,,0,0,0,,the working space, the display\Nspaces — and for each one,
+Dialogue: 0,0:00:22.24,0:00:26.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 858 l 678 858 b 686 858 692 864 692 872 l 692 961 b 692 969 686 975 678 975 l 42 975 b 34 975 28 969 28 961 l 28 872 b 28 864 34 858 42 858{\p0}
+Dialogue: 1,0:00:22.24,0:00:26.28,Cap,,0,0,0,,the transform that connects it to\Na common reference.
+Dialogue: 0,0:00:26.28,0:00:30.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 689 858 695 864 695 872 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 872 b 25 864 31 858 39 858{\p0}
+Dialogue: 1,0:00:26.28,0:00:30.28,Cap,,0,0,0,,It assigns roles: this space is the\Nscene-linear space,
+Dialogue: 0,0:00:30.28,0:00:35.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 32 858 l 688 858 b 696 858 702 864 702 872 l 702 961 b 702 969 696 975 688 975 l 32 975 b 24 975 18 969 18 961 l 18 872 b 18 864 24 858 32 858{\p0}
+Dialogue: 1,0:00:30.28,0:00:35.41,Cap,,0,0,0,,that one is for picking colors, this\Nother one is data — masks,
+Dialogue: 0,0:00:35.41,0:00:37.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 858 l 684 858 b 692 858 698 864 698 872 l 698 961 b 698 969 692 975 684 975 l 36 975 b 28 975 22 969 22 961 l 22 872 b 22 864 28 858 36 858{\p0}
+Dialogue: 1,0:00:35.41,0:00:37.78,Cap,,0,0,0,,mattes, anything that is not color\N—
+Dialogue: 0,0:00:37.78,0:00:41.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 858 l 674 858 b 682 858 688 864 688 872 l 688 961 b 688 969 682 975 674 975 l 46 975 b 38 975 32 969 32 961 l 32 872 b 32 864 38 858 46 858{\p0}
+Dialogue: 1,0:00:37.78,0:00:41.15,Cap,,0,0,0,,and must never be converted at\Nall.
+Dialogue: 0,0:00:41.15,0:00:44.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 81 858 l 639 858 b 647 858 653 864 653 872 l 653 961 b 653 969 647 975 639 975 l 81 975 b 73 975 67 969 67 961 l 67 872 b 67 864 73 858 81 858{\p0}
+Dialogue: 1,0:00:41.15,0:00:44.24,Cap,,0,0,0,,It describes the displays the\Nstudio owns
+Dialogue: 0,0:00:44.24,0:00:46.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 91 858 l 629 858 b 636 858 643 864 643 872 l 643 961 b 643 969 636 975 629 975 l 91 975 b 84 975 77 969 77 961 l 77 872 b 77 864 84 858 91 858{\p0}
+Dialogue: 1,0:00:44.24,0:00:46.85,Cap,,0,0,0,,and the views each display\Noffers:
+Dialogue: 0,0:00:46.85,0:00:49.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 55 858 l 665 858 b 673 858 679 864 679 872 l 679 961 b 679 969 673 975 665 975 l 55 975 b 47 975 41 969 41 961 l 41 872 b 41 864 47 858 55 858{\p0}
+Dialogue: 1,0:00:46.85,0:00:49.94,Cap,,0,0,0,,the film-style rendering for the\Nreview screen,
+Dialogue: 0,0:00:49.94,0:00:53.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 58 858 l 662 858 b 670 858 676 864 676 872 l 676 961 b 676 969 670 975 662 975 l 58 975 b 50 975 44 969 44 961 l 44 872 b 44 864 50 858 58 858{\p0}
+Dialogue: 1,0:00:49.94,0:00:53.02,Cap,,0,0,0,,the plain log view for checking\Nthe shadows,
+Dialogue: 0,0:00:53.02,0:00:55.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 910 l 687 910 b 695 910 701 916 701 924 l 701 961 b 701 969 695 975 687 975 l 33 975 b 25 975 19 969 19 961 l 19 924 b 19 916 25 910 33 910{\p0}
+Dialogue: 1,0:00:53.02,0:00:55.41,Cap,,0,0,0,,the raw numbers for diagnostics.
+Dialogue: 0,0:00:55.41,0:00:57.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 160 910 l 560 910 b 568 910 574 916 574 924 l 574 961 b 574 969 568 975 560 975 l 160 975 b 152 975 146 969 146 961 l 146 924 b 146 916 152 910 160 910{\p0}
+Dialogue: 1,0:00:55.41,0:00:57.04,Cap,,0,0,0,,It can carry looks —
+Dialogue: 0,0:00:57.04,0:01:00.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 858 l 671 858 b 679 858 685 864 685 872 l 685 961 b 685 969 679 975 671 975 l 49 975 b 41 975 35 969 35 961 l 35 872 b 35 864 41 858 49 858{\p0}
+Dialogue: 1,0:00:57.04,0:01:00.59,Cap,,0,0,0,,named creative transforms that\Nbelong to the show,
+Dialogue: 0,0:01:00.59,0:01:01.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 201 910 l 519 910 b 526 910 533 916 533 924 l 533 961 b 533 969 526 975 519 975 l 201 975 b 194 975 187 969 187 961 l 187 924 b 187 916 194 910 201 910{\p0}
+Dialogue: 1,0:01:00.59,0:01:01.78,Cap,,0,0,0,,not to one shot.
+Dialogue: 0,0:01:01.78,0:01:06.76,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 41 858 l 679 858 b 686 858 693 864 693 872 l 693 961 b 693 969 686 975 679 975 l 41 975 b 34 975 27 969 27 961 l 27 872 b 27 864 34 858 41 858{\p0}
+Dialogue: 1,0:01:01.78,0:01:06.76,Cap,,0,0,0,,And it holds rules for guessing a\Nfile's space from its name,
+Dialogue: 0,0:01:06.76,0:01:12.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 858 l 678 858 b 686 858 692 864 692 872 l 692 961 b 692 969 686 975 678 975 l 42 975 b 34 975 28 969 28 961 l 28 872 b 28 864 34 858 42 858{\p0}
+Dialogue: 1,0:01:06.76,0:01:12.20,Cap,,0,0,0,,so a texture that arrives labeled\Nis read correctly without asking.
+Dialogue: 0,0:01:12.20,0:01:14.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 53 858 l 667 858 b 675 858 681 864 681 872 l 681 961 b 681 969 675 975 667 975 l 53 975 b 45 975 39 969 39 961 l 39 872 b 39 864 45 858 53 858{\p0}
+Dialogue: 1,0:01:12.20,0:01:14.59,Cap,,0,0,0,,An application loads the config\N—
+Dialogue: 0,0:01:14.59,0:01:18.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 54 858 l 666 858 b 673 858 680 864 680 872 l 680 961 b 680 969 673 975 666 975 l 54 975 b 47 975 40 969 40 961 l 40 872 b 40 864 47 858 54 858{\p0}
+Dialogue: 1,0:01:14.59,0:01:18.67,Cap,,0,0,0,,usually pointed to it by a single\Nenvironment variable —
+Dialogue: 0,0:01:18.67,0:01:19.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 181 910 l 539 910 b 547 910 553 916 553 924 l 553 961 b 553 969 547 975 539 975 l 181 975 b 173 975 167 969 167 961 l 167 924 b 167 916 173 910 181 910{\p0}
+Dialogue: 1,0:01:18.67,0:01:19.80,Cap,,0,0,0,,and from then on,
+Dialogue: 0,0:01:19.80,0:01:24.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 32 858 l 688 858 b 695 858 702 864 702 872 l 702 961 b 702 969 695 975 688 975 l 32 975 b 25 975 18 969 18 961 l 18 872 b 18 864 25 858 32 858{\p0}
+Dialogue: 1,0:01:19.80,0:01:24.41,Cap,,0,0,0,,every conversion it performs\Ncomes out of that one document.
+Dialogue: 0,0:01:24.41,0:01:28.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 75 858 l 645 858 b 652 858 659 864 659 872 l 659 961 b 659 969 652 975 645 975 l 75 975 b 68 975 61 969 61 961 l 61 872 b 61 864 68 858 75 858{\p0}
+Dialogue: 1,0:01:24.41,0:01:28.28,Cap,,0,0,0,,Ask OpenColorIO to turn this\Nspace into that one,
+Dialogue: 0,0:01:28.28,0:01:32.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 87 858 l 633 858 b 641 858 647 864 647 872 l 647 961 b 647 969 641 975 633 975 l 87 975 b 79 975 73 969 73 961 l 73 872 b 73 864 79 858 87 858{\p0}
+Dialogue: 1,0:01:28.28,0:01:32.39,Cap,,0,0,0,,and it compiles the chain of\Ntransforms on the spot,
+Dialogue: 0,0:01:32.39,0:01:35.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 79 858 l 641 858 b 649 858 655 864 655 872 l 655 961 b 655 969 649 975 641 975 l 79 975 b 71 975 65 969 65 961 l 65 872 b 65 864 71 858 79 858{\p0}
+Dialogue: 1,0:01:32.39,0:01:35.98,Cap,,0,0,0,,optimized for the CPU or the\NGPU.
+Dialogue: 0,0:01:35.98,0:01:39.30,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 97 858 l 623 858 b 631 858 637 864 637 872 l 637 961 b 637 969 631 975 623 975 l 97 975 b 89 975 83 969 83 961 l 83 872 b 83 864 89 858 97 858{\p0}
+Dialogue: 1,0:01:35.98,0:01:39.30,Cap,,0,0,0,,Change the show, and you\Nchange the config.
+Dialogue: 0,0:01:39.30,0:01:40.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 185 910 l 535 910 b 543 910 549 916 549 924 l 549 961 b 549 969 543 975 535 975 l 185 975 b 177 975 171 969 171 961 l 171 924 b 171 916 177 910 185 910{\p0}
+Dialogue: 1,0:01:39.30,0:01:40.00,Cap,,0,0,0,,Not the software.

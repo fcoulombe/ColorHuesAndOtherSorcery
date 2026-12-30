@@ -1,0 +1,331 @@
+1
+00:00:10,000 --> 00:00:13,478
+Temporal anti-aliasing has an identity problem,
+
+2
+00:00:13,478 --> 00:00:15,565
+so let us settle it first.
+
+3
+00:00:15,565 --> 00:00:18,652
+The name has been used for two different things.
+
+4
+00:00:18,652 --> 00:00:22,630
+The older one is a whole class of techniques against temporal
+
+5
+00:00:22,630 --> 00:00:24,543
+aliasing itself —
+
+6
+00:00:24,543 --> 00:00:28,196
+the wagon-wheel effect from Episode One Hundred Nine,
+
+7
+00:00:28,196 --> 00:00:32,761
+wheels turning backward, motion strobing frame to frame.
+
+8
+00:00:32,761 --> 00:00:35,913
+Its toolbox: exposure and blur —
+
+9
+00:00:35,913 --> 00:00:39,783
+faking the smear a camera gives a fast wheel.
+
+10
+00:00:39,783 --> 00:00:41,783
+The modern technique wearing the name —
+
+11
+00:00:41,783 --> 00:00:44,783
+temporally amortized supersampling —
+
+12
+00:00:44,783 --> 00:00:48,304
+is a spatial anti-aliasing method.
+
+13
+00:00:48,304 --> 00:00:51,761
+Its one-line summary: supersampling is the reference,
+
+14
+00:00:51,761 --> 00:00:56,739
+and nobody can afford it — so spread its cost across time.
+
+15
+00:00:56,739 --> 00:00:59,848
+Take a few samples this frame, a few more next,
+
+16
+00:00:59,848 --> 00:01:02,022
+and keep every frame's work,
+
+17
+00:01:02,022 --> 00:01:05,457
+blended into the picture you are looking at now.
+
+18
+00:01:05,457 --> 00:01:09,587
+Early showcases were Halo: Reach and Crysis 2.
+
+19
+00:01:09,587 --> 00:01:13,478
+Within a decade it was the default in real-time rendering —
+
+20
+00:01:13,478 --> 00:01:17,217
+the most common anti-aliasing in modern engines.
+
+21
+00:01:17,949 --> 00:01:22,645
+The engine of it is a deliberate imperfection called jitter.
+
+22
+00:01:22,645 --> 00:01:23,623
+Each frame,
+
+23
+00:01:23,623 --> 00:01:28,014
+the scene is rendered shifted by a fraction of a pixel — a nudge,
+
+24
+00:01:28,014 --> 00:01:29,906
+sideways and up or down,
+
+25
+00:01:29,906 --> 00:01:33,188
+following a pattern that spreads the nudges evenly,
+
+26
+00:01:33,188 --> 00:01:35,297
+like the Halton sequence.
+
+27
+00:01:35,297 --> 00:01:36,449
+Frame by frame,
+
+28
+00:01:36,449 --> 00:01:40,514
+every pixel is sampled at a slightly different position:
+
+29
+00:01:40,514 --> 00:01:44,297
+this frame near the center, next frame toward a corner.
+
+30
+00:01:44,297 --> 00:01:47,232
+Alone, that would just make the image tremble.
+
+31
+00:01:47,232 --> 00:01:50,775
+Instead, the renderer keeps a history buffer —
+
+32
+00:01:50,775 --> 00:01:53,253
+previous frames, accumulated —
+
+33
+00:01:53,253 --> 00:01:56,123
+and blends each new frame into it.
+
+34
+00:01:56,123 --> 00:01:59,992
+The samples are amortized — paid off in installments —
+
+35
+00:01:59,992 --> 00:02:04,297
+and a still scene converges toward the brute-force answer at
+
+36
+00:02:04,297 --> 00:02:07,058
+barely one sample per frame.
+
+37
+00:02:07,058 --> 00:02:11,014
+Hold the camera still and, within a handful of frames,
+
+38
+00:02:11,014 --> 00:02:14,819
+the picture has gathered dozens of samples and settled.
+
+39
+00:02:14,819 --> 00:02:18,101
+Cut to a new shot and the buffer starts over —
+
+40
+00:02:18,101 --> 00:02:23,340
+why the first frame after a cut is the roughest TAA ever shows
+
+41
+00:02:23,340 --> 00:02:23,688
+you.
+
+42
+00:02:24,372 --> 00:02:28,024
+The catch is that the world will not sit still.
+
+43
+00:02:28,024 --> 00:02:31,676
+The surface under a pixel this frame was somewhere else last
+
+44
+00:02:31,676 --> 00:02:35,089
+frame — camera moved, character ran.
+
+45
+00:02:35,089 --> 00:02:37,437
+So the renderer reprojects.
+
+46
+00:02:37,437 --> 00:02:41,959
+Every pixel carries a velocity, recorded as it is drawn,
+
+47
+00:02:41,959 --> 00:02:45,111
+stating where its surface was a frame ago —
+
+48
+00:02:45,111 --> 00:02:47,546
+and that bookkeeping covers everything,
+
+49
+00:02:47,546 --> 00:02:50,742
+including motion nothing in the scene made:
+
+50
+00:02:50,742 --> 00:02:52,220
+when the camera swings,
+
+51
+00:02:52,220 --> 00:02:55,459
+every surface earns one from the swing alone.
+
+52
+00:02:55,459 --> 00:02:58,698
+The history is fetched from that old address,
+
+53
+00:02:58,698 --> 00:03:00,915
+not the same screen position,
+
+54
+00:03:00,915 --> 00:03:04,263
+so a running character's history follows it.
+
+55
+00:03:04,263 --> 00:03:06,546
+But history also lies.
+
+56
+00:03:06,546 --> 00:03:10,785
+A wall revealed this frame, hidden behind a truck last frame,
+
+57
+00:03:10,785 --> 00:03:14,111
+has no honest past — fetch it anyway,
+
+58
+00:03:14,111 --> 00:03:16,981
+and the truck's colors smear across it.
+
+59
+00:03:16,981 --> 00:03:18,633
+That is ghosting.
+
+60
+00:03:18,633 --> 00:03:22,524
+So every history sample is cross-examined before it is
+
+61
+00:03:22,524 --> 00:03:26,024
+trusted — depth against the depths on record,
+
+62
+00:03:26,024 --> 00:03:29,198
+color against the colors around the pixel today —
+
+63
+00:03:29,198 --> 00:03:33,068
+and on failure it is rejected, or reined in,
+
+64
+00:03:33,068 --> 00:03:35,242
+and the pixel starts over alone.
+
+65
+00:03:36,080 --> 00:03:38,819
+Get the cross-examination wrong in one direction,
+
+66
+00:03:38,819 --> 00:03:42,950
+and ghosts trail behind everything that moves.
+
+67
+00:03:42,950 --> 00:03:46,428
+Get it wrong in the other — reject too eagerly —
+
+68
+00:03:46,428 --> 00:03:50,450
+and the accumulation never builds: back to jaggies.
+
+69
+00:03:50,450 --> 00:03:54,623
+Blending history is averaging, and averaging softens:
+
+70
+00:03:54,623 --> 00:03:59,776
+TAA images are famously soft, smeared a little in motion.
+
+71
+00:03:59,776 --> 00:04:04,776
+And transparent things — smoke, glass, particles, reflections —
+
+72
+00:04:04,776 --> 00:04:09,928
+carry unreliable velocities, so the artifacts gather there.
+
+73
+00:04:09,928 --> 00:04:14,232
+It demands tuning — per game, per scene, per effect —
+
+74
+00:04:14,232 --> 00:04:16,819
+as the older methods never did.
+
+75
+00:04:16,819 --> 00:04:18,645
+And still it won.
+
+76
+00:04:18,645 --> 00:04:21,602
+It works hand in glove with the deferred rendering
+
+77
+00:04:21,602 --> 00:04:23,884
+that broke MSAA.
+
+78
+00:04:23,884 --> 00:04:27,645
+It smooths shader aliasing along with silhouettes.
+
+79
+00:04:27,645 --> 00:04:32,428
+That closes this section's arc: brute force, then coverage,
+
+80
+00:04:32,428 --> 00:04:34,797
+then guesswork, then memory.
+
+81
+00:04:34,797 --> 00:04:37,276
+Four answers to one law —
+
+82
+00:04:37,276 --> 00:04:40,863
+you cannot show detail finer than your samples.
+
+83
+00:04:40,863 --> 00:04:44,602
+You can only choose where, and when, to spend them.

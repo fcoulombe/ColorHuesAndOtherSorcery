@@ -1,0 +1,215 @@
+1
+00:00:10,000 --> 00:00:14,913
+Adobe RGB was the compromise: wide enough for the press,
+
+2
+00:00:14,913 --> 00:00:17,652
+small enough for eight bits.
+
+3
+00:00:17,652 --> 00:00:21,087
+Kodak's engineers were given the opposite brief:
+
+4
+00:00:21,087 --> 00:00:23,435
+build a working space so wide
+
+5
+00:00:23,435 --> 00:00:26,696
+that essentially every color a camera can capture,
+
+6
+00:00:26,696 --> 00:00:33,261
+and every real surface color, fits inside it — with room to spare.
+
+7
+00:00:33,261 --> 00:00:40,000
+The space Kodak built was standardized as ROMM RGB —
+
+8
+00:00:40,000 --> 00:00:43,435
+Reference Output Medium Metric —
+
+9
+00:00:43,435 --> 00:00:47,217
+and Adobe's products popularized it under a friendlier
+
+10
+00:00:47,217 --> 00:00:50,717
+name: ProPhoto RGB.
+
+11
+00:00:50,717 --> 00:00:54,739
+Nothing about it is matched to a screen or a press.
+
+12
+00:00:54,739 --> 00:00:58,565
+It is an editing and archival container first:
+
+13
+00:00:58,565 --> 00:01:03,370
+hold everything now, and decide what any output can show later.
+
+14
+00:01:04,119 --> 00:01:07,445
+Three primaries and a white point define it —
+
+15
+00:01:07,445 --> 00:01:10,054
+and two of the numbers should stop you.
+
+16
+00:01:10,054 --> 00:01:16,445
+Red sits at 0.7347, 0.2653 —
+
+17
+00:01:16,445 --> 00:01:19,815
+essentially on the spectral locus itself.
+
+18
+00:01:19,815 --> 00:01:28,510
+Green, at 0.1596, 0.8404, hugs the edge of the visible region.
+
+19
+00:01:28,510 --> 00:01:37,554
+Blue is the shock: 0.0366, 0.0001 — outside the locus entirely,
+
+20
+00:01:37,554 --> 00:01:40,293
+a color no real light can be.
+
+21
+00:01:40,293 --> 00:01:44,162
+The white point is D50, the print world's white —
+
+22
+00:01:44,162 --> 00:01:46,989
+not the D65 of screens.
+
+23
+00:01:46,989 --> 00:01:52,228
+The transfer is gamma 1.8, with a short straight toe near black,
+
+24
+00:01:52,228 --> 00:01:55,641
+where a pure power law would crush the shadows.
+
+25
+00:01:56,393 --> 00:01:59,502
+A triangle that big buys its coverage with colors
+
+26
+00:01:59,502 --> 00:02:01,567
+that do not exist.
+
+27
+00:02:01,567 --> 00:02:05,263
+Roughly an eighth of everything ProPhoto can encode —
+
+28
+00:02:05,263 --> 00:02:09,828
+about 13% of its gamut — is imaginary colors:
+
+29
+00:02:09,828 --> 00:02:12,936
+code values no eye will ever see.
+
+30
+00:02:12,936 --> 00:02:15,350
+That empty room is the point:
+
+31
+00:02:15,350 --> 00:02:19,936
+the triangle covers about 90% of real surface colors —
+
+32
+00:02:19,936 --> 00:02:23,393
+the class of colors that actual objects reflect.
+
+33
+00:02:23,393 --> 00:02:26,871
+But the room has a price, and the price is bits.
+
+34
+00:02:26,871 --> 00:02:30,893
+Spread eight bits per channel across that much space,
+
+35
+00:02:30,893 --> 00:02:34,480
+and the steps between neighboring codes grow visible:
+
+36
+00:02:34,480 --> 00:02:38,871
+smooth skies and studio backdrops break into bands.
+
+37
+00:02:38,871 --> 00:02:42,589
+Sixteen bits per channel is effectively mandatory —
+
+38
+00:02:42,589 --> 00:02:48,002
+Adobe's own guidance is blunt: never edit ProPhoto in eight bits.
+
+39
+00:02:48,753 --> 00:02:51,536
+So ProPhoto lives where masters live:
+
+40
+00:02:51,536 --> 00:02:55,514
+at the top of the editing chain, not at the end of it.
+
+41
+00:02:55,514 --> 00:02:58,905
+Raw editors keep their working room in it —
+
+42
+00:02:58,905 --> 00:03:02,731
+Lightroom's internal develop space shares ProPhoto's
+
+43
+00:03:02,731 --> 00:03:07,644
+primaries and its D50 white, with a linear tone curve.
+
+44
+00:03:07,644 --> 00:03:10,818
+Nothing you own can display most of it:
+
+45
+00:03:10,818 --> 00:03:13,862
+every monitor and printer shows a smaller space,
+
+46
+00:03:13,862 --> 00:03:17,057
+so delivery always means converting down —
+
+47
+00:03:17,057 --> 00:03:22,731
+to sRGB for the web, or to a press profile for print.
+
+48
+00:03:22,731 --> 00:03:25,862
+Treat it as the negative, not the print:
+
+49
+00:03:25,862 --> 00:03:27,775
+the widest container you keep,
+
+50
+00:03:27,775 --> 00:03:31,275
+from which every smaller version is made.
+
+51
+00:03:31,275 --> 00:03:35,318
+Stills photography answered 'keep everything' by going wide
+
+52
+00:03:35,318 --> 00:03:38,427
+— past the edge of vision itself.
+
+53
+00:03:38,427 --> 00:03:43,623
+Next, cinema's answer to the same instinct: ACEScg,
+
+54
+00:03:43,623 --> 00:03:47,079
+which keeps everything by going scene-referred instead.

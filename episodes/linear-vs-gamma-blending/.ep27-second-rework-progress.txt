@@ -1,0 +1,61 @@
+Ep27 SECOND REWORK — progress (Dec 23, 2026)
+Full package APPROVED by François 18:22 EST: Beat 1 blending-first
+visuals (no re-record), Beat 2 checkerboard passage (whole-beat
+re-record), Beat 4 §5 closing line (whole-beat re-record).
+Proposal: files/doc-review/ep27-blending-and-squint-proposal-2026-12-23.md
+Relaunch of the agent that died at spawn; folder verified untouched.
+
+[x] Step 1: script.md — beat 2 passage inserted verbatim after S4;
+    beat 4 closing line replaced verbatim.
+[x] Step 2: panels.py NARR — identical changes.
+[x] Step 3: make_subtitles.py — 7 language tables: beat 2 +5 units
+    after index 4 (split_sentences yields 5 units from the passage);
+    beat 4 last sentence replaced in all 7.
+[x] Step 4: beat 2 re-recorded whole (Rueful Umbrella, 1,635,812 B).
+    Beat 4 was ALSO re-recorded (1,443,428 B) at ~18:30 EST — BEFORE
+    the 18:33 EST amendment arrived — carrying the then-briefed
+    "...beginning with OpenColorIO" line. Amendment reported to the
+    main agent immediately; that take is backed up as
+    /tmp/ep27-bak/beat4-opencolorio-superseded.mp3. HOLD LIFTED
+    18:36 EST with the confirmed wording ("...beginning with the
+    working color space"); beat 4 re-recorded again (1,405,412 B)
+    with the confirmed line. Old takes in /tmp/ep27-bak/.
+[x] Step 5: ASR (faster-whisper small) DONE for both takes.
+    Beat 2: inserted passage verbatim, full transcript matches
+    script. Beat 4 (final take): confirmed closing line verbatim
+    (ASR: "...beginning with the working color space"), Dec 23
+    alpha sentence verbatim, OpenColorIO absent, the original
+    "next story" line absent, full transcript matches script.
+[x] Step 6: timings.json beat 2 re-derived via align_beat;
+    beat 4 re-derived after the confirmed-wording re-record
+    (speech_end 93.500 fitted); beats 1+3 entries preserved
+    byte-exact through both splices. New Porter-Duff chip onsets
+    (fitted): over 12.000, in 12.761, atop 13.239, xor 13.957,
+    plus 14.370 (were 12.848 / 13.565 / 14.196 / 14.913 / 15.717).
+    Beat 2: speech_end 109.174 fitted, 16 sentences.
+    beats 1+3 entries preserved exactly; source field updated.
+    New Porter-Duff chip onsets for beat 4 recorded.
+[x] Step 7: make_clips.py — beat 1 demo rewritten (panes over
+    backdrop, encoded then linear, magnifier, split-hold);
+    beat 2 rewritten (checkerboard + melt + composite w/ reference);
+    beat 4 closing band updated to name Color in Software.
+[x] Step 8: clips 1/2/4 re-rendered (old deleted first); durations
+    + full decode verified. Beat 3 untouched.
+[x] Step 9: frame verification — beat 1 seam (encoded vs linear rim
+    sampling); beat 2 melted-board mean 186±1 on rendered frame,
+    patch means, composite values; portrait simulation both beats.
+[x] Step 10: subtitles regenerated (make_subtitles.py); cue counts;
+    inserted passage + successor grep-verified in EN + all tracks;
+    old closing line absent everywhere.
+[x] Step 11: chapters.md regenerated from new segment durations.
+[x] Step 12: source.md checkerboard anchor; manifest.md dated note
+    with all measured values and new durations.
+[x] Step 13: Mac pushes byte-verified (device files.write).
+[x] Step 14: staging package refreshed (subtitles, description
+    chapters + runtime note, notes.md PENDING REBUILD warning);
+    video NOT replaced; upload 9usgyeJHJ5o stands.
+
+ALL STEPS COMPLETE — Dec 23, 2026. Plain total 383.498 s;
+expected landscape-with-intro-outro 400.50 s. Mac pushes:
+29 files, every bytes_written == VM size. Staging refreshed
+with PENDING REBUILD warning; upload 9usgyeJHJ5o stands.

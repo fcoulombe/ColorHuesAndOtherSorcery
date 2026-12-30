@@ -1,0 +1,283 @@
+1
+00:00:00,000 --> 00:00:05,563
+Cada episodio de códecs por venir hará la misma promesa con otras palabras:
+
+2
+00:00:05,563 --> 00:00:08,130
+la misma imagen, por menos bits.
+
+3
+00:00:08,130 --> 00:00:10,413
+Menos bits es fácil de contar.
+
+4
+00:00:10,413 --> 00:00:12,445
+La misma imagen no —
+
+5
+00:00:12,445 --> 00:00:18,543
+y el número de la industria es la relación señal a ruido de pico: PSNR.
+
+6
+00:00:18,543 --> 00:00:24,761
+Necesita dos imágenes, la original y la copia procesada, y les plantea la pregunta.
+
+7
+00:00:24,761 --> 00:00:28,326
+Píxel a píxel, ¿a qué distancia están?
+
+8
+00:00:28,326 --> 00:00:32,743
+Eleva cada diferencia al cuadrado y promédialas sobre toda la imagen:
+
+9
+00:00:32,743 --> 00:00:35,152
+ese es el error cuadrático medio.
+
+10
+00:00:35,152 --> 00:00:38,043
+Luego el PSNR lo viste.
+
+11
+00:00:38,043 --> 00:00:44,917
+Compara ese error con la mayor señal — 255, para una imagen de ocho bits —
+
+12
+00:00:44,917 --> 00:00:47,065
+y lo informa en decibelios.
+
+13
+00:00:47,065 --> 00:00:49,957
+Ningún error, y la puntuación es infinita.
+
+14
+00:00:49,957 --> 00:00:54,783
+La compresión con pérdida de imágenes aterriza entre treinta y cincuenta decibelios.
+
+15
+00:00:54,783 --> 00:00:56,652
+Más alto es más cercano.
+
+16
+00:00:56,652 --> 00:00:58,457
+Esa es toda la métrica.
+
+17
+00:00:58,457 --> 00:01:02,435
+Ningún modelo del ojo, ningún contenido — aritmética.
+
+18
+00:01:03,784 --> 00:01:08,480
+Un instrumento tan tosco dirige una industria — por razones reales.
+
+19
+00:01:08,480 --> 00:01:14,023
+El PSNR es barato: cuesta nada calcularlo, en cualquier hardware.
+
+20
+00:01:14,023 --> 00:01:17,969
+Es inequívoco: dos laboratorios, dadas las mismas dos imágenes,
+
+21
+00:01:17,969 --> 00:01:23,668
+obtienen el mismo número hasta el último decimal — sin paneles de espectadores,
+
+22
+00:01:23,668 --> 00:01:24,545
+sin discusiones.
+
+23
+00:01:24,545 --> 00:01:30,206
+Es suave: haz la imagen un poco peor, el número se desliza un poco —
+
+24
+00:01:30,206 --> 00:01:33,980
+un dial perfecto para que un codificador optimice contra él.
+
+25
+00:01:33,980 --> 00:01:37,600
+Dentro de un solo codificador, sobre un solo contenido,
+
+26
+00:01:37,600 --> 00:01:42,426
+comparando dos ajustes de la misma máquina, el error es la pregunta,
+
+27
+00:01:42,426 --> 00:01:45,241
+y el PSNR la responde con exactitud.
+
+28
+00:01:45,241 --> 00:01:47,610
+Los estándares se ajustaron contra él.
+
+29
+00:01:47,610 --> 00:01:50,719
+El problema no es que la métrica mienta.
+
+30
+00:01:50,719 --> 00:01:54,107
+El problema es el paso dado después de calcularla:
+
+31
+00:01:54,107 --> 00:01:57,871
+leer una puntuación de fidelidad como una puntuación de calidad.
+
+32
+00:01:57,871 --> 00:01:59,436
+Qué bien se ve.
+
+33
+00:01:59,436 --> 00:02:04,414
+Esas son preguntas diferentes, y esa brecha es donde el PSNR se desmorona.
+
+34
+00:02:05,524 --> 00:02:12,567
+En 2004, Wang, Bovik, Sheikh y Simoncelli publicaron una demostración de esa brecha.
+
+35
+00:02:12,567 --> 00:02:17,307
+Tomaron una fotografía de un barco y la dañaron de cinco maneras,
+
+36
+00:02:17,307 --> 00:02:22,046
+ajustadas para que las cinco llevaran exactamente el mismo error cuadrático medio.
+
+37
+00:02:22,046 --> 00:02:24,154
+Una fue aclarada ligeramente.
+
+38
+00:02:24,154 --> 00:02:26,241
+A una se le estiró el contraste.
+
+39
+00:02:26,241 --> 00:02:27,611
+Una fue desenfocada.
+
+40
+00:02:27,611 --> 00:02:29,828
+Una fue comprimida como JPEG.
+
+41
+00:02:29,828 --> 00:02:32,785
+Una fue salpicada con motas de ruido.
+
+42
+00:02:32,785 --> 00:02:36,872
+Para el PSNR, las cinco llevan el mismo error y la misma puntuación.
+
+43
+00:02:36,872 --> 00:02:41,154
+Para cualquiera que las mire, no se parecen en nada.
+
+44
+00:02:41,154 --> 00:02:43,720
+El barco aclarado parece intacto.
+
+45
+00:02:43,720 --> 00:02:47,481
+Los barcos desenfocado y JPEG se ven visiblemente dañados.
+
+46
+00:02:47,481 --> 00:02:51,406
+La métrica no puede distinguirlas: su error no tiene dirección —
+
+47
+00:02:51,406 --> 00:02:54,617
+sabe cuánto se movieron los números, pero no dónde,
+
+48
+00:02:54,617 --> 00:02:59,611
+ni si el daño está en un cielo plano o en una textura cargada.
+
+49
+00:02:59,611 --> 00:03:02,850
+La visión humana no es un comparador de píxeles.
+
+50
+00:03:02,850 --> 00:03:08,328
+Es un extractor de estructura — lee bordes, juzgando el daño que les hace.
+
+51
+00:03:08,328 --> 00:03:13,163
+Una métrica que ignora la estructura puntúa igual una imagen arruinada
+
+52
+00:03:13,163 --> 00:03:14,481
+y una retocada.
+
+53
+00:03:15,656 --> 00:03:20,982
+Su respuesta fue el índice de similitud estructural — SSIM.
+
+54
+00:03:20,982 --> 00:03:26,858
+En lugar de píxeles, compara ventanas, de tres maneras: su brillo, su contraste,
+
+55
+00:03:26,858 --> 00:03:31,830
+y si sus patrones suben y bajan juntos — la estructura.
+
+56
+00:03:31,830 --> 00:03:35,898
+Multiplica los tres juicios, desliza la ventana y promedia:
+
+57
+00:03:35,898 --> 00:03:40,417
+una puntuación entre cero y uno, donde uno significa idéntico.
+
+58
+00:03:40,417 --> 00:03:45,754
+En los cinco barcos, SSIM separa lo que el PSNR había fusionado:
+
+59
+00:03:45,754 --> 00:03:51,091
+la imagen aclarada puntúa cerca de la cima, las dañadas se desploman.
+
+60
+00:03:51,091 --> 00:03:55,288
+No es un ojo — métricas posteriores, aprendidas de espectadores, lo hacen mejor —
+
+61
+00:03:55,288 --> 00:03:59,784
+pero fue la prueba de que una métrica tiene que modelar la visión antes de
+
+62
+00:03:59,784 --> 00:04:02,482
+que sus números sigan lo que la visión reporta.
+
+63
+00:04:02,482 --> 00:04:05,699
+Entonces, ¿para qué sirve todavía el PSNR?
+
+64
+00:04:05,699 --> 00:04:09,123
+Una comprobación de fidelidad rápida, dentro de un solo sistema,
+
+65
+00:04:09,123 --> 00:04:11,178
+sobre un solo conjunto de contenidos.
+
+66
+00:04:11,178 --> 00:04:13,895
+Léelo así: un buen instrumento.
+
+67
+00:04:13,895 --> 00:04:20,091
+Léelo como «qué bien se ve», y certifica daños que no puede ver.
+
+68
+00:04:20,091 --> 00:04:25,472
+La siguiente pregunta es la del color: no a qué distancia están las imágenes,
+
+69
+00:04:25,472 --> 00:04:28,547
+sino qué tan diferentes se ven dos colores.
+
+70
+00:04:28,547 --> 00:04:30,765
+Esa diferencia tiene una métrica —
+
+71
+00:04:30,765 --> 00:04:34,091
+y una discusión de cincuenta años sobre cómo calcularla.

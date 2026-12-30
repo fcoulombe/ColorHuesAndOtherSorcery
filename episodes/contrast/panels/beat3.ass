@@ -1,0 +1,65 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 32 858 l 688 858 b 696 858 702 864 702 872 l 702 961 b 702 969 696 975 688 975 l 32 975 b 24 975 18 969 18 961 l 18 872 b 18 864 24 858 32 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:04.28,Cap,,0,0,0,,Before the sensor can spend that\Nbudget, the lens takes a cut —
+Dialogue: 0,0:00:04.28,0:00:06.83,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 125 910 l 595 910 b 602 910 609 916 609 924 l 609 961 b 609 969 602 975 595 975 l 125 975 b 118 975 111 969 111 961 l 111 924 b 111 916 118 910 125 910{\p0}
+Dialogue: 1,0:00:04.28,0:00:06.83,Cap,,0,0,0,,not of light, but of ratio.
+Dialogue: 0,0:00:06.83,0:00:09.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 51 858 l 669 858 b 677 858 683 864 683 872 l 683 961 b 683 969 677 975 669 975 l 51 975 b 43 975 37 969 37 961 l 37 872 b 37 864 43 858 51 858{\p0}
+Dialogue: 1,0:00:06.83,0:00:09.39,Cap,,0,0,0,,The reflection episode counted\Nthe toll:
+Dialogue: 0,0:00:09.39,0:00:11.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 67 858 l 653 858 b 661 858 667 864 667 872 l 667 961 b 667 969 661 975 653 975 l 67 975 b 59 975 53 969 53 961 l 53 872 b 53 864 59 858 67 858{\p0}
+Dialogue: 1,0:00:09.39,0:00:11.94,Cap,,0,0,0,,every glass surface reflects a\Nfew percent,
+Dialogue: 0,0:00:11.94,0:00:15.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 104 858 l 616 858 b 623 858 630 864 630 872 l 630 961 b 630 969 623 975 616 975 l 104 975 b 97 975 90 969 90 961 l 90 872 b 90 864 97 858 104 858{\p0}
+Dialogue: 1,0:00:11.94,0:00:15.44,Cap,,0,0,0,,and a lens stacks a dozen\Nsurfaces.
+Dialogue: 0,0:00:15.44,0:00:19.30,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 858 l 683 858 b 691 858 697 864 697 872 l 697 961 b 697 969 691 975 683 975 l 37 975 b 29 975 23 969 23 961 l 23 872 b 23 864 29 858 37 858{\p0}
+Dialogue: 1,0:00:15.44,0:00:19.30,Cap,,0,0,0,,Most of the bounced light leaves\Nor is absorbed; some,
+Dialogue: 0,0:00:19.30,0:00:23.28,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 53 858 l 667 858 b 674 858 681 864 681 872 l 681 961 b 681 969 674 975 667 975 l 53 975 b 46 975 39 969 39 961 l 39 872 b 39 864 46 858 53 858{\p0}
+Dialogue: 1,0:00:19.30,0:00:23.28,Cap,,0,0,0,,bounced twice and wandering,\Nreaches the sensor anyway —
+Dialogue: 0,0:00:23.28,0:00:28.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 858 l 683 858 b 691 858 697 864 697 872 l 697 961 b 697 969 691 975 683 975 l 37 975 b 29 975 23 969 23 961 l 23 872 b 23 864 29 858 37 858{\p0}
+Dialogue: 1,0:00:23.28,0:00:28.11,Cap,,0,0,0,,not forming the picture, spread\Nacross it as a wash of stray light,
+Dialogue: 0,0:00:28.11,0:00:30.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 78 858 l 642 858 b 649 858 656 864 656 872 l 656 961 b 656 969 649 975 642 975 l 78 975 b 71 975 64 969 64 961 l 64 872 b 64 864 71 858 78 858{\p0}
+Dialogue: 1,0:00:28.11,0:00:30.59,Cap,,0,0,0,,brightest where the scene is\Nbrightest.
+Dialogue: 0,0:00:30.59,0:00:35.37,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 79 858 l 641 858 b 649 858 655 864 655 872 l 655 961 b 655 969 649 975 641 975 l 79 975 b 71 975 65 969 65 961 l 65 872 b 65 864 71 858 79 858{\p0}
+Dialogue: 1,0:00:30.59,0:00:35.37,Cap,,0,0,0,,Its name is veiling glare, and\Naddition is its weapon.
+Dialogue: 0,0:00:35.37,0:00:40.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 32 858 l 688 858 b 696 858 702 864 702 872 l 702 961 b 702 969 696 975 688 975 l 32 975 b 24 975 18 969 18 961 l 18 872 b 18 864 24 858 32 858{\p0}
+Dialogue: 1,0:00:35.37,0:00:40.44,Cap,,0,0,0,,A ratio is measured from its floor,\Nand the wash raises the floor.
+Dialogue: 0,0:00:40.44,0:00:42.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 66 858 l 654 858 b 662 858 668 864 668 872 l 668 961 b 668 969 662 975 654 975 l 66 975 b 58 975 52 969 52 961 l 52 872 b 52 864 58 858 66 858{\p0}
+Dialogue: 1,0:00:40.44,0:00:42.48,Cap,,0,0,0,,Take a scene at a thousand to\None,
+Dialogue: 0,0:00:42.48,0:00:47.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 44 858 l 676 858 b 683 858 690 864 690 872 l 690 961 b 690 969 683 975 676 975 l 44 975 b 37 975 30 969 30 961 l 30 872 b 30 864 37 858 44 858{\p0}
+Dialogue: 1,0:00:42.48,0:00:47.02,Cap,,0,0,0,,and spread over it a veil of stray\Nlight worth one percent of its
+Dialogue: 0,0:00:47.02,0:00:48.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 214 910 l 506 910 b 514 910 520 916 520 924 l 520 961 b 520 969 514 975 506 975 l 214 975 b 206 975 200 969 200 961 l 200 924 b 200 916 206 910 214 910{\p0}
+Dialogue: 1,0:00:47.02,0:00:48.52,Cap,,0,0,0,,brightest part.
+Dialogue: 0,0:00:48.52,0:00:50.56,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 58 910 l 662 910 b 669 910 676 916 676 924 l 676 961 b 676 969 669 975 662 975 l 58 975 b 51 975 44 969 44 961 l 44 924 b 44 916 51 910 58 910{\p0}
+Dialogue: 1,0:00:48.52,0:00:50.56,Cap,,0,0,0,,The highlights barely notice —
+Dialogue: 0,0:00:50.56,0:00:53.13,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 858 l 682 858 b 690 858 696 864 696 872 l 696 961 b 696 969 690 975 682 975 l 38 975 b 30 975 24 969 24 961 l 24 872 b 24 864 30 858 38 858{\p0}
+Dialogue: 1,0:00:50.56,0:00:53.13,Cap,,0,0,0,,a thousand becomes a thousand\Nand ten.
+Dialogue: 0,0:00:53.13,0:00:56.56,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 109 858 l 611 858 b 618 858 625 864 625 872 l 625 961 b 625 969 618 975 611 975 l 109 975 b 102 975 95 969 95 961 l 95 872 b 95 864 102 858 109 858{\p0}
+Dialogue: 1,0:00:53.13,0:00:56.56,Cap,,0,0,0,,The shadows drown: one\Nbecomes eleven.
+Dialogue: 0,0:00:56.56,0:01:00.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 47 858 l 673 858 b 680 858 687 864 687 872 l 687 961 b 687 969 680 975 673 975 l 47 975 b 40 975 33 969 33 961 l 33 872 b 33 864 40 858 47 858{\p0}
+Dialogue: 1,0:00:56.56,0:01:00.41,Cap,,0,0,0,,The ratio reaching the sensor is\Nno longer a thousand to one
+Dialogue: 0,0:01:00.41,0:01:02.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 84 910 l 636 910 b 644 910 650 916 650 924 l 650 961 b 650 969 644 975 636 975 l 84 975 b 76 975 70 969 70 961 l 70 924 b 70 916 76 910 84 910{\p0}
+Dialogue: 1,0:01:00.41,0:01:02.54,Cap,,0,0,0,,but under a hundred to one,
+Dialogue: 0,0:01:02.54,0:01:06.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 107 858 l 613 858 b 621 858 627 864 627 872 l 627 961 b 627 969 621 975 613 975 l 107 975 b 99 975 93 969 93 961 l 93 872 b 93 864 99 858 107 858{\p0}
+Dialogue: 1,0:01:02.54,0:01:06.33,Cap,,0,0,0,,and nothing can hand the\Nmissing ratio back.
+Dialogue: 0,0:01:06.33,0:01:09.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 84 858 l 636 858 b 644 858 650 864 650 872 l 650 961 b 650 969 644 975 636 975 l 84 975 b 76 975 70 969 70 961 l 70 872 b 70 864 76 858 84 858{\p0}
+Dialogue: 1,0:01:06.33,0:01:09.46,Cap,,0,0,0,,This is why the interference\Nepisode's coatings matter
+Dialogue: 0,0:01:09.46,0:01:11.30,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 165 910 l 555 910 b 563 910 569 916 569 924 l 569 961 b 569 969 563 975 555 975 l 165 975 b 157 975 151 969 151 961 l 151 924 b 151 916 157 910 165 910{\p0}
+Dialogue: 1,0:01:09.46,0:01:11.30,Cap,,0,0,0,,beyond brightness:
+Dialogue: 0,0:01:11.30,0:01:15.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 39 858 l 681 858 b 689 858 695 864 695 872 l 695 961 b 695 969 689 975 681 975 l 39 975 b 31 975 25 969 25 961 l 25 872 b 25 864 31 858 39 858{\p0}
+Dialogue: 1,0:01:11.30,0:01:15.39,Cap,,0,0,0,,cutting each surface's reflection\Nfrom four percent toward one
+Dialogue: 0,0:01:15.39,0:01:18.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 58 910 l 662 910 b 670 910 676 916 676 924 l 676 961 b 676 969 670 975 662 975 l 58 975 b 50 975 44 969 44 961 l 44 924 b 44 916 50 910 58 910{\p0}
+Dialogue: 1,0:01:15.39,0:01:18.44,Cap,,0,0,0,,starves the wash at its source.
+Dialogue: 0,0:01:18.44,0:01:21.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 858 l 678 858 b 686 858 692 864 692 872 l 692 961 b 692 969 686 975 678 975 l 42 975 b 34 975 28 969 28 961 l 28 872 b 28 864 34 858 42 858{\p0}
+Dialogue: 1,0:01:18.44,0:01:21.48,Cap,,0,0,0,,A lens can be sharp — resolving\Nfine detail —
+Dialogue: 0,0:01:21.48,0:01:27.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 858 l 671 858 b 679 858 685 864 685 872 l 685 961 b 685 969 679 975 671 975 l 49 975 b 41 975 35 969 35 961 l 35 872 b 35 864 41 858 49 858{\p0}
+Dialogue: 1,0:01:21.48,0:01:27.20,Cap,,0,0,0,,and still lose this fight; contrast\Nand detail are different spoils,
+Dialogue: 0,0:01:27.20,0:01:29.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 118 910 l 602 910 b 610 910 616 916 616 924 l 616 961 b 616 969 610 975 602 975 l 118 975 b 110 975 104 969 104 961 l 104 924 b 104 916 110 910 118 910{\p0}
+Dialogue: 1,0:01:27.20,0:01:29.24,Cap,,0,0,0,,and glare takes the first.

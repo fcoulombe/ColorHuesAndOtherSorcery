@@ -1,0 +1,391 @@
+1
+00:00:10,000 --> 00:00:15,239
+Stand on a runway, a highway, a tiled floor, and look along it.
+
+2
+00:00:15,239 --> 00:00:18,391
+Near your feet the texture is enormous;
+
+3
+00:00:18,391 --> 00:00:22,739
+at the horizon it is crushed into a handful of pixels.
+
+4
+00:00:22,739 --> 00:00:24,087
+In texture space,
+
+5
+00:00:24,087 --> 00:00:27,696
+one screen pixel out there covers a footprint like a stretched
+
+6
+00:00:27,696 --> 00:00:32,674
+shadow: short across, enormously long along the view.
+
+7
+00:00:32,674 --> 00:00:35,609
+The texture is minified hard in one direction
+
+8
+00:00:35,609 --> 00:00:38,478
+and hardly at all in the other.
+
+9
+00:00:38,478 --> 00:00:41,935
+Everything in this section so far filters isotropically —
+
+10
+00:00:41,935 --> 00:00:45,478
+equally in all directions, out of square maps —
+
+11
+00:00:45,478 --> 00:00:50,283
+and on this surface the square is simply the wrong shape.
+
+12
+00:00:50,283 --> 00:00:52,935
+Choose the mip level for the long direction,
+
+13
+00:00:52,935 --> 00:00:56,913
+and the markings across the road blur into soup.
+
+14
+00:00:56,913 --> 00:00:58,522
+Choose it for the short direction,
+
+15
+00:00:58,522 --> 00:01:00,717
+and the road's surface shimmers,
+
+16
+00:01:00,717 --> 00:01:03,783
+under-averaged along its length.
+
+17
+00:01:03,783 --> 00:01:04,283
+Roads
+
+18
+00:01:04,283 --> 00:01:08,152
+and runways are where texture filtering goes to be judged,
+
+19
+00:01:08,152 --> 00:01:13,141
+and the square filters fail there in both directions at once.
+
+20
+00:01:13,141 --> 00:01:18,043
+The word for the situation turns out to be the word for the cure:
+
+21
+00:01:18,043 --> 00:01:21,283
+anisotropy — direction matters.
+
+22
+00:01:21,283 --> 00:01:25,739
+A footprint ten times longer than it is wide is not a smaller square
+
+23
+00:01:25,739 --> 00:01:26,957
+problem.
+
+24
+00:01:26,957 --> 00:01:29,087
+It is a different shape of problem.
+
+25
+00:01:29,435 --> 00:01:33,174
+Anisotropic filtering — not the same in all directions;
+
+26
+00:01:33,174 --> 00:01:35,196
+the name is the definition —
+
+27
+00:01:35,196 --> 00:01:38,696
+answers by sampling the footprint itself.
+
+28
+00:01:38,696 --> 00:01:41,305
+Instead of one lookup at one level,
+
+29
+00:01:41,305 --> 00:01:44,696
+the hardware lays a row of samples, probes,
+
+30
+00:01:44,696 --> 00:01:46,892
+along the footprint's long axis,
+
+31
+00:01:46,892 --> 00:01:50,392
+following the orientation the surface presents.
+
+32
+00:01:50,392 --> 00:01:53,870
+Each probe is itself a filtered mip sample —
+
+33
+00:01:53,870 --> 00:01:57,239
+typically the trilinear sample of the last episode —
+
+34
+00:01:57,239 --> 00:02:01,000
+and the pixel's color is assembled from all of them.
+
+35
+00:02:01,000 --> 00:02:04,696
+That assembly has a name: footprint assembly,
+
+36
+00:02:04,696 --> 00:02:07,413
+the building of a filter result from probes
+
+37
+00:02:07,413 --> 00:02:11,739
+that fill the pixel's projected shape in texture space.
+
+38
+00:02:11,739 --> 00:02:13,848
+The detail across the road survives,
+
+39
+00:02:13,848 --> 00:02:15,783
+because along the direction
+
+40
+00:02:15,783 --> 00:02:20,239
+that still has detail the probes sit at a fine level.
+
+41
+00:02:20,239 --> 00:02:21,022
+The shimmer dies,
+
+42
+00:02:21,022 --> 00:02:24,652
+because along the crushed direction the probes together
+
+43
+00:02:24,652 --> 00:02:26,978
+average many texels —
+
+44
+00:02:26,978 --> 00:02:29,696
+the averaging minification always wanted,
+
+45
+00:02:29,696 --> 00:02:33,652
+finally aimed along the axis that needs it.
+
+46
+00:02:33,652 --> 00:02:38,587
+The filter, at last, has the same shape as the thing it filters.
+
+47
+00:02:38,587 --> 00:02:42,696
+Nor must the row run along the texture's own axes:
+
+48
+00:02:42,696 --> 00:02:46,392
+tip the surface diagonally and the probes tip with it,
+
+49
+00:02:46,392 --> 00:02:48,826
+following the footprint rather than the grid.
+
+50
+00:02:49,217 --> 00:02:53,239
+How stretched a footprint the hardware will chase is a setting,
+
+51
+00:02:53,239 --> 00:02:57,891
+quoted as a ratio: two to one, four to one, eight to one,
+
+52
+00:02:57,891 --> 00:02:59,500
+sixteen to one.
+
+53
+00:02:59,500 --> 00:03:03,739
+The number is the maximum elongation the filter handles —
+
+54
+00:03:03,739 --> 00:03:07,282
+a four to one setting keeps sharpening surfaces twice
+
+55
+00:03:07,282 --> 00:03:10,434
+as oblique as two to one can manage.
+
+56
+00:03:10,434 --> 00:03:14,739
+Sixteen to one is where the dial stops on consumer hardware,
+
+57
+00:03:14,739 --> 00:03:18,500
+the ceiling the graphics APIs expose.
+
+58
+00:03:18,500 --> 00:03:21,500
+The returns diminish in both directions.
+
+59
+00:03:21,500 --> 00:03:26,260
+Only a minority of pixels — the distant, grazing ones,
+
+60
+00:03:26,260 --> 00:03:28,739
+often under a tenth of the frame —
+
+61
+00:03:28,739 --> 00:03:32,195
+are stretched enough to need the high ratios at all,
+
+62
+00:03:32,195 --> 00:03:36,891
+so each doubling of the setting visibly sharpens fewer pixels
+
+63
+00:03:36,891 --> 00:03:38,260
+than the last.
+
+64
+00:03:38,260 --> 00:03:43,521
+And the bill is real: at sixteen to one, with trilinear probes,
+
+65
+00:03:43,521 --> 00:03:48,500
+a single pixel can cost a hundred twenty-eight texel reads.
+
+66
+00:03:48,500 --> 00:03:52,195
+Anisotropic filtering is a bandwidth feature wearing a
+
+67
+00:03:52,195 --> 00:03:56,934
+quality feature's clothes — softened in practice by caches,
+
+68
+00:03:56,934 --> 00:04:01,369
+by texture compression, and by the plain fact that up close,
+
+69
+00:04:01,369 --> 00:04:05,826
+under magnification, no surface needs it at all.
+
+70
+00:04:05,826 --> 00:04:10,804
+It is also the rare setting players are advised to force on globally,
+
+71
+00:04:10,804 --> 00:04:14,174
+in the driver, for everything at once:
+
+72
+00:04:14,174 --> 00:04:17,543
+the cost lands on bandwidth the hardware has to spare,
+
+73
+00:04:17,543 --> 00:04:21,804
+and the benefit lands exactly where the eye is already looking
+
+74
+00:04:21,804 --> 00:04:23,087
+— down the road.
+
+75
+00:04:23,391 --> 00:04:24,761
+That is the set.
+
+76
+00:04:24,761 --> 00:04:27,108
+Point sampling takes the nearest texel,
+
+77
+00:04:27,108 --> 00:04:31,065
+and accepts blocks up close and shimmer far away.
+
+78
+00:04:31,065 --> 00:04:34,174
+Bilinear averages the four texels around the point,
+
+79
+00:04:34,174 --> 00:04:36,913
+and smooths the close-up.
+
+80
+00:04:36,913 --> 00:04:40,434
+Mipmapping pre-averages the whole texture into a pyramid,
+
+81
+00:04:40,434 --> 00:04:44,695
+so every distance has a level waiting for it.
+
+82
+00:04:44,695 --> 00:04:48,348
+Trilinear blends between the levels, and erases the seam.
+
+83
+00:04:48,348 --> 00:04:51,456
+And anisotropic filtering abandons the square,
+
+84
+00:04:51,456 --> 00:04:55,217
+and samples the footprint the pixel truly covers,
+
+85
+00:04:55,217 --> 00:04:57,956
+out to sixteen to one.
+
+86
+00:04:57,956 --> 00:05:02,869
+Five filters, one question, asked at five levels of honesty:
+
+87
+00:05:02,869 --> 00:05:08,087
+which texels does this pixel stand for, and in what proportion?
+
+88
+00:05:08,087 --> 00:05:12,239
+Between them they cover the texture's whole life — magnified,
+
+89
+00:05:12,239 --> 00:05:15,445
+minified, blended between levels, and stretched —
+
+90
+00:05:15,445 --> 00:05:20,543
+and every sampler setting in every graphics API is a point in
+
+91
+00:05:20,543 --> 00:05:23,630
+the space those five answers map.
+
+92
+00:05:23,630 --> 00:05:26,304
+None of the five is the best filter;
+
+93
+00:05:26,304 --> 00:05:30,543
+each is the best answer at one combination of distance,
+
+94
+00:05:30,543 --> 00:05:35,478
+angle and budget, which is why all five survive on the menu.
+
+95
+00:05:35,478 --> 00:05:37,217
+The technique has been a standard,
+
+96
+00:05:37,217 --> 00:05:41,021
+user-adjustable setting on graphics cards since the late
+
+97
+00:05:41,021 --> 00:05:44,565
+nineteen nineties, which is its own verdict.
+
+98
+00:05:44,565 --> 00:05:48,521
+But sampling a texture is only half the aliasing story.

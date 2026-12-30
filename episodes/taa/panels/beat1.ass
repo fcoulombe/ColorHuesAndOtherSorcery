@@ -1,0 +1,59 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 68 858 l 652 858 b 660 858 666 864 666 872 l 666 961 b 666 969 660 975 652 975 l 68 975 b 60 975 54 969 54 961 l 54 872 b 54 864 60 858 68 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:03.24,Cap,,0,0,0,,Temporal anti-aliasing has an\Nidentity problem,
+Dialogue: 0,0:00:03.24,0:00:05.54,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 145 910 l 575 910 b 583 910 589 916 589 924 l 589 961 b 589 969 583 975 575 975 l 145 975 b 137 975 131 969 131 961 l 131 924 b 131 916 137 910 145 910{\p0}
+Dialogue: 1,0:00:03.24,0:00:05.54,Cap,,0,0,0,,so let us settle it first.
+Dialogue: 0,0:00:05.54,0:00:08.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 858 l 683 858 b 691 858 697 864 697 872 l 697 961 b 697 969 691 975 683 975 l 37 975 b 29 975 23 969 23 961 l 23 872 b 23 864 29 858 37 858{\p0}
+Dialogue: 1,0:00:05.54,0:00:08.96,Cap,,0,0,0,,The name has been used for two\Ndifferent things.
+Dialogue: 0,0:00:08.96,0:00:12.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 858 l 683 858 b 690 858 697 864 697 872 l 697 961 b 697 969 690 975 683 975 l 37 975 b 30 975 23 969 23 961 l 23 872 b 23 864 30 858 37 858{\p0}
+Dialogue: 1,0:00:08.96,0:00:12.72,Cap,,0,0,0,,The older one is a whole class of\Ntechniques against temporal
+Dialogue: 0,0:00:12.72,0:00:14.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 200 910 l 520 910 b 528 910 534 916 534 924 l 534 961 b 534 969 528 975 520 975 l 200 975 b 192 975 186 969 186 961 l 186 924 b 186 916 192 910 200 910{\p0}
+Dialogue: 1,0:00:12.72,0:00:14.46,Cap,,0,0,0,,aliasing itself —
+Dialogue: 0,0:00:14.46,0:00:17.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 71 858 l 649 858 b 656 858 663 864 663 872 l 663 961 b 663 969 656 975 649 975 l 71 975 b 64 975 57 969 57 961 l 57 872 b 57 864 64 858 71 858{\p0}
+Dialogue: 1,0:00:14.46,0:00:17.98,Cap,,0,0,0,,the wagon-wheel effect from\NEpisode One Hundred Two,
+Dialogue: 0,0:00:17.98,0:00:22.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 30 858 l 690 858 b 698 858 704 864 704 872 l 704 961 b 704 969 698 975 690 975 l 30 975 b 22 975 16 969 16 961 l 16 872 b 16 864 22 858 30 858{\p0}
+Dialogue: 1,0:00:17.98,0:00:22.04,Cap,,0,0,0,,wheels turning backward, motion\Nstrobing from frame to frame.
+Dialogue: 0,0:00:22.04,0:00:25.37,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 71 858 l 649 858 b 657 858 663 864 663 872 l 663 961 b 663 969 657 975 649 975 l 71 975 b 63 975 57 969 57 961 l 57 872 b 57 864 63 858 71 858{\p0}
+Dialogue: 1,0:00:22.04,0:00:25.37,Cap,,0,0,0,,Its toolbox was exposure and\Nblur:
+Dialogue: 0,0:00:25.37,0:00:28.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 55 858 l 665 858 b 673 858 679 864 679 872 l 679 961 b 679 969 673 975 665 975 l 55 975 b 47 975 41 969 41 961 l 41 872 b 41 864 47 858 55 858{\p0}
+Dialogue: 1,0:00:25.37,0:00:28.65,Cap,,0,0,0,,faking the smear a real camera\Ngives a fast wheel.
+Dialogue: 0,0:00:28.65,0:00:33.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 63 858 l 657 858 b 665 858 671 864 671 872 l 671 961 b 671 969 665 975 657 975 l 63 975 b 55 975 49 969 49 961 l 49 872 b 49 864 55 858 63 858{\p0}
+Dialogue: 1,0:00:28.65,0:00:33.20,Cap,,0,0,0,,That is a real problem, but it is\Nnot this episode,
+Dialogue: 0,0:00:33.20,0:00:35.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 858 l 678 858 b 686 858 692 864 692 872 l 692 961 b 692 969 686 975 678 975 l 42 975 b 34 975 28 969 28 961 l 28 872 b 28 864 34 858 42 858{\p0}
+Dialogue: 1,0:00:33.20,0:00:35.52,Cap,,0,0,0,,and it is not what anyone means\Ntoday
+Dialogue: 0,0:00:35.52,0:00:38.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 78 858 l 642 858 b 649 858 656 864 656 872 l 656 961 b 656 969 649 975 642 975 l 78 975 b 71 975 64 969 64 961 l 64 872 b 64 864 71 858 78 858{\p0}
+Dialogue: 1,0:00:35.52,0:00:38.96,Cap,,0,0,0,,when a settings menu offers\Nthem TAA.
+Dialogue: 0,0:00:38.96,0:00:42.06,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 50 858 l 670 858 b 678 858 684 864 684 872 l 684 961 b 684 969 678 975 670 975 l 50 975 b 42 975 36 969 36 961 l 36 872 b 36 864 42 858 50 858{\p0}
+Dialogue: 1,0:00:38.96,0:00:42.06,Cap,,0,0,0,,The modern technique wearing\Nthe name — formally,
+Dialogue: 0,0:00:42.06,0:00:45.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 146 858 l 574 858 b 581 858 588 864 588 872 l 588 961 b 588 969 581 975 574 975 l 146 975 b 139 975 132 969 132 961 l 132 872 b 132 864 139 858 146 858{\p0}
+Dialogue: 1,0:00:42.06,0:00:45.33,Cap,,0,0,0,,temporally amortized\Nsupersampling —
+Dialogue: 0,0:00:45.33,0:00:48.46,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 910 l 680 910 b 688 910 694 916 694 924 l 694 961 b 694 969 688 975 680 975 l 40 975 b 32 975 26 969 26 961 l 26 924 b 26 916 32 910 40 910{\p0}
+Dialogue: 1,0:00:45.33,0:00:48.46,Cap,,0,0,0,,is a spatial anti-aliasing method.
+Dialogue: 0,0:00:48.46,0:00:51.44,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 91 858 l 629 858 b 637 858 643 864 643 872 l 643 961 b 643 969 637 975 629 975 l 91 975 b 83 975 77 969 77 961 l 77 872 b 77 864 83 858 91 858{\p0}
+Dialogue: 1,0:00:48.46,0:00:51.44,Cap,,0,0,0,,It fights jaggies, not wagon\Nwheels.
+Dialogue: 0,0:00:51.44,0:00:55.37,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 858 l 674 858 b 682 858 688 864 688 872 l 688 961 b 688 969 682 975 674 975 l 46 975 b 38 975 32 969 32 961 l 32 872 b 32 864 38 858 46 858{\p0}
+Dialogue: 1,0:00:51.44,0:00:55.37,Cap,,0,0,0,,Its one-line summary:\Nsupersampling is the reference,
+Dialogue: 0,0:00:55.37,0:00:59.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 63 858 l 657 858 b 665 858 671 864 671 872 l 671 961 b 671 969 665 975 657 975 l 63 975 b 55 975 49 969 49 961 l 49 872 b 49 864 55 858 63 858{\p0}
+Dialogue: 1,0:00:55.37,0:00:59.61,Cap,,0,0,0,,and nobody can afford it — so\Nspread its cost across time.
+Dialogue: 0,0:00:59.61,0:01:04.30,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 61 858 l 659 858 b 667 858 673 864 673 872 l 673 961 b 673 969 667 975 659 975 l 61 975 b 53 975 47 969 47 961 l 47 872 b 47 864 53 858 61 858{\p0}
+Dialogue: 1,0:00:59.61,0:01:04.30,Cap,,0,0,0,,Take a few of the samples this\Nframe, a few more next frame,
+Dialogue: 0,0:01:04.30,0:01:06.11,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 65 910 l 655 910 b 662 910 669 916 669 924 l 669 961 b 669 969 662 975 655 975 l 65 975 b 58 975 51 969 51 961 l 51 924 b 51 916 58 910 65 910{\p0}
+Dialogue: 1,0:01:04.30,0:01:06.11,Cap,,0,0,0,,and keep every frame's work,
+Dialogue: 0,0:01:06.11,0:01:09.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 858 l 674 858 b 682 858 688 864 688 872 l 688 961 b 688 969 682 975 674 975 l 46 975 b 38 975 32 969 32 961 l 32 872 b 32 864 38 858 46 858{\p0}
+Dialogue: 1,0:01:06.11,0:01:09.59,Cap,,0,0,0,,blended into the picture you are\Nlooking at now.
+Dialogue: 0,0:01:09.59,0:01:13.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 81 858 l 639 858 b 646 858 653 864 653 872 l 653 961 b 653 969 646 975 639 975 l 81 975 b 74 975 67 969 67 961 l 67 872 b 67 864 74 858 81 858{\p0}
+Dialogue: 1,0:01:09.59,0:01:13.78,Cap,,0,0,0,,Early showcases were Halo:\NReach and Crysis 2.
+Dialogue: 0,0:01:13.78,0:01:17.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 693 858 699 864 699 872 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 872 b 21 864 27 858 35 858{\p0}
+Dialogue: 1,0:01:13.78,0:01:17.50,Cap,,0,0,0,,Within the decade it had become\Nthe default answer in real-time
+Dialogue: 0,0:01:17.50,0:01:21.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 42 858 l 678 858 b 686 858 692 864 692 872 l 692 961 b 692 969 686 975 678 975 l 42 975 b 34 975 28 969 28 961 l 28 872 b 28 864 34 858 42 858{\p0}
+Dialogue: 1,0:01:17.50,0:01:21.91,Cap,,0,0,0,,rendering — the most common\Nanti-aliasing in modern engines.

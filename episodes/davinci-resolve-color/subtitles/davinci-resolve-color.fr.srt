@@ -1,0 +1,339 @@
+1
+00:00:00,000 --> 00:00:03,329
+DaVinci Resolve a commencé comme un système d'étalonnage,
+
+2
+00:00:03,329 --> 00:00:08,739
+et l'étalonnage est l'endroit où la gestion des couleurs cesse d'être une théorie.
+
+3
+00:00:08,739 --> 00:00:12,703
+La façon non gérée d'étalonner est un chaos tranquille :
+
+4
+00:00:12,703 --> 00:00:16,271
+chaque plan repose dans l'encodage de sa propre caméra,
+
+5
+00:00:16,271 --> 00:00:19,839
+l'étalonneur étalonne ce que le moniteur montre par hasard,
+
+6
+00:00:19,839 --> 00:00:26,182
+et dès que le film est livré à un autre écran — un projecteur, une télévision,
+
+7
+00:00:26,182 --> 00:00:28,957
+un téléphone — l'étalonnage devient une rumeur.
+
+8
+00:00:28,957 --> 00:00:34,500
+La réponse de Resolve est de gérer tout le projet depuis une seule page de réglages.
+
+9
+00:00:34,500 --> 00:00:36,288
+Activez Resolve Color Management,
+
+10
+00:00:36,288 --> 00:00:42,100
+et l'application prend en charge les trois conversions dont toute chaîne gérée a
+
+11
+00:00:42,100 --> 00:00:47,912
+besoin : elle identifie ce qui entre, elle décide où l'étalonnage se fait,
+
+12
+00:00:47,912 --> 00:00:51,935
+et elle rend pour l'écran auquel l'œuvre est destinée.
+
+13
+00:00:51,935 --> 00:00:56,391
+Aucun fichier de configuration externe, aucune bibliothèque à intégrer.
+
+14
+00:00:56,391 --> 00:00:59,967
+La machinerie est intégrée à l'outil lui-même,
+
+15
+00:00:59,967 --> 00:01:06,609
+et l'étalonneur la rencontre sous forme de trois menus — entrée, timeline, sortie.
+
+16
+00:01:06,609 --> 00:01:10,564
+Cela compte ici plus que partout ailleurs dans cette section :
+
+17
+00:01:10,564 --> 00:01:12,721
+l'étalonnage est la dernière passe créative,
+
+18
+00:01:12,721 --> 00:01:16,316
+l'endroit où la couleur d'un film est enfin décidée —
+
+19
+00:01:16,316 --> 00:01:20,630
+et une décision ne vaut que par les nombres en dessous d'elle.
+
+20
+00:01:21,239 --> 00:01:24,581
+Le premier menu est l'espace colorimétrique d'entrée :
+
+21
+00:01:24,581 --> 00:01:27,087
+ce que chaque plan est réellement.
+
+22
+00:01:27,087 --> 00:01:31,536
+Resolve lit les métadonnées de la caméra quand il le peut —
+
+23
+00:01:31,536 --> 00:01:35,985
+ce plan est un encodage log ARRI, celui-là un encodage Sony —
+
+24
+00:01:35,985 --> 00:01:40,804
+et l'étalonneur corrige l'étiquette à la main quand il ne le peut pas.
+
+25
+00:01:40,804 --> 00:01:44,023
+Le deuxième menu est l'espace colorimétrique de la timeline :
+
+26
+00:01:44,023 --> 00:01:47,565
+l'espace de travail unique dans lequel tout le film est étalonné,
+
+27
+00:01:47,565 --> 00:01:49,174
+quelles que soient les caméras.
+
+28
+00:01:49,174 --> 00:01:52,936
+Chaque nœud, chaque roue et chaque courbe travaille dans cet espace,
+
+29
+00:01:52,936 --> 00:01:56,697
+donc une timeline montée à partir de cinq caméras se comporte
+
+30
+00:01:56,697 --> 00:01:58,065
+comme une seule caméra.
+
+31
+00:01:58,065 --> 00:02:03,851
+Rien n'est converti deux fois, et rien n'est converti en silence : pour chaque plan,
+
+32
+00:02:03,851 --> 00:02:07,323
+l'étalonneur peut voir dans quel espace il est arrivé
+
+33
+00:02:07,323 --> 00:02:10,409
+et dans quel espace il est étalonné —
+
+34
+00:02:10,409 --> 00:02:14,652
+les deux faits que le flux non géré n'écrivait nulle part.
+
+35
+00:02:14,652 --> 00:02:19,133
+Le troisième menu est l'espace colorimétrique de sortie : le livrable —
+
+36
+00:02:19,133 --> 00:02:21,000
+l'écran auquel l'œuvre est destinée.
+
+37
+00:02:21,000 --> 00:02:24,694
+Et voici le bénéfice de toute la conception :
+
+38
+00:02:24,694 --> 00:02:27,978
+l'étalonnage lui-même n'est jamais figé dans un écran.
+
+39
+00:02:27,978 --> 00:02:30,848
+Étalonnez une fois, dans l'espace de la timeline.
+
+40
+00:02:30,848 --> 00:02:36,764
+Changez ensuite la sortie d'une télévision Rec.709 à un master HDR,
+
+41
+00:02:36,764 --> 00:02:43,217
+et Resolve re-rend chacune des décisions de l'étalonneur pour le nouvel écran.
+
+42
+00:02:43,217 --> 00:02:48,413
+Le travail survit au livrable, parce que le livrable n'a jamais été le travail.
+
+43
+00:02:49,130 --> 00:02:53,983
+L'espace de timeline par défaut est celui de Resolve,
+
+44
+00:02:53,983 --> 00:03:01,530
+introduit avec Resolve 17 en 2020 : DaVinci Wide Gamut, avec son encodage compagnon,
+
+45
+00:03:01,530 --> 00:03:02,608
+DaVinci Intermediate.
+
+46
+00:03:02,608 --> 00:03:05,239
+Ce sont deux moitiés d'une même conception.
+
+47
+00:03:05,239 --> 00:03:07,612
+Le gamut est le contenant :
+
+48
+00:03:07,612 --> 00:03:12,752
+Blackmagic l'a construit plus grand que ce que les caméras peuvent capturer —
+
+49
+00:03:12,752 --> 00:03:17,101
+plus grand que Rec.2020, plus grand que le large gamut d'ARRI,
+
+50
+00:03:17,101 --> 00:03:21,846
+plus grand même que les primaires AP1 dans lesquelles ACES étalonne —
+
+51
+00:03:21,846 --> 00:03:26,195
+pour que les images de toute source y tiennent sans écrêtage.
+
+52
+00:03:26,195 --> 00:03:31,400
+L'Intermediate est la façon dont les valeurs sont tenues dans ce contenant :
+
+53
+00:03:31,400 --> 00:03:33,401
+un encodage de style log,
+
+54
+00:03:33,401 --> 00:03:38,605
+qui étale les valeurs de code comme les outils d'étalonnage aiment les sentir,
+
+55
+00:03:38,605 --> 00:03:42,608
+gardant ombres et hautes lumières travaillables sur une plage énorme.
+
+56
+00:03:42,608 --> 00:03:45,739
+Et parce que l'espace est celui de l'application,
+
+57
+00:03:45,739 --> 00:03:49,652
+ses outils connaissent l'espace colorimétrique : un qualifieur, une fenêtre,
+
+58
+00:03:49,652 --> 00:03:53,565
+un jeu de roues sait ce que les nombres signifient,
+
+59
+00:03:53,565 --> 00:03:58,652
+et se comporte de la même façon sur les images de chaque caméra.
+
+60
+00:03:58,652 --> 00:04:02,256
+C'est un espace conçu comme ACES a conçu le sien —
+
+61
+00:04:02,256 --> 00:04:04,877
+plus grand que ce que le travail exige,
+
+62
+00:04:04,877 --> 00:04:08,152
+pour que le travail n'ait jamais à penser aux murs.
+
+63
+00:04:08,152 --> 00:04:11,673
+Un seul espace, conçu par le fabricant de l'outil, pour l'outil.
+
+64
+00:04:12,326 --> 00:04:15,978
+Resolve offre aussi l'alternative directement.
+
+65
+00:04:15,978 --> 00:04:18,922
+Réglez la science des couleurs sur ACES,
+
+66
+00:04:18,922 --> 00:04:23,548
+et les trois mêmes menus deviennent le système de l'épisode précédent,
+
+67
+00:04:23,548 --> 00:04:26,491
+exécuté par l'implémentation qu'en fait Blackmagic :
+
+68
+00:04:26,491 --> 00:04:30,276
+chaque plan prend la transformation d'entrée de sa caméra,
+
+69
+00:04:30,276 --> 00:04:36,163
+la timeline travaille en ACEScct — l'espace d'étalonnage log avec le pied filmique —
+
+70
+00:04:36,163 --> 00:04:41,630
+et la sortie est une transformation de sortie ACES dirigée vers l'écran choisi.
+
+71
+00:04:41,630 --> 00:04:44,357
+Et pour les étalonneurs qui veulent voir la machinerie,
+
+72
+00:04:44,357 --> 00:04:47,992
+il y a une troisième façon de tenir la même chaîne :
+
+73
+00:04:47,992 --> 00:04:51,022
+la construire à la main dans le graphe de nœuds.
+
+74
+00:04:51,022 --> 00:04:55,065
+Un nœud de transformation d'espace colorimétrique d'entrée à la tête du graphe,
+
+75
+00:04:55,065 --> 00:04:59,446
+l'étalonnage au milieu, un nœud de transformation de sortie à la fin —
+
+76
+00:04:59,446 --> 00:05:04,500
+la chaîne gérée, dessinée comme l'arbre de nœuds qui a fait la renommée de Resolve.
+
+77
+00:05:04,500 --> 00:05:08,777
+Une même timeline étalonnée peut alors être rendue en master cinéma,
+
+78
+00:05:08,777 --> 00:05:11,887
+en fichier de diffusion et en version streaming,
+
+79
+00:05:11,887 --> 00:05:14,609
+chacun re-rendu à partir des mêmes décisions.
+
+80
+00:05:14,609 --> 00:05:18,957
+Page de réglages, mode ACES, ou sandwich de nœuds :
+
+81
+00:05:18,957 --> 00:05:24,174
+l'architecture en dessous est celle que cette section ne cesse de rencontrer.
+
+82
+00:05:24,174 --> 00:05:25,804
+Identifiez la source.
+
+83
+00:05:25,804 --> 00:05:28,304
+Travaillez dans un espace honnête.
+
+84
+00:05:28,304 --> 00:05:31,565
+Rendez à la fin, pour l'écran devant vous.
+
+85
+00:05:31,565 --> 00:05:35,587
+Ensuite, les mêmes idées dans l'outil qui ne coûte rien du tout.

@@ -1,0 +1,55 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 53 858 l 667 858 b 675 858 681 864 681 872 l 681 961 b 681 969 675 975 667 975 l 53 975 b 45 975 39 969 39 961 l 39 872 b 39 864 45 858 53 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:04.41,Cap,,0,0,0,,DaVinci Resolve began life as a\Ncolor grading system,
+Dialogue: 0,0:00:04.41,0:00:07.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 91 858 l 629 858 b 637 858 643 864 643 872 l 643 961 b 643 969 637 975 629 975 l 91 975 b 83 975 77 969 77 961 l 77 872 b 77 864 83 858 91 858{\p0}
+Dialogue: 1,0:00:04.41,0:00:07.61,Cap,,0,0,0,,and grading is where color\Nmanagement stops being a
+Dialogue: 0,0:00:07.61,0:00:08.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 283 910 l 437 910 b 445 910 451 916 451 924 l 451 961 b 451 969 445 975 437 975 l 283 975 b 275 975 269 969 269 961 l 269 924 b 269 916 275 910 283 910{\p0}
+Dialogue: 1,0:00:07.61,0:00:08.74,Cap,,0,0,0,,theory.
+Dialogue: 0,0:00:08.74,0:00:12.76,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 858 l 674 858 b 682 858 688 864 688 872 l 688 961 b 688 969 682 975 674 975 l 46 975 b 38 975 32 969 32 961 l 32 872 b 32 864 38 858 46 858{\p0}
+Dialogue: 1,0:00:08.74,0:00:12.76,Cap,,0,0,0,,The unmanaged way of grading\Nis a quiet chaos:
+Dialogue: 0,0:00:12.76,0:00:16.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 122 858 l 598 858 b 606 858 612 864 612 872 l 612 961 b 612 969 606 975 598 975 l 122 975 b 114 975 108 969 108 961 l 108 872 b 108 864 114 858 122 858{\p0}
+Dialogue: 1,0:00:12.76,0:00:16.00,Cap,,0,0,0,,every clip sits in its own\Ncamera's encoding,
+Dialogue: 0,0:00:16.00,0:00:19.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 82 858 l 638 858 b 646 858 652 864 652 872 l 652 961 b 652 969 646 975 638 975 l 82 975 b 74 975 68 969 68 961 l 68 872 b 68 864 74 858 82 858{\p0}
+Dialogue: 1,0:00:16.00,0:00:19.52,Cap,,0,0,0,,the colorist grades what the\Nmonitor happens to show,
+Dialogue: 0,0:00:19.52,0:00:23.33,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 38 858 l 682 858 b 690 858 696 864 696 872 l 696 961 b 696 969 690 975 682 975 l 38 975 b 30 975 24 969 24 961 l 24 872 b 24 864 30 858 38 858{\p0}
+Dialogue: 1,0:00:19.52,0:00:23.33,Cap,,0,0,0,,and the moment the film is\Ndelivered to a different screen —
+Dialogue: 0,0:00:23.33,0:00:28.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 688 858 694 864 694 872 l 694 961 b 694 969 688 975 680 975 l 40 975 b 32 975 26 969 26 961 l 26 872 b 26 864 32 858 40 858{\p0}
+Dialogue: 1,0:00:23.33,0:00:28.96,Cap,,0,0,0,,a projector, a television, a phone\N— the grade becomes a rumor.
+Dialogue: 0,0:00:28.96,0:00:32.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 54 858 l 666 858 b 673 858 680 864 680 872 l 680 961 b 680 969 673 975 666 975 l 54 975 b 47 975 40 969 40 961 l 40 872 b 40 864 47 858 54 858{\p0}
+Dialogue: 1,0:00:28.96,0:00:32.85,Cap,,0,0,0,,Resolve's answer is to manage\Nthe whole project from a single
+Dialogue: 0,0:00:32.85,0:00:34.50,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 215 910 l 505 910 b 513 910 519 916 519 924 l 519 961 b 519 969 513 975 505 975 l 215 975 b 207 975 201 969 201 961 l 201 924 b 201 916 207 910 215 910{\p0}
+Dialogue: 1,0:00:32.85,0:00:34.50,Cap,,0,0,0,,settings page.
+Dialogue: 0,0:00:34.50,0:00:37.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 118 858 l 602 858 b 610 858 616 864 616 872 l 616 961 b 616 969 610 975 602 975 l 118 975 b 110 975 104 969 104 961 l 104 872 b 104 864 110 858 118 858{\p0}
+Dialogue: 1,0:00:34.50,0:00:37.15,Cap,,0,0,0,,Switch on Resolve Color\NManagement,
+Dialogue: 0,0:00:37.15,0:00:40.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 62 858 l 658 858 b 666 858 672 864 672 872 l 672 961 b 672 969 666 975 658 975 l 62 975 b 54 975 48 969 48 961 l 48 872 b 48 864 54 858 62 858{\p0}
+Dialogue: 1,0:00:37.15,0:00:40.87,Cap,,0,0,0,,and the application takes over\Nthe three conversions every
+Dialogue: 0,0:00:40.87,0:00:45.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 92 858 l 628 858 b 635 858 642 864 642 872 l 642 961 b 642 969 635 975 628 975 l 92 975 b 85 975 78 969 78 961 l 78 872 b 78 864 85 858 92 858{\p0}
+Dialogue: 1,0:00:40.87,0:00:45.35,Cap,,0,0,0,,managed pipeline needs: it\Nidentifies what comes in,
+Dialogue: 0,0:00:45.35,0:00:47.98,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 77 858 l 643 858 b 650 858 657 864 657 872 l 657 961 b 657 969 650 975 643 975 l 77 975 b 70 975 63 969 63 961 l 63 872 b 63 864 70 858 77 858{\p0}
+Dialogue: 1,0:00:45.35,0:00:47.98,Cap,,0,0,0,,it decides where the grading\Nhappens,
+Dialogue: 0,0:00:47.98,0:00:51.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 85 858 l 635 858 b 643 858 649 864 649 872 l 649 961 b 649 969 643 975 635 975 l 85 975 b 77 975 71 969 71 961 l 71 872 b 71 864 77 858 85 858{\p0}
+Dialogue: 1,0:00:47.98,0:00:51.94,Cap,,0,0,0,,and it renders for whatever\Nscreen the work is going to.
+Dialogue: 0,0:00:51.94,0:00:56.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 858 l 684 858 b 692 858 698 864 698 872 l 698 961 b 698 969 692 975 684 975 l 36 975 b 28 975 22 969 22 961 l 22 872 b 22 864 28 858 36 858{\p0}
+Dialogue: 1,0:00:51.94,0:00:56.39,Cap,,0,0,0,,No external config file, no library\Nto embed.
+Dialogue: 0,0:00:56.39,0:00:59.70,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 60 858 l 660 858 b 667 858 674 864 674 872 l 674 961 b 674 969 667 975 660 975 l 60 975 b 53 975 46 969 46 961 l 46 872 b 46 864 53 858 60 858{\p0}
+Dialogue: 1,0:00:56.39,0:00:59.70,Cap,,0,0,0,,The machinery is built into the\Ntool itself,
+Dialogue: 0,0:00:59.70,0:01:06.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 858 l 683 858 b 691 858 697 864 697 872 l 697 961 b 697 969 691 975 683 975 l 37 975 b 29 975 23 969 23 961 l 23 872 b 23 864 29 858 37 858{\p0}
+Dialogue: 1,0:00:59.70,0:01:06.61,Cap,,0,0,0,,and the colorist meets it as three\Nmenus — input, timeline, output.
+Dialogue: 0,0:01:06.61,0:01:10.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 66 858 l 654 858 b 662 858 668 864 668 872 l 668 961 b 668 969 662 975 654 975 l 66 975 b 58 975 52 969 52 961 l 52 872 b 52 864 58 858 66 858{\p0}
+Dialogue: 1,0:01:06.61,0:01:10.39,Cap,,0,0,0,,It matters here more than\Nanywhere else in this section:
+Dialogue: 0,0:01:10.39,0:01:13.13,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 910 l 680 910 b 688 910 694 916 694 924 l 694 961 b 694 969 688 975 680 975 l 40 975 b 32 975 26 969 26 961 l 26 924 b 26 916 32 910 40 910{\p0}
+Dialogue: 1,0:01:10.39,0:01:13.13,Cap,,0,0,0,,grading is the last creative pass,
+Dialogue: 0,0:01:13.13,0:01:16.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 47 858 l 673 858 b 680 858 687 864 687 872 l 687 961 b 687 969 680 975 673 975 l 47 975 b 40 975 33 969 33 961 l 33 872 b 33 864 40 858 47 858{\p0}
+Dialogue: 1,0:01:13.13,0:01:16.85,Cap,,0,0,0,,the place where a film's color is\Nfinally decided —
+Dialogue: 0,0:01:16.85,0:01:20.63,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 693 858 699 864 699 872 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 872 b 21 864 27 858 35 858{\p0}
+Dialogue: 1,0:01:16.85,0:01:20.63,Cap,,0,0,0,,and a decision is only as good as\Nthe numbers underneath it.

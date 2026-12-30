@@ -1,0 +1,383 @@
+1
+00:00:10,000 --> 00:00:14,413
+DaVinci Resolve began life as a color grading system,
+
+2
+00:00:14,413 --> 00:00:17,609
+and grading is where color management stops being a
+
+3
+00:00:17,609 --> 00:00:18,739
+theory.
+
+4
+00:00:18,739 --> 00:00:22,761
+The unmanaged way of grading is a quiet chaos:
+
+5
+00:00:22,761 --> 00:00:26,000
+every clip sits in its own camera's encoding,
+
+6
+00:00:26,000 --> 00:00:29,522
+the colorist grades what the monitor happens to show,
+
+7
+00:00:29,522 --> 00:00:33,326
+and the moment the film is delivered to a different screen —
+
+8
+00:00:33,326 --> 00:00:38,957
+a projector, a television, a phone — the grade becomes a rumor.
+
+9
+00:00:38,957 --> 00:00:42,848
+Resolve's answer is to manage the whole project from a single
+
+10
+00:00:42,848 --> 00:00:44,500
+settings page.
+
+11
+00:00:44,500 --> 00:00:47,152
+Switch on Resolve Color Management,
+
+12
+00:00:47,152 --> 00:00:50,870
+and the application takes over the three conversions every
+
+13
+00:00:50,870 --> 00:00:55,348
+managed pipeline needs: it identifies what comes in,
+
+14
+00:00:55,348 --> 00:00:57,978
+it decides where the grading happens,
+
+15
+00:00:57,978 --> 00:01:01,935
+and it renders for whatever screen the work is going to.
+
+16
+00:01:01,935 --> 00:01:06,391
+No external config file, no library to embed.
+
+17
+00:01:06,391 --> 00:01:09,696
+The machinery is built into the tool itself,
+
+18
+00:01:09,696 --> 00:01:16,609
+and the colorist meets it as three menus — input, timeline, output.
+
+19
+00:01:16,609 --> 00:01:20,391
+It matters here more than anywhere else in this section:
+
+20
+00:01:20,391 --> 00:01:23,130
+grading is the last creative pass,
+
+21
+00:01:23,130 --> 00:01:26,848
+the place where a film's color is finally decided —
+
+22
+00:01:26,848 --> 00:01:30,630
+and a decision is only as good as the numbers underneath it.
+
+23
+00:01:31,239 --> 00:01:37,087
+The first menu is the input color space: what each clip actually is.
+
+24
+00:01:37,087 --> 00:01:40,348
+Resolve reads the camera metadata where it can —
+
+25
+00:01:40,348 --> 00:01:46,000
+this clip is an ARRI log encoding, that one is a Sony one —
+
+26
+00:01:46,000 --> 00:01:50,804
+and the colorist corrects the tag by hand where it cannot.
+
+27
+00:01:50,804 --> 00:01:54,022
+The second menu is the timeline color space:
+
+28
+00:01:54,022 --> 00:01:57,174
+the single working space the whole film is graded in,
+
+29
+00:01:57,174 --> 00:01:59,174
+whatever the cameras were.
+
+30
+00:01:59,174 --> 00:02:03,000
+Every node, every wheel and curve works in that space,
+
+31
+00:02:03,000 --> 00:02:06,826
+so a timeline cut from five cameras behaves like one
+
+32
+00:02:06,826 --> 00:02:08,065
+camera.
+
+33
+00:02:08,065 --> 00:02:12,717
+Nothing is converted twice, and nothing is converted silently:
+
+34
+00:02:12,717 --> 00:02:17,174
+for every clip, the colorist can see which space it arrived in and
+
+35
+00:02:17,174 --> 00:02:19,782
+which space it is being graded in —
+
+36
+00:02:19,782 --> 00:02:23,522
+the two facts the unmanaged workflow never wrote down
+
+37
+00:02:23,522 --> 00:02:24,652
+anywhere.
+
+38
+00:02:24,652 --> 00:02:28,696
+The third menu is the output color space: the deliverable —
+
+39
+00:02:28,696 --> 00:02:31,000
+the screen the work is going to.
+
+40
+00:02:31,000 --> 00:02:33,739
+And here is the payoff of the whole design:
+
+41
+00:02:33,739 --> 00:02:37,978
+the grade itself is never baked to a screen.
+
+42
+00:02:37,978 --> 00:02:40,848
+Grade once, in the timeline space.
+
+43
+00:02:40,848 --> 00:02:45,782
+Then change the output from a Rec.709 television to an HDR
+
+44
+00:02:45,782 --> 00:02:47,174
+master,
+
+45
+00:02:47,174 --> 00:02:51,761
+and Resolve re-renders every one of the colorist's decisions for
+
+46
+00:02:51,761 --> 00:02:53,217
+the new screen.
+
+47
+00:02:53,217 --> 00:02:55,739
+The work survives the deliverable,
+
+48
+00:02:55,739 --> 00:02:58,413
+because the deliverable was never the work.
+
+49
+00:02:59,130 --> 00:03:03,043
+The default timeline space is Resolve's own,
+
+50
+00:03:03,043 --> 00:03:08,521
+introduced with Resolve 17 in 2020: DaVinci Wide Gamut,
+
+51
+00:03:08,521 --> 00:03:12,608
+with its companion encoding, DaVinci Intermediate.
+
+52
+00:03:12,608 --> 00:03:15,239
+They are two halves of one design.
+
+53
+00:03:15,239 --> 00:03:17,456
+The gamut is the container:
+
+54
+00:03:17,456 --> 00:03:21,260
+Blackmagic built it larger than what cameras can capture —
+
+55
+00:03:21,260 --> 00:03:26,782
+larger than Rec.2020, larger than ARRI's wide gamut,
+
+56
+00:03:26,782 --> 00:03:31,000
+larger even than the AP1 primaries ACES grades in —
+
+57
+00:03:31,000 --> 00:03:36,195
+so footage from any source fits inside it without clipping.
+
+58
+00:03:36,195 --> 00:03:40,869
+The Intermediate is how values are held inside that container:
+
+59
+00:03:40,869 --> 00:03:42,108
+a log-style encoding,
+
+60
+00:03:42,108 --> 00:03:46,782
+which spreads the code values the way grading tools like to feel
+
+61
+00:03:46,782 --> 00:03:48,347
+them, keeping shadows
+
+62
+00:03:48,347 --> 00:03:52,608
+and highlights workable across an enormous range.
+
+63
+00:03:52,608 --> 00:03:56,108
+And because the space is the application's own,
+
+64
+00:03:56,108 --> 00:04:00,695
+its tools are color-space aware: a qualifier, a window,
+
+65
+00:04:00,695 --> 00:04:04,000
+a set of wheels knows what the numbers mean,
+
+66
+00:04:04,000 --> 00:04:08,652
+and behaves the same way on every camera's footage.
+
+67
+00:04:08,652 --> 00:04:12,782
+It is a space designed the way ACES designed its own —
+
+68
+00:04:12,782 --> 00:04:14,847
+bigger than the work demands,
+
+69
+00:04:14,847 --> 00:04:18,152
+so the work never has to think about the walls.
+
+70
+00:04:18,152 --> 00:04:21,673
+One space, designed by the toolmaker, for the tool.
+
+71
+00:04:22,326 --> 00:04:25,978
+Resolve also offers the alternative outright.
+
+72
+00:04:25,978 --> 00:04:27,956
+Set the color science to ACES,
+
+73
+00:04:27,956 --> 00:04:31,543
+and the same three menus become the previous episode's
+
+74
+00:04:31,543 --> 00:04:35,935
+system, run by Blackmagic's implementation of it:
+
+75
+00:04:35,935 --> 00:04:39,239
+each clip takes its camera's input transform,
+
+76
+00:04:39,239 --> 00:04:42,478
+the timeline works in ACEScct —
+
+77
+00:04:42,478 --> 00:04:46,043
+the log grading space with the film-like toe —
+
+78
+00:04:46,043 --> 00:04:50,304
+and the output is an ACES output transform aimed at the chosen
+
+79
+00:04:50,304 --> 00:04:51,630
+screen.
+
+80
+00:04:51,630 --> 00:04:54,413
+And for colorists who want the machinery visible,
+
+81
+00:04:54,413 --> 00:04:58,435
+there is a third way to hold the same pipeline:
+
+82
+00:04:58,435 --> 00:05:01,022
+build it by hand in the node graph.
+
+83
+00:05:01,022 --> 00:05:04,935
+An input color space transform node at the head of the graph,
+
+84
+00:05:04,935 --> 00:05:06,652
+the grade in the middle,
+
+85
+00:05:06,652 --> 00:05:10,913
+an output transform node at the end — the managed pipeline,
+
+86
+00:05:10,913 --> 00:05:14,500
+drawn as the node tree Resolve is famous for.
+
+87
+00:05:14,500 --> 00:05:19,174
+One graded timeline can then be rendered out as a cinema master,
+
+88
+00:05:19,174 --> 00:05:22,109
+a broadcast file and a streaming version,
+
+89
+00:05:22,109 --> 00:05:24,609
+each re-rendered from the same decisions.
+
+90
+00:05:24,609 --> 00:05:29,761
+Settings page, ACES mode, or a sandwich of nodes:
+
+91
+00:05:29,761 --> 00:05:32,869
+the architecture underneath is the one this section keeps
+
+92
+00:05:32,869 --> 00:05:34,174
+meeting.
+
+93
+00:05:34,174 --> 00:05:35,804
+Identify the source.
+
+94
+00:05:35,804 --> 00:05:38,304
+Work in one honest space.
+
+95
+00:05:38,304 --> 00:05:41,565
+Render at the end, for the screen in front of you.
+
+96
+00:05:41,565 --> 00:05:45,587
+Next, the same ideas in the tool that costs nothing at all.

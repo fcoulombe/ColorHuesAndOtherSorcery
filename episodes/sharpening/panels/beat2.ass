@@ -1,0 +1,53 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 910 l 668 910 b 676 910 682 916 682 924 l 682 961 b 682 969 676 975 668 975 l 52 975 b 44 975 38 969 38 961 l 38 924 b 38 916 44 910 52 910{\p0}
+Dialogue: 1,0:00:00.00,0:00:02.09,Cap,,0,0,0,,Here is the whole computation.
+Dialogue: 0,0:00:02.09,0:00:06.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 858 l 689 858 b 696 858 703 864 703 872 l 703 961 b 703 969 696 975 689 975 l 31 975 b 24 975 17 969 17 961 l 17 872 b 17 864 24 858 31 858{\p0}
+Dialogue: 1,0:00:02.09,0:00:06.26,Cap,,0,0,0,,Take the original, and subtract its\Nblurred twin.
+Dialogue: 0,0:00:06.26,0:00:10.76,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 676 858 682 864 682 872 l 682 961 b 682 969 676 975 668 975 l 52 975 b 44 975 38 969 38 961 l 38 872 b 38 864 44 858 52 858{\p0}
+Dialogue: 1,0:00:06.26,0:00:10.76,Cap,,0,0,0,,What remains is a detail layer:\Nzero where the picture is flat —
+Dialogue: 0,0:00:10.76,0:00:14.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 83 858 l 637 858 b 644 858 651 864 651 872 l 651 961 b 651 969 644 975 637 975 l 83 975 b 76 975 69 969 69 961 l 69 872 b 69 864 76 858 83 858{\p0}
+Dialogue: 1,0:00:10.76,0:00:14.80,Cap,,0,0,0,,and large where the original\Nholds fine structure the blur
+Dialogue: 0,0:00:14.80,0:00:16.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 261 910 l 459 910 b 467 910 473 916 473 924 l 473 961 b 473 969 467 975 459 975 l 261 975 b 253 975 247 969 247 961 l 247 924 b 247 916 253 910 261 910{\p0}
+Dialogue: 1,0:00:14.80,0:00:16.02,Cap,,0,0,0,,removed.
+Dialogue: 0,0:00:16.02,0:00:20.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 88 858 l 632 858 b 639 858 646 864 646 872 l 646 961 b 646 969 639 975 632 975 l 88 975 b 81 975 74 969 74 961 l 74 872 b 74 864 81 858 88 858{\p0}
+Dialogue: 1,0:00:16.02,0:00:20.22,Cap,,0,0,0,,Multiply the difference by a\Nstrength, and add it back.
+Dialogue: 0,0:00:20.22,0:00:24.20,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 48 858 l 672 858 b 680 858 686 864 686 872 l 686 961 b 686 969 680 975 672 975 l 48 975 b 40 975 34 969 34 961 l 34 872 b 34 864 40 858 48 858{\p0}
+Dialogue: 1,0:00:20.22,0:00:24.20,Cap,,0,0,0,,Sharpened equals original, plus\Noriginal minus blurred,
+Dialogue: 0,0:00:24.20,0:00:25.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 214 910 l 506 910 b 513 910 520 916 520 924 l 520 961 b 520 969 513 975 506 975 l 214 975 b 207 975 200 969 200 961 l 200 924 b 200 916 207 910 214 910{\p0}
+Dialogue: 1,0:00:24.20,0:00:25.89,Cap,,0,0,0,,times amount.
+Dialogue: 0,0:00:25.89,0:00:29.43,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 62 858 l 658 858 b 665 858 672 864 672 872 l 672 961 b 672 969 665 975 658 975 l 62 975 b 55 975 48 969 48 961 l 48 872 b 48 864 55 858 62 858{\p0}
+Dialogue: 1,0:00:25.89,0:00:29.43,Cap,,0,0,0,,Straddling an edge, the recipe\Novershoots on purpose:
+Dialogue: 0,0:00:29.43,0:00:34.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 48 858 l 672 858 b 680 858 686 864 686 872 l 686 961 b 686 969 680 975 672 975 l 48 975 b 40 975 34 969 34 961 l 34 872 b 34 864 40 858 48 858{\p0}
+Dialogue: 1,0:00:29.43,0:00:34.04,Cap,,0,0,0,,the bright side pushed brighter,\Nthe dark side darker,
+Dialogue: 0,0:00:34.04,0:00:36.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 130 858 l 590 858 b 597 858 604 864 604 872 l 604 961 b 604 969 597 975 590 975 l 130 975 b 123 975 116 969 116 961 l 116 872 b 116 864 123 858 130 858{\p0}
+Dialogue: 1,0:00:34.04,0:00:36.22,Cap,,0,0,0,,the step between them\Nsteepened —
+Dialogue: 0,0:00:36.22,0:00:40.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 50 858 l 670 858 b 677 858 684 864 684 872 l 684 961 b 684 969 677 975 670 975 l 50 975 b 43 975 36 969 36 961 l 36 872 b 36 864 43 858 50 858{\p0}
+Dialogue: 1,0:00:36.22,0:00:40.17,Cap,,0,0,0,,which is precisely what the eye\Nreads as sharpness.
+Dialogue: 0,0:00:40.17,0:00:45.30,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 858 l 684 858 b 691 858 698 864 698 872 l 698 961 b 698 969 691 975 684 975 l 36 975 b 29 975 22 969 22 961 l 22 872 b 22 864 29 858 36 858{\p0}
+Dialogue: 1,0:00:40.17,0:00:45.30,Cap,,0,0,0,,Seen through this section's lens,\Nunsharp masking is still a kernel:
+Dialogue: 0,0:00:45.30,0:00:50.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 858 l 683 858 b 691 858 697 864 697 872 l 697 961 b 697 969 691 975 683 975 l 37 975 b 29 975 23 969 23 961 l 23 872 b 23 864 29 858 37 858{\p0}
+Dialogue: 1,0:00:45.30,0:00:50.24,Cap,,0,0,0,,the recipe collapses into a single\Ngrid — the identity, boosted,
+Dialogue: 0,0:00:50.24,0:00:52.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 176 910 l 544 910 b 552 910 558 916 558 924 l 558 961 b 558 969 552 975 544 975 l 176 975 b 168 975 162 969 162 961 l 162 924 b 162 916 168 910 176 910{\p0}
+Dialogue: 1,0:00:50.24,0:00:52.35,Cap,,0,0,0,,minus a Gaussian.
+Dialogue: 0,0:00:52.35,0:00:55.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 59 858 l 661 858 b 668 858 675 864 675 872 l 675 961 b 675 969 668 975 661 975 l 59 975 b 52 975 45 969 45 961 l 45 872 b 45 864 52 858 59 858{\p0}
+Dialogue: 1,0:00:52.35,0:00:55.61,Cap,,0,0,0,,The canned sharpen grid from\Nthe kernel episode —
+Dialogue: 0,0:00:55.61,0:01:01.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 32 858 l 688 858 b 695 858 702 864 702 872 l 702 961 b 702 969 695 975 688 975 l 32 975 b 25 975 18 969 18 961 l 18 872 b 18 864 25 858 32 858{\p0}
+Dialogue: 1,0:00:55.61,0:01:01.41,Cap,,0,0,0,,five in the center, minus ones\Naround it — is exactly this recipe,
+Dialogue: 0,0:01:01.41,0:01:05.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 693 858 699 864 699 872 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 872 b 21 864 27 858 35 858{\p0}
+Dialogue: 1,0:01:01.41,0:01:05.48,Cap,,0,0,0,,with a cross-shaped blur and the\Nstrength folded in.
+Dialogue: 0,0:01:05.48,0:01:09.35,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 109 858 l 611 858 b 618 858 625 864 625 872 l 625 961 b 625 969 618 975 611 975 l 109 975 b 102 975 95 969 95 961 l 95 872 b 95 864 102 858 109 858{\p0}
+Dialogue: 1,0:01:05.48,0:01:09.35,Cap,,0,0,0,,And the blur inside is last\Nepisode's Gaussian,
+Dialogue: 0,0:01:09.35,0:01:11.74,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 57 910 l 663 910 b 671 910 677 916 677 924 l 677 961 b 677 969 671 975 663 975 l 57 975 b 49 975 43 969 43 961 l 43 924 b 43 916 49 910 57 910{\p0}
+Dialogue: 1,0:01:09.35,0:01:11.74,Cap,,0,0,0,,whose width matters as much.
+Dialogue: 0,0:01:11.74,0:01:13.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 74 910 l 646 910 b 654 910 660 916 660 924 l 660 961 b 660 969 654 975 646 975 l 74 975 b 66 975 60 969 60 961 l 60 924 b 60 916 66 910 74 910{\p0}
+Dialogue: 1,0:01:11.74,0:01:13.65,Cap,,0,0,0,,That is what the dials are for.

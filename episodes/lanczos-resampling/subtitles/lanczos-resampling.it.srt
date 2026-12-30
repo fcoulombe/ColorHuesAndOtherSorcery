@@ -1,0 +1,231 @@
+1
+00:00:00,000 --> 00:00:02,870
+Esiste un filtro di ricostruzione perfetto.
+
+2
+00:00:02,870 --> 00:00:05,271
+Se i campioni hanno conservato tutto ciò
+
+3
+00:00:05,271 --> 00:00:08,702
+che è più lento di metà della frequenza di campionamento,
+
+4
+00:00:08,702 --> 00:00:14,534
+una curva ricostruisce il segnale esattamente: il sinc — seno di pi x su pi x —
+
+5
+00:00:14,534 --> 00:00:16,935
+un'increspatura infinita di lobi che si restringono.
+
+6
+00:00:16,935 --> 00:00:21,983
+Posa una copia su ogni campione, scalata dal suo valore, sommale tutte,
+
+7
+00:00:21,983 --> 00:00:25,348
+e il segnale originale riappare tra i campioni.
+
+8
+00:00:25,348 --> 00:00:30,683
+Tutta questa sezione ha speso quella perfezione: la tenda, le cubiche —
+
+9
+00:00:30,683 --> 00:00:34,239
+ogni filtro un sostituto più economico del sinc.
+
+10
+00:00:34,239 --> 00:00:39,587
+Il sinc stesso è inutilizzabile per una ragione: non finisce mai.
+
+11
+00:00:39,587 --> 00:00:42,334
+I suoi lobi decadono così lentamente
+
+12
+00:00:42,334 --> 00:00:47,370
+che ogni pixel di uscita richiederebbe ogni campione dell'immagine, ogni volta.
+
+13
+00:00:47,370 --> 00:00:49,087
+La perfezione ha bisogno di una finestra.
+
+14
+00:00:49,812 --> 00:00:52,203
+La finestra è un secondo sinc.
+
+15
+00:00:52,203 --> 00:00:57,543
+Moltiplica il sinc per un altro sinc, allungato — positivo al centro,
+
+16
+00:00:57,543 --> 00:01:00,658
+zero esattamente a campioni di distanza —
+
+17
+00:01:00,658 --> 00:01:07,334
+e il prodotto mantiene la forma del vero sinc dentro, ed è esattamente zero fuori.
+
+18
+00:01:07,334 --> 00:01:12,529
+L'allungamento, a, è l'unica scelta, ed è un piccolo intero.
+
+19
+00:01:12,529 --> 00:01:18,862
+A uguale a due mantiene il lobo centrale e un lobo negativo per lato:
+
+20
+00:01:18,862 --> 00:01:24,290
+una curva larga quattro campioni, sedici campioni sotto ogni pixel di un'immagine.
+
+21
+00:01:24,290 --> 00:01:30,343
+A uguale a tre mantiene un lobo in più per lato: larga sei campioni,
+
+22
+00:01:30,343 --> 00:01:32,073
+trentasei sotto un pixel.
+
+23
+00:01:32,073 --> 00:01:37,261
+Entrambi portano il nome di Cornelius Lanczos, di cui è la finestra —
+
+24
+00:01:37,261 --> 00:01:39,656
+ed entrambi attraversano i campioni intatti,
+
+25
+00:01:39,656 --> 00:01:44,445
+perché il kernel è zero a ogni campione intero tranne il centro:
+
+26
+00:01:44,445 --> 00:01:47,638
+un'uscita che cade su un ingresso lo copia.
+
+27
+00:01:48,356 --> 00:01:51,573
+I lobi negativi sono il prodotto e il prezzo.
+
+28
+00:01:51,573 --> 00:01:55,149
+Sono ciò che permette a Lanczos di conservare il dettaglio
+
+29
+00:01:55,149 --> 00:01:58,010
+che le cubiche dissolvono: ridotto a un terzo,
+
+30
+00:01:58,010 --> 00:02:03,017
+il muro d'edera conserva quattro quinti del suo dettaglio fine sotto due lobi —
+
+31
+00:02:03,017 --> 00:02:05,878
+e tutto, e anche di più, sotto tre.
+
+32
+00:02:05,878 --> 00:02:11,280
+Ma un peso negativo può spingere un valore ricostruito sotto il campione più scuro
+
+33
+00:02:11,280 --> 00:02:15,525
+accanto, o sopra il più chiaro: su questo bordo del tetto,
+
+34
+00:02:15,525 --> 00:02:21,313
+tre lobi scendono del tre e mezzo per cento sotto il campione più scuro letto.
+
+35
+00:02:21,313 --> 00:02:25,247
+È il ringing, e gli strumenti reali lo riportano nell'intervallo.
+
+36
+00:02:25,247 --> 00:02:32,360
+Ridurre costa di più, anche: riduci di tre, e il kernel si allunga del triplo —
+
+37
+00:02:32,360 --> 00:02:38,585
+l'impronta a due lobi sotto ogni pixel di uscita cresce da sedici campioni a
+
+38
+00:02:38,585 --> 00:02:39,030
+centoquarantaquattro.
+
+39
+00:02:39,030 --> 00:02:40,693
+Nel mille novecento novanta,
+
+40
+00:02:40,693 --> 00:02:45,683
+le tabelle di Turkowski trovarono Lanczos conservare più banda passante di tutto
+
+41
+00:02:45,683 --> 00:02:51,920
+tranne il filtro box, e tagliare più banda arrestata di tutto tranne una gaussiana —
+
+42
+00:02:51,920 --> 00:02:55,247
+tre lobi i più vicini alla forma ideale.
+
+43
+00:02:55,963 --> 00:02:57,506
+Il campo lo ha tenuto.
+
+44
+00:02:57,506 --> 00:03:02,274
+Esperimenti alla Ampex nel mille novecento settantanove, riportati da Turkowski,
+
+45
+00:03:02,274 --> 00:03:07,996
+avevano trovato il sinc finestrato di Lanczos il miglior compromesso di aliasing,
+
+46
+00:03:07,996 --> 00:03:11,811
+nitidezza e ringing minimo tra i filtri provati.
+
+47
+00:03:11,811 --> 00:03:15,782
+Riduci una fotografia in ImageMagick senza scegliere un filtro,
+
+48
+00:03:15,782 --> 00:03:19,311
+e Lanczos è il predefinito a cui ricorre.
+
+49
+00:03:19,311 --> 00:03:22,094
+Lo scaler di FFmpeg lo offre per nome,
+
+50
+00:03:22,094 --> 00:03:25,224
+la sua larghezza un parametro con tre come predefinito.
+
+51
+00:03:25,224 --> 00:03:30,556
+Sulla scheda grafica gira come uno shader: mpv scala con lui —
+
+52
+00:03:30,556 --> 00:03:34,999
+e quando AMD ha costruito l'upscaler di FidelityFX Super Resolution,
+
+53
+00:03:34,999 --> 00:03:40,331
+il suo kernel è nato come un'approssimazione del Lanczos a due lobi,
+
+54
+00:03:40,331 --> 00:03:43,441
+limitato all'intervallo del vicinato contro il ringing.
+
+55
+00:03:43,441 --> 00:03:46,137
+L'unità texture non può ancora permetterselo.
+
+56
+00:03:46,137 --> 00:03:48,485
+Tutto ciò che ha un budget può.
+
+57
+00:03:48,485 --> 00:03:53,904
+Ciò che il campionamento ha buttato via prima di qualsiasi filtro ha un nome —
+
+58
+00:03:53,904 --> 00:03:56,072
+e apre il prossimo episodio: l'aliasing.

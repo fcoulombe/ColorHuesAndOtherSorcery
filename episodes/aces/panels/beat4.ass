@@ -1,0 +1,65 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.09,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 56 858 l 664 858 b 672 858 678 864 678 872 l 678 961 b 678 969 672 975 664 975 l 56 975 b 48 975 42 969 42 961 l 42 872 b 42 864 48 858 56 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:03.09,Cap,,0,0,0,,Nothing in ACES is ever shown\Nraw.
+Dialogue: 0,0:00:03.09,0:00:06.78,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 67 858 l 653 858 b 661 858 667 864 667 872 l 667 961 b 667 969 661 975 653 975 l 67 975 b 59 975 53 969 53 961 l 53 872 b 53 864 59 858 67 858{\p0}
+Dialogue: 1,0:00:03.09,0:00:06.78,Cap,,0,0,0,,To be seen, the scene passes\Nthrough the rendering.
+Dialogue: 0,0:00:06.78,0:00:08.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 256 910 l 464 910 b 472 910 478 916 478 924 l 478 961 b 478 969 472 975 464 975 l 256 975 b 248 975 242 969 242 961 l 242 924 b 242 916 248 910 256 910{\p0}
+Dialogue: 1,0:00:06.78,0:00:08.26,Cap,,0,0,0,,In ACES 1,
+Dialogue: 0,0:00:08.26,0:00:12.02,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 858 l 677 858 b 685 858 691 864 691 872 l 691 961 b 691 969 685 975 677 975 l 43 975 b 35 975 29 969 29 961 l 29 872 b 29 864 35 858 43 858{\p0}
+Dialogue: 1,0:00:08.26,0:00:12.02,Cap,,0,0,0,,a reference rendering transform\Ngives the picture its film-like
+Dialogue: 0,0:00:12.02,0:00:16.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 40 858 l 680 858 b 688 858 694 864 694 872 l 694 961 b 694 969 688 975 680 975 l 40 975 b 32 975 26 969 26 961 l 26 872 b 26 864 32 858 40 858{\p0}
+Dialogue: 1,0:00:12.02,0:00:16.17,Cap,,0,0,0,,character — an S-shaped curve,\Ngentle in the highlights,
+Dialogue: 0,0:00:16.17,0:00:20.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 35 858 l 685 858 b 693 858 699 864 699 872 l 699 961 b 699 969 693 975 685 975 l 35 975 b 27 975 21 969 21 961 l 21 872 b 21 864 27 858 35 858{\p0}
+Dialogue: 1,0:00:16.17,0:00:20.72,Cap,,0,0,0,,gentle in the shadows — and an\Noutput device transform then fits
+Dialogue: 0,0:00:20.72,0:00:27.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 31 858 l 689 858 b 697 858 703 864 703 872 l 703 961 b 703 969 697 975 689 975 l 31 975 b 23 975 17 969 17 961 l 17 872 b 17 864 23 858 31 858{\p0}
+Dialogue: 1,0:00:20.72,0:00:27.00,Cap,,0,0,0,,that rendering to one real screen:\Nthis one for a Rec.709 television,
+Dialogue: 0,0:00:27.00,0:00:31.15,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 50 858 l 670 858 b 677 858 684 864 684 872 l 684 961 b 684 969 677 975 670 975 l 50 975 b 43 975 36 969 36 961 l 36 872 b 36 864 43 858 50 858{\p0}
+Dialogue: 1,0:00:27.00,0:00:31.15,Cap,,0,0,0,,that one for a cinema projector,\Nanother for an HDR screen.
+Dialogue: 0,0:00:31.15,0:00:34.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 66 858 l 654 858 b 662 858 668 864 668 872 l 668 961 b 668 969 662 975 654 975 l 66 975 b 58 975 52 969 52 961 l 52 872 b 52 864 58 858 66 858{\p0}
+Dialogue: 1,0:00:31.15,0:00:34.41,Cap,,0,0,0,,The master underneath never\Nchanges;
+Dialogue: 0,0:00:34.41,0:00:36.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 116 910 l 604 910 b 611 910 618 916 618 924 l 618 961 b 618 969 611 975 604 975 l 116 975 b 109 975 102 969 102 961 l 102 924 b 102 916 109 910 116 910{\p0}
+Dialogue: 1,0:00:34.41,0:00:36.41,Cap,,0,0,0,,only the rendering does.
+Dialogue: 0,0:00:36.41,0:00:40.87,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 858 l 683 858 b 691 858 697 864 697 872 l 697 961 b 697 969 691 975 683 975 l 37 975 b 29 975 23 969 23 961 l 23 872 b 23 864 29 858 37 858{\p0}
+Dialogue: 1,0:00:36.41,0:00:40.87,Cap,,0,0,0,,That is why an ACES archive can\Nbe re-rendered, decades later,
+Dialogue: 0,0:00:40.87,0:00:44.48,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 115 858 l 605 858 b 612 858 619 864 619 872 l 619 961 b 619 969 612 975 605 975 l 115 975 b 108 975 101 969 101 961 l 101 872 b 101 864 108 858 115 858{\p0}
+Dialogue: 1,0:00:40.87,0:00:44.48,Cap,,0,0,0,,for a display nobody has\Ninvented yet.
+Dialogue: 0,0:00:44.48,0:00:49.39,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 36 858 l 684 858 b 691 858 698 864 698 872 l 698 961 b 698 969 691 975 684 975 l 36 975 b 29 975 22 969 22 961 l 22 872 b 22 864 29 858 36 858{\p0}
+Dialogue: 1,0:00:44.48,0:00:49.39,Cap,,0,0,0,,In April 2025, ACES 2 rebuilt that\Nexit:
+Dialogue: 0,0:00:49.39,0:00:53.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 72 858 l 648 858 b 655 858 662 864 662 872 l 662 961 b 662 969 655 975 648 975 l 72 975 b 65 975 58 969 58 961 l 58 872 b 58 864 65 858 72 858{\p0}
+Dialogue: 1,0:00:49.39,0:00:53.61,Cap,,0,0,0,,the two stages merged into a\Nsingle output transform,
+Dialogue: 0,0:00:53.61,0:00:56.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 89 858 l 631 858 b 638 858 645 864 645 872 l 645 961 b 645 969 638 975 631 975 l 89 975 b 82 975 75 969 75 961 l 75 872 b 75 864 82 858 89 858{\p0}
+Dialogue: 1,0:00:53.61,0:00:56.17,Cap,,0,0,0,,built on a color appearance\Nmodel,
+Dialogue: 0,0:00:56.17,0:01:00.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 44 858 l 676 858 b 684 858 690 864 690 872 l 690 961 b 690 969 684 975 676 975 l 44 975 b 36 975 30 969 30 961 l 30 872 b 30 864 36 858 44 858{\p0}
+Dialogue: 1,0:00:56.17,0:01:00.59,Cap,,0,0,0,,so fiercely saturated colors —\Nneon signs, emergency lights —
+Dialogue: 0,0:01:00.59,0:01:05.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 97 858 l 623 858 b 631 858 637 864 637 872 l 637 961 b 637 969 631 975 623 975 l 97 975 b 89 975 83 969 83 961 l 83 872 b 83 864 89 858 97 858{\p0}
+Dialogue: 1,0:01:00.59,0:01:05.26,Cap,,0,0,0,,roll toward white smoothly\Ninstead of shifting hue,
+Dialogue: 0,0:01:05.26,0:01:10.22,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 33 858 l 687 858 b 695 858 701 864 701 872 l 701 961 b 701 969 695 975 687 975 l 33 975 b 25 975 19 969 19 961 l 19 872 b 19 864 25 858 33 858{\p0}
+Dialogue: 1,0:01:05.26,0:01:10.22,Cap,,0,0,0,,and the SDR and HDR versions of\Na film are designed together,
+Dialogue: 0,0:01:10.22,0:01:12.85,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 107 910 l 613 910 b 620 910 627 916 627 924 l 627 961 b 627 969 620 975 613 975 l 107 975 b 100 975 93 969 93 961 l 93 924 b 93 916 100 910 107 910{\p0}
+Dialogue: 1,0:01:10.22,0:01:12.85,Cap,,0,0,0,,to look like the same film.
+Dialogue: 0,0:01:12.85,0:01:16.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 53 858 l 667 858 b 675 858 681 864 681 872 l 681 961 b 681 969 675 975 667 975 l 53 975 b 45 975 39 969 39 961 l 39 872 b 39 864 45 858 53 858{\p0}
+Dialogue: 1,0:01:12.85,0:01:16.52,Cap,,0,0,0,,The encodings did not change;\Nthe archive is safe.
+Dialogue: 0,0:01:16.52,0:01:18.67,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 82 910 l 638 910 b 645 910 652 916 652 924 l 652 961 b 652 969 645 975 638 975 l 82 975 b 75 975 68 969 68 961 l 68 924 b 68 916 75 910 82 910{\p0}
+Dialogue: 1,0:01:16.52,0:01:18.67,Cap,,0,0,0,,Only the rendering grew up.
+Dialogue: 0,0:01:18.67,0:01:21.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 45 858 l 675 858 b 683 858 689 864 689 872 l 689 961 b 689 969 683 975 675 975 l 45 975 b 37 975 31 969 31 961 l 31 872 b 31 864 37 858 45 858{\p0}
+Dialogue: 1,0:01:18.67,0:01:21.41,Cap,,0,0,0,,And the system is maintained in\Nthe open —
+Dialogue: 0,0:01:21.41,0:01:24.59,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 105 858 l 615 858 b 623 858 629 864 629 872 l 629 961 b 629 969 623 975 615 975 l 105 975 b 97 975 91 969 91 961 l 91 872 b 91 864 97 858 105 858{\p0}
+Dialogue: 1,0:01:21.41,0:01:24.59,Cap,,0,0,0,,its transforms reach most\Nproductions inside
+Dialogue: 0,0:01:24.59,0:01:27.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 51 910 l 669 910 b 677 910 683 916 683 924 l 683 961 b 683 969 677 975 669 975 l 51 975 b 43 975 37 969 37 961 l 37 924 b 37 916 43 910 51 910{\p0}
+Dialogue: 1,0:01:24.59,0:01:27.91,Cap,,0,0,0,,OpenColorIO's built-in configs,
+Dialogue: 0,0:01:27.91,0:01:31.52,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 49 858 l 671 858 b 678 858 685 864 685 872 l 685 961 b 685 969 678 975 671 975 l 49 975 b 42 975 35 969 35 961 l 35 872 b 35 864 42 858 49 858{\p0}
+Dialogue: 1,0:01:27.91,0:01:31.52,Cap,,0,0,0,,the last episode's plumbing\Ndelivering this episode's cargo.
+Dialogue: 0,0:01:31.52,0:01:35.76,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 52 858 l 668 858 b 675 858 682 864 682 872 l 682 961 b 682 969 675 975 668 975 l 52 975 b 45 975 38 969 38 961 l 38 872 b 38 864 45 858 52 858{\p0}
+Dialogue: 1,0:01:31.52,0:01:35.76,Cap,,0,0,0,,Next, the grading tool that runs\Nall of this —
+Dialogue: 0,0:01:35.76,0:01:39.37,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 47 858 l 673 858 b 681 858 687 864 687 872 l 687 961 b 687 969 681 975 673 975 l 47 975 b 39 975 33 969 33 961 l 33 872 b 33 864 39 858 47 858{\p0}
+Dialogue: 1,0:01:35.76,0:01:39.37,Cap,,0,0,0,,or its own version of it — from a\Nsingle settings page.

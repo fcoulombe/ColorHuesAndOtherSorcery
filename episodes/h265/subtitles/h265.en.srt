@@ -1,0 +1,275 @@
+1
+00:00:00,000 --> 00:00:03,543
+H.264 had one job left undone.
+
+2
+00:00:03,543 --> 00:00:07,957
+It made high definition practical, but pictures kept growing —
+
+3
+00:00:07,957 --> 00:00:10,543
+4K has four times its pixels —
+
+4
+00:00:10,543 --> 00:00:13,630
+and networks did not grow as fast.
+
+5
+00:00:13,630 --> 00:00:18,130
+So the same two bodies, the ITU and the MPEG group,
+
+6
+00:00:18,130 --> 00:00:21,652
+formed a joint team to build its successor.
+
+7
+00:00:21,652 --> 00:00:24,870
+The result arrived in 2013.
+
+8
+00:00:24,870 --> 00:00:28,717
+Its formal names are Recommendation H.265
+
+9
+00:00:28,717 --> 00:00:34,130
+and ISO/IEC 23008-2.
+
+10
+00:00:34,130 --> 00:00:40,196
+Its working name: High Efficiency Video Coding, HEVC for short.
+
+11
+00:00:40,196 --> 00:00:42,804
+The design goal, stated from the start:
+
+12
+00:00:42,804 --> 00:00:48,413
+the same picture quality as H.264, at about half the bit rate.
+
+13
+00:00:48,413 --> 00:00:50,630
+Everything serves that trade:
+
+14
+00:00:50,630 --> 00:00:53,370
+spend more computation on both sides,
+
+15
+00:00:53,370 --> 00:00:56,261
+spend fewer bits on the wire and on the disc.
+
+16
+00:00:56,865 --> 00:01:02,235
+H.264 cut every picture into macroblocks fixed at 16×16
+
+17
+00:01:02,235 --> 00:01:07,039
+pixels, and every decision happened inside that size.
+
+18
+00:01:07,039 --> 00:01:11,822
+H.265 replaces the macroblock with the coding tree unit.
+
+19
+00:01:11,822 --> 00:01:15,126
+A coding tree unit reaches 64×64 pixels,
+
+20
+00:01:15,126 --> 00:01:18,408
+and subdivides as the picture demands:
+
+21
+00:01:18,408 --> 00:01:20,995
+the encoder splits it into four, and again,
+
+22
+00:01:20,995 --> 00:01:24,474
+down to small blocks where the detail is.
+
+23
+00:01:24,474 --> 00:01:28,691
+A flat sky is described once, in one large block.
+
+24
+00:01:28,691 --> 00:01:31,995
+Prediction inside a picture, intra prediction,
+
+25
+00:01:31,995 --> 00:01:36,517
+offers 35 modes for brightness, most of them directions,
+
+26
+00:01:36,517 --> 00:01:39,887
+where H.264 offered nine for its small blocks,
+
+27
+00:01:39,887 --> 00:01:43,256
+so an edge can be followed at that angle.
+
+28
+00:01:43,256 --> 00:01:46,756
+Motion prediction gains finer, more varied block shapes,
+
+29
+00:01:46,756 --> 00:01:49,865
+so a moving object can be matched in pieces
+
+30
+00:01:49,865 --> 00:01:53,300
+that fit its outline, not a grid that ignores it.
+
+31
+00:01:53,838 --> 00:01:55,208
+Did it deliver?
+
+32
+00:01:55,208 --> 00:01:58,142
+In the standard bodies' own subjective tests,
+
+33
+00:01:58,142 --> 00:02:01,164
+for the sequences and settings they used,
+
+34
+00:02:01,164 --> 00:02:07,273
+HEVC matched H.264's judged quality at roughly half the bit
+
+35
+00:02:07,273 --> 00:02:08,208
+rate.
+
+36
+00:02:08,208 --> 00:02:12,664
+H.265 became a working codec of 4K broadcasting
+
+37
+00:02:12,664 --> 00:02:18,599
+and much 4K streaming, arriving in time for high dynamic range.
+
+38
+00:02:18,599 --> 00:02:22,186
+The Ultra HD Blu-ray specification is built on it,
+
+39
+00:02:22,186 --> 00:02:29,881
+carrying HDR10 video as HEVC in its ten-bit main ten profile.
+
+40
+00:02:29,881 --> 00:02:34,034
+Apple added HEVC capture with iOS 11:
+
+41
+00:02:34,034 --> 00:02:38,077
+iPhone seven onward records in it — in Apple's words,
+
+42
+00:02:38,077 --> 00:02:40,599
+better compression than H.264,
+
+43
+00:02:40,599 --> 00:02:44,838
+using less storage at the same visual quality.
+
+44
+00:02:44,838 --> 00:02:49,751
+The container is HEIF, the High Efficiency Image File Format,
+
+45
+00:02:49,751 --> 00:02:55,577
+from the MPEG group, with HEVC as its default codec:
+
+46
+00:02:55,577 --> 00:02:59,534
+a photograph in it is an HEIC file.
+
+47
+00:02:59,534 --> 00:03:04,577
+With iOS 11, it became the iPhone's default photo format.
+
+48
+00:03:04,577 --> 00:03:08,708
+The standard team's still-picture tests reported about half the
+
+49
+00:03:08,708 --> 00:03:11,795
+space of an equivalent-quality JPEG.
+
+50
+00:03:12,352 --> 00:03:16,830
+Then there is the part of the story that is not about pictures.
+
+51
+00:03:16,830 --> 00:03:20,874
+H.264's patents were licensed mainly through one pool,
+
+52
+00:03:20,874 --> 00:03:27,048
+administered by MPEG LA — in the main, one agreement.
+
+53
+00:03:27,048 --> 00:03:30,330
+HEVC did not stay in one pool.
+
+54
+00:03:30,330 --> 00:03:34,352
+Licensing formed in several places at once:
+
+55
+00:03:34,352 --> 00:03:38,200
+MPEG LA's HEVC pool, HEVC Advance,
+
+56
+00:03:38,200 --> 00:03:41,352
+run by the company now known as Access Advance,
+
+57
+00:03:41,352 --> 00:03:47,482
+and Velos Media, with other patent holders outside any pool.
+
+58
+00:03:47,482 --> 00:03:50,700
+Each pool covered different patents, on different terms,
+
+59
+00:03:50,700 --> 00:03:55,222
+and no single agreement covered the whole standard.
+
+60
+00:03:55,222 --> 00:03:58,809
+An HEIC picture is HEVC in a container,
+
+61
+00:03:58,809 --> 00:04:04,374
+so it answers to the same pools; the container adds no royalty.
+
+62
+00:04:04,374 --> 00:04:06,830
+Yet years after the iPhone default,
+
+63
+00:04:06,830 --> 00:04:12,048
+HEIC is still not universally supported, and on Windows,
+
+64
+00:04:12,048 --> 00:04:16,678
+opening one could mean paying Microsoft for the HEVC
+
+65
+00:04:16,678 --> 00:04:18,004
+extension.
+
+66
+00:04:18,004 --> 00:04:21,004
+The practical result was uncertainty —
+
+67
+00:04:21,004 --> 00:04:25,309
+a successful codec spread unevenly, quickly where discs,
+
+68
+00:04:25,309 --> 00:04:28,243
+broadcasts and phones could absorb paperwork,
+
+69
+00:04:28,243 --> 00:04:30,743
+and slowly on the open web.

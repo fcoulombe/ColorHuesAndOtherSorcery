@@ -1,0 +1,291 @@
+1
+00:00:00,000 --> 00:00:04,652
+La sfocatura a scatola dell'episodio precedente dà a ogni vicino lo stesso voto.
+
+2
+00:00:04,652 --> 00:00:07,977
+La sfocatura gaussiana pesa il voto in base alla distanza,
+
+3
+00:00:07,977 --> 00:00:10,970
+usando la curva a campana — la funzione gaussiana,
+
+4
+00:00:10,970 --> 00:00:13,630
+che prende il nome da Carl Friedrich Gauss.
+
+5
+00:00:13,630 --> 00:00:17,652
+Immaginate una bassa collina parcheggiata sopra il pixel che viene sostituito.
+
+6
+00:00:17,652 --> 00:00:22,177
+Il centro della collina, il pixel stesso, riceve il peso più alto;
+
+7
+00:00:22,177 --> 00:00:26,702
+i vicini ricevono meno a ogni passo, e la caduta è morbida,
+
+8
+00:00:26,702 --> 00:00:28,587
+senza strapiombi da nessuna parte.
+
+9
+00:00:28,587 --> 00:00:31,630
+Un solo numero fissa la larghezza della collina: sigma.
+
+10
+00:00:31,630 --> 00:00:36,155
+Sigma piccola, una collina stretta, una sfocatura leggera; sigma grande,
+
+11
+00:00:36,155 --> 00:00:38,870
+una collina larga, una sfocatura pesante.
+
+12
+00:00:38,870 --> 00:00:42,999
+La collina viene tagliata dove è svanita fino a quasi nulla —
+
+13
+00:00:42,999 --> 00:00:48,504
+oltre circa tre sigma — e i pesi vengono scalati in modo da sommare a uno,
+
+14
+00:00:48,504 --> 00:00:50,913
+il che mantiene la luminosità dell'immagine dov'era.
+
+15
+00:00:50,913 --> 00:00:57,201
+La versione più piccola entra nella griglia tre per tre della tabella dell'episodio
+
+16
+00:00:57,201 --> 00:01:00,103
+precedente: righe di uno-due-uno, due-quattro-due, uno-due-uno,
+
+17
+00:01:00,103 --> 00:01:02,522
+l'intera griglia divisa per sedici.
+
+18
+00:01:02,522 --> 00:01:05,739
+Quella piccola griglia è la campana, campionata.
+
+19
+00:01:06,567 --> 00:01:10,197
+Perché darsi questo disturbo, quando la sfocatura a scatola è più semplice?
+
+20
+00:01:10,197 --> 00:01:13,263
+Perché i pesi uguali lasciano impronte.
+
+21
+00:01:13,263 --> 00:01:19,054
+Una scatola dà a un pixel a due passi esattamente la stessa voce del pixel stesso,
+
+22
+00:01:19,054 --> 00:01:22,311
+poi taglia a zero al bordo della griglia —
+
+23
+00:01:22,311 --> 00:01:26,654
+e quel taglio netto si presenta nella sfocatura come artefatti a blocchi.
+
+24
+00:01:26,654 --> 00:01:31,284
+La campana non ha tagli: l'influenza svanisce in modo continuo —
+
+25
+00:01:31,284 --> 00:01:33,809
+l'immagine vista attraverso uno schermo traslucido,
+
+26
+00:01:33,809 --> 00:01:37,176
+il dettaglio dissolto invece che tagliato a dadini.
+
+27
+00:01:37,176 --> 00:01:43,082
+Una sfocatura è un filtro passa-basso: lascia passare i cambiamenti lenti —
+
+28
+00:01:43,082 --> 00:01:48,988
+ombreggiature ampie, forme grandi — e rimuove quelli rapidi: dettaglio fine, grana,
+
+29
+00:01:48,988 --> 00:01:49,480
+rumore.
+
+30
+00:01:49,480 --> 00:01:50,939
+Ogni sfocatura lo fa,
+
+31
+00:01:50,939 --> 00:01:54,950
+ma la risposta in frequenza della gaussiana è un'altra gaussiana —
+
+32
+00:01:54,950 --> 00:01:57,502
+lo scambio più morbido possibile, senza increspature.
+
+33
+00:01:57,502 --> 00:02:02,093
+I filtri dai bordi netti suonano, superando accanto ai bordi forti;
+
+34
+00:02:02,093 --> 00:02:07,937
+la gaussiana non suona mai, perché non c'è nessun bordo netto nella sua matematica.
+
+35
+00:02:07,937 --> 00:02:13,610
+Meglio — non perfettamente: attraverso un bordo, mescola comunque entrambi i lati.
+
+36
+00:02:13,610 --> 00:02:17,110
+Il filtro che si rifiuta di mescolarli chiude questa sezione.
+
+37
+00:02:18,007 --> 00:02:20,746
+Una gaussiana larga suona costosa.
+
+38
+00:02:20,746 --> 00:02:26,963
+Una sigma di otto vuole una griglia di circa quarantanove celle di larghezza:
+
+39
+00:02:26,963 --> 00:02:30,311
+quarantanove al quadrato, duemilaquattrocento moltiplicazioni per pixel.
+
+40
+00:02:30,311 --> 00:02:33,681
+Il soccorso è il trucco più elegante della campana.
+
+41
+00:02:33,681 --> 00:02:38,664
+La gaussiana bidimensionale è il prodotto di due gaussiane unidimensionali,
+
+42
+00:02:38,664 --> 00:02:40,159
+una per asse.
+
+43
+00:02:40,159 --> 00:02:43,825
+Sfocate ogni riga con la campana unidimensionale,
+
+44
+00:02:43,825 --> 00:02:47,492
+poi ogni colonna con la stessa campana,
+
+45
+00:02:47,492 --> 00:02:52,207
+e l'esito è identico alla convoluzione bidimensionale completa —
+
+46
+00:02:52,207 --> 00:02:56,398
+a quarantanove più quarantanove moltiplicazioni invece di duemilaquattrocento.
+
+47
+00:02:56,398 --> 00:03:02,529
+Un kernel che si divide così si chiama separabile, e la gaussiana ne è la vetrina.
+
+48
+00:03:02,529 --> 00:03:05,333
+Con la campana arrivano due regali contabili.
+
+49
+00:03:05,333 --> 00:03:08,061
+Le sfocature si compongono con una regola pitagorica:
+
+50
+00:03:08,061 --> 00:03:13,176
+una sfocatura di sei seguita da una di otto equivale a una singola sfocatura di
+
+51
+00:03:13,176 --> 00:03:16,246
+dieci, con i raggi che si sommano come quadrati.
+
+52
+00:03:16,246 --> 00:03:21,202
+E poiché il kernel è calcolato da una formula invece che memorizzato,
+
+53
+00:03:21,202 --> 00:03:25,333
+un solo comando — sigma — è l'intera interfaccia utente.
+
+54
+00:03:25,333 --> 00:03:30,420
+Ogni controllo di sfocatura gaussiana che abbiate mai toccato è quel singolo numero,
+
+55
+00:03:30,420 --> 00:03:31,594
+travestito da cursore.
+
+56
+00:03:32,400 --> 00:03:36,458
+La gaussiana è la sfocatura predefinita dei software di immagine;
+
+57
+00:03:36,458 --> 00:03:38,487
+i suoi lavori sono silenziosi.
+
+58
+00:03:38,487 --> 00:03:43,098
+È il riduttore di rumore standard: la grana è alta frequenza,
+
+59
+00:03:43,098 --> 00:03:49,387
+la campana rimuove le alte frequenze, e una fotografia rumorosa ne esce più calma —
+
+60
+00:03:49,387 --> 00:03:53,161
+al prezzo onesto del dettaglio fine nella stessa banda.
+
+61
+00:03:53,161 --> 00:03:58,854
+Prepara le immagini per la misura: i rilevatori di bordi sono macchine derivate,
+
+62
+00:03:58,854 --> 00:04:01,482
+e le derivate amplificano il rumore,
+
+63
+00:04:01,482 --> 00:04:05,423
+così l'immagine viene sfocata prima e misurata dopo —
+
+64
+00:04:05,423 --> 00:04:09,365
+sfocatura e laplaciano viaggiano insieme sotto un solo nome,
+
+65
+00:04:09,365 --> 00:04:11,117
+il laplaciano di gaussiana.
+
+66
+00:04:11,117 --> 00:04:15,799
+È il modo educato di restringere un'immagine: sfocate prima del sottocampionamento,
+
+67
+00:04:15,799 --> 00:04:17,076
+e il dettaglio
+
+68
+00:04:17,076 --> 00:04:21,759
+che la griglia più piccola non può contenere viene rimosso pulitamente,
+
+69
+00:04:21,759 --> 00:04:24,313
+invece di ripiegarsi come aliasing scintillante.
+
+70
+00:04:24,313 --> 00:04:30,900
+E ha un lavoro in più: è metà dello strumento di nitidezza più usato che esista.
+
+71
+00:04:30,900 --> 00:04:34,617
+La nitidezza è costruita a partire da una sfocatura —
+
+72
+00:04:34,617 --> 00:04:38,335
+dalla differenza tra un'immagine e la sua gemella sfocata gaussianamente.
+
+73
+00:04:38,335 --> 00:04:40,748
+Quella differenza è l'episodio successivo.

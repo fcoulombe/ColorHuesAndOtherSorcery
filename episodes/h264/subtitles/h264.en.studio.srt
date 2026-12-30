@@ -1,0 +1,303 @@
+1
+00:00:10,000 --> 00:00:15,543
+H.264 goes by more names than any codec in this series.
+
+2
+00:00:15,543 --> 00:00:19,000
+To the broadcast world it is H.264,
+
+3
+00:00:19,000 --> 00:00:21,543
+a Recommendation of the ITU,
+
+4
+00:00:21,543 --> 00:00:24,652
+the International Telecommunication Union.
+
+5
+00:00:24,652 --> 00:00:29,130
+To the MPEG world it is MPEG-4 AVC —
+
+6
+00:00:29,130 --> 00:00:34,196
+Advanced Video Coding — part ten of the MPEG four suite,
+
+7
+00:00:34,196 --> 00:00:41,478
+standard 14496-10, from ISO and IEC.
+
+8
+00:00:41,478 --> 00:00:44,304
+They are not two similar codecs.
+
+9
+00:00:44,304 --> 00:00:48,978
+They are one text with two covers, written by one team:
+
+10
+00:00:48,978 --> 00:00:50,957
+the Joint Video Team,
+
+11
+00:00:50,957 --> 00:00:55,239
+formed in 2001 when the ITU's video experts
+
+12
+00:00:55,239 --> 00:00:58,304
+and MPEG sat down together.
+
+13
+00:00:58,304 --> 00:01:03,500
+Their brief was blunt — take the video coding of the day, MPEG-2,
+
+14
+00:01:03,500 --> 00:01:08,043
+and halve the bit rate it needed for the same picture quality.
+
+15
+00:01:08,043 --> 00:01:11,761
+In May 2003, after a year and a half,
+
+16
+00:01:11,761 --> 00:01:15,304
+the first version of the standard was complete.
+
+17
+00:01:15,304 --> 00:01:18,957
+What they shipped was not a tweak to MPEG-2.
+
+18
+00:01:18,957 --> 00:01:24,000
+It was a sharpening of every step the last episode laid out:
+
+19
+00:01:24,000 --> 00:01:27,587
+guess the picture, send the difference, pack the result.
+
+20
+00:01:27,587 --> 00:01:31,304
+H.264 guesses better, at every step.
+
+21
+00:01:31,865 --> 00:01:33,300
+Start with motion.
+
+22
+00:01:33,300 --> 00:01:36,691
+Older codecs predicted movement in one fixed block
+
+23
+00:01:36,691 --> 00:01:41,582
+size; H.264 carves each block to fit what is moving —
+
+24
+00:01:41,582 --> 00:01:45,778
+one large block for a slow pan across a flat wall.
+
+25
+00:01:45,778 --> 00:01:49,061
+A better fit means a smaller leftover.
+
+26
+00:01:49,061 --> 00:01:52,430
+Then, prediction inside the frame itself.
+
+27
+00:01:52,430 --> 00:01:55,104
+Earlier in-frame prediction was crude —
+
+28
+00:01:55,104 --> 00:01:59,039
+little more than a block's average from the block before.
+
+29
+00:01:59,039 --> 00:02:02,908
+H.264 predicts each block from the rebuilt pixels above
+
+30
+00:02:02,908 --> 00:02:07,887
+and to the left of it, and codes only what the prediction missed.
+
+31
+00:02:07,887 --> 00:02:10,735
+Prediction between frames reaches further:
+
+32
+00:02:10,735 --> 00:02:15,387
+MPEG-2's P frames looked back at one earlier picture;
+
+33
+00:02:15,387 --> 00:02:18,778
+H.264 keeps several decoded frames,
+
+34
+00:02:18,778 --> 00:02:20,800
+and each block picks the match —
+
+35
+00:02:20,800 --> 00:02:23,908
+even the frame from before an occlusion.
+
+36
+00:02:23,908 --> 00:02:26,365
+More candidates, finer blocks,
+
+37
+00:02:26,365 --> 00:02:29,235
+predictions from inside and outside:
+
+38
+00:02:29,235 --> 00:02:31,039
+each tool alone is modest.
+
+39
+00:02:31,039 --> 00:02:34,452
+Together, they shrink the residual first.
+
+40
+00:02:35,186 --> 00:02:39,751
+After prediction and transform, everything left — motion vectors,
+
+41
+00:02:39,751 --> 00:02:44,186
+coefficients, decisions — still has to be written as bits,
+
+42
+00:02:44,186 --> 00:02:48,577
+and here H.264 offers two packers.
+
+43
+00:02:48,577 --> 00:02:53,034
+CAVLC, context-adaptive variable-length coding,
+
+44
+00:02:53,034 --> 00:02:55,143
+assigns code words from tables
+
+45
+00:02:55,143 --> 00:02:59,729
+that adapt to what neighbouring blocks just did; it is the simpler,
+
+46
+00:02:59,729 --> 00:03:01,990
+lighter of the two.
+
+47
+00:03:01,990 --> 00:03:07,969
+CABAC, context-adaptive binary arithmetic coding, goes further:
+
+48
+00:03:07,969 --> 00:03:10,903
+it turns each symbol into a binary stream
+
+49
+00:03:10,903 --> 00:03:14,295
+and squeezes it with an arithmetic coder whose
+
+50
+00:03:14,295 --> 00:03:17,708
+probabilities keep learning from context.
+
+51
+00:03:17,708 --> 00:03:22,969
+CABAC packs tighter; it also asks more of the decoder,
+
+52
+00:03:22,969 --> 00:03:26,360
+which is why the standard does not force it on everyone.
+
+53
+00:03:26,360 --> 00:03:30,338
+Instead, the standard is sliced into profiles —
+
+54
+00:03:30,338 --> 00:03:32,664
+named subsets of its tools,
+
+55
+00:03:32,664 --> 00:03:37,229
+so a decoder only has to implement what its job needs.
+
+56
+00:03:37,229 --> 00:03:40,099
+Baseline, there from the first version,
+
+57
+00:03:40,099 --> 00:03:44,056
+is the lean set for low-cost and conversational video,
+
+58
+00:03:44,056 --> 00:03:47,512
+and leaves CABAC out.
+
+59
+00:03:47,512 --> 00:03:52,469
+Main adds bidirectional frames and CABAC.
+
+60
+00:03:52,469 --> 00:03:55,751
+And High, added by an early extension,
+
+61
+00:03:55,751 --> 00:03:58,686
+brought the widest tool set of the three —
+
+62
+00:03:58,686 --> 00:04:02,577
+the profile that broadcast television and Blu-ray settled on.
+
+63
+00:04:03,134 --> 00:04:04,417
+Did it work?
+
+64
+00:04:04,417 --> 00:04:08,199
+The joint team's own reports claim savings of fifty percent
+
+65
+00:04:08,199 --> 00:04:12,134
+or more against MPEG-2 at the same quality —
+
+66
+00:04:12,134 --> 00:04:15,351
+the same picture for roughly half the bits.
+
+67
+00:04:15,351 --> 00:04:18,243
+It became a mandatory format on Blu-ray
+
+68
+00:04:18,243 --> 00:04:21,112
+and the codec broadcast systems adopted for
+
+69
+00:04:21,112 --> 00:04:23,243
+high-definition television.
+
+70
+00:04:23,243 --> 00:04:25,721
+Newer codecs beat it on efficiency, but
+
+71
+00:04:25,721 --> 00:04:31,830
+as of December 2026 it remains the closest thing video has to a
+
+72
+00:04:31,830 --> 00:04:33,982
+universal language.
+
+73
+00:04:33,982 --> 00:04:36,395
+One thread is left hanging, though.
+
+74
+00:04:36,395 --> 00:04:40,417
+An H.264 stream also carries the color labels
+
+75
+00:04:40,417 --> 00:04:43,960
+that say how those pictures are meant to be read —
+
+76
+00:04:43,960 --> 00:04:49,004
+the labels a later episode takes apart under the name CICP.

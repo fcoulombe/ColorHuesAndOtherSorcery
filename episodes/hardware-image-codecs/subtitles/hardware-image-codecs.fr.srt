@@ -1,0 +1,271 @@
+1
+00:00:00,000 --> 00:00:03,935
+Tous les formats d'image vus jusqu'ici étaient des formats de fichier.
+
+2
+00:00:03,935 --> 00:00:11,341
+Un JPEG ou un PNG se trouve sur le disque, et avant que le GPU puisse l'utiliser,
+
+3
+00:00:11,341 --> 00:00:14,826
+le CPU décode toute l'image en texels ordinaires.
+
+4
+00:00:14,826 --> 00:00:17,674
+Un fichier est lu une seule fois, dans l'ordre.
+
+5
+00:00:17,674 --> 00:00:20,217
+Une texture ne se lit pas de cette façon.
+
+6
+00:00:20,217 --> 00:00:23,879
+Un shader demande un texel maintenant — n'importe quel texel,
+
+7
+00:00:23,879 --> 00:00:26,809
+choisi par la perspective et le mouvement —
+
+8
+00:00:26,809 --> 00:00:29,739
+et le filtrage a aussi besoin des voisins.
+
+9
+00:00:29,739 --> 00:00:32,309
+Personne ne sait quel texel viendra ensuite,
+
+10
+00:00:32,309 --> 00:00:36,348
+et personne ne peut attendre que toute une image soit décodée.
+
+11
+00:00:36,348 --> 00:00:39,239
+Le GPU le refuse donc.
+
+12
+00:00:39,239 --> 00:00:42,489
+Ses propres codecs d'image fonctionnent dans l'autre sens :
+
+13
+00:00:42,489 --> 00:00:45,739
+la texture n'est jamais décodée en mémoire du tout.
+
+14
+00:00:45,739 --> 00:00:47,838
+Elle reste compressée sur la carte,
+
+15
+00:00:47,838 --> 00:00:53,087
+et le matériel décode uniquement le morceau qu'il touche, au moment où il le touche.
+
+16
+00:00:53,087 --> 00:00:57,688
+La compression cesse d'être quelque chose que l'on défait avant le vrai travail :
+
+17
+00:00:57,688 --> 00:01:00,646
+elle devient la forme dans laquelle vit la texture,
+
+18
+00:01:00,646 --> 00:01:04,261
+et les économies se paient en mémoire et en bande passante.
+
+19
+00:01:05,123 --> 00:01:09,236
+Cette seule exigence — n'importe quel texel, tout de suite —
+
+20
+00:01:09,236 --> 00:01:10,732
+dicte toute la conception.
+
+21
+00:01:10,732 --> 00:01:14,990
+Découpez l'image en petits blocs, quatre texels par quatre,
+
+22
+00:01:14,990 --> 00:01:18,775
+chacun compressé séparément, sans l'aide de ses voisins.
+
+23
+00:01:18,775 --> 00:01:22,953
+Donnez ensuite à chaque bloc exactement le même nombre de bits,
+
+24
+00:01:22,953 --> 00:01:25,993
+qu'il contienne un ciel plat ou un visage.
+
+25
+00:01:25,993 --> 00:01:29,279
+Une taille fixe est ce qui permet l'accès aléatoire :
+
+26
+00:01:29,279 --> 00:01:32,566
+le matériel trouve n'importe quel bloc avec une arithmétique simple,
+
+27
+00:01:32,566 --> 00:01:34,210
+et décode ce bloc seul.
+
+28
+00:01:34,210 --> 00:01:35,623
+Rien d'autre n'est touché.
+
+29
+00:01:35,623 --> 00:01:39,646
+Il n'y a aucun flux à rembobiner, aucun historique à reconstruire,
+
+30
+00:01:39,646 --> 00:01:44,036
+aucune dépendance à ce qui a été échantillonné un instant plus tôt.
+
+31
+00:01:44,036 --> 00:01:46,752
+Le prix est l'honnêteté sur la qualité :
+
+32
+00:01:46,752 --> 00:01:51,167
+un bloc difficile ne peut pas emprunter de bits à un bloc facile,
+
+33
+00:01:51,167 --> 00:01:53,884
+donc le débit ne s'adapte jamais à l'image.
+
+34
+00:01:53,884 --> 00:01:55,357
+Ce que le concepteur contrôle,
+
+35
+00:01:55,357 --> 00:01:59,481
+c'est la façon dont les bits fixes sont dépensés à l'intérieur du bloc —
+
+36
+00:01:59,481 --> 00:02:02,427
+et la réponse la plus ancienne façonne toute la famille.
+
+37
+00:02:02,427 --> 00:02:06,514
+Elle ne stocke presque rien, et reconstruit le reste par mélange.
+
+38
+00:02:07,249 --> 00:02:11,088
+Les formats DXT — BC1 à BC3 dans DirectX,
+
+39
+00:02:11,088 --> 00:02:17,488
+nés sous le nom de S3 Texture Compression — dépensent leurs bits de cette façon.
+
+40
+00:02:17,488 --> 00:02:22,119
+Prenez BC1 : soixante-quatre bits pour le bloc de quatre par quatre.
+
+41
+00:02:22,119 --> 00:02:26,090
+Deux couleurs d'extrémité sont stockées telles quelles, à seize bits chacune,
+
+42
+00:02:26,090 --> 00:02:30,423
+cinq pour le rouge, six pour le vert, cinq pour le bleu.
+
+43
+00:02:30,423 --> 00:02:34,140
+Les seize autres texels ne sont pas stockés du tout.
+
+44
+00:02:34,140 --> 00:02:39,136
+Chacun reçoit un code de deux bits choisissant un point sur la ligne entre les
+
+45
+00:02:39,136 --> 00:02:43,466
+extrémités — une extrémité elle-même, ou l'un des deux mélanges entre les deux.
+
+46
+00:02:43,466 --> 00:02:47,825
+Quatre couleurs, reconstruites à partir de deux : quatre bits par texel,
+
+47
+00:02:47,825 --> 00:02:52,184
+huit fois plus petit que la texture de trente-deux bits qu'elle remplace.
+
+48
+00:02:52,184 --> 00:02:53,159
+Besoin d'alpha,
+
+49
+00:02:53,159 --> 00:02:59,988
+et BC2 et BC3 doublent le bloc à cent vingt-huit bits pour la transparence.
+
+50
+00:02:59,988 --> 00:03:05,223
+Le même tour tourne ensuite de côté : BC4 compresse un seul canal, BC5 deux,
+
+51
+00:03:05,223 --> 00:03:08,713
+chacun avec ses propres extrémités et ses propres codes —
+
+52
+00:03:08,713 --> 00:03:12,553
+la forme qui a rendu les cartes de normales peu coûteuses.
+
+53
+00:03:12,553 --> 00:03:16,488
+Une ligne, deux extrémités, un code par texel.
+
+54
+00:03:16,488 --> 00:03:18,553
+Tout ce qui suit est du raffinement.
+
+55
+00:03:19,281 --> 00:03:23,702
+ASTC, développé par Arm et AMD et adopté par Khronos,
+
+56
+00:03:23,702 --> 00:03:29,890
+demande ce qui se passe si le bloc cesse d'être de quatre par quatre.
+
+57
+00:03:29,890 --> 00:03:35,151
+Le bloc coûte toujours cent vingt-huit bits — cela ne change jamais.
+
+58
+00:03:35,151 --> 00:03:39,498
+Ce qui change, c'est le nombre de texels que ces bits doivent couvrir.
+
+59
+00:03:39,498 --> 00:03:44,530
+L'empreinte est un choix — quatre par quatre à l'extrémité la plus serrée,
+
+60
+00:03:44,530 --> 00:03:49,949
+douze par douze à l'extrémité la plus lâche — et le débit suit :
+
+61
+00:03:49,949 --> 00:03:55,368
+huit bits par texel, tombant à 0.89, à partir des mêmes cent vingt-huit bits.
+
+62
+00:03:55,368 --> 00:03:58,870
+Le débit cesse d'être une propriété du format
+
+63
+00:03:58,870 --> 00:04:01,933
+et devient un réglage tourné par texture.
+
+64
+00:04:01,933 --> 00:04:08,294
+C'est la réponse du monde mobile, là où la bande passante est la plus rare —
+
+65
+00:04:08,294 --> 00:04:13,064
+au cœur de OpenGL ES 3.2, une fonctionnalité optionnelle standard dans Vulkan.
+
+66
+00:04:13,064 --> 00:04:18,642
+La famille BC pour ordinateur de bureau a fait le pari inverse : quatre par quatre,
+
+67
+00:04:18,642 --> 00:04:22,477
+et la totalité des cent vingt-huit bits dépensée pour la qualité.
+
+68
+00:04:22,477 --> 00:04:25,259
+Et c'est là qu'intervient BC7.

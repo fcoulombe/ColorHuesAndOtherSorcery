@@ -1,0 +1,383 @@
+1
+00:00:10,000 --> 00:00:12,783
+Compositing in linear light only works
+
+2
+00:00:12,783 --> 00:00:16,674
+if every program in the chain agrees on what the numbers
+
+3
+00:00:16,674 --> 00:00:20,326
+mean — and for years, they did not.
+
+4
+00:00:20,326 --> 00:00:23,978
+A render left the renderer and passed through the compositor,
+
+5
+00:00:23,978 --> 00:00:26,152
+the paint tool, the grading suite,
+
+6
+00:00:26,152 --> 00:00:31,043
+and every application carried its own private idea of color:
+
+7
+00:00:31,043 --> 00:00:35,783
+its own lookup tables, its own assumptions, its own math.
+
+8
+00:00:35,783 --> 00:00:38,717
+The same frame could look right in one window
+
+9
+00:00:38,717 --> 00:00:40,196
+and wrong in the next,
+
+10
+00:00:40,196 --> 00:00:44,109
+and nobody could say which window was lying.
+
+11
+00:00:44,109 --> 00:00:47,870
+A sky matched in the morning's review could be a slightly
+
+12
+00:00:47,870 --> 00:00:50,196
+different sky by the afternoon's —
+
+13
+00:00:50,196 --> 00:00:53,870
+and the difference would only surface on the final screen,
+
+14
+00:00:53,870 --> 00:00:58,022
+in front of the client, where it was most expensive.
+
+15
+00:00:58,022 --> 00:01:01,783
+A texture painted on one machine arrived on another with
+
+16
+00:01:01,783 --> 00:01:07,652
+its colors quietly shifted, and the fix was always local — an artist,
+
+17
+00:01:07,652 --> 00:01:10,457
+a LUT, a note in an email.
+
+18
+00:01:10,457 --> 00:01:13,674
+Each studio patched the gaps with its own glue,
+
+19
+00:01:13,674 --> 00:01:18,196
+and the glue never traveled: send the shot to another facility,
+
+20
+00:01:18,196 --> 00:01:21,130
+and the argument started over.
+
+21
+00:01:21,130 --> 00:01:25,152
+What the industry needed was not another color space.
+
+22
+00:01:25,152 --> 00:01:28,609
+It needed one shared piece of machinery —
+
+23
+00:01:28,609 --> 00:01:31,826
+one library that every application could embed,
+
+24
+00:01:31,826 --> 00:01:36,391
+so the conversions would be identical everywhere.
+
+25
+00:01:36,391 --> 00:01:39,261
+That machinery is OpenColorIO.
+
+26
+00:01:39,993 --> 00:01:44,776
+The heart of OpenColorIO is a single plain-text file:
+
+27
+00:01:44,776 --> 00:01:49,276
+the config — config.ocio.
+
+28
+00:01:49,276 --> 00:01:52,884
+A config writes down everything a production has decided about
+
+29
+00:01:52,884 --> 00:01:53,841
+color.
+
+30
+00:01:53,841 --> 00:01:57,797
+It lists the color spaces in play — the camera spaces,
+
+31
+00:01:57,797 --> 00:02:02,232
+the working space, the display spaces — and for each one,
+
+32
+00:02:02,232 --> 00:02:06,276
+the transform that connects it to a common reference.
+
+33
+00:02:06,276 --> 00:02:10,276
+It assigns roles: this space is the scene-linear space,
+
+34
+00:02:10,276 --> 00:02:15,406
+that one is for picking colors, this other one is data — masks,
+
+35
+00:02:15,406 --> 00:02:17,776
+mattes, anything that is not color —
+
+36
+00:02:17,776 --> 00:02:21,145
+and must never be converted at all.
+
+37
+00:02:21,145 --> 00:02:24,232
+It describes the displays the studio owns
+
+38
+00:02:24,232 --> 00:02:26,841
+and the views each display offers:
+
+39
+00:02:26,841 --> 00:02:29,928
+the film-style rendering for the review screen,
+
+40
+00:02:29,928 --> 00:02:33,015
+the plain log view for checking the shadows,
+
+41
+00:02:33,015 --> 00:02:35,406
+the raw numbers for diagnostics.
+
+42
+00:02:35,406 --> 00:02:37,036
+It can carry looks —
+
+43
+00:02:37,036 --> 00:02:40,580
+named creative transforms that belong to the show,
+
+44
+00:02:40,580 --> 00:02:41,776
+not to one shot.
+
+45
+00:02:41,776 --> 00:02:46,754
+And it holds rules for guessing a file's space from its name,
+
+46
+00:02:46,754 --> 00:02:52,189
+so a texture that arrives labeled is read correctly without asking.
+
+47
+00:02:52,189 --> 00:02:54,580
+An application loads the config —
+
+48
+00:02:54,580 --> 00:02:58,667
+usually pointed to it by a single environment variable —
+
+49
+00:02:58,667 --> 00:02:59,797
+and from then on,
+
+50
+00:02:59,797 --> 00:03:04,406
+every conversion it performs comes out of that one document.
+
+51
+00:03:04,406 --> 00:03:08,276
+Ask OpenColorIO to turn this space into that one,
+
+52
+00:03:08,276 --> 00:03:12,384
+and it compiles the chain of transforms on the spot,
+
+53
+00:03:12,384 --> 00:03:15,971
+optimized for the CPU or the GPU.
+
+54
+00:03:15,971 --> 00:03:19,297
+Change the show, and you change the config.
+
+55
+00:03:19,297 --> 00:03:19,993
+Not the software.
+
+56
+00:03:20,720 --> 00:03:24,546
+OpenColorIO began in 2003,
+
+57
+00:03:24,546 --> 00:03:27,133
+inside Sony Pictures Imageworks,
+
+58
+00:03:27,133 --> 00:03:30,198
+as that studio's own answer to the problem.
+
+59
+00:03:30,198 --> 00:03:35,524
+It earned its keep on the studio's films — Spider-Man 2, Surf's Up,
+
+60
+00:03:35,524 --> 00:03:37,481
+Cloudy with a Chance of Meatballs,
+
+61
+00:03:37,481 --> 00:03:42,437
+Alice in Wonderland — and in 2011 it was released openly,
+
+62
+00:03:42,437 --> 00:03:44,285
+as version one.
+
+63
+00:03:44,285 --> 00:03:47,720
+The work picked up an Academy Award for scientific
+
+64
+00:03:47,720 --> 00:03:49,263
+and technical achievement,
+
+65
+00:03:49,263 --> 00:03:53,350
+and the rest of the industry adopted it: compositors,
+
+66
+00:03:53,350 --> 00:03:56,590
+renderers, paint tools, animation packages
+
+67
+00:03:56,590 --> 00:03:59,916
+and game engines all embedded the same library,
+
+68
+00:03:59,916 --> 00:04:04,111
+until the list of supporting applications ran from Nuke
+
+69
+00:04:04,111 --> 00:04:08,024
+and Maya to Blender and Unreal Engine.
+
+70
+00:04:08,024 --> 00:04:12,111
+In 2019 the project moved to neutral ground,
+
+71
+00:04:12,111 --> 00:04:15,242
+becoming the second project of the Academy Software
+
+72
+00:04:15,242 --> 00:04:16,503
+Foundation —
+
+73
+00:04:16,503 --> 00:04:20,698
+the same foundation that looks after OpenEXR.
+
+74
+00:04:20,698 --> 00:04:24,394
+No single studio owns the machinery anymore;
+
+75
+00:04:24,394 --> 00:04:25,829
+the developers and companies
+
+76
+00:04:25,829 --> 00:04:29,068
+who use it every day steer where it goes.
+
+77
+00:04:29,799 --> 00:04:35,082
+Version two, released in 2021, rebuilt the engine room:
+
+78
+00:04:35,082 --> 00:04:37,212
+faster processing on the GPU,
+
+79
+00:04:37,212 --> 00:04:41,234
+transforms described mathematically instead of only
+
+80
+00:04:41,234 --> 00:04:46,342
+as lookup tables, and a proper system of displays and views,
+
+81
+00:04:46,342 --> 00:04:51,321
+so the rendering an artist sees is declared in the config rather than
+
+82
+00:04:51,321 --> 00:04:54,103
+left as a habit of one application.
+
+83
+00:04:54,103 --> 00:04:57,234
+It is indifferent to LUT formats —
+
+84
+00:04:57,234 --> 00:05:00,842
+whatever tables a studio already owns, it can read.
+
+85
+00:05:00,842 --> 00:05:04,321
+And it did something quietly radical:
+
+86
+00:05:04,321 --> 00:05:08,734
+it shipped finished configs inside the library itself.
+
+87
+00:05:08,734 --> 00:05:12,603
+A studio still writes its own config for its own show —
+
+88
+00:05:12,603 --> 00:05:17,451
+but a small team can now start from the built-in configurations,
+
+89
+00:05:17,451 --> 00:05:21,429
+including the Academy's own ACES configurations,
+
+90
+00:05:21,429 --> 00:05:25,190
+in two flavors: a compact one for computer graphics,
+
+91
+00:05:25,190 --> 00:05:29,234
+and a fuller studio one that knows the cinema cameras.
+
+92
+00:05:29,234 --> 00:05:33,690
+That last part matters, because a config is a vehicle,
+
+93
+00:05:33,690 --> 00:05:38,973
+and its most important cargo deserves an episode of its own.
+
+94
+00:05:38,973 --> 00:05:41,821
+OpenColorIO is the plumbing.
+
+95
+00:05:41,821 --> 00:05:45,212
+What flows through it, on most film productions today,
+
+96
+00:05:45,212 --> 00:05:48,473
+is ACES — and ACES is next.

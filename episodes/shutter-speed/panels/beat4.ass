@@ -1,0 +1,59 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,40,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,2,36,36,330,1
+Style: CapBox,Inter SemiBold,40,&H66000000,&H000000FF,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.04,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 48 858 l 672 858 b 680 858 686 864 686 872 l 686 961 b 686 969 680 975 672 975 l 48 975 b 40 975 34 969 34 961 l 34 872 b 34 864 40 858 48 858{\p0}
+Dialogue: 1,0:00:00.00,0:00:03.04,Cap,,0,0,0,,The first edge that bites back is\Nflash.
+Dialogue: 0,0:00:03.04,0:00:06.80,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 46 858 l 674 858 b 682 858 688 864 688 872 l 688 961 b 688 969 682 975 674 975 l 46 975 b 38 975 32 969 32 961 l 32 872 b 32 864 38 858 46 858{\p0}
+Dialogue: 1,0:00:03.04,0:00:06.80,Cap,,0,0,0,,A flash burst lasts a thousandth\Nof a second or less,
+Dialogue: 0,0:00:06.80,0:00:10.63,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 65 858 l 655 858 b 663 858 669 864 669 872 l 669 961 b 669 969 663 975 655 975 l 65 975 b 57 975 51 969 51 961 l 51 872 b 51 864 57 858 65 858{\p0}
+Dialogue: 1,0:00:06.80,0:00:10.63,Cap,,0,0,0,,so it must fire while the whole\Nframe is uncovered.
+Dialogue: 0,0:00:10.63,0:00:14.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 61 858 l 659 858 b 667 858 673 864 673 872 l 673 961 b 673 969 667 975 659 975 l 61 975 b 53 975 47 969 47 961 l 47 872 b 47 864 53 858 61 858{\p0}
+Dialogue: 1,0:00:10.63,0:00:14.94,Cap,,0,0,0,,On a focal-plane camera that\Nsets a ceiling: the sync speed,
+Dialogue: 0,0:00:14.94,0:00:18.41,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 55 858 l 665 858 b 673 858 679 864 679 872 l 679 961 b 679 969 673 975 665 975 l 55 975 b 47 975 41 969 41 961 l 41 872 b 41 864 47 858 55 858{\p0}
+Dialogue: 1,0:00:14.94,0:00:18.41,Cap,,0,0,0,,the fastest setting at which the\Nframe is fully open —
+Dialogue: 0,0:00:18.41,0:00:23.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 37 858 l 683 858 b 691 858 697 864 697 872 l 697 961 b 697 969 691 975 683 975 l 37 975 b 29 975 23 969 23 961 l 23 872 b 23 864 29 858 37 858{\p0}
+Dialogue: 1,0:00:18.41,0:00:23.00,Cap,,0,0,0,,around a two hundredth to a two\Nhundred and fiftieth of a second.
+Dialogue: 0,0:00:23.00,0:00:26.24,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 64 858 l 656 858 b 664 858 670 864 670 872 l 670 961 b 670 969 664 975 656 975 l 64 975 b 56 975 50 969 50 961 l 50 872 b 50 864 56 858 64 858{\p0}
+Dialogue: 1,0:00:23.00,0:00:26.24,Cap,,0,0,0,,A leaf shutter, its whole frame\Nopen at once,
+Dialogue: 0,0:00:26.24,0:00:28.07,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 160 910 l 560 910 b 567 910 574 916 574 924 l 574 961 b 574 969 567 975 560 975 l 160 975 b 153 975 146 969 146 961 l 146 924 b 146 916 153 910 160 910{\p0}
+Dialogue: 1,0:00:26.24,0:00:28.07,Cap,,0,0,0,,has no such ceiling.
+Dialogue: 0,0:00:28.07,0:00:31.89,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 55 858 l 665 858 b 673 858 679 864 679 872 l 679 961 b 679 969 673 975 665 975 l 55 975 b 47 975 41 969 41 961 l 41 872 b 41 864 47 858 55 858{\p0}
+Dialogue: 1,0:00:28.07,0:00:31.89,Cap,,0,0,0,,Shoot faster and the slit leaves\Npart of the frame dark —
+Dialogue: 0,0:00:31.89,0:00:34.96,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 53 858 l 667 858 b 675 858 681 864 681 872 l 681 961 b 681 969 675 975 667 975 l 53 975 b 45 975 39 969 39 961 l 39 872 b 39 864 45 858 53 858{\p0}
+Dialogue: 1,0:00:31.89,0:00:34.96,Cap,,0,0,0,,unless the flash pulses to paint\Nthrough it,
+Dialogue: 0,0:00:34.96,0:00:37.76,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 118 910 l 602 910 b 610 910 616 916 616 924 l 616 961 b 616 969 610 975 602 975 l 118 975 b 110 975 104 969 104 961 l 104 924 b 104 916 110 910 118 910{\p0}
+Dialogue: 1,0:00:34.96,0:00:37.76,Cap,,0,0,0,,at a steep cost in power.
+Dialogue: 0,0:00:37.76,0:00:40.06,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 85 910 l 635 910 b 643 910 649 916 649 924 l 649 961 b 649 969 643 975 635 975 l 85 975 b 77 975 71 969 71 961 l 71 924 b 71 916 77 910 85 910{\p0}
+Dialogue: 1,0:00:37.76,0:00:40.06,Cap,,0,0,0,,The second edge is quieter.
+Dialogue: 0,0:00:40.06,0:00:44.13,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 72 858 l 648 858 b 656 858 662 864 662 872 l 662 961 b 662 969 656 975 648 975 l 72 975 b 64 975 58 969 58 961 l 58 872 b 58 864 64 858 72 858{\p0}
+Dialogue: 1,0:00:40.06,0:00:44.13,Cap,,0,0,0,,The exposure episode stated\Nreciprocity as a law:
+Dialogue: 0,0:00:44.13,0:00:47.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 101 858 l 619 858 b 627 858 633 864 633 872 l 633 961 b 633 969 627 975 619 975 l 101 975 b 93 975 87 969 87 961 l 87 872 b 87 864 93 858 101 858{\p0}
+Dialogue: 1,0:00:44.13,0:00:47.65,Cap,,0,0,0,,brightness times time, the\Nproduct is all.
+Dialogue: 0,0:00:47.65,0:00:51.26,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 41 858 l 679 858 b 687 858 693 864 693 872 l 693 961 b 693 969 687 975 679 975 l 41 975 b 33 975 27 969 27 961 l 27 872 b 27 864 33 858 41 858{\p0}
+Dialogue: 1,0:00:47.65,0:00:51.26,Cap,,0,0,0,,On film, at the extremes, the law\Nfails.
+Dialogue: 0,0:00:51.26,0:00:55.72,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 64 858 l 656 858 b 663 858 670 864 670 872 l 670 961 b 670 969 663 975 656 975 l 64 975 b 57 975 50 969 50 961 l 50 872 b 50 864 57 858 64 858{\p0}
+Dialogue: 1,0:00:51.26,0:00:55.72,Cap,,0,0,0,,Stretch time into seconds and\Nphotons arrive too sparsely:
+Dialogue: 0,0:00:55.72,0:00:59.65,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 62 858 l 658 858 b 666 858 672 864 672 872 l 672 961 b 672 969 666 975 658 975 l 62 975 b 54 975 48 969 48 961 l 48 872 b 48 864 54 858 62 858{\p0}
+Dialogue: 1,0:00:55.72,0:00:59.65,Cap,,0,0,0,,specks of latent image fade\Nbefore the next photon can fix
+Dialogue: 0,0:00:59.65,0:01:04.00,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 34 858 l 686 858 b 693 858 700 864 700 872 l 700 961 b 700 969 693 975 686 975 l 34 975 b 27 975 20 969 20 961 l 20 872 b 20 864 27 858 34 858{\p0}
+Dialogue: 1,0:00:59.65,0:01:04.00,Cap,,0,0,0,,them, and the film comes thinner\Nthan the meter promised.
+Dialogue: 0,0:01:04.00,0:01:07.10,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 68 858 l 652 858 b 659 858 666 864 666 872 l 666 961 b 666 969 659 975 652 975 l 68 975 b 61 975 54 969 54 961 l 54 872 b 54 864 61 858 68 858{\p0}
+Dialogue: 1,0:01:04.00,0:01:07.10,Cap,,0,0,0,,Schwarzschild measured it in\Neighteen ninety-nine,
+Dialogue: 0,0:01:07.10,0:01:10.17,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 858 l 677 858 b 684 858 691 864 691 872 l 691 961 b 691 969 684 975 677 975 l 43 975 b 36 975 29 969 29 961 l 29 872 b 29 864 36 858 43 858{\p0}
+Dialogue: 1,0:01:07.10,0:01:10.17,Cap,,0,0,0,,and film makers print correction\Ntables.
+Dialogue: 0,0:01:10.17,0:01:12.91,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 80 910 l 640 910 b 647 910 654 916 654 924 l 654 961 b 654 969 647 975 640 975 l 80 975 b 73 975 66 969 66 961 l 66 924 b 66 916 73 910 80 910{\p0}
+Dialogue: 1,0:01:10.17,0:01:12.91,Cap,,0,0,0,,Sensors do not fail this way;
+Dialogue: 0,0:01:12.91,0:01:16.61,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 43 858 l 677 858 b 684 858 691 864 691 872 l 691 961 b 691 969 684 975 677 975 l 43 975 b 36 975 29 969 29 961 l 29 872 b 29 864 36 858 43 858{\p0}
+Dialogue: 1,0:01:12.91,0:01:16.61,Cap,,0,0,0,,their long exposures pay in heat\Nand noise.
+Dialogue: 0,0:01:16.61,0:01:19.37,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 97 858 l 623 858 b 631 858 637 864 637 872 l 637 961 b 637 969 631 975 623 975 l 97 975 b 89 975 83 969 83 961 l 83 872 b 83 864 89 858 97 858{\p0}
+Dialogue: 1,0:01:16.61,0:01:19.37,Cap,,0,0,0,,The shutter looked like the\Nsimple control.
+Dialogue: 0,0:01:19.37,0:01:22.94,CapBox,,0,0,0,,{\an7\pos(0,0)\p1}m 63 858 l 657 858 b 664 858 671 864 671 872 l 671 961 b 671 969 664 975 657 975 l 63 975 b 56 975 49 969 49 961 l 49 872 b 49 864 56 858 63 858{\p0}
+Dialogue: 1,0:01:19.37,0:01:22.94,Cap,,0,0,0,,It is the one that decides what\Ntime does to a picture.

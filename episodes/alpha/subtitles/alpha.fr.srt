@@ -1,0 +1,231 @@
+1
+00:00:00,000 --> 00:00:02,652
+Deux images doivent se partager un seul pixel.
+
+2
+00:00:02,652 --> 00:00:05,130
+Du verre pend au-dessus d'un paysage.
+
+3
+00:00:05,130 --> 00:00:07,674
+Une fenêtre flotte au-dessus du bureau.
+
+4
+00:00:07,674 --> 00:00:12,391
+Aucune ne gagne complètement — le pixel finit en mélange des deux.
+
+5
+00:00:12,391 --> 00:00:14,348
+Qu'est-ce qui fixe les proportions ?
+
+6
+00:00:14,348 --> 00:00:17,848
+Un nombre voyage avec l'image de devant : l'alpha.
+
+7
+00:00:17,848 --> 00:00:20,565
+L'alpha va de zéro à un.
+
+8
+00:00:20,565 --> 00:00:23,983
+Zéro signifie que le pixel est entièrement transparent —
+
+9
+00:00:23,983 --> 00:00:26,261
+rien de lui n'atteint l'image finale.
+
+10
+00:00:26,261 --> 00:00:31,043
+Un signifie entièrement opaque — il couvre complètement ce qui est derrière lui.
+
+11
+00:00:31,043 --> 00:00:35,935
+Et tout entre les deux est partiel : à moitié là, au quart là.
+
+12
+00:00:35,935 --> 00:00:39,065
+RVB dit ce qu'un pixel est.
+
+13
+00:00:39,065 --> 00:00:42,957
+L'alpha dit si, et combien, il se montre du tout.
+
+14
+00:00:43,684 --> 00:00:46,771
+L'alpha est plus qu'un cadran de transparence.
+
+15
+00:00:46,771 --> 00:00:51,051
+Le verre, la fumée et l'ombre ne sont pas des formes aux bords durs,
+
+16
+00:00:51,051 --> 00:00:55,026
+mais ils laissent quand même passer une partie de ce qui est derrière
+
+17
+00:00:55,026 --> 00:00:56,554
+et ajoutent une partie d'eux-mêmes.
+
+18
+00:00:56,554 --> 00:00:59,054
+Un seul nombre pilote tout cela.
+
+19
+00:00:59,054 --> 00:01:03,472
+La couleur d'un pixel dit quelle lumière il transporte : tant de rouge,
+
+20
+00:01:03,472 --> 00:01:05,510
+tant de vert, tant de bleu.
+
+21
+00:01:05,510 --> 00:01:09,217
+L'alpha est un quatrième nombre, stocké à côté de la couleur,
+
+22
+00:01:09,217 --> 00:01:14,945
+et il répond à une autre question : quelle part de ce pixel est réellement là ?
+
+23
+00:01:14,945 --> 00:01:20,446
+Dans un fichier huit bits, cette échelle a deux cent cinquante-six pas,
+
+24
+00:01:20,446 --> 00:01:27,780
+et les quatre canaux voyagent ensemble si couramment que le paquet a un nom propre :
+
+25
+00:01:27,780 --> 00:01:30,988
+RVBA, le A chevauchant derrière la couleur.
+
+26
+00:01:31,720 --> 00:01:35,935
+Les compositeurs de film tenaient ce registre avant les ordinateurs :
+
+27
+00:01:35,935 --> 00:01:40,918
+chaque élément tourné pour un composite portait un matte disant où l'élément était
+
+28
+00:01:40,918 --> 00:01:42,068
+et n'était pas.
+
+29
+00:01:42,068 --> 00:01:45,959
+L'alpha est ce matte, gardé pour chaque pixel.
+
+30
+00:01:45,959 --> 00:01:50,738
+Le canal alpha a été introduit à la fin des années soixante-dix,
+
+31
+00:01:50,738 --> 00:01:54,323
+au Laboratoire d'infographie du New York Institute of Technology,
+
+32
+00:01:54,323 --> 00:01:57,111
+par Alvy Ray Smith et Ed Catmull.
+
+33
+00:01:57,111 --> 00:02:00,282
+Smith a plus tard expliqué le nom :
+
+34
+00:02:00,282 --> 00:02:05,435
+la formule d'interpolation classique écrit le mélange avec la lettre grecque alpha —
+
+35
+00:02:05,435 --> 00:02:09,003
+alpha fois A, plus un moins alpha fois B.
+
+36
+00:02:09,003 --> 00:02:12,907
+Composer une image par-dessus une autre est exactement cette interpolation,
+
+37
+00:02:12,907 --> 00:02:19,155
+alors la valeur qui la contrôle, stockée par pixel, a pris le nom de la lettre.
+
+38
+00:02:19,155 --> 00:02:20,950
+En mille neuf cent quatre-vingt-quatre,
+
+39
+00:02:20,950 --> 00:02:25,620
+Thomas Porter et Tom Duff ont donné à l'idée son algèbre complète —
+
+40
+00:02:25,620 --> 00:02:27,416
+le sujet de l'épisode vingt-quatre.
+
+41
+00:02:27,416 --> 00:02:32,109
+Mais tout dans cette algèbre repose sur ce seul nombre : une réponse stockée,
+
+42
+00:02:32,109 --> 00:02:36,133
+par pixel, à la question de savoir combien il y en a.
+
+43
+00:02:36,865 --> 00:02:41,713
+L'alpha semble simple, et le trouble commence avec un choix qu'il force.
+
+44
+00:02:41,713 --> 00:02:46,356
+Quand un pixel n'est là qu'à moitié et que sa couleur est verte,
+
+45
+00:02:46,356 --> 00:02:49,213
+que contiennent exactement les canaux de couleur ?
+
+46
+00:02:49,213 --> 00:02:54,305
+Une réponse : la couleur elle-même, à pleine force, avec l'alpha gardé séparé —
+
+47
+00:02:54,305 --> 00:02:58,669
+le vert que la surface aurait si vous la voyiez en entier.
+
+48
+00:02:58,669 --> 00:03:03,517
+Cela s'appelle l'alpha direct, et c'est ainsi que PNG le stocke.
+
+49
+00:03:03,517 --> 00:03:09,210
+L'autre réponse : la couleur déjà multipliée par son alpha — un vert à demi-force,
+
+50
+00:03:09,210 --> 00:03:12,626
+parce que seule la moitié en sera jamais vue.
+
+51
+00:03:12,626 --> 00:03:18,561
+C'est l'alpha prémultiplié, et des industries entières le stockent ainsi à la place.
+
+52
+00:03:18,561 --> 00:03:21,533
+Les deux ont l'air identiques sur une étagère
+
+53
+00:03:21,533 --> 00:03:24,504
+et se comportent différemment dans les mathématiques —
+
+54
+00:03:24,504 --> 00:03:27,104
+l'épisode vingt-cinq est consacré à la différence.
+
+55
+00:03:27,104 --> 00:03:30,570
+Si chaque pixel sait quelle part de lui est là,
+
+56
+00:03:30,570 --> 00:03:32,995
+dans quel ordre empilez-vous les calques ?
+
+57
+00:03:32,995 --> 00:03:37,517
+Les peintres ont répondu à cela des siècles avant les ordinateurs —
+
+58
+00:03:37,517 --> 00:03:39,778
+et l'épisode suivant emprunte leur méthode.
