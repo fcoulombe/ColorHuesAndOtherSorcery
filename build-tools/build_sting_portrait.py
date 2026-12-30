@@ -1,7 +1,7 @@
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 import random, os
 W,H = 720,1280; FPS, DUR = 30, 6.0; N = int(FPS*DUR)
-OUT = "/tmp/sting_frames_p"; os.makedirs(OUT, exist_ok=True)
+OUT = os.environ.get("STING_FRAMES_PORTRAIT", "/tmp/sting_frames_p"); os.makedirs(OUT, exist_ok=True)
 random.seed(42); BLACK=(8,8,10)
 def ease(t): return 1-(1-t)**3
 raw = Image.open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "cover-art-video.png")).convert("RGB")
@@ -18,8 +18,14 @@ raw = Image.open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__
 art = raw.resize((400,400))
 _bg = raw.resize((1280,1280)).crop((280,0,1000,1280)).filter(ImageFilter.GaussianBlur(8))
 BG = ImageEnhance.Brightness(_bg).enhance(0.38)
-f_acro = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 38)
-f_a = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 24)
+FB = ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+      if os.path.exists("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
+      else os.path.expanduser("~/Library/Fonts/DejaVuSans-Bold.ttf"))
+FR = ("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+      if os.path.exists("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
+      else os.path.expanduser("~/Library/Fonts/DejaVuSans.ttf"))
+f_acro = ImageFont.truetype(FB, 38)
+f_a = ImageFont.truetype(FR, 24)
 GX, GY = 8, 8
 tiles = [(tx,ty, random.uniform(0.05,0.85)) for ty in range(GY) for tx in range(GX)]
 AX, AY = 160, 24

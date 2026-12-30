@@ -1,7 +1,7 @@
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 import random, os
 W,H = 1280,720; FPS, DUR = 30, 6.0; N = int(FPS*DUR)
-OUT = "/tmp/sting_frames"; os.makedirs(OUT, exist_ok=True)
+OUT = os.environ.get("STING_FRAMES_LANDSCAPE", "/tmp/sting_frames"); os.makedirs(OUT, exist_ok=True)
 random.seed(42); BLACK=(8,8,10)
 def ease(t): return 1-(1-t)**3
 raw = Image.open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "cover-art-video.png")).convert("RGB")
@@ -15,8 +15,14 @@ BG = ImageEnhance.Brightness(_bg).enhance(0.35)
 # secondary branding: acrostic 42 px from y=308 at 50 px pitch
 # (glyphs ~316..560), rule 572, credit 28 px at y=586 (bottom ~618).
 # Cascade timings unchanged.
-f_acro = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 42)
-f_a = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 28)
+FB = ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+      if os.path.exists("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
+      else os.path.expanduser("~/Library/Fonts/DejaVuSans-Bold.ttf"))
+FR = ("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+      if os.path.exists("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
+      else os.path.expanduser("~/Library/Fonts/DejaVuSans.ttf"))
+f_acro = ImageFont.truetype(FB, 42)
+f_a = ImageFont.truetype(FR, 28)
 GX, GY = 8, 8
 tiles = [(tx,ty, random.uniform(0.05,0.85)) for ty in range(GY) for tx in range(GX)]
 AX, AY = 30, 30

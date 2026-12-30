@@ -319,7 +319,7 @@ master = master * np.minimum(1, (len(master) / sr - tt) / 1.5)
 peak = np.max(np.abs(master))
 assert peak < 0.99, f"master would clip: peak {peak}"
 frames = struct.pack("<%dh" % len(master), *(master * 32767).astype(np.int16))
-BASE = os.path.expanduser("~/workspace/goals/color-science-book-for-computer-graphics/files")
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 for path in [os.path.join(BASE, "build-tools/dub-final-1d-stingx2.wav"),
              os.path.join(BASE, "episode/dub-intro-melodica.wav")]:
     w = wave.open(path, "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
