@@ -13,9 +13,9 @@
 *.mov
 *.webm
 # …except the AI-generated video assets that are build INPUTS:
-!assets-plates/*.mp4
-!episodes/*/clips/plate-*.mp4
-!episodes/*/clips/*media-generation*.mp4
+!assets-plates/**/*.mp4
+!episodes/*/clips/**/plate-*.mp4
+!episodes/*/clips/**/*media-generation*.mp4
 !episodes/*/gen/*.mp4
 !episodes/*/plates/*.mp4
 
@@ -46,10 +46,10 @@ episode/
 !episodes/*/stills/**
 !episodes/*/assets/**
 !episodes/*/gen/**
-!episodes/*/clips/*.png
-!episodes/*/clips/*.jpg
-!episodes/*/clips/*.jpeg
-!episodes/*/clips/*.webp
+!episodes/*/clips/**/*.png
+!episodes/*/clips/**/*.jpg
+!episodes/*/clips/**/*.jpeg
+!episodes/*/clips/**/*.webp
 
 # --- Audio -------------------------------------------------------------
 # Finished/mixed audio is an output; fitted dub tracks are computed
@@ -65,6 +65,7 @@ episode/
 # reproduce the same performance):
 !episodes/*/audio/**
 !episodes/*/audio-umbrella/**
+!episodes/*/audio-british/**
 !episodes/*/dub-*/raw/**
 !build-tools/*.wav
 
