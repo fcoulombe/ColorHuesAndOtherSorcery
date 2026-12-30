@@ -31,7 +31,7 @@ def F(p, s):
 
 
 TITLES = [
-    "Subtractive Colour",
+    "Subtractive Color",
     "One Layer of Paint",
     "Mixing Layers",
     "Kubelka–Munk",
@@ -51,7 +51,7 @@ DISPLAY = [t.replace("C M Y K", "CMYK").replace("C M Y", "CMY")
 
 
 # ---------- timed mid-beat sub-section titles (audit fix, Nov 27, 2026) ----
-# The series audit found that beat 6's four colour sub-sections (Cyan /
+# The series audit found that beat 6's four color sub-sections (Cyan /
 # Magenta / Yellow / Black) share one combined beat-start header, so only
 # Cyan is reached while it shows. Magenta, Yellow and Black each get a
 # header-style title at their first sentence, timed by narration word

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Animated clip for Episode 5, Beat 1 — Model vs space, REBUILT
 (Nov 28, 2026, owner direction via the main chat): the old beat-1 page
-(make_clips.py b1: two device swatches whose colours drifted toward
+(make_clips.py b1: two device swatches whose colors drifted toward
 each other, the 10 s clip looped ~3x across the segment) read as
-flickering colours and "sucks". The beat now OPENS on the episode's
-own hero visual — a colour space grabbing its section of the
+flickering colors and "sucks". The beat now OPENS on the episode's
+own hero visual — a color space grabbing its section of the
 chromaticity diagram — and the definition content follows. Narration
 is UNTOUCHED and its order unchanged: beats 2 (gamut triangle) and
 3 (the chromaticity diagram) now land as the explanation of what
@@ -23,7 +23,7 @@ Story, timed to the narration (ASR word onsets, faster-whisper
 small.en on audio-umbrella/beat1.mp3; segment time = raw / 0.92):
   A (0.0-11.8)  THE FIELD. The diagram's curved edge — the spectral
       locus — traces in wavelength by wavelength (edge in spectral
-      colours, wavelength readout on the rail), the interior blooms
+      colors, wavelength readout on the rail), the interior blooms
       in behind the pen, the line of purples closes the shape. Under
       "a tuple of numbers" (tuple
       onset raw 3.74 -> seg 4.07) the tuple "( 0.80 , 0.20 , 0.10 )"
@@ -39,7 +39,7 @@ small.en on audio-umbrella/beat1.mp3; segment time = raw / 0.92):
       -> seg 20.52) a second, smaller triangle grabs a smaller
       section of its own. Hold.
   C (23.4-end)  DEFINITIONS. 0.8 s crossfade to the beat's definition
-      page (the old page's content, static — no colour drift): color
+      page (the old page's content, static — no color drift): color
       model vs color space side by side; on "A book of printed
       swatches" (raw 23.72 -> seg 25.78) a strip of printed swatch
       cards, each with a name and a number, draws in along the
@@ -106,7 +106,7 @@ XF_C0, XF_C1 = 23.4, 24.2            # crossfade to the definition page
 SWATCH_T0, SWATCH_STAG = 25.6, 0.22  # swatch cards draw in
 
 class Stage:
-    """One orientation's geometry + precomputed colour/mask arrays."""
+    """One orientation's geometry + precomputed color/mask arrays."""
     def __init__(self, W, H, OX, OY, SC):
         self.W, self.H, self.OX, self.OY, self.SC = W, H, OX, OY, SC
         xs = (np.arange(W) - OX) / SC
@@ -145,7 +145,7 @@ class Stage:
         self.seg_len = [math.hypot(lp[i + 1][0] - lp[i][0], lp[i + 1][1] - lp[i][1])
                         for i in range(len(lp) - 1)]
         self.total_len = sum(self.seg_len)
-        # spectral edge colours per vertex, brightened
+        # spectral edge colors per vertex, brightened
         self.vert_col = [tuple(min(255, int(c * 1.15)) for c in xy2rgb(x, y))
                          for x, y in LOCUS]
         # working bbox around the locus (for the numpy blends)

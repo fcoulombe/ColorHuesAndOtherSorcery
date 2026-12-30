@@ -36,7 +36,7 @@ tail is the identical settled frame, drawn once and reused.
 
 Beat 2 exception (Nov 28, 2026): render_gen(2) renders at true 30 fps
 (GEN_FPS below) — base frames extracted and overlay states computed at
-30 Hz, no frame doubling — because the beat's LMS colour-temperature
+30 Hz, no frame doubling — because the beat's LMS color-temperature
 animation (overlay_b2's warm/cool sinusoid + LMS balance bars) visibly
 stepped at the 15 fps house rate: measured 149 real frame changes in
 the old clip's 299 transitions (~15 unique fps in a 30 fps container).
@@ -66,7 +66,7 @@ GEN = {
 }
 
 # Per-beat render rate for the generated beats (Nov 28, 2026): beat 2's
-# LMS colour-temperature overlay must change on every output frame, so
+# LMS color-temperature overlay must change on every output frame, so
 # it renders at true 30 fps; any beat not listed keeps the house FPS.
 GEN_FPS = {2: 30}
 

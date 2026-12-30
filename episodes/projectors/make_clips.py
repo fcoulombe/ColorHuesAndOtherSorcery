@@ -16,7 +16,7 @@ is NOT rendered here; beat 1's portrait clip is the programmatic beam
 diagram drawn below. All text is rendered by this code (localizable).
 
 Per-beat audit (Nov 27, 2026; full table in manifest.md):
-  1 (portrait) screen filling with colour = the picture forming there
+  1 (portrait) screen filling with color = the picture forming there
     (narration's own words) — demonstration, kept; "Chip? + light
     source?" was gated at t > 7 s -> frame 1, moved onto the beam so it
     no longer strikes through the PROJECTOR label.
@@ -264,7 +264,7 @@ def b1(dr, W, H, t):
     a = 40 + int(30*math.sin(t*2))
     dr.polygon(cone, fill=(255, 240, 200, a) if False else (60, 55, 40))
     dr.polygon(cone, outline=(120, 110, 80))
-    # screen fills with colour as the picture forms (demonstration:
+    # screen fills with color as the picture forms (demonstration:
     # "it throws light ... and the picture forms there")
     u = ease((t-1.5)/5)
     dr.rectangle([sx, sy, sx+sw, sy+sh], fill=(235, 235, 230), outline=FG, width=4)
@@ -307,13 +307,13 @@ def b2(dr, W, H, t):
         cx, cy, rad = W-260, 330, 130
     else:
         cx, cy, rad = W//2, wy+150, 120
-    # spinning colour wheel
+    # spinning color wheel
     cols = [RED, GRN, BLU, (240, 240, 240)]
     a0 = t*140
     for i, col in enumerate(cols):
         dr.pieslice([cx-rad, cy-rad, cx+rad, cy+rad], a0+i*90, a0+(i+1)*90, fill=col, outline=(20, 20, 24), width=3)
     dr.ellipse([cx-16, cy-16, cx+16, cy+16], fill=(30, 30, 36), outline=FG, width=2)
-    dr.text((cx-rad, cy+rad+12), "Colour wheel", font=F(FB, 26), fill=MUT)
+    dr.text((cx-rad, cy+rad+12), "Color wheel", font=F(FB, 26), fill=MUT)
     # sequential flashes on a mini screen
     fx = (70 if land else 60)
     fy = wy if land else cy+rad+70
@@ -336,7 +336,7 @@ def b2(dr, W, H, t):
 
 # ---------------- beat 3: 3LCD prism ----------------
 # Dec 17, 2026 cinematic rework: the prism plate carries the beat
-# (white beam in, split into colour beams, recombined — the plate's
+# (white beam in, split into color beams, recombined — the plate's
 # own motion), slowed to 0.60x and ping-ponged so there is no loop
 # join; the information is carried by programmatic overlays timed to
 # the spoken words. This episode has no timings.json, so the anchors
@@ -352,10 +352,10 @@ def b2(dr, W, H, t):
 _B3_ROWS = [
     # (anchor, text, bold, fill, landscape size, portrait size)
     (3.85, "White light split into red, green and blue", True, FG, 27, 24),
-    (6.30, "Each colour through its own LCD panel", True, FG, 27, 24),
+    (6.30, "Each color through its own LCD panel", True, FG, 27, 24),
     (10.85, "A prism recombines the three into one picture", True, FG, 27, 24),
     (18.20, "No rainbow effect", True, FG, 27, 24),
-    (19.25, "Colour brightness = white brightness", True, ACC_TXT, 27, 24),
+    (19.25, "Color brightness = white brightness", True, ACC_TXT, 27, 24),
     (24.50, "Trade-offs: softer blacks · a faint pixel grid up close",
      False, MUT, 23, 20),
 ]
@@ -414,7 +414,7 @@ def _b3_diagram(dr, W, H, t):
             c = (int(120+120*math.sin(i*0.7+t)), int(90+90*math.sin(i*0.5+2)), int(200-80*math.cos(i*0.6)))
             dr.rectangle([scr[0]-160+i*20, 200, scr[0]-160+(i+1)*20, 520], fill=c)
         dr.text((80, 90), "White light split → 3 panels → recombined", font=F(FB, 32), fill=FG)
-        dr.text((80, 620), "Colour brightness = white brightness", font=F(FB, 30), fill=ACC_TXT)
+        dr.text((80, 620), "Color brightness = white brightness", font=F(FB, 30), fill=ACC_TXT)
     else:
         dr.polygon([(prism[0]-26, prism[1]+s), (scr[0]-240, scr[1]-90), (scr[0]+240, scr[1]-90), (prism[0]+26, prism[1]+s)], fill=(70, 68, 60))
         dr.rectangle([scr[0]-240, scr[1]-90, scr[0]+240, scr[1]+150], fill=(235, 235, 230), outline=FG, width=4)
@@ -422,7 +422,7 @@ def _b3_diagram(dr, W, H, t):
             c = (int(120+120*math.sin(i*0.7+t)), int(90+90*math.sin(i*0.5+2)), int(200-80*math.cos(i*0.6)))
             dr.rectangle([scr[0]-240+i*40, scr[1]-90, scr[0]-240+(i+1)*40, scr[1]+150], fill=c)
         dr.text((50, 90), "3 panels → prism → one picture", font=F(FB, 32), fill=FG)
-        dr.text((50, 150), "Colour = white brightness", font=F(FB, 30), fill=ACC_TXT)
+        dr.text((50, 150), "Color = white brightness", font=F(FB, 30), fill=ACC_TXT)
     # pixel grid inset — present from frame 1
     gx, gy = (80, 480) if land else (60, 830)
     for r in range(4):
@@ -479,7 +479,7 @@ def b5(dr, W, H, t):
     dr.line(pts_b, fill=(255, 210, 60), width=6, joint="curve")
     dr.line(pts_c, fill=(255, 90, 160), width=5, joint="curve")
     dr.text((x0+cw-205, y0+12), "Brightness ↓", font=F(FB, 25), fill=(255, 210, 60))
-    dr.text((x0+16, y0+chh-42), "Colour balance drifts", font=F(FB, 25), fill=(255, 90, 160))
+    dr.text((x0+16, y0+chh-42), "Color balance drifts", font=F(FB, 25), fill=(255, 90, 160))
     dr.text((x0, y0+chh+12), "Lamp hours →", font=F(FR, 23), fill=MUT)
     # gamut bars for the four sources — final widths from frame 1
     # (was a staggered grow-in)
@@ -498,7 +498,7 @@ def b5(dr, W, H, t):
     sy = by+4*(48 if land else 52)+6
     dr.text((bx, sy), "RGB laser flaw: speckle", font=F(FB, 25), fill=(255, 90, 80))
 
-# ---------------- beat 6: white vs colour lumens ----------------
+# ---------------- beat 6: white vs color lumens ----------------
 def b6(dr, W, H, t):
     land = W > H
     dr.text((70 if land else 50, 80), "The spec-sheet trap", font=F(FB, 34), fill=FG)
@@ -514,7 +514,7 @@ def b6(dr, W, H, t):
     dr.text((x1-10, base_y-h1-58), "3,000 lm", font=F(FB, 38), fill=FG)
     dr.text((x1, base_y+16), "WHITE", font=F(FB, 28), fill=FG)
     dr.text((x2-10, base_y-h2-58), "1,500 lm", font=F(FB, 38), fill=ACC)
-    dr.text((x2, base_y+16), "COLOUR", font=F(FB, 28), fill=ACC)
+    dr.text((x2, base_y+16), "COLOR", font=F(FB, 28), fill=ACC)
     # RGBW wheel inset (spinning — demonstration of the white segment)
     cx, cy, rad = (980, 330) if land else (360, 1050), None, 120
     cx, cy = (980, 330) if land else (360, 1050)
@@ -525,7 +525,7 @@ def b6(dr, W, H, t):
     dr.text((cx-rad-10, cy+rad+12), "RGBW wheel: white segment", font=F(FB, 24), fill=MUT)
     # closing line — present from frame 1 (was gated at t > 7.5 s)
     dr.text((70 if land else 50, 640 if land else 900),
-            "White brightness ≠ colour brightness", font=F(FB, 32 if land else 30), fill=(255, 90, 80))
+            "White brightness ≠ color brightness", font=F(FB, 32 if land else 30), fill=(255, 90, 80))
 
 DRAW = {1: b1, 2: b2, 3: b3, 4: b4, 5: b5, 6: b6}
 

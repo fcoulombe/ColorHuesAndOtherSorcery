@@ -23,8 +23,21 @@ beat 2's bit anatomy is genuinely diagrammatic and stays drawn:
   wall, and the finishing-chain chips over the GPU plate.
   Beat 4 — the GPU macro plate under the cost overlays: byte bars
   (4 vs 8 bytes), the 4K frame counter, the hardware-history stamps;
-  the new close moves to the film-stage plate and ends on the
-  OpenEXR name reveal (the file format is Episode 22's subject).
+  the close moves to the film-stage plate and ends on the HDR
+  section close ("Light, stored as light"). The original OpenEXR
+  name reveal was removed by the Dec 20, 2026 post-publish ending
+  fix (owner's decision: the handoff read as promising OpenEXR
+  next, which is false in the final order).
+
+Polish pass (Dec 28, 2026, HDR cinematic redo): the drawn phases
+no longer sit on the flat background — beat 1's drawn phases ride
+the canyon plate dimmed (the plate is already the beat's
+environment), beat 2's bit anatomy is composited over plate-gpu
+(the suite_base idiom: plate slowed to span the beat, darkened to
+~55%, feathered dark backing over the panel area), and beat 3's
+drawn phases ride plate-gpu / plate-stage the same way. Beat 4
+was already over plate-gpu + plate-stage and is unchanged.
+Narration, timings, cards and text wording are untouched.
 
 PIL + numpy + stdlib only (the Mac build must run this). Plates are
 read through the PlateReader below and ping-ponged so there is no
@@ -32,7 +45,7 @@ loop join.
 """
 import json, math, os, subprocess
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CLIPS = os.path.join(HERE, "clips"); FRAMES = os.path.join(HERE, "frames_anim")
@@ -299,6 +312,70 @@ def _paste_band(im, a):
         band.putalpha(band.split()[3].point(lambda v: int(v * a)))
     im.alpha_composite(band, (0, 0))
 
+
+# ------------------------------------------------------------------
+# HDR cinematic polish (Dec 28, 2026): drawn phases sit over the
+# episode's own photographic plates, never on the flat background.
+# B2/B3 use the suite_base idiom (swapchain-colorspace beats 2-3:
+# plate slowed to span the beat, darkened to ~55%, soft-edged dark
+# backing over the panel area); B1 rides its own canyon plate
+# dimmed on the same ping-pong as the beat's plate phases.
+HDR_CLEAR = 3.0  # first local second at which top-zone text may appear
+
+
+def hdr_gate(t, fade=0.8):
+    """0 until the build's header pill has fully faded out (2.9 s),
+    then an eased fade-in (text-fix pattern M1). Multiply into the
+    alpha of every beat-start top-zone element."""
+    return ease((t - HDR_CLEAR) / fade)
+
+
+def _fit_font(path, size, text, max_w):
+    """Shrink-to-fit (text-fix pattern M6): step the font down until
+    the text fits max_w."""
+    while size > 10 and tw(F(path, size), text) > max_w:
+        size -= 1
+    return F(path, size)
+
+
+def _panel_backing():
+    """Feathered dark backing (the suite_base idiom): a soft-edged
+    dark field over the central panel area, so drawn diagrams and
+    text stay fully readable while the plate environment reads
+    around the margins."""
+    mask = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(mask).rectangle([24, 30, W - 24, H - 24], fill=118)
+    return mask.filter(ImageFilter.GaussianBlur(28))
+
+
+PANEL_BACKING = _panel_backing()
+_BACKING_IMG = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+_BACKING_IMG.putalpha(PANEL_BACKING)
+
+
+def _darkened_plate(plate_name, src_t, darken):
+    src = _plate(plate_name, tail_from=0.0).frame(src_t)
+    arr = np.asarray(src.convert("RGB")).astype(np.float32) * darken
+    im = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8),
+                         "RGB").convert("RGBA")
+    im.alpha_composite(_BACKING_IMG, (0, 0))
+    return im
+
+
+def canyon_dimmed(t):
+    """Beat 1's drawn phases over the beat's own environment: the
+    canyon plate on the same ping-pong as the plate phases,
+    darkened, with the feathered backing over the panel area."""
+    return _darkened_plate("plate-canyon.mp4", _pingpong(t, 0.5), 0.45)
+
+
+def panel_base(plate_name, t, span):
+    """The suite_base idiom: the plate played once, slowed to span
+    the whole beat, darkened to 55%, feathered backing over it.
+    The beat functions draw their (unchanged) diagrams and text on
+    top of the returned image."""
+    return _darkened_plate(plate_name, min(t * 10.0 / span, 9.99), 0.55)
+
 # ==================================================================
 
 _TJ = None
@@ -323,13 +400,18 @@ def _pingpong(t, rate):
 def _chip(im, dr, box, title, sub, alpha, title_col=GOLD):
     panel_box(dr, box, fill=mix(BG, PANEL, alpha), edge=mix(BG, EDGE, alpha))
     cx = (box[0] + box[2]) / 2
+    # shrink-to-fit (M6): title/sub never wider than the box
+    max_w = (box[2] - box[0]) - 24
     if sub:
-        text_a(im, (cx, box[1] + 34), title, F(FB, 30), title_col, alpha,
+        text_a(im, (cx, box[1] + 34), title,
+               _fit_font(FB, 30, title, max_w), title_col, alpha,
                anchor="mm")
-        text_a(im, (cx, box[1] + 68), sub, F(FR, 19), MUT, alpha, anchor="mm")
+        text_a(im, (cx, box[1] + 68), sub,
+               _fit_font(FR, 19, sub, max_w), MUT, alpha, anchor="mm")
     else:
         cy = (box[1] + box[3]) / 2
-        text_a(im, (cx, cy), title, F(FB, 32), title_col, alpha, anchor="mm")
+        text_a(im, (cx, cy), title, _fit_font(FB, 32, title, max_w),
+               title_col, alpha, anchor="mm")
 
 
 # ==================================================================
@@ -392,7 +474,10 @@ def beat1(t):
         return im
 
     if t < A[7]:
-        # ---- The top end: the clip wall ----
+        # ---- The top end: the clip wall (over the canyon, dimmed) ----
+        im = canyon_dimmed(t)
+        dr = ImageDraw.Draw(im)
+        _paste_top_band(im, 1.0)
         text_a(im, (110, 84), "One is only the brightness you chose to call reference",
                f_big, FG, ease((t - A[5]) / 0.6))
         bx0, bx1, by = 110, 1170, 330
@@ -431,7 +516,10 @@ def beat1(t):
         return im
 
     if t < A[8]:
-        # ---- The bottom end: the steps run out ----
+        # ---- The bottom end: the steps run out (over the canyon) ----
+        im = canyon_dimmed(t)
+        dr = ImageDraw.Draw(im)
+        _paste_top_band(im, 1.0)
         text_a(im, (110, 84), "At the bottom, the even spacing runs out",
                f_big, FG, ease((t - A[7]) / 0.6))
         _ramp_strip(im, dr, 110, 250, 1060, 8, h=120)
@@ -447,7 +535,10 @@ def beat1(t):
                GOLD, ease((t - A[7] - 1.2) / 0.8))
         return im
 
-    # ---- More integer bits only move the wall ----
+    # ---- More integer bits only move the wall (over the canyon) ----
+    im = canyon_dimmed(t)
+    dr = ImageDraw.Draw(im)
+    _paste_top_band(im, 1.0)
     text_a(im, (110, 84), "More integer bits only move the wall", f_big, FG,
            ease((t - A[8]) / 0.6))
     text_a(im, (110, 196), "8-bit integer — 256 steps", f_lab, FG)
@@ -490,14 +581,17 @@ def _bit_row(im, dr, x0, y, lit, cell=58, hgt=84, gap=6, bits=None,
 
 def beat2(t):
     A = anchors(2)
-    im = Image.new("RGBA", (W, H), BG + (255,))
+    # The bit anatomy is genuinely diagrammatic and stays drawn —
+    # composited over plate-gpu darkened with the feathered backing
+    # (suite_base idiom), never on the flat background.
+    im = panel_base("plate-gpu.mp4", t, seg_dur(2))
     dr = ImageDraw.Draw(im)
     f_lab = F(FB, 26); f_sm = F(FR, 21); f_big = F(FB, 32)
     x0 = (W - (16 * 58 + 15 * 6)) // 2
 
     if t < A[2]:
         text_a(im, (110, 84), "Take sixteen bits — and spend them differently",
-               f_big, FG, ease(t / 0.7))
+               f_big, FG, hdr_gate(t))
         s_on = t >= A[1] + 0.2
         e_on = t >= A[1] + 3.2
         m_on = t >= A[1] + 6.6
@@ -693,7 +787,11 @@ def beat3(t):
         return im
 
     if t < A[4]:
-        # ---- Below zero: the range stretches in both directions ----
+        # ---- Below zero: the range stretches in both directions
+        # (drawn, over plate-gpu via the suite_base idiom) ----
+        im = panel_base("plate-gpu.mp4", t, seg_dur(3))
+        dr = ImageDraw.Draw(im)
+        _paste_top_band(im, 1.0)
         text_a(im, (110, 84), "Below zero is not an error", f_big, FG,
                ease((t - A[3]) / 0.6))
         ax0, ax1, ay = 110, 1170, 380
@@ -733,7 +831,11 @@ def beat3(t):
         return im
 
     if t < A[6]:
-        # ---- Linear arithmetic: light adds to light ----
+        # ---- Linear arithmetic: light adds to light
+        # (drawn, over plate-stage via the suite_base idiom) ----
+        im = panel_base("plate-stage.mp4", t, seg_dur(3))
+        dr = ImageDraw.Draw(im)
+        _paste_top_band(im, 1.0)
         text_a(im, (110, 84), "The values are linear — the arithmetic simply works",
                f_big, FG, ease((t - A[4]) / 0.6))
         # one pixel cell filling with lamps
@@ -863,11 +965,15 @@ def beat4(t):
                    "Designed around half float from the first byte — built inside a film studio",
                    f_lab, FG, ease((t - A[9]) / 0.6), anchor="mm")
         else:
+            # HDR section close (Dec 20, 2026 ending fix): the motif
+            # line as the big centre card, the closing sentence as
+            # the band — no format name is promised here anymore.
             na = ease((t - A[10]) / 0.7)
-            text_a(im, (W / 2, 300), "OpenEXR", F(FB, 64), GOLD, na,
-                   anchor="mm")
+            text_a(im, (W / 2, 300), "Light, stored as light",
+                   F(FB, 56), GOLD, na, anchor="mm")
             _paste_band(im, na)
-            text_a(im, (W / 2, 610), "It opens the next part of this series",
+            text_a(im, (W / 2, 610),
+                   "The HDR story ends with the number itself",
                    f_lab, FG, na, anchor="mm")
         return im
 

@@ -8,12 +8,12 @@ FULL segment length (no looping in the build), replacing the plain
 
   beat1 — a CRT glowing in a dim room; a brightness meter fills
           0.1 -> 100 cd/m2, the ratio counts up to 1000:1, and a
-          Rec.709 gamut triangle badge ties colour in.
+          Rec.709 gamut triangle badge ties color in.
   beat2 — a beam of light travels along a gamma curve; a greyscale
           strip passes through and comes out re-spaced (shadows
           stretched, highlights compressed); a "BT.1886 — the display
           reference" chip sits at top right from the first frame.
-  beat3 — colourful image tiles flood in and assemble into a browser
+  beat3 — colorful image tiles flood in and assemble into a browser
           window; the untagged tile carries its "sRGB (assumed)" tag
           from the moment it lands; timeline chips 1996 / IEC standard.
   beat4 — the TRUE sRGB transfer curve (linear toe 1/12.92 below
@@ -32,7 +32,7 @@ the narration. Two new beats appended:
           sweeping the edge, and a checkerboard that minifies and
           averages two ways — in linear (correct, settles at 188) and
           in gamma space (too dark, settles at 128) — plus the
-          colour-vs-data rule (sRGB view vs plain view). (Checker demo
+          color-vs-data rule (sRGB view vs plain view). (Checker demo
           replaced the twin filtering profiles Dec 1, 2026, owner
           feedback on the preview; view framing Dec 1, 2026.)
   beat6 — sRGB framebuffer / swapchain blending: a translucent
@@ -56,7 +56,7 @@ chip, badge, value and diagram is present whole from frame 1.
 Kept as motion are only genuine demonstrations: the CRT power-on
 and the meter fill (beat 1), the beam travelling the gamma curve
 while the signal strip re-spaces (beat 2), the gallery tiles flying
-in and the untagged tile colourising as "assumed sRGB" takes effect
+in and the untagged tile colorizing as "assumed sRGB" takes effect
 (beat 3 — its tag now rides in with the tile instead of snapping on
 at 25 s), and the magnifier travelling to the toe (beat 4). The
 darkest-20 code-step diagram is static from frame 1.
@@ -258,7 +258,7 @@ def _badge_layer():
         px, py = M(x, y)
         dr.ellipse([px - 5, py - 5, px + 5, py + 5], fill=c + (255,))
     dr.text((142, 26), "Rec. 709 / sRGB", font=F(FB, 25), fill=CYAN + (255,))
-    dr.text((142, 62), "Colour gamut", font=F(FR, 21), fill=MUT + (255,))
+    dr.text((142, 62), "Color gamut", font=F(FR, 21), fill=MUT + (255,))
     return lay
 
 BADGE = _badge_layer()
@@ -463,7 +463,7 @@ def _tiles():
     dr.ellipse([76, 16, 128, 68], fill=(238, 192, 158, 255))
     dr.pieslice([52, 52, 152, 130], 180, 360, fill=(52, 52, 92, 255))
     tiles.append(im)
-    # 7 the UNTAGGED tile (grey, unknown) + its colour version
+    # 7 the UNTAGGED tile (grey, unknown) + its color version
     im = _vgrad(TW, TH, (96, 96, 102), (58, 58, 64))
     dr = ImageDraw.Draw(im)
     dr.text((88, 34), "?", font=F(FB, 44), fill=(168, 168, 174, 255))

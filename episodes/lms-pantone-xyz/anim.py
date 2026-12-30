@@ -114,7 +114,7 @@ def draw_b1(W, H, t, trace_dur=3.0, sweep_start=3.2, sweep_period=6.0):
 
 
 # ------------------------------------------------------------- eye scene
-# Beam phases for the eye scene: (wavelength nm or None for white, colour).
+# Beam phases for the eye scene: (wavelength nm or None for white, color).
 _BEAMS = [(610, (255, 100, 40)), (530, (80, 255, 120)),
           (450, (90, 140, 255)), (None, (255, 244, 214))]
 
@@ -270,7 +270,7 @@ def draw_b1_eye(W, H, t, dur):
         dr.line([(lx + 6, ly + 26), (pxl, pyl)], fill=(150, 150, 158, A(0.8)),
                 width=2)
         dr.text((lx, ly), txt, font=lab_f, fill=(232, 232, 228, A(1.0)))
-    # "Cones — L M S" with the letters in their cone colours
+    # "Cones — L M S" with the letters in their cone colors
     lx, ly = cones_at
     ca = math.radians(32)
     cpt = (cx + (R - 16) * math.cos(ca), cy + (R - 16) * math.sin(ca))
@@ -411,7 +411,7 @@ def draw_b3(W, H, t):
 # The flaw page (Nov 28, 2026 ruler rebuild; the owner could not read the
 # old page — six swatches + five unaligned, invented-length bars). A
 # straight line through XYZ space sampled at EQUAL XYZ steps, then the
-# same colours re-plotted by how big each step looks (CIELAB Delta E).
+# same colors re-plotted by how big each step looks (CIELAB Delta E).
 # Endpoints run blue -> green, where MacAdam ellipses shrink ~3x, and
 # every point sits inside the sRGB gamut before the uniform display
 # scale (brightest linear channel -> 1.0). All numbers below are
@@ -674,11 +674,11 @@ def draw_b4(W, H, t, flaw_at=5.2):
 
 # Beat 5 swatches (Nov 28, 2026 card redesign — owner: the grid "could
 # be much better and actually look like pantone cards"): each card is a
-# Pantone-style chip — a large colour field over a clean white label
+# Pantone-style chip — a large color field over a clean white label
 # band carrying "PANTONE" + a real-format code whose real-world hue
-# family matches the card's colour. 24 DISTINCT colours: the landscape
+# family matches the card's color. 24 DISTINCT colors: the landscape
 # grid shows the first 18 (6x3), the portrait grid all 24 (4x6) — a
-# library grid never repeats (the old grid repeated its 12 colours,
+# library grid never repeats (the old grid repeated its 12 colors,
 # rows 1 and 3 identical).
 B5_PANTONE = [
     ((200, 30, 45), "185 C"),            # red
@@ -709,7 +709,7 @@ B5_PANTONE = [
 
 
 def _b5_card(cw, ch, col, code, land):
-    """One Pantone-style chip on its own RGBA tile: colour field over a
+    """One Pantone-style chip on its own RGBA tile: color field over a
     white label band with the PANTONE wordmark + code, corners rounded
     by a mask so the band's bottom corners stay rounded too."""
     band = 38 if land else 36
@@ -747,12 +747,12 @@ def _b5_card(cw, ch, col, code, land):
 # A deck of long paper pages bound by a metal rivet: the closed deck
 # shows a clean cover page, then the pages fan open one after
 # another, each page a hue family carrying its chips from B5_PANTONE
-# (colour field + white label band with the code, fan-guide style) —
+# (color field + white label band with the code, fan-guide style) —
 # red -> orange -> yellow -> green -> cyan -> blue -> violet ->
 # magenta -> neutrals — until the deck sits in the full rainbow
 # spread while the counter climbs to 2,390 on the same ease as the
 # grid version. _b5_card above is retired with the grid; the
-# colour/code table is unchanged.
+# color/code table is unchanged.
 B5_PAGES = [
     [0, 12, 13],        # reds: 185 C, 202 C, 171 C
     [1, 22, 9],         # oranges & browns: 151 C, 7555 C, 4635 C
@@ -784,7 +784,7 @@ def _b5_geom(W, H):
 def _b5_strip_base(W, H, g):
     """Transparent full-frame layer carrying one page's soft drop
     shadow (a blurred silhouette offset down-right); the page itself
-    is drawn by the caller so cover and colour pages share it."""
+    is drawn by the caller so cover and color pages share it."""
     from PIL import ImageFilter
     px, py, L, pw = g["px"], g["py"], g["L"], g["pw"]
     sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -815,7 +815,7 @@ def _b5_colour_layer(W, H, g, chips):
     # chips live in the page's outer stretch and hug its lower edge:
     # in the open fan each page is covered by the steeper pages above
     # it, so the band that stays visible is the outer, lower rim —
-    # exactly where a real fan guide shows its colours
+    # exactly where a real fan guide shows its colors
     x_lo, x_hi = px + int(L * 0.45), px + L - 18
     n = len(chips)
     slot = (x_hi - x_lo) / n
@@ -866,7 +866,7 @@ def _b5_cover_layer(W, H, g):
     dr.text((tx, rule_y + 5), "Solid Coated",
             font=F(FR, 15), fill=(110, 110, 116, 255),
             anchor="ra")
-    # a mini colour bar near the bound end, like the guide's own
+    # a mini color bar near the bound end, like the guide's own
     for k, idx in enumerate((0, 1, 2, 4, 15, 5, 7)):
         c = B5_PANTONE[idx][0]
         dr.rectangle([px + 34 + k * 22, py - 10, px + 52 + k * 22,

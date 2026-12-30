@@ -511,7 +511,7 @@ def b5(ctx, dr, t):
          _fade(t, 3.2), 21, True, FG),
         ("ABL — A LIMITER CAPS FULL-SCREEN BRIGHTNESS",
          _fade(t, 5.8), 21, True, FG),
-        ("WOLED's white subpixel washes out saturated colour — QD-OLED fixes it",
+        ("WOLED's white subpixel washes out saturated color — QD-OLED fixes it",
          _fade(t, 8.0), 19, False, MUT),
     ])
 

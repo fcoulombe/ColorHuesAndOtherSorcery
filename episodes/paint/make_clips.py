@@ -84,7 +84,7 @@ def wl_rgb(wl):
 
 
 def spec_img(w, h, trans):
-    """Spectrum bar image: each column is its wavelength colour scaled by
+    """Spectrum bar image: each column is its wavelength color scaled by
     trans(wl) in 0..1."""
     arr = np.zeros((h, w, 3), dtype=np.uint8)
     for i in range(w):
@@ -393,10 +393,10 @@ def b2(im, dr, t):
     dr.rectangle([x0 + pw - 314, y0 + 14, x0 + pw - 14, y0 + 108], fill=(10, 10, 14, 185))
     dr.text((x0 + pw - 300, y0 + 26), "REFLECTED", font=F(FB, 30), fill=(255, 110, 90))
     dr.text((x0 + pw - 300, y0 + 66), "The red band", font=F(FR, 24), fill=(220, 220, 215))
-    # the swatch is red from frame 1 — it is the paint's colour
+    # the swatch is red from frame 1 — it is the paint's color
     dr.rectangle([1050, 190, 1210, 350], fill=(215, 45, 32), outline=(200, 200, 205), width=3)
     dr.text((1050, 366), "“Red” paint", font=F(FB, 25), fill=FG)
-    dr.text((70, 648), "The colour you see is what the paint spares",
+    dr.text((70, 648), "The color you see is what the paint spares",
             font=F(FB, 29), fill=ACC_TXT)
 
 
@@ -575,7 +575,7 @@ def b5(im, dr, t):
 render(5, b5)
 
 
-# ---- Beat 6: the three filters as colours + black ----
+# ---- Beat 6: the three filters as colors + black ----
 B6_ROWS = [
     ("CYAN", (0, 200, 220), "Absorbs RED", "Reflects 490–520 nm — the blue-green band",
      lambda wl: 1.0 if 490 <= wl <= 520 else 0.10),

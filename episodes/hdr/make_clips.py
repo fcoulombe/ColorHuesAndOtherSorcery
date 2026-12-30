@@ -90,7 +90,7 @@ def base(key, builder):
 def name_chip(dr, x, y, w, name, sub, edge, a):
     """Timed name plate for a spoken standard designation (Dec 5, 2026
     standing rule; Ep10/Ep14 design): dark rounded chip — designation in
-    bold white, small caption under it, outline in a standard colour —
+    bold white, small caption under it, outline in a standard color —
     fading and rising in with alpha a (0..1)."""
     if a <= 0:
         return

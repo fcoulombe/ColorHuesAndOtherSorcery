@@ -10,7 +10,7 @@ the human story, the programmatic diagram carrying the explanation).
 Layout (segment time; beat-3 narration from script.md, sentence timings
 from the production EN SRT, which is timed from the fitted audio):
   0.00–10.00   Generated 1930s laboratory: a scientist adjusts the
-               dials of a period colour-matching apparatus while a
+               dials of a period color-matching apparatus while a
                colleague records measurements (gen lab clip, 10 s).
                Narration: "In 1931, the CIE … went one step further.
                Instead of your eye or my eye, they defined a standard

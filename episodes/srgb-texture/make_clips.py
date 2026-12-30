@@ -335,7 +335,7 @@ def b1(t):
 # 2x2 sampling kernel that sweeps the edge, and a checkerboard
 # averaging demo — the checker minifies and its cells converge to the
 # average computed in linear (correct, 188) vs on the encoded codes in
-# gamma space (too dark, 128). Rule panels at the bottom: colour
+# gamma space (too dark, 128). Rule panels at the bottom: color
 # textures are sampled through sRGB views, data textures through
 # plain views.
 
@@ -772,7 +772,7 @@ B2_W = None
 B2_F = None
 # Overlap geometry (Dec 5, 2026, owner): the fragment starts near the
 # left edge of the bar and its coverage feathers in across a broad
-# 300 px zone, instead of meeting the stored colour at a hard seam
+# 300 px zone, instead of meeting the stored color at a hard seam
 # (ox0 was 190, the fringe a 16 px hairline).
 B2_OX0, B2_OX1, B2_FEATHER = 64, 530, 300
 
@@ -823,7 +823,7 @@ def _b3_active(t):
     return 3
 
 def _b2_bg_panel():
-    """Background strip (encoded colours) for the overlap demos: a
+    """Background strip (encoded colors) for the overlap demos: a
     bright gradient across the full panel (the framebuffer)."""
     w, h = 530, 96
     arr = np.zeros((h, w, 3), dtype=np.float32)

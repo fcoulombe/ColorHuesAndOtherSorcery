@@ -71,8 +71,8 @@ def ease(u):
 
 
 def _mix(c1, c2, u):
-    """Colour lerp — the emphasis mechanism that replaced the ring
-    (Nov 28, 2026): elements brighten toward a target colour; mixing
+    """Color lerp — the emphasis mechanism that replaced the ring
+    (Nov 28, 2026): elements brighten toward a target color; mixing
     toward BG reads as a fade-in on the dark page."""
     u = min(1.0, max(0.0, u))
     return tuple(int(a + (b - a) * u) for a, b in zip(c1, c2))
@@ -91,7 +91,7 @@ def _hl(t, t0, t1=None, fade=0.45, tail=0.0):
 
 # ---------------------------------------------------------------- scene image
 def scene_image(w=360, h=240):
-    """Synthetic colourful 'photo': sky gradient, sun, hills, red barn."""
+    """Synthetic colorful 'photo': sky gradient, sun, hills, red barn."""
     yy, xx = np.mgrid[0:h, 0:w].astype(float)
     img = np.zeros((h, w, 3), float)
     sky = yy / (h * 0.62)
@@ -121,7 +121,7 @@ CRIMG = Image.fromarray(np.stack([_cr, 255 - _cr, 255 - _cr], -1).astype(np.uint
 
 # ------------------------------------------------- real-photo decomposition
 # Beat 1 (owner note, Nov 26, 2026): the classic YCbCr depiction — one real
-# colour photo separating into its Y′ / Cb / Cr planes, prism-style. Planes
+# color photo separating into its Y′ / Cb / Cr planes, prism-style. Planes
 # below are the photo's TRUE BT.601 decomposition (from the gamma-encoded
 # R′G′B′ values, so Y′ is luma). Cb is visualised on the blue–yellow axis,
 # Cr on the red–cyan axis, neutral at mid-grey — the Wikipedia convention.
@@ -140,12 +140,12 @@ PHOTO_CR = Image.fromarray(np.stack(
 
 
 def _cb_vis(v):
-    """Display colour for a normalised Cb value (blue–yellow axis)."""
+    """Display color for a normalised Cb value (blue–yellow axis)."""
     return (int((1 - v) * 255), int((1 - v) * 255), int(v * 255))
 
 
 def _cr_vis(v):
-    """Display colour for a normalised Cr value (red–cyan axis)."""
+    """Display color for a normalised Cr value (red–cyan axis)."""
     return (int(v * 255), int((1 - v) * 255), int((1 - v) * 255))
 
 
@@ -221,7 +221,7 @@ def b1(dr, im, t, W, H):
                          fill=(8, 8, 10))
             dr.text((cx, cy + 5), lab, font=fnt, fill=FG)
     dr.text((int(W * 0.05), int(H * 0.90)),
-            "One brightness channel + two colour channels",
+            "One brightness channel + two color channels",
             font=F(FB, W * 0.023), fill=ACC_TXT)
     # The formats line is drawn on EVERY frame (owner fix, Dec 5, 2026).
     # This clip is a 10 s staged loop (build loop period ≈9.2 s after
@@ -233,7 +233,7 @@ def b1(dr, im, t, W, H):
     # window can cover the list in loop 2 without also covering the
     # whole loop, so — like the line directly beneath it — the
     # formats line is simply always on screen. Position, font and
-    # colour unchanged; nothing else in the beat moves.
+    # color unchanged; nothing else in the beat moves.
     dr.text((int(W * 0.05), int(H * 0.90) - int(H * 0.07)),
             "JPEG · MPEG · DVB · Blu-ray",
             font=F(FR, W * 0.021), fill=MUT)
@@ -425,7 +425,7 @@ def b2(dr, im, t, W, H):
 # three channels as three near-identical brightness pictures (the
 # redundancy), the remap into full-detail Y′ + coarse Cb/Cr, an honest
 # round trip (chroma subsampled 2x2, then inverted back to RGB) whose
-# amplified difference lives on the colour edges, and the bit tally.
+# amplified difference lives on the color edges, and the bit tally.
 CH_R = Image.fromarray((_pa[:, :, 0] * 255).astype(np.uint8)).convert("RGB")
 CH_G = Image.fromarray((_pa[:, :, 1] * 255).astype(np.uint8)).convert("RGB")
 CH_B = Image.fromarray((_pa[:, :, 2] * 255).astype(np.uint8)).convert("RGB")
@@ -541,18 +541,18 @@ def _save_p2(dr, im, t, W, H):
         cx = cxs[i]
         cyy = cy if port else cy[i]
         _paste_fade(im, _coarse(src, block, (cw2, ch2)), cx, cyy, a)
-        dr.text((cx + 4, cyy - 34), lab + " — colour difference only",
+        dr.text((cx + 4, cyy - 34), lab + " — color difference only",
                 font=F(FB, W * 0.019), fill=_mix(BG, FG, a))
     a1 = _hl(t, S["s6"], fade=0.6)
     if a1 > 0:
-        txt = "Brightness once — the colour channels carry only differences"
+        txt = "Brightness once — the color channels carry only differences"
         fnt = F(FR, W * (0.019 if port else 0.021))
         twd = dr.textlength(txt, font=fnt)
         dr.text(((W - twd) / 2, line1_y), txt, font=fnt,
                 fill=_mix(BG, MUT, a1))
     a2 = _hl(t, S["s7"], fade=0.6)
     if a2 > 0:
-        txt = "The losses hide in fine colour detail — and the saturated corners"
+        txt = "The losses hide in fine color detail — and the saturated corners"
         fnt = F(FB, W * (0.019 if port else 0.021))
         twd = dr.textlength(txt, font=fnt)
         dr.text(((W - twd) / 2, line2_y), txt, font=fnt,
@@ -575,7 +575,7 @@ def _save_p3(dr, im, t, W, H):
              (DIFF_IMG, "The difference ×4")], pos):
         im.paste(tile.resize((tw, th)), (x, y))
         dr.text((x + 4, y - 38), lab, font=F(FB, W * 0.021), fill=FG)
-    txt = "The difference lives only on the colour edges"
+    txt = "The difference lives only on the color edges"
     fnt = F(FB, W * (0.020 if port else 0.023))
     twd = dr.textlength(txt, font=fnt)
     dr.text(((W - twd) / 2, line_y), txt, font=fnt, fill=FG)
@@ -637,7 +637,7 @@ OUTV = [sum(MAT[r][c] * INP[c] for c in range(3)) for r in range(3)]
 # diagram and resolve into the luma weights Kr/Kg/Kb, and those
 # weights generate the BT.709 matrix beside this beat's BT.601 one —
 # landing on the closing line: decode with the wrong standard's
-# matrix and every colour shifts (shown on one real pixel, decoded
+# matrix and every color shifts (shown on one real pixel, decoded
 # both ways with the true matrix inverses).
 KR709, KG709, KB709 = 0.2126, 0.7152, 0.0722
 _SCB = 0.5 / (1.0 - KB709)   # Cb scale factor for 709
@@ -674,7 +674,7 @@ _locus_cache = {}
 
 def _locus_img(pw, ph):
     """The filled chromaticity diagram (plot area only): spectral
-    locus horseshoe in the standard xyY -> sRGB colours, purple line
+    locus horseshoe in the standard xyY -> sRGB colors, purple line
     closing the bottom. Cached per plot size."""
     key = (pw, ph)
     if key in _locus_cache:
@@ -1001,7 +1001,7 @@ def _b3_deriv(dr, im, t, W, H):
     fs_dv = F(FR, int(W * (0.018 if port else 0.014)))
     if port:
         # one patch; at 'the wrong one' (~39.0 est.) it crossfades
-        # to the 601 decode — the colour shifts in place
+        # to the 601 decode — the color shifts in place
         u = ease((t - 39.0) / 0.5)
         col = tuple(int(round(ok_c[i] + (bad_c[i] - ok_c[i]) * u))
                     for i in range(3))
@@ -1105,12 +1105,12 @@ def b4(dr, im, t, W, H):
 # ---------------------------------------------------------------- beat 5
 # Chroma subsampling as a live demonstration (owner, Dec 3, 2026 —
 # replaces the three static sample-grid panels): a detailed test
-# chart (hard colour edges, red text on a white card, 2 px red/teal
+# chart (hard color edges, red text on a white card, 2 px red/teal
 # stripes) is converted with this episode's own BT.601 matrix, its
 # chroma is block-averaged 1x1 -> 2x1 -> 2x2 while the luma is never
 # touched, and the reconstruction is shown beside a chroma-only view
 # (brightness flattened) and a magnified patch carrying the sample
-# grid. The viewer watches colour detail being thrown away while
+# grid. The viewer watches color detail being thrown away while
 # brightness detail survives. Timed to the ASR onsets (segment
 # time): 17.76 "4:4:4" · 21.26 "4:2:2" · 25.37 "4:2:0" · 52.52 "The
 # edges stay sharp"; the 8.2 s notation phase is a word-share
@@ -1125,7 +1125,7 @@ def b4(dr, im, t, W, H):
 # dead centre for a JPEG still (38.89), the two half a sample apart
 # (42.35) — then the main view rebuilds with the wrong position
 # (44.39): the stored chroma slides half a sample sideways and the
-# colour fringes off its edges until the closer restores the
+# color fringes off its edges until the closer restores the
 # correct reconstruction (52.52). Onsets in _B5_T below.
 
 def _b5_chart():
@@ -1191,9 +1191,9 @@ _B5_CHR_IMG = {m: Image.fromarray(
 _B5_Y = _B5_ENC[:, :, 0]
 _B5_EDGE = (np.abs(np.diff(_B5_Y, axis=0, prepend=_B5_Y[:1])) > 0.22) | \
            (np.abs(np.diff(_B5_Y, axis=1, prepend=_B5_Y[:, :1])) > 0.22)
-_B5_MODES = {0: ("4:4:4", "Full colour at every pixel", 32),
-             1: ("4:2:2", "Half the horizontal colour resolution", 16),
-             2: ("4:2:0", "A quarter of the colour samples", 8)}
+_B5_MODES = {0: ("4:4:4", "Full color at every pixel", 32),
+             1: ("4:2:2", "Half the horizontal color resolution", 16),
+             2: ("4:2:0", "A quarter of the color samples", 8)}
 
 
 def _b5_sampled(mode, r, c):
@@ -1229,7 +1229,7 @@ _B5_FRINGE_IMG = Image.fromarray(
 
 def _b5_marker(dr, cx, cy, r, a):
     """One kept chroma sample: a disc split Cb blue / Cr red (the
-    episode's flat chip colours), white outline, faded by a."""
+    episode's flat chip colors), white outline, faded by a."""
     if a <= 0.01:
         return
     dr.pieslice([cx - r, cy - r, cx + r, cy + r], 90, 270,
@@ -1336,7 +1336,7 @@ def b5(dr, im, t, W, H):
     elif t >= T["fringe"]:
         # the wrong-position rebuild: the stored 4:2:0 chroma slides
         # half a luma sample sideways over 0.9 s, then holds - the
-        # colour sits off the edges it belongs to (fringing)
+        # color sits off the edges it belongs to (fringing)
         du = ease((t - T["fringe"]) / 0.9)
         if du >= 1.0:
             main = _B5_FRINGE_IMG
@@ -1378,7 +1378,7 @@ def b5(dr, im, t, W, H):
     # ---- chroma-only view (fades in as the setup lands, ~3 s)
     a_chr = _hl(t, 3.0, fade=0.6)
     if a_chr > 0:
-        dr.text(lab_chr, "Colour only — brightness flattened",
+        dr.text(lab_chr, "Color only — brightness flattened",
                 font=fs_lab, fill=_mix(MUT, BG, 1 - a_chr))
         chr_img = _B5_CHR_IMG[cur] if u == 0 else Image.blend(
             _B5_CHR_IMG[ma], _B5_CHR_IMG[mb], u)
@@ -1446,7 +1446,7 @@ def b5(dr, im, t, W, H):
         dtxt = "The edges stay sharp — they live in the luma"
         dcol = MUT
     elif t >= T["name"]:
-        dtxt = "Colour fringing — colour off the edges it belongs to"
+        dtxt = "Color fringing — color off the edges it belongs to"
         dcol = FG
     else:
         dtxt = "%s · %d chroma samples per 32 pixels" % (desc, cnt)
@@ -1460,7 +1460,7 @@ def b5(dr, im, t, W, H):
     if a_eye > 0:
         dr.text(eyes_xy,
                 "Eyes resolve brightness detail far better than "
-                "colour detail",
+                "color detail",
                 font=F(FB, W * (0.021 if port else 0.0165)),
                 fill=_mix(FG, BG, 1 - a_eye))
 
@@ -1476,10 +1476,10 @@ def b6(dr, im, t, W, H):
     the photo, the PACKED interleaved row, and the three PLANAR
     arrays (12 Y′ / 6 Cb / 6 Cr) — complete, in place, for the whole
     beat. No flights, no waves, no time dependence at all.
-    Chip colours (owner, Dec 3, 2026 — replaces the same day's legend
-    idea): component chips carry FIXED channel colours — Cb flat
+    Chip colors (owner, Dec 3, 2026 — replaces the same day's legend
+    idea): component chips carry FIXED channel colors — Cb flat
     blue, Cr flat red, Y′ greys (brightness = the luma value, which
-    reads naturally). The old per-sample false-colour tints
+    reads naturally). The old per-sample false-color tints
     (_cb_vis/_cr_vis) made a Cb chip read as yellow, grey or olive
     with no on-screen explanation, so they are gone from the chips;
     the Y′/Cb/Cr text labels stay."""
@@ -1595,9 +1595,9 @@ def b_orig(dr, im, t, W, H):
         sx, sy, sw, sh = 50, 235, 300, 200           # source scene
         lx0, lx1 = 400, 845                           # lanes span
         by, bh = 250, 58                              # brightness lane
-        cy, ch = 352, 32                              # colour lane
+        cy, ch = 352, 32                              # color lane
         tx, tw, tsh = 885, 345, 150                   # TVs (right column)
-        ty1, ty2 = 190, 445                           # colour / B&W TV tops
+        ty1, ty2 = 190, 445                           # color / B&W TV tops
         zx0, zx1 = 50, 850                            # bottom zone span
         zy, zb = 640, 664                             # airwaves bar
         zc = 672                                      # chips / closing line
@@ -1642,10 +1642,10 @@ def b_orig(dr, im, t, W, H):
     bw_sub = None if port else (
         "Already in millions of homes" if t > 8.52 else "")
     if port:
-        tv(tx, ty1, SCENE, "Colour set", None)
+        tv(tx, ty1, SCENE, "Color set", None)
         tv(370, ty2, bw_screen, "Black-and-white set", None)
     else:
-        tv(tx, ty1, SCENE, "Colour set", "New — few homes")
+        tv(tx, ty1, SCENE, "Color set", "New — few homes")
         tv(tx, ty2, bw_screen, "Black-and-white set", bw_sub)
 
     # ---- before the split: direct broadcast links
@@ -1681,8 +1681,8 @@ def b_orig(dr, im, t, W, H):
         im.paste(cstrip.resize((lw, ch)), (lx0, cy))
         dr.rectangle([lx0, cy, grow, cy + ch], outline=(200, 200, 205),
                      width=2)
-        clab = ("Cb · Cr — colour" if digi > 0.5
-                else "Colour — a narrower signal")
+        clab = ("Cb · Cr — color" if digi > 0.5
+                else "Color — a narrower signal")
         dr.text((lx0, cy + ch + 8), clab, font=fnt, fill=FG)
         for yy in (by + bh // 2, cy + ch // 2):       # flowing dashes
             off = int(t * 110) % 52
@@ -1713,7 +1713,7 @@ def b_orig(dr, im, t, W, H):
         if u > 0.02:
             dr.text((zx0, zy - fnt.size - 12),
                     "One television channel" if port else
-                    "One television channel — colour gets the scraps",
+                    "One television channel — color gets the scraps",
                     font=fnt, fill=_mix(BG, FG, u))
             bw_ = int((zx1 - zx0) * 0.78)
             dr.rectangle([zx0, zy, zx0 + bw_, zb],
@@ -1724,7 +1724,7 @@ def b_orig(dr, im, t, W, H):
             dr.text((zx0 + 8, zy + 3), "brightness",
                     font=F(FB, lab_s * 0.85),
                     fill=_mix(BG, (10, 10, 12), u))
-            dr.text((zx0 + bw_ + 8, zy + 3), "colour",
+            dr.text((zx0 + bw_ + 8, zy + 3), "color",
                     font=F(FB, lab_s * 0.85),
                     fill=_mix(BG, (10, 10, 12), u))
     if t >= 37.51:

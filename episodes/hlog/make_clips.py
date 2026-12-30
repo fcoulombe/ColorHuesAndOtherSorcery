@@ -1,7 +1,6 @@
-"""Animated programmatic clips for Episode 18 — What is HLOG? (1280x720).
+"""Animated clips for Episode 17 — What is HLOG? (1280x720).
 
-Created Dec 4, 2026, from the owner-approved script draft of Dec 3,
-2026. Four beats, one animated diagram each, rendered at FULL segment
+Four beats, one animated composite each, rendered at FULL segment
 length (no looping in the build), 30 fps true unique frames, timed
 from the ASR sentence anchors in timings.json:
 
@@ -34,11 +33,36 @@ from the ASR sentence anchors in timings.json:
   landing in HDR on one screen and as an ordinary picture on an SDR
   screen). The two curves sit under their pipelines.
 
-PIL + numpy + stdlib only (the Mac build must run this).
+Cinematic redo (Dec 28, 2026, owner order — HDR section redo):
+every beat is re-based on a cinematic photographic plate with the
+phenomenon composited into the scene; diagrams survive only as
+in-scene panels over the plates, never as a flat page. Beat 1 rides
+plate-stadium (one signal from the floodlights fanning to
+composited screens at the frame edges; constraint stamps; greyed
+PQ ruler inset). Beat 2 rides plate-tvroom (the hybrid curve draws
+in two strokes on an in-scene panel; from the SDR sentence the
+plate's own TV shows the SDR reading of the stadium plate, its
+pixels re-graded, and the log roll-off demo runs on the panel).
+Beat 3 rides plate-tvroom with two composited display panels
+(500-nit / 2,000-nit classes) showing the same stadium scene
+re-graded to different heights, OOTF dials inside each display and
+the "No metadata" stamp. Beat 4 is a split screen: plate-suite
+(PQ side) against plate-stadium (HLG side). Range/grade demos are
+honest re-grades of the plates' own pixels. All on-screen text
+wording/capitalization is identical to the previous build — only
+the visual register changed. Text discipline per
+doc-review/text-fix-patterns-2026-12-27.md: M1 hdr_gate() on all
+beat-start top-zone text, M2 end-gated band lines, M3 chip/headline
+clearance, M5 bottom zone y 585-640 single owner, M6 shrink-to-fit
+chips. Narration, audio, subtitles, timings and cards untouched.
+
+PIL + numpy + stdlib only (the Mac build must run this). Plates are
+read through the PlateReader below and ping-ponged so there is no
+loop join.
 """
 import json, math, os, subprocess
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CLIPS = os.path.join(HERE, "clips"); FRAMES = os.path.join(HERE, "frames_anim")
@@ -146,6 +170,276 @@ def stamp(im, dr, xy, text, font, alpha, col=None):
     text_a(im, (x, y), text, font, col, alpha)
 
 # ------------------------------------------------------------------
+# Text-fix patterns (doc-review/text-fix-patterns-2026-12-27.md)
+HDR_CLEAR = 3.0  # first local second at which top-zone text may appear
+
+
+def hdr_gate(t, fade=0.8):
+    """M1: 0 until the build's header pill has fully faded out
+    (2.9 s), then an eased fade-in. Multiply into the alpha of every
+    beat-start headline / top-zone element."""
+    return ease((t - HDR_CLEAR) / fade)
+
+
+def _fit_font(path, size, text, max_w):
+    """M6 shrink-to-fit: step the font down until the text fits."""
+    while size > 10 and tw(F(path, size), text) > max_w:
+        size -= 1
+    return F(path, size)
+
+
+def _chip(im, dr, box, title, sub, alpha, title_col=GOLD):
+    panel_box(dr, box, fill=mix(BG, PANEL, alpha), edge=mix(BG, EDGE, alpha))
+    cx = (box[0] + box[2]) / 2
+    max_w = (box[2] - box[0]) - 24  # M6: never wider than the box
+    if sub:
+        text_a(im, (cx, box[1] + 34), title,
+               _fit_font(FB, 30, title, max_w), title_col, alpha, anchor="mm")
+        text_a(im, (cx, box[1] + 68), sub,
+               _fit_font(FR, 19, sub, max_w), MUT, alpha, anchor="mm")
+    else:
+        cy = (box[1] + box[3]) / 2
+        text_a(im, (cx, cy), title, _fit_font(FB, 32, title, max_w),
+               title_col, alpha, anchor="mm")
+
+
+# ------------------------------------------------------------------
+# Generated cinematic plates, read through a PlateReader (ffmpeg
+# rawvideo pipe — PIL + numpy + stdlib only, so the Mac build runs
+# this unchanged) and ping-ponged so there is no loop join. Idiom
+# copied from episodes/hdr-color-data/make_clips.py.
+class PlateReader:
+    """Sequential frame source for one plate clip.
+
+    The render loop asks for frames in increasing source-time order,
+    so frames are streamed from an ffmpeg rawvideo pipe and only ever
+    read forward. From `tail_from` seconds on, every frame read is
+    also cached in memory: looped / ping-ponged tails jump back
+    inside that window, and the cache serves those jumps (a pipe
+    cannot rewind). Asking for a time before the stream head, outside
+    the cache, restarts the pipe.
+    """
+
+    def __init__(self, path, tail_from=None):
+        self.path = path
+        out = subprocess.run(
+            ["ffprobe", "-v", "error", "-select_streams", "v:0",
+             "-show_entries", "stream=avg_frame_rate,width,height",
+             "-show_entries", "format=duration", "-of", "json", path],
+            capture_output=True, text=True)
+        info = json.loads(out.stdout)
+        st = info["streams"][0]
+        self.w, self.h = int(st["width"]), int(st["height"])
+        try:
+            num, den = st["avg_frame_rate"].split("/")
+            self.fps = float(num) / float(den)
+        except Exception:
+            self.fps = 24.0
+        if not (1.0 < self.fps < 120.0):
+            self.fps = 24.0
+        self.n = max(1, int(round(float(info["format"]["duration"])
+                                  * self.fps)))
+        self.tail_idx = None if tail_from is None \
+            else int(round(tail_from * self.fps))
+        self.cache = {}
+        self.proc = None
+        self.next_idx = 0
+        self.cur_idx = -1
+        self.cur_img = None
+
+    def _start(self):
+        if self.proc is not None:
+            try:
+                self.proc.kill()
+            except Exception:
+                pass
+        self.proc = subprocess.Popen(
+            ["ffmpeg", "-v", "error", "-i", self.path, "-f", "rawvideo",
+             "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+        self.next_idx = 0
+        self.cur_idx = -1
+        self.cur_img = None
+
+    def _read_next(self):
+        raw = self.proc.stdout.read(self.w * self.h * 3)
+        if len(raw) < self.w * self.h * 3:
+            return None
+        img = Image.frombytes("RGB", (self.w, self.h), raw)
+        idx = self.next_idx
+        self.next_idx += 1
+        self.cur_idx, self.cur_img = idx, img
+        if self.tail_idx is not None and idx >= self.tail_idx:
+            self.cache[idx] = img
+        return img
+
+    def frame(self, src_t):
+        idx = max(0, min(self.n - 1, int(round(src_t * self.fps))))
+        if idx in self.cache:
+            return self.cache[idx]
+        if idx == self.cur_idx:
+            return self.cur_img
+        if self.proc is None or idx < self.next_idx:
+            self._start()
+        while self.next_idx <= idx:
+            if self._read_next() is None:
+                break
+        return self.cur_img
+
+
+_PLATES = {}
+
+
+def _plate(name, tail_from=None):
+    if name not in _PLATES:
+        _PLATES[name] = PlateReader(os.path.join(CLIPS, name), tail_from)
+    return _PLATES[name]
+
+
+def _pingpong(t, rate):
+    u = (t * rate) % 20.0
+    return u if u <= 10.0 else 20.0 - u
+
+
+def _plate_im(name, t, rate=0.5, darken=1.0):
+    """Full-frame plate image at ping-ponged time t, optionally
+    darkened (an honest re-grade of the plate's own pixels)."""
+    src = _plate(name, tail_from=0.0).frame(_pingpong(t, rate))
+    if darken >= 0.999:
+        return src.convert("RGBA")
+    arr = np.asarray(src.convert("RGB")).astype(np.float32) * darken
+    return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8),
+                           "RGB").convert("RGBA")
+
+
+def _grade(img, bright=1.0, gamma=1.0, clip_hi=None):
+    """Re-grade a plate crop's own pixels: brightness scale, gamma
+    bend, optional hard highlight clip (the SDR reading)."""
+    a = np.asarray(img.convert("RGB")).astype(np.float32) / 255.0
+    if gamma != 1.0:
+        a = np.power(np.clip(a, 0.0, 1.0), gamma)
+    a = a * bright
+    if clip_hi is not None:
+        a = np.minimum(a, clip_hi)
+    return Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8), "RGB")
+
+
+def _crop_to(src, bw, bh):
+    """Centre-crop src to the box's aspect, then resize to the box."""
+    sw, sh = src.size
+    ta = bw / bh
+    if sw / sh > ta:
+        nw = int(sh * ta)
+        x0 = (sw - nw) // 2
+        src = src.crop((x0, 0, x0 + nw, sh))
+    else:
+        nh = int(sw / ta)
+        y0 = (sh - nh) // 2
+        src = src.crop((0, y0, sw, y0 + nh))
+    return src.resize((bw, bh), Image.LANCZOS)
+
+
+def _screen(im, box, plate_name, t, rate=0.5, bright=1.0, gamma=1.0,
+            clip_hi=None, alpha=1.0):
+    """Composite a re-graded crop of a plate into a screen box."""
+    x0, y0, x1, y1 = box
+    src = _plate(plate_name, tail_from=0.0).frame(_pingpong(t, rate))
+    crop = _grade(_crop_to(src.convert("RGB"), x1 - x0, y1 - y0),
+                  bright=bright, gamma=gamma, clip_hi=clip_hi)
+    if alpha < 0.999:
+        black = Image.new("RGB", crop.size, (0, 0, 0))
+        crop = Image.blend(black, crop, alpha)
+    im.paste(crop.convert("RGBA"), (x0, y0))
+
+
+def _bottom_band():
+    """Soft black gradient band across the lower frame (the
+    hdr-color-data idiom): transparent above y=515, ramping to
+    alpha 120 by y=575, holding to y=640, feathering out by y=675."""
+    prof = np.zeros(H, dtype=np.float32)
+    for y in range(H):
+        if y < 515:
+            a = 0.0
+        elif y < 575:
+            a = (y - 515) / 60.0
+        elif y <= 640:
+            a = 1.0
+        elif y < 675:
+            a = 1.0 - (y - 640) / 35.0
+        else:
+            a = 0.0
+        prof[y] = a * 120.0
+    band = np.zeros((H, W, 4), dtype=np.uint8)
+    band[..., 3] = np.repeat(prof[:, None], W, axis=1).astype(np.uint8)
+    return Image.fromarray(band, "RGBA")
+
+
+BAND = _bottom_band()
+
+
+def _paste_band(im, a):
+    if a <= 0:
+        return
+    band = BAND
+    if a < 0.999:
+        band = band.copy()
+        band.putalpha(band.split()[3].point(lambda v: int(v * a)))
+    im.alpha_composite(band, (0, 0))
+
+
+def _top_band():
+    """Soft black gradient band across the TOP of the frame: alpha
+    110 at the top edge, feathering out by y=200. Keeps headline
+    text legible over bright plate footage."""
+    prof = np.zeros(H, dtype=np.float32)
+    for y in range(H):
+        if y < 70:
+            a = 1.0
+        elif y < 200:
+            a = 1.0 - (y - 70) / 130.0
+        else:
+            a = 0.0
+        prof[y] = a * 110.0
+    band = np.zeros((H, W, 4), dtype=np.uint8)
+    band[..., 3] = np.repeat(prof[:, None], W, axis=1).astype(np.uint8)
+    return Image.fromarray(band, "RGBA")
+
+
+TOPBAND = _top_band()
+
+
+def _paste_top_band(im, a):
+    if a <= 0:
+        return
+    band = TOPBAND
+    if a < 0.999:
+        band = band.copy()
+        band.putalpha(band.split()[3].point(lambda v: int(v * a)))
+    im.alpha_composite(band, (0, 0))
+
+
+_BACKING_CACHE = {}
+
+
+def _panel_backing(box, alpha=165):
+    """Feathered dark backing for an in-scene panel (the suite_base
+    idiom): a soft-edged dark field the size of the panel, so drawn
+    diagrams stay fully readable while the plate reads around it."""
+    if box not in _BACKING_CACHE:
+        bw, bh = box[2] - box[0], box[3] - box[1]
+        mask = Image.new("L", (bw, bh), 0)
+        ImageDraw.Draw(mask).rectangle([0, 0, bw, bh], fill=alpha)
+        _BACKING_CACHE[box] = mask.filter(ImageFilter.GaussianBlur(18))
+    return _BACKING_CACHE[box]
+
+
+def _paste_backing(im, box, alpha=165):
+    img = Image.new("RGBA", (box[2] - box[0], box[3] - box[1]),
+                    (8, 8, 12, 255))
+    img.putalpha(_panel_backing(box, alpha))
+    im.alpha_composite(img, (box[0], box[1]))
+
+
+# ------------------------------------------------------------------
 # The HLG curve (stylised from the BT.2100 piecewise definition):
 # scene light L (relative, nominal peak = 1 at the knee) -> signal.
 # Below the knee (signal <= 0.5): square root (gamma family).
@@ -159,66 +453,82 @@ def hlg_signal(L):
     return 0.5 + 0.5 * math.log(L) / math.log(LMAX)
 
 # ==================================================================
-# BEAT 1 — The other transfer function
+# BEAT 1 — The other transfer function (plate-stadium: one signal
+# from the floodlights fanning to composited screens)
 # ==================================================================
 def beat1(t):
     A = anchors(1)
-    im = Image.new("RGBA", (W, H), BG + (255,))
+    im = _plate_im("plate-stadium.mp4", t, rate=0.5, darken=0.94)
     dr = ImageDraw.Draw(im)
     f_lab = F(FB, 26); f_sm = F(FR, 21); f_big = F(FB, 34); f_tick = F(FR, 19)
+    _paste_top_band(im, 1.0)
+    dr = ImageDraw.Draw(im)
 
-    # --- names (sentence 3) ---
+    # --- names (sentence 3); the pre-name line is top-zone, so it is
+    # gated behind the header pill (M1) ---
     if t >= A[2]:
         a = ease((t - A[2]) / 0.7)
         text_a(im, (W / 2, 66), "Hybrid Log-Gamma (HLG)", f_big, FG, a, anchor="mm")
         text_a(im, (W / 2, 108), "BBC + NHK  ·  ITU-R BT.2100", f_lab, CYAN, a, anchor="mm")
     else:
         text_a(im, (W / 2, 66), "The Other Transfer Function of BT.2100", f_lab, MUT,
-               ease(t / 0.8), anchor="mm")
+               hdr_gate(t), anchor="mm")
 
-    # --- tower (centre left), draws in over sentence 1 ---
-    tx, tbase, ttop = 250, 560, 250
-    du = ease_out(clamp(t / max(0.1, A[1])))
-    dr.line([tx - 70, tbase, tx, ttop + (1 - du) * 200], fill=mix(BG, FG, du), width=5)
-    dr.line([tx + 70, tbase, tx, ttop + (1 - du) * 200], fill=mix(BG, FG, du), width=5)
-    dr.line([tx - 44, 430, tx + 44, 430], fill=mix(BG, MUT, du), width=3)
-    dr.line([tx - 24, 340, tx + 24, 340], fill=mix(BG, MUT, du), width=3)
-    dr.line([tx - 90, tbase, tx + 90, tbase], fill=mix(BG, FG, du), width=4)
-    text_a(im, (tx, tbase + 18), "One Broadcast", f_sm, MUT, du, anchor="mm")
-    # radiating waves (continuous pulse once the tower is up)
-    if du > 0.9:
+    # --- the source: the stadium floodlights (plate, top centre) ---
+    # a soft pulse rides the floodlight flare once the narration
+    # sends the signal out; the label sits low over the band zone's
+    # left, clear of the PQ inset (x >= 430) and the phone inset.
+    sx, sy = 505, 60
+    if t >= A[1]:
+        du = ease_out((t - A[1]) / 1.2)
         for k in range(3):
-            r = 26 + ((t * 46 + k * 44) % 132)
-            al = 1.0 - (r - 26) / 132.0
-            dr.arc([tx - r, ttop - r, tx + r, ttop + r], -70, 70,
-                   fill=mix(BG, CYAN, al * 0.8), width=3)
+            r = 16 + ((t * 40 + k * 26) % 78)
+            al = (1.0 - (r - 16) / 78.0) * du
+            dr.arc([sx - r, sy - r, sx + r, sy + r], -70, 70,
+                   fill=mix(BG, CYAN, al * 0.45), width=2)
+        _paste_band(im, du)
+        text_a(im, (170, 640), "One Broadcast", f_sm, MUT, du, anchor="mm")
 
-    # --- the fan of screens (sentence 5): one signal, every screen ---
+    # --- the fan of screens (sentence 5): composited insets at the
+    # frame edges, each showing the SAME stadium plate, unchanged ---
     screens = [
-        ("HDR television", (700, 170, 1150, 400), 0.0),
-        ("Older SDR Set", (700, 420, 950, 565), 0.35),
-        ("Stadium Screen", (990, 430, 1210, 545), 0.7),
-        ("phone", (990, 575, 1090, 678), 1.05),
+        ("HDR television", (760, 150, 1210, 400), 0.0),
+        ("Older SDR Set", (760, 430, 980, 560), 0.35),
+        ("Stadium Screen", (1000, 430, 1210, 545), 0.7),
+        ("phone", (1000, 565, 1090, 665), 1.05),
     ]
     if t >= A[4]:
+        # feed lines first, so no line ever crosses a composited screen
         for lab, (x0, y0, x1, y1), delay in screens:
             st = A[4] + delay
             if t < st:
                 continue
             a = ease((t - st) / 0.6)
-            panel_box(dr, (x0, y0, x1, y1), fill=mix(BG, PANEL, a),
+            dr.line([sx + 30, 120, x0 - 6, (y0 + y1) / 2], fill=mix(BG, MUT, a * 0.7), width=2)
+        for lab, (x0, y0, x1, y1), delay in screens:
+            st = A[4] + delay
+            if t < st:
+                continue
+            a = ease((t - st) / 0.6)
+            _screen(im, (x0, y0, x1, y1), "plate-stadium.mp4", t,
+                    bright=1.0, alpha=a)
+            dr = ImageDraw.Draw(im)
+            panel_box(dr, (x0, y0, x1, y1), fill=None,
                       edge=mix(BG, EDGE, a))
-            # feed line from the tower
-            dr.line([tx + 30, 330, x0 - 6, (y0 + y1) / 2], fill=mix(BG, MUT, a * 0.7), width=2)
             # the SAME waveform arrives at every screen, unchanged
             waveform(dr, x0 + 22, (y0 + y1) / 2 - 8, (x1 - x0) - 44,
                      amp=min(12, (y1 - y0) / 10), col=mix(BG, CYAN, a), phase=t * 2.0)
-            text_a(im, ((x0 + x1) / 2, y1 + 10), lab, f_tick, MUT, a, anchor="mm")
-        text_a(im, (925, 140), "One signal — the same waveform at every screen",
+            # label on a dark strip, clear of the screen's own picture
+            lw_ = tw(f_tick, lab)
+            dr.rounded_rectangle([(x0 + x1) / 2 - lw_ / 2 - 8, y1 + 1,
+                                  (x0 + x1) / 2 + lw_ / 2 + 8, y1 + 27], 6,
+                                 fill=(10, 10, 14, int(185 * a)))
+            text_a(im, ((x0 + x1) / 2, y1 + 14), lab, f_tick, MUT, a, anchor="mm")
+        text_a(im, (400, 168), "One signal — the same waveform at every screen",
                f_sm, FG, ease((t - A[4] - 0.8) / 0.7) if t > A[4] + 0.8 else 0.0,
                anchor="mm")
 
-    # --- constraint stamps, as named ---
+    # --- constraint stamps, as named (solid backing, as before) ---
     stamps = [(A[3], (70, 150), "live"),
               (A[4], (70, 205), "One Signal"),
               (A[5], (70, 260), "No grading pass"),
@@ -239,36 +549,48 @@ def beat1(t):
     text_a(im, (box[0] + 24, box[1] + 12), "PQ — mastered content", f_sm, grey)
     text_a(im, (box[0] + 24, box[1] + 40), "The Other Problem", f_tick, grey)
     text_a(im, (box[2] - 128, 640), "PQ", F(FB, 30), grey)
-
-    if t >= A[9]:
-        text_a(im, (W / 2, 668 - 52), "", f_sm, FG)  # (keeps layout stable)
-    if t >= A[10]:
-        text_a(im, (640, 250), "", f_sm, FG)
-    if t >= A[8]:
-        pass
     return im
 
 # ==================================================================
-# BEAT 2 — The hybrid curve
+# BEAT 2 — The hybrid curve (plate-tvroom: two-stroke curve on an
+# in-scene panel; the plate's TV shows the SDR reading)
 # ==================================================================
 def beat2(t):
     A = anchors(2)
-    im = Image.new("RGBA", (W, H), BG + (255,))
+    im = _plate_im("plate-tvroom.mp4", t, rate=0.5, darken=0.96)
     dr = ImageDraw.Draw(im)
     f_lab = F(FB, 26); f_sm = F(FR, 21); f_big = F(FB, 32); f_tick = F(FR, 19)
+    _paste_top_band(im, 1.0)
+    dr = ImageDraw.Draw(im)
 
-    px, py, pw, ph = 140, 570, 720, 400  # x light 0..12, y signal 0..1
+    # from the SDR sentence on, the plate's own TV (approx. rect
+    # 514,104 – 976,420 in the plate) shows the SDR reading of the
+    # stadium scene: the same pixels through the gamma reading,
+    # highlights hard-clipped — a normal, watchable picture.
+    if len(A) > 7 and t >= A[7]:
+        sa = ease((t - A[7]) / 0.7)
+        _screen(im, (514, 104, 976, 420), "plate-stadium.mp4", t,
+                bright=1.12, gamma=0.62, clip_hi=0.92, alpha=sa)
+        dr = ImageDraw.Draw(im)
+
+    # --- the curve panel, composited in-scene over the room's left ---
+    panel = (80, 140, 890, 655)
+    _paste_backing(im, panel, alpha=190)
+    dr = ImageDraw.Draw(im)
+    dr.rounded_rectangle(panel, 14, outline=EDGE, width=2)
+
+    px, py, pw, ph = 130, 545, 700, 380  # x light 0..12, y signal 0..1
     def X(L): return px + pw * L / LMAX
     def Y(s): return py - ph * s
     # axes
     dr.line([px, py, px + pw, py], fill=EDGE, width=2)
     dr.line([px, py, px, py - ph], fill=EDGE, width=2)
-    text_a(im, (px + pw / 2, py + 40), "Scene Light (Relative)", f_sm, MUT, anchor="mm")
-    text_a(im, (px - 58, py - ph - 38), "signal", f_sm, MUT)
+    text_a(im, (px + pw / 2, py + 45), "Scene Light (Relative)", f_sm, MUT, anchor="mm")
+    text_a(im, (px - 58, py - ph - 38), "signal", f_sm, MUT, hdr_gate(t))
     for s in (0.0, 0.5, 1.0):
         dr.line([px - 8, Y(s), px, Y(s)], fill=EDGE, width=2)
         text_a(im, (px - 16 - tw(f_tick, f"{s:.1f}"), Y(s) - 9), f"{s:.1f}", f_tick, MUT)
-    text_a(im, (110, 92), "Hybrid: two curves in one", f_big, FG, ease(t / 0.8))
+    text_a(im, (110, 92), "Hybrid: two curves in one", f_big, FG, hdr_gate(t))
 
     # gamma segment (sentence 3)
     if t >= A[2]:
@@ -277,7 +599,6 @@ def beat2(t):
         pts = [(X(1.0 * i / 48), Y(hlg_signal(1.0 * i / 48))) for i in range(n)]
         if len(pts) > 1: dr.line(pts, fill=CYAN, width=4)
         text_a(im, (X(0.42), Y(0.36)), "gamma", f_lab, CYAN, ease((t - A[2]) / 0.6))
-        text_a(im, (px + 6, py - ph - 44), "", f_sm, FG)
     # knee (sentence 4)
     if t >= A[3]:
         ka = ease((t - A[3]) / 0.5)
@@ -309,12 +630,13 @@ def beat2(t):
             text_a(im, (X(7.8), Y(0.30)),
                    "Each doubling of light = the same signal step", f_sm, FG, ma,
                    anchor="mm")
-    # half labels (sentences 6-7)
+    # half labels (sentences 6-7), staggered below the axis title
+    # (M4) and kept inside the panel's ink area (M3 clearance)
     if len(A) > 5 and t >= A[5]:
-        text_a(im, (X(0.5), py + 66), "Gamma where SDR lives", f_sm, CYAN,
+        text_a(im, (245, py + 83), "Gamma where SDR lives", f_sm, CYAN,
                ease((t - A[5]) / 0.6), anchor="mm")
     if len(A) > 6 and t >= A[6]:
-        text_a(im, (X(7.5), py + 66), "Log where the HDR headroom is", f_sm, GOLD,
+        text_a(im, (600, py + 83), "Log where the HDR headroom is", f_sm, GOLD,
                ease((t - A[6]) / 0.6), anchor="mm")
 
     # piecewise definition panel (side text, shown never spoken)
@@ -328,10 +650,10 @@ def beat2(t):
                  ("signal > 0.5:", F(FR, 19), MUT),
                  ("  logarithm", F(FR, 19), GOLD),
                  ("Joined at the Knee", F(FR, 19), MUT)]
-        yy = box[1] + 16
+        yy = box[1] + 14
         for txt, fnt, col in lines:
             text_a(im, (box[0] + 16, yy), txt, fnt, col, fa)
-            yy += 28
+            yy += 27
 
     # SDR inset (sentence 8): reads only the lower curve; the highlight
     # rolls off along the log segment instead of clipping
@@ -365,7 +687,8 @@ def beat2(t):
     return im
 
 # ==================================================================
-# BEAT 3 — Scene-referred, and no metadata
+# BEAT 3 — Scene-referred, and no metadata (plate-tvroom reworked:
+# two composited display panels over the room)
 # ==================================================================
 def _dial(dr, cx, cy, r, frac, col, alpha=1.0):
     dr.ellipse([cx - r, cy - r, cx + r, cy + r], outline=mix(BG, MUT, alpha), width=3)
@@ -374,30 +697,17 @@ def _dial(dr, cx, cy, r, frac, col, alpha=1.0):
             fill=mix(BG, col, alpha), width=3)
     dr.ellipse([cx - 3, cy - 3, cx + 3, cy + 3], fill=mix(BG, col, alpha))
 
-def _scene_pic(dr, box, bright=1.0):
-    """A tiny scene gradient (sky / sun / ground) inside box."""
-    x0, y0, x1, y1 = box
-    hh = y1 - y0
-    for i in range(24):
-        u = i / 23
-        col = (int((30 + 90 * u) * bright), int((50 + 90 * u) * bright),
-               int((90 + 80 * u) * bright))
-        dr.line([x0, y0 + hh * u, x1, y0 + hh * u], fill=col, width=2)
-    sx, sy = x0 + (x1 - x0) * 0.72, y0 + hh * 0.3
-    dr.ellipse([sx - 12, sy - 12, sx + 12, sy + 12],
-               fill=(int(245 * bright), int(230 * bright), int(180 * bright)))
-    dr.rectangle([x0, y0 + hh * 0.68, x1, y1],
-                 fill=(int(40 * bright), int(70 * bright), int(40 * bright)))
-
 def beat3(t):
     A = anchors(3)
-    im = Image.new("RGBA", (W, H), BG + (255,))
+    im = _plate_im("plate-tvroom.mp4", t, rate=0.5, darken=0.92)
     dr = ImageDraw.Draw(im)
     f_lab = F(FB, 26); f_sm = F(FR, 21); f_big = F(FB, 32); f_tick = F(FR, 19)
+    _paste_top_band(im, 1.0)
+    dr = ImageDraw.Draw(im)
 
     text_a(im, (110, 92), "Scene-referred, and relative — unlike PQ", f_big, FG,
-           ease(t / 0.8))
-    # --- the one signal (left) ---
+           hdr_gate(t))
+    # --- the one signal (left), a glass panel over the dark room ---
     sx0, sy0, sx1, sy1 = 110, 210, 300, 560
     panel_box(dr, (sx0, sy0, sx1, sy1))
     text_a(im, ((sx0 + sx1) / 2, sy0 + 16), "One HLG Signal", f_sm, FG, anchor="mm")
@@ -418,22 +728,27 @@ def beat3(t):
     text_a(im, ((sx0 + sx1) / 2, sy1 + 16), "A position in the scene's own range",
            f_tick, MUT, anchor="mm")
 
-    # --- two displays (sentence 3) ---
-    panels_ = [("500-nit panel", 0.42, (420, 210, 760, 470)),
-               ("2,000-nit panel", 1.0, (830, 210, 1170, 470))]
+    # --- two composited display panels (sentence 3): the same
+    # stadium scene, re-graded to each panel's own peak ---
+    panels_ = [("500-nit panel", 0.42, (420, 210, 760, 470), 0.60),
+               ("2,000-nit panel", 1.0, (830, 210, 1170, 470), 1.0)]
     if t >= A[2]:
-        for name, frac, (x0, y0, x1, y1) in panels_:
+        # feed arrows first, so the long arrow to the far panel never
+        # crosses the near panel's finished composite
+        for name, frac, (x0, y0, x1, y1), bright in panels_:
             a = ease((t - A[2]) / 0.7)
             arrow(dr, (sx1 + 8, (sy0 + sy1) / 2), (x0 - 8, (y0 + y1) / 2),
                   mix(BG, MUT, a), 3)
+        for name, frac, (x0, y0, x1, y1), bright in panels_:
+            a = ease((t - A[2]) / 0.7)
             panel_box(dr, (x0, y0, x1, y1), fill=mix(BG, PANEL, a),
                       edge=mix(BG, EDGE, a))
-            _scene_pic(dr, (x0 + 18, y0 + 44, x1 - 90, y1 - 20),
-                       bright=0.55 + 0.45 * frac)
+            _screen(im, (x0 + 18, y0 + 44, x1 - 90, y1 - 20),
+                    "plate-stadium.mp4", t, bright=bright, alpha=a)
+            dr = ImageDraw.Draw(im)
             # the bar stretches to a different height in each display
             bx0 = x1 - 66
             dr.rectangle([bx0, y0 + 44, bx0 + 30, y1 - 20], outline=mix(BG, EDGE, a), width=2)
-            top = (y1 - 20) - (y1 - 64) * 0.62 * frac / 0.62 * 0.62
             top = (y1 - 20) - ((y1 - 20) - (y0 + 44)) * (0.30 + 0.62 * frac) * 0.62
             dr.rectangle([bx0, top, bx0 + 30, y1 - 20], fill=mix(BG, CYAN, a))
             text_a(im, ((x0 + x1) / 2, y0 + 16), name, f_sm, FG, a, anchor="mm")
@@ -442,12 +757,12 @@ def beat3(t):
                anchor="mm")
     # --- OOTF blocks (sentence 4) ---
     if t >= A[3]:
-        for name, frac, (x0, y0, x1, y1) in panels_:
+        for name, frac, (x0, y0, x1, y1), bright in panels_:
             a = ease((t - A[3]) / 0.7)
             ob = (x0 + 18, y1 + 16, x0 + 200, y1 + 84)
             panel_box(dr, ob, fill=mix(BG, (28, 28, 38), a), edge=mix(BG, GOLD, a))
             text_a(im, (ob[0] + 14, ob[1] + 10), "OOTF", f_lab, GOLD, a)
-            _dial(dr, ob[0] + 158, ob[1] + 36, 24, 0.25 + 0.65 * frac, GOLD, a)
+            _dial(dr, ob[0] + 163, ob[1] + 26, 17, 0.25 + 0.65 * frac, GOLD, a)
             text_a(im, (ob[0] + 14, ob[1] + 46), "System Gamma", f_tick, MUT, a)
         text_a(im, (1015, 628), "OOTF — system gamma scales with display peak",
                f_tick, FG, ease((t - A[3] - 0.4) / 0.7) if t > A[3] + 0.4 else 0.0,
@@ -478,29 +793,40 @@ def beat3(t):
     if len(A) > 6 and t >= A[6]:
         text_a(im, (110, 150), "One production, every receiver, no negotiation",
                f_lab, FG, ease((t - A[6]) / 0.7))
-    if len(A) > 8 and t >= A[8]:
-        text_a(im, (110, 690 - 24), "", f_sm, FG)
     return im
 
 # ==================================================================
-# BEAT 4 — Two siblings, two problems
+# BEAT 4 — Two siblings, two problems (split screen: plate-suite
+# left / PQ, plate-stadium right / HLG)
 # ==================================================================
+def _half_plate(im, name, t, x0, rate=0.5, darken=0.88):
+    src = _plate(name, tail_from=0.0).frame(_pingpong(t, rate))
+    crop = src.convert("RGB").crop((280, 0, 1000, 720)).resize((640, 720),
+                                                               Image.LANCZOS)
+    if darken < 0.999:
+        crop = _grade(crop, bright=darken)
+    im.paste(crop.convert("RGBA"), (x0, 0))
+
+
 def beat4(t):
     A = anchors(4)
     im = Image.new("RGBA", (W, H), BG + (255,))
+    _half_plate(im, "plate-suite.mp4", t, 0)
+    _half_plate(im, "plate-stadium.mp4", t, 640)
     dr = ImageDraw.Draw(im)
     f_lab = F(FB, 26); f_sm = F(FR, 21); f_big = F(FB, 32); f_tick = F(FR, 19)
+    _paste_top_band(im, 1.0)
+    dr = ImageDraw.Draw(im)
 
     text_a(im, (W / 2, 66), "BT.2100 — two transfer functions, two problems",
-           f_big, FG, ease(t / 0.8), anchor="mm")
+           f_big, FG, hdr_gate(t), anchor="mm")
     dr.line([W / 2, 110, W / 2, 600], fill=EDGE, width=2)
     midL, midR = 320, 960
 
-    # ---------- LEFT: PQ pipeline ----------
+    # ---------- LEFT: PQ pipeline (over the grading suite) ----------
+    pq_a = ease((t - A[2]) / 0.6) if len(A) > 2 and t >= A[2] else hdr_gate(t)
     text_a(im, (midL, 128), "PQ — absolute, mastered", f_lab,
-           GOLD if (len(A) > 2 and t >= A[2]) else FG,
-           ease((t - A[2]) / 0.6) if len(A) > 2 and t >= A[2] else ease(t / 0.8),
-           anchor="mm")
+           GOLD if (len(A) > 2 and t >= A[2]) else FG, pq_a, anchor="mm")
     # grading suite
     gb = (90, 170, 330, 260)
     panel_box(dr, gb)
@@ -508,7 +834,11 @@ def beat4(t):
     for i, c in enumerate(((200, 60, 60), (60, 200, 90), (70, 110, 230))):
         dr.rectangle([gb[0] + 24 + i * 62, gb[1] + 48, gb[0] + 70 + i * 62, gb[1] + 74],
                      fill=c)
-    text_a(im, ((gb[0] + gb[2]) / 2, gb[3] + 6), "A colourist fixes the scale", f_tick,
+    # the caption sits over the suite monitor's bright picture: a
+    # dark strip keeps it legible (M3/M5 clearance over the plate)
+    dr.rounded_rectangle([92, gb[3] + 2, 338, gb[3] + 30], 6,
+                         fill=(10, 10, 14, 185))
+    text_a(im, ((gb[0] + gb[2]) / 2, gb[3] + 16), "A colorist fixes the scale", f_tick,
            MUT, anchor="mm")
     arrow(dr, (midL, 292), (midL, 322), MUT, 3)
     # finished film + metadata envelope + absolute ruler
@@ -516,17 +846,25 @@ def beat4(t):
     panel_box(dr, fb_)
     text_a(im, ((fb_[0] + fb_[2]) / 2, fb_[1] + 16), "Finished Film", f_sm, FG, anchor="mm")
     ex0, ey0 = 356, 330
-    dr.rectangle([ex0, ey0, ex0 + 104, ey0 + 58], outline=GOLD, width=2)
+    dr.rectangle([ex0, ey0, ex0 + 104, ey0 + 58], fill=(16, 16, 20),
+                 outline=GOLD, width=2)
     dr.line([ex0, ey0 + 29, fb_[2] + 4, ey0 + 29], fill=MUT, width=2)
-    text_a(im, (ex0 + 52, ey0 + 15), "metadata", f_tick, GOLD, anchor="mm")
-    text_a(im, (ex0 + 52, ey0 + 40), "Rides along", f_tick, MUT, anchor="mm")
-    # absolute ruler + PQ mini curve
+    text_a(im, (ex0 + 52, ey0 + 14), "metadata", f_tick, GOLD, anchor="mm")
+    text_a(im, (ex0 + 52, ey0 + 38), "Rides along", f_tick, MUT, anchor="mm")
+    # absolute ruler + PQ mini curve, over a dark strip so the
+    # ruler stays legible over the suite's bright desk and monitor
+    dr.rounded_rectangle([75, 388, 575, 518], 10, fill=(10, 10, 14, 165))
     rx0, rx1, ry = 90, 560, 470
     dr.line([rx0, ry, rx1, ry], fill=FG, width=3)
     for u, lab in ((0.0, "0"), (0.5, "92"), (1.0, "10,000 nits")):
         x = rx0 + (rx1 - rx0) * u
         dr.line([x, ry - 9, x, ry + 9], fill=FG, width=2)
-        text_a(im, (x, ry + 16), lab, f_tick, MUT, anchor="mm")
+        if u == 1.0:
+            # right-align the last label so its ink ends at the ruler's
+            # end, inside the dark strip (M3 clearance)
+            text_a(im, (x - tw(f_tick, lab), ry + 16), lab, f_tick, MUT)
+        else:
+            text_a(im, (x, ry + 16), lab, f_tick, MUT, anchor="mm")
     pts = []
     for i in range(49):
         u = i / 48
@@ -539,11 +877,10 @@ def beat4(t):
     text_a(im, ((db[0] + db[2]) / 2, db[1] + 16), "One display tone maps it down",
            f_sm, FG, anchor="mm")
 
-    # ---------- RIGHT: HLG pipeline ----------
+    # ---------- RIGHT: HLG pipeline (over the stadium) ----------
+    hlg_a = ease((t - A[3]) / 0.6) if len(A) > 3 and t >= A[3] else hdr_gate(t)
     text_a(im, (midR, 128), "HLG — relative, broadcast", f_lab,
-           CYAN if (len(A) > 3 and t >= A[3]) else FG,
-           ease((t - A[3]) / 0.6) if len(A) > 3 and t >= A[3] else ease(t / 0.8),
-           anchor="mm")
+           CYAN if (len(A) > 3 and t >= A[3]) else FG, hlg_a, anchor="mm")
     # live camera + tower
     cb = (700, 170, 900, 260)
     panel_box(dr, cb)
@@ -551,23 +888,29 @@ def beat4(t):
     dr.ellipse([cb[0] + 78, cb[1] + 44, cb[0] + 122, cb[1] + 82], outline=CYAN, width=3)
     dr.ellipse([cb[0] + 92, cb[1] + 56, cb[0] + 108, cb[1] + 70], fill=CYAN)
     if (t * 2) % 1.0 < 0.6:
-        dr.ellipse([cb[0] + 160, cb[1] + 12, cb[0] + 172, cb[1] + 24], fill=RED)
+        dr.ellipse([cb[0] + 178, cb[1] + 12, cb[0] + 190, cb[1] + 24], fill=RED)
     text_a(im, (cb[2] + 26, cb[1] + 30), "LIVE", f_lab, RED)
     arrow(dr, (960, 266), (960, 296), MUT, 3)
     text_a(im, (974, 270), "One Feed", f_tick, MUT)
-    # two screens from the single signal
+    # two screens from the single signal: the same stadium scene,
+    # in HDR on one, as an ordinary (SDR-graded) picture on the other
     hdr_b = (690, 330, 940, 470)
     sdr_b = (980, 330, 1230, 470)
     panel_box(dr, hdr_b); panel_box(dr, sdr_b)
-    _scene_pic(dr, (hdr_b[0] + 14, hdr_b[1] + 36, hdr_b[2] - 14, hdr_b[3] - 12), bright=1.0)
-    _scene_pic(dr, (sdr_b[0] + 14, sdr_b[1] + 36, sdr_b[2] - 14, sdr_b[3] - 12), bright=0.62)
+    _screen(im, (hdr_b[0] + 14, hdr_b[1] + 36, hdr_b[2] - 14, hdr_b[3] - 12),
+            "plate-stadium.mp4", t, bright=1.0)
+    _screen(im, (sdr_b[0] + 14, sdr_b[1] + 36, sdr_b[2] - 14, sdr_b[3] - 12),
+            "plate-stadium.mp4", t, bright=0.85, gamma=0.62, clip_hi=0.92)
+    dr = ImageDraw.Draw(im)
     text_a(im, ((hdr_b[0] + hdr_b[2]) / 2, hdr_b[1] + 8), "HDR screen — in HDR", f_tick,
            FG, anchor="mm")
     text_a(im, ((sdr_b[0] + sdr_b[2]) / 2, sdr_b[1] + 8), "SDR screen — ordinary",
            f_tick, FG, anchor="mm")
     dr.line([960, 306, 815, 330], fill=MUT, width=2)
     dr.line([960, 306, 1105, 330], fill=MUT, width=2)
-    # hybrid mini curve under the HLG pipeline
+    # hybrid mini curve under the HLG pipeline, over a dark strip
+    # so the curve and its label stay legible over the bright pitch
+    dr.rounded_rectangle([678, 528, 1242, 644], 10, fill=(10, 10, 14, 150))
     cx0, cx1, cy = 690, 1230, 602
     pts = []
     for i in range(73):
@@ -586,10 +929,12 @@ def beat4(t):
         text_a(im, (960, hdr_b[3] + 48),
                "Trusting the display's choices", f_tick, FG,
                ease((t - A[6]) / 0.7), anchor="mm")
-    # closing line (sentences 8-9)
+    # closing line (sentences 8-9): the band zone's single owner (M2/M5)
     if len(A) > 7 and t >= A[7]:
+        ca = ease((t - A[7]) / 0.8)
+        _paste_band(im, ca)
         text_a(im, (W / 2, 668), "Neither curve is the better one — each fits its pipe",
-               f_lab, FG, ease((t - A[7]) / 0.8), anchor="mm")
+               f_lab, FG, ca, anchor="mm")
     return im
 
 if __name__ == "__main__":

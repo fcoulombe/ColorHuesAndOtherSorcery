@@ -37,7 +37,7 @@ from the ASR sentence anchors in timings.json:
   never merging with the tag.
 
 All text is white / light grey (series rule, Nov 29, 2026: no orange
-text inside episodes); colour is carried by diagram elements only.
+text inside episodes); color is carried by diagram elements only.
 PIL + numpy + stdlib only (the Mac build must run this).
 
 Beat 1 phase 1 reworked Dec 14, 2026: the flat travel diagram
@@ -56,6 +56,15 @@ plates (opening plate under beat 2, stream plate under beat 3,
 each slowed to span the beat, darkened, with a feathered dark
 backing behind the panels) instead of the flat background —
 the diagram content, wording and timing cues are unchanged.
+
+Dec 28, 2026 (HDR cinematic redo pass): beat 1's tag diagram
+gains the _SRGB slide fix — the Transfer function field is
+dual-fed (a feed line from the format half joins the color-space
+half's feed) and a slide line under the tag states the _SRGB
+exception; beat 4 is re-based on the suite plate via suite_base()
+(it was still on the flat background); beats 2 and 3's beat-start
+headlines are gated with hdr_gate() (M1, Dec 27 text patterns).
+Narration, audio, subtitles, timings and cards unchanged.
 """
 import json, math, os, subprocess
 import numpy as np
@@ -155,6 +164,22 @@ def fit_font(text, path, start, maxw, min_size=13):
 
 def panel_box(dr, box, fill=PANEL, edge=EDGE, r=14, width=2):
     dr.rounded_rectangle(box, r, fill=fill, outline=edge, width=width)
+
+# The build overlays the beat's header pill over the clip's first
+# ~2.9 s (build_umbrella SEG_HDR_FILTER: fade in 0-0.3 s, fade out
+# st=2.6 d=0.3; pill y 26..130, centred). Any in-scene text in the
+# top zone must stay at alpha 0 until the pill is gone, however wide
+# or off-centre it is: gate it with hdr_gate(). (M1, text-fix
+# patterns Dec 27, 2026; added Dec 28, 2026.)
+HDR_CLEAR = 3.0  # first local second at which top-zone text may appear
+
+
+def hdr_gate(t, fade=0.8):
+    """0 until the header pill has fully faded out (2.9 s), then an
+    eased fade-in. Multiply into the alpha of every beat-start
+    headline / top-zone element."""
+    return ease((t - HDR_CLEAR) / fade)
+
 
 def arrow(dr, p0, p1, fill=MUT, width=3, head=10):
     dr.line([p0, p1], fill=fill, width=width)
@@ -524,10 +549,36 @@ def beat1(t):
                 fa = ease((t - A[8] - i * 0.55) / 0.6) if t >= A[8] + i * 0.55 else 0.0
                 if fa <= 0: continue
                 bx = 250 + i * 270
+                if i == 2:
+                    # DUAL FEED (_SRGB slide fix, Dec 28, 2026): the
+                    # Transfer function field is fed from BOTH halves
+                    # of the tag — VK_FORMAT_*_SRGB carries the sRGB
+                    # transfer curve in the format itself, so the
+                    # clean format/color-space split has this one
+                    # exception. A second feed line runs from the
+                    # format half's centre (440, 422) and joins the
+                    # color-space half's existing feed at its midpoint
+                    # (915, 436); it lights with the field itself,
+                    # i.e. once both halves have been named (format
+                    # at A[7], color space at A[8]).
+                    feed_col = mix(BG, CYAN, fa)
+                    dr.line([(440, 422), (bx + 125, 436)],
+                            fill=feed_col, width=3)
+                    dr.ellipse([bx + 121, 432, bx + 129, 440],
+                               fill=feed_col)
                 panel_box(dr, (bx, 452, bx + 250, 508), fill=(26, 26, 34))
                 text_a(im, (bx + 125, 480), fd,
                        fit_font(fd, FB, 26, 226), FG, fa, anchor="mm")
                 arrow(dr, (bx + 125, 422), (bx + 125, 450), MUT, 2, 7)
+            # _SRGB slide line (Dec 28, 2026): lands under the tag
+            # (below the field boxes, clear of the crossed gear that
+            # arrives at A[9]) with the Transfer function field.
+            if t >= A[8] + 1.1:
+                sa = ease((t - A[8] - 1.1) / 0.6)
+                text_a(im, (W / 2, 534),
+                       "_SRGB formats are the exception: the transfer curve rides in the format itself.",
+                       fit_font("_SRGB formats are the exception: the transfer curve rides in the format itself.",
+                                FR, 21, 1100), FG, sa, anchor="mm")
         text_a(im, (W / 2, 300), "VkSurfaceFormatKHR { format, colorSpace }",
                fit_font("VkSurfaceFormatKHR { format, colorSpace }", FR, 23, 700),
                MUT, a_in, anchor="mm")
@@ -596,7 +647,10 @@ def beat2(t):
     # the swapchain image the tags clip onto (top left)
     paste_alpha(im, pic_layer(150, 100, "pq"), 64, 96, 1.0)
     dr.rounded_rectangle([61, 93, 217, 199], 6, outline=FG, width=2)
-    text_a(im, (64, 64), "One swapchain image — many possible declarations", f_lab, FG)
+    # M1 (Dec 28, 2026): this headline sits in the top zone (y 64)
+    # from local t=0, under the header pill — gate it until the
+    # pill is gone.
+    text_a(im, (64, 64), "One swapchain image — many possible declarations", f_lab, FG, hdr_gate(t))
     if t >= A[2]:
         a = ease((t - A[2]) / 0.7)
         text_a(im, (1050, 130), "The menu", F(FB, 30), FG, a, anchor="mm")
@@ -661,7 +715,9 @@ def beat3(t):
         kind = "pq" if t < A[2] else "hlg"
         paste_alpha(im, pic_layer(460, 307, kind), 410, 120, 1.0)
         dr.rounded_rectangle([406, 116, 874, 431], 8, outline=FG, width=3)
-        text_a(im, (640, 84), "One finished frame", f_lab, FG, anchor="mm")
+        # M1 (Dec 28, 2026): centred top-zone headline at local
+        # t=0, directly under the header pill — gate it.
+        text_a(im, (640, 84), "One finished frame", f_lab, FG, hdr_gate(t), anchor="mm")
         enum = ("VK_COLOR_SPACE_HDR10_ST2084_EXT" if t < A[2]
                 else "VK_COLOR_SPACE_HDR10_HLG_EXT")
         tag_t = A[1] if t < A[2] else A[2]
@@ -777,7 +833,13 @@ PAIR_HDR = ("VK_FORMAT_B8G8R8A8_UNORM", "VK_COLOR_SPACE_HDR10_ST2084_EXT")
 
 def beat4(t):
     A = anchors(4)
-    im = Image.new("RGBA", (W, H), BG + (255,))
+    # Re-based Dec 28, 2026 (HDR cinematic redo): beat 4 was the
+    # last beat still sitting on the flat background — it now uses
+    # the same suite_base() idiom as beats 2-3 (opening suite
+    # plate slowed to span the beat, darkened, feathered backing
+    # panel). Panel content, wording, capitalization and timing
+    # cues below are IDENTICAL to the flat version.
+    im = suite_base("beat1-plate-opening.mp4", t, seg_dur(4))
     dr = ImageDraw.Draw(im)
     f_lab = F(FB, 25); f_sm = F(FR, 20); f_big = F(FB, 31)
 

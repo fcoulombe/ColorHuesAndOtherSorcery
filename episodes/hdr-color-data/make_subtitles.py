@@ -89,7 +89,7 @@ FR = [
                 "Et sur disque, la lumière stockée comme de la lumière a encore besoin d'un endroit où vivre.",
         "Un format de travail n'est pas un fichier : un fichier s'enregistre, s'expédie et s'archive, et des outils qui n'ont jamais rencontré votre moteur de rendu l'ouvriront des années plus tard.",
         "Le demi-flottant a trouvé ce foyer tôt — un format de fichier conçu autour de lui dès le premier octet, construit au sein d'un studio de cinéma.",
-        'Il ouvre la prochaine partie de cette série, et son nom est OpenEXR.',
+        "L'histoire HDR se termine avec le nombre lui-même : de la lumière, stockée comme de la lumière.",
     ],
 ]
 
@@ -141,7 +141,7 @@ ES = [
                 'Y en disco, la luz almacenada como luz todavía necesita un lugar donde vivir.',
         'Un formato de trabajo no es un archivo: un archivo se guarda, se envía y se archiva, y años después lo abrirán herramientas que nunca han conocido tu renderizador.',
         'El medio flotante encontró ese hogar temprano: un formato de archivo diseñado en torno a él desde el primer byte, construido dentro de un estudio de cine.',
-        'Abre la siguiente parte de esta serie, y su nombre es OpenEXR.',
+        'La historia HDR termina con el número en sí: luz, almacenada como luz.',
     ],
 ]
 
@@ -193,7 +193,7 @@ IT = [
                 'E su disco, la luce memorizzata come luce ha ancora bisogno di un posto in cui vivere.',
         'Un formato di lavoro non è un file: un file viene salvato, spedito e archiviato, e anni dopo lo apriranno strumenti che non hanno mai incontrato il tuo renderer.',
         'Il mezzo float ha trovato quella casa presto — un formato di file progettato intorno a esso fin dal primo byte, costruito dentro uno studio cinematografico.',
-        'Apre la prossima parte di questa serie, e il suo nome è OpenEXR.',
+        'La storia HDR finisce con il numero stesso: luce, memorizzata come luce.',
     ],
 ]
 
@@ -245,7 +245,7 @@ PT_BR = [
                 'E em disco, a luz armazenada como luz ainda precisa de um lugar para viver.',
         'Um formato de trabalho não é um arquivo: um arquivo é salvo, enviado e arquivado, e anos depois será aberto por ferramentas que nunca conheceram o seu renderizador.',
         'O meio flutuante encontrou esse lar cedo — um formato de arquivo projetado em torno dele desde o primeiro byte, construído dentro de um estúdio de cinema.',
-        'Ele abre a próxima parte desta série, e o nome dele é OpenEXR.',
+        'A história HDR termina com o próprio número: luz, armazenada como luz.',
     ],
 ]
 
@@ -297,7 +297,7 @@ PT_PT = [
                 'E em disco, a luz armazenada como luz ainda precisa de um sítio onde viver.',
         'Um formato de trabalho não é um ficheiro: um ficheiro é guardado, enviado e arquivado, e anos depois será aberto por ferramentas que nunca conheceram o teu renderizador.',
         'O meio flutuante encontrou essa casa cedo — um formato de ficheiro desenhado à volta dele desde o primeiro byte, construído dentro de um estúdio de cinema.',
-        'Ele abre a próxima parte desta série, e o seu nome é OpenEXR.',
+        'A história HDR termina com o próprio número: luz, armazenada como luz.',
     ],
 ]
 
@@ -349,7 +349,7 @@ ZH = [
                 '而在磁盘上，以光的形式存储的光仍然需要一个安身之处。',
         '工作格式不是文件：文件会被保存、传送和归档，多年之后由从未见过你的渲染器的工具打开。',
         '半精度浮点数很早就找到了那个家——一个从第一个字节起就围绕它设计的文件格式，在一家电影工作室内部建成。',
-        '它开启了这个系列的下一部分，它的名字是OpenEXR。',
+        'HDR的故事结束于数字本身：光，以光的形式存储。',
     ],
 ]
 
@@ -401,7 +401,7 @@ PA = [
                 'ਅਤੇ ਡਿਸਕ ਉੱਤੇ, ਰੋਸ਼ਨੀ ਵਜੋਂ ਸਟੋਰ ਕੀਤੀ ਰੋਸ਼ਨੀ ਨੂੰ ਅਜੇ ਵੀ ਰਹਿਣ ਲਈ ਕਿਸੇ ਥਾਂ ਦੀ ਲੋੜ ਹੈ।',
         'ਇੱਕ ਕਾਰਜ ਫਾਰਮੈਟ ਇੱਕ ਫਾਈਲ ਨਹੀਂ ਹੈ: ਇੱਕ ਫਾਈਲ ਸੇਵ ਕੀਤੀ ਜਾਂਦੀ ਹੈ, ਭੇਜੀ ਜਾਂਦੀ ਹੈ ਅਤੇ ਪੁਰਾਲੇਖ ਕੀਤੀ ਜਾਂਦੀ ਹੈ, ਅਤੇ ਸਾਲਾਂ ਬਾਅਦ ਉਨ੍ਹਾਂ ਸਾਧਨਾਂ ਵੱਲੋਂ ਖੋਲ੍ਹੀ ਜਾਵੇਗੀ ਜੋ ਤੁਹਾਡੇ ਰੈਂਡਰਰ ਨੂੰ ਕਦੇ ਨਹੀਂ ਮਿਲੇ।',
         'ਹਾਫ ਫਲੋਟ ਨੇ ਉਹ ਘਰ ਜਲਦੀ ਲੱਭ ਲਿਆ — ਇੱਕ ਫਾਈਲ ਫਾਰਮੈਟ ਜੋ ਪਹਿਲੇ ਬਾਈਟ ਤੋਂ ਹੀ ਇਸ ਦੇ ਆਲੇ-ਦੁਆਲੇ ਡਿਜ਼ਾਈਨ ਕੀਤਾ ਗਿਆ ਸੀ, ਇੱਕ ਫਿਲਮ ਸਟੂਡੀਓ ਦੇ ਅੰਦਰ ਬਣਾਇਆ ਗਿਆ।',
-        'ਇਹ ਇਸ ਲੜੀ ਦਾ ਅਗਲਾ ਹਿੱਸਾ ਖੋਲ੍ਹਦਾ ਹੈ, ਅਤੇ ਇਸ ਦਾ ਨਾਮ OpenEXR ਹੈ।',
+        'HDR ਦੀ ਕਹਾਣੀ ਖੁਦ ਨੰਬਰ ਨਾਲ ਖਤਮ ਹੁੰਦੀ ਹੈ: ਰੋਸ਼ਨੀ, ਰੋਸ਼ਨੀ ਵਜੋਂ ਸਟੋਰ ਕੀਤੀ ਹੋਈ।',
     ],
 ]
 

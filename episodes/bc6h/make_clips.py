@@ -275,7 +275,7 @@ BAND = _bottom_band()
 
 def _wrong_frame(img):
     """A full plate frame read wrong — the wrong_arr treatment (red
-    off, brightness off, saturated colour muted) applied to footage:
+    off, brightness off, saturated color muted) applied to footage:
     the same numbers, misunderstood."""
     a = np.asarray(img.convert("RGB")).astype(np.float32) / 255.0
     lum = (a @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32))[..., None]
@@ -397,7 +397,7 @@ def beat1(t):
 # ==================================================================
 # BEAT 2 — How the block works
 # ==================================================================
-# cell blend weights along x (index per column), two endpoint colours
+# cell blend weights along x (index per column), two endpoint colors
 E0 = (46, 84, 190); E1 = (255, 196, 84)
 E2 = (30, 160, 120); E3 = (240, 90, 140)
 def _blend(a, b, u): return mix(a, b, u)
@@ -582,7 +582,7 @@ def beat3(t):
                anchor="mm")
         dr.line([ax - 6, by - 6, ax + 60, by + 60], fill=mix(BG, RED, aa), width=4)
         dr.line([ax - 6, by + 60, ax + 60, by - 6], fill=mix(BG, RED, aa), width=4)
-        text_a(im, (bx, by + 66), "BC6H is colour only",
+        text_a(im, (bx, by + 66), "BC6H is color only",
                f_lab, FG, aa)
         text_a(im, (bx, by + 100), "No alpha channel", f_sm, FG, aa)
         if t >= A[5]:

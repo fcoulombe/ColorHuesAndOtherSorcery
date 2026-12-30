@@ -232,7 +232,7 @@ def frame_a(u):
 # only the document stack — owner: names that are hard to remember must
 # appear on screen as they are spoken. Three name chips stack on the
 # right, one per mention (dark chip, designation in bold white, small
-# caption under it, outline in the standard's own card colour), and
+# caption under it, outline in the standard's own card color), and
 # clear before the ITU caption lands (u 0.185). u constants are
 # seconds / segment (73.478 s); the fade-in is 0.35 s.
 

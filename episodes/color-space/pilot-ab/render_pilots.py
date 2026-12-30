@@ -8,14 +8,14 @@ and accumulate as a point cloud on the filled spectral locus, plotted at
 their true chromaticities. The photo is interpreted as a wide-gamut
 (Rec. 2020) image — the standard gamut-demo construction — so its most
 saturated cyans/greens/reds genuinely land outside the sRGB triangle;
-dot colours are the photo's own displayed colours. The sRGB triangle
+dot colors are the photo's own displayed colors. The sRGB triangle
 draws on the narration's "we draw the gamut as a triangle" (10.50 s);
 outside dots are ringed/pulsed on "Every point outside" (20.96 s); an
 x/y probe lands on "its x and y on the diagram" (29.15 / 29.70 s).
 All timings are ASR word onsets (pilot-ab/asr-onsets.json), segment
 timeline (narration atempo 0.92 already divided out).
 
-Pilot B (beat 3, Spectral locus): the CIE xyY colour solid rendered in
+Pilot B (beat 3, Spectral locus): the CIE xyY color solid rendered in
 3D (orthographic projection, rings scaled about D65, top face = the
 episode's own filled-locus patch warped by the exact affine of the
 projection), slowly rotating while the narration names the locus; a
@@ -194,7 +194,7 @@ def pilot_a():
                 dr0 = ImageDraw.Draw(im)
                 dr0.rectangle([PHOTO_RECT[0]-2, PHOTO_RECT[1]-2, PHOTO_RECT[0]+PHOTO_RECT[2]+2, PHOTO_RECT[1]+PHOTO_RECT[3]+2], outline=(120,120,128), width=2)
                 if t < 12.0:
-                    dr0.text((PHOTO_RECT[0], PHOTO_RECT[1] + PHOTO_RECT[3] + 14), "One photo — every colour in it", font=F(FR, 25), fill=MUT)
+                    dr0.text((PHOTO_RECT[0], PHOTO_RECT[1] + PHOTO_RECT[3] + 14), "One photo — every color in it", font=F(FR, 25), fill=MUT)
         # stamp newly landed dots into the persistent layer
         new = (t >= t0 + flight) & ~stamped
         for i in np.where(new)[0]:
@@ -229,7 +229,7 @@ def pilot_a():
         # S5: outside dots ringed + pulsing (from 20.96)
         # S5: outside dots treated distinctly (from 20.96): the inside
         # of the triangle is veiled down and the outside dots light up
-        # in their own colours, pulsing — no rings (they merged into a
+        # in their own colors, pulsing — no rings (they merged into a
         # white band where the wide-gamut cloud hugs the edges).
         if t >= 20.96:
             dr.polygon(tri_pts(SRGB), fill=(10, 10, 14, 115))
@@ -375,7 +375,7 @@ def solid_frame(t):
     top = rings[-1][1]
     dr.line([(q[0], q[1]) for q in top] + [(top[0][0], top[0][1])], fill=(255, 255, 255, 220), width=3, joint="curve")
     if t < 13.6:
-        dr.text((60, 660), "CIE xyY colour solid — height = luminance Y", font=F(FR, 22), fill=MUT)
+        dr.text((60, 660), "CIE xyY color solid — height = luminance Y", font=F(FR, 22), fill=MUT)
     return im, flat
 
 def pilot_b():

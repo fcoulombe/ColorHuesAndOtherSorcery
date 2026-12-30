@@ -34,7 +34,7 @@ EN = {
         "Start with HDR10.",
         "In twenty fifteen, the Consumer Electronics Association — the body now called the Consumer Technology Association — announced it — not a new technology, but a profile: a fixed recipe assembled from parts this series has already met.",
         "The PQ curve, ST 2084, from the PQ episode.",
-        "Rec. 2020 colour.",
+        "Rec. 2020 color.",
         "Ten bits.",
         "And one new ingredient: metadata — a small block of numbers that travels with the picture and describes it.",
         "The recipe was open, and free for anyone to build to.",

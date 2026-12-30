@@ -1,19 +1,55 @@
 #!/usr/bin/env python3
 """Episode 18 portrait clips (720x1280) — native portrait renders of
-the four beats (the same diagrams, re-laid for the tall frame; main
-content y 190..840, closing text y 1010..1160, clear of the caption
-band). Clips are rendered at the FULL segment length (fitted speech
-+ TAIL_PAD) so the portrait build never loops a clip.
-Output: clips/portrait/beatN.mp4 (30 fps)."""
-import json, math, os
+the four beats. Clips are rendered at the FULL segment length
+(fitted speech + TAIL_PAD) so the portrait build never loops a
+clip. Output: clips/portrait/beatN.mp4 (30 fps).
+
+CINEMATIC RE-SKIN (Dec 28, 2026, owner order — HDR section redo,
+portrait follow-up): this file now mirrors the NEW landscape
+make_clips.py beat by beat — same photographic plates, same
+demonstrations in substance, same MEASURED values — re-laid for
+the tall frame (main content y 190..840, closing text
+y 1010..1160, clear of the caption band; the portrait header is
+persistent, so no in-scene text ever enters the header zone
+y < 190 — the portrait build's existing convention, preserved).
+
+  Beat 1 — plate-cinema as the stage; the recipe assembles
+  around a REAL film frame (plate-canyon): timeline, PQ
+  mini-plot glass panel, Rec. 2020 glass panel, ten-step bit
+  ramp, metadata block docking, badge lock; the view widens to
+  screens + a disc case carrying the canyon frame.
+  Beat 2 — plate-window as "the film", full-bleed and
+  cover-cropped. ST 2086 panel + MaxCLL / MaxFALL MEASURED off
+  the plate's own pixels (MaxCLL 4,000 / MaxFALL 572 — the
+  landscape measurement; this file's old illustrative 2,800 /
+  420 are gone); the tone curve is drawn from the metadata
+  endpoints and the plate is RE-GRADED through it live;
+  metadata-off passes: hard clip, uniform squash, then the
+  planned curve returns.
+  Beat 3 — film strip of REAL plates (candles / night /
+  fireworks / window segments, measured MaxFALL 248 / 40 /
+  224 / 410 / 567 / 242) under ONE static curve pinned by
+  MaxCLL 4,000; per-scene metadata blocks drop, the curve
+  re-draws at each cut and each scene's output strip re-grades
+  through its own scene curve.
+  Beat 4 — plate-tvroom with two composited TV panels playing
+  the same cycling stream (window 572 / candles 249 /
+  fireworks 412): the HDR10 set plays under one fixed curve,
+  the HDR10+ set re-plans (mini-curve + re-grade) at every cut.
+
+Narration, audio, subtitles, timings and cards are untouched;
+only this file changed in the portrait follow-up.
+"""
+import json, math, os, subprocess
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 import sys
 sys.path.insert(0, HERE)
 import panels
 
+CLIPS = os.path.join(HERE, "clips")
 W, H, FPS = 720, 1280, 30
 BG = (12, 12, 16)
 FG = (238, 238, 242)
@@ -68,17 +104,42 @@ def word_onset(idx, sent, word):
     `sent` (0-based) in beat idx — the chip timing basis."""
     return _timings()["beats"][idx - 1]["sentences"][sent]["word_starts"][word]
 
+_scratch = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
+
 def text_a(im, xy, s, font, fill, a=1.0, anchor=None):
     if a <= 0.01 or not s:
         return
-    fill = tuple(fill) + (int(255 * clamp(a)),)
-    ImageDraw.Draw(im).text(xy, s, font=font, fill=fill, anchor=anchor)
+    if a >= 0.999 and anchor is None:
+        ImageDraw.Draw(im).text(xy, s, font=font, fill=fill)
+        return
+    bb = _scratch.textbbox((0, 0), s, font=font)
+    w, h = bb[2] - bb[0] + 4, bb[3] - bb[1] + 4
+    tmp = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    ImageDraw.Draw(tmp).text((-bb[0] + 2, -bb[1] + 2), s, font=font,
+                             fill=tuple(fill) + (255,))
+    tmp.putalpha(tmp.split()[3].point(lambda v: int(v * clamp(a))))
+    x, y = xy
+    if anchor == "mm":
+        x, y = x - w / 2 + 2, y - h / 2 + 2
+    im.alpha_composite(tmp, (int(x) - 2, int(y) - 2))
 
 def tw(font, s):
-    return ImageDraw.Draw(Image.new("RGB", (8, 8))).textlength(s, font=font)
+    return _scratch.textlength(s, font=font)
 
 def panel_box(dr, box, fill=PANEL, edge=EDGE, width=2):
     dr.rounded_rectangle(box, 10, fill=fill, outline=edge, width=width)
+
+def glass_panel(im, box, alpha=215, edge=EDGE, r=12, width=2):
+    """A semi-transparent dark panel composited over a plate (the
+    landscape build's in-scene glass-panel idiom)."""
+    x0, y0, x1, y1 = [int(v) for v in box]
+    lay = Image.new("RGBA", (x1 - x0, y1 - y0), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(lay)
+    dr.rounded_rectangle([0, 0, x1 - x0 - 1, y1 - y0 - 1], r,
+                         fill=(16, 16, 22, alpha),
+                         outline=tuple(edge) + (255,), width=width)
+    im.alpha_composite(lay, (x0, y0))
+    return ImageDraw.Draw(im)
 
 def name_chip(im, x, y, name, sub, edge, a):
     if a <= 0.01:
@@ -125,105 +186,225 @@ LOCUS = [(0.174, 0.005), (0.173, 0.005), (0.171, 0.005), (0.164, 0.011),
          (0.735, 0.265)]
 REC2020 = [(0.708, 0.292), (0.170, 0.797), (0.131, 0.046)]
 
-_SCENE_CACHE = {}
-def scene_image(w, h, kind):
-    key = (w, h, kind)
-    if key in _SCENE_CACHE:
-        return _SCENE_CACHE[key].copy()
-    xs = np.linspace(0, 1, w)[None, :]
-    ys = np.linspace(0, 1, h)[:, None]
-    if kind == "day":
-        sky = np.stack([0.25 + 0.45 * xs + 0.1 * ys,
-                        0.45 + 0.25 * xs - 0.15 * ys,
-                        0.85 - 0.35 * ys + 0.0 * xs], -1)
-        ground = np.stack([0.16 + 0.1 * xs, 0.30 + 0.12 * xs,
-                           0.14 + 0.05 * xs], -1)
-        img = np.where((ys < 0.62)[..., None], sky, ground)
-        cx, cy = 0.72 * w, 0.30 * h
-        r2 = ((np.arange(w)[None, :] - cx) ** 2
-              + (np.arange(h)[:, None] - cy) ** 2)
-        img = np.where((r2 < (0.10 * w) ** 2)[..., None],
-                       np.array([1.0, 0.92, 0.62]), img)
-    elif kind == "candle":
-        base = np.stack([0.16 + 0.05 * xs, 0.10 + 0.03 * xs,
-                         0.06 + 0.0 * xs], -1)
-        img = base * np.ones((h, w, 1))
-        cx, cy = 0.5 * w, 0.68 * h
-        r2 = ((np.arange(w)[None, :] - cx) ** 2
-              + (np.arange(h)[:, None] - cy) ** 2) / (0.16 * w) ** 2
-        glow = np.clip(1.2 - r2, 0, 1) ** 2
-        img = img + glow[..., None] * np.array([1.0, 0.62, 0.18])
-    elif kind == "room":
-        img = np.stack([0.30 + 0.25 * xs - 0.1 * ys,
-                        0.34 + 0.18 * xs - 0.08 * ys,
-                        0.38 + 0.1 * ys + 0.0 * xs], -1)
-    elif kind == "explosion":
-        cx, cy = 0.5 * w, 0.5 * h
-        r = np.sqrt(((np.arange(w)[None, :] - cx) / (0.55 * w)) ** 2
-                    + ((np.arange(h)[:, None] - cy) / (0.55 * h)) ** 2)
-        core = np.clip(1.3 - r, 0, 1)
-        img = np.stack([0.12 + 1.0 * core ** 1.5,
-                        0.08 + 0.78 * core ** 2,
-                        0.08 + 0.30 * core ** 3], -1)
-    img = (np.clip(img, 0, 1) * 255).astype(np.uint8)
-    out = Image.fromarray(img, "RGB").convert("RGBA")
-    _SCENE_CACHE[key] = out
-    return out.copy()
+# ------------------------------------------------------------------
+# Cinematic plates (in clips/, 1280x720, 24 fps, 10 s) — the same
+# PlateReader / plate_frames machinery as the landscape file.
+class PlateReader:
+    """Sequential frame source for one plate clip: the render
+    loop asks for frames in increasing source-time order
+    (slow-play), so frames stream from an ffmpeg rawvideo pipe
+    and are only ever read forward."""
 
-def paste_scene(im, box, kind, alpha=1.0):
-    x0, y0, x1, y1 = [int(v) for v in box]
-    sc = scene_image(x1 - x0, y1 - y0, kind)
-    if alpha < 0.999:
-        sc.putalpha(sc.split()[3].point(lambda v: int(v * alpha)))
-    im.alpha_composite(sc, (x0, y0))
+    def __init__(self, path):
+        self.path = path
+        out = subprocess.run(
+            ["ffprobe", "-v", "error", "-select_streams", "v:0",
+             "-show_entries", "stream=avg_frame_rate,width,height",
+             "-show_entries", "format=duration", "-of", "json", path],
+            capture_output=True, text=True)
+        info = json.loads(out.stdout)
+        st = info["streams"][0]
+        self.w, self.h = int(st["width"]), int(st["height"])
+        try:
+            num, den = st["avg_frame_rate"].split("/")
+            self.fps = float(num) / float(den)
+        except Exception:
+            self.fps = 24.0
+        if not (1.0 < self.fps < 120.0):
+            self.fps = 24.0
+        self.n = max(1, int(round(float(info["format"]["duration"])
+                                  * self.fps)))
+        self.proc = None
+        self.next_idx = 0
+        self.cur_idx = -1
+        self.cur_img = None
 
-def gradient_strip(im, box, curve=None, peak=1.0, dim=1.0):
-    x0, y0, x1, y1 = [int(v) for v in box]
-    n = max(2, x1 - x0)
-    vals = np.linspace(0, 1, n)
-    if curve is not None:
-        b = np.array([curve(float(v)) for v in vals])
-    else:
-        b = vals
-    b = np.clip(b * peak * dim, 0, 1)
-    g = (40 + 215 * b).astype(np.uint8)
-    strip = np.repeat(g[None, :, None], y1 - y0, axis=0)
-    strip = np.concatenate([strip, strip, strip], axis=2)
-    im.alpha_composite(Image.fromarray(strip, "RGB").convert("RGBA"),
-                       (x0, y0))
-    ImageDraw.Draw(im).rounded_rectangle([x0, y0, x1, y1], 4,
-                                         outline=EDGE, width=2)
+    def _start(self):
+        if self.proc is not None:
+            try:
+                self.proc.kill()
+            except Exception:
+                pass
+        self.proc = subprocess.Popen(
+            ["ffmpeg", "-v", "error", "-i", self.path, "-f", "rawvideo",
+             "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+        self.next_idx = 0
+        self.cur_idx = -1
+        self.cur_img = None
 
-# ---- tone curves (same numbers as the landscape file) -------------
-MASTER_PEAK = 4000.0
-FILM_MAXCLL = 2800.0
-TV_PEAK = 1000.0
+    def _read_next(self):
+        raw = self.proc.stdout.read(self.w * self.h * 3)
+        if len(raw) < self.w * self.h * 3:
+            return None
+        img = Image.frombytes("RGB", (self.w, self.h), raw)
+        idx = self.next_idx
+        self.next_idx += 1
+        self.cur_idx, self.cur_img = idx, img
+        return img
 
-def _planned(x):
-    import numpy as _np
-    return _np.where(x <= 600.0, x,
-                     600.0 + 400.0 * (1 - _np.exp(-(x - 600.0) / 620.0))
-                     / (1 - math.exp(-2200.0 / 620.0)))
+    def frame(self, src_t):
+        idx = max(0, min(self.n - 1, int(round(src_t * self.fps))))
+        if idx == self.cur_idx:
+            return self.cur_img
+        if self.proc is None or idx < self.next_idx:
+            self._start()
+        while self.next_idx <= idx:
+            if self._read_next() is None:
+                break
+        return self.cur_img
 
-def _static3(x):
-    import numpy as _np
-    return _np.where(x <= 600.0, x,
-                     600.0 + 400.0 * (1 - _np.exp(-(x - 600.0) / 1250.0))
-                     / (1 - math.exp(-3400.0 / 1250.0)))
+
+_PLATES = {}
+
+def _plate(name):
+    if name not in _PLATES:
+        _PLATES[name] = PlateReader(os.path.join(CLIPS, name))
+    return _PLATES[name]
+
+def plate_slow(name, t, span):
+    """The plate played once, slowed to span the whole beat
+    (native 1280x720 frame)."""
+    return _plate(name).frame(min(t * 10.0 / span, 9.99)).convert("RGBA")
+
+def cover_portrait(img):
+    """Cover-crop a 1280x720 plate frame to the 720x1280 portrait
+    frame: scale to height 1280 (width 2276) and centre-crop."""
+    r = img.convert("RGB").resize((2276, 1280), Image.BILINEAR)
+    return r.crop((778, 0, 1498, 1280)).convert("RGBA")
+
+def bg_plate(name, t, span, lut=None):
+    """Full-bleed portrait backdrop: the plate slow-played,
+    optionally passed through a per-channel LUT (grading / punch
+    dims) at native resolution, then cover-cropped."""
+    fr = plate_slow(name, t, span).convert("RGB")
+    if lut is not None:
+        fr = Image.fromarray(lut[np.asarray(fr)], "RGB")
+    return cover_portrait(fr)
+
+_FRAMES_CACHE = {}
+
+def plate_frames(name, size):
+    """All frames of a plate pre-decoded at `size` with
+    cover-crop (no distortion) for small-cell / screen use where
+    access is random (ping-pong, cycling). Cached per
+    (name, size); the cache is dropped after every beat render."""
+    key = (name, size)
+    if key in _FRAMES_CACHE:
+        return _FRAMES_CACHE[key]
+    w, h = size
+    proc = subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", os.path.join(CLIPS, name),
+         "-vf", f"scale={w}:{h}:force_original_aspect_ratio=increase,"
+                f"crop={w}:{h}",
+         "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+        capture_output=True)
+    raw = proc.stdout
+    n = len(raw) // (w * h * 3)
+    frames = [Image.frombytes("RGB", (w, h),
+                              raw[i * w * h * 3:(i + 1) * w * h * 3])
+              for i in range(n)]
+    _FRAMES_CACHE[key] = frames
+    return frames
+
+def _pingpong_idx(t, rate, n):
+    u = (t * rate) % (2 * (n - 1))
+    return int(u) if u < n else int(2 * (n - 1) - u)
+
+# ------------------------------------------------------------------
+# Honest re-grading — identical machinery and numbers to the
+# landscape file. A plate frame's pixels are decoded to linear
+# light (sRGB EOTF); linear 1.0 is the mastering peak (4,000
+# nits). A tone curve maps scene nits -> display nits (TV peak
+# 1,000); each curve is baked into a 256-entry LUT once.
+MASTER_PEAK = 4000.0     # mastering display (ST 2086 max luminance)
+FILM_MAXCLL = 4000.0     # the film's brightest pixel (measured)
+FILM_MAXFALL = 572.0     # the film's brightest frame average (measured)
+TV_PEAK = 1000.0         # the television's own peak
+
+def _planned(x, peak=FILM_MAXCLL):
+    return np.where(x <= 600.0, x,
+                    600.0 + 400.0 * (1 - np.exp(-(x - 600.0) / 620.0))
+                    / (1 - math.exp(-(peak - 600.0) / 620.0)))
+
+def _clip_c(x):
+    return np.minimum(x, TV_PEAK)
+
+def _squash(x):
+    return x * (TV_PEAK / MASTER_PEAK)
+
+def _static_curve(x):
+    return np.where(x <= 600.0, x,
+                    600.0 + 400.0 * (1 - np.exp(-(x - 600.0) / 1250.0))
+                    / (1 - math.exp(-3400.0 / 1250.0)))
 
 def _scene_curve(x, peak):
-    return TV_PEAK * (1 - math.exp(-2.6 * x / peak)) / (1 - math.exp(-2.6))
+    """A curve planned for one scene alone, anchored on the
+    scene's measured MaxFALL (`peak`): the scene's average range
+    is opened out to half the display peak, and highlights roll
+    off smoothly from there to the film's measured MaxCLL
+    (4,000 nits -> the 1,000-nit display peak)."""
+    peak = float(peak)
+    knee = 500.0 + 500.0 * (1 - np.exp(-np.maximum(x - peak, 0.0) / 800.0)) \
+        / (1 - math.exp(-(4000.0 - peak) / 800.0))
+    return np.where(x <= peak, x * (500.0 / peak), knee)
 
-SCENES3 = [("candle", 120), ("candle", 150), ("room", 300),
-           ("candle", 100), ("explosion", 4000), ("candle", 130),
-           ("room", 260), ("candle", 110)]
+_CODES = np.arange(256, dtype=np.float32) / 255.0
+_SR2LIN = np.where(_CODES <= 0.04045, _CODES / 12.92,
+                   ((_CODES + 0.055) / 1.055) ** 2.4).astype(np.float32)
+
+def _grade_lut(curve, in_peak=4000.0, out_peak=1000.0):
+    nits = _SR2LIN * in_peak
+    out = np.clip(curve(nits) / out_peak, 0.0, 1.0)
+    srgb = np.where(out <= 0.0031308, out * 12.92,
+                    1.055 * np.power(np.maximum(out, 1e-9),
+                                     1.0 / 2.4) - 0.055)
+    return np.clip(np.round(srgb * 255.0), 0, 255).astype(np.uint8)
+
+def grade(img, lut):
+    arr = np.asarray(img.convert("RGB"))
+    return Image.fromarray(lut[arr], "RGB")
+
+LUT_PLANNED = _grade_lut(lambda x: _planned(x))
+LUT_CLIP = _grade_lut(_clip_c)
+LUT_SQUASH = _grade_lut(_squash)
+LUT_STATIC = _grade_lut(_static_curve)
+
+def _dim_lut(gamma):
+    """Backdrop dim that grades FOR PUNCH (owner art direction,
+    Dec 28, 2026): a power curve, never a flat multiply."""
+    v = np.arange(256, dtype=np.float32) / 255.0
+    return np.clip(np.round((v ** gamma) * 255.0), 0, 255).astype(np.uint8)
+
+DIM_LUT_BACK = _dim_lut(1.8)   # beat 3 candle backdrop
+DIM_LUT_ROOM = _dim_lut(1.3)   # beat 4 TV-room backdrop
+_SCENE_LUTS = {}
+
+def scene_lut(peak):
+    if peak not in _SCENE_LUTS:
+        _SCENE_LUTS[peak] = _grade_lut(lambda x: _scene_curve(x, peak))
+    return _SCENE_LUTS[peak]
+
+def gradient_strip(im, box, curve=None, peak=1.0, dim=1.0):
+    """A horizontal luminance gradient (the picture values),
+    mapped through `curve` (input 0..1 -> output 0..1) when
+    given, scaled by `peak` and `dim` — the landscape version."""
+    x0, y0, x1, y1 = [int(v) for v in box]
+    w = x1 - x0
+    xs = np.linspace(0, 1, w)
+    v = curve(xs) if curve is not None else xs
+    v = np.clip(v * peak * dim, 0, 1)
+    arr = np.stack([v, v * 0.94, v * 0.82], -1)
+    strip = Image.fromarray(
+        (np.repeat(arr[None, :, :], y1 - y0, axis=0) * 255
+         ).astype(np.uint8), "RGB").convert("RGBA")
+    im.alpha_composite(strip, (x0, y0))
+    ImageDraw.Draw(im).rounded_rectangle(box, 4, outline=EDGE, width=2)
 
 def render(beat, fn):
     dur = seg_dur(beat)
     n = int(round(dur * FPS))
     out = os.path.join(HERE, "clips", "portrait", f"beat{beat}.mp4")
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    import subprocess
     cmd = ["ffmpeg", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
            "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
            "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
@@ -235,15 +416,21 @@ def render(beat, fn):
         p.stdin.write(frame.tobytes())
     p.stdin.close()
     p.wait()
+    _PLATES.clear(); _FRAMES_CACHE.clear()
     print(f"portrait beat {beat}: {n} frames {dur:.2f}s -> {out}")
 
 
 # ==================================================================
-# PORTRAIT BEAT 1 — The open baseline
+# PORTRAIT BEAT 1 — The open baseline (over plate-cinema; the film
+# frame is plate-canyon)
 # ==================================================================
+def _canyon_frame(t, size=(550, 280)):
+    frames = plate_frames("plate-canyon.mp4", size)
+    return frames[_pingpong_idx(t, 12.0, len(frames))].convert("RGBA")
+
 def pbeat1(t):
     A = anchors(1)
-    im = Image.new("RGBA", (W, H), BG + (255,))
+    im = bg_plate("plate-cinema.mp4", t, seg_dur(1))
     if t >= A[9]:
         u = ease((t - A[9]) / 0.9)
         if u < 1.0:
@@ -264,7 +451,7 @@ def _pb1_a(im, t, A):
 
     def a_in(start, dur=0.7):
         return ease((t - start) / dur)
-    # timeline
+    # timeline (below the persistent portrait header zone)
     ty = 208
     dr.line([60, ty, 660, ty], fill=EDGE, width=3)
     for yr, x, lit_at in (("2014", 230, None), ("2015", 400, A[3])):
@@ -287,9 +474,10 @@ def _pb1_a(im, t, A):
                   width=3)
         text_a(im, ((box[0] + box[2]) / 2, (box[1] + box[3]) / 2), lab,
                f_tag, mix(FG, (120, 120, 126), d), anchor="mm")
-    # picture frame
+    # the picture frame: plate-canyon on the theater stage
     frame = (85, 340, 635, 620)
-    paste_scene(im, frame, "day")
+    im.alpha_composite(_canyon_frame(t), (frame[0], frame[1]))
+    dr = ImageDraw.Draw(im)
     dr.rectangle(frame, outline=FG, width=3)
     # metadata dock
     if t >= A[7]:
@@ -315,11 +503,11 @@ def _pb1_a(im, t, A):
                          fill=mix(BG, col, ra), outline=mix(BG, EDGE, ra))
         text_a(im, (635 - tw(f_lab, "10-bit"), 692), "10-bit", f_lab,
                FG, ra)
-    # PQ mini-plot + chromaticity boxes
+    # PQ mini-plot + chromaticity boxes — glass panels over the plate
     if t >= A[4]:
         pa = a_in(A[4], 0.6)
-        panel_box(dr, (48, 724, 348, 848), fill=mix(BG, PANEL, pa),
-                  edge=mix(BG, EDGE, pa))
+        dr = glass_panel(im, (48, 724, 348, 848),
+                         alpha=int(232 * pa), edge=mix(BG, EDGE, pa))
         text_a(im, (62, 734), "PQ curve", f_sm, mix(BG, FG, pa))
         px, py, pw, ph = 70, 772, 250, 58
         def X(c): return px + pw * c
@@ -336,9 +524,9 @@ def _pb1_a(im, t, A):
             dr.line(pts, fill=mix(BG, CYAN, pa), width=3)
     if t >= A[5]:
         ca = a_in(A[5], 0.6)
-        panel_box(dr, (372, 724, 672, 848), fill=mix(BG, PANEL, ca),
-                  edge=mix(BG, EDGE, ca))
-        text_a(im, (386, 734), "Rec. 2020 colour", f_sm, mix(BG, FG, ca))
+        dr = glass_panel(im, (372, 724, 672, 848),
+                         alpha=int(232 * ca), edge=mix(BG, EDGE, ca))
+        text_a(im, (386, 734), "Rec. 2020 color", f_sm, mix(BG, FG, ca))
         def CX(x): return 398 + x * 330
         def CY(y): return 840 - y * 82
         loc = [(CX(x), CY(y)) for x, y in LOCUS]
@@ -377,6 +565,15 @@ def _pb1_b(im, t, A):
 
     def a_in(start, dur=0.7):
         return ease((t - start) / dur)
+    # soft scrim behind the headlines: the cinema screen is white
+    # where the lines cross it (M3, as in the landscape build)
+    su = a_in(A[9] + 0.3)
+    if su > 0:
+        scrim = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(scrim).rounded_rectangle(
+            [36, 262, 684, 352], 14, fill=(8, 8, 12, int(120 * su)))
+        im.alpha_composite(scrim)
+        dr = ImageDraw.Draw(im)
     text_a(im, (W / 2, 290), "The baseline format on every Ultra HD Blu-ray",
            f_lab, FG, a_in(A[9] + 0.3), anchor="mm")
     text_a(im, (W / 2, 326),
@@ -391,17 +588,24 @@ def _pb1_b(im, t, A):
             panel_box(dr, (x + 55, y + 8, x + 245, y + 172),
                       fill=mix(BG, PANEL, sa), edge=mix(BG, GOLD, sa),
                       width=2)
-            paste_scene(im, (x + 69, y + 22, x + 231, y + 100), "day",
-                        alpha=sa)
+            sc = _canyon_frame(t, (162, 78))
+            if sa < 0.999:
+                sc.putalpha(sc.split()[3].point(lambda v: int(v * sa)))
+            im.alpha_composite(sc, (x + 69, y + 22))
+            dr = ImageDraw.Draw(im)
             text_a(im, (x + 150, y + 128), "HDR10", F(FB, 16),
                    mix(BG, FG, sa), anchor="mm")
             text_a(im, (x + 150, y + 152), "Ultra HD Blu-ray", f_sm,
                    mix(BG, MUT, sa), anchor="mm")
             continue
         panel_box(dr, box, fill=mix(BG, PANEL, sa), edge=mix(BG, EDGE, sa))
-        sc = (x + 12, y + 12, x + 288, y + 128)
-        paste_scene(im, sc, "day", alpha=sa)
-        dr.rectangle(sc, outline=mix(BG, EDGE, sa), width=2)
+        sc = _canyon_frame(t, (276, 116))
+        if sa < 0.999:
+            sc.putalpha(sc.split()[3].point(lambda v: int(v * sa)))
+        im.alpha_composite(sc, (x + 12, y + 12))
+        dr = ImageDraw.Draw(im)
+        dr.rectangle((x + 12, y + 12, x + 288, y + 128),
+                     outline=mix(BG, EDGE, sa), width=2)
         text_a(im, (x + 150, y + 152), "HDR10", F(FB, 18),
                mix(BG, GOLD, sa), anchor="mm")
     if t >= A[10]:
@@ -411,11 +615,60 @@ def _pb1_b(im, t, A):
 
 
 # ==================================================================
-# PORTRAIT BEAT 2 — Metadata steers the curve
+# PORTRAIT BEAT 2 — Metadata steers the curve (over plate-window,
+# the film — re-graded live through the curve on stage)
 # ==================================================================
+_B2_THUMBS = None
+
+def _b2_thumbs():
+    """Five frames of the film (plate-window itself) and their
+    frame averages, measured live from the plate's pixels at
+    render time (linear luminance mean of each shown frame) —
+    the landscape build's measurement, at the portrait panel's
+    thumbnail size."""
+    global _B2_THUMBS
+    if _B2_THUMBS is not None:
+        return _B2_THUMBS
+    frames = plate_frames("plate-window.mp4", (104, 80))
+    idxs = [12, 60, 108, 156, 204]
+    out = []
+    for i in idxs:
+        fr = frames[i]
+        arr = np.asarray(fr.convert("RGB")).astype(np.float32) / 255.0
+        lin = np.where(arr <= 0.04045, arr / 12.92,
+                       ((arr + 0.055) / 1.055) ** 2.4)
+        lum = lin @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
+        avg = float(lum.mean())
+        by, bx = np.unravel_index(int(np.argmax(lum)), lum.shape)
+        out.append((fr, avg, (bx, by)))
+    _B2_THUMBS = out
+    return out
+
+def _window_bg(t, A):
+    """plate-window slow-played at native resolution, re-graded
+    through whichever curve is on stage (from sentence 8 on),
+    then cover-cropped to the portrait frame."""
+    D = seg_dur(2)
+    raw = plate_slow("plate-window.mp4", t, D).convert("RGB")
+    half9 = A[9] + 0.5 * ((A[10] - A[9]) if len(A) > 10 else 8.0)
+    if t < A[8]:
+        base = raw
+    elif t < A[9]:
+        u = ease((t - A[8]) / max(0.1, (A[9] - A[8]) * 0.9))
+        base = Image.blend(raw, grade(raw, LUT_PLANNED), u)
+    elif t < half9:
+        base = grade(raw, LUT_CLIP)
+    elif t < A[10]:
+        base = grade(raw, LUT_SQUASH)
+    else:
+        u = ease((t - A[10]) / 0.6)
+        base = Image.blend(grade(raw, LUT_SQUASH),
+                           grade(raw, LUT_PLANNED), u)
+    return cover_portrait(base)
+
 def pbeat2(t):
     A = anchors(2)
-    im = Image.new("RGBA", (W, H), BG + (255,))
+    im = _window_bg(t, A)
     dr = ImageDraw.Draw(im)
     f_lab = F(FB, 22); f_sm = F(FR, 18); f_head = F(FB, 21)
     f_tick = F(FR, 15)
@@ -424,31 +677,28 @@ def pbeat2(t):
         return ease((t - start) / dur)
     s3_len = (A[3] - A[2]) if len(A) > 3 else 10.0
     s4_len = (A[4] - A[3]) if len(A) > 4 else 10.0
-    meta_dim = 0.0
-    if t >= A[9]:
-        meta_dim = 0.55 * ease((t - A[9]) / 0.6)
-    if t >= A[10]:
-        meta_dim = 0.55 * (1 - ease((t - A[10]) / 0.6))
-    panel_a = 1.0 - meta_dim
-    # panels live in phase 1 only (sentences 1-4); the tall frame has
-    # no room for them beside the bars and the curve plot, so they
-    # fade out as the pixel row takes the stage and stay out.
+    half9 = A[9] + 0.5 * ((A[10] - A[9]) if len(A) > 10 else 8.0)
+    # panels live in phase 1 only (sentences 1-4); the tall frame
+    # has no room for them beside the bars and the curve plot, so
+    # they fade out as the pixel row takes the stage and stay out.
     panels_on = 1.0
     if t >= A[4]:
         panels_on = 0.0
     elif t >= A[4] - 0.4:
         panels_on = 1.0 - ease((t - (A[4] - 0.4)) / 0.4)
-    pa_all = panel_a * panels_on
 
-    if pa_all > 0.01 and t >= A[1]:
-        pa = a_in(A[1], 0.7) * pa_all
-        panel_box(dr, (48, 190, 672, 430), fill=mix(BG, PANEL, pa),
-                  edge=mix(BG, EDGE, pa))
+    if panels_on > 0.01 and t >= A[1]:
+        pa = a_in(A[1], 0.7) * panels_on
+        # --- panel A: the mastering display (ST 2086), glass over
+        # the plate ---
+        dr = glass_panel(im, (48, 190, 672, 430),
+                         alpha=int(225 * a_in(A[1], 0.7) * panels_on),
+                         edge=mix(BG, EDGE, pa))
         text_a(im, (68, 206), "Mastering display", f_head, mix(BG, FG, pa))
         text_a(im, (68, 236), "The screen the film was finished on",
                f_tick, mix(BG, MUT, pa))
         if t >= A[2]:
-            fa = a_in(A[2] + 0.10 * s3_len, 0.6) * pa_all
+            fa = a_in(A[2] + 0.10 * s3_len, 0.6) * panels_on
             tri = [(104, 316), (160, 272), (198, 316)]
             dr.line(tri + [tri[0]], fill=mix(BG, MUT, fa), width=2)
             for (cx, cy), col in zip(tri, [(255, 92, 80), (110, 220, 130),
@@ -456,27 +706,34 @@ def pbeat2(t):
                 dr.ellipse([cx - 5, cy - 5, cx + 5, cy + 5],
                            fill=mix(BG, col, fa))
             text_a(im, (232, 284), "primaries", f_sm, mix(BG, FG, fa))
-            fa = a_in(A[2] + 0.42 * s3_len, 0.6) * pa_all
+            fa = a_in(A[2] + 0.42 * s3_len, 0.6) * panels_on
             dr.ellipse([98, 344, 110, 356], fill=mix(BG, FG, fa))
             text_a(im, (232, 334), "White Point", f_sm, mix(BG, FG, fa))
-            fa = a_in(A[2] + 0.68 * s3_len, 0.6) * pa_all
+            fa = a_in(A[2] + 0.68 * s3_len, 0.6) * panels_on
             text_a(im, (68, 382), "Brightest it could show — 4,000 nits",
                    f_tick, mix(BG, FG, fa))
             text_a(im, (68, 404), "Darkest — 0.0005 nits",
                    f_tick, mix(BG, FG, fa))
-        panel_box(dr, (48, 450, 672, 700), fill=mix(BG, PANEL, pa),
-                  edge=mix(BG, EDGE, pa))
+        # --- panel B: the film itself (frames of the plate,
+        # measured live) ---
+        dr = glass_panel(im, (48, 450, 672, 700),
+                         alpha=int(225 * a_in(A[1], 0.7) * panels_on),
+                         edge=mix(BG, EDGE, pa))
         text_a(im, (68, 466), "The film itself", f_head, mix(BG, FG, pa))
         if t >= A[3]:
-            fa = a_in(A[3], 0.6) * pa_all
-            avgs = [90, 210, 420, 150, 260]
-            for i in range(5):
+            fa = a_in(A[3], 0.6) * panels_on
+            thumbs = _b2_thumbs()
+            amax = max(th[1] for th in thumbs) or 1.0
+            for i, (fr, avg, (bx, by)) in enumerate(thumbs):
                 fx = 68 + i * 120
-                paste_scene(im, (fx, 510, fx + 104, 590),
-                            "room" if i % 2 else "candle", alpha=fa)
+                th = fr.convert("RGBA")
+                if fa < 0.999:
+                    th.putalpha(th.split()[3].point(lambda v: int(v * fa)))
+                im.alpha_composite(th, (fx, 510))
+                dr = ImageDraw.Draw(im)
                 dr.rectangle([fx, 510, fx + 104, 590],
                              outline=mix(BG, EDGE, fa), width=2)
-                bh = 3 + int(17 * avgs[i] / 420.0)
+                bh = 4 + int(20 * avg / amax)
                 glow = (i == 2 and t >= A[3] + 0.62 * s4_len)
                 dr.rectangle([fx + 4, 622 - bh, fx + 100, 622],
                              fill=mix(BG, BLUE if glow else (90, 90, 100),
@@ -485,16 +742,20 @@ def pbeat2(t):
                 sx = 68 + 596 * clamp((t - A[3]) / (0.45 * s4_len))
                 dr.line([sx, 504, sx, 628], fill=mix(BG, CYAN, fa), width=2)
             if t >= A[3] + 0.35 * s4_len:
-                px_, py_ = 68 + 2 * 120 + 78, 545
+                fl = 0.55 + 0.45 * math.sin(t * 7.0)
+                bx, by = thumbs[2][2]
+                px_ = 68 + 2 * 120 + bx
+                py_ = 510 + by
                 dr.rectangle([px_ - 4, py_ - 4, px_ + 4, py_ + 4],
-                             fill=mix(BG, (255, 255, 255), fa))
+                             fill=mix(BG, (255, 255, 255),
+                                      fa * (0.6 + 0.4 * fl)))
                 text_a(im, (68, 640),
-                       "MaxCLL — brightest single pixel · 2,800 nits",
+                       "MaxCLL — brightest single pixel · 4,000 nits",
                        f_tick, mix(BG, CYAN, fa))
             if t >= A[3] + 0.62 * s4_len:
-                fa2 = a_in(A[3] + 0.62 * s4_len, 0.6) * pa_all
+                fa2 = a_in(A[3] + 0.62 * s4_len, 0.6) * panels_on
                 text_a(im, (68, 666),
-                       "MaxFALL — brightest frame average · 420 nits",
+                       "MaxFALL — brightest frame average · 572 nits",
                        f_tick, mix(BG, BLUE, fa2))
     # S1-S2: the metadata block under the panels
     if t < A[4] and t >= A[0]:
@@ -508,9 +769,12 @@ def pbeat2(t):
             dr.line([259, yy, 461, yy], fill=mix(BG, MUT, ba), width=4)
         text_a(im, (360, 812), "metadata", f_lab, mix(BG, FG, ba),
                anchor="mm")
-    # ---- phase 2: pixels + bars (sentences 5-7) -------------------
+    # ---- phase 2: pixels + bars (sentences 5-7), glass over the
+    # plate ----
     if A[4] <= t < A[7]:
         pa = a_in(A[4], 0.6)
+        dr = glass_panel(im, (36, 226, 684, 696),
+                         alpha=int(200 * pa), edge=mix(BG, EDGE, pa))
         vals = [0.08, 0.21, 0.35, 0.47, 0.58, 0.72, 0.86, 0.97]
         for i, v in enumerate(vals):
             x = 48 + i * 78
@@ -557,9 +821,13 @@ def pbeat2(t):
                 text_a(im, (bx0, 654),
                        "It re-plans the picture for its own, smaller range",
                        f_sm, mix(BG, MUT, ta))
-    # ---- phase 3: the tone-curve plot (sentence 8 on) -------------
+    # ---- phase 3: the tone-curve plot (sentence 8 on), glass
+    # over the plate — and the plate itself re-grades through
+    # the curve on stage (see _window_bg) ----
     if t >= A[7]:
         ca = a_in(A[7], 0.7)
+        dr = glass_panel(im, (36, 186, 684, 736),
+                         alpha=int(205 * ca), edge=mix(BG, EDGE, ca))
         px, py, pw, ph = 78, 250, 560, 280   # bottom = 530
         def X(v): return px + pw * v / MASTER_PEAK
         def Y(v): return (py + ph) - ph * v / 1200.0
@@ -570,38 +838,53 @@ def pbeat2(t):
             dr.line([X(gv), py, X(gv), py + ph], fill=(30, 30, 38), width=1)
             text_a(im, (X(gv), py + ph + 8), f"{gv:,}", f_tick, MUT,
                    ca, anchor="mm")
+        text_a(im, (px + pw / 2, py + ph + 38), "Input — the film (nits)",
+               f_tick, MUT, ca, anchor="mm")
         dr.line([px, py + ph, px + pw, py + ph], fill=mix(BG, EDGE, ca),
                 width=2)
         dr.line([px, py, px, py + ph], fill=mix(BG, EDGE, ca), width=2)
+        # endpoints, lit by the metadata: the film's measured peak
+        # IS the mastering peak (the flare saturates the master),
+        # so one endpoint line carries both labels.
         dr.line([X(FILM_MAXCLL), py, X(FILM_MAXCLL), py + ph],
-                fill=mix(BG, CYAN, ca), width=2)
-        text_a(im, (X(FILM_MAXCLL) - 12 - tw(f_tick, "MaxCLL 2,800"),
-                    py + 8), "MaxCLL 2,800", f_tick, mix(BG, CYAN, ca))
+                fill=mix(BG, GOLD, ca), width=3)
+        _cl = "The film tops out — MaxCLL 4,000"
+        text_a(im, (X(FILM_MAXCLL) - 12 - tw(f_tick, _cl), py + ph - 24),
+               _cl, f_tick, mix(BG, CYAN, ca))
+        text_a(im, (X(MASTER_PEAK) - tw(f_tick, "Mastering — 4,000"),
+                    py - 32), "Mastering — 4,000", f_tick,
+               mix(BG, GOLD, ca))
         dr.line([px, Y(TV_PEAK), px + pw, Y(TV_PEAK)],
                 fill=mix(BG, GOLD, ca), width=2)
         text_a(im, (px + 6, Y(TV_PEAK) - 26), "Television Peak — 1,000",
                f_tick, mix(BG, GOLD, ca))
         phase = "planned"
-        if t >= A[9]:
-            half = A[9] + 0.5 * ((A[10] - A[9]) if len(A) > 10 else 8.0)
-            phase = "clip" if t < half else "squash"
-            text_a(im, (48, 200), "Without the metadata — guessing",
+        if A[9] <= t < A[10]:
+            phase = "clip" if t < half9 else "squash"
+            text_a(im, (48, 200), "Without the metadata, it would be guessing",
                    f_sm, RED, a_in(A[9], 0.5))
-        curve = {"planned": _planned, "clip": lambda x: min(x, TV_PEAK),
-                 "squash": lambda x: x * (TV_PEAK / MASTER_PEAK)}[phase]
+        curve = {"planned": _planned, "clip": _clip_c,
+                 "squash": _squash}[phase]
         col = CYAN if phase == "planned" else RED
         if phase == "planned":
-            du = clamp((t - A[8]) / max(0.1, (A[9] - A[8]) * 0.9)) \
-                if t >= A[8] else 0.0
+            if t >= A[10]:
+                du = clamp((t - A[10]) / 1.2)
+            elif t >= A[8]:
+                du = clamp((t - A[8]) / max(0.1, (A[9] - A[8]) * 0.9))
+            else:
+                du = 0.0
         else:
-            st = A[9] if phase == "clip" else \
-                A[9] + 0.5 * ((A[10] - A[9]) if len(A) > 10 else 8.0)
-            du = clamp((t - st) / 1.2)
+            du = clamp((t - (A[9] if phase == "clip" else half9)) / 1.2)
         n = max(2, int(97 * ease_out(du)))
         pts = [(X(4000.0 * i / 96), Y(curve(4000.0 * i / 96)))
                for i in range(n)]
         if len(pts) > 1:
             dr.line(pts, fill=mix(BG, col, ca), width=4)
+        if phase == "planned" and t >= A[8] and du >= 0.98:
+            u = ((t - A[8]) * 0.55) % 1.0
+            vx = u * FILM_MAXCLL
+            dr.ellipse([X(vx) - 5, Y(curve(vx)) - 5, X(vx) + 5,
+                        Y(curve(vx)) + 5], fill=FG)
         def out_curve(u):
             return (curve(u * FILM_MAXCLL) / TV_PEAK) ** 0.6
         gradient_strip(im, (48, 590, 672, 620), curve=lambda u: u ** 0.6)
@@ -622,7 +905,7 @@ def pbeat2(t):
                    "It steers the calculation every pixel passes through.",
                    F(FR, 19), FG, a_in(A[10], 0.8), anchor="mm")
     # chips
-    name_chip(im, 48, 1010, "ST 2086", "Mastering Display Colour Volume",
+    name_chip(im, 48, 1010, "ST 2086", "Mastering Display Color Volume",
               GOLD, chip_env(t, word_onset(2, 2, 4), hold=3.4))
     name_chip(im, 48, 1010, "MaxCLL", "Maximum Content Light Level",
               CYAN, chip_env(t, word_onset(2, 3, 7),
@@ -631,12 +914,35 @@ def pbeat2(t):
               BLUE, chip_env(t, word_onset(2, 3, 16), hold=3.4))
     return im
 
+
 # ==================================================================
-# PORTRAIT BEAT 3 — Scene by scene
+# PORTRAIT BEAT 3 — Scene by scene (film strip of real plates)
 # ==================================================================
+# (plate, segment start frame, measured MaxFALL of that segment —
+# the scene's planning number; the film's MaxCLL, measured off the
+# fireworks burst, is 4,000 nits and pins the static curve.)
+SCENES3 = [("plate-candles.mp4", 0, 248), ("plate-night.mp4", 60, 40),
+           ("plate-candles.mp4", 120, 224), ("plate-fireworks.mp4", 0, 410),
+           ("plate-window.mp4", 180, 567), ("plate-candles.mp4", 60, 242)]
+CELL_W, CELL_H = 200, 96
+
+def _scene_frame(si, t, size=(CELL_W, CELL_H)):
+    """The current frame of scene si: its plate segment, ping-
+    ponged inside the segment (no loop join)."""
+    name, start, _peak = SCENES3[si]
+    frames = plate_frames(name, size)
+    u = (t * 12.0) % 118.0
+    off = int(u) if u < 60 else int(118.0 - u)
+    return frames[min(start + off, len(frames) - 1)]
+
+def _cell_xy(i):
+    return 48 + (i % 3) * 212, 496 + (i // 3) * 168
+
 def pbeat3(t):
     A = anchors(3)
-    im = Image.new("RGBA", (W, H), BG + (255,))
+    # backdrop: the candle plate behind the panels, dimmed with
+    # the punch power-LUT (blacks deepen, flame speculars hold)
+    im = bg_plate("plate-candles.mp4", t, seg_dur(3), lut=DIM_LUT_BACK)
     dr = ImageDraw.Draw(im)
     f_lab = F(FB, 22); f_sm = F(FR, 18); f_tick = F(FR, 14)
     f_head = F(FB, 20)
@@ -647,94 +953,115 @@ def pbeat3(t):
     active = None
     if t >= A[9]:
         s10_len = (A[10] - A[9]) if len(A) > 10 else 8.0
-        active = min(7, int((t - A[9]) / (s10_len / 8.0)))
+        active = min(5, int((t - A[9]) / (s10_len / 6.0)))
     if t >= A[10]:
         active = 0
     if t >= A[11]:
-        active = 4
-    # plot
-    px, py, pw, ph = 78, 245, 560, 195   # bottom = 440
+        active = 3
+    # ---- the curve plot (glass panel over the plate) -------------
+    dr = glass_panel(im, (36, 186, 684, 476), alpha=200)
+    px, py, pw, ph = 78, 250, 560, 180   # bottom = 430
+    def X(v): return px + pw * v / MASTER_PEAK
     def Y(v): return (py + ph) - ph * v / 1200.0
     dr.line([px, py + ph, px + pw, py + ph], fill=EDGE, width=2)
     dr.line([px, py, px, py + ph], fill=EDGE, width=2)
+    for gv in (0, 1000, 2000, 3000, 4000):
+        dr.line([X(gv), py, X(gv), py + ph], fill=(30, 30, 38), width=1)
+        text_a(im, (X(gv), py + ph + 8), f"{gv:,}", f_tick, MUT, anchor="mm")
     if not dynamic:
-        def X(v): return px + pw * v / MASTER_PEAK
-        for gv in (0, 1000, 2000, 3000, 4000):
-            dr.line([X(gv), py, X(gv), py + ph], fill=(30, 30, 38), width=1)
-            text_a(im, (X(gv), py + ph + 6), f"{gv:,}", f_tick, MUT,
-                   anchor="mm")
-        text_a(im, (48, 200), "One curve for the whole film", f_head, FG,
+        text_a(im, (60, 204), "One curve for the whole film", f_head, FG,
                a_in(A[2], 0.6))
         if t >= A[2]:
             du = clamp((t - A[2]) / max(0.1, (A[3] - A[2]) * 0.9))
             n = max(2, int(97 * ease_out(du)))
-            pts = [(X(4000.0 * i / 96), Y(_static3(4000.0 * i / 96)))
+            pts = [(X(4000.0 * i / 96), Y(_static_curve(4000.0 * i / 96)))
                    for i in range(n)]
             if len(pts) > 1:
                 dr.line(pts, fill=CYAN, width=4)
-            lab = "Planned around the explosion — 4,000"
-            text_a(im, (672 - tw(f_tick, lab), 206), lab, f_tick, GOLD,
+            lab = "Planned around the explosion — 4,000 nits"
+            text_a(im, (660 - tw(f_tick, lab), 228), lab, f_tick, GOLD,
                    a_in(A[2] + 0.4))
     else:
-        peak = SCENES3[active][1] if active is not None else MASTER_PEAK
-        def X(v): return px + pw * v / peak
-        for gv in (0, 0.5, 1.0):
-            xx = px + pw * gv
-            dr.line([xx, py, xx, py + ph], fill=(30, 30, 38), width=1)
-            text_a(im, (xx, py + ph + 6), f"{int(peak * gv):,}", f_tick,
-                   MUT, anchor="mm")
-        text_a(im, (48, 200), "A curve for the scene being shown", f_head,
-               FG, a_in(A[7], 0.6))
-        lab = f"Scene Peak — {peak:,}"
-        text_a(im, (672 - tw(f_tick, lab), 206), lab, f_tick, GOLD,
+        peak = SCENES3[active][2] if active is not None else None
+        text_a(im, (60, 204), "A curve for the scene being shown",
+               f_head, FG, a_in(A[7], 0.6))
+        lab = f"Scene Peak — {peak:,} nits" if peak is not None \
+            else "Scene Peak — 4,000 nits"
+        text_a(im, (660 - tw(f_tick, lab), 228), lab, f_tick, GOLD,
                a_in(A[7], 0.6))
-        pts = [(X(peak * i / 96), Y(_scene_curve(peak * i / 96, peak)))
-               for i in range(97)]
+        if peak is None:
+            pts = [(X(4000.0 * i / 96), Y(_static_curve(4000.0 * i / 96)))
+                   for i in range(97)]
+        else:
+            pts = [(X(4000.0 * i / 96),
+                    Y(_scene_curve(4000.0 * i / 96, peak)))
+                   for i in range(97)]
         dr.line(pts, fill=GREEN, width=4)
-    # metadata blocks over the grid
+    # ---- per-scene metadata blocks (from sentence 9) -------------
     if t >= A[8]:
-        for i, (kind, peak) in enumerate(SCENES3):
-            st = A[8] + i * ((A[9] - A[8]) / 8.0)
+        for i, (name, start, peak) in enumerate(SCENES3):
+            st = A[8] + i * ((A[9] - A[8]) / 6.0)
             if t >= st:
                 ma = ease((t - st) / 0.45)
-                cx = 48 + (i % 4) * 156
-                cy = 500 + (i // 4) * 150
-                by = cy - 34 - (1 - ease_out(ma)) * 22
-                panel_box(dr, (cx + 10, by, cx + 138, by + 26),
+                cx, cy = _cell_xy(i)
+                # the block docks onto the cell's top edge: the
+                # tall frame's row pitch has no free row above
+                # row 2 (row 1's output band ends 24 px above it)
+                by = cy - 13 - (1 - ease_out(ma)) * 22
+                panel_box(dr, (cx + 36, by, cx + 164, by + 26),
                           fill=mix(BG, (26, 26, 34), ma),
                           edge=mix(BG, CYAN, ma), width=2)
-                text_a(im, (cx + 74, by + 13), f"peak {peak:,}", f_tick,
+                text_a(im, (cx + 100, by + 13), f"peak {peak:,}", f_tick,
                        mix(BG, FG, ma), anchor="mm")
-    # scene grid 4x2
-    for i, (kind, peak) in enumerate(SCENES3):
-        cx = 48 + (i % 4) * 156
-        cy = 500 + (i // 4) * 150
+    # ---- the film strip: real plate scenes, each with its
+    # graded output band under it (the scene as shown through
+    # the curve on stage) ----
+    for i, (name, start, peak) in enumerate(SCENES3):
+        cx, cy = _cell_xy(i)
         sa = a_in(0.1 + i * 0.07, 0.5)
-        paste_scene(im, (cx, cy, cx + 148, cy + 105), kind, alpha=sa)
-        edge = GREEN if (dynamic and active == i) else EDGE
-        dr.rectangle([cx, cy, cx + 148, cy + 105], outline=edge,
-                     width=3 if (dynamic and active == i) else 2)
-        text_a(im, (cx + 74, cy + 112), f"{peak:,}", f_tick, MUT,
-               sa, anchor="mm")
-    # output row
-    for i, (kind, peak) in enumerate(SCENES3):
-        cx = 48 + i * 78
-        if dynamic:
-            bright = (_scene_curve(peak, peak) / TV_PEAK) ** 0.6
-        else:
-            bright = (_static3(peak) / TV_PEAK) ** 0.6
-        gradient_strip(im, (cx, 772, cx + 74, 812),
-                       curve=lambda u: 0.04 + 0.96 * u, peak=bright)
+        fr = _scene_frame(i, t)
+        if sa < 0.999:
+            fr = fr.convert("RGBA")
+            fr.putalpha(fr.split()[3].point(lambda v: int(v * sa)))
+        im.alpha_composite(fr.convert("RGBA"), (cx, cy))
         dr = ImageDraw.Draw(im)
+        edge = GREEN if (dynamic and active == i) else EDGE
+        dr.rectangle([cx, cy, cx + CELL_W, cy + CELL_H], outline=edge,
+                     width=3 if (dynamic and active == i) else 2)
+        # the output band: the same frame, re-graded
+        band = _scene_frame(i, t).crop((0, 27, CELL_W, 69)).resize(
+            (CELL_W, 42))
+        lut = scene_lut(peak) if dynamic else LUT_STATIC
+        out = grade(band, lut)
+        if sa < 0.999:
+            out = out.convert("RGBA")
+            out.putalpha(out.split()[3].point(lambda v: int(v * sa)))
+        im.alpha_composite(out.convert("RGBA"), (cx, cy + CELL_H + 6))
+        dr = ImageDraw.Draw(im)
+        dr.rectangle([cx, cy + CELL_H + 6, cx + CELL_W,
+                      cy + CELL_H + 48], outline=EDGE, width=2)
+        # the scene's measured MaxFALL, on a dark pill inside the
+        # frame's foot (the landscape build labels under the strip;
+        # the tall frame's row pitch has no room for a label line)
+        lab = f"{peak:,} nits"
+        lw = tw(f_tick, lab)
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(lay).rounded_rectangle(
+            [cx + 4, cy + CELL_H - 26, cx + 16 + lw, cy + CELL_H - 4], 6,
+            fill=(10, 10, 14, int(190 * sa)))
+        im.alpha_composite(lay)
+        dr = ImageDraw.Draw(im)
+        text_a(im, (cx + 10, cy + CELL_H - 22), lab, f_tick, MUT, sa)
+    # ---- bottom-zone lines (successive lines end-gated, M2) -----
     if not dynamic and A[3] <= t < A[6]:
-        text_a(im, (48, 826),
+        text_a(im, (W / 2, 1006),
                "Candlelight squeezed into the bottom of the range",
-               f_sm, RED, a_in(A[3], 0.7))
+               f_sm, RED, a_in(A[3], 0.7), anchor="mm")
     if A[4] <= t < A[5]:
-        text_a(im, (W / 2, 1040), "The description is true.", f_lab, FG,
+        text_a(im, (W / 2, 1052), "The description is true.", f_lab, FG,
                a_in(A[4], 0.6), anchor="mm")
     if A[5] <= t < A[6]:
-        text_a(im, (W / 2, 1040), "It is just true about the wrong scene.",
+        text_a(im, (W / 2, 1052), "It is just true about the wrong scene.",
                f_lab, FG, a_in(A[5], 0.6), anchor="mm")
     if A[6] <= t < A[8]:
         ba = a_in(A[6], 0.7)
@@ -753,66 +1080,118 @@ def pbeat3(t):
               GREEN, chip_env(t, word_onset(3, 6, 21), hold=3.6))
     return im
 
+
 # ==================================================================
-# PORTRAIT BEAT 4 — An extra layer
+# PORTRAIT BEAT 4 — An extra layer (over plate-tvroom, two TV
+# panels)
 # ==================================================================
+# The stream cycle: real plates, in sync on both sets. Peaks are
+# the whole-plate measured MaxFALL values.
+STREAM4 = [("plate-window.mp4", 572), ("plate-candles.mp4", 249),
+           ("plate-fireworks.mp4", 412)]
+
+def _envelope(im, box, edge, a):
+    """An envelope bar over a plate: drawn on its own layer and
+    composited at alpha `a`."""
+    if a <= 0.01:
+        return
+    x0, y0, x1, y1 = [int(v) for v in box]
+    lay = Image.new("RGBA", (x1 - x0, y1 - y0), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(lay)
+    dr.rounded_rectangle([0, 0, x1 - x0 - 1, y1 - y0 - 1], 10,
+                         fill=(26, 26, 34, 255), outline=tuple(edge) + (255,),
+                         width=2)
+    if a < 0.999:
+        lay.putalpha(lay.split()[3].point(lambda v: int(v * a)))
+    im.alpha_composite(lay, (x0, y0))
+
 def pbeat4(t):
     A = anchors(4)
-    im = Image.new("RGBA", (W, H), BG + (255,))
+    # the room: plate-tvroom, punch-dimmed
+    im = bg_plate("plate-tvroom.mp4", t, seg_dur(4), lut=DIM_LUT_ROOM)
     dr = ImageDraw.Draw(im)
     f_lab = F(FB, 22); f_sm = F(FR, 18); f_tick = F(FR, 14)
 
     def a_in(start, dur=0.7):
         return ease((t - start) / dur)
+    # ================= phase 1: one stream, two envelopes =========
     if t < A[2]:
         u_out = ease((t - (A[2] - 0.45)) / 0.45) if t >= A[2] - 0.45 else 0.0
         base_a = 1.0 - u_out
-        panel_box(dr, (60, 170, 660, 214), fill=mix(BG, (26, 26, 34), base_a),
-                  edge=mix(BG, GOLD, base_a), width=2)
+        _envelope(im, (60, 170, 660, 214), GOLD, base_a)
         text_a(im, (84, 182),
                "Static Metadata — ST 2086 · MaxCLL · MaxFALL", f_sm,
                mix(BG, FG, base_a))
         card = (60, 230, 660, 480)
-        paste_scene(im, card, "day", alpha=base_a)
+        frames = plate_frames("plate-window.mp4", (600, 250))
+        fr = frames[_pingpong_idx(t, 12.0, len(frames))]
+        if base_a < 0.999:
+            fr = fr.convert("RGBA")
+            fr.putalpha(fr.split()[3].point(lambda v: int(v * base_a)))
+        im.alpha_composite(fr.convert("RGBA"), (card[0], card[1]))
+        dr = ImageDraw.Draw(im)
         dr.rectangle(card, outline=mix(BG, FG, base_a), width=3)
-        panel_box(dr, (60, 496, 660, 536), fill=mix(BG, (26, 26, 34), base_a),
-                  edge=mix(BG, CYAN, base_a), width=2)
-        text_a(im, (84, 507), "Dynamic metadata — per scene", f_sm,
-               mix(BG, FG, base_a))
+        _envelope(im, (60, 496, 660, 536), CYAN, base_a)
+        text_a(im, (84, 507), "Dynamic metadata — a fresh description "
+               "at every cut", f_sm, mix(BG, FG, base_a))
         if t >= A[1]:
+            # scrim behind the line: in the tall cover-crop the
+            # room's own TV picture is bright green behind it (M3)
+            la = a_in(A[1], 0.7) * base_a
+            if la > 0.01:
+                lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+                ImageDraw.Draw(lay).rounded_rectangle(
+                    [118, 556, 602, 604], 12, fill=(8, 8, 12, int(150 * la)))
+                im.alpha_composite(lay)
+                dr = ImageDraw.Draw(im)
             text_a(im, (W / 2, 580), "The same PQ picture — plus a layer",
                    f_sm, mix(BG, MUT, base_a), anchor="mm")
         return im
-    # phase 2
+    # ================= phase 2: two televisions ===================
     def env_icon(box, label, edge, a):
-        panel_box(dr, box, fill=mix(BG, (26, 26, 34), a),
-                  edge=mix(BG, edge, a), width=2)
-        text_a(im, ((box[0] + box[2]) / 2, (box[1] + box[3]) / 2), label,
-               f_tick, mix(BG, FG, a), anchor="mm")
-    text_a(im, (198, 168), "HDR10", f_lab, FG, anchor="mm")
-    text_a(im, (522, 168), "HDR10+", f_lab, FG, anchor="mm")
-    env_icon((48, 196, 190, 228), "static", GOLD, 1.0)
+        _envelope(im, box, edge, a)
+        if a > 0.01:
+            text_a(im, ((box[0] + box[2]) / 2, (box[1] + box[3]) / 2),
+                   label, f_tick, FG, a, anchor="mm")
+    # labels — on dark pills: the room's own television is bright
+    # behind the text and would wash white text out (M3)
+    for cx in (198, 522):
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(lay).rounded_rectangle(
+            [cx - 88, 160, cx + 88, 204], 12, fill=(10, 10, 14, 205))
+        im.alpha_composite(lay)
+    dr = ImageDraw.Draw(im)
+    text_a(im, (198, 182), "HDR10", f_lab, FG, anchor="mm")
+    text_a(im, (522, 182), "HDR10+", f_lab, FG, anchor="mm")
+    env_icon((48, 210, 190, 242), "Static Metadata", GOLD, 1.0)
     drop = ease((t - A[2]) / 0.9) if t >= A[2] else 0.0
-    env_icon((200, 196 + int(30 * drop), 342, 228 + int(30 * drop)),
+    env_icon((200, 210 + int(30 * drop), 342, 242 + int(30 * drop)),
              "Dynamic Layer", CYAN, 1.0 - drop)
     r_a = a_in(A[4], 0.6)
-    env_icon((372, 196, 514, 228), "static", GOLD, 1.0)
-    env_icon((524, 196, 666, 228), "dynamic", CYAN, r_a)
-    kinds = ["candle", "room", "explosion"]
-    peaks = [120, 300, 4000]
+    env_icon((372, 210, 514, 242), "Static Metadata", GOLD, 1.0)
+    env_icon((524, 210, 666, 242), "Dynamic Metadata", CYAN, r_a)
+    # televisions: the same stream frame on both, in sync — the
+    # HDR10 set graded through the one fixed curve, the HDR10+ set
+    # re-graded through the current scene's own curve.
     cyc = int((t - A[2]) / 3.4) % 3
-    kind, speak = kinds[cyc], peaks[cyc]
+    sname, speak = STREAM4[cyc]
+    frames = plate_frames(sname, (280, 200))
+    raw_fr = frames[_pingpong_idx(t, 12.0, len(frames))]
     for x0, is_plus in ((48, False), (372, True)):
         box = (x0, 250, x0 + 300, 470)
         panel_box(dr, box, fill=PANEL, edge=EDGE, width=2)
         scr = (x0 + 10, 260, x0 + 290, 460)
-        paste_scene(im, scr, kind)
+        lut = scene_lut(speak) if is_plus else LUT_STATIC
+        im.alpha_composite(grade(raw_fr, lut).convert("RGBA"),
+                           (scr[0], scr[1]))
+        dr = ImageDraw.Draw(im)
         dr.rectangle(scr, outline=EDGE, width=2)
-        mp = (x0 + 20, 270, x0 + 140, 330)
+        # mini curve plot inside the screen, top-left
+        mp = (x0 + 20, 270, x0 + 180, 340)
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         ImageDraw.Draw(lay).rounded_rectangle(
-            [mp[0] - 5, mp[1] - 5, mp[2] + 5, mp[3] + 8], 6,
-            fill=(10, 10, 14, 170))
+            [mp[0] - 5, mp[1] - 5, mp[2] + 5, mp[3] + 38], 6,
+            fill=(10, 10, 14, 220))
         im.alpha_composite(lay)
         dr = ImageDraw.Draw(im)
         def MX(v, top): return mp[0] + (mp[2] - mp[0]) * v / top
@@ -823,26 +1202,42 @@ def pbeat4(t):
                 du = clamp((t - A[3]) / 1.4)
                 n = max(2, int(49 * ease_out(du)))
                 pts = [(MX(4000.0 * i / 48, MASTER_PEAK),
-                        MY(_static3(4000.0 * i / 48))) for i in range(n)]
+                        MY(_static_curve(4000.0 * i / 48))) for i in range(n)]
                 if len(pts) > 1:
                     dr.line(pts, fill=CYAN, width=3)
+                text_a(im, (mp[0], mp[3] + 14), "One Fixed Curve",
+                       F(FR, 12), MUT, a_in(A[3], 0.6))
         else:
             if t >= A[4]:
                 cut_t = A[2] + (int((t - A[2]) / 3.4)) * 3.4
                 du = clamp((t - max(cut_t, A[4])) / 0.9)
                 n = max(2, int(49 * ease_out(du)))
-                pts = [(MX(speak * i / 48, speak),
-                        MY(_scene_curve(speak * i / 48, speak)))
+                pts = [(MX(4000.0 * i / 48, MASTER_PEAK),
+                        MY(_scene_curve(4000.0 * i / 48, speak)))
                        for i in range(n)]
                 if len(pts) > 1:
                     dr.line(pts, fill=GREEN, width=3)
+                text_a(im, (mp[0], mp[3] + 14),
+                       f"Re-drawn — peak {speak:,}", F(FR, 12), MUT, r_a)
     if A[2] <= t < A[5]:
         na = a_in(A[2], 0.7)
+        # dark pills behind the notes: in the tall cover-crop the
+        # room's TV picture is bright behind them (M3)
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(lay).rounded_rectangle(
+            [48, 478, 348, 530], 10, fill=(8, 8, 12, int(165 * na)))
+        im.alpha_composite(lay)
+        dr = ImageDraw.Draw(im)
         text_a(im, (198, 492), "Ignores the dynamic layer", f_tick, MUT,
                na, anchor="mm")
         text_a(im, (198, 514), "Static Fallback", f_tick, MUT, na,
                anchor="mm")
     if A[4] <= t < A[5]:
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(lay).rounded_rectangle(
+            [372, 478, 672, 530], 10, fill=(8, 8, 12, int(165 * r_a)))
+        im.alpha_composite(lay)
+        dr = ImageDraw.Draw(im)
         text_a(im, (522, 492), "Reads the layer too", f_tick, MUT, r_a,
                anchor="mm")
         text_a(im, (522, 514), "Re-plans at every scene", f_tick, MUT,
@@ -870,6 +1265,13 @@ def pbeat4(t):
     return im
 
 if __name__ == "__main__":
+    assert abs(pq_eotf(0.5) - 92.6) < 2.0, pq_eotf(0.5)
+    assert abs(_planned(FILM_MAXCLL) - TV_PEAK) < 2.0, _planned(FILM_MAXCLL)
+    assert abs(_static_curve(MASTER_PEAK) - TV_PEAK) < 2.0, \
+        _static_curve(MASTER_PEAK)
+    assert abs(_scene_curve(4000, 249) - TV_PEAK) < 2.0
+    assert abs(_scene_curve(249, 249) - 500.0) < 2.0
+    print("curve anchors OK")
     only = os.environ.get("ONLY_BEATS")
     beats = [int(x) for x in only.split(",")] if only else [1, 2, 3, 4]
     for b in beats:

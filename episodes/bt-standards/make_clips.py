@@ -176,7 +176,7 @@ def name_chip(dr,x,y,w,name,sub,edge,a):
     """Timed name plate for a spoken standard designation (Dec 5, 2026):
     dark rounded chip in the family clips' card language — designation in
     bold white, small caption under it, outline in the standard's card
-    colour — fading/rising in with alpha a (0..1)."""
+    color — fading/rising in with alpha a (0..1)."""
     if a<=0: return
     def _b(c1,c2): return tuple(int(c1[i]+(c2[i]-c1[i])*a) for i in range(3))
     y=y+int((1-ease(a))*10)

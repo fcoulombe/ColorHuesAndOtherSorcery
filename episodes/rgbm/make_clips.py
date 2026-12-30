@@ -8,18 +8,18 @@ from the ASR sentence anchors in timings.json:
   Beat 1 — an HDR gradient (readouts 6.0 and 24.0) runs into an
   eight-bit wall and clips flat white; the divide animates: the value
   bar shrinks into the storable range as a multiplier chip peels off
-  the colour and slides into the texel's alpha slot (texel drawn as
+  the color and slides into the texel's alpha slot (texel drawn as
   four channels R, G, B, A); at the sampler the chip pops back out,
   one multiply flashes, and the brightness bar springs back.
   Beat 2 — RGBE and RGBM format cards side by side (the E tile flips
-  to M); the decode formula "colour = stored x (alpha x max)" as
+  to M); the decode formula "color = stored x (alpha x max)" as
   on-screen text; a "Maximum range" slider sweeping up (ceiling rises,
   a smooth dark ramp breaks into bands) and back down (bands melt,
   bright values clip); a hue strip whose brightness sweeps while its
   hue never moves.
-  Beat 3 — a bright texel and a dark texel with their stored colours
+  Beat 3 — a bright texel and a dark texel with their stored colors
   and multipliers; the hardware path averages the ENCODED numbers and
-  decodes to a plainly wrong fringe colour; the correct path decodes
+  decodes to a plainly wrong fringe color; the correct path decodes
   first, then averages the light; the two results sit side by side,
   the wrong one stamped as the price of the trick; a mip pyramid
   inherits the same error.
@@ -258,7 +258,7 @@ BAND = _bottom_band()
 
 def _wrong_frame(img):
     """A full plate frame read wrong — the wrong_arr treatment (red
-    off, brightness off, saturated colour muted) applied to footage:
+    off, brightness off, saturated color muted) applied to footage:
     the same numbers, misunderstood."""
     a = np.asarray(img.convert("RGB")).astype(np.float32) / 255.0
     lum = (a @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32))[..., None]
@@ -468,11 +468,11 @@ def beat2(t):
     if t < A[3]:
         text_a(im, (110, 84), "The idea is older than it sounds", f_big, FG,
                ease(t / 0.8))
-        _format_card(dr, im, 110, 170, "Three colour bytes + shared exponent",
+        _format_card(dr, im, 110, 170, "Three color bytes + shared exponent",
                      "E", (120, 90, 30), "RGBE — Radiance")
         flip = ease((t - A[2]) / 0.8) if t >= A[2] else 0.0
         fourth = "M" if flip > 0.5 else "E"
-        _format_card(dr, im, 680, 170, "Three colour bytes + shared multiplier",
+        _format_card(dr, im, 680, 170, "Three color bytes + shared multiplier",
                      fourth, mix((120, 90, 30), (30, 110, 130), flip), "RGBM")
         arrow(dr, (608, 275), (672, 275), GOLD, 4, 14)
         if t >= A[1]:
@@ -486,7 +486,7 @@ def beat2(t):
         return im
 
     if t < A[5]:
-        text_a(im, (110, 110), "Stored = true colour ÷ multiplier", f_lab, FG,
+        text_a(im, (110, 110), "Stored = true color ÷ multiplier", f_lab, FG,
                ease((t - A[3]) / 0.6))
         text_a(im, (110, 158), "Alpha holds the multiplier itself, scaled against a maximum you choose",
                f_sm, MUT, ease((t - A[3]) / 0.6))
@@ -494,7 +494,7 @@ def beat2(t):
             fa = ease((t - A[4]) / 0.7)
             panel_box(dr, (190, 300, 1090, 430))
             text_a(im, (W / 2, 348), "Decode is one multiply:", f_lab, MUT, fa, anchor="mm")
-            text_a(im, (W / 2, 398), "Colour = stored × (alpha × max)", F(FB, 38),
+            text_a(im, (W / 2, 398), "Color = stored × (alpha × max)", F(FB, 38),
                    GOLD, fa, anchor="mm")
         return im
 
@@ -598,7 +598,7 @@ def beat3(t):
     dr = ImageDraw.Draw(im)
     f_lab = F(FB, 26); f_sm = F(FR, 21); f_big = F(FB, 32); f_tick = F(FR, 19)
 
-    text_a(im, (110, 72), "Two neighbouring texels", f_big, FG, ease(t / 0.7))
+    text_a(im, (110, 72), "Two neighboring texels", f_big, FG, ease(t / 0.7))
     _texel_card(dr, im, 110, 120, "Bright texel", A_ST, A_M, A_TRUE, ease(t / 0.7))
     _texel_card(dr, im, 840, 120, "Dark texel", B_ST, B_M, B_TRUE,
                 ease((t - A[1]) / 0.7) if t >= A[1] else 0.0)
@@ -610,7 +610,7 @@ def beat3(t):
 
     if t < A[3]:
         if t >= A[2]:
-            text_a(im, (W / 2, 420), "The hardware averages the stored values — colours and multipliers, separately",
+            text_a(im, (W / 2, 420), "The hardware averages the stored values — colors and multipliers, separately",
                    f_lab, FG, ease((t - A[2]) / 0.7), anchor="mm")
         return im
 

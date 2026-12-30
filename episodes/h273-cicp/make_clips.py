@@ -35,7 +35,7 @@ overlap: each chip's window ends where the next begins (Context.md
 standard 18).
 
 All text is white / light grey (series rule, Nov 29, 2026: no orange
-text inside episodes); colour is carried by diagram elements only.
+text inside episodes); color is carried by diagram elements only.
 PIL + numpy + stdlib only (the Mac build must run this).
 
 Beats 1 and 4 reworked Dec 14, 2026 (owner's cinematic-footage-first
@@ -164,7 +164,7 @@ def name_chip(im, x, y, name, sub, edge, a):
     """Timed name plate for a spoken standard designation (Dec 5,
     2026 standing rule): dark (26,26,34) rounded chip — designation
     in bold white 30 px, muted 18 px caption under it, 3 px outline
-    in a standard colour — fading in over 0.35 s with a 10 px rise.
+    in a standard color — fading in over 0.35 s with a 10 px rise.
     `a` is the envelope from chip_env()."""
     if a <= 0:
         return
@@ -222,7 +222,7 @@ def wrong_arr(a):
     """The same numbers read wrong: red off, brightness off, muted."""
     a = a.copy()
     lum = (a @ np.array([0.2126, 0.7152, 0.0722]))[..., None]
-    a = lum + (a - lum) * 0.55          # saturated colour lands muted
+    a = lum + (a - lum) * 0.55          # saturated color lands muted
     a[..., 0] *= 0.72                    # the wrong red
     a = a * 0.92 + 0.10                  # the wrong brightness (lifted, flat)
     return np.clip(a, 0, 1)
@@ -367,7 +367,7 @@ BAND = _bottom_band()
 
 def _wrong_frame(img):
     """A full plate frame read wrong — the wrong_arr treatment (red
-    off, brightness off, saturated colour muted) applied to footage:
+    off, brightness off, saturated color muted) applied to footage:
     the same numbers, misunderstood."""
     a = np.asarray(img.convert("RGB")).astype(np.float32) / 255.0
     lum = (a @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32))[..., None]

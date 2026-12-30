@@ -60,7 +60,7 @@ def _contains(poly,pts):
     on exactly one pixel whose chromaticity sits within 1.6e-16 of
     the locus edge (a last-ulp coin flip in either implementation),
     which reshuffles beat 2's seeded 4,000-dot subsample — same
-    cloud, same colours, statistically identical dot placement."""
+    cloud, same colors, statistically identical dot placement."""
     poly=np.asarray(poly,dtype=np.float64)
     x=pts[:,0]; y=pts[:,1]
     inside=np.zeros(len(pts),dtype=bool)
@@ -109,7 +109,7 @@ def _xy2rgb(x,y):
 _PATCH=None
 def _locus_patch():
     """Filled-diagram raster for xy x in [0,0.75], y in [0,0.85] at CSC —
-    pixel-identical colour math to the landscape base_chroma()."""
+    pixel-identical color math to the landscape base_chroma()."""
     global _PATCH
     if _PATCH is not None: return _PATCH
     pw,ph=round(0.75*CSC),round(0.85*CSC)
@@ -125,10 +125,10 @@ def _locus_patch():
 def _P(x,y): return (COX+x*CSC,COY-y*CSC)
 _CLOUD=None
 def _cloud_dots_panel():
-    """Beat 2's pixel cloud at panel scale: the photo's colours
+    """Beat 2's pixel cloud at panel scale: the photo's colors
     plotted at their chromaticities — the same Rec. 2020 read of
     stills/photo-market.png as make_clips.py's beat-2 cloud —
-    subsampled for the small patch. Returns (x, y, colour, inside)
+    subsampled for the small patch. Returns (x, y, color, inside)
     tuples in the clip's settled state: inside dots veiled (x0.6),
     outside dots lit (x1.4)."""
     global _CLOUD
@@ -202,7 +202,7 @@ def p3(im,dr):
     # belongs to the gamut beats (p2 / p_remap keep theirs). The
     # footer stays as words, echoing the narration's closing line.
     # Nov 29, 2026 (accompaniment rework): the landscape card now
-    # opens with the 1931 colour-matching sequence (Ep4's lab +
+    # opens with the 1931 color-matching sequence (Ep4's lab +
     # plotting footage) before the diagram — FOOT1 mirrors that
     # mapping story; the ruling line moves to FOOT2, unchanged.
     # Dec 6, 2026 (terminology restructure): the panel names the
@@ -233,7 +233,7 @@ def p5(im,dr):
     # Mirror the landscape card's black-body heating sequence
     # (Nov 29, 2026 accompaniment rework): a small legend in the
     # free zone left of the locus patch — glow dots in the real
-    # Planckian colours (same table as make_clips.py's BB) at the
+    # Planckian colors (same table as make_clips.py's BB) at the
     # temperatures the sequence passes through.
     dr.text((48,560),"A black body,",font=F(FR,20),fill=MUT)
     dr.text((48,584),"heated:",font=F(FR,20),fill=MUT)

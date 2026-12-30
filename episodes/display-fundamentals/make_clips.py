@@ -325,7 +325,7 @@ def beat2_frame(tsec, W, H):
 #   10.30  PHOSPHOR SCREEN / Painted one scanline at a time
 #          (the ASR phosphor onset; the plate's real phosphor dots
 #          replace the cutaway's drawn triad inset from here on)
-#   17.70  Excellent, near-perfect blacks / Excellent colour
+#   17.70  Excellent, near-perfect blacks / Excellent color
 #          (word share of sentence 3 from the 15.15 s sentence start)
 #   22.00  No fixed native resolution (word share, same sentence)
 #   32.50  Limited maximum resolution (word share of sentence 4)
@@ -512,12 +512,12 @@ def _b2_text_c(im, cx, cy, text, size, bold, col, alpha):
 
 
 # Overlay events over the plate: (t_in, t_out, lines) with lines as
-# (text, landscape size, portrait size, bold, colour). Fades: 0.5 s
+# (text, landscape size, portrait size, bold, color). Fades: 0.5 s
 # in, 0.6 s out ending at t_out.
 _B2_OVL = [
     (10.30, 15.15, [("PHOSPHOR SCREEN", 30, 28, True, FG),
                     ("Painted one scanline at a time", 22, 20, False, MUT)]),
-    (17.70, 22.00, [("Excellent, near-perfect blacks · Excellent colour",
+    (17.70, 22.00, [("Excellent, near-perfect blacks · Excellent color",
                      25, 20, True, FG)]),
     (22.00, 27.03, [("No fixed native resolution", 27, 23, True, FG)]),
     (32.50, 35.50, [("Limited maximum resolution", 27, 23, True, FG)]),

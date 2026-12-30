@@ -51,7 +51,7 @@ def dur(path):
 from PIL import Image as _Image, ImageDraw as _ImageDraw, ImageFont as _ImageFont  # noqa: E402
 
 HEADERS = ["Optic and Lenses", "Luminance", "Candela", "Exposure",
-           "F-Number", "Exposure Range", "White Balance"]
+           "F-Number", "Exposure Range", "The Road Ahead"]
 HDR_DIR = os.path.join(HERE, "headers")
 os.makedirs(HDR_DIR, exist_ok=True)
 _FB = ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if os.path.exists("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf") else os.path.expanduser("~/Library/Fonts/DejaVuSans-Bold.ttf"))

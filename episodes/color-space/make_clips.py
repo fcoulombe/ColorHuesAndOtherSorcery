@@ -134,15 +134,15 @@ def b2(dr,t):
 # The photo (stills/photo-market.png, a generated market scene) is
 # interpreted as a wide-gamut (Rec. 2020) image — the standard
 # gamut-demo construction — so its most saturated cyans/greens/reds
-# genuinely land outside the sRGB triangle; dot colours are the
-# photo's own displayed colours. Staging (segment seconds; ASR
+# genuinely land outside the sRGB triangle; dot colors are the
+# photo's own displayed colors. Staging (segment seconds; ASR
 # onsets in pilot-ab/asr-onsets.json): photo fades in from 0.7 s;
 # pixels stream 5.28 -> ~15.9 s ("That reachable set is its gamut");
 # the sRGB triangle draws 10.50 -> 12.94 ("we draw the gamut as a
 # triangle"); mix point + R/G/B bars 16.70 -> 20.96 ("by mixing its
 # three primaries"); at 20.96 ("Every point outside") the triangle's
 # interior veils down and the outside dots light up in their own
-# colours; the x/y probe lands at 25.72 ("locate"), the x dashes +
+# colors; the x/y probe lands at 25.72 ("locate"), the x dashes +
 # label at 29.15, the y dashes + label at 29.70.
 PHOTO2=os.path.join(HERE,"stills","photo-market.png")
 def _seg_dur(beat):
@@ -150,7 +150,7 @@ def _seg_dur(beat):
     return float(json.loads(out.stdout)["format"]["duration"])/0.92
 def _cloud_dots():
     """Sample the photo once: per-dot photo position (fractions of
-    the photo rect), chromaticity, displayed colour, in/out of the
+    the photo rect), chromaticity, displayed color, in/out of the
     sRGB triangle. Deterministic (fixed seeds) — the same dot set
     the pilot used (11,000 dots)."""
     photo=Image.open(PHOTO2).convert("RGB")
@@ -259,7 +259,7 @@ def _cloud_draw(dots,base,L):
                 im.paste(ph,(pr[0],pr[1]))
                 dr0=ImageDraw.Draw(im)
                 dr0.rectangle([pr[0]-2,pr[1]-2,pr[0]+pr[2]+2,pr[1]+pr[3]+2],outline=(120,120,128),width=2)
-                if t<12.0: dr0.text(L["photo_cap"],"One photo — every colour in it",font=F(FR,25),fill=MUT)
+                if t<12.0: dr0.text(L["photo_cap"],"One photo — every color in it",font=F(FR,25),fill=MUT)
         # stamp newly landed dots into the persistent layer
         new=(t>=t0+flight)&~stamped
         for i in np.where(new)[0]: stamp(ex[i],ey[i],col[i]); stamped[i]=True
@@ -292,7 +292,7 @@ def _cloud_draw(dots,base,L):
                 dr.rectangle([L["bar_x"],y+4,L["bar_x"]+max(4,v*340),y+30],fill=c)
         # outside dots lit (from 20.96): the triangle's interior is
         # veiled down and the outside dots light up in their own
-        # colours, pulsing — no rings (in the pilot they merged into
+        # colors, pulsing — no rings (in the pilot they merged into
         # a white band where the cloud hugs the triangle edges).
         if t>=20.96:
             dr.polygon([P2(x,y) for x,y in SRGB],fill=(10,10,14,115))
@@ -508,8 +508,8 @@ class _Seq:
         return self.cache[k]
 
 # ---- Planckian helpers (beats 6): standard CIE Planckian-locus
-# chromaticities, log-T interpolation; colours via the episode's
-# own xy2rgb so the glow matches the diagram's colour math. ----
+# chromaticities, log-T interpolation; colors via the episode's
+# own xy2rgb so the glow matches the diagram's color math. ----
 BB = [(1000, (0.6527, 0.3444)), (1200, (0.6257, 0.3586)),
       (1500, (0.5857, 0.3931)), (1800, (0.5490, 0.4079)),
       (2000, (0.5267, 0.4133)), (2500, (0.4770, 0.4137)),
@@ -556,7 +556,7 @@ def _pline_frac(dr, pts, col, width, frac):
 
 # ---- Beat 3: the chromaticity diagram — the Ep4 XYZ mapping
 # sequence accompanies the beat (owner's direction): the 1931 lab
-# (scientists at the colour-matching apparatus) and the plotting
+# (scientists at the color-matching apparatus) and the plotting
 # hands first, then the triangle-free diagram. Dec 6, 2026
 # TERMINOLOGY RESTRUCTURE (owner correction): the diagram is the
 # chromaticity diagram; the spectral locus is ONLY its curved
@@ -651,12 +651,12 @@ def render_beat3():
 # near-dark to a 6500 K daylight-white glow, the temperature
 # readout counting with it; on "D50 is warmer, at 5000 Kelvin"
 # (16.59, "5000" at 18.35) the slug eases down to a 5000 K warm
-# glow; on "Those numbers are colour temperatures: the colour of
+# glow; on "Those numbers are color temperatures: the color of
 # a black body heated until it glows" (20.52-25.28) the diagram
 # returns and a point travels the Planckian curve 1800 -> 10000 K
 # with the glow disc + readout, then settles at D65 for the
 # closing passage; "Wrong white -> wrong colors" lands on its
-# narration (34.74). Glow colours are real Planckian colours
+# narration (34.74). Glow colors are real Planckian colors
 # (BB table + xy2rgb); the diagram point rides the episode's own
 # PL polyline. ----
 _PL_T = [1800, 2500, 3200, 5000, 6500, 8000, 10000]
@@ -711,7 +711,7 @@ def _slug(t):
     T = _slug_T(t)
     col = _bb_rgb(T)
     heat = min(1, max(0, (T - 800) / 5700))       # brightness ramp
-    mix = min(1, max(0, (T - 800) / 1500))        # metal -> glow colour
+    mix = min(1, max(0, (T - 800) / 1500))        # metal -> glow color
     im = Image.new("RGB", (W, H), (12, 12, 16))
     spr, alp = _glow_sprite(T)
     arr = np.asarray(im).astype(np.float32)
@@ -724,7 +724,7 @@ def _slug(t):
     for gx in range(450, 850, 50):
         dr.line([gx, 486, gx, 540], fill=(52, 52, 60), width=6)
     dr.rectangle([470, 540, 810, 552], fill=(40, 40, 46))
-    # the slug: cold metal grey warming into the black-body colour
+    # the slug: cold metal grey warming into the black-body color
     body = _lerp3((58, 58, 64),
                   tuple(int(c * (0.35 + 0.65 * heat)) for c in col), mix)
     core = _lerp3((74, 74, 82),
@@ -746,7 +746,7 @@ def _slug(t):
     f2 = F(FR, 27)
     dr.text((1200 - dr.textlength(lab, font=f2), 190), lab,
             font=f2, fill=lc)
-    dr.text((60, 660), "Colour temperature — the colour of a heated black body",
+    dr.text((60, 660), "Color temperature — the color of a heated black body",
             font=F(FR, 24), fill=MUT)
     return im
 

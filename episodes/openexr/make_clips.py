@@ -15,8 +15,9 @@ diagrammatic and stay drawn:
   Software Foundation beats as band lines and chips.
   Beat 2 — the generated VFX-suite plate under the channel stack:
   typed channel rows (Half / Float 32 / UInt), layer brackets,
-  the two stereo views, and the header-as-notebook panel with the
-  Rec.709 default stamp.
+  and the header-as-notebook panel with the Rec.709 default stamp.
+  (The stereo-views sentence and its panels were cut in the
+  Dec 30, 2026 trim.)
   Beat 3 — drawn layout diagrams: the scanline fill, the tile
   grid with its jumped-to patch, the in-file mip chain, the
   multi-part stack, and the deep pixel's sample list on a depth
@@ -24,8 +25,11 @@ diagrammatic and stay drawn:
   Beat 4 — the generated film-scanner plate under the compression
   shelf (Piz's 35-55% band, Zip and run-length bars, B44's fixed
   44%, PXR24's 32->24 trim, DWA's quality dial, the ACES chip),
-  then the drawn Radiance shape card for the closing callback
-  (shape only — the mechanism is RGBM's own episode).
+  then the drawn Radiance shape card for the closing look-back
+  (shape only — the mechanism is RGBM's own episode): the tiles
+  shrink into a GPU texture for RGBM, grow back for "this format
+  never has to smuggle", and the close hands forward to BC6H
+  (Dec 30, 2026 handoff fix).
 
 PIL + numpy + stdlib only (the Mac build must run this). Plates
 are read through the PlateReader below and ping-ponged so there
@@ -124,6 +128,24 @@ def _band_fit(im, y, s, alpha, size=26, max_w=1170):
 
 def tw(font, text):
     return _scratch.textlength(text, font=font)
+
+
+# The build overlays the beat's header pill over the clip's first
+# ~2.9 s (build_umbrella SEG_HDR_FILTER: fade in 0-0.3 s, fade out
+# st=2.6 d=0.3; pill y 26..130, centred). Any in-scene text in the
+# top zone must stay at alpha 0 until the pill is gone, however wide
+# or off-centre it is: gate it with hdr_gate(). (Dec 27, 2026
+# mechanism, doc-review/text-fix-patterns-2026-12-27.md M1; applied
+# to this episode Dec 30, 2026 — the prep audit found the pill
+# striking through the beat-1 and beat-2 opening lines.)
+HDR_CLEAR = 3.0  # first local second at which top-zone text may appear
+
+
+def hdr_gate(t, fade=0.8):
+    """0 until the header pill has fully faded out (2.9 s), then an
+    eased fade-in. Multiply into the alpha of every beat-start
+    headline / top-zone element."""
+    return ease((t - HDR_CLEAR) / fade)
 
 def panel_box(dr, box, fill=PANEL, edge=EDGE, r=14, width=2):
     dr.rounded_rectangle(box, r, fill=fill, outline=edge, width=width)
@@ -359,40 +381,40 @@ def beat1(t):
     _paste_top_band(im, ease(t / 0.8))
     if t < A[5]:
         text_a(im, (110, 84), "Half float needed a home on disk", f_big, FG,
-               ease(t / 0.8))
+               hdr_gate(t))
     else:
         text_a(im, (110, 84), "Why did a film studio's house format win?",
                f_big, FG, ease((t - A[5]) / 0.6))
-    w_exr = word_start(1, 1, 12)   # "OpenEXR."
+    w_exr = word_start(1, 1, 6)   # "OpenEXR."
     if t >= w_exr:
         _chip(im, dr, (856, 128, 1170, 216), "OpenEXR",
               "Half float's file home", ease((t - w_exr) / 0.6))
     if t >= A[2] and t < A[3]:
         _paste_band(im, ease((t - A[2]) / 0.6))
         _band_fit(im, 610,
-                  "Industrial Light & Magic — built for movie production, open source since 2003",
+                  "Built for its own pictures — work began in 1999, open source since 2003",
                   ease((t - A[2]) / 0.6))
     if t >= A[3] and t < A[4]:
         _paste_band(im, ease((t - A[3]) / 0.6))
         _band_fit(im, 610,
-                  "Work began in 1999 — the studio has reached for it on every production since",
+                  "The studio has reached for it on every production since",
                   ease((t - A[3]) / 0.6))
     if t >= A[4] and t < A[5]:
-        w_aw = word_start(1, 4, 29)   # "Academy" (Award)
+        w_aw = word_start(1, 4, 25)   # "Academy" (Award)
         if t >= w_aw:
             _chip(im, dr, (110, 128, 470, 216), "Academy Award",
                   "For technical achievement", ease((t - w_aw) / 0.6))
         _paste_band(im, ease((t - A[4]) / 0.6))
-        _band_fit(im, 592, "Given away under a free licence —",
+        _band_fit(im, 592, "Given away — and the industry took it:",
                   ease((t - A[4]) / 0.6))
-        _band_fit(im, 636, "today kept in the open, by the Academy Software Foundation",
+        _band_fit(im, 636, "today the Academy Software Foundation looks after it",
                   ease((t - A[4] - 0.5) / 0.6))
     if t >= A[6]:
         _paste_band(im, ease((t - A[6]) / 0.6))
         _band_fit(im, 592,
                   "Film needed both ends at once — the range of scanned film and rendered light,",
                   ease((t - A[6]) / 0.6))
-        _band_fit(im, 636, "with fine steps where the eye looks for them",
+        _band_fit(im, 636, "with fine steps where the eye looks",
                   ease((t - A[6] - 0.5) / 0.6))
     return im
 
@@ -425,7 +447,7 @@ def beat2(t):
     f_lab = F(FB, 26); f_sm = F(FR, 21); f_big = F(FB, 32)
     _paste_top_band(im, ease(t / 0.8))
     text_a(im, (110, 84), "A file is not limited to four channels", f_big,
-           FG, ease(t / 0.8))
+           FG, hdr_gate(t))
     x0, rw = 640, 530
     rows = [
         ("Color — R · G · B", "Half", CYAN),
@@ -434,7 +456,7 @@ def beat2(t):
         ("Mattes", "Half", CYAN),
         ("Object IDs", "UInt", GREEN),
     ]
-    n_rows = 2 if t < A[1] else (5 if t < A[5] else 5)
+    n_rows = 2 if t < A[1] else 5
     for i, (nm, tp, col) in enumerate(rows[:n_rows]):
         ra = ease((t - (0.4 if i < 2 else A[1]) - (0 if i < 2 else (i - 2) * 0.45)) / 0.5) \
             if i >= 2 else ease((t - 0.4 - i * 0.5) / 0.5)
@@ -442,7 +464,7 @@ def beat2(t):
     if t >= A[2] and t < A[3]:
         _paste_band(im, ease((t - A[2]) / 0.6))
         _band_fit(im, 610,
-                  "Each channel picks its own type — a value names a thing, or measures it",
+                  "Each channel picks its type — half for color, float for depth, integers for labels",
                   ease((t - A[2]) / 0.6))
     if t >= A[3] and t < A[4]:
         la = ease((t - A[3]) / 0.6)
@@ -457,31 +479,19 @@ def beat2(t):
         _band_fit(im, 610,
                   "Rebalance a single layer — without rendering anything again",
                   la)
-    if t >= A[4] and t < A[5]:
-        va = ease((t - A[4]) / 0.6)
-        for i, lab in enumerate(("Left eye", "Right eye")):
-            x = 660 + i * 270
-            panel_box(dr, (x, 190, x + 240, 330),
-                      fill=mix(BG, PANEL, va), edge=mix(BG, EDGE, va))
-            dr.ellipse([x + 85, 225, x + 155, 295], outline=mix(BG, FG, va),
-                       width=3)
-            text_a(im, (x + 120, 368), lab, f_sm, FG, va, anchor="mm")
-        _paste_band(im, va)
-        _band_fit(im, 610, "Two views at once, in one file — for stereo work",
-                  va)
-    if t >= A[5]:
-        na = ease((t - A[5]) / 0.6)
+    if t >= A[4]:
+        na = ease((t - A[4]) / 0.6)
         panel_box(dr, (110, 170, 610, 470), fill=mix(BG, (18, 18, 25), na),
                   edge=mix(BG, EDGE, na))
         text_a(im, (140, 196), "The header — a notebook", f_lab, FG, na)
         attrs = ["Camera position", "Color timing of the day",
                  "Chromaticities — which primaries"]
         for i, s in enumerate(attrs):
-            aa = ease((t - A[5] - 0.5 - i * 0.8) / 0.5) * na
+            aa = ease((t - A[4] - 0.5 - i * 0.8) / 0.5) * na
             text_a(im, (140, 258 + i * 52), "·  " + s, f_sm,
                    mix(BG, FG, aa), aa)
-        if t >= A[6]:
-            ca = ease((t - A[6]) / 0.6)
+        if t >= A[5]:
+            ca = ease((t - A[5]) / 0.6)
             panel_box(dr, (126, 404, 594, 452),
                       fill=mix(BG, (40, 16, 14), ca), edge=mix(BG, RED, ca))
             text_a(im, (360, 428), "No note? Readers assume Rec.709", f_sm,
@@ -501,7 +511,7 @@ def beat3(t):
 
     if t < A[2]:
         text_a(im, (110, 84), "Laid out two ways — first: scan lines", f_big,
-               FG, ease(t / 0.7))
+               FG, hdr_gate(t))
         dr.rounded_rectangle([fx0, fy0, fx0 + fw, fy0 + fh], 8,
                              outline=EDGE, width=3)
         span = (A[2] - A[1]) if t >= A[1] else 1.0
@@ -549,8 +559,6 @@ def beat3(t):
             x += w2 + 46
         text_a(im, (W / 2, 560), "The whole mip chain — in the same file",
                f_lab, FG, ease((t - A[3] - 0.6) / 0.6), anchor="mm")
-        text_a(im, (W / 2, 606), "Ready for a renderer to use as a texture",
-               f_sm, MUT, ease((t - A[3] - 1.2) / 0.6), anchor="mm")
         return im
 
     if t < A[5]:
@@ -558,7 +566,7 @@ def beat3(t):
                f_big, FG, ease((t - A[4]) / 0.6))
         for i, lab in enumerate(("Image 1 — its own channels",
                                  "Image 2 — its own compression",
-                                 "Image 3 — its own layout")):
+                                 "Image 3 — in the same file")):
             y = 190 + i * 130
             pa = ease((t - A[4] - i * 0.7) / 0.5)
             panel_box(dr, (290, y, 990, y + 100),
@@ -593,7 +601,7 @@ def beat3(t):
                     width=1)
         if t >= A[7]:
             _band_fit(im, 580,
-                      "The layers settle in depth order on their own — no hand-drawn mattes, no fringes",
+                      "The layers settle in depth order — no hand-drawn mattes, no fringes",
                       ease((t - A[7]) / 0.6))
         return im
 
@@ -632,8 +640,8 @@ def beat4(t):
         dr = ImageDraw.Draw(im)
         _paste_top_band(im, ease(t / 0.8))
         if t < A[1]:
-            text_a(im, (110, 84), "Files this rich would be unusable if they were also huge",
-                   f_big, FG, ease(t / 0.8))
+            text_a(im, (110, 84), "Files this rich would be unusable if huge",
+                   f_big, FG, hdr_gate(t))
             return im
         text_a(im, (110, 84), "The format squeezes — carefully", f_big, FG,
                ease((t - A[1]) / 0.6))
@@ -682,19 +690,23 @@ def beat4(t):
             text_a(im, (1070, 500), "A quality dial", F(FR, 19), MUT, da,
                    anchor="lm")
         if t >= A[8]:
-            w_aces = word_start(4, 8, 10)   # "ACES"
+            w_aces = word_start(4, 8, 6)   # "ACES"
             if t >= w_aces:
                 _chip(im, dr, (856, 96, 1170, 184), "ACES",
                       "The container is this format",
                       ease((t - w_aces) / 0.6))
         return im
 
-    # ---- The Radiance shape, and the handoff to RGBM ----
+    # ---- The Radiance shape: the look back at RGBM, then BC6H ----
     text_a(im, (110, 84), "The instinct is older than all of it", f_big, FG,
            ease((t - A[9]) / 0.6))
     tiles = [("R", (200, 60, 50)), ("G", (60, 170, 80)),
              ("B", (70, 110, 220)), ("E", (120, 90, 30))]
     shrink = clamp((t - A[12]) / 1.2) if t >= A[12] else 0.0
+    if t >= A[15]:
+        # "This format never has to smuggle": the tiles grow back to
+        # full size — OpenEXR stores the range natively.
+        shrink *= 1.0 - clamp((t - A[15]) / 1.2)
     twd = int(180 - 120 * shrink)
     tht = int(180 - 120 * shrink)
     tx = int(190 + (640 - 190 - 2 * twd) * shrink)
@@ -714,10 +726,10 @@ def beat4(t):
         text_a(im, (W / 2, 480), "Radiance — three color channels, one shared exponent",
                f_lab, FG, ease((t - A[10] - 0.5) / 0.6), anchor="mm")
     if t >= A[11] and t < A[12]:
-        text_a(im, (W / 2, 580), "Remember that shape. It comes back.",
+        text_a(im, (W / 2, 580), "Remember that shape.",
                f_big, GOLD, ease((t - A[11]) / 0.7), anchor="mm")
     if t >= A[12] and t < A[13]:
-        text_a(im, (W / 2, 580), "It comes back — shrunk into a GPU texture",
+        text_a(im, (W / 2, 580), "It came back — shrunk into a GPU texture",
                f_lab, FG, ease((t - A[12] - 0.8) / 0.6), anchor="mm")
     if t >= A[13] and t < A[14]:
         _paste_band(im, ease((t - A[13]) / 0.6))
@@ -726,10 +738,19 @@ def beat4(t):
                   ease((t - A[13]) / 0.6))
         _band_fit(im, 636, "You smuggle the range through instead",
                   ease((t - A[13] - 0.5) / 0.6))
-    if t >= A[14]:
-        _paste_band(im, ease((t - A[14]) / 0.6))
-        text_a(im, (W / 2, 610), "And that is where RGBM comes in", f_big,
-               GOLD, ease((t - A[14]) / 0.7), anchor="mm")
+    if t >= A[14] and t < A[15]:
+        text_a(im, (W / 2, 580), "That was RGBM.",
+               f_big, GOLD, ease((t - A[14]) / 0.7), anchor="mm")
+    if t >= A[15] and t < A[16]:
+        text_a(im, (W / 2, 580), "This format never has to smuggle.",
+               f_lab, FG, ease((t - A[15]) / 0.6), anchor="mm")
+    if t >= A[16]:
+        _paste_band(im, ease((t - A[16]) / 0.6))
+        _band_fit(im, 588,
+                  "The section's last word belongs to the range the hardware compresses itself —",
+                  ease((t - A[16]) / 0.6))
+        text_a(im, (W / 2, 638), "And that is where BC6H comes in", f_big,
+               GOLD, ease((t - A[16] - 0.5) / 0.7), anchor="mm")
     return im
 
 

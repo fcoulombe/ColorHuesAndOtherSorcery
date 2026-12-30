@@ -30,7 +30,7 @@ The visual follows the narration in two acts:
   on the spoken words: "8 + 8 + 8" on "eight bits each" (26.11 s),
   completed to "8 + 8 + 8 = 24-bit color" on "24-bit" (28.00 s);
   "256 × 256 × 256" at 29.10 s, completed to "= 16,777,216" on
-  "16.7" (30.24 s) while a mosaic of colour swatches fills in under
+  "16.7" (30.24 s) while a mosaic of color swatches fills in under
   it; "≈ 16.7 million possible colors" lands at 31.35 s.
 
 Event times are ASR-measured from the narration audio

@@ -50,8 +50,8 @@ def dur(path):
 # Rendered programmatically here, so headers re-render per language.
 from PIL import Image as _Image, ImageDraw as _ImageDraw, ImageFont as _ImageFont  # noqa: E402
 
-HEADERS = ["How a projector makes colour", "DLP", "3LCD", "LCoS",
-           "Light sources", "White vs colour brightness"]
+HEADERS = ["How a projector makes color", "DLP", "3LCD", "LCoS",
+           "Light sources", "White vs color brightness"]
 HDR_DIR = os.path.join(HERE, "headers")
 os.makedirs(HDR_DIR, exist_ok=True)
 _FB = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"

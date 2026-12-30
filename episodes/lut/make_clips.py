@@ -16,7 +16,7 @@ from the ASR sentence anchors in timings.json:
   per-channel 1D table rows; a matrix's cross-channel arrows show why
   one list per channel is not enough; the rows extrude into a real
   animated 3D lattice (stages labelled 17^3 / 33^3 / 65^3) with an
-  input colour glowing inside one cell; a magnified cell shows the
+  input color glowing inside one cell; a magnified cell shows the
   TRILINEAR blend of its 8 corners happening, then the TETRAHEDRAL
   blend of 4; a flat log frame enters the cube and a graded frame
   exits into a display outline ("Input: 10-bit log").
@@ -25,14 +25,14 @@ from the ASR sentence anchors in timings.json:
   memory gauge | a transform chain collapsing into one cube and one
   read, a GPU sampling the cube as a 3D texture past 60 fps, a
   monitor's own controller cube, and three "No formula" feeders
-  (measured data, film stock, a colourist's grade).
-  Beat 4 — one .cube file travels: colourist panel -> film set
+  (measured data, film stock, a colorist's grade).
+  Beat 4 — one .cube file travels: colorist panel -> film set
   (recorded feed stays log-flat, the monitor blooms into the show
   look) -> a grey-box game level whose mood lands at once -> a
   photographer's preset; then the limits in the same language: a
   frozen cube that will not adjust (a second cube bakes beside it),
   a table that cannot see the picture, a coarsening lattice breaking
-  a gradient into bands, and a colour outside the cube stopping at
+  a gradient into bands, and a color outside the cube stopping at
   its wall, unanswered.
 
 PIL + numpy + stdlib only (the Mac build must run this).
@@ -139,7 +139,7 @@ def arrow(dr, p0, p1, fill=MUT, width=3, head=10):
 
 # ------------------------------------------------------------------
 # The grade used across the episode: a filmic S-curve + saturation.
-# Lattice points store GRADED colours — the cube holds output values.
+# Lattice points store GRADED colors — the cube holds output values.
 def grade(c):
     r, g, b = [v / 255.0 for v in c]
     def sc(x):
@@ -206,7 +206,7 @@ def draw_cube_wire(dr, o, edge=(120, 120, 135), width=2):
         dr.line([cube_pos(o, a), cube_pos(o, b)], fill=edge, width=width)
 
 def draw_lattice(dr, o, n, alpha=1.0, dot=5, cell=None, cell_col=GOLD):
-    """Lattice dots coloured by their STORED (graded) values; sorted
+    """Lattice dots colored by their STORED (graded) values; sorted
     back-to-front for the oblique view. `cell` = (i,j,k) cell index to
     outline."""
     pts = []
@@ -233,12 +233,12 @@ def draw_lattice(dr, o, n, alpha=1.0, dot=5, cell=None, cell_col=GOLD):
                 if sum(1 for u, v in zip(a, b) if u != v) == 1:
                     dr.line([cube_pos(o, a), cube_pos(o, b)], fill=cell_col, width=3)
 
-# Pixel colours used by the streams (varied, saturated).
+# Pixel colors used by the streams (varied, saturated).
 STREAM_COLS = [(226, 84, 60), (84, 170, 226), (110, 210, 120), (240, 200, 90),
                (190, 120, 240), (240, 130, 170), (120, 220, 210), (250, 160, 80)]
 
 def stream_pixels(t, x0, x1, y, speed, size=26, gap=74, t0=0.0):
-    """(x, colour, index) for pixels travelling x0->x1 at time t."""
+    """(x, color, index) for pixels travelling x0->x1 at time t."""
     out = []
     span = x1 - x0
     period = gap / speed
@@ -479,17 +479,17 @@ def beat2(t):
     text_a(im, cube_pos(o, (1.06, 0, 0)), "R", f_lab, (226, 84, 60))
     text_a(im, cube_pos(o, (0, 1.10, 0)), "G", f_lab, (110, 210, 120))
     text_a(im, cube_pos(o, (0, 0, 1.12)), "B", f_lab, (84, 150, 240))
-    text_a(im, (86, 108), "3D LUT — a lattice of stored colours", f_big, FG)
+    text_a(im, (86, 108), "3D LUT — a lattice of stored colors", f_big, FG)
     if lab:
         text_a(im, (86, 596), lab, f_lab, GOLD)
-    # input colour point inside its cell (sentence 6)
+    # input color point inside its cell (sentence 6)
     if t >= A[5]:
         px_, py_ = cube_pos(o, pin)
         pulse = 5 + 2 * math.sin(t * 4)
         dr.ellipse([px_ - pulse - 4, py_ - pulse - 4, px_ + pulse + 4, py_ + pulse + 4],
                    outline=FG, width=3)
         dr.ellipse([px_ - 4, py_ - 4, px_ + 4, py_ + 4], fill=FG)
-        text_a(im, (px_ + 18, py_ - 34), "Your colour", f_sm, FG)
+        text_a(im, (px_ + 18, py_ - 34), "Your color", f_sm, FG)
     # ---------- magnified cell (sentence 8) ----------
     if A[7] <= t < A[8]:
         co = (880.0, 470.0)
@@ -676,7 +676,7 @@ def beat3(t):
     if t >= A[7]:
         fa = ease((t - A[7]) / 0.7)
         cube_c = (950, 452)
-        # colour checker
+        # color checker
         for r in range(3):
             for c in range(4):
                 col = STREAM_COLS[(r * 4 + c) % len(STREAM_COLS)]
@@ -691,12 +691,12 @@ def beat3(t):
             dr.rectangle([fx + 30, 224 + i * 17, fx + 84, 224 + i * 17 + 10],
                          fill=mix(BG, grade(STREAM_COLS[i]), fa))
         text_a(im, (fx, 300), "Film stock", f_sm, FG, fa)
-        # colourist wheels
+        # colorist wheels
         for i, cc in enumerate([(226, 120, 90), (110, 210, 120), (90, 150, 240)]):
             cx = 1042 + i * 52
             dr.ellipse([cx - 22, 232, cx + 22, 276], outline=mix(BG, cc, fa), width=5)
             dr.ellipse([cx - 4, 250, cx + 4, 258], fill=mix(BG, FG, fa))
-        text_a(im, (1036, 300), "A colourist's grade", f_sm, FG, fa)
+        text_a(im, (1036, 300), "A colorist's grade", f_sm, FG, fa)
         for x0 in (758, 926, 1094):
             arrow(dr, (x0, 330), (cube_c[0], 396), mix(BG, GOLD, fa), 2, 8)
         text_a(im, (950, 340), "No formula", F(FB, 23), GOLD, fa, anchor="mm")
@@ -728,12 +728,12 @@ def beat4(t):
             a *= 1 - ease((t - end) / 0.45)
         return clamp(a)
 
-    # ---- S1-S2: colourist panel exports the look ----
+    # ---- S1-S2: colorist panel exports the look ----
     if t < A[2]:
         a = scene_alpha(A[0], A[2] - 0.2 if t > A[2] - 0.65 else None)
         layer = _scene_layer(); d2 = ImageDraw.Draw(layer)
         panel_box(d2, (80, 190, 540, 480))
-        text_a(layer, (104, 214), "The colourist's panel", f_lab, FG, a)
+        text_a(layer, (104, 214), "The colorist's panel", f_lab, FG, a)
         for i, cc in enumerate([(226, 120, 90), (110, 210, 120), (90, 150, 240)]):
             cx = 170 + i * 130
             d2.ellipse([cx - 46, 268, cx + 46, 360], outline=cc, width=7)
@@ -840,7 +840,7 @@ def beat4(t):
                 dr.ellipse([pxx - 9, pyy - 9, pxx + 9, pyy + 9], fill=col, outline=FG, width=2)
                 arrow(dr, (pxx - 14, pyy), (660, 330 + i * 30), CYAN, 2, 7)
                 dr.rounded_rectangle([560, 316 + i * 30, 596, 352 + i * 30], 5, fill=grade(col))
-            text_a(im, (980, 444), "Same colour in — same colour out", f_sm, MUT, sa, anchor="mm")
+            text_a(im, (980, 444), "Same color in — same color out", f_sm, MUT, sa, anchor="mm")
         # S10: banding
         if A[9] <= t < A[10]:
             sa = ease((t - A[9]) / 0.5)
@@ -866,7 +866,7 @@ def beat4(t):
             if fly >= 1.0:
                 px_ = 390 + math.sin(t * 6) * 3  # stopped at the wall, pulsing
             dr.ellipse([px_ - 11, py_ - 11, px_ + 11, py_ + 11], fill=(240, 60, 200), outline=FG, width=2)
-            text_a(im, (90, 200), "A colour outside the cube's range", f_lab, FG, sa)
+            text_a(im, (90, 200), "A color outside the cube's range", f_lab, FG, sa)
             text_a(im, (90, 560), "No answer waiting", f_lab, RED, sa)
         # S12: engineering and art
         if t >= A[11]:

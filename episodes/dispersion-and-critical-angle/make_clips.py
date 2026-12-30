@@ -122,6 +122,21 @@ def _band_fit(im, y, s, alpha, size=26, max_w=1170):
     text_a(im, (W / 2, y), s, F(FB, sz), FG, alpha, anchor="mm")
 
 
+# The build overlays the beat's header pill over the clip's first
+# ~2.9 s (build_umbrella SEG_HDR_FILTER: fade in 0-0.3 s, fade out
+# st=2.6 d=0.3; pill y 26..130, centred). Any in-scene text in the
+# top zone must stay at alpha 0 until the pill is gone, however wide
+# or off-centre it is: gate it with hdr_gate().
+HDR_CLEAR = 3.0  # first local second at which top-zone text may appear
+
+
+def hdr_gate(t, fade=0.8):
+    """0 until the header pill has fully faded out (2.9 s), then an
+    eased fade-in. Multiply into the alpha of every beat-start
+    headline / top-zone element."""
+    return ease((t - HDR_CLEAR) / fade)
+
+
 def tw(font, text):
     return _scratch.textlength(text, font=font)
 
@@ -333,16 +348,28 @@ def _pingpong(t, rate):
     return u if u <= 10.0 else 20.0 - u
 
 
+def _fit_font(path, size, text, max_w):
+    """Shrink-to-fit: step the font down until the text fits max_w."""
+    while size > 10 and tw(F(path, size), text) > max_w:
+        size -= 1
+    return F(path, size)
+
+
 def _chip(im, dr, box, title, sub, alpha, title_col=GOLD):
     panel_box(dr, box, fill=mix(BG, PANEL, alpha), edge=mix(BG, EDGE, alpha))
     cx = (box[0] + box[2]) / 2
+    # shrink-to-fit: title/sub never wider than the box
+    max_w = (box[2] - box[0]) - 24
     if sub:
-        text_a(im, (cx, box[1] + 34), title, F(FB, 30), title_col, alpha,
+        text_a(im, (cx, box[1] + 34), title,
+               _fit_font(FB, 30, title, max_w), title_col, alpha,
                anchor="mm")
-        text_a(im, (cx, box[1] + 68), sub, F(FR, 19), MUT, alpha, anchor="mm")
+        text_a(im, (cx, box[1] + 68), sub,
+               _fit_font(FR, 19, sub, max_w), MUT, alpha, anchor="mm")
     else:
         cy = (box[1] + box[3]) / 2
-        text_a(im, (cx, cy), title, F(FB, 32), title_col, alpha, anchor="mm")
+        text_a(im, (cx, cy), title, _fit_font(FB, 32, title, max_w),
+               title_col, alpha, anchor="mm")
 
 
 
@@ -1267,6 +1294,24 @@ def _doublet_scene(t, A):
 # ==================================================================
 # BEAT 2 — Total Internal Reflection: The Bend That Gives Up (helpers)
 # ==================================================================
+# Diamond-scene constants, verbatim from the Critical Angle source
+# episode (total-internal-reflection/make_clips.py) — the merge
+# splice dropped this block, so the merged make_clips.py could not
+# render beat 2's diamond scene at all (NameError: DIA_GLINTS);
+# restored Dec 27, 2026 (text-fix pass) with the source's exact
+# values, which produced the canonical beat-2 clip.
+DIA_KEYS = [(78.62, (580, 140)), (79.30, (580, 198)), (81.74, (580, 545)),
+            (82.52, (770, 493)), (83.55, (907, 258))]
+DIA_BEAM_END = (1062, 75)      # end of the refracted exit beam
+DIA_BOUNCES = [(81.74, (580, 545)), (82.52, (770, 493))]
+DIA_EXIT_T = 83.55
+# (centre time, x, y, radius) facet glints: photo fire spots at
+# (505, 470) and (850, 380), table glint at (642, 415).
+DIA_GLINTS = [(76.0, 505, 470, 30), (77.3, 850, 380, 26),
+              (85.0, 505, 470, 34), (85.25, 642, 415, 26),
+              (88.3, 642, 415, 22), (90.6, 505, 470, 22)]
+
+
 def _dia_head(t):
     """Ray-head position along DIA_KEYS at clip time t (piecewise
     linear between keyframes); None before the ray appears."""
@@ -1377,19 +1422,24 @@ def beat1(t):
         dr = ImageDraw.Draw(im)
         _paste_top_band(im, ease(t / 0.8))
         text_a(im, (110, 84), "Dispersion — one glass, many indices", f_big, FG,
-               ease(t / 0.8))
+               hdr_gate(t))
         if t < A[1]:
             _chip(im, dr, (445, 470, 835, 558), "Crown glass",
                   "Index about 1.52", ease(t / 0.6))
         else:
-            u = ease((t - A[1]) / 0.8)
-            if u < 0.999:
+            # chip succession: the outgoing Crown chip fades out fully
+            # before the Blue/Red chips fade in — their boxes overlap
+            # Crown's, so a crossfade garbles the covered text.
+            out_a = 1.0 - ease((t - A[1]) / 0.4)
+            if out_a > 0:
                 _chip(im, dr, (445, 470, 835, 558), "Crown glass",
-                      "Index about 1.52", 1.0 - u)
-            _chip(im, dr, (235, 470, 625, 558), "Blue light",
-                  "A slightly higher index", u, title_col=(110, 150, 255))
-            _chip(im, dr, (655, 470, 1045, 558), "Red light",
-                  "A slightly lower index", u, title_col=(255, 92, 80))
+                      "Index about 1.52", out_a)
+            u = ease((t - A[1] - 0.4) / 0.6)
+            if u > 0:
+                _chip(im, dr, (235, 470, 625, 558), "Blue light",
+                      "A slightly higher index", u, title_col=(110, 150, 255))
+                _chip(im, dr, (655, 470, 1045, 558), "Red light",
+                      "A slightly lower index", u, title_col=(255, 92, 80))
         return im
     if t < A[3]:
         text_a(im, (110, 84), "The index is not a single number", f_big, FG,
@@ -1452,7 +1502,7 @@ def beat2(t):
         dr = ImageDraw.Draw(im)
         _paste_top_band(im, ease(t / 0.8))
         text_a(im, (110, 84), "Bending away from the normal has a limit",
-               f_big, FG, ease(t / 0.8))
+               f_big, FG, hdr_gate(t))
         path = [(0, 165), (120, 300), (260, 295), (400, 430), (540, 340),
                 (680, 240), (820, 265), (950, 345), (1090, 435), (1220, 605)]
         segs = []
@@ -1492,11 +1542,11 @@ def beat2(t):
         im.paste(pr.frame(_pingpong(t, 0.45)).convert("RGBA"), (0, 0))
         dr = ImageDraw.Draw(im)
         _paste_top_band(im, ease((t - A[9]) / 0.8))
-        text_a(im, (110, 84), "An optical fiber — walls light can never escape",
+        text_a(im, (110, 84), "An optical fiber — light reflects at its inner boundary",
                f_big, FG, ease((t - A[9]) / 0.8))
         if t >= A[10]:
             _paste_band(im, ease((t - A[10]) / 0.6))
-            _band_fit(im, 610, "Binocular prisms fold the light path past the critical angle — mirrors replaced outright",
+            _band_fit(im, 610, "Porro prisms in classic binoculars fold the light path past the critical angle — mirrors replaced outright",
                       ease((t - A[10]) / 0.6))
         return im
     if t >= A[11]:
@@ -1530,7 +1580,10 @@ def beat2(t):
                  ("Diamond", "A mere 24°")]
         for i, (ttl, sub) in enumerate(chips):
             x = 90 + i * 400
-            _chip(im, dr, (x, 96, x + 360, 184), ttl, sub,
+            # chip row moved down off the headline line (y 96-184 sat
+            # on the headline at y 84): y 200-288 clears the headline,
+            # the "Air" label (y 336) and the glass block (y 380).
+            _chip(im, dr, (x, 200, x + 360, 288), ttl, sub,
                   ease((t - A[3] - i * 0.5) / 0.6))
     if t >= A[5]:
         dr.line([ox, oy, 900, 380], fill=GOLD, width=4)
@@ -1539,7 +1592,9 @@ def beat2(t):
     if t >= w_tir:
         _chip(im, dr, (700, 470, 1120, 558), "Total internal reflection",
               "Every bit of it — perfectly", ease((t - w_tir) / 0.6))
-    if t >= A[7]:
+    # band lines are end-gated: a line owns the y=610 baseline only
+    # until the next line's anchor
+    if A[7] <= t < A[8]:
         _paste_band(im, ease((t - A[7]) / 0.6))
         _band_fit(im, 610, "No silvered mirror is this good — nothing is absorbed, nothing leaks",
                   ease((t - A[7]) / 0.6))

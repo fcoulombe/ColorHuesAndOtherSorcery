@@ -36,7 +36,7 @@ TITLES = [
     "Exposure",
     "F-Number",
     "Exposure Range",
-    "White Balance",
+    "The Road Ahead",
 ]
 NARR = [
     "Before color ever becomes numbers, it passes through glass. More often than not, light travels through one lens, or many lenses, and they bend it, reshape it, on its way to the sensor. Lenses are interesting in their own right, and they come with their own set of color behaviors. So before displays, we need the language of light itself, measured at the lens.",
@@ -45,7 +45,7 @@ NARR = [
     "Exposure is what actually lands on the film or the sensor: the amount of light per unit area reaching a frame of film, or the surface of an electronic image sensor. Three things determine it: how long you expose, the lens F number, and the luminance of the scene. It is measured in lux seconds, and can be computed from exposure value, E V, and scene luminance in a chosen region.",
     "That F number deserves a closer look. An F number measures the light gathering ability of an optical system, like a camera lens. It is the ratio of the system's focal length to the diameter of its entrance pupil, its clear aperture. Written as F slash N, it is dimensionless. And it is key to three things at once: the depth of field, diffraction, and the exposure of a photograph.",
     "Exposure range is the span a system can capture. It can mean the sensitivity range of film or a sensor, or the luminosity range of the scene itself. It is usually expressed in stops, from the logarithm of the contrast ratio. Average digital video covers about five and a half stops. Film reaches roughly fourteen. Changing your exposure moves you inside that range. It does not change the range itself.",
-    "Finally, not all light is the same color. Sunlight is quoted as pure white light. Some household fixtures give a warmer light, tending toward yellow. White balance is about interpreting that light signal correctly, when you remap it into digital colors. Often, the goal is natural looking skin. But it can also be a creative tool, used to push a certain mood, and a certain style.",
+    "So a lens is not a window. It gathers light from every point of a scene and bends it back together into an image — sharp where the geometry is perfect, flawed where it is not. How far it bends the light sets the focal length. Where the bending fails, aberrations creep in. Coatings tame the reflections, and zoom lenses move their elements to change the bend. That is the road ahead.",
 ]
 DISPLAY = [t.replace("C I E", "CIE").replace("I S O", "ISO")
              .replace("C D", "cd").replace("S I", "SI")
