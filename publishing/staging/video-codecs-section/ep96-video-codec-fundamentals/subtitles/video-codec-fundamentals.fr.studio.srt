@@ -1,0 +1,311 @@
+1
+00:00:10,000 --> 00:00:14,019
+Commencez par la façon évidente : prenez un codec d'image fixe —
+
+2
+00:00:14,019 --> 00:00:19,043
+une image à la fois, comme JPEG — et faites-le tourner trente fois par seconde.
+
+3
+00:00:19,043 --> 00:00:20,174
+Ça fonctionne.
+
+4
+00:00:20,174 --> 00:00:24,022
+C'est aussi un gaspillage, parce que presque rien n'a changé.
+
+5
+00:00:24,022 --> 00:00:26,783
+Le mur derrière la personne qui parle est le même mur.
+
+6
+00:00:26,783 --> 00:00:31,990
+Le bureau, la lumière de la fenêtre, la plupart des visages : image après image,
+
+7
+00:00:31,990 --> 00:00:37,198
+les mêmes pixels arrivent, et un codec d'image fixe les décrit à nouveau, en entier,
+
+8
+00:00:37,198 --> 00:00:38,239
+à chaque fois.
+
+9
+00:00:38,239 --> 00:00:44,192
+Dans une image fixe, la redondance vit à l'intérieur de l'image — zones lisses,
+
+10
+00:00:44,192 --> 00:00:45,043
+motifs répétés.
+
+11
+00:00:45,043 --> 00:00:50,043
+La redondance dans la vidéo vit surtout entre les images, dans le temps.
+
+12
+00:00:50,043 --> 00:00:53,196
+Un codec vidéo pose donc une autre question.
+
+13
+00:00:53,196 --> 00:00:55,413
+Non pas : à quoi ressemble cette image ?
+
+14
+00:00:55,413 --> 00:00:59,825
+Mais : qu'est-ce qui a changé depuis la précédente — et le décodeur,
+
+15
+00:00:59,825 --> 00:01:04,576
+qui détient déjà cette image, peut-il reconstruire celle-ci à partir de la réponse ?
+
+16
+00:01:04,576 --> 00:01:07,304
+Envoyez le changement, pas l'image.
+
+17
+00:01:07,304 --> 00:01:10,184
+Ce basculement est l'essentiel de la compression vidéo ;
+
+18
+00:01:10,184 --> 00:01:14,664
+ce qui suit rend le changement aussi petit et aussi peu coûteux à décrire
+
+19
+00:01:14,664 --> 00:01:15,304
+que possible.
+
+20
+00:01:16,039 --> 00:01:19,343
+Cette machinerie trie les images en trois sortes.
+
+21
+00:01:19,343 --> 00:01:25,362
+Une image I — I pour intra, codée en elle-même — est une image complète,
+
+22
+00:01:25,362 --> 00:01:30,177
+compressée comme une image fixe : elle n'a besoin d'aucune autre image,
+
+23
+00:01:30,177 --> 00:01:33,387
+donc un décodeur peut commencer là, à froid.
+
+24
+00:01:33,387 --> 00:01:36,930
+C'est aussi, de loin, la plus grosse sorte.
+
+25
+00:01:36,930 --> 00:01:41,561
+Une image P, prédite, ne stocke aucune image entière.
+
+26
+00:01:41,561 --> 00:01:45,373
+Elle regarde en arrière : un réarrangement des images précédentes,
+
+27
+00:01:45,373 --> 00:01:46,517
+plus des corrections.
+
+28
+00:01:46,517 --> 00:01:49,828
+Une image B, bidirectionnelle, regarde des deux côtés,
+
+29
+00:01:49,828 --> 00:01:53,966
+empruntant à une image avant et à une image après,
+
+30
+00:01:53,966 --> 00:01:57,691
+parfois en moyennant les deux essais en un meilleur.
+
+31
+00:01:57,691 --> 00:02:00,435
+En choisissant le côté qui correspond le mieux,
+
+32
+00:02:00,435 --> 00:02:03,865
+une image B est habituellement la plus petite des trois.
+
+33
+00:02:03,865 --> 00:02:08,228
+Le schéma est un marché répété dans toute la vidéo : les images
+
+34
+00:02:08,228 --> 00:02:12,256
+qui portent le moins d'information s'appuient le plus fort sur leurs voisines.
+
+35
+00:02:12,256 --> 00:02:15,669
+Une image I se tient seule et paie le plein prix.
+
+36
+00:02:15,669 --> 00:02:18,646
+Les images P et B ne paient que pour ce
+
+37
+00:02:18,646 --> 00:02:21,623
+que leurs références ne peuvent pas dire au décodeur —
+
+38
+00:02:21,623 --> 00:02:23,409
+les références sont gratuites à réutiliser.
+
+39
+00:02:24,186 --> 00:02:26,969
+Comment une image s'appuie-t-elle sur une autre ?
+
+40
+00:02:26,969 --> 00:02:28,403
+Bloc par bloc.
+
+41
+00:02:28,403 --> 00:02:32,483
+L'encodeur découpe l'image en blocs et cherche dans une image de référence,
+
+42
+00:02:32,483 --> 00:02:35,883
+pour chaque bloc, le morceau qui correspond le mieux —
+
+43
+00:02:35,883 --> 00:02:40,643
+un visage décalé de six pixels, une voiture de deux pixels vers le bas.
+
+44
+00:02:40,643 --> 00:02:43,556
+Cette recherche est l'estimation de mouvement.
+
+45
+00:02:43,556 --> 00:02:49,302
+Son résumé est un vecteur de mouvement — l'instruction : prends ce morceau,
+
+46
+00:02:49,302 --> 00:02:50,186
+déplace-le ici.
+
+47
+00:02:50,186 --> 00:02:54,893
+La construire à partir de morceaux décalés est la compensation de mouvement ;
+
+48
+00:02:54,893 --> 00:02:58,875
+le résultat est une prédiction de l'image courante à partir d'images
+
+49
+00:02:58,875 --> 00:03:00,686
+que le décodeur possède déjà.
+
+50
+00:03:00,686 --> 00:03:06,893
+Soustrayez la prédiction de l'image réelle ; ce qui reste — le résidu — est envoyé,
+
+51
+00:03:06,893 --> 00:03:10,773
+compressé avec les outils de transformation d'un codec d'image fixe.
+
+52
+00:03:10,773 --> 00:03:16,882
+Là où l'essai était bon, le résidu est presque vide : plat, clairsemé, bon marché.
+
+53
+00:03:16,882 --> 00:03:21,121
+Là où la scène a défié la prédiction — nouveaux objets qui entrent,
+
+54
+00:03:21,121 --> 00:03:24,707
+lumières qui clignotent, détails fins qui tourbillonnent — le résidu grossit,
+
+55
+00:03:24,707 --> 00:03:28,620
+et l'encodeur peut se rabattre sur un codage frais de ce bloc,
+
+56
+00:03:28,620 --> 00:03:29,925
+à l'intérieur de l'image.
+
+57
+00:03:29,925 --> 00:03:31,729
+Le mouvement est l'essai.
+
+58
+00:03:31,729 --> 00:03:34,251
+Le résidu est la correction.
+
+59
+00:03:34,251 --> 00:03:38,034
+Le codage vidéo est l'art de garder la correction minuscule.
+
+60
+00:03:38,873 --> 00:03:44,260
+Les images sont organisées en un groupe d'images — un GOP — d'une image I,
+
+61
+00:03:44,260 --> 00:03:48,569
+en passant par des images P et B, jusqu'à l'image I suivante.
+
+62
+00:03:48,569 --> 00:03:51,916
+Cette structure décide où un lecteur peut commencer.
+
+63
+00:03:51,916 --> 00:03:55,199
+Appuyez sur recherche, et la lecture atterrit sur une image I,
+
+64
+00:03:55,199 --> 00:03:57,587
+la seule sorte qui se décode seule ;
+
+65
+00:03:57,587 --> 00:04:01,764
+le reste est décodé vers l'avant jusqu'à ce que votre image puisse être montrée.
+
+66
+00:04:01,764 --> 00:04:04,395
+Les dépendances tordent aussi le temps.
+
+67
+00:04:04,395 --> 00:04:07,977
+Une image B a besoin qu'une image future soit décodée d'abord,
+
+68
+00:04:07,977 --> 00:04:11,884
+donc les images voyagent en ordre de décodage, pas en ordre d'affichage,
+
+69
+00:04:11,884 --> 00:04:15,141
+et le lecteur les réordonne avant de les montrer —
+
+70
+00:04:15,141 --> 00:04:19,373
+une attente que la vidéo en direct et interactive peut mal se permettre.
+
+71
+00:04:19,373 --> 00:04:22,569
+La dépendance signifie que les dégâts voyagent aussi :
+
+72
+00:04:22,569 --> 00:04:24,344
+perdez ou corrompez une image,
+
+73
+00:04:24,344 --> 00:04:27,895
+et chaque image prédite à partir d'elle hérite de l'erreur,
+
+74
+00:04:27,895 --> 00:04:31,090
+jusqu'à ce que l'image I suivante coupe la chaîne.
+
+75
+00:04:31,090 --> 00:04:33,352
+Les groupes plus longs compressent mieux,
+
+76
+00:04:33,352 --> 00:04:36,743
+parce que les images I sont coûteuses et éloignées.
+
+77
+00:04:36,743 --> 00:04:41,677
+Les groupes plus courts cherchent plus vite, récupèrent plus tôt et retardent moins.
+
+78
+00:04:41,677 --> 00:04:47,243
+Chaque vidéo que vous avez regardée est ce compromis, fait par quelqu'un, exprès.

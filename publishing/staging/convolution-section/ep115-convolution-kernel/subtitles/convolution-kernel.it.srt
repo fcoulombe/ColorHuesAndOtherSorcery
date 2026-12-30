@@ -1,0 +1,279 @@
+1
+00:00:00,000 --> 00:00:04,174
+Questa serie ha già usato la parola filtro, per una macchina diversa,
+
+2
+00:00:04,174 --> 00:00:07,304
+quindi la differenza va messa sul tavolo per prima.
+
+3
+00:00:07,304 --> 00:00:10,311
+Gli episodi sul filtraggio riguardavano il campionamento:
+
+4
+00:00:10,311 --> 00:00:16,326
+un segnale esiste tra i suoi campioni, e un filtro ricostruisce i valori intermedi.
+
+5
+00:00:16,326 --> 00:00:19,543
+Un kernel di convoluzione non ricostruisce nulla.
+
+6
+00:00:19,543 --> 00:00:22,109
+L'immagine è già tutta lì.
+
+7
+00:00:22,109 --> 00:00:27,874
+Un kernel è una piccola griglia di numeri — tre per tre è la dimensione comune —
+
+8
+00:00:27,874 --> 00:00:31,943
+e risponde a una domanda più ristretta: cosa deve diventare questo pixel,
+
+9
+00:00:31,943 --> 00:00:33,978
+dati i pixel intorno a lui?
+
+10
+00:00:33,978 --> 00:00:39,542
+Parcheggia la griglia su un pixel, moltiplica ogni vicino per il suo peso,
+
+11
+00:00:39,542 --> 00:00:40,826
+e somma tutto.
+
+12
+00:00:40,826 --> 00:00:43,522
+Quella singola somma è il nuovo pixel.
+
+13
+00:00:43,522 --> 00:00:49,035
+Poi la griglia scorre di un pixel e lo fa di nuovo — milioni di volte,
+
+14
+00:00:49,035 --> 00:00:50,413
+una per ogni pixel.
+
+15
+00:00:50,413 --> 00:00:53,674
+Stessa griglia, stessi pesi, ovunque.
+
+16
+00:00:53,674 --> 00:00:58,065
+È tutta la macchina: una somma pesata di un intorno, ripetuta.
+
+17
+00:00:58,065 --> 00:01:03,174
+La griglia è chiamata anche matrice di convoluzione, o maschera.
+
+18
+00:01:03,174 --> 00:01:06,665
+E scegliendo i pesi, scegli cosa fa la macchina —
+
+19
+00:01:06,665 --> 00:01:09,109
+dove vive il resto di questa sezione.
+
+20
+00:01:09,865 --> 00:01:12,561
+Guarda più da vicino una fermata dello scorrimento.
+
+21
+00:01:12,561 --> 00:01:15,850
+Il kernel ha un centro, chiamato la sua origine,
+
+22
+00:01:15,850 --> 00:01:18,408
+che si parcheggia sul pixel in sostituzione.
+
+23
+00:01:18,408 --> 00:01:22,772
+Ogni peso della griglia ora sta sopra un pixel di ingresso:
+
+24
+00:01:22,772 --> 00:01:27,930
+il peso centrale sul pixel stesso, i pesi degli angoli sui vicini diagonali.
+
+25
+00:01:27,930 --> 00:01:32,804
+Moltiplica ogni coppia, somma i nove prodotti, e la somma —
+
+26
+00:01:32,804 --> 00:01:37,235
+che può essere qualsiasi numero, anche negativo — diventa l'uscita.
+
+27
+00:01:37,235 --> 00:01:40,756
+Poi tutto si ripete al pixel successivo.
+
+28
+00:01:40,756 --> 00:01:46,562
+Una nota di onestà, perché il nome promette più di quanto gli strumenti mantengano:
+
+29
+00:01:46,562 --> 00:01:47,806
+nella matematica rigorosa,
+
+30
+00:01:47,806 --> 00:01:51,952
+la convoluzione capovolge la griglia prima di moltiplicare e sommare.
+
+31
+00:01:51,952 --> 00:01:56,582
+La maggior parte dei software di immagini salta il capovolgimento in silenzio,
+
+32
+00:01:56,582 --> 00:01:59,669
+e calcola ciò che i matematici chiamano correlazione.
+
+33
+00:01:59,669 --> 00:02:03,974
+Per le griglie simmetriche di questa sezione le due coincidono esattamente;
+
+34
+00:02:03,974 --> 00:02:08,670
+dove non coincidono — i rilevatori di bordi, tra tre episodi —
+
+35
+00:02:08,670 --> 00:02:11,800
+la differenza è un segno, non una sostanza.
+
+36
+00:02:11,800 --> 00:02:15,351
+L'aritmetica gira una volta per canale di colore: rosso,
+
+37
+00:02:15,351 --> 00:02:18,507
+verde e blu fanno ciascuno il proprio passaggio,
+
+38
+00:02:18,507 --> 00:02:22,452
+e le tre somme si ricombinano nel pixel di uscita.
+
+39
+00:02:22,968 --> 00:02:27,881
+Il modo più rapido per sentire la macchina è guardare quattro griglie al lavoro.
+
+40
+00:02:27,881 --> 00:02:33,794
+Prima, l'identità: un solo uno al centro, zeri ovunque altrove.
+
+41
+00:02:33,794 --> 00:02:38,620
+Seconda, la sfocatura box: uni in tutte e nove le celle —
+
+42
+00:02:38,620 --> 00:02:42,642
+la media semplice dell'intorno, la sfocatura più grezza che esista.
+
+43
+00:02:42,642 --> 00:02:49,089
+Terza, la nitidezza: un cinque al centro, meno uno sui quattro vicini diretti,
+
+44
+00:02:49,089 --> 00:02:50,577
+zeri agli angoli.
+
+45
+00:02:50,577 --> 00:02:55,152
+Il centro viene amplificato, i vicini sottratti — così i bordi,
+
+46
+00:02:55,152 --> 00:03:00,142
+dove un pixel non è d'accordo con i suoi vicini, vengono esagerati.
+
+47
+00:03:00,142 --> 00:03:06,664
+Quarta, un kernel di bordi: un quattro al centro, meno uno sui vicini intorno.
+
+48
+00:03:06,664 --> 00:03:12,034
+Su terreno piatto la somma si cancella a zero e l'uscita è nera;
+
+49
+00:03:12,034 --> 00:03:15,338
+dove la luminosità cambia, il pixel si accende.
+
+50
+00:03:15,338 --> 00:03:17,442
+Quattro griglie, quattro comportamenti —
+
+51
+00:03:17,442 --> 00:03:21,230
+e la stessa tabella contiene anche la sfocatura gaussiana
+
+52
+00:03:21,230 --> 00:03:25,859
+e la maschera di contrasto, abbastanza importanti da avere episodi propri.
+
+53
+00:03:26,439 --> 00:03:30,569
+Due regole di manutenzione decidono se un kernel si comporta bene.
+
+54
+00:03:30,569 --> 00:03:32,917
+La prima è la somma dei pesi.
+
+55
+00:03:32,917 --> 00:03:38,076
+Dividi ogni peso per quella somma — un passo chiamato normalizzazione —
+
+56
+00:03:38,076 --> 00:03:41,086
+e il kernel preserva la luminosità media:
+
+57
+00:03:41,086 --> 00:03:44,526
+i nove uni della sfocatura box diventano noni.
+
+58
+00:03:44,526 --> 00:03:46,678
+La seconda regola è il bordo.
+
+59
+00:03:46,678 --> 00:03:50,097
+Quando la griglia si parcheggia su un pixel di bordo,
+
+60
+00:03:50,097 --> 00:03:54,200
+alcune delle sue celle sporgono fuori dall'immagine, sopra pixel che non esistono.
+
+61
+00:03:54,200 --> 00:03:59,204
+Il software risponde in pochi modi: allungare i pixel del bordo verso l'esterno,
+
+62
+00:03:59,204 --> 00:04:02,668
+specchiare l'immagine al suo bordo, avvolgere al lato opposto,
+
+63
+00:04:02,668 --> 00:04:07,287
+o ritagliare l'uscita alla regione che la griglia può coprire per intero.
+
+64
+00:04:07,287 --> 00:04:10,635
+L'ultimo fatto di manutenzione è il costo.
+
+65
+00:04:10,635 --> 00:04:16,600
+Una griglia di larghezza M e altezza N costa M per N moltiplicazioni per pixel,
+
+66
+00:04:16,600 --> 00:04:20,179
+e le griglie grandi diventano costose in fretta —
+
+67
+00:04:20,179 --> 00:04:24,553
+a meno che la griglia si divida in due passaggi unidimensionali,
+
+68
+00:04:24,553 --> 00:04:26,939
+che costa M più N invece.
+
+69
+00:04:26,939 --> 00:04:31,135
+Un kernel che si divide così si chiama separabile.
+
+70
+00:04:31,135 --> 00:04:35,309
+Il kernel più utile di tutti è separabile — ed è il prossimo.

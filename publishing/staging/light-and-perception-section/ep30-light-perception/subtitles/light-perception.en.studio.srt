@@ -1,0 +1,271 @@
+1
+00:00:10,000 --> 00:00:12,479
+Everything you see starts as light,
+
+2
+00:00:12,479 --> 00:00:17,436
+and your visual system turns it into a picture of the world.
+
+3
+00:00:17,436 --> 00:00:19,502
+It works in two halves.
+
+4
+00:00:19,502 --> 00:00:22,807
+The optical half, the cornea and the lens,
+
+5
+00:00:22,807 --> 00:00:26,112
+gathers light and focuses it into the eye.
+
+6
+00:00:26,112 --> 00:00:31,070
+The neural half, the retina and the visual cortex, detects that light,
+
+7
+00:00:31,070 --> 00:00:33,962
+converts it into signals, and interprets them,
+
+8
+00:00:33,962 --> 00:00:37,267
+building a mental model of everything around you.
+
+9
+00:00:37,267 --> 00:00:40,463
+Inside the retina sit two kinds of photoreceptors.
+
+10
+00:00:40,463 --> 00:00:42,460
+The first is the rod.
+
+11
+00:00:42,460 --> 00:00:46,854
+Rods run scotopic vision: seeing in low light and at night.
+
+12
+00:00:46,854 --> 00:00:50,050
+They are extremely sensitive, they pick up motion,
+
+13
+00:00:50,050 --> 00:00:52,447
+and they cover your peripheral awareness,
+
+14
+00:00:52,447 --> 00:00:55,643
+the movement at the edge of your sight.
+
+15
+00:00:55,643 --> 00:00:57,641
+But rods report brightness only.
+
+16
+00:00:57,641 --> 00:01:01,236
+At night the world still has shape and movement,
+
+17
+00:01:01,236 --> 00:01:03,233
+but it has no color.
+
+18
+00:01:03,233 --> 00:01:05,520
+Cones are the second photoreceptor,
+
+19
+00:01:05,520 --> 00:01:08,264
+and they do the opposite job.
+
+20
+00:01:08,264 --> 00:01:11,923
+They run photopic vision: seeing in bright light,
+
+21
+00:01:11,923 --> 00:01:15,125
+with high spatial acuity and sharp detail.
+
+22
+00:01:15,125 --> 00:01:18,783
+Cones come in three types, split by wavelength.
+
+23
+00:01:18,783 --> 00:01:22,900
+L cones respond to long wavelengths, the red end.
+
+24
+00:01:22,900 --> 00:01:26,101
+M cones to medium wavelengths, the greens.
+
+25
+00:01:26,101 --> 00:01:29,302
+S cones to short wavelengths, the blues.
+
+26
+00:01:29,302 --> 00:01:32,047
+Three overlapping channels: that is trichromacy,
+
+27
+00:01:32,047 --> 00:01:34,333
+the basis of human color.
+
+28
+00:01:34,333 --> 00:01:36,706
+Put the three cone responses together
+
+29
+00:01:36,706 --> 00:01:39,474
+and you get a color space: LMS.
+
+30
+00:01:39,474 --> 00:01:43,428
+Every color you have ever seen arrived as three numbers,
+
+31
+00:01:43,428 --> 00:01:47,382
+how strongly your L, M, and S cones each responded.
+
+32
+00:01:47,382 --> 00:01:50,940
+But don't picture one cone type per RGB channel:
+
+33
+00:01:50,940 --> 00:01:52,917
+it doesn't work that way.
+
+34
+00:01:52,917 --> 00:01:55,685
+The L and M cones overlap heavily,
+
+35
+00:01:55,685 --> 00:01:59,244
+and no primary talks to a single cone type.
+
+36
+00:01:59,244 --> 00:02:03,198
+What RGB gives you is control: mix the three primaries,
+
+37
+00:02:03,198 --> 00:02:07,547
+and you can dial in almost any LMS response you want.
+
+38
+00:02:07,547 --> 00:02:11,501
+Every stage of a graphics pipeline speaks its own color
+
+39
+00:02:11,501 --> 00:02:13,874
+space.
+
+40
+00:02:13,874 --> 00:02:17,828
+For the visual system at the end of that pipeline,
+
+41
+00:02:17,828 --> 00:02:20,200
+LMS is the input color space.
+
+42
+00:02:20,200 --> 00:02:22,555
+So what is the light itself?
+
+43
+00:02:22,555 --> 00:02:26,087
+Visible light is electromagnetic radiation your eye can perceive,
+
+44
+00:02:26,087 --> 00:02:26,872
+nothing more.
+
+45
+00:02:26,872 --> 00:02:30,405
+It is one thin slice of the electromagnetic spectrum,
+
+46
+00:02:30,405 --> 00:02:33,545
+wavelengths from about four hundred to seven hundred
+
+47
+00:02:33,545 --> 00:02:37,862
+nanometers.
+
+48
+00:02:37,862 --> 00:02:41,394
+On one side sits infrared, longer wavelengths, lower frequencies.
+
+49
+00:02:41,394 --> 00:02:44,142
+On the other, ultraviolet, shorter and higher.
+
+50
+00:02:44,142 --> 00:02:48,067
+Everything you have ever seen lives inside that narrow band.
+
+51
+00:02:48,067 --> 00:02:52,102
+A light has a color, and color temperature names it.
+
+52
+00:02:52,102 --> 00:02:55,331
+Imagine an ideal black body, opaque and non-reflective,
+
+53
+00:02:55,331 --> 00:02:56,542
+and heat it.
+
+54
+00:02:56,542 --> 00:02:57,349
+It glows,
+
+55
+00:02:57,349 --> 00:03:01,788
+and the color of the glow depends only on its temperature.
+
+56
+00:03:01,788 --> 00:03:06,631
+Match a light to the black body whose glow looks the same,
+
+57
+00:03:06,631 --> 00:03:10,263
+and that temperature, in kelvin, is its color temperature.
+
+58
+00:03:10,263 --> 00:03:14,703
+Heat it more and the glow shifts, from red, through white,
+
+59
+00:03:14,703 --> 00:03:15,510
+toward blue.
+
+60
+00:03:15,510 --> 00:03:19,287
+Finally, contrast: the difference in luminance, or in color,
+
+61
+00:03:19,287 --> 00:03:23,065
+that lets an object stand out from its background.
+
+62
+00:03:23,065 --> 00:03:25,584
+And here is the key fact.
+
+63
+00:03:25,584 --> 00:03:30,201
+Your vision is far more sensitive to relative differences than to
+
+64
+00:03:30,201 --> 00:03:31,041
+absolute luminance.
+
+65
+00:03:31,041 --> 00:03:33,559
+Double the light in a room,
+
+66
+00:03:33,559 --> 00:03:36,078
+and the scene looks almost unchanged.
+
+67
+00:03:36,078 --> 00:03:39,436
+Appearance stays stable through huge changes in illumination,
+
+68
+00:03:39,436 --> 00:03:43,214
+because your visual system reads ratios, not raw amounts.

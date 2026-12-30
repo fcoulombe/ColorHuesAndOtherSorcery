@@ -1,0 +1,335 @@
+1
+00:00:00,000 --> 00:00:02,478
+Every method so far has intervened
+
+2
+00:00:02,478 --> 00:00:04,826
+while the picture was being drawn.
+
+3
+00:00:04,826 --> 00:00:10,935
+Fast approximate anti-aliasing — FXAA — waits until it is finished.
+
+4
+00:00:10,935 --> 00:00:13,283
+It is a screen-space technique:
+
+5
+00:00:13,283 --> 00:00:16,543
+one shader pass over the completed frame,
+
+6
+00:00:16,543 --> 00:00:18,804
+written by Timothy Lottes at Nvidia
+
+7
+00:00:18,804 --> 00:00:21,826
+and released for anyone to use.
+
+8
+00:00:21,826 --> 00:00:25,978
+It never sees a triangle, a texture, or a depth buffer.
+
+9
+00:00:25,978 --> 00:00:28,326
+It sees a grid of colored pixels,
+
+10
+00:00:28,326 --> 00:00:32,826
+and treats anti-aliasing as a problem in reading it:
+
+11
+00:00:32,826 --> 00:00:35,348
+somewhere in this grid are jagged edges,
+
+12
+00:00:35,348 --> 00:00:38,565
+left by a renderer already gone home.
+
+13
+00:00:38,565 --> 00:00:41,174
+Find them, and soften them.
+
+14
+00:00:41,174 --> 00:00:45,370
+Because it asks nothing of the renderer, it works on anything —
+
+15
+00:00:45,370 --> 00:00:47,196
+any engine, any hardware —
+
+16
+00:00:47,196 --> 00:00:50,913
+for about the cost of one image filter.
+
+17
+00:00:50,913 --> 00:00:54,913
+It arrived as a shader a developer could drop into a finished engine,
+
+18
+00:00:54,913 --> 00:00:59,217
+published openly by Lottes, so nothing stopped it spreading.
+
+19
+00:00:59,885 --> 00:01:02,168
+How do you find an edge in a finished picture?
+
+20
+00:01:02,168 --> 00:01:04,102
+By brightness.
+
+21
+00:01:04,102 --> 00:01:07,363
+FXAA works from the frame's luminance —
+
+22
+00:01:07,363 --> 00:01:09,211
+the brightness at each pixel,
+
+23
+00:01:09,211 --> 00:01:13,081
+carried in the image or estimated from its green channel.
+
+24
+00:01:13,081 --> 00:01:15,189
+It hunts for high contrast:
+
+25
+00:01:15,189 --> 00:01:18,842
+a pixel whose brightness jumps against its neighbors is probably
+
+26
+00:01:18,842 --> 00:01:23,994
+on an edge, and low-contrast pixels are left strictly alone.
+
+27
+00:01:23,994 --> 00:01:28,059
+For each suspect pixel it asks which way the edge runs —
+
+28
+00:01:28,059 --> 00:01:30,015
+horizontal, or vertical —
+
+29
+00:01:30,015 --> 00:01:33,602
+because the softening must blend across the edge,
+
+30
+00:01:33,602 --> 00:01:35,276
+never along it.
+
+31
+00:01:35,276 --> 00:01:36,907
+Then it goes walking.
+
+32
+00:01:36,907 --> 00:01:40,015
+It searches along the edge to find where it ends,
+
+33
+00:01:40,015 --> 00:01:42,385
+so a long diagonal stair is blended
+
+34
+00:01:42,385 --> 00:01:46,602
+as one feature instead of a row of separate guesses.
+
+35
+00:01:46,602 --> 00:01:51,168
+The blend factor comes from the local contrast and that search —
+
+36
+00:01:51,168 --> 00:01:54,494
+how much of the neighbor across the edge to mix in.
+
+37
+00:01:54,494 --> 00:01:58,885
+The same contrast logic stands watch for the loneliest artifact:
+
+38
+00:01:58,885 --> 00:02:03,711
+a single pixel flashing far brighter than everything around it,
+
+39
+00:02:03,711 --> 00:02:06,428
+a sparkle with no edge attached.
+
+40
+00:02:06,428 --> 00:02:08,320
+There is nothing to blend across,
+
+41
+00:02:08,320 --> 00:02:11,255
+but the pixel is shouting out of proportion,
+
+42
+00:02:11,255 --> 00:02:15,255
+and FXAA reins it in toward its neighbors.
+
+43
+00:02:15,255 --> 00:02:17,668
+Its one dial is effort:
+
+44
+00:02:17,668 --> 00:02:22,342
+search farther and the blends get truer while the pass gets slower;
+
+45
+00:02:22,342 --> 00:02:24,950
+search less, and it is nearly free.
+
+46
+00:02:25,617 --> 00:02:31,095
+The payoff is real, and it is exactly MSAA's blind spot.
+
+47
+00:02:31,095 --> 00:02:35,030
+An edge is an edge to FXAA, whatever made it.
+
+48
+00:02:35,030 --> 00:02:38,943
+The shimmering cut edge inside an alpha-blended texture,
+
+49
+00:02:38,943 --> 00:02:42,313
+the hard line a shader drew inside a triangle,
+
+50
+00:02:42,313 --> 00:02:46,965
+the glitter of a specular artifact — none exist as geometry,
+
+51
+00:02:46,965 --> 00:02:51,987
+but all exist as contrast in the frame, so all get softened.
+
+52
+00:02:51,987 --> 00:02:54,856
+Feed it a photograph, or a pre-rendered cutscene,
+
+53
+00:02:54,856 --> 00:02:58,487
+and it will treat those too — it cannot tell the difference,
+
+54
+00:02:58,487 --> 00:03:02,965
+because as far as the finished grid is concerned, there is none.
+
+55
+00:03:02,965 --> 00:03:05,965
+But the same blindness is the price.
+
+56
+00:03:05,965 --> 00:03:09,139
+A high-contrast edge inside a texture —
+
+57
+00:03:09,139 --> 00:03:12,682
+mortar lines in a brick wall, lettering on a sign —
+
+58
+00:03:12,682 --> 00:03:15,726
+looks exactly like a geometry edge to a reader
+
+59
+00:03:15,726 --> 00:03:18,030
+who sees only brightness.
+
+60
+00:03:18,030 --> 00:03:21,117
+So FXAA softens those too.
+
+61
+00:03:21,117 --> 00:03:25,117
+Textures come out a little blurred, fine detail smeared,
+
+62
+00:03:25,117 --> 00:03:29,074
+and the whole image takes on a softness the sampling methods
+
+63
+00:03:29,074 --> 00:03:30,791
+never imposed.
+
+64
+00:03:30,791 --> 00:03:33,030
+It is not smoothing the scene.
+
+65
+00:03:33,030 --> 00:03:35,813
+It is smoothing anything that resembles a stair.
+
+66
+00:03:36,565 --> 00:03:40,695
+Two more limits, both consequences of arriving late.
+
+67
+00:03:40,695 --> 00:03:45,152
+First: whatever is not in the frame cannot be recovered.
+
+68
+00:03:45,152 --> 00:03:46,195
+The thin railing
+
+69
+00:03:46,195 --> 00:03:50,087
+that fell between pixel centers is not hiding in the image —
+
+70
+00:03:50,087 --> 00:03:54,456
+it is gone, and no post-process can resurrect it.
+
+71
+00:03:54,456 --> 00:03:55,478
+Second:
+
+72
+00:03:55,478 --> 00:03:59,522
+the pass must run before the heads-up display is drawn.
+
+73
+00:03:59,522 --> 00:04:02,217
+Text, crosshairs, menus —
+
+74
+00:04:02,217 --> 00:04:06,674
+to FXAA they are just more high-contrast edges,
+
+75
+00:04:06,674 --> 00:04:10,152
+and it will soften your interface into mush.
+
+76
+00:04:10,152 --> 00:04:12,695
+So engines draw the user interface afterward,
+
+77
+00:04:12,695 --> 00:04:15,174
+on top of the treated frame.
+
+78
+00:04:15,174 --> 00:04:18,565
+And because each frame is judged on its own,
+
+79
+00:04:18,565 --> 00:04:21,065
+an edge can be blended one way this frame
+
+80
+00:04:21,065 --> 00:04:23,087
+and another the next —
+
+81
+00:04:23,087 --> 00:04:26,913
+a faint flicker along edges as things move.
+
+82
+00:04:26,913 --> 00:04:30,826
+The next method takes that weakness as its starting point.
+
+83
+00:04:30,826 --> 00:04:34,087
+What if the pass could remember last frame?
+
+84
+00:04:34,087 --> 00:04:35,348
+That is TAA.

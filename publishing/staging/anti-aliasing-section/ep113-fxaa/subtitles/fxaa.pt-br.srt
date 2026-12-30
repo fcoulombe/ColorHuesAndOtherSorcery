@@ -1,0 +1,287 @@
+1
+00:00:00,000 --> 00:00:04,826
+Cada método até agora interveio enquanto a imagem estava sendo desenhada.
+
+2
+00:00:04,826 --> 00:00:10,935
+A anti-aliasing aproximada rápida — FXAA — espera até que ela esteja terminada.
+
+3
+00:00:10,935 --> 00:00:13,658
+É uma técnica de espaço de tela:
+
+4
+00:00:13,658 --> 00:00:17,158
+uma única passagem de shader sobre o quadro concluído,
+
+5
+00:00:17,158 --> 00:00:21,826
+escrita por Timothy Lottes na Nvidia e lançada para qualquer um usar.
+
+6
+00:00:21,826 --> 00:00:25,978
+Ela nunca vê um triângulo, uma textura ou um buffer de profundidade.
+
+7
+00:00:25,978 --> 00:00:28,569
+Ela vê uma grade de pixels coloridos,
+
+8
+00:00:28,569 --> 00:00:31,901
+e trata a anti-aliasing como um problema de leitura:
+
+9
+00:00:31,901 --> 00:00:34,863
+em algum lugar nesta grade há bordas serrilhadas,
+
+10
+00:00:34,863 --> 00:00:38,565
+deixadas ali por um renderizador que já foi para casa.
+
+11
+00:00:38,565 --> 00:00:41,174
+Encontre-as e suavize-as.
+
+12
+00:00:41,174 --> 00:00:46,238
+Como não pede nada ao renderizador, funciona em qualquer coisa — qualquer motor,
+
+13
+00:00:46,238 --> 00:00:50,913
+qualquer hardware — por aproximadamente o custo de um filtro de imagem.
+
+14
+00:00:50,913 --> 00:00:55,411
+Chegou como um shader que um desenvolvedor podia largar em um motor terminado,
+
+15
+00:00:55,411 --> 00:00:59,217
+publicado abertamente por Lottes, então nada o impediu de se espalhar.
+
+16
+00:00:59,885 --> 00:01:02,168
+Como você encontra uma borda em uma imagem terminada?
+
+17
+00:01:02,168 --> 00:01:04,102
+Pelo brilho.
+
+18
+00:01:04,102 --> 00:01:09,130
+FXAA trabalha a partir da luminância do quadro — o brilho em cada pixel,
+
+19
+00:01:09,130 --> 00:01:13,081
+carregado na imagem ou estimado a partir do seu canal verde.
+
+20
+00:01:13,081 --> 00:01:14,698
+Ele caça fxaae alto:
+
+21
+00:01:14,698 --> 00:01:19,952
+um pixel cujo brilho salta contra seus vizinhos provavelmente está sobre uma borda,
+
+22
+00:01:19,952 --> 00:01:23,994
+e pixels de baixo fxaae são deixados estritamente em paz.
+
+23
+00:01:23,994 --> 00:01:29,441
+Para cada pixel suspeito, ele pergunta para qual direção a borda corre — horizontal,
+
+24
+00:01:29,441 --> 00:01:33,720
+ou vertical — porque a suavização deve misturar através da borda,
+
+25
+00:01:33,720 --> 00:01:35,276
+nunca ao longo dela.
+
+26
+00:01:35,276 --> 00:01:36,907
+Então ele sai para caminhar.
+
+27
+00:01:36,907 --> 00:01:40,240
+Ele busca ao longo da borda para encontrar onde ela termina,
+
+28
+00:01:40,240 --> 00:01:42,967
+de modo que uma longa escada diagonal seja misturada
+
+29
+00:01:42,967 --> 00:01:46,602
+como um único elemento em vez de uma fileira de palpites separados.
+
+30
+00:01:46,602 --> 00:01:51,112
+O fator de mistura vem do fxaae local e dessa busca —
+
+31
+00:01:51,112 --> 00:01:54,494
+quanto do vizinho do outro lado da borda misturar.
+
+32
+00:01:54,494 --> 00:01:58,914
+A mesma lógica de fxaae vigia o artefato mais solitário:
+
+33
+00:01:58,914 --> 00:02:04,218
+o pixel único piscando muito mais brilhante que tudo ao seu redor,
+
+34
+00:02:04,218 --> 00:02:06,428
+uma faísca sem borda anexada.
+
+35
+00:02:06,428 --> 00:02:11,945
+Não há nada através do que misturar, mas um pixel está gritando fora de proporção,
+
+36
+00:02:11,945 --> 00:02:15,255
+e FXAA o refreia em direção aos seus vizinhos.
+
+37
+00:02:15,255 --> 00:02:18,371
+Seu único mostrador é o esforço: busque mais longe
+
+38
+00:02:18,371 --> 00:02:22,526
+e as misturas ficam mais verdadeiras enquanto a passagem fica mais lenta;
+
+39
+00:02:22,526 --> 00:02:24,950
+busque menos, e ela é quase grátis.
+
+40
+00:02:25,617 --> 00:02:31,095
+O ganho é real, e é exatamente o ponto cego da MSAA.
+
+41
+00:02:31,095 --> 00:02:35,030
+Uma borda é uma borda para FXAA, o que quer que a tenha feito.
+
+42
+00:02:35,030 --> 00:02:39,269
+A borda cortada cintilante dentro de uma textura misturada com alfa,
+
+43
+00:02:39,269 --> 00:02:43,508
+a linha dura que um shader desenhou dentro de um triângulo,
+
+44
+00:02:43,508 --> 00:02:47,747
+o brilho de um artefato especular — nenhum existe como geometria,
+
+45
+00:02:47,747 --> 00:02:51,987
+mas todos existem como fxaae no quadro, então todos são suavizados.
+
+46
+00:02:51,987 --> 00:02:54,820
+Alimente-a com uma fotografia, ou uma cena pré-renderizada,
+
+47
+00:02:54,820 --> 00:02:59,423
+e ela tratará esses também — ela não consegue notar a diferença, porque,
+
+48
+00:02:59,423 --> 00:03:02,965
+no que diz respeito à grade terminada, não há nenhuma.
+
+49
+00:03:02,965 --> 00:03:05,965
+Mas a mesma cegueira é o preço.
+
+50
+00:03:05,965 --> 00:03:09,140
+Uma borda de alto fxaae dentro de uma textura —
+
+51
+00:03:09,140 --> 00:03:13,902
+as linhas de argamassa em uma parede de tijolos, as letras em uma placa —
+
+52
+00:03:13,902 --> 00:03:18,030
+parece exatamente uma borda de geometria para um leitor que só vê brilho.
+
+53
+00:03:18,030 --> 00:03:21,117
+Então FXAA suaviza esses também.
+
+54
+00:03:21,117 --> 00:03:25,147
+As texturas saem um pouco borradas, o detalhe fino espalhado,
+
+55
+00:03:25,147 --> 00:03:27,969
+e a imagem inteira assume uma suavidade
+
+56
+00:03:27,969 --> 00:03:30,791
+que os métodos de amostragem nunca impuseram.
+
+57
+00:03:30,791 --> 00:03:33,030
+Ela não está suavizando a cena.
+
+58
+00:03:33,030 --> 00:03:35,813
+Ela está suavizando qualquer coisa que se pareça com uma escada.
+
+59
+00:03:36,565 --> 00:03:40,695
+Mais dois limites, ambos consequências de chegar tarde.
+
+60
+00:03:40,695 --> 00:03:45,152
+Primeiro: o que não está no quadro não pode ser recuperado.
+
+61
+00:03:45,152 --> 00:03:51,479
+A grade fina que caiu entre os centros dos pixels não está se escondendo na imagem —
+
+62
+00:03:51,479 --> 00:03:54,456
+ela se foi, e nenhum pós-processo pode ressuscitá-la.
+
+63
+00:03:54,456 --> 00:03:59,522
+Segundo: a passagem deve rodar antes que o display de cabeça erguida seja desenhado.
+
+64
+00:03:59,522 --> 00:04:06,287
+Texto, miras, menus — para FXAA eles são apenas mais bordas de alto fxaae,
+
+65
+00:04:06,287 --> 00:04:10,152
+e ela suavizará sua interface até virar papa.
+
+66
+00:04:10,152 --> 00:04:15,174
+Então os motores desenham a interface do usuário depois, por cima do quadro tratado.
+
+67
+00:04:15,174 --> 00:04:18,030
+E como cada quadro é julgado por si só,
+
+68
+00:04:18,030 --> 00:04:23,106
+uma borda pode ser misturada de um jeito neste quadro e de outro no próximo —
+
+69
+00:04:23,106 --> 00:04:26,913
+um leve tremor ao longo das bordas quando as coisas se movem.
+
+70
+00:04:26,913 --> 00:04:30,826
+O próximo método toma essa fraqueza como seu ponto de partida.
+
+71
+00:04:30,826 --> 00:04:34,087
+E se a passagem pudesse lembrar o quadro anterior?
+
+72
+00:04:34,087 --> 00:04:35,348
+Isso é TAA.

@@ -1,0 +1,299 @@
+1
+00:00:00,000 --> 00:00:01,783
+Dos pinturas salen de una fábrica.
+
+2
+00:00:01,783 --> 00:00:05,370
+Una es el estándar; la otra debería igualarla.
+
+3
+00:00:05,370 --> 00:00:09,854
+El cliente hace la pregunta más antigua de la fabricación del color:
+
+4
+00:00:09,854 --> 00:00:11,348
+¿qué tan diferentes son?
+
+5
+00:00:11,348 --> 00:00:16,043
+No diferentes en longitud de onda, no diferentes en receta — diferentes a la vista.
+
+6
+00:00:16,043 --> 00:00:18,066
+Delta E es la respuesta de la familia:
+
+7
+00:00:18,066 --> 00:00:21,606
+un solo número destinado a ser el tamaño de una diferencia de color tal
+
+8
+00:00:21,606 --> 00:00:22,870
+como la ve una persona.
+
+9
+00:00:22,870 --> 00:00:26,336
+La letra E viene del alemán Empfindung — sensación —
+
+10
+00:00:26,336 --> 00:00:29,109
+y la ambición está escrita en el nombre.
+
+11
+00:00:29,109 --> 00:00:32,696
+Cada fórmula de delta E está diseñada alrededor de un ancla:
+
+12
+00:00:32,696 --> 00:00:35,956
+un valor de uno debería ser una diferencia apenas perceptible,
+
+13
+00:00:35,956 --> 00:00:38,891
+la brecha más pequeña que un espectador puede captar.
+
+14
+00:00:38,891 --> 00:00:40,913
+Por debajo de uno, una coincidencia.
+
+15
+00:00:40,913 --> 00:00:43,739
+Unas pocas unidades, un fallo visible.
+
+16
+00:00:43,739 --> 00:00:49,228
+Las fórmulas no se ponen de acuerdo en nada más — y hay cuatro en esta historia,
+
+17
+00:00:49,228 --> 00:00:52,457
+cada una construida porque la anterior medía mal algunos colores.
+
+18
+00:00:52,457 --> 00:00:56,189
+Todas comparten la misma idea de los espacios de color:
+
+19
+00:00:56,189 --> 00:00:59,547
+construir un espacio donde distancias iguales signifiquen diferencias iguales,
+
+20
+00:00:59,547 --> 00:01:01,413
+y luego medir la distancia.
+
+21
+00:01:01,413 --> 00:01:05,935
+Toda la historia del delta E es ese espacio negándose a cooperar.
+
+22
+00:01:07,175 --> 00:01:09,718
+El primer intento es geometría pura.
+
+23
+00:01:09,718 --> 00:01:14,898
+CIE76, de 1976, toma los dos colores en el espacio Lab —
+
+24
+00:01:14,898 --> 00:01:17,920
+luminosidad y los dos ejes oponentes —
+
+25
+00:01:17,920 --> 00:01:21,805
+y mide la distancia en línea recta entre ellos.
+
+26
+00:01:21,805 --> 00:01:25,479
+Tres diferencias, al cuadrado, sumadas, raíz cuadrada.
+
+27
+00:01:25,479 --> 00:01:27,116
+No podría ser más simple,
+
+28
+00:01:27,116 --> 00:01:31,371
+y descansa en la promesa de Lab de que sus distancias son uniformes.
+
+29
+00:01:31,371 --> 00:01:32,827
+No lo son.
+
+30
+00:01:32,827 --> 00:01:35,807
+Lab estira algunas regiones y comprime otras:
+
+31
+00:01:35,807 --> 00:01:39,638
+tres unidades entre amarillos saturados pueden ser casi invisibles,
+
+32
+00:01:39,638 --> 00:01:42,192
+las mismas entre grises apagados gritan,
+
+33
+00:01:42,192 --> 00:01:46,023
+y los azules son los peor contados de todos.
+
+34
+00:01:46,023 --> 00:01:47,936
+Incluso el ancla se deslizó.
+
+35
+00:01:47,936 --> 00:01:51,545
+Diseñadas para que una unidad significara apenas perceptible.
+
+36
+00:01:51,545 --> 00:01:52,418
+Cuando Mahy
+
+37
+00:01:52,418 --> 00:01:58,094
+y sus colegas la volvieron a medir contra datos de discriminación en 1994,
+
+38
+00:01:58,094 --> 00:02:02,023
+su diferencia apenas perceptible salió más cerca de 2,3.
+
+39
+00:02:02,023 --> 00:02:04,958
+La industria no la abandonó — la parcheó.
+
+40
+00:02:04,958 --> 00:02:05,718
+Dos veces.
+
+41
+00:02:07,003 --> 00:02:10,582
+CIE94 mantiene el mismo espacio y la misma distancia,
+
+42
+00:02:10,582 --> 00:02:13,764
+pero deja de tratar las diferencias por igual.
+
+43
+00:02:13,764 --> 00:02:18,025
+Divide la brecha en luminosidad, croma — qué tan saturado — y tono,
+
+44
+00:02:18,025 --> 00:02:22,286
+y divide cada una por un peso que crece donde el ojo perdona.
+
+45
+00:02:22,286 --> 00:02:26,293
+Una diferencia de croma entre dos colores vivos cuenta menos
+
+46
+00:02:26,293 --> 00:02:31,503
+que la misma diferencia entre dos grises, porque así se comporta la discriminación.
+
+47
+00:02:31,503 --> 00:02:35,424
+Viene con dos conjuntos de pesos: uno para las artes gráficas,
+
+48
+00:02:35,424 --> 00:02:36,851
+otro para los textiles.
+
+49
+00:02:36,851 --> 00:02:41,444
+Luego, en 2001, CIEDE2000 reconstruyó la fórmula con cinco correcciones:
+
+50
+00:02:41,444 --> 00:02:44,660
+pesos separados para luminosidad, croma y tono,
+
+51
+00:02:44,660 --> 00:02:50,631
+una corrección que vuelve a estirar la escala para los colores casi neutros,
+
+52
+00:02:50,631 --> 00:02:54,765
+y un término de rotación para la región azul,
+
+53
+00:02:54,765 --> 00:02:57,981
+donde las fórmulas sobreestimaban más las diferencias.
+
+54
+00:02:57,981 --> 00:03:02,970
+Ya no es una distancia en ningún sentido geométrico — es un instrumento ajustado,
+
+55
+00:03:02,970 --> 00:03:05,108
+una veintena de pasos afinados hasta
+
+56
+00:03:05,108 --> 00:03:07,960
+que sus respuestas coincidieron con miles de juicios.
+
+57
+00:03:07,960 --> 00:03:11,612
+Y funcionó: sigue siendo la fórmula de referencia hoy.
+
+58
+00:03:11,612 --> 00:03:15,427
+Su mundo es las muestras de pintura y la imprenta —
+
+59
+00:03:15,427 --> 00:03:19,242
+muestras cerca de cien candelas por metro cuadrado, bajo luz ordinaria.
+
+60
+00:03:19,242 --> 00:03:21,242
+La serie ha estado en algún lugar más brillante.
+
+61
+00:03:22,221 --> 00:03:28,608
+CIEDE2000 nunca fue verificado por debajo de una candela por metro cuadrado,
+
+62
+00:03:28,608 --> 00:03:36,591
+ni por encima de cien — y para el azul primario BT.709, subestima el error.
+
+63
+00:03:36,591 --> 00:03:44,970
+El alto rango dinámico vive a mil candelas y más allá, en las gamas del HDR,
+
+64
+00:03:44,970 --> 00:03:51,255
+así que en 2019 la televisión construyó el suyo: Delta E ITP,
+
+65
+00:03:51,255 --> 00:03:53,873
+Recomendación BT.2124 de la UIT.
+
+66
+00:03:53,873 --> 00:03:57,330
+Abandona Lab por completo.
+
+67
+00:03:57,330 --> 00:04:01,235
+Los dos colores se convierten a ICtCp —
+
+68
+00:04:01,235 --> 00:04:08,069
+el espacio HDR construido sobre la curva PQ — reescalados a su forma ITP.
+
+69
+00:04:08,069 --> 00:04:10,274
+La distancia se toma allí,
+
+70
+00:04:10,274 --> 00:04:15,564
+multiplicada por 720 para que uno aterrice en una diferencia apenas perceptible,
+
+71
+00:04:15,564 --> 00:04:19,091
+bajo el visionado crítico que el estándar define.
+
+72
+00:04:19,091 --> 00:04:21,283
+Cada fórmula comparte una suposición —
+
+73
+00:04:21,283 --> 00:04:26,395
+que los dos colores fueron medidos bajo una sola luz, para un solo observador.
+
+74
+00:04:26,395 --> 00:04:32,053
+Lo que pasa cuando la luz, o los ojos, cambian: cuando dos colores miden idéntico,
+
+75
+00:04:32,053 --> 00:04:33,938
+y no son lo mismo.

@@ -1,0 +1,207 @@
+1
+00:00:00,000 --> 00:00:05,038
+Ouvrez une capture brute avant tout traitement et il n'y a aucune photographie —
+
+2
+00:00:05,038 --> 00:00:06,477
+seulement la mosaïque :
+
+3
+00:00:06,477 --> 00:00:11,155
+chaque photosite ne retient que la luminosité d'une seule couleur, le rouge ici,
+
+4
+00:00:11,155 --> 00:00:13,674
+le vert là, le bleu plus loin.
+
+5
+00:00:13,674 --> 00:00:16,478
+Un pixel terminé a besoin des trois.
+
+6
+00:00:16,478 --> 00:00:19,970
+Donc deux des trois valeurs de chaque pixel sont manquantes,
+
+7
+00:00:19,970 --> 00:00:22,414
+et elles manquent selon un motif :
+
+8
+00:00:22,414 --> 00:00:28,000
+un site rouge a des voisins verts sur quatre côtés et des bleus sur les diagonales.
+
+9
+00:00:28,000 --> 00:00:30,618
+Le démosaïquage est la reconstruction —
+
+10
+00:00:30,618 --> 00:00:35,853
+l'ensemble des algorithmes qui estime les deux couleurs absentes à chaque photosite,
+
+11
+00:00:35,853 --> 00:00:40,652
+transformant un damier de mesures en l'image continue que l'œil attend.
+
+12
+00:00:41,351 --> 00:00:44,308
+L'estimation la plus simple est une moyenne.
+
+13
+00:00:44,308 --> 00:00:47,467
+Pour trouver la valeur verte à un photosite rouge,
+
+14
+00:00:47,467 --> 00:00:51,329
+faites la moyenne des quatre voisins verts autour de lui ;
+
+15
+00:00:51,329 --> 00:00:53,786
+le bleu vient des quatre bleus diagonaux.
+
+16
+00:00:53,786 --> 00:00:55,457
+C'est le démosaïquage bilinéaire,
+
+17
+00:00:55,457 --> 00:01:00,054
+et il fonctionne parce que le monde est localement lisse —
+
+18
+00:01:00,054 --> 00:01:05,068
+une surface change rarement de couleur entre un photosite et le suivant.
+
+19
+00:01:05,068 --> 00:01:10,326
+Le vert est le canal facile : il a été échantillonné deux fois plus densément,
+
+20
+00:01:10,326 --> 00:01:15,234
+donc sa reconstruction est presque une formalité, et avec elle le détail de l'image,
+
+21
+00:01:15,234 --> 00:01:19,090
+puisque le détail repose sur la luminance nourrie par le vert.
+
+22
+00:01:19,090 --> 00:01:24,048
+Le rouge et le bleu, échantillonnés à moitié de densité, reviennent plus doux —
+
+23
+00:01:24,048 --> 00:01:27,590
+le premier indice que cette reconstruction a des modes d'échec.
+
+24
+00:01:28,287 --> 00:01:33,265
+La moyenne échoue exactement là où l'image devient intéressante : aux contours.
+
+25
+00:01:33,265 --> 00:01:37,073
+Mélangez à travers une frontière nette et l'estimation invente des couleurs
+
+26
+00:01:37,073 --> 00:01:38,804
+qui n'étaient jamais là —
+
+27
+00:01:38,804 --> 00:01:42,959
+des franges de fausses couleurs le long des contours à fort contraste,
+
+28
+00:01:42,959 --> 00:01:47,461
+et une fermeture éclair de teintes alternées rampant le long des lignes droites.
+
+29
+00:01:47,461 --> 00:01:51,091
+Les meilleurs algorithmes refusent de moyenner aveuglément.
+
+30
+00:01:51,091 --> 00:01:54,094
+Ils mesurent les gradients autour de chaque site
+
+31
+00:01:54,094 --> 00:01:57,473
+et interpolent le long d'un contour, jamais à travers,
+
+32
+00:01:57,473 --> 00:02:00,852
+de sorte que la frontière survit à la reconstruction.
+
+33
+00:02:00,852 --> 00:02:04,187
+Le détail fin et répétitif défait même cela :
+
+34
+00:02:04,187 --> 00:02:08,634
+photographiez un tissage de tissu près de la fréquence propre du motif
+
+35
+00:02:08,634 --> 00:02:12,711
+et les deux grilles battent l'une contre l'autre en moiré —
+
+36
+00:02:12,711 --> 00:02:16,417
+des ondulations arc-en-ciel qui n'appartiennent à aucun fil du tissu.
+
+37
+00:02:16,417 --> 00:02:21,364
+C'est pourquoi beaucoup d'appareils photo posent un filtre passe-bas optique sur le
+
+38
+00:02:21,364 --> 00:02:23,425
+capteur, un léger flou délibéré,
+
+39
+00:02:23,425 --> 00:02:27,548
+échangeant un murmure de netteté contre le silence des artefacts.
+
+40
+00:02:28,250 --> 00:02:33,641
+Rien de tout cela n'est visible dans l'image terminée, et tout y est.
+
+41
+00:02:33,641 --> 00:02:38,353
+Chaque JPEG qu'un appareil photo a jamais écrit est passé par un démosaïquage —
+
+42
+00:02:38,353 --> 00:02:42,728
+dans le processeur de l'appareil si la prise a été enregistrée en JPEG,
+
+43
+00:02:42,728 --> 00:02:46,430
+dans un convertisseur si elle a été enregistrée en brut —
+
+44
+00:02:46,430 --> 00:02:51,479
+et la qualité de cette seule étape est inscrite dans les contours de tout ce
+
+45
+00:02:51,479 --> 00:02:52,489
+que vous photographiez.
+
+46
+00:02:52,489 --> 00:02:57,137
+Deux convertisseurs nourris du même fichier brut rendront des images visiblement
+
+47
+00:02:57,137 --> 00:02:57,560
+différentes,
+
+48
+00:02:57,560 --> 00:03:03,054
+parce que les mesures sont fixes mais que les estimations sont un choix.
+
+49
+00:03:03,054 --> 00:03:07,054
+Le capteur propose ; le démosaïquage dispose.
+
+50
+00:03:07,054 --> 00:03:11,159
+Et il existe un moyen de garder la proposition elle-même, intacte,
+
+51
+00:03:11,159 --> 00:03:13,772
+et de faire les choix plus tard.
+
+52
+00:03:13,772 --> 00:03:17,837
+Ensuite : le fichier qui garde la mosaïque — le raw de l'appareil.

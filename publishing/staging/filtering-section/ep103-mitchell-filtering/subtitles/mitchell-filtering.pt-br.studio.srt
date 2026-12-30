@@ -1,0 +1,239 @@
+1
+00:00:10,000 --> 00:00:14,352
+Todos os filtros desta seção vivem dentro da unidade de textura,
+
+2
+00:00:14,352 --> 00:00:15,935
+na velocidade do hardware.
+
+3
+00:00:15,935 --> 00:00:19,989
+Mas as imagens também são reconstruídas fora desse caminho —
+
+4
+00:00:19,989 --> 00:00:23,232
+ampliadas para uma impressão, reduzidas para uma miniatura,
+
+5
+00:00:23,232 --> 00:00:28,503
+reconstruídas dentro de um renderizador — e a pergunta volta: dadas as amostras,
+
+6
+00:00:28,503 --> 00:00:30,935
+qual é a imagem entre elas?
+
+7
+00:00:30,935 --> 00:00:33,965
+A reconstrução responde com uma soma ponderada:
+
+8
+00:00:33,965 --> 00:00:36,994
+cada amostra próxima vota no novo pixel,
+
+9
+00:00:36,994 --> 00:00:40,457
+e seu peso cai conforme sua distância cresce.
+
+10
+00:00:40,457 --> 00:00:43,522
+Essa curva de pesos é o filtro.
+
+11
+00:00:43,522 --> 00:00:49,059
+A tenda do bilinear é a curva mais simples de todas — linhas retas até zero,
+
+12
+00:00:49,059 --> 00:00:53,904
+a uma amostra de distância — e as linhas retas são a sua suavidade:
+
+13
+00:00:53,904 --> 00:00:56,326
+uma tenda só pode arredondar uma borda.
+
+14
+00:00:56,326 --> 00:00:58,778
+Em mil novecentos e oitenta e oito,
+
+15
+00:00:58,778 --> 00:01:03,332
+Don Mitchell e Arun Netravali perguntaram qual seria a melhor curva desse tipo,
+
+16
+00:01:03,332 --> 00:01:08,587
+se fosse uma cúbica — e voltaram não com uma resposta, mas com uma família.
+
+17
+00:01:09,303 --> 00:01:14,520
+A família é toda curva cúbica simétrica que atende a quatro exigências.
+
+18
+00:01:14,520 --> 00:01:18,433
+Ela é suave — valor e inclinação sem ruptura.
+
+19
+00:01:18,433 --> 00:01:21,612
+Ela chega a zero exatamente a duas amostras de distância,
+
+20
+00:01:21,612 --> 00:01:25,107
+então cada novo pixel lê uma vizinhança de quatro por quatro.
+
+21
+00:01:25,107 --> 00:01:30,034
+E ela reconstrói um campo plano em plano: amostras constantes na entrada,
+
+22
+00:01:30,034 --> 00:01:32,086
+a mesma constante na saída.
+
+23
+00:01:32,086 --> 00:01:35,994
+Essas exigências fixam todos os números menos dois dos oito,
+
+24
+00:01:35,994 --> 00:01:39,510
+e os sobreviventes são os botões: B e C.
+
+25
+00:01:39,510 --> 00:01:45,295
+Gire B para um e C para zero: a B-spline cúbica — rechonchuda,
+
+26
+00:01:45,295 --> 00:01:47,520
+positiva em toda parte, gentil.
+
+27
+00:01:47,520 --> 00:01:53,423
+Coloque B em zero e C em um meio, e é a spline de Catmull-Rom —
+
+28
+00:01:53,423 --> 00:01:56,374
+que passa por cada amostra da qual reconstrói,
+
+29
+00:01:56,374 --> 00:01:59,325
+e mergulha abaixo de zero em cada lado.
+
+30
+00:01:59,325 --> 00:02:04,026
+E com os dois botões em um terço fica o ajuste famoso do artigo:
+
+31
+00:02:04,026 --> 00:02:05,368
+o filtro de Mitchell.
+
+32
+00:02:06,085 --> 00:02:09,868
+Os botões trocam as duas maneiras pelas quais uma reconstrução pode falhar.
+
+33
+00:02:09,868 --> 00:02:15,109
+Em direção à B-spline, a curva permanece positiva — nada pode ultrapassar —
+
+34
+00:02:15,109 --> 00:02:19,947
+e nada permanece nítido: neste muro de hera, reduzido a um terço,
+
+35
+00:02:19,947 --> 00:02:23,172
+ela guarda apenas um quinto do detalhe fino.
+
+36
+00:02:23,172 --> 00:02:27,958
+Em direção a Catmull-Rom, os lóbulos se aprofundam, a borda aperta —
+
+37
+00:02:27,958 --> 00:02:33,143
+e a reconstrução mergulha abaixo da amostra mais escura ao lado da borda:
+
+38
+00:02:33,143 --> 00:02:33,542
+oscilações.
+
+39
+00:02:33,542 --> 00:02:38,754
+Mitchell e Netravali mapearam o plano mostrando reconstruções a nove observadores
+
+40
+00:02:38,754 --> 00:02:43,967
+especialistas, até que ele se organizou sozinho: desfoque em uma região,
+
+41
+00:02:43,967 --> 00:02:45,389
+oscilações em outra.
+
+42
+00:02:45,389 --> 00:02:49,148
+Uma linha através do mapa mereceu a recomendação deles —
+
+43
+00:02:49,148 --> 00:02:54,411
+B mais duas vezes C igual a um — onde o ajuste converge quadraticamente.
+
+44
+00:02:54,411 --> 00:02:59,934
+Os dois filtros famosos estão nessa linha, e o compromisso também: em um terço,
+
+45
+00:02:59,934 --> 00:03:04,273
+um terço, os lóbulos descem metade da profundidade dos de Catmull-Rom,
+
+46
+00:03:04,273 --> 00:03:07,823
+a borda fica tão apertada quanto a do bilinear,
+
+47
+00:03:07,823 --> 00:03:10,585
+e nesta borda de telhado nada oscila.
+
+48
+00:03:11,300 --> 00:03:13,148
+A família nunca foi embora.
+
+49
+00:03:13,148 --> 00:03:17,723
+No renderizador pbrt, ele é um filtro de reconstrução integrado,
+
+50
+00:03:17,723 --> 00:03:23,213
+e seus parâmetros valem por padrão exatamente um terço e um terço.
+
+51
+00:03:23,213 --> 00:03:28,735
+O bicúbico do escalonador do ffmpeg é esta família com os botões à mostra:
+
+52
+00:03:28,735 --> 00:03:31,496
+seus dois parâmetros são B e C.
+
+53
+00:03:31,496 --> 00:03:35,675
+E amplie uma fotografia no ImageMagick sem escolher um filtro,
+
+54
+00:03:35,675 --> 00:03:39,017
+e Mitchell é o filtro que ele escolhe.
+
+55
+00:03:39,017 --> 00:03:43,054
+O que ele nunca se tornou foi um ajuste de textura —
+
+56
+00:03:43,054 --> 00:03:47,090
+o caminho das texturas continua com seus cinco filtros de hardware —
+
+57
+00:03:47,090 --> 00:03:51,126
+e ele lê dezesseis amostras por pixel, contra as quatro do bilinear.
+
+58
+00:03:51,126 --> 00:03:56,496
+Há um rival, porém: um filtro construído não a partir de uma cúbica,
+
+59
+00:03:56,496 --> 00:04:01,039
+mas da única curva teoricamente perfeita, cortada em um tamanho acessível.
+
+60
+00:04:01,039 --> 00:04:02,909
+Esse é o próximo episódio.

@@ -1,0 +1,279 @@
+1
+00:00:10,000 --> 00:00:14,391
+El enfoque tiene un nombre al revés, y el nombre es un fósil.
+
+2
+00:00:14,391 --> 00:00:18,713
+La técnica se llama máscara de enfoque, del cuarto oscuro:
+
+3
+00:00:18,713 --> 00:00:24,330
+un fotógrafo copiaba por contacto un negativo en un positivo borroso —sin enfocar—,
+
+4
+00:00:24,330 --> 00:00:28,652
+luego juntaba los dos y copiaba a través del sándwich.
+
+5
+00:00:28,652 --> 00:00:32,975
+El positivo borroso cancela la información amplia y lenta del negativo
+
+6
+00:00:32,975 --> 00:00:38,478
+y deja el detalle fino en pie, así que la copia sale más nítida.
+
+7
+00:00:38,478 --> 00:00:40,435
+No se crea ningún detalle.
+
+8
+00:00:40,435 --> 00:00:44,808
+Lo que hace es exagerar las diferencias que ya están ahí,
+
+9
+00:00:44,808 --> 00:00:47,193
+donde cambia el brillo —los bordes—
+
+10
+00:00:47,193 --> 00:00:51,963
+hasta que la imagen se lee como más nítida para un ojo
+
+11
+00:00:51,963 --> 00:00:54,348
+que juzga la nitidez exactamente ahí.
+
+12
+00:00:54,348 --> 00:00:59,328
+La versión digital mantiene la receta del cuarto oscuro y deja las placas de vidrio:
+
+13
+00:00:59,328 --> 00:01:01,320
+desenfoca una copia de la imagen,
+
+14
+00:01:01,320 --> 00:01:05,304
+compárala con el original y deja que la diferencia haga el trabajo.
+
+15
+00:01:05,304 --> 00:01:09,152
+La comparación es aritmética, y cabe en una línea.
+
+16
+00:01:09,818 --> 00:01:11,905
+Aquí está todo el cálculo.
+
+17
+00:01:11,905 --> 00:01:16,079
+Toma el original y réstale su gemelo borroso.
+
+18
+00:01:16,079 --> 00:01:21,502
+Lo que queda es una capa de detalle: cero donde la imagen es plana —
+
+19
+00:01:21,502 --> 00:01:25,840
+y grande donde el original guarda estructura fina que el desenfoque eliminó.
+
+20
+00:01:25,840 --> 00:01:30,035
+Multiplica la diferencia por una fuerza y súmala de nuevo.
+
+21
+00:01:30,035 --> 00:01:35,709
+Enfocado es igual a original, más original menos borroso, por cantidad.
+
+22
+00:01:35,709 --> 00:01:39,738
+A caballo sobre un borde, la receta se pasa a propósito:
+
+23
+00:01:39,738 --> 00:01:43,766
+el lado brillante empujado más brillante, el lado oscuro más oscuro,
+
+24
+00:01:43,766 --> 00:01:46,330
+y el paso entre ellos más empinado,
+
+25
+00:01:46,330 --> 00:01:49,992
+que es precisamente lo que el ojo lee como nitidez.
+
+26
+00:01:49,992 --> 00:01:53,416
+Visto a través de la lente de esta sección,
+
+27
+00:01:53,416 --> 00:01:56,460
+la máscara de enfoque sigue siendo un núcleo:
+
+28
+00:01:56,460 --> 00:02:01,025
+la receta se colapsa en una sola cuadrícula — la identidad, reforzada,
+
+29
+00:02:01,025 --> 00:02:02,166
+menos una gaussiana.
+
+30
+00:02:02,166 --> 00:02:07,911
+La cuadrícula de enfoque enlatada del episodio de los núcleos —cinco en el centro,
+
+31
+00:02:07,911 --> 00:02:10,783
+menos unos alrededor— es exactamente esta receta,
+
+32
+00:02:10,783 --> 00:02:15,296
+con un desenfoque en forma de cruz y la fuerza plegada.
+
+33
+00:02:15,296 --> 00:02:19,768
+Y el desenfoque dentro es la gaussiana del episodio anterior,
+
+34
+00:02:19,768 --> 00:02:21,557
+cuyo ancho importa tanto.
+
+35
+00:02:21,557 --> 00:02:23,470
+Para eso están los diales.
+
+36
+00:02:24,175 --> 00:02:28,265
+Toda herramienta de máscara de enfoque ofrece los mismos tres diales,
+
+37
+00:02:28,265 --> 00:02:31,240
+y cada uno protege contra un fallo diferente.
+
+38
+00:02:31,240 --> 00:02:33,878
+La cantidad es la fuerza del exceso:
+
+39
+00:02:33,878 --> 00:02:38,023
+qué tan lejos se separan los dos lados de un borde.
+
+40
+00:02:38,023 --> 00:02:42,066
+La cantidad cambia el tamaño del efecto, no su ancho.
+
+41
+00:02:42,066 --> 00:02:45,527
+El radio es el ancho: fija la escala del desenfoque,
+
+42
+00:02:45,527 --> 00:02:48,989
+que decide qué tan anchos se vuelven los bordes brillantes
+
+43
+00:02:48,989 --> 00:02:51,066
+y oscuros junto a un borde.
+
+44
+00:02:51,066 --> 00:02:54,501
+De medio píxel a dos píxeles va bien para el detalle fino.
+
+45
+00:02:54,501 --> 00:02:59,403
+Sube el radio y los bordes se engordan hasta volverse halos:
+
+46
+00:02:59,403 --> 00:03:03,414
+el contorno brillante que delata a las fotografías sobreenfocadas.
+
+47
+00:03:03,414 --> 00:03:05,392
+El umbral es el guardián:
+
+48
+00:03:05,392 --> 00:03:09,349
+la diferencia mínima de brillo que se enfocará en absoluto.
+
+49
+00:03:09,349 --> 00:03:15,508
+Ponlo por encima de cero y las variaciones suaves —piel, cielo— quedan en paz,
+
+50
+00:03:15,508 --> 00:03:18,588
+mientras que los bordes reales todavía califican.
+
+51
+00:03:18,588 --> 00:03:23,495
+El umbral existe porque la receta no sabe distinguir el detalle del ruido,
+
+52
+00:03:23,495 --> 00:03:26,892
+y sin una puerta los enfoca a ambos, felizmente.
+
+53
+00:03:27,642 --> 00:03:31,359
+El exceso es el efecto y el artefacto en uno.
+
+54
+00:03:31,359 --> 00:03:36,496
+Fuerte, dibuja un borde claro por un lado de cada borde
+
+55
+00:03:36,496 --> 00:03:42,100
+y un borde oscuro por el otro —halos— y amplifica el ruido,
+
+56
+00:03:42,100 --> 00:03:43,968
+moteando cielos y sombras.
+
+57
+00:03:43,968 --> 00:03:47,567
+Las defensas son los propios diales, más dos refinamientos:
+
+58
+00:03:47,567 --> 00:03:49,966
+enfocar solo el canal de brillo,
+
+59
+00:03:49,966 --> 00:03:53,966
+para que los bordes no hagan crecer franjas de color;
+
+60
+00:03:53,966 --> 00:03:59,165
+o enfocar solo donde una pasada de detección de bordes encuentra bordes reales:
+
+61
+00:03:59,165 --> 00:04:03,164
+el enfoque inteligente, y el tema entero del próximo episodio.
+
+62
+00:04:03,164 --> 00:04:05,772
+Vale la pena trazar un contraste.
+
+63
+00:04:05,772 --> 00:04:11,294
+La máscara de enfoque enfoca a ciegas: no supone nada sobre el desenfoque.
+
+64
+00:04:11,294 --> 00:04:15,744
+La deconvolución intenta invertir un desenfoque conocido —una función de dispersión
+
+65
+00:04:15,744 --> 00:04:21,813
+de punto medida— y puede recuperar detalle de verdad, a un precio mucho más alto:
+
+66
+00:04:21,813 --> 00:04:25,859
+el enfoque que reparó las primeras imágenes defectuosas de Hubble.
+
+67
+00:04:25,859 --> 00:04:32,250
+Y la receta se estira: gira el radio hacia arriba y baja la cantidad,
+
+68
+00:04:32,250 --> 00:04:36,359
+y la misma aritmética se convierte en contraste local:
+
+69
+00:04:36,359 --> 00:04:40,012
+separación tonal amplia en lugar de detalle fino.
+
+70
+00:04:40,012 --> 00:04:44,577
+A continuación, los núcleos dejan de pulir bordes y empiezan a reportarlos.

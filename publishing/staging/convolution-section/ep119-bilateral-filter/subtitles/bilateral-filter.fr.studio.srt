@@ -1,0 +1,287 @@
+1
+00:00:10,000 --> 00:00:13,791
+Chaque flou de cette section a le même défaut intégré :
+
+2
+00:00:13,791 --> 00:00:19,304
+un noyau fixe ne peut pas distinguer un mur plat et bruité du bord d'une porte.
+
+3
+00:00:19,304 --> 00:00:24,284
+Il fait la moyenne de tout ce qui se trouve sous la grille —
+
+4
+00:00:24,284 --> 00:00:28,552
+alors nettoyer le bruit d'une région plate signifie étaler chaque bord qu'elle
+
+5
+00:00:28,552 --> 00:00:32,109
+traverse, et garder les bords nets signifie garder le bruit.
+
+6
+00:00:32,109 --> 00:00:37,678
+Le filtre bilatéral, publié par Carlo Tomasi et Roberto Manduchi en 1998,
+
+7
+00:00:37,678 --> 00:00:42,783
+brise ce compromis en brisant la règle fondatrice de la section.
+
+8
+00:00:42,783 --> 00:00:46,565
+La grille est toujours là, et la moyenne pondérée aussi.
+
+9
+00:00:46,565 --> 00:00:50,848
+Mais les poids ne sont plus des nombres fixes imprimés dans un tableau.
+
+10
+00:00:50,848 --> 00:00:55,191
+Ils sont calculés, à chaque pixel, à partir de l'image elle-même —
+
+11
+00:00:55,191 --> 00:00:58,087
+à partir de deux questions sur chaque voisin.
+
+12
+00:00:58,087 --> 00:00:59,370
+À quelle distance est-il ?
+
+13
+00:00:59,370 --> 00:01:02,065
+Et à quel point est-il différent ?
+
+14
+00:01:02,065 --> 00:01:06,913
+Un voisin gagne sa voix en étant proche, et en étant semblable.
+
+15
+00:01:06,913 --> 00:01:08,602
+Au bord de la porte,
+
+16
+00:01:08,602 --> 00:01:13,331
+les pixels de l'autre côté de la frontière sont proches mais très différents —
+
+17
+00:01:13,331 --> 00:01:15,696
+alors leurs votes sont réduits à rien,
+
+18
+00:01:15,696 --> 00:01:20,087
+la moyenne est prise du côté proche seulement, et le bord traverse intact.
+
+19
+00:01:20,908 --> 00:01:24,408
+La mécanique, ce sont deux gaussiennes multipliées.
+
+20
+00:01:24,408 --> 00:01:28,451
+La première est la gaussienne spatiale de l'épisode sur le flou.
+
+21
+00:01:28,451 --> 00:01:33,017
+La seconde est nouvelle : une gaussienne sur la différence elle-même.
+
+22
+00:01:33,017 --> 00:01:38,622
+Elle compare la luminosité du voisin — ou sa couleur — avec celle du pixel central,
+
+23
+00:01:38,622 --> 00:01:42,125
+et son poids chute à mesure que la différence grandit.
+
+24
+00:01:42,125 --> 00:01:45,691
+Le poids final d'un voisin est le produit des deux.
+
+25
+00:01:45,691 --> 00:01:48,082
+Proche et semblable : poids plein.
+
+26
+00:01:48,082 --> 00:01:51,995
+Proche mais différent : étranglé par le terme de différence.
+
+27
+00:01:51,995 --> 00:01:56,278
+Loin mais identique : atténué par le terme de distance.
+
+28
+00:01:56,278 --> 00:02:01,977
+Sur une image en couleur, la différence est mesurée sur les trois canaux à la fois —
+
+29
+00:02:01,977 --> 00:02:06,669
+un voisin qui correspond en luminosité mais jure en teinte est réduit lui aussi.
+
+30
+00:02:06,669 --> 00:02:08,908
+Ensuite la moyenne est prise.
+
+31
+00:02:08,908 --> 00:02:12,788
+Les poids d'un noyau fixe sont normalisés d'avance,
+
+32
+00:02:12,788 --> 00:02:15,212
+pour totaliser un par construction.
+
+33
+00:02:15,212 --> 00:02:19,279
+Les poids du filtre bilatéral sont différents à chaque pixel,
+
+34
+00:02:19,279 --> 00:02:24,972
+alors ils sont re-normalisés à chaque pixel : chaque sortie est la somme pondérée,
+
+35
+00:02:24,972 --> 00:02:29,038
+divisée par la somme des poids propres à ce pixel.
+
+36
+00:02:29,038 --> 00:02:34,017
+C'est aussi pourquoi ce n'est pas, à strictement parler, une convolution du tout.
+
+37
+00:02:34,017 --> 00:02:36,430
+Il n'y a pas un seul noyau à faire glisser.
+
+38
+00:02:37,315 --> 00:02:41,098
+Deux cadrans le pilotent, un pour chaque gaussienne.
+
+39
+00:02:41,098 --> 00:02:45,951
+Le sigma spatial règle la taille du voisinage lissé ; montez-le,
+
+40
+00:02:45,951 --> 00:02:48,598
+et des traits plus grands s'aplanissent.
+
+41
+00:02:48,598 --> 00:02:52,358
+Le sigma d'étendue règle ce qui compte comme un bord :
+
+42
+00:02:52,358 --> 00:02:56,461
+les différences plus petites que lui sont moyennées comme du bruit ;
+
+43
+00:02:56,461 --> 00:02:59,880
+les différences plus grandes sont préservées comme de la structure.
+
+44
+00:02:59,880 --> 00:03:02,436
+Glissez le sigma d'étendue vers l'infini
+
+45
+00:03:02,436 --> 00:03:06,271
+et le terme de différence cesse de discriminer —
+
+46
+00:03:06,271 --> 00:03:09,254
+chaque voisin compte par la distance seule,
+
+47
+00:03:09,254 --> 00:03:14,793
+et le filtre bilatéral devient le flou gaussien d'il y a trois épisodes.
+
+48
+00:03:14,793 --> 00:03:18,663
+Le cas particulier était en lui depuis le début.
+
+49
+00:03:18,663 --> 00:03:20,402
+Les coûts sont réels.
+
+50
+00:03:20,402 --> 00:03:23,849
+Sous sa forme directe, le filtre est lent :
+
+51
+00:03:23,849 --> 00:03:27,680
+pas de noyau fixe signifie pas de raccourci de séparabilité,
+
+52
+00:03:27,680 --> 00:03:31,511
+alors les approximations rapides sont devenues une industrie de recherche.
+
+53
+00:03:31,511 --> 00:03:33,859
+Un produit célèbre, datant de 2002,
+
+54
+00:03:33,859 --> 00:03:38,945
+divise une photographie à grande plage dynamique en une couche de base lisse
+
+55
+00:03:38,945 --> 00:03:40,902
+et une couche de détail,
+
+56
+00:03:40,902 --> 00:03:45,597
+pour que la base puisse être compressée pour le mappage tonal et
+
+57
+00:03:45,597 --> 00:03:47,554
+que le détail suive intact.
+
+58
+00:03:47,554 --> 00:03:51,871
+Et poussé fort, le filtre laisse des artefacts : des plateaux plats,
+
+59
+00:03:51,871 --> 00:03:55,828
+comme des dessins animés — l'effet d'escalier — et, à l'occasion,
+
+60
+00:03:55,828 --> 00:03:58,706
+de faux bords là où les dégradés s'inversent.
+
+61
+00:03:59,655 --> 00:04:03,213
+La famille ne s'est pas arrêtée là : les filtres guidés,
+
+62
+00:04:03,213 --> 00:04:07,095
+les transformées de domaine et d'autres lisseurs conscients des bords ont suivi,
+
+63
+00:04:07,095 --> 00:04:10,653
+et la même idée vit maintenant dans les caméras de téléphone
+
+64
+00:04:10,653 --> 00:04:15,829
+et les moteurs de rendu, partout où le bruit doit mourir et les bords doivent vivre.
+
+65
+00:04:15,829 --> 00:04:20,698
+Mais le filtre bilatéral est là où l'histoire de cette section tourne.
+
+66
+00:04:20,698 --> 00:04:25,715
+La section sur la convolution a commencé avec la machine la plus humble du
+
+67
+00:04:25,715 --> 00:04:30,374
+traitement d'image : une petite grille de nombres fixes, glissée sur une image,
+
+68
+00:04:30,374 --> 00:04:32,525
+demandant à chaque voisinage de voter.
+
+69
+00:04:32,525 --> 00:04:34,911
+Elle a flouté ; elle a accentué ;
+
+70
+00:04:34,911 --> 00:04:37,894
+elle a appris à signaler les bords qu'elle étalait autrefois.
+
+71
+00:04:37,894 --> 00:04:42,327
+Et elle se termine avec un filtre qui regarde l'image avant de décider ce
+
+72
+00:04:42,327 --> 00:04:47,394
+que ses poids devraient être — le noyau qui s'écrit lui-même, un pixel à la fois.

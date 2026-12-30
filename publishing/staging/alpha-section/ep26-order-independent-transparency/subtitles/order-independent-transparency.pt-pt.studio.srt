@@ -1,0 +1,239 @@
+1
+00:00:10,000 --> 00:00:14,663
+Há três episódios, o algoritmo do pintor deu à transparência a sua regra:
+
+2
+00:00:14,663 --> 00:00:19,326
+desenhar de trás para a frente, e o operador over faz o resto.
+
+3
+00:00:19,326 --> 00:00:24,095
+Um renderizador ordena objetos — uma profundidade por objeto, o seu centro —
+
+4
+00:00:24,095 --> 00:00:26,663
+enquanto a ordem correta é por pixel,
+
+5
+00:00:26,663 --> 00:00:31,065
+e os dois discordam no momento em que as superfícies se cruzam.
+
+6
+00:00:31,065 --> 00:00:35,276
+Duas lâminas de vidro que se cruzam trocam de lugar ao longo da emenda:
+
+7
+00:00:35,276 --> 00:00:38,283
+cada uma está à frente da outra, em algum lugar.
+
+8
+00:00:38,283 --> 00:00:43,077
+Adicione uma terceira e a ordem pode ciclar — esta lâmina sobre aquela,
+
+9
+00:00:43,077 --> 00:00:48,239
+aquela sobre a terceira, a terceira sobre a primeira — um ciclo sem começo.
+
+10
+00:00:48,239 --> 00:00:53,454
+Partículas dentro de um volume de vidro entrelaçam-se com as suas faces da mesma
+
+11
+00:00:53,454 --> 00:00:53,826
+forma.
+
+12
+00:00:53,826 --> 00:00:56,784
+Para estes pixels, toda a ordem está errada —
+
+13
+00:00:56,784 --> 00:00:59,413
+de forma diferente a cada ordem de desenho.
+
+14
+00:00:59,413 --> 00:01:03,022
+A família que responde mesmo assim: a transparência independente da ordem.
+
+15
+00:01:03,746 --> 00:01:07,529
+As respostas exatas existem; elas cobram por camada.
+
+16
+00:01:07,529 --> 00:01:11,025
+O depth peeling volta a renderizar a cena, passagem após passagem:
+
+17
+00:01:11,025 --> 00:01:14,839
+cada passagem fica com a superfície mais próxima ainda não reclamada —
+
+18
+00:01:14,839 --> 00:01:19,288
+a passagem um descasca a camada da frente, a passagem dois a seguinte —
+
+19
+00:01:19,288 --> 00:01:23,420
+até que cada camada esteja enfileirada, para compor de trás para a frente.
+
+20
+00:01:23,420 --> 00:01:27,942
+O preço: uma passagem completa sobre a cena para cada camada.
+
+21
+00:01:27,942 --> 00:01:31,463
+As listas ligadas por pixel tomam o outro caminho:
+
+22
+00:01:31,463 --> 00:01:35,376
+uma passagem armazena cada fragmento — cor, alfa, profundidade —
+
+23
+00:01:35,376 --> 00:01:40,855
+numa lista para o seu pixel; uma segunda passagem ordena cada lista e compõe-na.
+
+24
+00:01:40,855 --> 00:01:45,394
+Exato de novo, e a memória cresce com o número de fragmentos:
+
+25
+00:01:45,394 --> 00:01:49,555
+dimensione o reservatório para o pior fotograma e ele fica vazio;
+
+26
+00:01:49,555 --> 00:01:54,094
+dimensione-o para a média e um fotograma cheio transborda e perde fragmentos.
+
+27
+00:01:54,094 --> 00:01:56,181
+O correto não é o problema.
+
+28
+00:01:56,181 --> 00:01:59,181
+O correto, a sessenta fotogramas por segundo, é.
+
+29
+00:01:59,906 --> 00:02:03,819
+O que é entregue é uma aproximação com uma bela propriedade.
+
+30
+00:02:03,819 --> 00:02:05,946
+Em dois mil e treze,
+
+31
+00:02:05,946 --> 00:02:09,776
+McGuire e Bavoil publicaram a transparência de mistura ponderada.
+
+32
+00:02:09,776 --> 00:02:12,080
+Desenhe-os em qualquer ordem.
+
+33
+00:02:12,080 --> 00:02:14,488
+Cada fragmento soma a sua cor pré-multiplicada,
+
+34
+00:02:14,488 --> 00:02:19,649
+escalada por um peso que encolhe com a profundidade, a um buffer de acumulação —
+
+35
+00:02:19,649 --> 00:02:22,058
+o seu alfa ponderado junto com ela.
+
+36
+00:02:22,058 --> 00:02:28,291
+Um segundo buffer começa em um e multiplica um menos alfa para cada fragmento,
+
+37
+00:02:28,291 --> 00:02:34,080
+terminando com a parcela sobrevivente do fundo, a única parte exata da resposta.
+
+38
+00:02:34,080 --> 00:02:38,276
+McGuire e Bavoil chamaram a essa parcela o revealage.
+
+39
+00:02:38,276 --> 00:02:39,748
+Uma passagem final divide-os
+
+40
+00:02:39,748 --> 00:02:44,167
+e coloca o resultado sobre o fundo de acordo com o revealage.
+
+41
+00:02:44,167 --> 00:02:47,955
+Somas e produtos não se importam com a ordem de chegada,
+
+42
+00:02:47,955 --> 00:02:50,710
+por isso a imagem não pode depender dela.
+
+43
+00:02:50,710 --> 00:02:54,998
+A honestidade: uma média a vestir a profundidade como uma pista,
+
+44
+00:02:54,998 --> 00:02:56,558
+não uma oclusão verdadeira.
+
+45
+00:02:56,558 --> 00:03:01,401
+Uma camada distante e fraca pode sangrar através de uma próxima quase opaca:
+
+46
+00:03:01,401 --> 00:03:04,754
+nada a multiplicou por um menos o alfa próximo.
+
+47
+00:03:05,476 --> 00:03:08,324
+Esta é a transparência que é entregue.
+
+48
+00:03:08,324 --> 00:03:11,773
+Sistemas de partículas — fumo, faíscas, spray —
+
+49
+00:03:11,773 --> 00:03:14,360
+são desenhados assim em motores reais,
+
+50
+00:03:14,360 --> 00:03:18,672
+porque as partículas se cruzam constantemente, e ordená-las produz saltos.
+
+51
+00:03:18,672 --> 00:03:22,645
+Vidro e cartões de cabelo apoiam-se na mesma família de truques:
+
+52
+00:03:22,645 --> 00:03:28,063
+geometria que se cruza a si própria não pode ser ordenada, por isso é acumulada.
+
+53
+00:03:28,063 --> 00:03:33,735
+Uma ideia, três fatos: o descascamento compra a ordem verdadeira camada por camada,
+
+54
+00:03:33,735 --> 00:03:38,534
+as listas compram-na fragmento por fragmento, e a mistura ponderada recusa-a,
+
+55
+00:03:38,534 --> 00:03:40,715
+aproximando-a a partir de somas.
+
+56
+00:03:40,715 --> 00:03:45,651
+Os três perseguem o composto que Porter e Duff escreveram no episódio vinte
+
+57
+00:03:45,651 --> 00:03:51,346
+e quatro — o operador over — sem nunca produzir a ordem que over exige.
+
+58
+00:03:51,346 --> 00:03:56,215
+E uma família de misturas nunca precisou da ordem: a adição comuta —
+
+59
+00:03:56,215 --> 00:03:59,585
+troque as camadas e a soma é a soma.
+
+60
+00:03:59,585 --> 00:04:01,063
+Esse é o episódio seguinte.

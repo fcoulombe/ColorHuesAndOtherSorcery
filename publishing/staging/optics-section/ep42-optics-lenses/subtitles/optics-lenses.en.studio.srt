@@ -1,0 +1,239 @@
+1
+00:00:10,000 --> 00:00:12,089
+Before color ever becomes numbers,
+
+2
+00:00:12,089 --> 00:00:13,759
+it passes through glass.
+
+3
+00:00:13,759 --> 00:00:17,519
+More often than not, light travels through one lens,
+
+4
+00:00:17,519 --> 00:00:21,278
+or many lenses, and they bend it, reshape it,
+
+5
+00:00:21,278 --> 00:00:23,784
+on its way to the sensor.
+
+6
+00:00:23,784 --> 00:00:26,708
+Lenses are interesting in their own right,
+
+7
+00:00:26,708 --> 00:00:30,885
+and they come with their own set of color behaviors.
+
+8
+00:00:30,885 --> 00:00:35,062
+So before displays, we need the language of light itself,
+
+9
+00:00:35,062 --> 00:00:36,733
+measured at the lens.
+
+10
+00:00:36,733 --> 00:00:37,886
+Start with luminance.
+
+11
+00:00:37,886 --> 00:00:39,806
+Luminance is a photometric measure:
+
+12
+00:00:39,806 --> 00:00:44,415
+the luminous intensity per unit area of light travelling in a given
+
+13
+00:00:44,415 --> 00:00:48,256
+direction.
+
+14
+00:00:48,256 --> 00:00:52,097
+It describes how much light passes through, is emitted from,
+
+15
+00:00:52,097 --> 00:00:56,706
+or is reflected from a particular area, inside a given solid angle.
+
+16
+00:00:56,706 --> 00:00:59,395
+And it is not a loose idea.
+
+17
+00:00:59,395 --> 00:01:02,468
+Converting spectral radiance into luminance follows a procedure
+
+18
+00:01:02,468 --> 00:01:04,772
+standardized by the CIE and ISO.
+
+19
+00:01:04,772 --> 00:01:08,322
+The unit behind that is the candela.
+
+20
+00:01:08,322 --> 00:01:13,901
+The candela, symbol cd, is the SI unit of luminous intensity.
+
+21
+00:01:13,901 --> 00:01:17,957
+It measures luminous power per unit solid angle,
+
+22
+00:01:17,957 --> 00:01:20,493
+emitted in a particular direction.
+
+23
+00:01:20,493 --> 00:01:24,550
+A common wax candle gives you the scale:
+
+24
+00:01:24,550 --> 00:01:28,100
+its luminous intensity is roughly one candela.
+
+25
+00:01:28,100 --> 00:01:32,664
+Luminance itself is measured in candelas per square metre,
+
+26
+00:01:32,664 --> 00:01:38,242
+also called the nit, from the Latin word nitere, to shine.
+
+27
+00:01:38,242 --> 00:01:42,860
+Exposure is what actually lands on the film or the sensor:
+
+28
+00:01:42,860 --> 00:01:47,898
+the amount of light per unit area reaching a frame of film,
+
+29
+00:01:47,898 --> 00:01:51,256
+or the surface of an electronic image sensor.
+
+30
+00:01:51,256 --> 00:01:54,615
+Three things determine it: how long you expose,
+
+31
+00:01:54,615 --> 00:01:58,393
+the lens f-number, and the luminance of the scene.
+
+32
+00:01:58,393 --> 00:02:00,912
+It is measured in lux seconds,
+
+33
+00:02:00,912 --> 00:02:04,270
+and can be computed from exposure value, EV,
+
+34
+00:02:04,270 --> 00:02:07,209
+and scene luminance in a chosen region.
+
+35
+00:02:07,209 --> 00:02:09,735
+That f-number deserves a closer look.
+
+36
+00:02:09,735 --> 00:02:13,944
+An f-number measures the light gathering ability of an optical
+
+37
+00:02:13,944 --> 00:02:16,049
+system, like a camera lens.
+
+38
+00:02:16,049 --> 00:02:21,942
+It is the ratio of the system's focal length to the diameter of its
+
+39
+00:02:21,942 --> 00:02:24,047
+entrance pupil, its clear aperture.
+
+40
+00:02:24,047 --> 00:02:26,573
+Written as f/N, it is dimensionless.
+
+41
+00:02:26,573 --> 00:02:32,045
+And it is key to three things at once: the depth of field,
+
+42
+00:02:32,045 --> 00:02:34,992
+diffraction, and the exposure of a photograph.
+
+43
+00:02:34,992 --> 00:02:38,687
+Exposure range is the span a system can capture.
+
+44
+00:02:38,687 --> 00:02:43,203
+It can mean the sensitivity range of film or a sensor,
+
+45
+00:02:43,203 --> 00:02:46,488
+or the luminosity range of the scene itself.
+
+46
+00:02:46,488 --> 00:02:48,951
+It is usually expressed in stops,
+
+47
+00:02:48,951 --> 00:02:51,825
+from the logarithm of the contrast ratio.
+
+48
+00:02:51,825 --> 00:02:55,930
+Average digital video covers about five and a half stops.
+
+49
+00:02:55,930 --> 00:02:57,573
+Film reaches roughly fourteen.
+
+50
+00:02:57,573 --> 00:03:00,857
+Changing your exposure moves you inside that range.
+
+51
+00:03:00,857 --> 00:03:03,731
+It does not change the range itself.
+
+52
+00:03:03,731 --> 00:03:06,411
+So a lens is not a window.
+
+53
+00:03:06,411 --> 00:03:09,857
+It gathers light from every point of a scene
+
+54
+00:03:09,857 --> 00:03:13,303
+and bends it back together into an image —
+
+55
+00:03:13,303 --> 00:03:17,514
+sharp where the geometry is perfect, flawed where it is not.
+
+56
+00:03:17,514 --> 00:03:21,343
+How far it bends the light sets the focal length.
+
+57
+00:03:21,343 --> 00:03:24,023
+Where the bending fails, aberrations creep in.
+
+58
+00:03:24,023 --> 00:03:25,555
+Coatings tame the reflections,
+
+59
+00:03:25,555 --> 00:03:29,383
+and zoom lenses move their elements to change the bend.
+
+60
+00:03:29,383 --> 00:03:31,298
+That is the road ahead.

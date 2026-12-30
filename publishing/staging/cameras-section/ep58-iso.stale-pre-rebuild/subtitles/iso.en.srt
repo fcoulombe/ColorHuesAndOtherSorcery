@@ -1,0 +1,387 @@
+1
+00:00:00,000 --> 00:00:04,565
+The exposure episode called ISO the odd control —
+
+2
+00:00:04,565 --> 00:00:08,457
+the one that does not touch the light — and moved on.
+
+3
+00:00:08,457 --> 00:00:12,022
+This episode is the moving-on, undone.
+
+4
+00:00:12,022 --> 00:00:15,174
+On film, the number was simply true.
+
+5
+00:00:15,174 --> 00:00:19,130
+A film's speed is a property of its emulsion: the size
+
+6
+00:00:19,130 --> 00:00:23,783
+and hunger of its silver halide grains decide how little light can
+
+7
+00:00:23,783 --> 00:00:26,522
+still build a developable image.
+
+8
+00:00:26,522 --> 00:00:31,935
+Fast film uses big, greedy grains; slow film uses fine ones,
+
+9
+00:00:31,935 --> 00:00:34,022
+and the difference is printed on the box
+
+10
+00:00:34,022 --> 00:00:39,913
+as a number on a scale the ASA built and the ISO adopted:
+
+11
+00:00:39,913 --> 00:00:42,152
+ISO fifty-eight hundred,
+
+12
+00:00:42,152 --> 00:00:46,130
+the standard that measures it for color negative film.
+
+13
+00:00:46,130 --> 00:00:48,978
+The number was measured, not chosen,
+
+14
+00:00:48,978 --> 00:00:53,457
+and the price of a fast emulsion was written into its physics:
+
+15
+00:00:53,457 --> 00:00:54,326
+the big grains
+
+16
+00:00:54,326 --> 00:00:58,696
+that catch scarce light are the grain you see in the print.
+
+17
+00:00:58,696 --> 00:01:01,457
+You picked your sensitivity when you loaded the roll,
+
+18
+00:01:01,457 --> 00:01:05,239
+and it stayed picked for thirty-six frames.
+
+19
+00:01:05,239 --> 00:01:08,891
+Digital cameras inherited the scale, the dial and the word —
+
+20
+00:01:08,891 --> 00:01:11,717
+and changed what the number means underneath.
+
+21
+00:01:12,451 --> 00:01:15,864
+Here is what a digital sensor actually does.
+
+22
+00:01:15,864 --> 00:01:19,994
+The light is counted before the ISO dial is consulted:
+
+23
+00:01:19,994 --> 00:01:23,386
+aperture and shutter — the two honest controls —
+
+24
+00:01:23,386 --> 00:01:26,908
+decide how many photons arrive, and each photon
+
+25
+00:01:26,908 --> 00:01:31,538
+that lands has a fixed chance of becoming an electron in a pixel's
+
+26
+00:01:31,538 --> 00:01:32,516
+well.
+
+27
+00:01:32,516 --> 00:01:35,842
+That chance, the sensor's quantum efficiency,
+
+28
+00:01:35,842 --> 00:01:38,538
+does not move when you turn the dial.
+
+29
+00:01:38,538 --> 00:01:40,755
+What moves is gain.
+
+30
+00:01:40,755 --> 00:01:44,560
+As the captured charge is read out and converted to numbers,
+
+31
+00:01:44,560 --> 00:01:46,299
+the camera amplifies it —
+
+32
+00:01:46,299 --> 00:01:50,408
+and the ISO setting is the instruction for how much.
+
+33
+00:01:50,408 --> 00:01:53,255
+Double the ISO, double the gain:
+
+34
+00:01:53,255 --> 00:01:58,386
+the same handful of electrons is mapped to a file twice as bright.
+
+35
+00:01:58,386 --> 00:02:01,647
+At base ISO the gain is gentlest,
+
+36
+00:02:01,647 --> 00:02:06,255
+set so a pixel filled to the brim lands at the file's white.
+
+37
+00:02:06,255 --> 00:02:10,973
+Every stop above base reaches that white with half the electrons.
+
+38
+00:02:10,973 --> 00:02:13,223
+So the sentence the dial invites —
+
+39
+00:02:13,223 --> 00:02:15,864
+the sensor became more sensitive —
+
+40
+00:02:15,864 --> 00:02:18,951
+is false in the only way that matters.
+
+41
+00:02:18,951 --> 00:02:21,777
+Not one extra photon is caught.
+
+42
+00:02:21,777 --> 00:02:24,342
+The camera has turned up the volume on a performance
+
+43
+00:02:24,342 --> 00:02:28,690
+that was already over, and written how loud it played it.
+
+44
+00:02:29,416 --> 00:02:33,046
+Then why do high-ISO pictures look noisy —
+
+45
+00:02:33,046 --> 00:02:37,329
+and why does raising the dial so reliably predict it?
+
+46
+00:02:37,329 --> 00:02:39,329
+Because of why you raised it.
+
+47
+00:02:39,329 --> 00:02:41,873
+ISO goes up when the light goes down,
+
+48
+00:02:41,873 --> 00:02:44,786
+and scarce light means few photons,
+
+49
+00:02:44,786 --> 00:02:48,155
+and photons do not arrive smoothly.
+
+50
+00:02:48,155 --> 00:02:49,416
+They land at random,
+
+51
+00:02:49,416 --> 00:02:53,590
+and the count in any pixel wobbles around its average by
+
+52
+00:02:53,590 --> 00:02:56,286
+about the square root of the count.
+
+53
+00:02:56,286 --> 00:03:00,459
+Collect ten thousand photons and the wobble is a hundred —
+
+54
+00:03:00,459 --> 00:03:02,938
+one percent, invisible.
+
+55
+00:03:02,938 --> 00:03:05,959
+Collect a hundred and the wobble is ten —
+
+56
+00:03:05,959 --> 00:03:07,546
+a tenth of the whole signal,
+
+57
+00:03:07,546 --> 00:03:10,699
+written across your shadows as grain.
+
+58
+00:03:10,699 --> 00:03:15,873
+That is shot noise, and it belongs to the light, not to the camera.
+
+59
+00:03:15,873 --> 00:03:18,025
+Gain does not create it.
+
+60
+00:03:18,025 --> 00:03:21,873
+It makes a dim, wobbly signal loud enough to see,
+
+61
+00:03:21,873 --> 00:03:23,351
+wobble included.
+
+62
+00:03:23,351 --> 00:03:27,351
+The camera's contribution is a second, smaller floor —
+
+63
+00:03:27,351 --> 00:03:28,394
+read noise,
+
+64
+00:03:28,394 --> 00:03:31,916
+the hiss of the electronics measuring each pixel —
+
+65
+00:03:31,916 --> 00:03:34,959
+and here gain helps: amplify early,
+
+66
+00:03:34,959 --> 00:03:38,764
+and the signal clears the noise the later stages would have
+
+67
+00:03:38,764 --> 00:03:39,764
+added.
+
+68
+00:03:39,764 --> 00:03:43,959
+The clean picture was never bought with the ISO dial.
+
+69
+00:03:43,959 --> 00:03:47,525
+It was bought with photons, or it was not bought.
+
+70
+00:03:48,258 --> 00:03:53,867
+Follow that logic and a strange claim falls out — mostly true.
+
+71
+00:03:53,867 --> 00:03:56,388
+If the camera's noise is small enough,
+
+72
+00:03:56,388 --> 00:04:00,345
+then past some setting the dial stops mattering:
+
+73
+00:04:00,345 --> 00:04:04,323
+shoot at ISO eight hundred and brighten the file in post,
+
+74
+00:04:04,323 --> 00:04:08,867
+or shoot at sixty-four hundred — the shadows come out the same,
+
+75
+00:04:08,867 --> 00:04:13,193
+because both files hold the same photons and the same wobble,
+
+76
+00:04:13,193 --> 00:04:15,888
+amplified in different places.
+
+77
+00:04:15,888 --> 00:04:18,584
+That is ISO invariance.
+
+78
+00:04:18,584 --> 00:04:22,997
+Hold it precisely, because it is argued about for a reason:
+
+79
+00:04:22,997 --> 00:04:26,062
+it is a property of a sensor's readout design,
+
+80
+00:04:26,062 --> 00:04:28,084
+not a law of nature.
+
+81
+00:04:28,084 --> 00:04:31,867
+It does not hold at base ISO on many cameras,
+
+82
+00:04:31,867 --> 00:04:34,106
+where in-camera gain wins,
+
+83
+00:04:34,106 --> 00:04:39,475
+and where a sensor crosses over is a measurement, not a promise.
+
+84
+00:04:39,475 --> 00:04:42,149
+Some sensors refuse to choose:
+
+85
+00:04:42,149 --> 00:04:46,062
+dual native ISO builds two readout circuits,
+
+86
+00:04:46,062 --> 00:04:48,454
+each with its clean gain —
+
+87
+00:04:48,454 --> 00:04:51,193
+one cinema camera's two natives sit at eight hundred
+
+88
+00:04:51,193 --> 00:04:53,823
+and five thousand —
+
+89
+00:04:53,823 --> 00:04:57,975
+so the high road restarts instead of amplifying the low road's
+
+90
+00:04:57,975 --> 00:04:58,997
+noise.
+
+91
+00:04:58,997 --> 00:05:03,867
+And the cinema world relabels the dial honestly: EI,
+
+92
+00:05:03,867 --> 00:05:07,845
+exposure index — a rating you choose, telling meter
+
+93
+00:05:07,845 --> 00:05:11,997
+and monitor where to place the exposure around a sensitivity
+
+94
+00:05:11,997 --> 00:05:14,280
+that never changes.
+
+95
+00:05:14,280 --> 00:05:17,041
+Film shooters invented that honesty too:
+
+96
+00:05:17,041 --> 00:05:20,323
+rate the roll at a number the box never claimed,
+
+97
+00:05:20,323 --> 00:05:22,823
+and settle the difference in the developer.

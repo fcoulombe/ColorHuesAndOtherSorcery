@@ -1,0 +1,283 @@
+1
+00:00:10,000 --> 00:00:14,674
+El supermuestreo es la cura que no pide ninguna astucia.
+
+2
+00:00:14,674 --> 00:00:20,032
+Si una muestra por píxel es demasiado poco, toma más: cuatro, ocho,
+
+3
+00:00:20,032 --> 00:00:25,391
+dieciséis preguntas dentro de cada píxel, cada una respondida por completo —
+
+4
+00:00:25,391 --> 00:00:31,196
+geometría, texturas, sombreado, todo — y luego promedia en el color del píxel.
+
+5
+00:00:31,196 --> 00:00:35,108
+Un borde que cubre una cuarta parte del píxel se declara con honestidad:
+
+6
+00:00:35,108 --> 00:00:37,515
+una muestra de cada cuatro cae más allá,
+
+7
+00:00:37,515 --> 00:00:42,630
+y el píxel recibe una dosis de un cuarto de la intensidad del color del otro lado.
+
+8
+00:00:42,630 --> 00:00:45,299
+En la práctica lleva un disfraz más simple:
+
+9
+00:00:45,299 --> 00:00:49,635
+renderiza la escena al doble de ancho y al doble de alto —
+
+10
+00:00:49,635 --> 00:00:53,304
+cuatro veces los píxeles — y luego redúcela a la pantalla.
+
+11
+00:00:53,304 --> 00:00:58,956
+Entiende lo que es cada muestra: no un vistazo, no un atajo —
+
+12
+00:00:58,956 --> 00:01:01,130
+una renderización completa en miniatura.
+
+13
+00:01:01,130 --> 00:01:06,448
+El triángulo se comprueba, la textura se lee, la iluminación se calcula —
+
+14
+00:01:06,448 --> 00:01:10,130
+todo el pipeline, en ese punto, para ese punto.
+
+15
+00:01:10,130 --> 00:01:16,032
+Se lo conoce por sus iniciales, SSAA, y por su nombre más antiguo,
+
+16
+00:01:16,032 --> 00:01:17,848
+antialiasing de escena completa.
+
+17
+00:01:17,848 --> 00:01:22,457
+Es simplemente el aspecto real de la imagen, muestreada como es debido.
+
+18
+00:01:23,190 --> 00:01:28,081
+Dónde se colocan las muestras extra importa casi tanto como cuántas hay.
+
+19
+00:01:28,081 --> 00:01:33,014
+La opción perezosa es una rejilla regular — divide el píxel en cuadrados,
+
+20
+00:01:33,014 --> 00:01:35,291
+muestrea cada centro — y funciona,
+
+21
+00:01:35,291 --> 00:01:39,086
+hasta que un borde corre casi paralelo a la rejilla
+
+22
+00:01:39,086 --> 00:01:41,364
+y las escaleras vuelven en miniatura.
+
+23
+00:01:41,364 --> 00:01:42,372
+Gira la rejilla,
+
+24
+00:01:42,372 --> 00:01:47,078
+para que ninguna fila de muestras se alinee con los bordes de las imágenes:
+
+25
+00:01:47,078 --> 00:01:51,783
+un borde casi horizontal ahora cruza cada fila de muestras en un punto distinto,
+
+26
+00:01:51,783 --> 00:01:55,480
+de modo que en lugar de voltear una fila de golpe,
+
+27
+00:01:55,480 --> 00:01:58,842
+entrega su cobertura gradualmente, muestra a muestra, fila a fila.
+
+28
+00:01:58,842 --> 00:02:00,933
+O dispersa las muestras al azar,
+
+29
+00:02:00,933 --> 00:02:06,161
+cambiando las escaleras por un fino grano de ruido — a menudo el mejor trato,
+
+30
+00:02:06,161 --> 00:02:09,647
+porque el ojo perdona el ruido antes que el patrón.
+
+31
+00:02:09,647 --> 00:02:12,305
+La versión refinada mantiene el azar
+
+32
+00:02:12,305 --> 00:02:15,850
+pero impone una distancia mínima entre muestras —
+
+33
+00:02:15,850 --> 00:02:21,168
+una dispersión sin grumos ni desiertos: un patrón de disco de Poisson.
+
+34
+00:02:21,168 --> 00:02:24,069
+O parte la diferencia: mantén la rejilla,
+
+35
+00:02:24,069 --> 00:02:27,799
+pero desplaza cada muestra de su centro al azar.
+
+36
+00:02:27,799 --> 00:02:32,928
+Cada patrón es una apuesta sobre qué mentira perdonará mejor el ojo —
+
+37
+00:02:32,928 --> 00:02:35,690
+un patrón tenue, o un ruido tenue.
+
+38
+00:02:36,373 --> 00:02:41,286
+Lo que hace del supermuestreo la referencia es que nada queda exento.
+
+39
+00:02:41,286 --> 00:02:46,046
+Cada otro método de esta sección elige un campo de batalla: los bordes,
+
+40
+00:02:46,046 --> 00:02:48,243
+la imagen terminada, o el tiempo.
+
+41
+00:02:48,243 --> 00:02:51,891
+El supermuestreo calcula la imagen a la tasa más fina,
+
+42
+00:02:51,891 --> 00:02:55,903
+así que todo lo que puede aliasarse se muestrea: la silueta,
+
+43
+00:02:55,903 --> 00:02:59,551
+el tejido de una textura, el destello de un brillo,
+
+44
+00:02:59,551 --> 00:03:03,199
+la barandilla que de otro modo parpadearía entrando y saliendo.
+
+45
+00:03:03,199 --> 00:03:08,390
+Por eso las técnicas nuevas todavía se juzgan contra una imagen supermuestreada:
+
+46
+00:03:08,390 --> 00:03:11,851
+muéstrame que igualas la respuesta de fuerza bruta.
+
+47
+00:03:11,851 --> 00:03:17,621
+No es la perfección — un borde lleva detalle más fino que cualquier rejilla finita,
+
+48
+00:03:17,621 --> 00:03:20,699
+así que el plegado nunca llega a cero.
+
+49
+00:03:20,699 --> 00:03:23,686
+Pero el residuo se reduce con cada duplicación,
+
+50
+00:03:23,686 --> 00:03:27,047
+y se reduce en todas partes a la vez.
+
+51
+00:03:27,047 --> 00:03:31,800
+Incluso calma el arrastre del episodio ciento nueve — no recordando nada,
+
+52
+00:03:31,800 --> 00:03:36,553
+sino porque la respuesta de cada fotograma es un promedio de muchas,
+
+53
+00:03:36,553 --> 00:03:39,721
+así que los fotogramas consecutivos discrepan mucho menos.
+
+54
+00:03:40,713 --> 00:03:43,148
+Entonces llega la factura.
+
+55
+00:03:43,148 --> 00:03:47,232
+Cuatro muestras por píxel significan cuatro veces el búfer de imagen,
+
+56
+00:03:47,232 --> 00:03:52,800
+cuatro veces el tráfico de memoria, y el coste del sombreado pagado en cada muestra,
+
+57
+00:03:52,800 --> 00:03:56,884
+incluidos los vastos interiores de triángulos donde una sola respuesta habría
+
+58
+00:03:56,884 --> 00:03:57,256
+bastado.
+
+59
+00:03:57,256 --> 00:04:02,974
+Ponle números: un fotograma 4K ya contiene más de ocho millones de píxeles.
+
+60
+00:04:02,974 --> 00:04:07,217
+Supermuestrearlo cuatro veces y el hardware está haciendo malabares con unos treinta
+
+61
+00:04:07,217 --> 00:04:11,107
+y tres millones de muestras, cada una con color y profundidad,
+
+62
+00:04:11,107 --> 00:04:13,583
+antes de que la pantalla vea nada.
+
+63
+00:04:13,583 --> 00:04:16,680
+El renderizado fuera de línea paga la factura con gusto;
+
+64
+00:04:16,680 --> 00:04:18,539
+un fotograma de cine tiene horas.
+
+65
+00:04:18,539 --> 00:04:21,561
+El renderizado en tiempo real, en su mayoría, no puede.
+
+66
+00:04:21,561 --> 00:04:25,430
+Así que apareció un compromiso: el supermuestreo adaptativo.
+
+67
+00:04:25,430 --> 00:04:30,446
+Toma unas pocas muestras; donde coinciden, detente — el píxel está resuelto;
+
+68
+00:04:30,446 --> 00:04:34,626
+donde discrepan, hay un borde presente, así que gasta más.
+
+69
+00:04:34,626 --> 00:04:37,735
+Gasta el presupuesto donde vive el aliasing.
+
+70
+00:04:37,735 --> 00:04:42,882
+El próximo episodio es lo que pasó cuando el hardware aprendió ese truco —
+
+71
+00:04:42,882 --> 00:04:46,191
+y aprendió a dejar de sombrear cada muestra: MSAA.

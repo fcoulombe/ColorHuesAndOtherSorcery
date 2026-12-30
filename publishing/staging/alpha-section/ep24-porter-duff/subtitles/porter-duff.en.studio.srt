@@ -1,0 +1,323 @@
+1
+00:00:10,000 --> 00:00:12,522
+In nineteen eighty-four, Thomas Porter
+
+2
+00:00:12,522 --> 00:00:17,022
+and Tom Duff published a short paper with a long shadow:
+
+3
+00:00:17,022 --> 00:00:19,543
+Compositing Digital Images.
+
+4
+00:00:19,543 --> 00:00:23,478
+Take two pixels, each with a color and an alpha —
+
+5
+00:00:23,478 --> 00:00:26,130
+each covering part of its square.
+
+6
+00:00:26,130 --> 00:00:28,043
+Lay them on top of each other.
+
+7
+00:00:28,043 --> 00:00:31,739
+What are all the sensible ways to combine them?
+
+8
+00:00:31,739 --> 00:00:33,826
+Their approach was geometric.
+
+9
+00:00:33,826 --> 00:00:37,717
+Where the two pixels overlap, there are only four regions:
+
+10
+00:00:37,717 --> 00:00:44,130
+covered only by the front, only by the back, by both, and by neither.
+
+11
+00:00:44,130 --> 00:00:48,783
+Every compositing operation is a decision about those regions:
+
+12
+00:00:48,783 --> 00:00:53,043
+which survive, and whose color fills the ones that do.
+
+13
+00:00:53,043 --> 00:00:56,848
+Answer for all four and you have an operator; answer differently,
+
+14
+00:00:56,848 --> 00:00:58,348
+another.
+
+15
+00:00:58,348 --> 00:01:04,152
+Their names for its members — over, in, out, atop, xor, plus —
+
+16
+00:01:04,152 --> 00:01:07,152
+are still the vocabulary of every compositor,
+
+17
+00:01:07,152 --> 00:01:10,348
+graphics library and GPU blend unit.
+
+18
+00:01:11,143 --> 00:01:16,165
+First, over — the operator the last two episodes kept circling.
+
+19
+00:01:16,165 --> 00:01:17,882
+Front over back.
+
+20
+00:01:17,882 --> 00:01:21,339
+The result's alpha is the front pixel's coverage,
+
+21
+00:01:21,339 --> 00:01:25,339
+plus the back pixel's coverage scaled by the fraction the front
+
+22
+00:01:25,339 --> 00:01:27,230
+leaves uncovered.
+
+23
+00:01:27,230 --> 00:01:29,513
+The color follows the same shape.
+
+24
+00:01:29,513 --> 00:01:33,469
+The front contributes its color weighted by its coverage;
+
+25
+00:01:33,469 --> 00:01:36,686
+the back, its color weighted by its coverage and
+
+26
+00:01:36,686 --> 00:01:38,621
+that same uncovered fraction;
+
+27
+00:01:38,621 --> 00:01:43,578
+the total is divided by the result's alpha to turn the accumulated
+
+28
+00:01:43,578 --> 00:01:46,273
+light back into a color.
+
+29
+00:01:46,273 --> 00:01:49,273
+The painter's algorithm was a drawing order;
+
+30
+00:01:49,273 --> 00:01:53,056
+Porter and Duff turned it into arithmetic that works per pixel,
+
+31
+00:01:53,056 --> 00:01:55,252
+for partial coverage.
+
+32
+00:01:55,252 --> 00:01:56,926
+And over chains.
+
+33
+00:01:56,926 --> 00:02:01,186
+Stack three layers: the top pair combine into a single result,
+
+34
+00:02:01,186 --> 00:02:03,643
+which goes over the third.
+
+35
+00:02:03,643 --> 00:02:06,469
+That is what a compositor does all day —
+
+36
+00:02:06,469 --> 00:02:09,382
+and the arithmetic stays this simple only
+
+37
+00:02:09,382 --> 00:02:11,947
+because of how the color is stored,
+
+38
+00:02:11,947 --> 00:02:14,165
+a thread the next episode picks up.
+
+39
+00:02:14,937 --> 00:02:17,611
+The other operators treat one pixel's coverage
+
+40
+00:02:17,611 --> 00:02:20,067
+as a stencil for the other.
+
+41
+00:02:20,067 --> 00:02:23,176
+In keeps the front only where the back covers:
+
+42
+00:02:23,176 --> 00:02:26,350
+the foreground clipped to the background's shape —
+
+43
+00:02:26,350 --> 00:02:29,111
+the alpha equivalent of a cookie cutter —
+
+44
+00:02:29,111 --> 00:02:32,263
+and the back's own color never appears.
+
+45
+00:02:32,263 --> 00:02:34,567
+Out is the stencil inverted:
+
+46
+00:02:34,567 --> 00:02:37,633
+the front kept only where the back is absent.
+
+47
+00:02:37,633 --> 00:02:40,698
+The background punches a hole in the foreground —
+
+48
+00:02:40,698 --> 00:02:45,524
+hence its full name, held out by, from holdout mattes in film.
+
+49
+00:02:45,524 --> 00:02:48,328
+Atop puts the front over the back,
+
+50
+00:02:48,328 --> 00:02:51,350
+but only inside the back's coverage:
+
+51
+00:02:51,350 --> 00:02:55,611
+the result keeps exactly the back's alpha — its silhouette —
+
+52
+00:02:55,611 --> 00:02:58,328
+with the front's appearance laid in.
+
+53
+00:02:58,328 --> 00:03:02,720
+Recoloring a shape without touching its edges is atop.
+
+54
+00:03:02,720 --> 00:03:06,980
+Xor keeps each pixel only where the other is absent:
+
+55
+00:03:06,980 --> 00:03:08,307
+where they overlap,
+
+56
+00:03:08,307 --> 00:03:11,307
+both are cancelled and the result is transparent —
+
+57
+00:03:11,307 --> 00:03:14,491
+an exclusive-or on coverage.
+
+58
+00:03:14,491 --> 00:03:19,937
+In and out cut mattes; atop fits a texture inside a shape;
+
+59
+00:03:19,937 --> 00:03:23,698
+all are computed from the same four regions as over.
+
+60
+00:03:24,384 --> 00:03:27,427
+One member of the family breaks its pattern.
+
+61
+00:03:27,427 --> 00:03:31,471
+Plus does not divide the pixel between front and back:
+
+62
+00:03:31,471 --> 00:03:35,536
+it adds them — color to color, coverage to coverage.
+
+63
+00:03:35,536 --> 00:03:38,188
+Where over asks who is in front,
+
+64
+00:03:38,188 --> 00:03:43,123
+plus asks what happens when two lights occupy the same pixel.
+
+65
+00:03:43,123 --> 00:03:45,493
+It is the family's odd one out —
+
+66
+00:03:45,493 --> 00:03:48,014
+and it comes back two episodes from now
+
+67
+00:03:48,014 --> 00:03:50,362
+as a whole episode of its own,
+
+68
+00:03:50,362 --> 00:03:53,536
+where adding light is the whole subject.
+
+69
+00:03:53,536 --> 00:03:58,101
+Step back: Porter and Duff did not publish a list of effects.
+
+70
+00:03:58,101 --> 00:04:02,036
+They published an algebra: a small set of operators,
+
+71
+00:04:02,036 --> 00:04:06,536
+each defined for every pixel from the same coverage geometry,
+
+72
+00:04:06,536 --> 00:04:10,210
+chainable into any stacking a compositor needs.
+
+73
+00:04:10,210 --> 00:04:13,036
+When a photo editor stacks its layers,
+
+74
+00:04:13,036 --> 00:04:16,601
+when an operating system draws one window over another,
+
+75
+00:04:16,601 --> 00:04:18,754
+when a game engine blends a particle,
+
+76
+00:04:18,754 --> 00:04:22,732
+the arithmetic underneath is this paper's.
+
+77
+00:04:22,732 --> 00:04:26,297
+Nineteen eighty-four is also the year the algebra assumed
+
+78
+00:04:26,297 --> 00:04:29,341
+something about how color should be stored —
+
+79
+00:04:29,341 --> 00:04:32,645
+multiplied by its alpha in advance.
+
+80
+00:04:32,645 --> 00:04:36,580
+That assumption has a name, and it is the next episode:
+
+81
+00:04:36,580 --> 00:04:38,145
+premultiplied alpha.

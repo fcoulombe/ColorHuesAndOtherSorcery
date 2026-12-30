@@ -1,0 +1,275 @@
+1
+00:00:10,000 --> 00:00:15,000
+Une boîte d'écran dit : 100 % DCI-P3.
+
+2
+00:00:15,000 --> 00:00:18,043
+Ça sonne comme une mesure — un score parfait.
+
+3
+00:00:18,043 --> 00:00:23,870
+Mais 100 % de quoi, mesuré comment, et comparé à quelle forme ?
+
+4
+00:00:23,870 --> 00:00:27,593
+La couverture de gamut est la dernière mesure de cette section,
+
+5
+00:00:27,593 --> 00:00:30,978
+et celle qu'on cite souvent avec le moins de justificatifs.
+
+6
+00:00:30,978 --> 00:00:35,101
+Un gamut est l'ensemble des couleurs qu'un appareil peut produire —
+
+7
+00:00:35,101 --> 00:00:39,224
+sur le diagramme de chromaticité, le triangle de ses primaires rouge,
+
+8
+00:00:39,224 --> 00:00:40,348
+verte et bleue.
+
+9
+00:00:40,348 --> 00:00:46,022
+La couverture demande quelle part d'une forme de référence ce triangle englobe.
+
+10
+00:00:46,022 --> 00:00:49,217
+La référence peut être le triangle d'un autre standard.
+
+11
+00:00:49,217 --> 00:00:53,261
+Elle peut être l'ensemble des couleurs qui apparaissent sur les surfaces réelles.
+
+12
+00:00:53,261 --> 00:00:55,388
+La réponse est un pourcentage —
+
+13
+00:00:55,388 --> 00:00:59,287
+mais il change selon le diagramme sur lequel on le dessine,
+
+14
+00:00:59,287 --> 00:01:02,123
+selon qu'on compte une surface ou un volume,
+
+15
+00:01:02,123 --> 00:01:06,022
+et selon une confusion entre couvrir une forme et la chevaucher.
+
+16
+00:01:06,022 --> 00:01:08,696
+Le nombre sur la boîte n'est pas un mensonge.
+
+17
+00:01:08,696 --> 00:01:14,239
+C'est un résumé dont on a retiré les conditions — et cette section les remet.
+
+18
+00:01:15,306 --> 00:01:18,545
+La forme honnête n'est pas un autre triangle.
+
+19
+00:01:18,545 --> 00:01:21,770
+En 1980, Michael Pointer a mesuré les surfaces —
+
+20
+00:01:21,770 --> 00:01:26,429
+des milliers d'échantillons de peinture, de tissu, de peau et de feuillage —
+
+21
+00:01:26,429 --> 00:01:30,371
+et a tracé la frontière de tout ce qui est apparu.
+
+22
+00:01:30,371 --> 00:01:34,328
+Le résultat, le gamut de Pointer, n'est pas un triangle.
+
+23
+00:01:34,328 --> 00:01:38,821
+C'est une tache irrégulière, large dans les cyans et les verts,
+
+24
+00:01:38,821 --> 00:01:44,132
+pincée dans les rouges, parce que le monde n'est pas obligé d'être triangulaire.
+
+25
+00:01:44,132 --> 00:01:52,001
+Contre cette forme, les triangles marquent — dans le diagramme xy CIE 1931,
+
+26
+00:01:52,001 --> 00:01:59,871
+d'après l'étude de TFTCentral : sRGB couvre 69,4 % du gamut de Pointer.
+
+27
+00:01:59,871 --> 00:02:03,676
+DCI-P3 couvre 86,9 %.
+
+28
+00:02:03,676 --> 00:02:04,436
+Et Rec.
+
+29
+00:02:04,436 --> 00:02:08,844
+2020, le triangle le plus large, couvre 99,9 —
+
+30
+00:02:08,844 --> 00:02:11,784
+presque toutes les couleurs de surface.
+
+31
+00:02:11,784 --> 00:02:14,192
+Relisez-les avec la référence nommée :
+
+32
+00:02:14,192 --> 00:02:19,010
+près d'un tiers des couleurs du monde se trouve hors de sRGB,
+
+33
+00:02:19,010 --> 00:02:23,828
+pas parce qu'elles sont exotiques, mais parce que le triangle est petit.
+
+34
+00:02:23,828 --> 00:02:26,023
+C'est à ça que sert la couverture.
+
+35
+00:02:26,023 --> 00:02:28,589
+Maintenant, les trois façons dont il peut tromper.
+
+36
+00:02:29,437 --> 00:02:32,785
+Premièrement : le diagramme ment par omission.
+
+37
+00:02:32,785 --> 00:02:35,593
+Le diagramme xy montre la chromaticité seulement —
+
+38
+00:02:35,593 --> 00:02:37,698
+la couleur avec la luminosité retirée.
+
+39
+00:02:37,698 --> 00:02:43,418
+Un gamut est un solide en trois dimensions qui grandit et rétrécit avec la clarté :
+
+40
+00:02:43,418 --> 00:02:47,350
+des écrans avec des triangles identiques peuvent enfermer des volumes différents.
+
+41
+00:02:47,350 --> 00:02:51,328
+Comptez le volume, pas la surface, et les nombres changent.
+
+42
+00:02:51,328 --> 00:02:54,198
+Deuxièmement : le diagramme n'est pas neutre.
+
+43
+00:02:54,198 --> 00:02:59,506
+Le diagramme xy étire les verts et écrase les bleus,
+
+44
+00:02:59,506 --> 00:03:03,752
+alors les surfaces pèsent les couleurs inégalement ;
+
+45
+00:03:03,752 --> 00:03:09,060
+redessinés dans le diagramme u'v', régulier, les pourcentages bougent —
+
+46
+00:03:09,060 --> 00:03:15,959
+DCI-P3 sur Pointer se lit 86,9 % en xy, et 85,5 en u'v'.
+
+47
+00:03:15,959 --> 00:03:18,861
+Même écran, même référence, des nombres honnêtes,
+
+48
+00:03:18,861 --> 00:03:22,176
+qui diffèrent par la projection de la carte.
+
+49
+00:03:22,176 --> 00:03:26,350
+Troisièmement — celui sur la boîte — la couverture n'est pas le chevauchement.
+
+50
+00:03:26,350 --> 00:03:31,068
+Un triangle peut couvrir 90 % d'un gamut de référence tout en débordant,
+
+51
+00:03:31,068 --> 00:03:33,971
+dépensant des couleurs que personne n'a demandées ;
+
+52
+00:03:33,971 --> 00:03:40,140
+et une couverture de 100 % ne dit rien sur le territoire au-delà du bord de la
+
+53
+00:03:40,140 --> 00:03:40,502
+référence.
+
+54
+00:03:40,502 --> 00:03:43,046
+La couverture compte ce qui est dedans.
+
+55
+00:03:43,046 --> 00:03:45,111
+Elle est silencieuse sur ce qui est dehors.
+
+56
+00:03:46,265 --> 00:03:49,020
+Lisez « 100 % DCI-P3 »
+
+57
+00:03:49,020 --> 00:03:53,613
+comme une affirmation dont les justificatifs manquent pour la plupart.
+
+58
+00:03:53,613 --> 00:03:59,500
+Cent pour cent de la surface du triangle P3, dans le diagramme xy,
+
+59
+00:03:59,500 --> 00:04:05,841
+par le test du fabricant — un triangle, pas les couleurs du monde ;
+
+60
+00:04:05,841 --> 00:04:09,917
+contre les surfaces de Pointer, ce score est 86,9.
+
+61
+00:04:09,917 --> 00:04:12,569
+Rien de tout cela ne rend la couverture inutile.
+
+62
+00:04:12,569 --> 00:04:18,707
+Ça la rend conditionnelle, comme chaque mesure : un delta E sous une lumière,
+
+63
+00:04:18,707 --> 00:04:23,091
+un PSNR sur une image, une correspondance pour un observateur.
+
+64
+00:04:23,091 --> 00:04:29,109
+Le nombre honnête voyage avec sa référence, son diagramme et sa méthode ; sans eux,
+
+65
+00:04:29,109 --> 00:04:31,917
+le pourcentage est un résumé non vérifié.
+
+66
+00:04:31,917 --> 00:04:36,762
+Cette série laisse la mesure avec une habitude : demander ce qui a été mesuré,
+
+67
+00:04:36,762 --> 00:04:40,961
+dans quel espace, sous la lumière de qui, pour les yeux de qui.
+
+68
+00:04:40,961 --> 00:04:42,222
+La couleur est compliquée.
+
+69
+00:04:42,222 --> 00:04:48,178
+Mesurée avec soin, lue avec méfiance, elle est au moins honnêtement compliquée.

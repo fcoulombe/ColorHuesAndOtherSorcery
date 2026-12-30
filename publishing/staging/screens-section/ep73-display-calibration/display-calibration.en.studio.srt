@@ -1,0 +1,307 @@
+1
+00:00:10,000 --> 00:00:11,522
+Twelve episodes of displays,
+
+2
+00:00:11,522 --> 00:00:17,630
+and every technology shares one quiet flaw: no two units are alike,
+
+3
+00:00:17,630 --> 00:00:20,435
+and none is exactly right.
+
+4
+00:00:20,435 --> 00:00:24,717
+One panel's white leans warm; the next leans cool.
+
+5
+00:00:24,717 --> 00:00:27,913
+Midtones sit dark, one primary overshoots,
+
+6
+00:00:27,913 --> 00:00:30,848
+and panels drift as they age.
+
+7
+00:00:30,848 --> 00:00:33,826
+The numbers on the box describe the technology.
+
+8
+00:00:33,826 --> 00:00:38,304
+They do not describe your unit, in your room, today.
+
+9
+00:00:38,304 --> 00:00:39,630
+Calibration is the fix:
+
+10
+00:00:39,630 --> 00:00:43,304
+adjusting the display until it matches a target —
+
+11
+00:00:43,304 --> 00:00:46,630
+then measuring again, to prove it did.
+
+12
+00:00:46,630 --> 00:00:48,696
+Its partner is profiling:
+
+13
+00:00:48,696 --> 00:00:52,500
+measuring the display and writing it as an ICC profile,
+
+14
+00:00:52,500 --> 00:00:55,217
+so software can translate.
+
+15
+00:00:55,217 --> 00:00:57,674
+Calibration changes the display.
+
+16
+00:00:57,674 --> 00:00:59,848
+A profile describes it.
+
+17
+00:00:59,848 --> 00:01:03,348
+Confuse the two, and you get the commonest failure:
+
+18
+00:01:03,348 --> 00:01:07,435
+a perfect description of a display never set right.
+
+19
+00:01:07,435 --> 00:01:10,783
+The profile gets its own episode later in the series.
+
+20
+00:01:10,783 --> 00:01:13,848
+This one is about the setting — and the proving.
+
+21
+00:01:14,691 --> 00:01:18,387
+A target is three choices and a brightness.
+
+22
+00:01:18,387 --> 00:01:23,821
+First, the white point: D65, the anchor for every neutral.
+
+23
+00:01:23,821 --> 00:01:27,234
+Second, the tone curve, the EOTF:
+
+24
+00:01:27,234 --> 00:01:29,800
+how code values become light.
+
+25
+00:01:29,800 --> 00:01:36,495
+For most screens, the sRGB curve; for broadcast, BT.1886;
+
+26
+00:01:36,495 --> 00:01:40,474
+for HDR, PQ — absolute, in candelas,
+
+27
+00:01:40,474 --> 00:01:42,387
+not relative to the panel.
+
+28
+00:01:42,387 --> 00:01:45,778
+Third, the gamut: sRGB, Rec.
+
+29
+00:01:45,778 --> 00:01:50,561
+709, or DCI-P3, by destination.
+
+30
+00:01:50,561 --> 00:01:51,843
+And brightness:
+
+31
+00:01:51,843 --> 00:01:55,061
+a hundred candelas per square meter in a dim room,
+
+32
+00:01:55,061 --> 00:01:57,126
+more in a bright one.
+
+33
+00:01:57,126 --> 00:02:00,561
+The target belongs to the work, not to taste.
+
+34
+00:02:00,561 --> 00:02:04,843
+Then the first pass costs nothing: the display's controls.
+
+35
+00:02:04,843 --> 00:02:09,191
+Brightness sets black level, contrast sets white level,
+
+36
+00:02:09,191 --> 00:02:12,734
+and color controls walk the white point to the target.
+
+37
+00:02:12,734 --> 00:02:13,995
+Get close by hand:
+
+38
+00:02:13,995 --> 00:02:17,778
+every correction software skips is precision kept.
+
+39
+00:02:18,557 --> 00:02:22,600
+None of this can be judged by eye: calibration needs a meter,
+
+40
+00:02:22,600 --> 00:02:25,470
+and meters come in two kinds.
+
+41
+00:02:25,470 --> 00:02:28,579
+A colorimeter reads light through three filters
+
+42
+00:02:28,579 --> 00:02:31,709
+that imitate the eye's three responses.
+
+43
+00:02:31,709 --> 00:02:35,992
+It never learns the spectrum; it learns three sums.
+
+44
+00:02:35,992 --> 00:02:38,579
+Fast, cheap, and strong in darkness —
+
+45
+00:02:38,579 --> 00:02:41,774
+where displays are hardest to judge.
+
+46
+00:02:41,774 --> 00:02:45,927
+But its filters assume what display light looks like.
+
+47
+00:02:45,927 --> 00:02:49,905
+Show it the spikes of a quantum dot or an OLED primary,
+
+48
+00:02:49,905 --> 00:02:54,470
+and its sums land wrong, reported with confidence.
+
+49
+00:02:54,470 --> 00:02:59,361
+The repair: a measured spectrum of the display family retunes the
+
+50
+00:02:59,361 --> 00:03:01,100
+colorimeter's math.
+
+51
+00:03:01,100 --> 00:03:04,405
+The second kind of meter makes that measurement.
+
+52
+00:03:04,405 --> 00:03:08,470
+A spectrophotometer splits light into wavelength slices
+
+53
+00:03:08,470 --> 00:03:13,035
+and reports the spectrum: slower, pricier,
+
+54
+00:03:13,035 --> 00:03:16,166
+the reference the other is corrected against.
+
+55
+00:03:16,166 --> 00:03:20,209
+A shop corrects its colorimeter against one, on its own panel.
+
+56
+00:03:20,209 --> 00:03:23,057
+And both kinds age.
+
+57
+00:03:23,057 --> 00:03:27,405
+Filters fade, references drift — so the meter gets checked,
+
+58
+00:03:27,405 --> 00:03:29,644
+or its readings become the error.
+
+59
+00:03:30,248 --> 00:03:35,400
+Target chosen, meter trusted, the loop: show a patch, measure,
+
+60
+00:03:35,400 --> 00:03:38,922
+nudge, repeat, until the error is small.
+
+61
+00:03:38,922 --> 00:03:42,226
+Software runs it and stores two outcomes:
+
+62
+00:03:42,226 --> 00:03:46,726
+a profile describing the display, and a lookup-table correction —
+
+63
+00:03:46,726 --> 00:03:51,074
+the graphics card's, where it costs precision, or, better,
+
+64
+00:03:51,074 --> 00:03:55,552
+a three DLUT inside it, correcting color in volume,
+
+65
+00:03:55,552 --> 00:03:57,531
+not along three curves.
+
+66
+00:03:57,531 --> 00:04:01,226
+Then comes the step people skip: verification.
+
+67
+00:04:01,226 --> 00:04:06,096
+Measure again, fresh patches, and read the error as a number.
+
+68
+00:04:06,096 --> 00:04:10,422
+That number is delta E — it gets an episode of its own.
+
+69
+00:04:10,422 --> 00:04:13,096
+Two honest limits close the section.
+
+70
+00:04:13,096 --> 00:04:18,618
+HDR calibration lets a display track PQ only up to the light it
+
+71
+00:04:18,618 --> 00:04:23,726
+has; past its peak, it chooses accuracy over brightness.
+
+72
+00:04:23,726 --> 00:04:27,509
+And a factory report describes one unit, on one day,
+
+73
+00:04:27,509 --> 00:04:32,944
+in one mode — before the truck and a year of backlight hours.
+
+74
+00:04:32,944 --> 00:04:35,205
+Calibration is not a ceremony.
+
+75
+00:04:35,205 --> 00:04:37,031
+It is maintenance.
+
+76
+00:04:37,031 --> 00:04:38,857
+Next, projectors:
+
+77
+00:04:38,857 --> 00:04:41,596
+the displays that throw their light across a room.

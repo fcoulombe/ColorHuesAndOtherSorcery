@@ -1,0 +1,307 @@
+1
+00:00:10,000 --> 00:00:12,848
+Half float needed a home on disk:
+
+2
+00:00:12,848 --> 00:00:18,326
+a file storing light as a renderer produces it — linear, unclamped,
+
+3
+00:00:18,326 --> 00:00:19,870
+stops to spare.
+
+4
+00:00:19,870 --> 00:00:24,087
+It has one, designed around it: OpenEXR.
+
+5
+00:00:24,087 --> 00:00:27,217
+Industrial Light and Magic built it for its own pictures,
+
+6
+00:00:27,217 --> 00:00:34,348
+starting in 1999, and released it as open source in 2003.
+
+7
+00:00:34,348 --> 00:00:38,543
+The studio has reached for it on every production since.
+
+8
+00:00:38,543 --> 00:00:41,152
+They gave it away, and the industry took it:
+
+9
+00:00:41,152 --> 00:00:45,957
+it became the standard HDR file of film and visual effects,
+
+10
+00:00:45,957 --> 00:00:49,022
+its creators picked up an Academy Award for technical
+
+11
+00:00:49,022 --> 00:00:49,630
+achievement,
+
+12
+00:00:49,630 --> 00:00:54,348
+and today the Academy Software Foundation looks after it.
+
+13
+00:00:54,348 --> 00:00:57,848
+Why did a film studio’s house format win?
+
+14
+00:00:57,848 --> 00:01:01,000
+Because film needed both ends at once:
+
+15
+00:01:01,000 --> 00:01:03,891
+the range of scanned film and rendered light,
+
+16
+00:01:03,891 --> 00:01:06,739
+with fine steps where the eye looks.
+
+17
+00:01:07,771 --> 00:01:10,206
+Half is a native pixel type here,
+
+18
+00:01:10,206 --> 00:01:13,684
+next to thirty-two-bit float for channels that need more,
+
+19
+00:01:13,684 --> 00:01:15,184
+like depth.
+
+20
+00:01:15,184 --> 00:01:18,401
+A file is not limited to four channels:
+
+21
+00:01:18,401 --> 00:01:22,401
+it carries as many named channels as needed — depth,
+
+22
+00:01:22,401 --> 00:01:25,923
+motion vectors, mattes — mostly lossless.
+
+23
+00:01:25,923 --> 00:01:30,728
+Each channel picks its type: half for color, float for depth,
+
+24
+00:01:30,728 --> 00:01:34,467
+plain integers for labels like object IDs.
+
+25
+00:01:34,467 --> 00:01:38,967
+Channels group into layers by name — the beauty pass here,
+
+26
+00:01:38,967 --> 00:01:41,358
+one light’s contribution there —
+
+27
+00:01:41,358 --> 00:01:46,032
+and a compositor can rebalance a layer without rendering again.
+
+28
+00:01:46,032 --> 00:01:50,380
+The header is a notebook too: it can carry the camera’s position,
+
+29
+00:01:50,380 --> 00:01:54,923
+the day’s color timing, a note naming which primaries its red,
+
+30
+00:01:54,923 --> 00:01:56,858
+green and blue mean.
+
+31
+00:01:56,858 --> 00:02:01,032
+Leave that note out, and readers assume Rec.709.
+
+32
+00:02:01,783 --> 00:02:04,174
+The pixels can be laid out two ways.
+
+33
+00:02:04,174 --> 00:02:09,674
+As scan lines: row after row, top to bottom, as a frame reads out.
+
+34
+00:02:09,674 --> 00:02:13,066
+Or as tiles: a grid of small rectangles,
+
+35
+00:02:13,066 --> 00:02:17,218
+so a program can jump straight to the patch it needs.
+
+36
+00:02:17,218 --> 00:02:20,174
+A tiled file can carry smaller copies too —
+
+37
+00:02:20,174 --> 00:02:23,522
+the whole mip chain, in the same file.
+
+38
+00:02:23,522 --> 00:02:27,913
+Since 2013, one file can hold several images —
+
+39
+00:02:27,913 --> 00:02:30,913
+each with its own channels and compression.
+
+40
+00:02:30,913 --> 00:02:34,674
+Some pixels refuse to hold a single value.
+
+41
+00:02:34,674 --> 00:02:39,066
+A deep pixel carries a list of samples, each at its own depth:
+
+42
+00:02:39,066 --> 00:02:43,348
+smoke in front, the actor behind, the set behind him.
+
+43
+00:02:43,348 --> 00:02:47,870
+Composite deep images, and layers settle in depth order —
+
+44
+00:02:47,870 --> 00:02:49,370
+no hand-drawn mattes,
+
+45
+00:02:49,370 --> 00:02:52,740
+no fringes where transparent things overlap.
+
+46
+00:02:52,740 --> 00:02:55,500
+It is the difference between a photograph of the scene
+
+47
+00:02:55,500 --> 00:02:57,892
+and a small database of it.
+
+48
+00:02:58,624 --> 00:03:02,081
+Files this rich would be unusable if huge,
+
+49
+00:03:02,081 --> 00:03:05,298
+so the format squeezes — carefully.
+
+50
+00:03:05,298 --> 00:03:08,320
+Most of its compression is lossless: decode,
+
+51
+00:03:08,320 --> 00:03:11,298
+and every number comes back exact.
+
+52
+00:03:11,298 --> 00:03:16,450
+On grainy film scans, its best is a wavelet scheme called Piz:
+
+53
+00:03:16,450 --> 00:03:21,341
+frames come down to thirty-five to fifty-five percent of raw size.
+
+54
+00:03:21,341 --> 00:03:24,841
+Zip works sixteen scan lines at a time;
+
+55
+00:03:24,841 --> 00:03:27,059
+run-length serves flat artwork.
+
+56
+00:03:27,059 --> 00:03:31,494
+The lossy shelf is smaller, and honest about its trade.
+
+57
+00:03:31,494 --> 00:03:35,689
+B44 packs half data to a fixed forty-four percent —
+
+58
+00:03:35,689 --> 00:03:41,320
+the same for every frame, fast enough for real-time playback.
+
+59
+00:03:41,320 --> 00:03:44,928
+PXR24 trims float channels down to twenty-four bits,
+
+60
+00:03:44,928 --> 00:03:48,102
+and leaves half channels untouched.
+
+61
+00:03:48,102 --> 00:03:53,885
+DreamWorks contributed DWA, a lossy scheme with a quality dial.
+
+62
+00:03:53,885 --> 00:03:56,711
+On top sits the standard itself:
+
+63
+00:03:56,711 --> 00:03:58,689
+ACES keeps its production images
+
+64
+00:03:58,689 --> 00:04:04,994
+as half floats in EXR files — this format, wearing a name tag.
+
+65
+00:04:04,994 --> 00:04:09,472
+The instinct behind the previous episode is older than all of it.
+
+66
+00:04:09,472 --> 00:04:11,994
+Years before OpenEXR,
+
+67
+00:04:11,994 --> 00:04:16,037
+the Radiance picture format was already sharing one exponent
+
+68
+00:04:16,037 --> 00:04:18,385
+across three color channels.
+
+69
+00:04:18,385 --> 00:04:19,928
+Remember that shape.
+
+70
+00:04:19,928 --> 00:04:23,928
+It came back — shrunk into a GPU texture.
+
+71
+00:04:23,928 --> 00:04:27,667
+Where all the hardware gives you is an ordinary eight-bit texture
+
+72
+00:04:27,667 --> 00:04:29,428
+and an alpha channel,
+
+73
+00:04:29,428 --> 00:04:33,081
+you smuggle the range through in that shape instead.
+
+74
+00:04:33,081 --> 00:04:35,646
+That was RGBM.
+
+75
+00:04:35,646 --> 00:04:38,254
+This format never has to smuggle.
+
+76
+00:04:38,254 --> 00:04:41,559
+The section’s last word belongs to the range the hardware
+
+77
+00:04:41,559 --> 00:04:46,711
+compresses itself — and that is where BC6H comes in.

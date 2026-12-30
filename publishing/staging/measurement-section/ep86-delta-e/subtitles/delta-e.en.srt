@@ -1,0 +1,319 @@
+1
+00:00:00,000 --> 00:00:01,783
+Two paints leave a factory.
+
+2
+00:00:01,783 --> 00:00:05,370
+One is the standard; the other should match it.
+
+3
+00:00:05,370 --> 00:00:09,522
+The customer asks color manufacturing's oldest question:
+
+4
+00:00:09,522 --> 00:00:11,348
+how different are they?
+
+5
+00:00:11,348 --> 00:00:16,043
+Not in wavelength, not in recipe — different to look at.
+
+6
+00:00:16,043 --> 00:00:18,413
+Delta E is the family's answer:
+
+7
+00:00:18,413 --> 00:00:22,870
+a number measuring a color difference as a person sees it.
+
+8
+00:00:22,870 --> 00:00:26,870
+The E is from the German Empfindung — sensation —
+
+9
+00:00:26,870 --> 00:00:29,109
+and the ambition is in the name.
+
+10
+00:00:29,109 --> 00:00:32,783
+Delta E formulas are built around one anchor:
+
+11
+00:00:32,783 --> 00:00:36,022
+one should be a just-noticeable difference,
+
+12
+00:00:36,022 --> 00:00:38,891
+the smallest gap a viewer can catch.
+
+13
+00:00:38,891 --> 00:00:40,913
+Below one, a match.
+
+14
+00:00:40,913 --> 00:00:43,739
+A few units, a visible miss.
+
+15
+00:00:43,739 --> 00:00:46,304
+The formulas disagree about everything else —
+
+16
+00:00:46,304 --> 00:00:48,457
+and there are four of them,
+
+17
+00:00:48,457 --> 00:00:52,457
+each built because the one before measured colors wrong.
+
+18
+00:00:52,457 --> 00:00:55,348
+All share the color space idea:
+
+19
+00:00:55,348 --> 00:00:58,261
+build a space where equal distances mean equal
+
+20
+00:00:58,261 --> 00:01:01,413
+differences, then measure the distance.
+
+21
+00:01:01,413 --> 00:01:05,935
+The whole history of delta E is that space refusing to cooperate.
+
+22
+00:01:07,175 --> 00:01:09,718
+The first attempt is pure geometry.
+
+23
+00:01:09,718 --> 00:01:15,697
+CIE76, from 1976, takes the two colors in Lab space —
+
+24
+00:01:15,697 --> 00:01:18,458
+lightness and the two opponent axes —
+
+25
+00:01:18,458 --> 00:01:21,805
+and measures the straight-line distance between them.
+
+26
+00:01:21,805 --> 00:01:25,479
+Three differences, squared, added, square-rooted.
+
+27
+00:01:25,479 --> 00:01:27,088
+Could not be simpler,
+
+28
+00:01:27,088 --> 00:01:31,371
+and it rests on Lab's promise that its distances are even.
+
+29
+00:01:31,371 --> 00:01:32,827
+They are not.
+
+30
+00:01:32,827 --> 00:01:36,240
+Lab stretches some regions and squeezes others:
+
+31
+00:01:36,240 --> 00:01:40,566
+three units among saturated yellows are nearly invisible,
+
+32
+00:01:40,566 --> 00:01:42,653
+the same among dull greys shouts,
+
+33
+00:01:42,653 --> 00:01:46,023
+and blues are miscounted worst of all.
+
+34
+00:01:46,023 --> 00:01:47,936
+Even the anchor slipped.
+
+35
+00:01:47,936 --> 00:01:51,545
+Designed so one unit meant just-noticeable.
+
+36
+00:01:51,545 --> 00:01:52,327
+When Mahy
+
+37
+00:01:52,327 --> 00:01:55,610
+and colleagues re-measured it against discrimination data in
+
+38
+00:01:55,610 --> 00:02:02,023
+1994, its just-noticeable difference came out nearer 2.3.
+
+39
+00:02:02,023 --> 00:02:04,958
+Industry did not abandon it — it patched it.
+
+40
+00:02:04,958 --> 00:02:05,718
+Twice.
+
+41
+00:02:07,003 --> 00:02:10,590
+CIE94 keeps the same space and distance,
+
+42
+00:02:10,590 --> 00:02:13,764
+but stops treating differences alike.
+
+43
+00:02:13,764 --> 00:02:18,612
+It splits it into lightness, chroma — how saturated — and hue,
+
+44
+00:02:18,612 --> 00:02:22,286
+dividing by a weight growing where the eye forgives.
+
+45
+00:02:22,286 --> 00:02:26,133
+A chroma difference between two vivid colors counts less than
+
+46
+00:02:26,133 --> 00:02:27,938
+the same difference between greys,
+
+47
+00:02:27,938 --> 00:02:31,503
+because that is how discrimination behaves.
+
+48
+00:02:31,503 --> 00:02:34,916
+It ships with two sets of weights: one for graphic arts,
+
+49
+00:02:34,916 --> 00:02:36,851
+one for textiles.
+
+50
+00:02:36,851 --> 00:02:44,155
+Then, in 2001, CIEDE2000 rebuilt the formula with five corrections:
+
+51
+00:02:44,155 --> 00:02:47,416
+separate weights for lightness, chroma and hue,
+
+52
+00:02:47,416 --> 00:02:51,177
+a fix re-stretching the scale for near-neutral colors,
+
+53
+00:02:51,177 --> 00:02:53,742
+and a rotation term for the blue region,
+
+54
+00:02:53,742 --> 00:02:57,981
+where formulas overestimated differences worst.
+
+55
+00:02:57,981 --> 00:03:01,286
+No longer a distance in any geometric sense —
+
+56
+00:03:01,286 --> 00:03:02,329
+a fitted instrument,
+
+57
+00:03:02,329 --> 00:03:06,829
+twenty-some steps tuned until its answers matched thousands of
+
+58
+00:03:06,829 --> 00:03:07,960
+judgements.
+
+59
+00:03:07,960 --> 00:03:11,612
+And it worked: still the reference formula today.
+
+60
+00:03:11,612 --> 00:03:14,133
+Its world is paint chips and print —
+
+61
+00:03:14,133 --> 00:03:17,112
+samples near a hundred candelas per square meter,
+
+62
+00:03:17,112 --> 00:03:19,242
+in ordinary light.
+
+63
+00:03:19,242 --> 00:03:21,242
+The series has been somewhere brighter.
+
+64
+00:03:22,221 --> 00:03:28,091
+CIEDE2000 was never verified below one candela per square
+
+65
+00:03:28,091 --> 00:03:30,656
+meter, and not above a hundred —
+
+66
+00:03:30,656 --> 00:03:36,591
+and for the BT.709 blue primary, it underpredicts the error.
+
+67
+00:03:36,591 --> 00:03:40,504
+High dynamic range lives at a thousand candelas and beyond,
+
+68
+00:03:40,504 --> 00:03:47,199
+in the gamuts of HDR, so in 2019 television built its own:
+
+69
+00:03:47,199 --> 00:03:53,873
+Delta E ITP, Recommendation BT.2124 from the ITU.
+
+70
+00:03:53,873 --> 00:03:57,330
+It abandons Lab entirely.
+
+71
+00:03:57,330 --> 00:04:01,112
+Two colors are converted into ICtCp —
+
+72
+00:04:01,112 --> 00:04:08,069
+the HDR space built on the P Q curve — rescaled into I T P form.
+
+73
+00:04:08,069 --> 00:04:11,830
+The distance, multiplied by 720,
+
+74
+00:04:11,830 --> 00:04:15,004
+so one lands on a just-noticeable difference,
+
+75
+00:04:15,004 --> 00:04:19,091
+under the critical viewing the standard defines.
+
+76
+00:04:19,091 --> 00:04:21,112
+Every formula shares an assumption —
+
+77
+00:04:21,112 --> 00:04:24,482
+that the two colors were measured under one light,
+
+78
+00:04:24,482 --> 00:04:26,395
+for one observer.
+
+79
+00:04:26,395 --> 00:04:30,199
+What happens when the light, or the eyes, change:
+
+80
+00:04:30,199 --> 00:04:33,938
+when two colors measure identical, and are not the same.

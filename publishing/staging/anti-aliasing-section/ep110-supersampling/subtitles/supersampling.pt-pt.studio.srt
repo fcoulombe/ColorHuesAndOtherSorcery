@@ -1,0 +1,263 @@
+1
+00:00:10,000 --> 00:00:14,674
+A supersamostragem é a cura que não pede nenhuma esperteza.
+
+2
+00:00:14,674 --> 00:00:19,891
+Se uma amostra por pixel é pouco demais, pegue mais: quatro, oito,
+
+3
+00:00:19,891 --> 00:00:25,109
+dezesseis perguntas dentro de cada pixel, cada uma respondida por completo —
+
+4
+00:00:25,109 --> 00:00:31,196
+geometria, texturas, sombreamento, tudo — e depois tire a média na cor do pixel.
+
+5
+00:00:31,196 --> 00:00:35,253
+Uma aresta que cobre um quarto do pixel se declara honestamente:
+
+6
+00:00:35,253 --> 00:00:37,835
+uma amostra em quatro cai além dela,
+
+7
+00:00:37,835 --> 00:00:42,630
+e o pixel recebe um quarto da dose da cor do outro lado.
+
+8
+00:00:42,630 --> 00:00:45,218
+Na prática, ela veste uma fantasia mais simples:
+
+9
+00:00:45,218 --> 00:00:49,746
+renderize a cena com o dobro da largura e o dobro da altura —
+
+10
+00:00:49,746 --> 00:00:53,304
+quatro vezes os pixels — e depois encolha para a tela.
+
+11
+00:00:53,304 --> 00:00:58,956
+Entenda o que é cada amostra: não uma espiada, não um atalho —
+
+12
+00:00:58,956 --> 00:01:01,130
+uma renderização completa em miniatura.
+
+13
+00:01:01,130 --> 00:01:06,701
+O triângulo é testado, a textura é lida, a iluminação é calculada —
+
+14
+00:01:06,701 --> 00:01:10,130
+o pipeline inteiro, naquele ponto, para aquele ponto.
+
+15
+00:01:10,130 --> 00:01:15,790
+Ela é conhecida pelas iniciais, SSAA, e pelo nome mais antigo,
+
+16
+00:01:15,790 --> 00:01:17,848
+anti-aliasing de cena inteira.
+
+17
+00:01:17,848 --> 00:01:22,457
+É simplesmente a aparência real da imagem, amostrada como deve ser.
+
+18
+00:01:23,190 --> 00:01:28,081
+Onde as amostras extras se sentam importa quase tanto quanto quantas são.
+
+19
+00:01:28,081 --> 00:01:33,159
+A escolha preguiçosa é uma grade regular — divida o pixel em quadrados,
+
+20
+00:01:33,159 --> 00:01:35,503
+amostre cada centro — e funciona,
+
+21
+00:01:35,503 --> 00:01:41,364
+até que uma aresta corra quase paralela à grade e as escadas voltem em miniatura.
+
+22
+00:01:41,364 --> 00:01:42,353
+Gire a grade,
+
+23
+00:01:42,353 --> 00:01:46,640
+para que nenhuma fileira de amostras se alinhe com as arestas das imagens:
+
+24
+00:01:46,640 --> 00:01:50,927
+uma aresta quase horizontal agora cruza cada fileira de amostras em um ponto
+
+25
+00:01:50,927 --> 00:01:55,214
+diferente, de modo que, em vez de virar uma fileira de uma vez,
+
+26
+00:01:55,214 --> 00:01:58,842
+ela entrega sua cobertura gradualmente, amostra por amostra, fileira por fileira.
+
+27
+00:01:58,842 --> 00:02:04,244
+Ou espalhe-as ao acaso, trocando as escadas por um grão fino de ruído —
+
+28
+00:02:04,244 --> 00:02:09,647
+muitas vezes o melhor negócio, porque o olho perdoa o ruído antes do padrão.
+
+29
+00:02:09,647 --> 00:02:16,047
+A versão refinada mantém o acaso, mas impõe uma distância mínima entre as amostras —
+
+30
+00:02:16,047 --> 00:02:21,168
+uma dispersão sem aglomerados nem desertos: um padrão de disco de Poisson.
+
+31
+00:02:21,168 --> 00:02:24,069
+Ou divida a diferença: mantenha a grade,
+
+32
+00:02:24,069 --> 00:02:27,799
+mas desloque cada amostra do seu centro ao acaso.
+
+33
+00:02:27,799 --> 00:02:33,059
+Cada padrão é uma aposta sobre qual mentira o olho vai perdoar mais —
+
+34
+00:02:33,059 --> 00:02:35,690
+um padrão leve, ou um ruído leve.
+
+35
+00:02:36,373 --> 00:02:41,286
+O que faz da supersamostragem a referência é que nada fica isento.
+
+36
+00:02:41,286 --> 00:02:45,924
+Cada outro método desta seção escolhe um campo de batalha: as arestas,
+
+37
+00:02:45,924 --> 00:02:48,243
+a imagem pronta, ou o tempo.
+
+38
+00:02:48,243 --> 00:02:51,608
+A supersamostragem calcula a imagem na taxa mais fina,
+
+39
+00:02:51,608 --> 00:02:55,721
+então tudo o que pode sofrer aliasing é amostrado: a silhueta,
+
+40
+00:02:55,721 --> 00:03:01,703
+a trama de uma textura, o brilho de um destaque, o corrimão que, de outro modo,
+
+41
+00:03:01,703 --> 00:03:03,199
+piscaria entrando e saindo.
+
+42
+00:03:03,199 --> 00:03:08,312
+É por isso que técnicas novas ainda são julgadas contra uma imagem supersamostrada:
+
+43
+00:03:08,312 --> 00:03:11,851
+mostre-me que você iguala a resposta da força bruta.
+
+44
+00:03:11,851 --> 00:03:17,884
+Não é a perfeição — uma aresta carrega detalhe mais fino que qualquer grade finita,
+
+45
+00:03:17,884 --> 00:03:20,699
+então a dobra nunca chega a zero.
+
+46
+00:03:20,699 --> 00:03:23,476
+Mas o resíduo encolhe a cada duplicação,
+
+47
+00:03:23,476 --> 00:03:27,047
+e encolhe em todos os lugares ao mesmo tempo.
+
+48
+00:03:27,047 --> 00:03:33,203
+Ela até acalma o rastejamento do episódio cento e nove — não por se lembrar de nada,
+
+49
+00:03:33,203 --> 00:03:37,548
+mas porque a resposta de cada quadro é uma média de muitas,
+
+50
+00:03:37,548 --> 00:03:39,721
+então quadros consecutivos discordam bem menos.
+
+51
+00:03:40,713 --> 00:03:43,148
+Então chega a conta.
+
+52
+00:03:43,148 --> 00:03:46,675
+Quatro amostras por pixel significam quatro vezes o framebuffer,
+
+53
+00:03:46,675 --> 00:03:52,553
+quatro vezes o tráfego de memória, e o custo do sombreamento pago em cada amostra,
+
+54
+00:03:52,553 --> 00:03:57,256
+incluindo os vastos interiores de triângulos onde uma única resposta teria bastado.
+
+55
+00:03:57,256 --> 00:04:02,974
+Coloque números nisso: um quadro 4K já guarda mais de oito milhões de pixels.
+
+56
+00:04:02,974 --> 00:04:07,217
+Supersamostre-o quatro vezes e o hardware está fazendo malabarismo com uns trinta
+
+57
+00:04:07,217 --> 00:04:11,107
+e três milhões de amostras, cada uma carregando cor e profundidade,
+
+58
+00:04:11,107 --> 00:04:13,583
+antes que a tela veja qualquer coisa.
+
+59
+00:04:13,583 --> 00:04:18,539
+A renderização offline paga a conta com prazer; um quadro de filme tem horas.
+
+60
+00:04:18,539 --> 00:04:21,561
+A renderização em tempo real, na maioria das vezes, não consegue.
+
+61
+00:04:21,561 --> 00:04:25,430
+Então surgiu um meio-termo: a supersamostragem adaptativa.
+
+62
+00:04:25,430 --> 00:04:30,684
+Pegue algumas amostras; onde elas concordam, pare — o pixel está resolvido;
+
+63
+00:04:30,684 --> 00:04:34,626
+onde discordam, há uma aresta presente, então gaste mais.
+
+64
+00:04:34,626 --> 00:04:37,735
+Gaste o orçamento onde o aliasing mora.
+
+65
+00:04:37,735 --> 00:04:42,882
+O próximo episódio é o que aconteceu quando o hardware aprendeu esse truque —
+
+66
+00:04:42,882 --> 00:04:46,191
+e aprendeu a parar de sombrear cada amostra: MSAA.

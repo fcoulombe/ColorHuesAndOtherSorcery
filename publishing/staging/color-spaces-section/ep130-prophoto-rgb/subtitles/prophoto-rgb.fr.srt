@@ -1,0 +1,203 @@
+1
+00:00:00,000 --> 00:00:04,676
+Adobe RGB était le compromis : assez large pour la presse,
+
+2
+00:00:04,676 --> 00:00:07,652
+assez petit pour que huit bits survivent.
+
+3
+00:00:07,652 --> 00:00:11,459
+Les ingénieurs de Kodak ont reçu la consigne inverse :
+
+4
+00:00:11,459 --> 00:00:14,124
+construire un espace de travail si large
+
+5
+00:00:14,124 --> 00:00:17,931
+que pratiquement toutes les couleurs qu'un appareil photo peut capturer,
+
+6
+00:00:17,931 --> 00:00:23,261
+et toutes les couleurs de surface réelles, tiennent dedans — avec de la marge.
+
+7
+00:00:23,261 --> 00:00:30,667
+L'espace construit par Kodak a été normalisé sous le nom de ROMM RGB —
+
+8
+00:00:30,667 --> 00:00:33,311
+Reference Output Medium Metric —
+
+9
+00:00:33,311 --> 00:00:40,717
+et les produits Adobe l'ont popularisé sous un nom plus convivial : ProPhoto RGB.
+
+10
+00:00:40,717 --> 00:00:44,739
+Rien en lui n'est adapté à un écran ni à une presse.
+
+11
+00:00:44,739 --> 00:00:49,486
+C'est d'abord un conteneur d'édition et d'archivage : tout garder maintenant,
+
+12
+00:00:49,486 --> 00:00:53,370
+et décider plus tard ce qu'une sortie peut montrer.
+
+13
+00:00:54,119 --> 00:00:57,458
+Trois primaires et un point blanc le définissent —
+
+14
+00:00:57,458 --> 00:01:00,054
+et deux des nombres devraient vous arrêter.
+
+15
+00:01:00,054 --> 00:01:09,815
+Le rouge se situe à 0,7347, 0,2653 — pratiquement sur le lieu spectral lui-même.
+
+16
+00:01:09,815 --> 00:01:18,510
+Le vert, à 0,1596, 0,8404, longe le bord de la région visible.
+
+17
+00:01:18,510 --> 00:01:26,008
+Le bleu est le choc : 0,0366, 0,0001 — entièrement en dehors du lieu,
+
+18
+00:01:26,008 --> 00:01:30,293
+une couleur qu'aucune lumière réelle ne peut être.
+
+19
+00:01:30,293 --> 00:01:36,989
+Le point blanc est D50, le blanc du monde de l'impression — pas le D65 des écrans.
+
+20
+00:01:36,989 --> 00:01:42,036
+Le transfert est un gamma 1,8, avec un court segment droit près du noir,
+
+21
+00:01:42,036 --> 00:01:45,641
+là où une loi de puissance pure écraserait les ombres.
+
+22
+00:01:46,393 --> 00:01:51,567
+Un triangle aussi grand achète sa couverture avec des couleurs qui n'existent pas.
+
+23
+00:01:51,567 --> 00:01:55,356
+Environ un huitième de tout ce que ProPhoto peut encoder —
+
+24
+00:01:55,356 --> 00:01:59,835
+environ 13 % de sa gamme — est constitué de couleurs imaginaires :
+
+25
+00:01:59,835 --> 00:02:02,936
+des valeurs de code qu'aucun œil ne verra jamais.
+
+26
+00:02:02,936 --> 00:02:05,550
+Cette place vide est le but :
+
+27
+00:02:05,550 --> 00:02:10,031
+le triangle couvre environ 90 % des couleurs de surface réelles —
+
+28
+00:02:10,031 --> 00:02:13,393
+la classe des couleurs que les objets réels réfléchissent.
+
+29
+00:02:13,393 --> 00:02:16,871
+Mais cette place a un prix, et le prix, ce sont les bits.
+
+30
+00:02:16,871 --> 00:02:20,181
+Étalez huit bits par canal sur autant d'espace,
+
+31
+00:02:20,181 --> 00:02:23,905
+et les pas entre codes voisins deviennent visibles :
+
+32
+00:02:23,905 --> 00:02:28,871
+les ciels lisses et les fonds de studio se brisent en bandes.
+
+33
+00:02:28,871 --> 00:02:35,096
+Seize bits par canal sont en pratique obligatoires — le conseil d'Adobe est direct :
+
+34
+00:02:35,096 --> 00:02:38,002
+ne modifiez jamais ProPhoto en huit bits.
+
+35
+00:02:38,753 --> 00:02:44,091
+ProPhoto vit donc là où vivent les originaux : au sommet de la chaîne d'édition,
+
+36
+00:02:44,091 --> 00:02:45,514
+pas à sa fin.
+
+37
+00:02:45,514 --> 00:02:49,190
+Les éditeurs raw y gardent leur espace de travail —
+
+38
+00:02:49,190 --> 00:02:52,130
+l'espace de développement interne de Lightroom, par exemple,
+
+39
+00:02:52,130 --> 00:02:55,439
+partage les primaires de ProPhoto et son blanc D50,
+
+40
+00:02:55,439 --> 00:02:57,644
+avec une courbe de tonalité linéaire.
+
+41
+00:02:57,644 --> 00:03:02,570
+Rien de ce que vous possédez ne peut afficher la majeure partie de cet espace :
+
+42
+00:03:02,570 --> 00:03:05,649
+chaque moniteur et chaque imprimante montre un espace plus petit,
+
+43
+00:03:05,649 --> 00:03:10,268
+donc la livraison signifie toujours convertir vers le bas — vers sRGB pour le web,
+
+44
+00:03:10,268 --> 00:03:12,731
+ou vers un profil de presse pour l'impression.
+
+45
+00:03:12,731 --> 00:03:15,689
+Traitez-le comme le négatif, pas comme le tirage :
+
+46
+00:03:15,689 --> 00:03:18,318
+le conteneur le plus large que vous gardez,
+
+47
+00:03:18,318 --> 00:03:21,275
+à partir duquel chaque version plus petite est fabriquée.
+
+48
+00:03:21,275 --> 00:03:26,043
+La photographie a répondu à « tout garder » en allant au large —
+
+49
+00:03:26,043 --> 00:03:28,427
+au-delà du bord de la vision elle-même.
+
+50
+00:03:28,427 --> 00:03:32,981
+Ensuite, la réponse du cinéma au même instinct : ACEScg,
+
+51
+00:03:32,981 --> 00:03:37,079
+qui garde tout en devenant référencé à la scène.

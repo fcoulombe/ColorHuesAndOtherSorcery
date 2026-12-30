@@ -1,0 +1,299 @@
+1
+00:00:10,000 --> 00:00:14,334
+Porter-Duff ha deciso dove la pittura di un livello sopravvive —
+
+2
+00:00:14,334 --> 00:00:16,304
+quali parti del pixel copre.
+
+3
+00:00:16,304 --> 00:00:18,587
+Questo episodio parla di ciò che accade
+
+4
+00:00:18,587 --> 00:00:23,152
+quando due colori si incontrano in quel pixel e la risposta è una somma.
+
+5
+00:00:23,152 --> 00:00:28,261
+La famiglia di Porter-Duff aveva un membro che non divideva mai niente: plus.
+
+6
+00:00:28,261 --> 00:00:32,024
+Plus somma i due pixel insieme — colore a colore —
+
+7
+00:00:32,024 --> 00:00:34,761
+e il risultato è più luminoso di entrambi.
+
+8
+00:00:34,761 --> 00:00:39,326
+Sembra un trucco contabile finché non ricordate che cosa sono i numeri.
+
+9
+00:00:39,326 --> 00:00:44,402
+In una pipeline lineare il valore di un pixel è luce, e la luce —
+
+10
+00:00:44,402 --> 00:00:48,463
+come questa serie ha stabilito fin dall'episodio sul modello di colore —
+
+11
+00:00:48,463 --> 00:00:49,478
+semplicemente si somma.
+
+12
+00:00:49,478 --> 00:00:54,957
+Due lampade puntate su un solo muro non si alternano; il muro le riceve entrambe.
+
+13
+00:00:54,957 --> 00:00:59,209
+Plus è l'operatore di composizione che dice la verità sulla luce,
+
+14
+00:00:59,209 --> 00:01:04,234
+e negli editor di immagini sopravvive con un nome più semplice: schiarita lineare,
+
+15
+00:01:04,234 --> 00:01:07,326
+che è solo la somma dei due livelli.
+
+16
+00:01:07,326 --> 00:01:09,750
+Il suo carattere segue dall'aritmetica.
+
+17
+00:01:09,750 --> 00:01:14,413
+Aggiungere nero non cambia nulla — il nero non è affatto luce.
+
+18
+00:01:14,413 --> 00:01:17,805
+Aggiungere qualsiasi cosa abbastanza luminosa taglia al bianco e ci resta,
+
+19
+00:01:17,805 --> 00:01:22,739
+perché in un file a otto bit la somma non ha nessun altro posto dove andare.
+
+20
+00:01:22,739 --> 00:01:27,430
+Ma eseguite plus nei buffer in mezza precisione degli episodi HDR
+
+21
+00:01:27,430 --> 00:01:31,695
+e le somme hanno margine: si accumulano oltre l'uno, intatte,
+
+22
+00:01:31,695 --> 00:01:37,239
+e aspettano che la mappatura tonale decida che cosa significa infine il bianco.
+
+23
+00:01:37,239 --> 00:01:42,754
+Ecco perché la fusione additiva è la lingua madre del bagliore: fuoco, scintille,
+
+24
+00:01:42,754 --> 00:01:48,694
+fulmini, e la fioritura che gli episodi HDR continuavano a nominare sono tutti plus,
+
+25
+00:01:48,694 --> 00:01:50,391
+applicato ancora e ancora.
+
+26
+00:01:51,096 --> 00:01:53,683
+L'addizione non è un trucco da grafica.
+
+27
+00:01:53,683 --> 00:01:55,770
+È ciò che fa la luce.
+
+28
+00:01:55,770 --> 00:02:00,786
+Dove due fasci si incrociano, il muro riceve la somma di entrambi —
+
+29
+00:02:00,786 --> 00:02:01,944
+fotone per fotone.
+
+30
+00:02:01,944 --> 00:02:04,900
+I fisici la chiamano sovrapposizione.
+
+31
+00:02:04,900 --> 00:02:07,770
+Ecco perché plus possiede la proprietà
+
+32
+00:02:07,770 --> 00:02:12,553
+che nessun operatore della famiglia di Porter-Duff poteva offrire: commuta.
+
+33
+00:02:12,553 --> 00:02:15,857
+Scambia i due livelli e la somma è la somma.
+
+34
+00:02:15,857 --> 00:02:20,351
+Non c'è un davanti e un dietro, nessun ordine da azzeccare —
+
+35
+00:02:20,351 --> 00:02:24,096
+l'algoritmo del pittore qui non ha semplicemente nulla da decidere.
+
+36
+00:02:24,096 --> 00:02:28,265
+Over spende lo sfondo: tutto ciò che il livello frontale copre,
+
+37
+00:02:28,265 --> 00:02:30,161
+il livello posteriore lo perde.
+
+38
+00:02:30,161 --> 00:02:32,466
+Plus non spende nulla.
+
+39
+00:02:32,466 --> 00:02:35,290
+Ogni livello contribuisce con tutta la sua luce,
+
+40
+00:02:35,290 --> 00:02:39,174
+e una pila di addizioni può essere costruita in qualsiasi ordine,
+
+41
+00:02:39,174 --> 00:02:42,705
+in qualsiasi numero di passaggi, e arrivare alla stessa immagine.
+
+42
+00:02:43,402 --> 00:02:47,967
+Una volta che ne conosci il nome, plus è ovunque la luce venga imitata.
+
+43
+00:02:47,967 --> 00:02:51,021
+Il fuoco di un motore di gioco è plus:
+
+44
+00:02:51,021 --> 00:02:55,433
+ogni particella aggiunge il suo colore a ciò che è già nel buffer,
+
+45
+00:02:55,433 --> 00:02:59,165
+così un centinaio di scintille fioche costruiscono una sola fiamma luminosa,
+
+46
+00:02:59,165 --> 00:03:01,880
+e lo sfondo traspare ancora attraverso la somma.
+
+47
+00:03:01,880 --> 00:03:06,931
+Fasci di luce, bagliore dei motori, l'alone intorno a un lampione — addizione,
+
+48
+00:03:06,931 --> 00:03:08,485
+accumulata in virgola mobile,
+
+49
+00:03:08,485 --> 00:03:13,536
+che si accumula oltre il bianco finché la mappatura tonale decide cosa significa
+
+50
+00:03:13,536 --> 00:03:13,924
+bianco.
+
+51
+00:03:13,924 --> 00:03:15,718
+Anche la fotografia funziona così:
+
+52
+00:03:15,718 --> 00:03:19,305
+impila le esposizioni di una notte in un unico buffer
+
+53
+00:03:19,305 --> 00:03:23,609
+e le scie stellari si scrivono da sole, fotogramma aggiunto a fotogramma,
+
+54
+00:03:23,609 --> 00:03:24,685
+nient'altro che somme.
+
+55
+00:03:24,685 --> 00:03:29,359
+E in una vera pipeline indossa la forma che l'episodio precedente ha costruito.
+
+56
+00:03:29,359 --> 00:03:32,976
+Un pixel premoltiplicato è già il proprio contributo —
+
+57
+00:03:32,976 --> 00:03:35,387
+colore scalato dalla sua copertura —
+
+58
+00:03:35,387 --> 00:03:40,611
+quindi plus non ha bisogno di pesi né di ordine: fronte più retro,
+
+59
+00:03:40,611 --> 00:03:43,424
+colore e copertura insieme, esattamente come memorizzati.
+
+60
+00:03:44,123 --> 00:03:47,949
+Plus è l'unico membro dello scaffale che è fisica.
+
+61
+00:03:47,949 --> 00:03:51,981
+Gli altri sono convenzioni — piccole funzioni di due numeri,
+
+62
+00:03:51,981 --> 00:03:56,415
+ciascuna con la propria carriera: moltiplica, che può solo scurire; scolora,
+
+63
+00:03:56,415 --> 00:03:58,430
+il suo specchio che schiarisce;
+
+64
+00:03:58,430 --> 00:04:02,058
+la famiglia del contrasto che piega il centro dell'intervallo.
+
+65
+00:04:02,058 --> 00:04:04,232
+Questa serie dà loro spazio altrove:
+
+66
+00:04:04,232 --> 00:04:08,580
+un atlante alla fine prende i metodi di fusione uno alla volta.
+
+67
+00:04:08,580 --> 00:04:13,145
+Ciò che questo episodio conserva è quello che la luce stessa usa.
+
+68
+00:04:13,145 --> 00:04:14,753
+Un avvertimento viaggia con lui.
+
+69
+00:04:14,753 --> 00:04:17,600
+Plus è definito sui numeri nel file,
+
+70
+00:04:17,600 --> 00:04:23,701
+e in un editor a otto bit quei numeri sono codificati — compressi in gamma,
+
+71
+00:04:23,701 --> 00:04:24,514
+non luce.
+
+72
+00:04:24,514 --> 00:04:29,896
+Somma valori codificati e la somma è facile da calcolare e discretamente sbagliata,
+
+73
+00:04:29,896 --> 00:04:34,036
+sbagliata nella stessa direzione di ogni fusione in spazio gamma.
+
+74
+00:04:34,036 --> 00:04:37,663
+Quanto costa — e come appare l'alternativa lineare —
+
+75
+00:04:37,663 --> 00:04:40,080
+è l'ultimo episodio di questa sezione.

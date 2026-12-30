@@ -1,0 +1,283 @@
+1
+00:00:10,000 --> 00:00:15,466
+Dodici episodi di display, e ogni tecnologia condivide un difetto silenzioso:
+
+2
+00:00:15,466 --> 00:00:20,435
+non esistono due unità uguali, e nessuna è esattamente giusta.
+
+3
+00:00:20,435 --> 00:00:24,717
+Il bianco di un pannello tende al caldo; il successivo tende al freddo.
+
+4
+00:00:24,717 --> 00:00:27,782
+I toni medi sono scuri, un primario esagera,
+
+5
+00:00:27,782 --> 00:00:30,848
+e i pannelli derivano man mano che invecchiano.
+
+6
+00:00:30,848 --> 00:00:33,826
+I numeri sulla scatola descrivono la tecnologia.
+
+7
+00:00:33,826 --> 00:00:38,304
+Non descrivono la tua unità, nella tua stanza, oggi.
+
+8
+00:00:38,304 --> 00:00:43,161
+La calibrazione è la soluzione: regolare il display finché corrisponde a un target —
+
+9
+00:00:43,161 --> 00:00:46,630
+poi misurare di nuovo, per provare che lo ha fatto.
+
+10
+00:00:46,630 --> 00:00:49,206
+La sua partner è la profilazione:
+
+11
+00:00:49,206 --> 00:00:55,217
+misurare il display e scriverlo come un profilo ICC, così il software può tradurre.
+
+12
+00:00:55,217 --> 00:00:57,674
+La calibrazione cambia il display.
+
+13
+00:00:57,674 --> 00:00:59,848
+Un profilo lo descrive.
+
+14
+00:00:59,848 --> 00:01:03,642
+Confondi i due, e ottieni il fallimento più comune:
+
+15
+00:01:03,642 --> 00:01:07,435
+una descrizione perfetta di un display mai impostato correttamente.
+
+16
+00:01:07,435 --> 00:01:10,783
+Il profilo avrà il suo episodio più avanti nella serie.
+
+17
+00:01:10,783 --> 00:01:13,848
+Questo riguarda l'impostazione — e la prova.
+
+18
+00:01:14,691 --> 00:01:18,387
+Un target è tre scelte e una luminosità.
+
+19
+00:01:18,387 --> 00:01:23,821
+Prima, il punto di bianco: D65, l'ancora di ogni neutro.
+
+20
+00:01:23,821 --> 00:01:29,800
+Seconda, la curva tonale, l'EOTF: come i valori di codice diventano luce.
+
+21
+00:01:29,800 --> 00:01:36,618
+Per la maggior parte degli schermi, la curva sRGB; per la trasmissione, BT.1886;
+
+22
+00:01:36,618 --> 00:01:42,387
+per HDR, PQ — assoluto, in candele, non relativo al pannello.
+
+23
+00:01:42,387 --> 00:01:45,778
+Terza, il gamut: sRGB, Rec.
+
+24
+00:01:45,778 --> 00:01:50,561
+709, o DCI-P3, a seconda della destinazione.
+
+25
+00:01:50,561 --> 00:01:55,195
+E la luminosità: cento candele per metro quadrato in una stanza fioca,
+
+26
+00:01:55,195 --> 00:01:57,126
+di più in una luminosa.
+
+27
+00:01:57,126 --> 00:02:00,561
+Il target appartiene al lavoro, non al gusto.
+
+28
+00:02:00,561 --> 00:02:04,843
+Poi il primo passaggio costa nulla: i controlli del display.
+
+29
+00:02:04,843 --> 00:02:07,053
+La luminosità imposta il livello del nero,
+
+30
+00:02:07,053 --> 00:02:09,262
+il contrasto imposta il livello del bianco,
+
+31
+00:02:09,262 --> 00:02:12,734
+e i controlli colore portano il punto di bianco al target.
+
+32
+00:02:12,734 --> 00:02:17,778
+Avvicina a mano: ogni correzione che il software salta è precisione conservata.
+
+33
+00:02:18,557 --> 00:02:21,070
+Nulla di ciò può essere giudicato a occhio:
+
+34
+00:02:21,070 --> 00:02:25,470
+la calibrazione ha bisogno di un misuratore, e i misuratori sono di due tipi.
+
+35
+00:02:25,470 --> 00:02:29,035
+Un colorimetro legge la luce attraverso tre filtri
+
+36
+00:02:29,035 --> 00:02:31,709
+che imitano le tre risposte dell'occhio.
+
+37
+00:02:31,709 --> 00:02:35,992
+Non apprende mai lo spettro; apprende tre somme.
+
+38
+00:02:35,992 --> 00:02:38,470
+Veloce, economico e forte nell'oscurità —
+
+39
+00:02:38,470 --> 00:02:41,774
+dove i display sono più difficili da giudicare.
+
+40
+00:02:41,774 --> 00:02:45,927
+Ma i suoi filtri presumono come appare la luce del display.
+
+41
+00:02:45,927 --> 00:02:50,808
+Mostragli i picchi di un quantum dot o di un primario OLED,
+
+42
+00:02:50,808 --> 00:02:54,470
+e le sue somme atterrano sbagliate, riportate con fiducia.
+
+43
+00:02:54,470 --> 00:02:55,417
+La riparazione:
+
+44
+00:02:55,417 --> 00:03:00,626
+uno spettro misurato della famiglia di display riregola la matematica del
+
+45
+00:03:00,626 --> 00:03:01,100
+colorimetro.
+
+46
+00:03:01,100 --> 00:03:04,405
+Il secondo tipo di misuratore fa quella misurazione.
+
+47
+00:03:04,405 --> 00:03:09,109
+Uno spettrofotometro divide la luce in fette di lunghezza d'onda
+
+48
+00:03:09,109 --> 00:03:12,872
+e riporta lo spettro: più lento, più costoso,
+
+49
+00:03:12,872 --> 00:03:16,166
+il riferimento contro cui l'altro viene corretto.
+
+50
+00:03:16,166 --> 00:03:20,209
+Un negozio corregge il proprio colorimetro contro uno, sul proprio pannello.
+
+51
+00:03:20,209 --> 00:03:23,057
+E entrambi i tipi invecchiano.
+
+52
+00:03:23,057 --> 00:03:27,448
+I filtri sbiadiscono, i riferimenti derivano — così il misuratore viene controllato,
+
+53
+00:03:27,448 --> 00:03:29,644
+o le sue letture diventano l'errore.
+
+54
+00:03:30,248 --> 00:03:34,813
+Target scelto, misuratore fidato, il ciclo: mostra una patch, misura,
+
+55
+00:03:34,813 --> 00:03:38,922
+dai un piccolo aggiustamento, ripeti, finché l'errore è piccolo.
+
+56
+00:03:38,922 --> 00:03:44,585
+Il software lo esegue e conserva due risultati: un profilo che descrive il display,
+
+57
+00:03:44,585 --> 00:03:49,845
+e una correzione in una tabella di lookup — quella della scheda grafica,
+
+58
+00:03:49,845 --> 00:03:53,485
+dove costa precisione, o, meglio, una 3D LUT dentro,
+
+59
+00:03:53,485 --> 00:03:57,531
+che corregge il colore in volume, non lungo tre curve.
+
+60
+00:03:57,531 --> 00:04:01,226
+Poi arriva il passo che la gente salta: la verifica.
+
+61
+00:04:01,226 --> 00:04:06,096
+Misura di nuovo, patch fresche, e leggi l'errore come un numero.
+
+62
+00:04:06,096 --> 00:04:10,422
+Quel numero è delta E — e avrà un episodio tutto suo.
+
+63
+00:04:10,422 --> 00:04:13,096
+Due limiti onesti chiudono la sezione.
+
+64
+00:04:13,096 --> 00:04:14,797
+La calibrazione HDR lascia
+
+65
+00:04:14,797 --> 00:04:21,600
+che un display segua PQ solo fino alla luce di cui dispone; oltre il suo picco,
+
+66
+00:04:21,600 --> 00:04:23,726
+sceglie l'accuratezza rispetto alla luminosità.
+
+67
+00:04:23,726 --> 00:04:28,888
+E un rapporto di fabbrica descrive un'unità, in un giorno, in una modalità —
+
+68
+00:04:28,888 --> 00:04:32,944
+prima del camion e di un anno di ore di retroilluminazione.
+
+69
+00:04:32,944 --> 00:04:35,205
+La calibrazione non è una cerimonia.
+
+70
+00:04:35,205 --> 00:04:37,031
+È manutenzione.
+
+71
+00:04:37,031 --> 00:04:41,596
+Ora, i proiettori: i display che lanciano la loro luce attraverso una stanza.

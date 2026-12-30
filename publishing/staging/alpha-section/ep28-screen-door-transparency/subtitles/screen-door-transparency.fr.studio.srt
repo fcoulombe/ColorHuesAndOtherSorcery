@@ -1,0 +1,267 @@
+1
+00:00:10,000 --> 00:00:14,490
+La transparence indépendante de l'ordre peut acheter la bonne réponse avec des
+
+2
+00:00:14,490 --> 00:00:17,109
+passes, des listes ou des sommes pondérées.
+
+3
+00:00:17,109 --> 00:00:20,728
+La transparence en trame prend le marché plus ancien :
+
+4
+00:00:20,728 --> 00:00:23,261
+ne pas mélanger la surface du tout.
+
+5
+00:00:23,261 --> 00:00:27,739
+Donnez à chaque pixel un seuil tiré d'un motif qui se répète.
+
+6
+00:00:27,739 --> 00:00:32,689
+Si l'alpha de la surface dépasse le seuil de ce pixel,
+
+7
+00:00:32,689 --> 00:00:36,739
+dessinez le fragment comme entièrement opaque ; sinon, rejetez-le.
+
+8
+00:00:36,739 --> 00:00:41,035
+Sur l'ensemble du motif, la fraction qui survit correspond à l'alpha :
+
+9
+00:00:41,035 --> 00:00:46,048
+un quart des pixels pour un alpha d'un quart, la moitié pour un demi,
+
+10
+00:00:46,048 --> 00:00:48,196
+les trois quarts pour trois quarts.
+
+11
+00:00:48,196 --> 00:00:53,000
+Les fragments conservés écrivent la profondeur comme une géométrie opaque ordinaire.
+
+12
+00:00:53,000 --> 00:00:57,009
+Des surfaces qui se chevauchent peuvent donc arriver dans le mauvais ordre
+
+13
+00:00:57,009 --> 00:01:00,016
+et se résoudre quand même par la profondeur :
+
+14
+00:01:00,016 --> 00:01:02,355
+le fragment conservé le plus proche gagne,
+
+15
+00:01:02,355 --> 00:01:05,696
+tandis qu'une surface plus lointaine n'apparaît qu'à travers les trous.
+
+16
+00:01:05,696 --> 00:01:08,935
+Il n'y a ni passe de tri ni équation de mélange.
+
+17
+00:01:08,935 --> 00:01:13,022
+La transparence n'est dans aucun pixel.
+
+18
+00:01:13,022 --> 00:01:15,152
+Elle est dans le recensement des pixels.
+
+19
+00:01:15,876 --> 00:01:16,985
+L'astuce est ancienne.
+
+20
+00:01:16,985 --> 00:01:19,402
+Dès mille neuf cent quatre-vingt-cinq,
+
+21
+00:01:19,402 --> 00:01:24,720
+la transparence en trame remplaçait une surface transparente par des pixels
+
+22
+00:01:24,720 --> 00:01:27,137
+entièrement allumés ou entièrement éteints.
+
+23
+00:01:27,137 --> 00:01:32,757
+Le motif de polygone d'OpenGL en a fait un masque d'écran :
+
+24
+00:01:32,757 --> 00:01:37,441
+un motif de trente-deux par trente-deux décidait quels fragments survivaient.
+
+25
+00:01:37,441 --> 00:01:42,159
+Un shader peut exécuter le même test avec une matrice de Bayer ou avec un hachage.
+
+26
+00:01:42,159 --> 00:01:47,254
+Le test d'alpha haché de Wyman et McGuire rend le seuil procédural et stable,
+
+27
+00:01:47,254 --> 00:01:47,982
+de sorte
+
+28
+00:01:47,982 --> 00:01:53,441
+que le motif peut s'accrocher à une surface au lieu de bouillir sous le mouvement.
+
+29
+00:01:53,441 --> 00:01:57,555
+La transparence stochastique pousse l'idée sous le pixel :
+
+30
+00:01:57,555 --> 00:02:03,041
+des masques d'échantillons aléatoires font couvrir à chaque fragment une part des
+
+31
+00:02:03,041 --> 00:02:07,155
+échantillons du pixel proportionnelle à l'alpha, correcte en moyenne,
+
+32
+00:02:07,155 --> 00:02:09,898
+en une seule passe, sans tri.
+
+33
+00:02:09,898 --> 00:02:12,680
+La vieille porte ne cesse de recevoir de nouvelles charnières.
+
+34
+00:02:13,403 --> 00:02:14,773
+La facture est visible.
+
+35
+00:02:14,773 --> 00:02:18,140
+Un pixel donné est la surface ou ne l'est pas,
+
+36
+00:02:18,140 --> 00:02:21,169
+alors le motif lui-même devient texture : des points,
+
+37
+00:02:21,169 --> 00:02:25,881
+des grilles et des trous durs là où devrait se trouver un dégradé doux.
+
+38
+00:02:25,881 --> 00:02:28,794
+Un petit motif rationne aussi l'alpha.
+
+39
+00:02:28,794 --> 00:02:33,176
+Un motif de Bayer de huit par huit compte soixante-quatre seuils,
+
+40
+00:02:33,176 --> 00:02:35,965
+alors la couverture avance par pas grossiers,
+
+41
+00:02:35,965 --> 00:02:38,753
+et un détail d'alpha fin peut disparaître
+
+42
+00:02:38,753 --> 00:02:42,338
+quand son alpha filtré tombe sous le seuil local.
+
+43
+00:02:42,338 --> 00:02:46,289
+Randomisez le masque à chaque image et la surface scintille ;
+
+44
+00:02:46,289 --> 00:02:50,599
+ancrez-le à l'écran et la géométrie en mouvement rampe à travers lui.
+
+45
+00:02:50,599 --> 00:02:54,360
+Pour les formes stochastiques, le remède est l'accumulation.
+
+46
+00:02:54,360 --> 00:02:56,448
+Plus d'échantillons dans un pixel,
+
+47
+00:02:56,448 --> 00:02:59,370
+ou plus d'images moyennées par l'anticrénelage temporel,
+
+48
+00:02:59,370 --> 00:03:03,963
+poussent le recensement vers la réponse mélangée — mais le mouvement
+
+49
+00:03:03,963 --> 00:03:08,555
+et les surfaces nouvellement exposées ne cessent de retirer des échantillons.
+
+50
+00:03:08,555 --> 00:03:12,531
+La trame achète l'indépendance de l'ordre en dépensant de la certitude,
+
+51
+00:03:12,531 --> 00:03:14,338
+un pixel à la fois.
+
+52
+00:03:15,058 --> 00:03:19,055
+C'est pourquoi ses descendants vivent là où la profondeur compte plus
+
+53
+00:03:19,055 --> 00:03:20,145
+que la douceur.
+
+54
+00:03:20,145 --> 00:03:22,329
+Les jeux testent l'alpha du feuillage,
+
+55
+00:03:22,329 --> 00:03:27,061
+des clôtures et des décalcomanies parce que les fragments survivants sont opaques :
+
+56
+00:03:27,061 --> 00:03:29,609
+ils écrivent un tampon de profondeur cohérent,
+
+57
+00:03:29,609 --> 00:03:31,794
+résolvent la visibilité par la profondeur
+
+58
+00:03:31,794 --> 00:03:36,890
+et peuvent traverser l'étape de géométrie d'un moteur de rendu différé avec la scène
+
+59
+00:03:36,890 --> 00:03:37,254
+opaque.
+
+60
+00:03:37,254 --> 00:03:41,867
+Les fondus en trame empruntent le même recensement pour les objets qui apparaissent,
+
+61
+00:03:41,867 --> 00:03:44,351
+disparaissent ou changent de niveau de détail.
+
+62
+00:03:44,351 --> 00:03:47,634
+Une verrière peut même porter le motif ouvertement,
+
+63
+00:03:47,634 --> 00:03:51,328
+pourvu que ses couches utilisent des masques décorrélés afin
+
+64
+00:03:51,328 --> 00:03:56,254
+que les trous d'une surface ne répètent pas simplement ceux d'une autre.
+
+65
+00:03:56,254 --> 00:04:01,493
+La trame n'est pas la réponse exacte, et ce n'est pas la réponse douce.
+
+66
+00:04:01,493 --> 00:04:05,232
+C'est la réponse qui tient dans une instruction de rejet.
+
+67
+00:04:05,232 --> 00:04:09,710
+Ensuite, le mélange additif : la lumière qui n'a besoin d'aucun trou.

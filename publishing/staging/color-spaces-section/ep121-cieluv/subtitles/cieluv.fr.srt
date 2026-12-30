@@ -1,0 +1,231 @@
+1
+00:00:00,000 --> 00:00:01,591
+CIELAB, dans l'épisode précédent,
+
+2
+00:00:01,591 --> 00:00:06,364
+a reconstruit XYZ pour que la distance veuille dire quelque chose —
+
+3
+00:00:06,364 --> 00:00:10,739
+pour la peinture, l'impression et les surfaces qui reflètent la lumière.
+
+4
+00:00:10,739 --> 00:00:17,660
+Mais la CIE a publié un frère la même année, en 1976 : CIELUV,
+
+5
+00:00:17,660 --> 00:00:22,109
+conçu pour les couleurs qui produisent leur propre lumière.
+
+6
+00:00:22,109 --> 00:00:26,089
+Les deux espaces partagent le même L étoile — une clarté identique,
+
+7
+00:00:26,089 --> 00:00:31,396
+issue de la même courbure en racine cubique de Y par rapport à son blanc de
+
+8
+00:00:31,396 --> 00:00:31,728
+référence.
+
+9
+00:00:31,728 --> 00:00:35,696
+Connaissez la clarté de Lab et vous connaissez déjà celle de Luv.
+
+10
+00:00:35,696 --> 00:00:39,174
+Ce qui diffère, c'est tout ce qui est latéral :
+
+11
+00:00:39,174 --> 00:00:43,000
+là où Lab courbe des axes d'opposition à partir de rapports,
+
+12
+00:00:43,000 --> 00:00:47,870
+Luv construit son plan à partir de la chromaticité — la couleur d'une lumière,
+
+13
+00:00:47,870 --> 00:00:49,609
+sa luminosité mise de côté.
+
+14
+00:00:49,609 --> 00:00:55,134
+Il a aussi mis au rebut une tentative plus ancienne, le CIEUVW de 1964,
+
+15
+00:00:55,134 --> 00:00:59,870
+dont le diagramme déformait trop les mélanges de couleurs pour être fiable.
+
+16
+00:01:00,624 --> 00:01:08,586
+Partez de XYZ et divisez : u prime vaut quatre X sur X plus quinze Y plus trois Z,
+
+17
+00:01:08,586 --> 00:01:12,776
+et v prime vaut neuf Y sur la même somme.
+
+18
+00:01:12,776 --> 00:01:14,160
+Une fois tracés,
+
+19
+00:01:14,160 --> 00:01:20,154
+ces deux nombres forment le diagramme d'échelle de chromaticité uniforme CIE 1976 —
+
+20
+00:01:20,154 --> 00:01:25,687
+une remise à l'échelle projective de l'ancien diagramme x y de 1931,
+
+21
+00:01:25,687 --> 00:01:30,298
+étirée pour que des pas égaux aient l'air presque égaux.
+
+22
+00:01:30,298 --> 00:01:34,080
+Les coordonnées se mesurent ensuite à partir du blanc :
+
+23
+00:01:34,080 --> 00:01:39,751
+u étoile vaut treize L étoile fois u prime moins le u prime du blanc,
+
+24
+00:01:39,751 --> 00:01:42,776
+et v étoile fonctionne de la même façon.
+
+25
+00:01:42,776 --> 00:01:44,809
+Le treize est délibéré :
+
+26
+00:01:44,809 --> 00:01:50,907
+un pas de chromaticité d'un treizième est censé correspondre à un pas de L étoile.
+
+27
+00:01:50,907 --> 00:01:55,731
+Et voici le prix : parce que le diagramme est projectif,
+
+28
+00:01:55,731 --> 00:01:59,678
+mélanger deux lumières suit une ligne droite entre elles.
+
+29
+00:01:59,678 --> 00:02:03,493
+C'est la géométrie que suit réellement le mélange additif —
+
+30
+00:02:03,493 --> 00:02:07,689
+et le plan d'opposition de Lab ne peut pas la promettre.
+
+31
+00:02:07,689 --> 00:02:09,817
+Un avertissement : dans l'espace complet,
+
+32
+00:02:09,817 --> 00:02:13,009
+la ligne ne reste droite qu'à L étoile constant,
+
+33
+00:02:13,009 --> 00:02:16,201
+quand les deux lumières partagent la même clarté ;
+
+34
+00:02:16,201 --> 00:02:20,102
+mélangez des lumières de clartés différentes et le trajet se courbe.
+
+35
+00:02:20,851 --> 00:02:23,677
+Changez le blanc et les deux frères se séparent à nouveau.
+
+36
+00:02:23,677 --> 00:02:29,221
+Lab s'adapte par rapport, en divisant X, Y et Z par les valeurs propres du blanc —
+
+37
+00:02:29,221 --> 00:02:32,155
+une mise à l'échelle dans l'esprit de von Kries.
+
+38
+00:02:32,155 --> 00:02:35,594
+Luv s'adapte par translation, en soustrayant la chromaticité du blanc
+
+39
+00:02:35,594 --> 00:02:38,689
+et en faisant glisser tout le diagramme jusqu'à ce
+
+40
+00:02:38,689 --> 00:02:43,503
+que le nouveau blanc soit à l'origine — un décalage dans l'esprit de Judd.
+
+41
+00:02:43,503 --> 00:02:46,132
+Les distances gardent la forme familière :
+
+42
+00:02:46,132 --> 00:02:51,014
+Delta E dans Luv est la distance en ligne droite entre deux points,
+
+43
+00:02:51,014 --> 00:02:54,394
+la formule de 1976 portant les coordonnées de Luv.
+
+44
+00:02:54,394 --> 00:02:59,711
+Le conseil suit donc la géométrie : Luv pour les couleurs auto-lumineuses — écrans,
+
+45
+00:02:59,711 --> 00:03:03,128
+télévision et éclairage, partout où les lumières s'additionnent —
+
+46
+00:03:03,128 --> 00:03:05,786
+et Lab pour les surfaces et l'impression.
+
+47
+00:03:06,533 --> 00:03:11,663
+Luv n'est pas plus uniforme que Lab ; il est uniforme autrement.
+
+48
+00:03:11,663 --> 00:03:14,276
+Ses lignes de teinte se courbent aussi,
+
+49
+00:03:14,276 --> 00:03:19,876
+et dans aucun des deux espaces de 1976 les pas égaux n'ont l'air parfaitement égaux
+
+50
+00:03:19,876 --> 00:03:20,250
+partout.
+
+51
+00:03:20,250 --> 00:03:24,694
+Et ses fameuses lignes droites ne gouvernent que le diagramme plat ;
+
+52
+00:03:24,694 --> 00:03:29,879
+soulevez un mélange dans l'espace avec une clarté changeante et le trajet se courbe,
+
+53
+00:03:29,879 --> 00:03:30,990
+exactement comme averti.
+
+54
+00:03:30,990 --> 00:03:34,196
+Pendant des décennies, le duo s'est partagé le monde :
+
+55
+00:03:34,196 --> 00:03:38,685
+Lab pour les surfaces que l'on tient, Luv pour les lumières que l'on regarde.
+
+56
+00:03:38,685 --> 00:03:45,207
+Puis en 2020, un nouvel espace a visé les deux — construit sur des données modernes,
+
+57
+00:03:45,207 --> 00:03:48,468
+gardant la forme d'opposition, abandonnant les pires courbures.
+
+58
+00:03:48,468 --> 00:03:51,555
+Cet espace, c'est OKLab, et c'est le prochain.

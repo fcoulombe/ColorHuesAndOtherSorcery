@@ -1,0 +1,239 @@
+1
+00:00:00,000 --> 00:00:04,179
+La confessione dell'episodio scorso aveva un resto: la recinzione a maglie,
+
+2
+00:00:04,179 --> 00:00:07,978
+il ramo ritagliato da una texture con un test alfa.
+
+3
+00:00:07,978 --> 00:00:12,724
+Il ritaglio si decide per pixel — ogni campione sopravvive, o nessuno —
+
+4
+00:00:12,724 --> 00:00:16,010
+così il bordo del ritaglio non riceve alcuna fusione,
+
+5
+00:00:16,010 --> 00:00:18,565
+e striscia quando la vista si muove.
+
+6
+00:00:18,565 --> 00:00:21,739
+Ma guarda cosa butta via il test alfa.
+
+7
+00:00:21,739 --> 00:00:26,751
+Il pixel di bordo della texture non è mai stato semplicemente foglia o non foglia:
+
+8
+00:00:26,751 --> 00:00:32,098
+il suo alfa registra una frazione — la foglia copre tanto del pixel, niente di più.
+
+9
+00:00:32,098 --> 00:00:36,174
+Il test arrotonda quella frazione a tutto o niente.
+
+10
+00:00:36,174 --> 00:00:39,696
+L'alfa-su-copertura è il rifiuto di arrotondare.
+
+11
+00:00:39,696 --> 00:00:45,076
+Conserva la frazione, e la paga nell'unica moneta coniata dall'episodio precedente:
+
+12
+00:00:45,076 --> 00:00:47,522
+la copertura, campione per campione.
+
+13
+00:00:48,250 --> 00:00:53,972
+La recinzione si disegna esattamente come prima — un'ombreggiatura per pixel,
+
+14
+00:00:53,972 --> 00:00:56,054
+il patto dell'MSAA intatto.
+
+15
+00:00:56,054 --> 00:00:57,399
+Ma attiva l'alfa-su-copertura,
+
+16
+00:00:57,399 --> 00:01:02,781
+e l'alfa dell'ombreggiatura smette di essere un voto di promosso o bocciato
+
+17
+00:01:02,781 --> 00:01:04,576
+e diventa un budget.
+
+18
+00:01:04,576 --> 00:01:08,207
+L'hardware lo converte in una maschera di copertura:
+
+19
+00:01:08,207 --> 00:01:12,293
+una quota dei campioni del pixel, in proporzione all'alfa.
+
+20
+00:01:12,293 --> 00:01:15,076
+Un alfa di uno copre ogni campione.
+
+21
+00:01:15,076 --> 00:01:17,446
+Un alfa di zero non ne copre nessuno.
+
+22
+00:01:17,446 --> 00:01:21,815
+Un alfa di un mezzo, a quattro campioni, ne copre due.
+
+23
+00:01:21,815 --> 00:01:26,056
+Quella maschera si combina con la copertura propria del triangolo —
+
+24
+00:01:26,056 --> 00:01:30,684
+un campione deve stare dentro la geometria ed essere scelto dall'alfa —
+
+25
+00:01:30,684 --> 00:01:34,926
+e i campioni scelti vengono scritti con il colore del pixel
+
+26
+00:01:34,926 --> 00:01:38,011
+e la loro propria profondità, come geometria opaca.
+
+27
+00:01:38,011 --> 00:01:41,772
+Nessuna specifica detta quali campioni vengono scelti.
+
+28
+00:01:41,772 --> 00:01:46,590
+Le garanzie riguardano solo il conteggio: nessuno a zero, tutti a uno,
+
+29
+00:01:46,590 --> 00:01:48,598
+e in mezzo si sale.
+
+30
+00:01:48,598 --> 00:01:52,603
+Il motivo è dell'hardware stesso — di solito un dithering —
+
+31
+00:01:52,603 --> 00:01:55,880
+così i campioni scelti si sparpagliano invece di ammassarsi.
+
+32
+00:01:56,607 --> 00:02:03,150
+Ora la risoluzione — la media che chiude ogni pixel multicampione — fa il resto.
+
+33
+00:02:03,150 --> 00:02:08,244
+Un pixel di bordo il cui alfa copriva tre dei suoi otto campioni finisce
+
+34
+00:02:08,244 --> 00:02:10,792
+nell'immagine completata come tre ottavi di foglia
+
+35
+00:02:10,792 --> 00:02:14,067
+e cinque ottavi di qualunque cosa ci sia dietro:
+
+36
+00:02:14,067 --> 00:02:17,342
+la fusione che il test alfa non poteva dare,
+
+37
+00:02:17,342 --> 00:02:19,890
+calcolata senza una sola operazione di fusione.
+
+38
+00:02:19,890 --> 00:02:22,991
+E poiché i campioni coperti portano la profondità,
+
+39
+00:02:22,991 --> 00:02:26,868
+i ritagli sovrapposti si ordinano da soli, campione per campione.
+
+40
+00:02:26,868 --> 00:02:30,311
+Disegna la recinzione prima della siepe o dopo di essa —
+
+41
+00:02:30,311 --> 00:02:31,564
+l'immagine viene fuori uguale.
+
+42
+00:02:31,564 --> 00:02:35,281
+Nessun ordinamento, nessun ordine di disegno, nessuna passata speciale.
+
+43
+00:02:35,281 --> 00:02:39,244
+È il trucco della porta a zanzariera dell'episodio ventotto,
+
+44
+00:02:39,244 --> 00:02:44,969
+ricostruito dentro il pixel: lì, un motivo di pixel interi fingeva una trasparenza;
+
+45
+00:02:44,969 --> 00:02:50,694
+qui il motivo è tessuto di campioni, e l'alfa stesso regge lo stencil.
+
+46
+00:02:50,694 --> 00:02:54,749
+Il fogliame denso, le recinzioni, i capelli — superfici fatte di buchi —
+
+47
+00:02:54,749 --> 00:02:56,933
+sono dove si guadagna il suo posto.
+
+48
+00:02:57,665 --> 00:02:59,861
+Il conto arriva a livelli.
+
+49
+00:02:59,861 --> 00:03:05,883
+Quattro campioni comprano cinque alfa e non di più — zero, un quarto, un mezzo,
+
+50
+00:03:05,883 --> 00:03:11,904
+tre quarti, uno — così una morbida sfumatura di alfa sale una scala di copertura.
+
+51
+00:03:11,904 --> 00:03:12,645
+Il dithering
+
+52
+00:03:12,645 --> 00:03:17,090
+che sparpaglia i campioni trasforma le dissolvenze morbide in una grana fine
+
+53
+00:03:17,090 --> 00:03:21,535
+e visibile, e una vista in movimento può far scintillare il motivo.
+
+54
+00:03:21,535 --> 00:03:26,256
+Due strati traslucidi su un pixel ne condividono i campioni per profondità,
+
+55
+00:03:26,256 --> 00:03:28,616
+non per l'equazione di fusione —
+
+56
+00:03:28,616 --> 00:03:33,730
+un'approssimazione che diventa onesta solo man mano che il numero di campioni sale.
+
+57
+00:03:33,730 --> 00:03:38,684
+E non ne esiste alcuna versione senza multicampionamento: niente campioni,
+
+58
+00:03:38,684 --> 00:03:40,665
+niente copertura da spendere.
+
+59
+00:03:40,665 --> 00:03:44,851
+Il metodo successivo abbandona del tutto i campioni,
+
+60
+00:03:44,851 --> 00:03:48,513
+e ripara l'immagine una volta finita: FXAA.

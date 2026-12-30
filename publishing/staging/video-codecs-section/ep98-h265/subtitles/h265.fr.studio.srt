@@ -1,0 +1,259 @@
+1
+00:00:10,000 --> 00:00:13,543
+H.264 avait une tâche laissée inachevée.
+
+2
+00:00:13,543 --> 00:00:18,250
+Il a rendu la haute définition praticable, mais les images continuaient de grandir —
+
+3
+00:00:18,250 --> 00:00:20,940
+la 4K compte quatre fois ses pixels —
+
+4
+00:00:20,940 --> 00:00:23,630
+et les réseaux ne grandissaient pas aussi vite.
+
+5
+00:00:23,630 --> 00:00:27,852
+Alors ces deux mêmes organismes, l'ITU et le groupe MPEG,
+
+6
+00:00:27,852 --> 00:00:31,652
+ont formé une équipe commune pour construire son successeur.
+
+7
+00:00:31,652 --> 00:00:34,870
+Le résultat est arrivé en 2013.
+
+8
+00:00:34,870 --> 00:00:44,130
+Ses noms formels sont Recommandation H.265 et ISO/IEC 23008-2.
+
+9
+00:00:44,130 --> 00:00:50,196
+Son nom de travail : High Efficiency Video Coding, HEVC en abrégé.
+
+10
+00:00:50,196 --> 00:00:55,948
+L'objectif de conception, énoncé dès le départ : la même qualité d'image que H.264,
+
+11
+00:00:55,948 --> 00:00:58,413
+à environ la moitié du débit.
+
+12
+00:00:58,413 --> 00:01:02,508
+Tout sert cet échange : dépenser plus de calcul des deux côtés,
+
+13
+00:01:02,508 --> 00:01:06,261
+dépenser moins de bits sur le fil et sur le disque.
+
+14
+00:01:06,865 --> 00:01:11,952
+H.264 découpait chaque image en macroblocs fixés à 16×16 pixels,
+
+15
+00:01:11,952 --> 00:01:17,039
+et chaque décision se prenait à l'intérieur de cette taille.
+
+16
+00:01:17,039 --> 00:01:21,822
+H.265 remplace le macrobloc par l'unité d'arbre de codage.
+
+17
+00:01:21,822 --> 00:01:24,985
+Une unité d'arbre de codage atteint 64×64 pixels,
+
+18
+00:01:24,985 --> 00:01:30,520
+et se subdivise comme l'image l'exige : l'encodeur la divise en quatre, et encore,
+
+19
+00:01:30,520 --> 00:01:34,474
+jusqu'à de petits blocs là où se trouve le détail.
+
+20
+00:01:34,474 --> 00:01:38,691
+Un ciel plat est décrit une fois, dans un seul grand bloc.
+
+21
+00:01:38,691 --> 00:01:41,968
+La prédiction à l'intérieur d'une image, la prédiction intra,
+
+22
+00:01:41,968 --> 00:01:45,974
+offre 35 modes pour la luminosité, la plupart étant des directions,
+
+23
+00:01:45,974 --> 00:01:49,615
+là où H.264 en offrait neuf pour ses petits blocs,
+
+24
+00:01:49,615 --> 00:01:53,256
+de sorte qu'un bord peut être suivi à cet angle.
+
+25
+00:01:53,256 --> 00:01:56,987
+La prédiction de mouvement gagne des formes de bloc plus fines et variées,
+
+26
+00:01:56,987 --> 00:02:00,144
+de sorte qu'un objet en mouvement peut être apparié en morceaux
+
+27
+00:02:00,144 --> 00:02:03,300
+qui épousent son contour, et non en une grille qui l'ignore.
+
+28
+00:02:03,838 --> 00:02:05,208
+A-t-il livré ?
+
+29
+00:02:05,208 --> 00:02:08,982
+Dans les propres tests subjectifs des organismes de normalisation,
+
+30
+00:02:08,982 --> 00:02:12,337
+pour les séquences et réglages qu'ils ont utilisés,
+
+31
+00:02:12,337 --> 00:02:18,208
+HEVC égalait la qualité d'image jugée de H.264 à environ la moitié du débit.
+
+32
+00:02:18,208 --> 00:02:22,149
+H.265 est devenu un codec de travail de la diffusion 4K
+
+33
+00:02:22,149 --> 00:02:25,732
+et d'une grande partie de la diffusion en continu 4K,
+
+34
+00:02:25,732 --> 00:02:28,599
+arrivant à temps pour la plage dynamique élevée.
+
+35
+00:02:28,599 --> 00:02:32,523
+La spécification Ultra HD Blu-ray est bâtie dessus,
+
+36
+00:02:32,523 --> 00:02:39,881
+portant de la vidéo HDR10 en HEVC dans son profil main ten à dix bits.
+
+37
+00:02:39,881 --> 00:02:43,923
+Apple a ajouté la capture HEVC avec iOS 11 :
+
+38
+00:02:43,923 --> 00:02:48,774
+l'iPhone sept et les suivants y enregistrent — selon les mots d'Apple,
+
+39
+00:02:48,774 --> 00:02:50,795
+une meilleure compression que H.264,
+
+40
+00:02:50,795 --> 00:02:54,838
+en moins de stockage et à la même qualité visuelle.
+
+41
+00:02:54,838 --> 00:03:01,206
+Le conteneur est HEIF, le High Efficiency Image File Format, du groupe MPEG,
+
+42
+00:03:01,206 --> 00:03:04,635
+avec HEVC comme codec par défaut :
+
+43
+00:03:04,635 --> 00:03:09,534
+une photographie qui y est stockée est un fichier HEIC.
+
+44
+00:03:09,534 --> 00:03:14,577
+Avec iOS 11, il est devenu le format photo par défaut de l'iPhone.
+
+45
+00:03:14,577 --> 00:03:19,136
+Les tests d'images fixes de l'équipe de normalisation rapportaient environ la moitié
+
+46
+00:03:19,136 --> 00:03:21,795
+de l'espace d'un JPEG de qualité équivalente.
+
+47
+00:03:22,352 --> 00:03:26,830
+Puis il y a la partie de l'histoire qui ne concerne pas les images.
+
+48
+00:03:26,830 --> 00:03:32,182
+Les brevets de H.264 étaient concédés principalement par un seul bassin,
+
+49
+00:03:32,182 --> 00:03:37,048
+administré par MPEG LA — pour l'essentiel, un seul accord.
+
+50
+00:03:37,048 --> 00:03:40,330
+HEVC n'est pas resté dans un seul bassin.
+
+51
+00:03:40,330 --> 00:03:45,116
+Les licences se sont formées à plusieurs endroits à la fois :
+
+52
+00:03:45,116 --> 00:03:48,307
+le bassin HEVC de MPEG LA, HEVC Advance,
+
+53
+00:03:48,307 --> 00:03:52,296
+géré par l'entreprise aujourd'hui connue sous le nom d'Access Advance,
+
+54
+00:03:52,296 --> 00:03:57,482
+et Velos Media, avec d'autres titulaires de brevets en dehors de tout bassin.
+
+55
+00:03:57,482 --> 00:04:01,352
+Chaque bassin couvrait des brevets différents, à des conditions différentes,
+
+56
+00:04:01,352 --> 00:04:05,222
+et aucun accord unique ne couvrait l'ensemble de la norme.
+
+57
+00:04:05,222 --> 00:04:12,195
+Une image HEIC est du HEVC dans un conteneur, elle répond donc aux mêmes bassins ;
+
+58
+00:04:12,195 --> 00:04:14,374
+le conteneur n'ajoute aucune redevance.
+
+59
+00:04:14,374 --> 00:04:18,771
+Pourtant, des années après le choix par défaut de l'iPhone,
+
+60
+00:04:18,771 --> 00:04:23,607
+HEIC n'est toujours pas pris en charge universellement, et sous Windows,
+
+61
+00:04:23,607 --> 00:04:28,004
+en ouvrir un pouvait signifier payer Microsoft pour l'extension HEVC.
+
+62
+00:04:28,004 --> 00:04:30,392
+Le résultat pratique était l'incertitude —
+
+63
+00:04:30,392 --> 00:04:34,771
+un codec réussi s'est répandu inégalement, vite là où les disques,
+
+64
+00:04:34,771 --> 00:04:38,354
+les diffusions et les téléphones pouvaient absorber la paperasse,
+
+65
+00:04:38,354 --> 00:04:40,743
+et lentement sur le web ouvert.

@@ -113,7 +113,7 @@ percept, built by your visual system — and it changes with context,
 lighting, and the person looking.
 
 Episode 1 of my series is the foundation everything else stands on.
-YouTube: https://youtu.be/KcWKO7TU578
+YouTube: https://youtu.be/g0G6TMS8vZI (replaced Dec 28, 2026 in the hue-v2 wave; KcWKO7TU578 deleted — never link it)
 Facebook: https://www.facebook.com/reel/2172412500338808
 YouTube channel: https://www.youtube.com/channel/UCFpOE1dInU0ZuboeaW1r-zQ
 
@@ -181,6 +181,13 @@ Facebook: https://www.facebook.com/reel/1647516082981184
 YouTube channel: https://www.youtube.com/channel/UCFpOE1dInU0ZuboeaW1r-zQ
 
 ### Ep6 — What is Dynamic Range?
+POSTED Dec 23, 2026: https://www.linkedin.com/feed/update/urn:li:ugcPost:7541553555053199360/
+(native fitted portrait copy, 84% fit, portrait intro-card thumbnail, text
+verbatim below; first attempt that morning stalled at 0% upload and was
+cancelled clean with no post — this is the only Ep6 post. The LinkedIn
+catch-up is now complete through Ep6; episode posts run in sync with
+weekly releases from here.)
+
 Cameras can capture the full range of real-world light, and files can
 keep it — but an SDR screen can't show it all. Tone mapping is the compression
 that bridges that gap, and gamma is not "brightness": it's the encoding
@@ -188,6 +195,26 @@ that makes the compression survivable.
 
 Episode 6: https://youtu.be/4c-PfuIss3o
 Facebook: https://www.facebook.com/reel/2564070840728503
+YouTube channel: https://www.youtube.com/channel/UCFpOE1dInU0ZuboeaW1r-zQ
+
+### Ep7 — What is SDR?
+STATUS: POSTED Dec 27, 2026 (owner's go that evening) —
+https://www.linkedin.com/posts/francoiscoulombe_sdr-isnt-a-design-anyone-chose-its-the-ugcPost-7543111135571488768-fbd-/
+Native FITTED portrait copy (widest sharp ink 96.39% → 83% on a
+1080×1920 canvas; `~/workspace/linkedin-ep7/ep7-portrait-fitted.mp4`,
+215.9 s) with the portrait intro-card thumbnail; text verbatim as
+below; duplicate check passed first (Recent Activity showed Ep1–Ep6
+only) and the post verified EXACTLY ONCE, public, after posting.
+(Draft written Dec 27, 2026 — no Ep7 draft existed in this plan; text in
+the Ep1–Ep6 format, drawn from the episode's own content.)
+SDR isn't a design anyone chose — it's the world the CRT left behind:
+roughly a thousand-to-one range, the Rec.709 gamut, and the sRGB curve,
+whose short straight segment near black keeps the darkest steps from
+collapsing into noise. Everything HDR does only makes sense against
+this baseline.
+
+Episode 7: https://youtu.be/Vji9DSTaQbc
+Facebook: https://www.facebook.com/reel/4770764346486503
 YouTube channel: https://www.youtube.com/channel/UCFpOE1dInU0ZuboeaW1r-zQ
 
 ## "How I built this" post — announcing the public repo (DRAFT)

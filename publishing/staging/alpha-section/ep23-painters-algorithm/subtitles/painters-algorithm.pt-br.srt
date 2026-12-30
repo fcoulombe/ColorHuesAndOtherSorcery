@@ -1,0 +1,303 @@
+1
+00:00:00,000 --> 00:00:04,787
+Pergunte a um pintor como colocar uma paisagem na tela e o método é mais antigo
+
+2
+00:00:04,787 --> 00:00:06,283
+que a tinta a óleo.
+
+3
+00:00:06,283 --> 00:00:09,717
+Pinte primeiro o céu e as montanhas distantes.
+
+4
+00:00:09,717 --> 00:00:11,783
+Depois os prados diante delas.
+
+5
+00:00:11,783 --> 00:00:14,261
+Depois as árvores diante disso.
+
+6
+00:00:14,261 --> 00:00:20,082
+Onde uma coisa mais próxima pertence, ela simplesmente cobre o que já está lá —
+
+7
+00:00:20,082 --> 00:00:22,022
+o pintor nunca precisa apagar.
+
+8
+00:00:22,022 --> 00:00:25,573
+Em mil novecentos e setenta e dois, Martin Newell,
+
+9
+00:00:25,573 --> 00:00:29,912
+Richard Newell e Tom Sancha propuseram o mesmo método para computadores,
+
+10
+00:00:29,912 --> 00:00:32,674
+para resolver o problema das superfícies ocultas.
+
+11
+00:00:32,674 --> 00:00:35,046
+O algoritmo deles ordena a cena por profundidade
+
+12
+00:00:35,046 --> 00:00:38,604
+e depois a desenha de trás para frente, o mais distante primeiro,
+
+13
+00:00:38,604 --> 00:00:40,087
+o mais próximo por último.
+
+14
+00:00:40,087 --> 00:00:44,152
+O método ganhou o nome do pintor: o algoritmo do pintor.
+
+15
+00:00:44,152 --> 00:00:46,711
+Ele é chamado de ordenação por profundidade,
+
+16
+00:00:46,711 --> 00:00:50,001
+e responde à pergunta que o episódio anterior levantou:
+
+17
+00:00:50,001 --> 00:00:54,022
+dadas camadas que se sobrepõem, em que ordem você as desenha?
+
+18
+00:00:54,965 --> 00:01:00,095
+A ordenação soa como se precisasse de distâncias exatas, e não precisa.
+
+19
+00:01:00,095 --> 00:01:04,638
+Ele faz uma pergunta mais simples, de novo e de novo:
+
+20
+00:01:04,638 --> 00:01:06,704
+este objeto esconde parte daquele?
+
+21
+00:01:06,704 --> 00:01:10,965
+Se esconde, o objeto que esconde precisa ser pintado depois.
+
+22
+00:01:10,965 --> 00:01:14,291
+A ordem resultante é chamada de ordem de profundidade,
+
+23
+00:01:14,291 --> 00:01:17,247
+e ela só precisa respeitar a oclusão —
+
+24
+00:01:17,247 --> 00:01:20,204
+montanhas antes de prados antes de árvores funciona,
+
+25
+00:01:20,204 --> 00:01:22,791
+porque nenhum prado jamais esconde uma árvore.
+
+26
+00:01:22,791 --> 00:01:24,820
+Não há contabilidade por pixel,
+
+27
+00:01:24,820 --> 00:01:28,472
+nenhuma profundidade guardada para cada ponto da tela —
+
+28
+00:01:28,472 --> 00:01:31,313
+só uma lista ordenada e uma tela.
+
+29
+00:01:31,313 --> 00:01:34,248
+O preço é pago em trabalho, em vez disso.
+
+30
+00:01:34,248 --> 00:01:37,633
+O algoritmo pinta cada parte de cada polígono,
+
+31
+00:01:37,633 --> 00:01:40,595
+incluindo as partes que vão acabar enterradas.
+
+32
+00:01:40,595 --> 00:01:41,825
+Em uma cena densa,
+
+33
+00:01:41,825 --> 00:01:46,132
+a maior parte do que é desenhado é desenhada só para ser coberta —
+
+34
+00:01:46,132 --> 00:01:46,748
+tinta desperdiçada.
+
+35
+00:01:47,676 --> 00:01:51,269
+A ordem de trás para frente carrega uma suposição silenciosa:
+
+36
+00:01:51,269 --> 00:01:53,785
+a de que existe uma ordem válida.
+
+37
+00:01:53,785 --> 00:01:55,524
+Às vezes não existe.
+
+38
+00:01:55,524 --> 00:02:00,910
+Três polígonos longos podem se sobrepor em um anel — o primeiro cobre o segundo,
+
+39
+00:02:00,910 --> 00:02:05,937
+o segundo cobre o terceiro, e o terceiro, fechando a volta, cobre o primeiro.
+
+40
+00:02:05,937 --> 00:02:10,811
+Pergunte qual deles é pintado por último e toda resposta está errada;
+
+41
+00:02:10,811 --> 00:02:13,654
+o anel não tem trás nem frente.
+
+42
+00:02:13,654 --> 00:02:15,645
+Dois polígonos podem perfurar um ao outro,
+
+43
+00:02:15,645 --> 00:02:18,206
+cruzando-se como dois cartões empurrados um através do outro,
+
+44
+00:02:18,206 --> 00:02:22,190
+de modo que cada um fica na frente ao longo de parte da sobreposição
+
+45
+00:02:22,190 --> 00:02:23,328
+e atrás no resto.
+
+46
+00:02:23,328 --> 00:02:28,998
+Nenhuma ordenação resolve nenhum dos dois casos, porque o problema não é a ordem —
+
+47
+00:02:28,998 --> 00:02:30,133
+são as peças.
+
+48
+00:02:30,133 --> 00:02:32,262
+O resgate padrão é cortar:
+
+49
+00:02:32,262 --> 00:02:36,521
+dividir os polígonos problemáticos ao longo de suas interseções até
+
+50
+00:02:36,521 --> 00:02:39,502
+que cada peça tenha um lugar inequívoco.
+
+51
+00:02:39,502 --> 00:02:44,090
+A própria versão estendida do algoritmo, a de Newell, faz exatamente isso,
+
+52
+00:02:44,090 --> 00:02:46,002
+testando e cortando pelo caminho.
+
+53
+00:02:47,032 --> 00:02:50,858
+Então por que um algoritmo quebrável sobrevive?
+
+54
+00:02:50,858 --> 00:02:53,898
+Porque, assim que o alfa entra em cena,
+
+55
+00:02:53,898 --> 00:02:58,078
+a ordem do pintor não é uma opção entre várias —
+
+56
+00:02:58,078 --> 00:03:01,119
+é a única ordem que a aritmética permite.
+
+57
+00:03:01,119 --> 00:03:05,880
+Para uma superfície opaca, a cor mais próxima é a resposta inteira,
+
+58
+00:03:05,880 --> 00:03:09,054
+em qualquer ordem — sem exigir nenhuma sequência.
+
+59
+00:03:09,054 --> 00:03:13,772
+Uma superfície transparente não tem uma resposta inteira: sua cor é uma mistura,
+
+60
+00:03:13,772 --> 00:03:17,764
+parte dela mesma e parte o que aparece através dela —
+
+61
+00:03:17,764 --> 00:03:22,119
+e uma mistura não pode ser calculada antes de seus ingredientes existirem.
+
+62
+00:03:22,119 --> 00:03:25,455
+Imagine um vidro fumê diante do interior de um carro:
+
+63
+00:03:25,455 --> 00:03:30,125
+a cor do pixel do vidro é a sua tonalidade misturada com o banco
+
+64
+00:03:30,125 --> 00:03:31,793
+e o painel atrás dele.
+
+65
+00:03:31,793 --> 00:03:36,554
+A cor de trás é um dado de entrada da aritmética, não um pano de fundo.
+
+66
+00:03:36,554 --> 00:03:42,162
+Pinte o interior primeiro, o vidro por cima, e a mistura terá o que precisa.
+
+67
+00:03:42,162 --> 00:03:46,890
+Pinte o vidro primeiro e ele não terá nada com que se misturar —
+
+68
+00:03:46,890 --> 00:03:51,619
+pinte o interior depois, e a tinta opaca enterra o vidro de uma vez.
+
+69
+00:03:51,619 --> 00:03:56,562
+Over não é comutativa — troque as camadas e o resultado muda,
+
+70
+00:03:56,562 --> 00:03:59,858
+porque a cobertura da frente é gasta primeiro.
+
+71
+00:03:59,858 --> 00:04:04,980
+Então, onde quer que o alfa esteja envolvido — vidro, fumaça, sprites —
+
+72
+00:04:04,980 --> 00:04:09,315
+a ordem é forçada: de trás para frente, e depois misturar.
+
+73
+00:04:09,315 --> 00:04:13,862
+Os renderizadores resolvem o mundo opaco com o buffer Z, pixel a pixel,
+
+74
+00:04:13,862 --> 00:04:17,010
+e depois fazem isso para tudo que é transparente.
+
+75
+00:04:17,010 --> 00:04:21,366
+O algoritmo de mil novecentos e setenta e dois sobrevive onde quer
+
+76
+00:04:21,366 --> 00:04:24,271
+que imagens sejam empilhadas em vez de esculpidas.

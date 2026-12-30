@@ -231,3 +231,14 @@ Dec 21, 2026 108-episode map ("Episode 36 of the series…", etc.).
 Headers are production metadata, not spoken text; prior audits
 treated them the same way. They re-derive at split production.
 No header was edited by this pass.
+
+---
+**Owner ruling — Dec 26, 2026 (CLOSED-BY-VETO):** the §1 row
+"Polarization (39), beat 2 — 'Go back to Episode Seventy-Two's
+Fresnel bookkeeping'" is closed by owner veto. The Dec 26, 2026
+trim production corrected the citation to Episode Thirty-One;
+the owner vetoed the correction the same evening (19:04 EST),
+and the original "Episode Seventy-Two" wording was restored
+verbatim and beat 2 re-recorded whole. This is a known,
+owner-accepted inaccuracy — do NOT re-raise it as an open
+defect in future audits.

@@ -25,7 +25,7 @@ header by owner ruling (Ep1's third beat) is covered under a content
 title from the episode's own panels — never the removed manuscript
 name. No planning language anywhere: sections carry topic names only.
 
-Usage: python3 make_infographic.py [slug ...]   (default: ep1-intro)
+Usage: python3 make_infographic.py [slug ...]   (default: intro)
 """
 import colorsys
 import importlib.util
@@ -109,7 +109,7 @@ def text_block(dr, x, y, text, size, fill, maxw, pitch=None):
 
 # ------------------------------------------------------------------
 # Visuals — small real diagrams, drawn from the episode's own panel
-# language (episodes/ep1-intro/panels.py), never decoration.
+# language (episodes/intro/panels.py), never decoration.
 # ------------------------------------------------------------------
 
 def draw_arrow(dr, x, y, length, accent):
@@ -383,7 +383,7 @@ REDS = [(90, 10, 20), (120, 15, 25), (150, 20, 30), (175, 25, 35),
         (200, 30, 40), (220, 40, 45), (235, 55, 55), (250, 75, 70)]
 
 EPISODES = {
-    "ep1-intro": {
+    "intro": {
         "number": 1,
         "title": "Colors are complicated",
         "sections": [
@@ -449,7 +449,7 @@ EPISODES = {
 }
 
 SECTION_CARDS = {
-    "ep1-intro": [
+    "intro": [
         {
             # Ep1's densest section: four distinct readers, a drawable
             # pipeline, a failure mode and the remedy — more discrete
@@ -481,7 +481,7 @@ SECTION_CARDS = {
 
 
 def main(argv):
-    slugs = argv or ["ep1-intro"]
+    slugs = argv or ["intro"]
     for slug in slugs:
         outdir = os.path.join(HERE, slug)
         os.makedirs(outdir, exist_ok=True)

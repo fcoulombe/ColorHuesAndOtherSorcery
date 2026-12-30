@@ -1,0 +1,283 @@
+1
+00:00:10,000 --> 00:00:13,349
+Todo desfoque nesta seção tem o mesmo defeito embutido:
+
+2
+00:00:13,349 --> 00:00:16,699
+um kernel fixo não consegue distinguir uma parede plana
+
+3
+00:00:16,699 --> 00:00:19,304
+e ruidosa da borda de uma porta.
+
+4
+00:00:19,304 --> 00:00:23,928
+Ele faz a média de tudo o que estiver sob a grade —
+
+5
+00:00:23,928 --> 00:00:28,908
+então limpar o ruído de uma região plana significa borrar cada borda que cruza,
+
+6
+00:00:28,908 --> 00:00:32,109
+e manter as bordas nítidas significa manter o ruído.
+
+7
+00:00:32,109 --> 00:00:38,208
+O filtro bilateral, publicado por Carlo Tomasi e Roberto Manduchi em 1998,
+
+8
+00:00:38,208 --> 00:00:42,783
+quebra esse compromisso quebrando a regra fundadora da seção.
+
+9
+00:00:42,783 --> 00:00:46,565
+A grade continua lá, e a média ponderada também.
+
+10
+00:00:46,565 --> 00:00:50,848
+Mas os pesos não são mais números fixos impressos numa tabela.
+
+11
+00:00:50,848 --> 00:00:55,191
+Eles são calculados, em cada pixel, a partir da própria imagem —
+
+12
+00:00:55,191 --> 00:00:58,087
+a partir de duas perguntas sobre cada vizinho.
+
+13
+00:00:58,087 --> 00:00:59,370
+A que distância ele está?
+
+14
+00:00:59,370 --> 00:01:02,065
+E quão diferente ele é?
+
+15
+00:01:02,065 --> 00:01:06,913
+Um vizinho ganha sua voz sendo próximo, e sendo semelhante.
+
+16
+00:01:06,913 --> 00:01:11,420
+Na borda da porta, os pixels do outro lado da fronteira estão próximos,
+
+17
+00:01:11,420 --> 00:01:15,580
+mas são muito diferentes — então seus votos são descontados até nada,
+
+18
+00:01:15,580 --> 00:01:20,087
+a média é feita só do lado próximo, e a borda atravessa intacta.
+
+19
+00:01:20,908 --> 00:01:24,408
+O mecanismo são duas gaussianas multiplicadas.
+
+20
+00:01:24,408 --> 00:01:28,451
+A primeira é a gaussiana espacial do episódio do desfoque.
+
+21
+00:01:28,451 --> 00:01:33,017
+A segunda é nova: uma gaussiana sobre a própria diferença.
+
+22
+00:01:33,017 --> 00:01:39,211
+Ela compara o brilho do vizinho — ou a sua cor — com o do pixel central,
+
+23
+00:01:39,211 --> 00:01:42,125
+e seu peso cai conforme a diferença cresce.
+
+24
+00:01:42,125 --> 00:01:45,691
+O peso final de um vizinho é o produto das duas.
+
+25
+00:01:45,691 --> 00:01:48,082
+Próximo e semelhante: peso total.
+
+26
+00:01:48,082 --> 00:01:51,995
+Próximo, mas diferente: estrangulado pelo termo da diferença.
+
+27
+00:01:51,995 --> 00:01:56,278
+Distante, mas idêntico: enfraquecido pelo termo da distância.
+
+28
+00:01:56,278 --> 00:02:01,266
+Numa imagem colorida, a diferença é medida nos três canais juntos —
+
+29
+00:02:01,266 --> 00:02:06,669
+um vizinho que combina no brilho, mas destoa no matiz, também é descontado.
+
+30
+00:02:06,669 --> 00:02:08,908
+Depois, a média é feita.
+
+31
+00:02:08,908 --> 00:02:13,111
+Os pesos de um kernel fixo são normalizados de antemão,
+
+32
+00:02:13,111 --> 00:02:15,212
+para somar um por construção.
+
+33
+00:02:15,212 --> 00:02:19,980
+Os pesos do filtro bilateral são diferentes em cada pixel,
+
+34
+00:02:19,980 --> 00:02:25,701
+então são renormalizados em cada pixel: cada saída é a soma ponderada,
+
+35
+00:02:25,701 --> 00:02:29,038
+dividida pela soma dos pesos daquele pixel.
+
+36
+00:02:29,038 --> 00:02:34,017
+É também por isso que isto não é, estritamente, uma convolução.
+
+37
+00:02:34,017 --> 00:02:36,430
+Não há um único kernel para deslizar.
+
+38
+00:02:37,315 --> 00:02:41,098
+Dois botões o controlam, um para cada gaussiana.
+
+39
+00:02:41,098 --> 00:02:46,098
+O sigma espacial define o tamanho da vizinhança suavizada; aumente-o,
+
+40
+00:02:46,098 --> 00:02:48,598
+e traços maiores se achatam.
+
+41
+00:02:48,598 --> 00:02:52,937
+O sigma de faixa define o que conta como borda:
+
+42
+00:02:52,937 --> 00:02:57,276
+diferenças menores que ele são eliminadas pela média como ruído;
+
+43
+00:02:57,276 --> 00:02:59,880
+diferenças maiores são preservadas como estrutura.
+
+44
+00:02:59,880 --> 00:03:03,608
+Deslize o sigma de faixa em direção ao infinito
+
+45
+00:03:03,608 --> 00:03:09,822
+e o termo da diferença para de discriminar — cada vizinho conta só pela distância,
+
+46
+00:03:09,822 --> 00:03:14,793
+e o filtro bilateral vira o desfoque gaussiano de três episódios atrás.
+
+47
+00:03:14,793 --> 00:03:18,663
+O caso especial esteve dentro dele o tempo todo.
+
+48
+00:03:18,663 --> 00:03:20,402
+Os custos são reais.
+
+49
+00:03:20,402 --> 00:03:25,290
+Na sua forma direta, o filtro é lento: sem kernel fixo,
+
+50
+00:03:25,290 --> 00:03:27,512
+não há atalho de separabilidade,
+
+51
+00:03:27,512 --> 00:03:31,511
+então as aproximações rápidas viraram uma indústria de pesquisa.
+
+52
+00:03:31,511 --> 00:03:33,568
+Um produto famoso, de 2002,
+
+53
+00:03:33,568 --> 00:03:38,504
+divide uma fotografia de alta faixa dinâmica em uma camada base suave
+
+54
+00:03:38,504 --> 00:03:40,561
+e uma camada de detalhe,
+
+55
+00:03:40,561 --> 00:03:45,497
+para que a base possa ser comprimida para o mapeamento de tons
+
+56
+00:03:45,497 --> 00:03:47,554
+e o detalhe segue intacto.
+
+57
+00:03:47,554 --> 00:03:51,399
+E forçado ao extremo, o filtro deixa artefatos: platôs planos,
+
+58
+00:03:51,399 --> 00:03:56,014
+com cara de desenho animado — o efeito escada — e, ocasionalmente,
+
+59
+00:03:56,014 --> 00:03:58,706
+bordas falsas onde os gradientes se invertem.
+
+60
+00:03:59,655 --> 00:04:02,890
+A família não parou aí: vieram os filtros guiados,
+
+61
+00:04:02,890 --> 00:04:06,484
+as transformadas de domínio e outros suavizadores conscientes de bordas,
+
+62
+00:04:06,484 --> 00:04:11,516
+e a mesma ideia hoje mora dentro das câmeras de celular e dos renderizadores,
+
+63
+00:04:11,516 --> 00:04:15,829
+onde quer que o ruído precise morrer e as bordas precisem viver.
+
+64
+00:04:15,829 --> 00:04:20,698
+Mas o filtro bilateral é onde a história desta seção vira.
+
+65
+00:04:20,698 --> 00:04:25,823
+A seção de convolução começou com a máquina mais humilde do processamento de
+
+66
+00:04:25,823 --> 00:04:30,159
+imagens: uma pequena grade de números fixos, deslizada sobre uma imagem,
+
+67
+00:04:30,159 --> 00:04:32,525
+pedindo a cada vizinhança que vote.
+
+68
+00:04:32,525 --> 00:04:37,894
+Ela desfocou; ela aguçou; ela aprendeu a apontar as bordas que costumava borrar.
+
+69
+00:04:37,894 --> 00:04:39,477
+E termina com um filtro
+
+70
+00:04:39,477 --> 00:04:43,910
+que olha para a imagem antes de decidir quais devem ser seus pesos —
+
+71
+00:04:43,910 --> 00:04:47,394
+o kernel que se escreve sozinho, um pixel de cada vez.

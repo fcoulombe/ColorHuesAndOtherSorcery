@@ -1,0 +1,343 @@
+1
+00:00:10,000 --> 00:00:15,706
+Calienta un bloque de material que lo absorbe todo, y brilla: rojo apagado,
+
+2
+00:00:15,706 --> 00:00:19,217
+luego naranja, luego blanco amarillento, blanco, blanco azulado.
+
+3
+00:00:19,217 --> 00:00:21,826
+Los físicos lo llaman un cuerpo negro;
+
+4
+00:00:21,826 --> 00:00:24,807
+porque su brillo depende solo de la temperatura,
+
+5
+00:00:24,807 --> 00:00:27,416
+su color puede nombrarse por esa temperatura,
+
+6
+00:00:27,416 --> 00:00:33,752
+en kelvin —y ese nombrar se convirtió en la regla de la fotografía para el color de
+
+7
+00:00:33,752 --> 00:00:34,870
+la propia luz.
+
+8
+00:00:34,870 --> 00:00:38,739
+Una llama de vela brilla por debajo de dos mil kelvin.
+
+9
+00:00:38,739 --> 00:00:42,522
+Una bombilla doméstica se sitúa alrededor de dos mil setecientos;
+
+10
+00:00:42,522 --> 00:00:46,304
+una lámpara de tungsteno de estudio en tres mil doscientos.
+
+11
+00:00:46,304 --> 00:00:50,636
+La luz del día al mediodía está cerca de cinco mil seiscientos,
+
+12
+00:00:50,636 --> 00:00:56,413
+un cielo nublado más cerca de seis mil quinientos, y la sombra abierta aún más alto.
+
+13
+00:00:56,413 --> 00:01:01,379
+Observa la trampa en la escala: la luz que llamamos cálida —vela, lámpara—
+
+14
+00:01:01,379 --> 00:01:08,255
+es la luz fría en la regla, y la luz que llamamos fría, el azul de la sombra,
+
+15
+00:01:08,255 --> 00:01:09,783
+es la más caliente.
+
+16
+00:01:09,783 --> 00:01:16,130
+Cálido y frío describen la habitación; kelvin describe el horno que la igualaría.
+
+17
+00:01:16,130 --> 00:01:19,613
+Las lámparas que no son metal caliente —tubos fluorescentes, LED—
+
+18
+00:01:19,613 --> 00:01:22,400
+reciben en cambio una temperatura de color correlacionada:
+
+19
+00:01:22,400 --> 00:01:26,929
+la temperatura de cuerpo negro a la que su color más se parece,
+
+20
+00:01:26,929 --> 00:01:31,109
+con un tinte verde a magenta que el número no puede decir.
+
+21
+00:01:31,838 --> 00:01:34,969
+Entonces: si la luz de lámpara es tan naranja,
+
+22
+00:01:34,969 --> 00:01:38,447
+¿por qué una página blanca se ve blanca bajo ella?
+
+23
+00:01:38,447 --> 00:01:43,534
+Porque tu sistema visual hace trampa, continuamente y bien.
+
+24
+00:01:43,534 --> 00:01:50,094
+Estima el color de la luz que cae sobre la escena y lo descuenta —baja el naranja,
+
+25
+00:01:50,094 --> 00:01:51,251
+reequilibra el mundo—
+
+26
+00:01:51,251 --> 00:01:55,881
+para que los objetos mantengan los colores por los que los conoces.
+
+27
+00:01:55,881 --> 00:01:58,008
+El truco se llama adaptación cromática,
+
+28
+00:01:58,008 --> 00:02:04,034
+y es por qué nunca notas pasar de la luz del día a una habitación iluminada por
+
+29
+00:02:04,034 --> 00:02:08,642
+lámpara, aunque la luz en tu retina haya cambiado más allá del reconocimiento.
+
+30
+00:02:08,642 --> 00:02:11,686
+Un sensor de cámara no tiene tal reflejo.
+
+31
+00:02:11,686 --> 00:02:14,714
+Cuenta fotones a través de filtros rojo,
+
+32
+00:02:14,714 --> 00:02:19,903
+verde y azul e informa de lo que realmente llegó, dominante incluida.
+
+33
+00:02:19,903 --> 00:02:24,516
+Fotografía esa página blanca bajo la bombilla doméstica con la cámara ajustada para
+
+34
+00:02:24,516 --> 00:02:30,194
+luz del día, y el archivo dice que la página es naranja —porque, en el sensor,
+
+35
+00:02:30,194 --> 00:02:30,903
+lo era.
+
+36
+00:02:30,903 --> 00:02:35,496
+El balance de blancos es el sustituto de la cámara para la adaptación
+
+37
+00:02:35,496 --> 00:02:39,735
+que tu cerebro realiza gratis: una estimación del color de la luz,
+
+38
+00:02:39,735 --> 00:02:41,855
+y una corrección que la elimina,
+
+39
+00:02:41,855 --> 00:02:46,447
+para que las cosas neutras en el mundo salgan neutras en el archivo.
+
+40
+00:02:46,447 --> 00:02:49,452
+Todo lo demás aquí es cómo se hace la estimación,
+
+41
+00:02:49,452 --> 00:02:51,555
+y las formas interesantes en que falla.
+
+42
+00:02:52,283 --> 00:02:56,413
+La corrección en sí es casi decepcionantemente simple.
+
+43
+00:02:56,413 --> 00:03:01,155
+La luz cálida empuja el canal rojo con fuerza y hambrea el azul;
+
+44
+00:03:01,155 --> 00:03:04,074
+la solución son ganancias —el verde como referencia,
+
+45
+00:03:04,074 --> 00:03:07,357
+el azul multiplicado hacia arriba, el rojo hacia abajo—
+
+46
+00:03:07,357 --> 00:03:11,370
+hasta que una superficie neutra devuelva valores iguales en los tres.
+
+47
+00:03:11,370 --> 00:03:15,087
+Tres perillas de volumen, ajustadas una vez para toda la imagen.
+
+48
+00:03:15,087 --> 00:03:17,718
+El oficio está en la estimación.
+
+49
+00:03:17,718 --> 00:03:22,969
+Una cámara en balance de blancos automático debe adivinar el color de la luz a
+
+50
+00:03:22,969 --> 00:03:28,220
+partir de la imagen sola, y su apuesta fundadora es la suposición del mundo gris:
+
+51
+00:03:28,220 --> 00:03:30,670
+los colores de una escena entera, promediados,
+
+52
+00:03:30,670 --> 00:03:33,121
+deberían salir grises —así que cualquier tinte
+
+53
+00:03:33,121 --> 00:03:38,022
+que tenga el promedio debe ser el de la luz, y puede dividirse fuera.
+
+54
+00:03:38,022 --> 00:03:40,171
+La apuesta gana sorprendentemente a menudo,
+
+55
+00:03:40,171 --> 00:03:43,395
+y sus fallos son un catálogo de buenas fotografías:
+
+56
+00:03:43,395 --> 00:03:46,619
+llena el encuadre de césped verde, y la cámara,
+
+57
+00:03:46,619 --> 00:03:49,843
+segura de que el mundo no puede promediar verde,
+
+58
+00:03:49,843 --> 00:03:54,500
+arrastra la hierba hacia el gris y empuja la piel en sentido contrario.
+
+59
+00:03:54,500 --> 00:03:59,479
+O el fallo que ningún ajuste único puede arreglar: la luz mixta.
+
+60
+00:03:59,479 --> 00:04:02,396
+Coloca un sujeto entre una lámpara de tungsteno
+
+61
+00:04:02,396 --> 00:04:06,042
+y una ventana —dos colores de luz en un encuadre,
+
+62
+00:04:06,042 --> 00:04:10,783
+y un par de ganancias puede neutralizar cualquiera de los dos, nunca ambos.
+
+63
+00:04:10,783 --> 00:04:15,745
+La carta gris del profesional, sostenida en la propia luz de la escena,
+
+64
+00:04:15,745 --> 00:04:20,326
+existe para acabar con las adivinanzas: mide la luz, no la infieras.
+
+65
+00:04:21,060 --> 00:04:23,821
+La película no tenía perillas que girar después,
+
+66
+00:04:23,821 --> 00:04:26,582
+así que la decisión vivía en el material.
+
+67
+00:04:26,582 --> 00:04:31,035
+La película en color venía en dos balances —luz del día y tungsteno—
+
+68
+00:04:31,035 --> 00:04:33,775
+y elegir mal significaba vivir con la dominante,
+
+69
+00:04:33,775 --> 00:04:38,570
+o combatirla con un gel de color sobre el objetivo que hacía físicamente lo
+
+70
+00:04:38,570 --> 00:04:40,625
+que las ganancias ahora hacen aritméticamente.
+
+71
+00:04:40,625 --> 00:04:45,886
+La captura digital movió la decisión, y dónde aterriza depende del archivo.
+
+72
+00:04:45,886 --> 00:04:51,878
+En un archivo crudo, el balance de blancos no se aplica a los datos en absoluto:
+
+73
+00:04:51,878 --> 00:04:56,372
+se anota —esto es lo que se estimó que era la luz—
+
+74
+00:04:56,372 --> 00:04:59,743
+y las ganancias se aplican después, en la conversión,
+
+75
+00:04:59,743 --> 00:05:02,364
+por un software que puede redecidir libremente.
+
+76
+00:05:02,364 --> 00:05:07,609
+En un JPEG, la cámara aplica las ganancias antes de guardar;
+
+77
+00:05:07,609 --> 00:05:14,283
+la corrección está cocida en los píxeles, y un JPEG mal balanceado puede retocarse,
+
+78
+00:05:14,283 --> 00:05:16,190
+nunca redecidirse de verdad.
+
+79
+00:05:16,190 --> 00:05:21,538
+Lo que deja la última palabra: la neutralidad es un objetivo, no una ley.
+
+80
+00:05:21,538 --> 00:05:24,672
+Ajusta el balance para la luz de la ventana y deja
+
+81
+00:05:24,672 --> 00:05:26,951
+que la lámpara se vaya a naranja teatral.
+
+82
+00:05:26,951 --> 00:05:30,669
+Conserva el fuego de una puesta de sol en lugar de corregirlo fuera.
+
+83
+00:05:30,669 --> 00:05:34,191
+El balance de blancos es la cámara admitiendo
+
+84
+00:05:34,191 --> 00:05:37,712
+que el color es una interpretación —y entregándotela.
+
+85
+00:05:37,712 --> 00:05:42,408
+Eso cierra el lado de captura de la serie: luz dirigida, contada,
+
+86
+00:05:42,408 --> 00:05:43,582
+y finalmente interpretada.

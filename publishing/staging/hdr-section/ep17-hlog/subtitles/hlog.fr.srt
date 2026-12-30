@@ -1,0 +1,263 @@
+1
+00:00:00,000 --> 00:00:02,686
+L'épisode précédent a démonté PQ,
+
+2
+00:00:02,686 --> 00:00:07,522
+l'une des deux fonctions de transfert que normalise BT.2100.
+
+3
+00:00:07,522 --> 00:00:09,000
+Voici l'autre.
+
+4
+00:00:09,000 --> 00:00:14,758
+HLG — Hybrid Log-Gamma — a été développé conjointement par la BBC et la NHK,
+
+5
+00:00:14,758 --> 00:00:20,900
+et il a été façonné par un problème que PQ n'a jamais eu à résoudre :
+
+6
+00:00:20,900 --> 00:00:22,435
+la diffusion en direct.
+
+7
+00:00:22,435 --> 00:00:27,435
+Un diffuseur envoie un seul signal, une seule fois, vers tous les écrans du pays.
+
+8
+00:00:27,435 --> 00:00:32,609
+Il n'y a aucune session de mastering où le programme est étalonné plan par plan.
+
+9
+00:00:32,609 --> 00:00:35,457
+Il se peut qu'aucune métadonnée ne mérite confiance.
+
+10
+00:00:35,457 --> 00:00:41,043
+Et la majeure partie du public regarde encore sur des téléviseurs SDR ordinaires.
+
+11
+00:00:41,043 --> 00:00:46,000
+Quel que soit le signal HDR, il doit survivre à tout cela.
+
+12
+00:00:46,000 --> 00:00:49,870
+HLG est ce que l'on obtient lorsque ce sont là les contraintes.
+
+13
+00:00:49,870 --> 00:00:55,648
+C'est la réponse de la diffusion à la même question à laquelle PQ répond pour le
+
+14
+00:00:55,648 --> 00:00:56,370
+contenu masterisé.
+
+15
+00:00:56,370 --> 00:01:01,604
+Comme PQ, il associe les primaires BT.2020 à une profondeur de dix bits —
+
+16
+00:01:01,604 --> 00:01:05,717
+l'emballage autour de la courbe est à peu près le même.
+
+17
+00:01:05,717 --> 00:01:07,978
+Seule la philosophie de la courbe diffère.
+
+18
+00:01:08,708 --> 00:01:10,795
+Le nom est la recette.
+
+19
+00:01:10,795 --> 00:01:13,621
+Hybride : deux courbes en une.
+
+20
+00:01:13,621 --> 00:01:18,259
+La moitié inférieure du signal suit la courbe gamma familière —
+
+21
+00:01:18,259 --> 00:01:22,053
+la même forme que le SDR a toujours utilisée,
+
+22
+00:01:22,053 --> 00:01:25,425
+la forme que tout écran ordinaire parle déjà.
+
+23
+00:01:25,425 --> 00:01:29,260
+Puis, à un coude situé à peu près à mi-hauteur du signal,
+
+24
+00:01:29,260 --> 00:01:31,817
+la courbe passe la main à un logarithme.
+
+25
+00:01:31,817 --> 00:01:34,084
+La moitié lumineuse est en log :
+
+26
+00:01:34,084 --> 00:01:37,645
+chaque doublement de la lumière prend le même pas de signal,
+
+27
+00:01:37,645 --> 00:01:41,855
+de sorte qu'une grande plage de hautes lumières se comprime dans la moitié
+
+28
+00:01:41,855 --> 00:01:44,121
+supérieure de l'espace de code sans s'écraser.
+
+29
+00:01:44,121 --> 00:01:46,991
+Le gamma là où vit le SDR.
+
+30
+00:01:46,991 --> 00:01:50,056
+Le log là où se trouve la réserve HDR.
+
+31
+00:01:50,056 --> 00:01:54,909
+Et parce que la moitié sombre suit le même type de courbe gamma
+
+32
+00:01:54,909 --> 00:01:57,522
+que les caméras SDR ont toujours utilisé,
+
+33
+00:01:57,522 --> 00:02:01,256
+un écran SDR qui comprend le conteneur Rec. 2020 peut
+
+34
+00:02:01,256 --> 00:02:03,869
+quand même afficher une image regardable :
+
+35
+00:02:03,869 --> 00:02:06,855
+il lit le signal comme une image ordinaire,
+
+36
+00:02:06,855 --> 00:02:11,708
+les hautes lumières étant compressées par le segment log au lieu d'être écrêtées.
+
+37
+00:02:12,426 --> 00:02:19,252
+HLG est référencé à la scène, et relatif — comme le gamma, et contrairement à PQ.
+
+38
+00:02:19,252 --> 00:02:23,404
+Une valeur de code en HLG n'est pas un nombre de nits.
+
+39
+00:02:23,404 --> 00:02:27,535
+C'est une position dans la plage propre de la scène,
+
+40
+00:02:27,535 --> 00:02:30,426
+produite par rapport à une référence nominale,
+
+41
+00:02:30,426 --> 00:02:34,556
+et l'écran l'étire jusqu'au pic que cet écran possède réellement.
+
+42
+00:02:34,556 --> 00:02:36,935
+L'écran fait lui-même la dernière étape,
+
+43
+00:02:36,935 --> 00:02:40,900
+à travers la fonction de transfert opto-optique — l'OOTF —
+
+44
+00:02:40,900 --> 00:02:45,658
+dont le gamma système croît avec la luminosité de pic de l'écran,
+
+45
+00:02:45,658 --> 00:02:51,209
+de sorte qu'un écran plus lumineux rend le même signal avec davantage de contraste.
+
+46
+00:02:51,209 --> 00:02:53,448
+Et il n'y a aucune métadonnée.
+
+47
+00:02:53,448 --> 00:02:56,796
+Ni par scène, ni statique — aucune.
+
+48
+00:02:56,796 --> 00:03:01,078
+Une seule production, tous les récepteurs, aucune négociation.
+
+49
+00:03:01,078 --> 00:03:05,817
+Les formats PQ s'appuient sur les métadonnées pour négocier avec l'écran.
+
+50
+00:03:05,817 --> 00:03:11,119
+HLG ne le peut pas : un signal en direct doit se suffire entièrement à lui-même,
+
+51
+00:03:11,119 --> 00:03:14,100
+donc le format ne transporte rien d'autre que l'image.
+
+52
+00:03:14,833 --> 00:03:19,985
+Les deux fonctions de transfert de BT.2100 ne sont donc pas rivales.
+
+53
+00:03:19,985 --> 00:03:23,746
+Ce sont des réponses à deux problèmes de diffusion différents.
+
+54
+00:03:23,746 --> 00:03:28,958
+PQ est absolu et référencé à l'écran, conçu pour le contenu masterisé —
+
+55
+00:03:28,958 --> 00:03:32,566
+films et streaming — où un étalonneur fixe l'échelle
+
+56
+00:03:32,566 --> 00:03:37,376
+et où les métadonnées peuvent voyager avec le contenu pour la décrire.
+
+57
+00:03:37,376 --> 00:03:42,365
+HLG est relatif et référencé à la scène, conçu pour la diffusion en direct,
+
+58
+00:03:42,365 --> 00:03:46,284
+où un seul signal doit être ses propres instructions et arriver
+
+59
+00:03:46,284 --> 00:03:50,203
+quand même de façon acceptable sur tous les écrans qu'il rencontre.
+
+60
+00:03:50,203 --> 00:03:53,811
+Le compromis est réel, et il vaut la peine de le dire clairement.
+
+61
+00:03:53,811 --> 00:03:59,204
+Le spectateur SDR d'une diffusion HLG voit une image correcte —
+
+62
+00:03:59,204 --> 00:04:03,616
+pas l'image qu'un étalonnage SDR dédié lui aurait donnée.
+
+63
+00:04:03,616 --> 00:04:08,226
+Et le spectateur HDR fait davantage confiance aux choix de l'écran
+
+64
+00:04:08,226 --> 00:04:11,159
+que PQ ne le lui demande jamais.
+
+65
+00:04:11,159 --> 00:04:13,463
+Aucune des deux courbes n'est la meilleure.
+
+66
+00:04:13,463 --> 00:04:16,898
+Chacune est la forme juste pour le tuyau qu'elle doit emprunter.

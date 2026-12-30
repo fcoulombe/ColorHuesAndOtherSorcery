@@ -1,0 +1,319 @@
+1
+00:00:00,000 --> 00:00:04,000
+Every blur in this section has the same built-in flaw:
+
+2
+00:00:04,000 --> 00:00:09,304
+a fixed kernel cannot tell a noisy flat wall from the edge of a door.
+
+3
+00:00:09,304 --> 00:00:12,196
+It averages whatever sits under the grid —
+
+4
+00:00:12,196 --> 00:00:16,696
+so cleaning noise out of a flat region means smearing every
+
+5
+00:00:16,696 --> 00:00:17,913
+edge it crosses,
+
+6
+00:00:17,913 --> 00:00:22,109
+and keeping the edges sharp means keeping the noise.
+
+7
+00:00:22,109 --> 00:00:23,174
+The bilateral filter,
+
+8
+00:00:23,174 --> 00:00:28,522
+published by Carlo Tomasi and Roberto Manduchi in 1998,
+
+9
+00:00:28,522 --> 00:00:32,783
+breaks the trade by breaking the section's founding rule.
+
+10
+00:00:32,783 --> 00:00:36,565
+The grid is still there, and so is the weighted average.
+
+11
+00:00:36,565 --> 00:00:40,848
+But the weights are no longer fixed numbers printed in a table.
+
+12
+00:00:40,848 --> 00:00:45,217
+They are computed, at every pixel, from the image itself —
+
+13
+00:00:45,217 --> 00:00:48,087
+from two questions about each neighbor.
+
+14
+00:00:48,087 --> 00:00:49,370
+How far away is it?
+
+15
+00:00:49,370 --> 00:00:52,065
+And how different is it?
+
+16
+00:00:52,065 --> 00:00:56,913
+A neighbor earns its say by being close, and by being similar.
+
+17
+00:00:56,913 --> 00:00:58,174
+At the edge of the door,
+
+18
+00:00:58,174 --> 00:01:02,435
+the pixels across the boundary are close but very different —
+
+19
+00:01:02,435 --> 00:01:05,087
+so their votes are discounted to nothing,
+
+20
+00:01:05,087 --> 00:01:07,522
+the average is taken from the near side only,
+
+21
+00:01:07,522 --> 00:01:10,087
+and the edge comes through untouched.
+
+22
+00:01:10,908 --> 00:01:14,408
+The machinery is two Gaussians multiplied.
+
+23
+00:01:14,408 --> 00:01:18,451
+The first is the spatial Gaussian from the blur episode.
+
+24
+00:01:18,451 --> 00:01:23,017
+The second is new: a Gaussian over difference itself.
+
+25
+00:01:23,017 --> 00:01:26,147
+It compares the neighbor's brightness — or its color —
+
+26
+00:01:26,147 --> 00:01:28,169
+with the center pixel's,
+
+27
+00:01:28,169 --> 00:01:32,125
+and its weight falls as the difference grows.
+
+28
+00:01:32,125 --> 00:01:35,691
+A neighbor's final weight is the product of the two.
+
+29
+00:01:35,691 --> 00:01:38,082
+Near and similar: full weight.
+
+30
+00:01:38,082 --> 00:01:41,995
+Near but different: strangled by the difference term.
+
+31
+00:01:41,995 --> 00:01:46,278
+Far but identical: faded by the distance term.
+
+32
+00:01:46,278 --> 00:01:49,821
+On a color picture the difference is measured across all three
+
+33
+00:01:49,821 --> 00:01:53,408
+channels together — a neighbor that matches in brightness
+
+34
+00:01:53,408 --> 00:01:56,669
+but clashes in hue is discounted too.
+
+35
+00:01:56,669 --> 00:01:58,908
+Then the average is taken.
+
+36
+00:01:58,908 --> 00:02:02,169
+A fixed kernel's weights are normalized in advance,
+
+37
+00:02:02,169 --> 00:02:05,212
+to sum to one by construction.
+
+38
+00:02:05,212 --> 00:02:09,125
+The bilateral filter's weights are different at every pixel,
+
+39
+00:02:09,125 --> 00:02:12,451
+so they are re-normalized at every pixel:
+
+40
+00:02:12,451 --> 00:02:14,756
+each output is the weighted sum,
+
+41
+00:02:14,756 --> 00:02:19,038
+divided by the sum of that pixel's own weights.
+
+42
+00:02:19,038 --> 00:02:24,017
+That is also why this is not, strictly, a convolution at all.
+
+43
+00:02:24,017 --> 00:02:26,430
+There is no single kernel to slide.
+
+44
+00:02:27,315 --> 00:02:31,098
+Two dials steer it, one for each Gaussian.
+
+45
+00:02:31,098 --> 00:02:35,228
+The spatial sigma sets the size of the neighborhood smoothed;
+
+46
+00:02:35,228 --> 00:02:38,598
+turn it up, and larger features flatten.
+
+47
+00:02:38,598 --> 00:02:42,272
+The range sigma sets what counts as an edge:
+
+48
+00:02:42,272 --> 00:02:46,163
+differences smaller than it are averaged away as noise;
+
+49
+00:02:46,163 --> 00:02:49,880
+differences larger are preserved as structure.
+
+50
+00:02:49,880 --> 00:02:52,467
+Slide the range sigma toward the infinite
+
+51
+00:02:52,467 --> 00:02:55,989
+and the difference term stops discriminating —
+
+52
+00:02:55,989 --> 00:02:58,663
+every neighbor counts by distance alone,
+
+53
+00:02:58,663 --> 00:03:03,337
+and the bilateral filter becomes the Gaussian blur from three
+
+54
+00:03:03,337 --> 00:03:04,793
+episodes ago.
+
+55
+00:03:04,793 --> 00:03:08,663
+The special case was inside it all along.
+
+56
+00:03:08,663 --> 00:03:10,402
+The costs are real.
+
+57
+00:03:10,402 --> 00:03:13,772
+In its direct form the filter is slow:
+
+58
+00:03:13,772 --> 00:03:17,445
+no fixed kernel means no separability shortcut,
+
+59
+00:03:17,445 --> 00:03:21,511
+so fast approximations became a research industry.
+
+60
+00:03:21,511 --> 00:03:24,206
+One famous product, from 2002,
+
+61
+00:03:24,206 --> 00:03:28,989
+splits a high-dynamic-range photograph into a smooth base
+
+62
+00:03:28,989 --> 00:03:31,054
+layer and a detail layer,
+
+63
+00:03:31,054 --> 00:03:34,141
+so the base can be compressed for tone mapping
+
+64
+00:03:34,141 --> 00:03:37,554
+and the detail rides untouched.
+
+65
+00:03:37,554 --> 00:03:41,250
+And pushed hard, the filter leaves artifacts: flat,
+
+66
+00:03:41,250 --> 00:03:45,424
+cartoon-like plateaus — the staircase effect — and,
+
+67
+00:03:45,424 --> 00:03:48,706
+occasionally, false edges where gradients reverse.
+
+68
+00:03:49,655 --> 00:03:53,416
+The family did not stop there: guided filters,
+
+69
+00:03:53,416 --> 00:03:57,720
+domain transforms, and other edge-aware smoothers followed,
+
+70
+00:03:57,720 --> 00:04:00,677
+and the same idea now sits inside phone cameras
+
+71
+00:04:00,677 --> 00:04:05,829
+and renderers, wherever noise must die and edges must live.
+
+72
+00:04:05,829 --> 00:04:10,698
+But the bilateral filter is where this section's story turns.
+
+73
+00:04:10,698 --> 00:04:14,242
+The convolution section began with the humblest machine in
+
+74
+00:04:14,242 --> 00:04:17,872
+image processing: a small grid of fixed numbers,
+
+75
+00:04:17,872 --> 00:04:22,525
+slid across a picture, asking each neighborhood to vote.
+
+76
+00:04:22,525 --> 00:04:24,612
+It blurred; it sharpened;
+
+77
+00:04:24,612 --> 00:04:27,894
+it learned to report the edges it used to smear.
+
+78
+00:04:27,894 --> 00:04:29,155
+And it ends with a filter
+
+79
+00:04:29,155 --> 00:04:32,829
+that looks at the picture before deciding what its weights should
+
+80
+00:04:32,829 --> 00:04:37,394
+be — the kernel that writes itself, one pixel at a time.

@@ -1,0 +1,283 @@
+1
+00:00:10,000 --> 00:00:14,229
+Esta série já usou a palavra filtro, para uma máquina diferente,
+
+2
+00:00:14,229 --> 00:00:17,304
+então a diferença vai para a mesa primeiro.
+
+3
+00:00:17,304 --> 00:00:20,462
+Os episódios de filtragem eram sobre amostragem:
+
+4
+00:00:20,462 --> 00:00:23,168
+um sinal existe entre suas amostras,
+
+5
+00:00:23,168 --> 00:00:26,326
+e um filtro reconstrói os valores intermediários.
+
+6
+00:00:26,326 --> 00:00:29,543
+Um kernel de convolução não reconstrói nada.
+
+7
+00:00:29,543 --> 00:00:32,109
+A imagem já está toda lá.
+
+8
+00:00:32,109 --> 00:00:37,562
+Um kernel é uma pequena grade de números — três por três é o tamanho comum —
+
+9
+00:00:37,562 --> 00:00:42,053
+e responde a uma pergunta mais estreita: o que este pixel deve se tornar,
+
+10
+00:00:42,053 --> 00:00:43,978
+dados os pixels ao redor dele?
+
+11
+00:00:43,978 --> 00:00:49,456
+Estacione a grade sobre um pixel, multiplique cada vizinho pelo seu peso,
+
+12
+00:00:49,456 --> 00:00:50,826
+e some tudo.
+
+13
+00:00:50,826 --> 00:00:53,522
+Essa única soma é o novo pixel.
+
+14
+00:00:53,522 --> 00:00:58,962
+Então a grade desliza um pixel e faz tudo de novo — milhões de vezes,
+
+15
+00:00:58,962 --> 00:01:00,413
+uma para cada pixel.
+
+16
+00:01:00,413 --> 00:01:03,674
+A mesma grade, os mesmos pesos, em todo lugar.
+
+17
+00:01:03,674 --> 00:01:08,065
+Essa é a máquina inteira: uma soma ponderada de uma vizinhança, repetida.
+
+18
+00:01:08,065 --> 00:01:13,174
+A grade também é chamada de matriz de convolução, ou máscara.
+
+19
+00:01:13,174 --> 00:01:17,235
+E ao escolher os pesos, você escolhe o que a máquina faz —
+
+20
+00:01:17,235 --> 00:01:19,109
+onde vive o resto desta seção.
+
+21
+00:01:19,865 --> 00:01:22,561
+Olhe mais de perto uma parada do deslize.
+
+22
+00:01:22,561 --> 00:01:25,850
+O kernel tem um centro, chamado de sua origem,
+
+23
+00:01:25,850 --> 00:01:28,408
+que estaciona sobre o pixel sendo substituído.
+
+24
+00:01:28,408 --> 00:01:32,437
+Cada peso da grade agora fica sobre um pixel de entrada:
+
+25
+00:01:32,437 --> 00:01:35,000
+o peso central sobre o próprio pixel,
+
+26
+00:01:35,000 --> 00:01:37,930
+os pesos dos cantos sobre os vizinhos diagonais.
+
+27
+00:01:37,930 --> 00:01:42,195
+Multiplique cada par, some os nove produtos, e a soma —
+
+28
+00:01:42,195 --> 00:01:47,235
+que pode ser qualquer número, inclusive um negativo — se torna a saída.
+
+29
+00:01:47,235 --> 00:01:50,756
+Então tudo se repete no próximo pixel.
+
+30
+00:01:50,756 --> 00:01:56,562
+Uma nota de honestidade, porque o nome promete mais do que as ferramentas entregam:
+
+31
+00:01:56,562 --> 00:02:01,952
+na matemática estrita, a convolução vira a grade antes de multiplicar e somar.
+
+32
+00:02:01,952 --> 00:02:06,197
+A maioria dos softwares de imagem pula a virada em silêncio,
+
+33
+00:02:06,197 --> 00:02:09,669
+e calcula o que os matemáticos chamam de correlação.
+
+34
+00:02:09,669 --> 00:02:13,582
+Para as grades simétricas desta seção, os dois coincidem exatamente;
+
+35
+00:02:13,582 --> 00:02:18,670
+onde não coincidem — os detectores de borda, daqui a três episódios —
+
+36
+00:02:18,670 --> 00:02:21,800
+a diferença é um sinal, não uma substância.
+
+37
+00:02:21,800 --> 00:02:25,473
+A aritmética roda uma vez por canal de cor: vermelho,
+
+38
+00:02:25,473 --> 00:02:28,779
+verde e azul fazem cada um sua própria passagem,
+
+39
+00:02:28,779 --> 00:02:32,452
+e as três somas se recombinam no pixel de saída.
+
+40
+00:02:32,968 --> 00:02:37,881
+A maneira mais rápida de sentir a máquina é ver quatro grades trabalhando.
+
+41
+00:02:37,881 --> 00:02:43,794
+Primeira, a identidade: um único um no centro, zeros em todo o resto.
+
+42
+00:02:43,794 --> 00:02:48,411
+Segunda, o desfoque de caixa: uns em todas as nove células —
+
+43
+00:02:48,411 --> 00:02:52,642
+a média simples da vizinhança, o desfoque mais grosseiro que existe.
+
+44
+00:02:52,642 --> 00:02:59,089
+Terceira, a nitidez: um cinco no centro, menos uns nos quatro vizinhos diretos,
+
+45
+00:02:59,089 --> 00:03:00,577
+zeros nos cantos.
+
+46
+00:03:00,577 --> 00:03:05,838
+O centro é amplificado, os vizinhos subtraídos — então as bordas,
+
+47
+00:03:05,838 --> 00:03:10,142
+onde um pixel discorda de seus vizinhos, são exageradas.
+
+48
+00:03:10,142 --> 00:03:16,664
+Quarta, um kernel de borda: um quatro no centro, menos uns nos vizinhos ao redor.
+
+49
+00:03:16,664 --> 00:03:24,037
+Em terreno plano a soma cancela para zero e a saída é preta; onde o brilho muda,
+
+50
+00:03:24,037 --> 00:03:25,338
+o pixel acende.
+
+51
+00:03:25,338 --> 00:03:27,287
+Quatro grades, quatro comportamentos —
+
+52
+00:03:27,287 --> 00:03:32,742
+e a mesma tabela também guarda o desfoque gaussiano e a máscara de nitidez,
+
+53
+00:03:32,742 --> 00:03:35,859
+importantes o bastante para terem seus próprios episódios.
+
+54
+00:03:36,439 --> 00:03:40,569
+Duas regras de manutenção decidem se um kernel se comporta.
+
+55
+00:03:40,569 --> 00:03:42,917
+A primeira é a soma dos pesos.
+
+56
+00:03:42,917 --> 00:03:47,892
+Divida cada peso por essa soma — um passo chamado normalização —
+
+57
+00:03:47,892 --> 00:03:54,526
+e o kernel preserva o brilho médio: os nove uns do desfoque de caixa viram nonos.
+
+58
+00:03:54,526 --> 00:03:56,678
+A segunda regra é a borda.
+
+59
+00:03:56,678 --> 00:03:59,498
+Quando a grade estaciona em um pixel da borda,
+
+60
+00:03:59,498 --> 00:04:02,633
+algumas de suas células ficam penduradas para fora da imagem,
+
+61
+00:04:02,633 --> 00:04:04,200
+sobre pixels que não existem.
+
+62
+00:04:04,200 --> 00:04:08,677
+O software responde de algumas maneiras: esticar os pixels da borda para fora,
+
+63
+00:04:08,677 --> 00:04:12,465
+espelhar a imagem em sua borda, envolver para o lado oposto,
+
+64
+00:04:12,465 --> 00:04:17,287
+ou recortar a saída para a região que a grade pode cobrir por completo.
+
+65
+00:04:17,287 --> 00:04:20,635
+O último fato de manutenção é o custo.
+
+66
+00:04:20,635 --> 00:04:26,458
+Uma grade de largura M e altura N custa M vezes N multiplicações por pixel,
+
+67
+00:04:26,458 --> 00:04:29,175
+e grades grandes ficam caras rápido —
+
+68
+00:04:29,175 --> 00:04:33,445
+a menos que a grade se divida em duas passagens unidimensionais,
+
+69
+00:04:33,445 --> 00:04:36,939
+o que custa M mais N em vez disso.
+
+70
+00:04:36,939 --> 00:04:41,135
+Um kernel que se divide assim é chamado de separável.
+
+71
+00:04:41,135 --> 00:04:45,309
+O kernel mais útil de todos é separável — e ele é o próximo.

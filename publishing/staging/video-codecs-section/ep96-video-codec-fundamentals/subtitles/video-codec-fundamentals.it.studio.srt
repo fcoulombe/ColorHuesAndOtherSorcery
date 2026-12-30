@@ -1,0 +1,315 @@
+1
+00:00:10,000 --> 00:00:14,145
+Partite dal modo ovvio: prendete un codec per immagini fisse —
+
+2
+00:00:14,145 --> 00:00:19,043
+un'immagine alla volta, come JPEG — e fatelo girare trenta volte al secondo.
+
+3
+00:00:19,043 --> 00:00:20,174
+Funziona.
+
+4
+00:00:20,174 --> 00:00:24,022
+È anche uno spreco, perché quasi nulla è cambiato.
+
+5
+00:00:24,022 --> 00:00:26,783
+Il muro dietro a chi parla è lo stesso muro.
+
+6
+00:00:26,783 --> 00:00:30,721
+La scrivania, la luce della finestra, la maggior parte dei volti:
+
+7
+00:00:30,721 --> 00:00:33,227
+fotogramma dopo fotogramma arrivano gli stessi pixel,
+
+8
+00:00:33,227 --> 00:00:38,239
+e un codec per immagini fisse li descrive di nuovo, per intero, ogni volta.
+
+9
+00:00:38,239 --> 00:00:43,996
+In un'immagine fissa, la ridondanza vive dentro l'immagine — zone lisce,
+
+10
+00:00:43,996 --> 00:00:45,043
+motivi ripetuti.
+
+11
+00:00:45,043 --> 00:00:50,043
+La ridondanza nel video vive soprattutto tra le immagini, nel tempo.
+
+12
+00:00:50,043 --> 00:00:53,196
+Quindi un codec video pone una domanda diversa.
+
+13
+00:00:53,196 --> 00:00:55,413
+Non: che aspetto ha questo fotogramma?
+
+14
+00:00:55,413 --> 00:00:59,995
+Ma: che cosa è cambiato dall'ultimo — e il decodificatore,
+
+15
+00:00:59,995 --> 00:01:04,576
+che detiene già quell'ultimo fotogramma, può ricostruire questo dalla risposta?
+
+16
+00:01:04,576 --> 00:01:07,304
+Mandate il cambiamento, non l'immagine.
+
+17
+00:01:07,304 --> 00:01:09,971
+Quell'interruttore è la maggior parte della compressione video;
+
+18
+00:01:09,971 --> 00:01:12,971
+ciò che segue rende il cambiamento il più piccolo
+
+19
+00:01:12,971 --> 00:01:15,304
+e il più economico da descrivere possibile.
+
+20
+00:01:16,039 --> 00:01:19,343
+Quel macchinario ordina i fotogrammi in tre tipi.
+
+21
+00:01:19,343 --> 00:01:25,037
+Un fotogramma I — I per intra, codificato in se stesso — è un'immagine completa,
+
+22
+00:01:25,037 --> 00:01:26,555
+compressa come un'immagine fissa:
+
+23
+00:01:26,555 --> 00:01:29,971
+non ha bisogno di nulla da nessun altro fotogramma,
+
+24
+00:01:29,971 --> 00:01:33,387
+quindi un decodificatore può partire da lì, a freddo.
+
+25
+00:01:33,387 --> 00:01:36,930
+È anche, di gran lunga, il tipo più grande.
+
+26
+00:01:36,930 --> 00:01:41,561
+Un fotogramma P, predetto, non immagazzina nessuna immagine intera.
+
+27
+00:01:41,561 --> 00:01:46,517
+Guarda indietro: un riarrangiamento dei fotogrammi precedenti, più le correzioni.
+
+28
+00:01:46,517 --> 00:01:49,985
+Un fotogramma B, bidirezionale, guarda in entrambe le direzioni,
+
+29
+00:01:49,985 --> 00:01:54,223
+prendendo in prestito da un fotogramma prima e da uno dopo,
+
+30
+00:01:54,223 --> 00:01:57,691
+a volte mediando le due stime in una migliore.
+
+31
+00:01:57,691 --> 00:01:59,870
+Scegliendo il lato che corrisponde meglio,
+
+32
+00:01:59,870 --> 00:02:03,865
+un fotogramma B è di solito il più piccolo dei tre.
+
+33
+00:02:03,865 --> 00:02:07,513
+Lo schema è un patto ripetuto in tutto il video:
+
+34
+00:02:07,513 --> 00:02:12,256
+i fotogrammi che portano meno informazione si appoggiano più forte ai loro vicini.
+
+35
+00:02:12,256 --> 00:02:15,669
+Un fotogramma I sta da solo e paga il prezzo pieno.
+
+36
+00:02:15,669 --> 00:02:18,456
+I fotogrammi P e B pagano solo per ciò
+
+37
+00:02:18,456 --> 00:02:21,552
+che i loro riferimenti non possono dire al decodificatore —
+
+38
+00:02:21,552 --> 00:02:23,409
+i riferimenti sono gratuiti da riusare.
+
+39
+00:02:24,186 --> 00:02:26,969
+Come si appoggia un fotogramma a un altro?
+
+40
+00:02:26,969 --> 00:02:28,403
+Blocco per blocco.
+
+41
+00:02:28,403 --> 00:02:30,563
+Il codificatore taglia l'immagine in blocchi
+
+42
+00:02:30,563 --> 00:02:34,163
+e cerca in un fotogramma di riferimento, per ogni blocco,
+
+43
+00:02:34,163 --> 00:02:38,483
+la pezza che corrisponde meglio — un volto spostato di sei pixel,
+
+44
+00:02:38,483 --> 00:02:40,643
+un'auto di due pixel in giù.
+
+45
+00:02:40,643 --> 00:02:43,556
+Quella ricerca è la stima del movimento.
+
+46
+00:02:43,556 --> 00:02:49,302
+Il suo riassunto è un vettore di movimento — l'istruzione: prendi quella pezza,
+
+47
+00:02:49,302 --> 00:02:50,186
+spostala qui.
+
+48
+00:02:50,186 --> 00:02:54,123
+Costruirlo con pezze spostate è la compensazione del movimento;
+
+49
+00:02:54,123 --> 00:02:58,498
+il risultato è una predizione del fotogramma corrente da fotogrammi
+
+50
+00:02:58,498 --> 00:03:00,686
+che il decodificatore ha già.
+
+51
+00:03:00,686 --> 00:03:05,542
+Sottraete la predizione dal fotogramma reale; ciò che resta — il residuo —
+
+52
+00:03:05,542 --> 00:03:06,290
+viene inviato,
+
+53
+00:03:06,290 --> 00:03:10,773
+compresso con gli strumenti di trasformazione di un codec per immagini fisse.
+
+54
+00:03:10,773 --> 00:03:16,882
+Dove la stima era buona, il residuo è quasi vuoto: piatto, sparso, economico.
+
+55
+00:03:16,882 --> 00:03:21,112
+Dove la scena ha sfidato la predizione — nuovi oggetti che entrano,
+
+56
+00:03:21,112 --> 00:03:24,989
+luci che lampeggiano, dettagli fini che turbinano — il residuo cresce,
+
+57
+00:03:24,989 --> 00:03:28,867
+e il codificatore può ripiegare sul codificare quel blocco da zero,
+
+58
+00:03:28,867 --> 00:03:29,925
+dentro il fotogramma.
+
+59
+00:03:29,925 --> 00:03:31,729
+Il movimento è la stima.
+
+60
+00:03:31,729 --> 00:03:34,251
+Il residuo è la correzione.
+
+61
+00:03:34,251 --> 00:03:38,034
+La codifica video è l'arte di mantenere la correzione minuscola.
+
+62
+00:03:38,873 --> 00:03:43,542
+I fotogrammi sono organizzati in un gruppo di immagini — un GOP —
+
+63
+00:03:43,542 --> 00:03:48,569
+da un fotogramma I, attraverso fotogrammi P e B, fino al prossimo fotogramma I.
+
+64
+00:03:48,569 --> 00:03:51,916
+Quella struttura decide dove un lettore può iniziare.
+
+65
+00:03:51,916 --> 00:03:55,199
+Premi cerca, e la riproduzione atterra su un fotogramma I,
+
+66
+00:03:55,199 --> 00:03:57,497
+l'unico tipo che si decodifica da solo;
+
+67
+00:03:57,497 --> 00:04:01,764
+il resto viene decodificato in avanti finché il tuo fotogramma può essere mostrato.
+
+68
+00:04:01,764 --> 00:04:04,395
+Le dipendenze piegano anche il tempo.
+
+69
+00:04:04,395 --> 00:04:08,390
+Un fotogramma B ha bisogno che un fotogramma futuro venga decodificato prima,
+
+70
+00:04:08,390 --> 00:04:11,052
+quindi i fotogrammi viaggiano in ordine di decodifica,
+
+71
+00:04:11,052 --> 00:04:15,712
+non in ordine di visualizzazione, e il lettore li riordina prima di mostrarli —
+
+72
+00:04:15,712 --> 00:04:19,373
+un'attesa che il video in diretta e interattivo può mal permettersi.
+
+73
+00:04:19,373 --> 00:04:24,222
+Dipendenza significa che anche il danno viaggia: perdi o corrompi un fotogramma,
+
+74
+00:04:24,222 --> 00:04:27,454
+e ogni fotogramma predetto da esso eredita l'errore,
+
+75
+00:04:27,454 --> 00:04:31,090
+finché il prossimo fotogramma I non taglia la catena.
+
+76
+00:04:31,090 --> 00:04:33,513
+I gruppi più lunghi comprimono meglio,
+
+77
+00:04:33,513 --> 00:04:36,743
+perché i fotogrammi I sono costosi e distanti.
+
+78
+00:04:36,743 --> 00:04:41,677
+I gruppi più corti cercano più in fretta, recuperano prima e ritardano meno.
+
+79
+00:04:41,677 --> 00:04:47,243
+Ogni video che avete mai guardato è quel compromesso, fatto da qualcuno, apposta.

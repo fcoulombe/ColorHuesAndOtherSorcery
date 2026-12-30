@@ -1,0 +1,271 @@
+1
+00:00:00,000 --> 00:00:04,674
+Il supercampionamento è la cura che non chiede alcuna astuzia.
+
+2
+00:00:04,674 --> 00:00:10,479
+Se un campione per pixel è troppo poco, prendine di più: quattro, otto,
+
+3
+00:00:10,479 --> 00:00:15,391
+sedici domande dentro ogni pixel, ciascuna con risposta completa — geometria,
+
+4
+00:00:15,391 --> 00:00:21,196
+texture, ombreggiatura, tutto — e poi fai la media nel colore del pixel.
+
+5
+00:00:21,196 --> 00:00:25,533
+Un bordo che copre un quarto del pixel si dichiara onestamente:
+
+6
+00:00:25,533 --> 00:00:27,899
+un campione su quattro cade oltre,
+
+7
+00:00:27,899 --> 00:00:32,630
+e il pixel riceve un quarto di dose del colore dell'altro lato.
+
+8
+00:00:32,630 --> 00:00:35,299
+In pratica indossa un costume più semplice:
+
+9
+00:00:35,299 --> 00:00:39,873
+renderizza la scena al doppio della larghezza e al doppio dell'altezza —
+
+10
+00:00:39,873 --> 00:00:43,304
+quattro volte i pixel — poi riducila allo schermo.
+
+11
+00:00:43,304 --> 00:00:48,521
+Capisci cos'è ogni campione: non un'occhiata, non una scorciatoia —
+
+12
+00:00:48,521 --> 00:00:51,130
+un rendering completo in miniatura.
+
+13
+00:00:51,130 --> 00:00:54,730
+Il triangolo viene testato, la texture viene letta,
+
+14
+00:00:54,730 --> 00:01:00,130
+l'illuminazione viene calcolata — l'intera pipeline, in quel punto, per quel punto.
+
+15
+00:01:00,130 --> 00:01:06,032
+È noto con le sue iniziali, SSAA, e con il nome più antico,
+
+16
+00:01:06,032 --> 00:01:07,848
+anti-aliasing a scena intera.
+
+17
+00:01:07,848 --> 00:01:12,457
+È semplicemente l'aspetto reale dell'immagine, campionata come si deve.
+
+18
+00:01:13,190 --> 00:01:18,081
+Dove si collocano i campioni extra conta quasi quanto quanti sono.
+
+19
+00:01:18,081 --> 00:01:23,159
+La scelta pigra è una griglia regolare — dividi il pixel in quadrati,
+
+20
+00:01:23,159 --> 00:01:25,503
+campiona ogni centro — e funziona,
+
+21
+00:01:25,503 --> 00:01:29,020
+finché un bordo non corre quasi parallelo alla griglia
+
+22
+00:01:29,020 --> 00:01:31,364
+e le scale tornano in miniatura.
+
+23
+00:01:31,364 --> 00:01:32,392
+Ruota la griglia,
+
+24
+00:01:32,392 --> 00:01:37,190
+in modo che nessuna fila di campioni si allinei con i bordi delle immagini:
+
+25
+00:01:37,190 --> 00:01:41,987
+un bordo quasi orizzontale ora incrocia ogni fila di campioni in un punto diverso,
+
+26
+00:01:41,987 --> 00:01:46,785
+così invece di ribaltare una fila in una volta, cede la sua copertura gradualmente,
+
+27
+00:01:46,785 --> 00:01:48,842
+campione per campione, fila per fila.
+
+28
+00:01:48,842 --> 00:01:54,892
+Oppure spargile a caso, scambiando le scale con una fine grana di rumore —
+
+29
+00:01:54,892 --> 00:01:59,647
+spesso l'affare migliore, perché l'occhio perdona il rumore prima dei motivi.
+
+30
+00:01:59,647 --> 00:02:02,207
+La versione raffinata mantiene la casualità
+
+31
+00:02:02,207 --> 00:02:06,047
+ma impone una distanza minima tra i campioni —
+
+32
+00:02:06,047 --> 00:02:11,168
+una dispersione senza grumi né deserti: uno schema a disco di Poisson.
+
+33
+00:02:11,168 --> 00:02:14,069
+Oppure dividi la differenza: tieni la griglia,
+
+34
+00:02:14,069 --> 00:02:17,799
+ma sposta ogni campione dal suo centro a caso.
+
+35
+00:02:17,799 --> 00:02:22,928
+Ogni schema è una scommessa su quale bugia l'occhio perdonerà di più —
+
+36
+00:02:22,928 --> 00:02:25,690
+un motivo leggero, o un rumore leggero.
+
+37
+00:02:26,373 --> 00:02:31,286
+Ciò che rende il supercampionamento il riferimento è che nulla è esente.
+
+38
+00:02:31,286 --> 00:02:36,311
+Ogni altro metodo in questa sezione sceglie un campo di battaglia: i bordi,
+
+39
+00:02:36,311 --> 00:02:38,243
+l'immagine finita, o il tempo.
+
+40
+00:02:38,243 --> 00:02:41,567
+Il supercampionamento calcola l'immagine alla frequenza più fine,
+
+41
+00:02:41,567 --> 00:02:45,721
+così tutto ciò che può aliasare viene campionato: la sagoma,
+
+42
+00:02:45,721 --> 00:02:49,875
+la trama di una texture, lo scintillio di un riflesso,
+
+43
+00:02:49,875 --> 00:02:53,199
+la ringhiera che altrimenti lampeggerebbe entrando e uscendo.
+
+44
+00:02:53,199 --> 00:02:57,753
+Ecco perché le tecniche nuove vengono ancora giudicate contro un'immagine
+
+45
+00:02:57,753 --> 00:03:01,851
+supercampionata: mostrami che eguagli la risposta a forza bruta.
+
+46
+00:03:01,851 --> 00:03:07,621
+Non è la perfezione — un bordo porta dettaglio più fine di qualsiasi griglia finita,
+
+47
+00:03:07,621 --> 00:03:10,699
+quindi il ripiegamento non raggiunge mai lo zero.
+
+48
+00:03:10,699 --> 00:03:17,047
+Ma il residuo si riduce a ogni raddoppio, e si riduce ovunque allo stesso tempo.
+
+49
+00:03:17,047 --> 00:03:21,417
+Calma persino lo strisciamento dell'episodio centonove — non ricordando nulla,
+
+50
+00:03:21,417 --> 00:03:26,662
+ma perché la risposta di ogni fotogramma è una media di molte,
+
+51
+00:03:26,662 --> 00:03:29,721
+così i fotogrammi consecutivi discordano molto meno.
+
+52
+00:03:30,713 --> 00:03:33,148
+Poi arriva la fattura.
+
+53
+00:03:33,148 --> 00:03:36,775
+Quattro campioni per pixel significano quattro volte il framebuffer,
+
+54
+00:03:36,775 --> 00:03:39,194
+quattro volte il traffico di memoria,
+
+55
+00:03:39,194 --> 00:03:42,419
+e il costo dell'ombreggiatura pagato a ogni campione,
+
+56
+00:03:42,419 --> 00:03:47,256
+compresi i vasti interni dei triangoli dove una sola risposta sarebbe bastata.
+
+57
+00:03:47,256 --> 00:03:52,974
+Mettiamoci i numeri: un fotogramma 4K contiene già più di otto milioni di pixel.
+
+58
+00:03:52,974 --> 00:03:54,300
+Supercampionalo quattro volte
+
+59
+00:03:54,300 --> 00:03:58,720
+e l'hardware si destreggia con circa trentatré milioni di campioni,
+
+60
+00:03:58,720 --> 00:04:03,583
+ciascuno con colore e profondità, prima che lo schermo veda qualcosa.
+
+61
+00:04:03,583 --> 00:04:08,539
+Il rendering offline paga la fattura volentieri; un fotogramma di film ha ore.
+
+62
+00:04:08,539 --> 00:04:11,561
+Il rendering in tempo reale, per lo più, non può.
+
+63
+00:04:11,561 --> 00:04:15,430
+Così è apparso un compromesso: il supercampionamento adattivo.
+
+64
+00:04:15,430 --> 00:04:20,247
+Prendi pochi campioni; dove concordano, fermati — il pixel è risolto;
+
+65
+00:04:20,247 --> 00:04:24,626
+dove discordano, è presente un bordo, quindi spendine di più.
+
+66
+00:04:24,626 --> 00:04:27,735
+Spendi il budget dove vive l'aliasing.
+
+67
+00:04:27,735 --> 00:04:32,731
+Il prossimo episodio è ciò che accadde quando l'hardware imparò quel trucco —
+
+68
+00:04:32,731 --> 00:04:36,191
+e imparò a smettere di ombreggiare ogni campione: MSAA.

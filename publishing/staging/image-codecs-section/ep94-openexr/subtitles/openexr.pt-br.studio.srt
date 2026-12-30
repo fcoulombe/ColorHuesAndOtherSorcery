@@ -1,0 +1,319 @@
+1
+00:00:10,000 --> 00:00:13,063
+O meio flutuante precisava de um lar em disco:
+
+2
+00:00:13,063 --> 00:00:18,168
+um arquivo que armazena a luz do jeito que um renderizador a produz — linear,
+
+3
+00:00:18,168 --> 00:00:19,870
+sem cortes, pontos de sobra.
+
+4
+00:00:19,870 --> 00:00:24,087
+Ele tem um, projetado em torno dele: OpenEXR.
+
+5
+00:00:24,087 --> 00:00:27,935
+A Industrial Light and Magic o criou para os seus próprios filmes,
+
+6
+00:00:27,935 --> 00:00:30,821
+a partir de mil novecentos e noventa e nove,
+
+7
+00:00:30,821 --> 00:00:34,348
+e o lançou como código aberto em dois mil e três.
+
+8
+00:00:34,348 --> 00:00:38,543
+O estúdio o tem usado em todas as produções desde então.
+
+9
+00:00:38,543 --> 00:00:41,627
+Eles o entregaram, e a indústria o adotou:
+
+10
+00:00:41,627 --> 00:00:47,409
+ele se tornou o formato de arquivo HDR padrão do cinema e dos efeitos visuais,
+
+11
+00:00:47,409 --> 00:00:51,264
+seus criadores receberam um Prêmio da Academia por realização técnica,
+
+12
+00:00:51,264 --> 00:00:54,348
+e hoje a Academy Software Foundation cuida dele.
+
+13
+00:00:54,348 --> 00:00:57,848
+Por que o formato caseiro de um estúdio de cinema venceu?
+
+14
+00:00:57,848 --> 00:01:01,268
+Porque o cinema precisava das duas pontas ao mesmo tempo:
+
+15
+00:01:01,268 --> 00:01:04,345
+a faixa do filme escaneado e da luz renderizada,
+
+16
+00:01:04,345 --> 00:01:06,739
+com passos finos onde o olho procura.
+
+17
+00:01:07,771 --> 00:01:10,489
+O meio flutuante é um tipo de pixel nativo no formato,
+
+18
+00:01:10,489 --> 00:01:14,443
+ao lado do flutuante de trinta e dois bits para os canais que precisam de mais,
+
+19
+00:01:14,443 --> 00:01:15,184
+como a profundidade.
+
+20
+00:01:15,184 --> 00:01:18,366
+Um arquivo não fica limitado a quatro canais:
+
+21
+00:01:18,366 --> 00:01:21,945
+ele carrega quantos canais nomeados forem necessários — profundidade,
+
+22
+00:01:21,945 --> 00:01:25,923
+vetores de movimento, mattes — na maior parte sem perdas.
+
+23
+00:01:25,923 --> 00:01:30,009
+Cada canal escolhe o seu tipo: meio flutuante para a cor,
+
+24
+00:01:30,009 --> 00:01:31,495
+flutuante para a profundidade,
+
+25
+00:01:31,495 --> 00:01:34,467
+inteiros simples para rótulos como identificadores de objeto.
+
+26
+00:01:34,467 --> 00:01:39,527
+Os canais se agrupam em camadas pelo nome — o passe de beleza aqui,
+
+27
+00:01:39,527 --> 00:01:42,056
+a contribuição de uma luz ali —
+
+28
+00:01:42,056 --> 00:01:46,032
+e um compositor pode rebalancear uma camada sem renderizar de novo.
+
+29
+00:01:46,032 --> 00:01:50,053
+O cabeçalho é um caderno também: ele pode carregar a posição da câmera,
+
+30
+00:01:50,053 --> 00:01:51,909
+a gradação de cor do dia,
+
+31
+00:01:51,909 --> 00:01:54,693
+uma nota nomeando quais primários significam o seu vermelho,
+
+32
+00:01:54,693 --> 00:01:56,858
+o seu verde e o seu azul.
+
+33
+00:01:56,858 --> 00:02:01,032
+Deixe essa nota de fora, e os leitores presumem Rec.709.
+
+34
+00:02:01,783 --> 00:02:04,174
+Os pixels podem ser dispostos de duas maneiras.
+
+35
+00:02:04,174 --> 00:02:07,535
+Como linhas de varredura: fileira após fileira, de cima para baixo,
+
+36
+00:02:07,535 --> 00:02:09,674
+do jeito que um quadro é lido.
+
+37
+00:02:09,674 --> 00:02:12,417
+Ou como blocos: uma grade de pequenos retângulos,
+
+38
+00:02:12,417 --> 00:02:17,218
+para que um programa possa pular direto para o pedaço de que ele precisa.
+
+39
+00:02:17,218 --> 00:02:22,410
+Um arquivo em blocos também pode carregar cópias menores — toda a cadeia mip,
+
+40
+00:02:22,410 --> 00:02:23,522
+no mesmo arquivo.
+
+41
+00:02:23,522 --> 00:02:27,365
+E desde dois mil e treze, um arquivo pode guardar várias imagens —
+
+42
+00:02:27,365 --> 00:02:30,913
+cada uma com os seus próprios canais e a sua própria compressão.
+
+43
+00:02:30,913 --> 00:02:34,674
+Alguns pixels se recusam a guardar um único valor.
+
+44
+00:02:34,674 --> 00:02:37,565
+Um pixel profundo carrega uma lista de amostras,
+
+45
+00:02:37,565 --> 00:02:41,902
+cada uma na sua própria profundidade: fumaça na frente, o ator atrás,
+
+46
+00:02:41,902 --> 00:02:43,348
+o cenário atrás dele.
+
+47
+00:02:43,348 --> 00:02:48,044
+Componha imagens profundas, e as camadas se acomodam em ordem de profundidade —
+
+48
+00:02:48,044 --> 00:02:52,740
+sem mattes desenhados à mão, sem franjas onde as coisas transparentes se sobrepõem.
+
+49
+00:02:52,740 --> 00:02:57,892
+É a diferença entre uma fotografia da cena e um pequeno banco de dados dela.
+
+50
+00:02:58,624 --> 00:03:02,378
+Arquivos tão ricos seriam inutilizáveis se também fossem enormes,
+
+51
+00:03:02,378 --> 00:03:05,298
+então o formato comprime — com cuidado.
+
+52
+00:03:05,298 --> 00:03:09,298
+A maior parte da sua compressão é sem perdas: decodifique,
+
+53
+00:03:09,298 --> 00:03:11,298
+e cada número volta exato.
+
+54
+00:03:11,298 --> 00:03:16,006
+Em escaneamentos de filme com grão, o seu melhor esquema é uma wavelet chamada Piz:
+
+55
+00:03:16,006 --> 00:03:19,144
+os quadros descem a entre trinta e cinco e cinquenta
+
+56
+00:03:19,144 --> 00:03:21,341
+e cinco por cento do tamanho bruto.
+
+57
+00:03:21,341 --> 00:03:24,518
+A compressão zip funciona dezesseis linhas de varredura por vez;
+
+58
+00:03:24,518 --> 00:03:27,059
+a codificação por sequências serve para arte plana.
+
+59
+00:03:27,059 --> 00:03:31,494
+A prateleira com perdas é menor, e honesta sobre a sua troca.
+
+60
+00:03:31,494 --> 00:03:36,758
+O B44 empacota os dados meios a um fixo quarenta e quatro por cento —
+
+61
+00:03:36,758 --> 00:03:41,320
+o mesmo para cada quadro, rápido o bastante para tocar em tempo real.
+
+62
+00:03:41,320 --> 00:03:45,709
+O PXR24 corta os canais flutuantes para vinte e quatro bits,
+
+63
+00:03:45,709 --> 00:03:48,102
+e deixa os canais meios intocados.
+
+64
+00:03:48,102 --> 00:03:50,824
+E a DreamWorks depois contribuiu com o DWA,
+
+65
+00:03:50,824 --> 00:03:53,885
+um esquema com perdas e um botão de qualidade.
+
+66
+00:03:53,885 --> 00:03:56,266
+Por cima fica o próprio padrão:
+
+67
+00:03:56,266 --> 00:04:02,217
+o ACES guarda as suas imagens de produção como meios flutuantes em arquivos EXR —
+
+68
+00:04:02,217 --> 00:04:04,994
+este formato, usando uma etiqueta de nome.
+
+69
+00:04:04,994 --> 00:04:09,472
+O instinto por trás do episódio anterior é mais velho do que tudo isso.
+
+70
+00:04:09,472 --> 00:04:11,349
+Anos antes do OpenEXR,
+
+71
+00:04:11,349 --> 00:04:17,916
+o formato de imagem Radiance já compartilhava um único expoente entre três canais de
+
+72
+00:04:17,916 --> 00:04:18,385
+cor.
+
+73
+00:04:18,385 --> 00:04:19,928
+Guarde essa forma.
+
+74
+00:04:19,928 --> 00:04:23,928
+Ela voltou — encolhida dentro de uma textura de GPU.
+
+75
+00:04:23,928 --> 00:04:30,694
+Onde tudo que o hardware oferece é uma textura comum de oito bits e um canal alfa,
+
+76
+00:04:30,694 --> 00:04:33,081
+você contrabandeia a faixa nessa forma.
+
+77
+00:04:33,081 --> 00:04:35,646
+Isso foi o RGBM.
+
+78
+00:04:35,646 --> 00:04:38,254
+Este formato nunca precisa contrabandear.
+
+79
+00:04:38,254 --> 00:04:43,892
+A última palavra da seção pertence à faixa que o próprio hardware comprime —
+
+80
+00:04:43,892 --> 00:04:46,711
+e é aí que entra o BC6H.

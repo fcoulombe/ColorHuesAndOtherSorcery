@@ -1,0 +1,275 @@
+1
+00:00:00,000 --> 00:00:04,391
+L'aumento della nitidezza ha un nome al contrario, e il nome è un fossile.
+
+2
+00:00:04,391 --> 00:00:08,352
+La tecnica si chiama maschera di contrasto, dalla camera oscura:
+
+3
+00:00:08,352 --> 00:00:14,294
+un fotografo copiava a contatto un negativo in un positivo sfocato — non nitido —
+
+4
+00:00:14,294 --> 00:00:18,652
+poi metteva i due a sandwich e stampava attraverso la pila.
+
+5
+00:00:18,652 --> 00:00:22,924
+Il positivo sfocato cancella l'informazione ampia e lenta del negativo
+
+6
+00:00:22,924 --> 00:00:28,478
+e lascia in piedi il dettaglio fine, così la stampa esce più croccante.
+
+7
+00:00:28,478 --> 00:00:30,435
+Non viene creato alcun dettaglio.
+
+8
+00:00:30,435 --> 00:00:36,619
+Ciò che fa è esagerare le differenze che ci sono già, dove la luminosità cambia —
+
+9
+00:00:36,619 --> 00:00:42,029
+i bordi — finché l'immagine non si legge come più nitida per un occhio
+
+10
+00:00:42,029 --> 00:00:44,348
+che giudica la nitidezza esattamente lì.
+
+11
+00:00:44,348 --> 00:00:47,635
+La versione digitale mantiene la ricetta della camera oscura
+
+12
+00:00:47,635 --> 00:00:51,287
+e abbandona le lastre di vetro: sfoca una copia dell'immagine,
+
+13
+00:00:51,287 --> 00:00:55,304
+confrontalo con l'originale e lascia che la differenza faccia il lavoro.
+
+14
+00:00:55,304 --> 00:00:59,152
+Il confronto è aritmetica, e sta in una riga.
+
+15
+00:00:59,818 --> 00:01:01,905
+Ecco l'intero calcolo.
+
+16
+00:01:01,905 --> 00:01:06,079
+Prendi l'originale e sottrai il suo gemello sfocato.
+
+17
+00:01:06,079 --> 00:01:11,335
+Ciò che resta è uno strato di dettaglio: zero dove l'immagine è piatta —
+
+18
+00:01:11,335 --> 00:01:15,840
+e grande dove l'originale custodisce struttura fine che la sfocatura ha rimosso.
+
+19
+00:01:15,840 --> 00:01:20,035
+Moltiplica la differenza per una forza e sommala di nuovo.
+
+20
+00:01:20,035 --> 00:01:25,709
+Nitido uguale originale, più originale meno sfocato, per quantità.
+
+21
+00:01:25,709 --> 00:01:29,468
+A cavallo di un bordo, la ricetta esagera di proposito:
+
+22
+00:01:29,468 --> 00:01:33,602
+il lato chiaro spinto più chiaro, il lato scuro più scuro,
+
+23
+00:01:33,602 --> 00:01:36,609
+e il gradino tra loro più ripido —
+
+24
+00:01:36,609 --> 00:01:39,992
+che è precisamente ciò che l'occhio legge come nitidezza.
+
+25
+00:01:39,992 --> 00:01:43,036
+Vista attraverso la lente di questa sezione,
+
+26
+00:01:43,036 --> 00:01:46,514
+la maschera di contrasto è ancora un kernel:
+
+27
+00:01:46,514 --> 00:01:50,862
+la ricetta collassa in una sola griglia — l'identità, potenziata,
+
+28
+00:01:50,862 --> 00:01:52,166
+meno una gaussiana.
+
+29
+00:01:52,166 --> 00:01:57,339
+La griglia di nitidezza in scatola dell'episodio dei kernel — cinque al centro,
+
+30
+00:01:57,339 --> 00:02:00,522
+meno uno intorno — è esattamente questa ricetta,
+
+31
+00:02:00,522 --> 00:02:05,296
+con una sfocatura a forma di croce e la forza piegata dentro.
+
+32
+00:02:05,296 --> 00:02:09,321
+E la sfocatura dentro è la gaussiana dell'episodio scorso,
+
+33
+00:02:09,321 --> 00:02:11,557
+la cui larghezza conta altrettanto.
+
+34
+00:02:11,557 --> 00:02:13,470
+È a questo che servono le manopole.
+
+35
+00:02:14,175 --> 00:02:18,492
+Ogni strumento di maschera di contrasto offre le stesse tre manopole,
+
+36
+00:02:18,492 --> 00:02:21,240
+e ciascuna protegge da un fallimento diverso.
+
+37
+00:02:21,240 --> 00:02:23,739
+La quantità è la forza dell'esagerazione —
+
+38
+00:02:23,739 --> 00:02:28,023
+quanto i due lati di un bordo vengono spinti lontani l'uno dall'altro.
+
+39
+00:02:28,023 --> 00:02:32,066
+La quantità cambia la dimensione dell'effetto, non la sua larghezza.
+
+40
+00:02:32,066 --> 00:02:35,816
+Il raggio è la larghezza: imposta la scala della sfocatura,
+
+41
+00:02:35,816 --> 00:02:41,066
+che decide quanto larghi diventano gli orli chiari e scuri accanto a un bordo.
+
+42
+00:02:41,066 --> 00:02:44,501
+Da mezzo pixel a due pixel va bene per il dettaglio fine.
+
+43
+00:02:44,501 --> 00:02:49,768
+Spingi il raggio in alto e gli orli si ingrossano in aloni —
+
+44
+00:02:49,768 --> 00:02:53,414
+il contorno luminoso che tradisce le fotografie troppo accentuate.
+
+45
+00:02:53,414 --> 00:02:55,392
+La soglia è il guardiano:
+
+46
+00:02:55,392 --> 00:02:59,349
+la differenza minima di luminosità che verrà accentuata del tutto.
+
+47
+00:02:59,349 --> 00:03:04,169
+Impostala sopra lo zero e le variazioni gentili — pelle, cielo —
+
+48
+00:03:04,169 --> 00:03:08,588
+vengono lasciate in pace, mentre i bordi veri si qualificano ancora.
+
+49
+00:03:08,588 --> 00:03:13,985
+La soglia esiste perché la ricetta non sa distinguere il dettaglio dal rumore,
+
+50
+00:03:13,985 --> 00:03:16,892
+e senza un cancello accentua entrambi, allegramente.
+
+51
+00:03:17,642 --> 00:03:21,359
+L'esagerazione è l'effetto e l'artefatto in uno.
+
+52
+00:03:21,359 --> 00:03:21,809
+Forte,
+
+53
+00:03:21,809 --> 00:03:29,465
+disegna un orlo chiaro lungo un lato di ogni bordo e un orlo scuro lungo l'altro —
+
+54
+00:03:29,465 --> 00:03:33,968
+aloni — e amplifica il rumore, macchiando cieli e ombre.
+
+55
+00:03:33,968 --> 00:03:37,380
+Le difese sono le manopole, più due raffinatezze:
+
+56
+00:03:37,380 --> 00:03:39,940
+accentua solo il canale di luminosità,
+
+57
+00:03:39,940 --> 00:03:43,352
+così i bordi non fanno crescere frange colorate;
+
+58
+00:03:43,352 --> 00:03:49,325
+oppure accentua solo dove un passaggio di rilevamento dei bordi trova bordi veri —
+
+59
+00:03:49,325 --> 00:03:53,164
+la nitidezza intelligente, e l'intero argomento del prossimo episodio.
+
+60
+00:03:53,164 --> 00:03:55,772
+Vale la pena tracciare un contrasto.
+
+61
+00:03:55,772 --> 00:04:01,294
+La maschera di contrasto accentua alla cieca: non suppone nulla sulla sfocatura.
+
+62
+00:04:01,294 --> 00:04:04,655
+La deconvoluzione cerca di invertire una sfocatura nota —
+
+63
+00:04:04,655 --> 00:04:09,510
+una funzione di diffusione del punto misurata — e può recuperare dettaglio davvero,
+
+64
+00:04:09,510 --> 00:04:12,124
+a un prezzo molto più alto —
+
+65
+00:04:12,124 --> 00:04:15,859
+l'approccio che ha riparato le prime immagini difettose di Hubble.
+
+66
+00:04:15,859 --> 00:04:22,691
+E la ricetta si allunga: gira il raggio in alto e abbassa la quantità,
+
+67
+00:04:22,691 --> 00:04:26,595
+e la stessa aritmetica diventa contrasto locale —
+
+68
+00:04:26,595 --> 00:04:30,012
+ampia separazione tonale invece di dettaglio fine.
+
+69
+00:04:30,012 --> 00:04:34,577
+Poi, i kernel smettono di lucidare i bordi e cominciano a segnalarli.

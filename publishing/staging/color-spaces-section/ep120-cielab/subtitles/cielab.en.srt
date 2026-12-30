@@ -1,0 +1,263 @@
+1
+00:00:00,000 --> 00:00:02,348
+XYZ, from earlier in this series,
+
+2
+00:00:02,348 --> 00:00:05,283
+counts light the way a meter does —
+
+3
+00:00:05,283 --> 00:00:09,435
+but a meter cannot tell you how different two colors look.
+
+4
+00:00:09,435 --> 00:00:13,326
+Two paint samples can sit the same distance apart in XYZ
+
+5
+00:00:13,326 --> 00:00:16,935
+and look like twins, or like strangers.
+
+6
+00:00:16,935 --> 00:00:19,804
+In 1976 the CIE —
+
+7
+00:00:19,804 --> 00:00:22,522
+the International Commission on Illumination —
+
+8
+00:00:22,522 --> 00:00:26,739
+published its answer: a space rebuilt from XYZ so
+
+9
+00:00:26,739 --> 00:00:29,609
+that distance itself would mean something.
+
+10
+00:00:29,609 --> 00:00:32,304
+Equal steps, anywhere in the space,
+
+11
+00:00:32,304 --> 00:00:35,435
+were meant to look equally different.
+
+12
+00:00:35,435 --> 00:00:41,217
+That space is CIELAB — almost always shortened to Lab.
+
+13
+00:00:41,217 --> 00:00:43,348
+It did not replace XYZ.
+
+14
+00:00:43,348 --> 00:00:45,587
+It bent XYZ — deliberately —
+
+15
+00:00:45,587 --> 00:00:48,696
+until the geometry matched the eye.
+
+16
+00:00:49,447 --> 00:00:52,273
+The recipe starts with a reference white:
+
+17
+00:00:52,273 --> 00:00:55,425
+the XYZ of the light you call white —
+
+18
+00:00:55,425 --> 00:00:59,904
+daylight D65 for screens, D50 in printing.
+
+19
+00:00:59,904 --> 00:01:03,164
+Divide each value by its white counterpart,
+
+20
+00:01:03,164 --> 00:01:08,273
+then pass all three ratios through the same bend: a cube root.
+
+21
+00:01:08,273 --> 00:01:12,838
+The cube root squeezes big ratios and stretches small ones,
+
+22
+00:01:12,838 --> 00:01:16,686
+mimicking how lightness perception itself compresses.
+
+23
+00:01:16,686 --> 00:01:19,708
+Near black the cube root grows too steep,
+
+24
+00:01:19,708 --> 00:01:24,056
+so below a threshold the bend hands over to a straight line —
+
+25
+00:01:24,056 --> 00:01:26,773
+the two pieces meet exactly.
+
+26
+00:01:26,773 --> 00:01:30,056
+From the three bent ratios come the coordinates.
+
+27
+00:01:30,056 --> 00:01:31,751
+L star, lightness,
+
+28
+00:01:31,751 --> 00:01:36,273
+runs from zero for black to one hundred for the reference white.
+
+29
+00:01:36,273 --> 00:01:40,425
+A star runs from green at its negative end to red at its
+
+30
+00:01:40,425 --> 00:01:41,664
+positive.
+
+31
+00:01:41,664 --> 00:01:44,295
+B star runs from blue to yellow.
+
+32
+00:01:44,295 --> 00:01:48,208
+Two opponent axes — no color is ever reddish-green,
+
+33
+00:01:48,208 --> 00:01:50,034
+or bluish-yellow,
+
+34
+00:01:50,034 --> 00:01:54,012
+and Lab's axes are built on exactly that fact of vision.
+
+35
+00:01:54,760 --> 00:01:57,760
+Because the axes share one bent scale,
+
+36
+00:01:57,760 --> 00:02:00,608
+a difference in Lab is a single number:
+
+37
+00:02:00,608 --> 00:02:03,521
+the straight-line distance between the two points —
+
+38
+00:02:03,521 --> 00:02:04,934
+Delta E.
+
+39
+00:02:04,934 --> 00:02:09,130
+One unit of it was designed to be about the smallest difference a
+
+40
+00:02:09,130 --> 00:02:11,195
+careful eye can catch;
+
+41
+00:02:11,195 --> 00:02:15,086
+two or three units is where a customer starts complaining.
+
+42
+00:02:15,086 --> 00:02:19,390
+So Lab became the working ruler of the color industries.
+
+43
+00:02:19,390 --> 00:02:21,499
+A paint plant, a textile mill
+
+44
+00:02:21,499 --> 00:02:25,499
+and a print shop can all argue about a batch in the same
+
+45
+00:02:25,499 --> 00:02:27,303
+numbers, measured on instruments,
+
+46
+00:02:27,303 --> 00:02:30,651
+without shipping samples around the world.
+
+47
+00:02:30,651 --> 00:02:33,347
+Color management routes through it as well:
+
+48
+00:02:33,347 --> 00:02:37,869
+Lab is the profile connection space at the center of the ICC
+
+49
+00:02:37,869 --> 00:02:42,325
+system — the neutral ground every profile translates through.
+
+50
+00:02:43,079 --> 00:02:44,731
+The ruler bends, though.
+
+51
+00:02:44,731 --> 00:02:47,122
+Lab's uniformity is approximate,
+
+52
+00:02:47,122 --> 00:02:52,253
+and it fails most visibly in the blues: in 1995, Hung
+
+53
+00:02:52,253 --> 00:02:56,427
+and Berns measured lines of constant perceived hue inside
+
+54
+00:02:56,427 --> 00:02:59,296
+Lab and watched them curve —
+
+55
+00:02:59,296 --> 00:03:01,818
+hold the hue angle fixed in the blue region
+
+56
+00:03:01,818 --> 00:03:04,927
+and the color you see drifts toward purple
+
+57
+00:03:04,927 --> 00:03:07,688
+as it grows more saturated.
+
+58
+00:03:07,688 --> 00:03:10,905
+The numbers also mean nothing without their white:
+
+59
+00:03:10,905 --> 00:03:15,209
+the same sample computes to different Lab values under D65
+
+60
+00:03:15,209 --> 00:03:21,905
+and D50, so a Lab value quoted alone is only half a specification.
+
+61
+00:03:21,905 --> 00:03:24,883
+The patches came as better difference formulas —
+
+62
+00:03:24,883 --> 00:03:29,514
+CIEDE2000 scores differences inside Lab
+
+63
+00:03:29,514 --> 00:03:32,492
+while forgiving its worst bends.
+
+64
+00:03:32,492 --> 00:03:35,427
+And the CIE published a sibling the same year,
+
+65
+00:03:35,427 --> 00:03:38,905
+for colors made of light rather than paint.
+
+66
+00:03:38,905 --> 00:03:40,188
+That sibling is next.

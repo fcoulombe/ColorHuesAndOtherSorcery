@@ -1,0 +1,231 @@
+1
+00:00:10,000 --> 00:00:15,025
+Commencez par l'échec que cette série a déjà rencontré : dans CIELAB,
+
+2
+00:00:15,025 --> 00:00:17,957
+la teinte ne reste pas en place.
+
+3
+00:00:17,957 --> 00:00:20,552
+Maintenez l'angle de teinte fixe dans les bleus
+
+4
+00:00:20,552 --> 00:00:23,147
+et poussez la couleur vers plus de saturation,
+
+5
+00:00:23,147 --> 00:00:26,391
+et le bleu que vous voyez dérive vers le violet.
+
+6
+00:00:26,391 --> 00:00:30,411
+Un espace peut réussir presque parfaitement la clarté et la distance et échouer
+
+7
+00:00:30,411 --> 00:00:31,648
+quand même ici :
+
+8
+00:00:31,648 --> 00:00:35,978
+la teinte est ce que votre œil suit en premier le long d'un dégradé.
+
+9
+00:00:35,978 --> 00:00:40,598
+Dans les années 1990, Hung et Berns ont mesuré cette dérive —
+
+10
+00:00:40,598 --> 00:00:45,217
+des lignes de teinte perçue constante, dessinées courbes à l'intérieur de Lab.
+
+11
+00:00:45,217 --> 00:00:50,217
+Fritz Ebner et Mark Fairchild ont entrepris de corriger exactement cela.
+
+12
+00:00:50,217 --> 00:00:53,044
+Leur espace, publié en 1998, est IPT —
+
+13
+00:00:53,044 --> 00:00:57,639
+et il a un travail au-dessus de tous les autres : les couleurs
+
+14
+00:00:57,639 --> 00:01:02,586
+qui ont l'air d'une seule teinte doivent se trouver sur une seule ligne droite
+
+15
+00:01:02,586 --> 00:01:04,000
+partant de l'axe neutre.
+
+16
+00:01:04,745 --> 00:01:06,919
+Les lettres nomment la recette.
+
+17
+00:01:06,919 --> 00:01:12,663
+I est l'intensité, la dimension de clarté ; P est la dimension rouge-vert,
+
+18
+00:01:12,663 --> 00:01:18,407
+dominée par la réponse protane — la dimension que les protanopes perdent ;
+
+19
+00:01:18,407 --> 00:01:23,267
+et T est la dimension jaune-bleu, nommée d'après la réponse tritane.
+
+20
+00:01:23,267 --> 00:01:27,050
+Le nom se lit aussi comme Image Processing Transform — à propos,
+
+21
+00:01:27,050 --> 00:01:32,093
+car il a été conçu pour être utilisé, pour des travaux comme le mappage de gamut.
+
+22
+00:01:32,093 --> 00:01:38,049
+Partez de XYZ, déjà adapté à la lumière du jour D65.
+
+23
+00:01:38,049 --> 00:01:42,609
+Une matrice de Hunt-Pointer-Estevez transforme XYZ en LMS,
+
+24
+00:01:42,609 --> 00:01:46,028
+des signaux modélisés sur les cônes.
+
+25
+00:01:46,028 --> 00:01:52,276
+Chaque réponse est élevée à la puissance signée 0,43 — le signe est gardé,
+
+26
+00:01:52,276 --> 00:01:53,615
+la taille comprimée.
+
+27
+00:01:53,615 --> 00:01:59,694
+Une matrice finale les mélange en I, P et T : I va de zéro à un,
+
+28
+00:01:59,694 --> 00:02:03,984
+et P et T vont approximativement de moins un à plus un.
+
+29
+00:02:04,737 --> 00:02:05,824
+Maintenant, le test.
+
+30
+00:02:05,824 --> 00:02:10,100
+Prenez un dégradé de couleurs qui ont toutes l'air d'une seule teinte,
+
+31
+00:02:10,100 --> 00:02:14,020
+seulement de plus en plus saturées, et tracez où elles atterrissent.
+
+32
+00:02:14,020 --> 00:02:20,607
+Dans le plan a* b* de Lab, la ligne se courbe — surtout dans les bleus.
+
+33
+00:02:20,607 --> 00:02:22,424
+Dans le plan P–T d'IPT,
+
+34
+00:02:22,424 --> 00:02:26,784
+le même dégradé atterrit sur une ligne droite partant du centre neutre,
+
+35
+00:02:26,784 --> 00:02:32,597
+parce que l'espace a été ajusté à ces données : les mesures de Hung et Berns,
+
+36
+00:02:32,597 --> 00:02:35,867
+et les ensembles de teinte constante d'Ebner et Fairchild.
+
+37
+00:02:35,867 --> 00:02:40,174
+Sur ces tests, il a égalé les corrections de teinte basées sur des tables,
+
+38
+00:02:40,174 --> 00:02:42,020
+construites directement à partir des données.
+
+39
+00:02:42,020 --> 00:02:45,237
+La correction n'a pas cassé le reste : la clarté,
+
+40
+00:02:45,237 --> 00:02:48,776
+la chroma et l'espacement de Munsell étaient des contrôles de conception,
+
+41
+00:02:48,776 --> 00:02:50,063
+et ils ont tenu.
+
+42
+00:02:50,063 --> 00:02:53,291
+Cette rectitude n'est pas cosmétique : un mappage de gamut
+
+43
+00:02:53,291 --> 00:02:58,134
+qui déplace une couleur le long d'une ligne de teinte courbée change la teinte qu'il
+
+44
+00:02:58,134 --> 00:02:58,780
+voulait protéger.
+
+45
+00:02:59,526 --> 00:03:04,830
+IPT n'est jamais devenu la norme de l'industrie que CIELAB est devenue.
+
+46
+00:03:04,830 --> 00:03:07,129
+Aucun système de profils ne passe par lui,
+
+47
+00:03:07,129 --> 00:03:10,004
+et la plupart des logiciels n'en ont jamais entendu parler.
+
+48
+00:03:10,004 --> 00:03:12,178
+Mais sa forme a survécu.
+
+49
+00:03:12,178 --> 00:03:18,016
+L'épisode précédent a rencontré son descendant : Dolby a pris la structure d'IPT —
+
+50
+00:03:18,016 --> 00:03:21,352
+des cônes, une puissance, des axes opposants —
+
+51
+00:03:21,352 --> 00:03:25,939
+et l'a reconstruite pour la vidéo HDR sous le nom d'ICtCp.
+
+52
+00:03:25,939 --> 00:03:30,659
+Et OKLab, plus tôt dans cet atlas, suit la même architecture,
+
+53
+00:03:30,659 --> 00:03:35,809
+son comportement de teinte ajusté dans la même tradition de teinte constante.
+
+54
+00:03:35,809 --> 00:03:40,396
+C'est une longue ombre pour un espace que presque personne ne distribue.
+
+55
+00:03:40,396 --> 00:03:43,385
+IPT fait aussi une omission délibérée :
+
+56
+00:03:43,385 --> 00:03:47,656
+il suppose que l'adaptation est traitée avant qu'il ne commence.
+
+57
+00:03:47,656 --> 00:03:51,633
+Modéliser les conditions d'observation elles-mêmes est un travail plus grand —
+
+58
+00:03:51,633 --> 00:03:54,526
+et ce travail est le prochain : CAM16.

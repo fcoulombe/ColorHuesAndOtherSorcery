@@ -1,0 +1,283 @@
+1
+00:00:00,000 --> 00:00:05,959
+Uma imagem, armazenada simplesmente, é só números: um valor para cada pixel,
+
+2
+00:00:05,959 --> 00:00:09,435
+vermelho, verde e azul, linha após linha.
+
+3
+00:00:09,435 --> 00:00:12,674
+Isso é honesto, e é enorme.
+
+4
+00:00:12,674 --> 00:00:17,140
+Um codec é o par de programas que cuida desse tamanho:
+
+5
+00:00:17,140 --> 00:00:21,199
+o codificador reescreve os números simples em uma forma menor,
+
+6
+00:00:21,199 --> 00:00:23,635
+seguindo um conjunto fixo de regras,
+
+7
+00:00:23,635 --> 00:00:28,913
+e o decodificador segue as mesmas regras ao contrário para reconstruir a imagem.
+
+8
+00:00:28,913 --> 00:00:33,522
+Codec é simplesmente codificador e decodificador ditos em uma palavra.
+
+9
+00:00:33,522 --> 00:00:36,783
+As regras importam mais do que qualquer um dos dois programas.
+
+10
+00:00:36,783 --> 00:00:39,075
+Se dois programas seguem as mesmas regras,
+
+11
+00:00:39,075 --> 00:00:42,678
+eles podem conversar entre si através de décadas e de máquinas,
+
+12
+00:00:42,678 --> 00:00:46,935
+e a forma menor se torna um formato em que outros podem confiar.
+
+13
+00:00:46,935 --> 00:00:50,870
+Tudo aqui é uma variação dessa barganha.
+
+14
+00:00:50,870 --> 00:00:54,761
+Mas a barganha vem em dois tipos muito diferentes.
+
+15
+00:00:54,761 --> 00:00:58,974
+Um tipo promete cada número de volta, exatamente como entrou;
+
+16
+00:00:58,974 --> 00:01:03,609
+o outro tipo promete apenas uma imagem que parece a mesma.
+
+17
+00:01:03,609 --> 00:01:05,761
+Não são a mesma promessa de forma alguma.
+
+18
+00:01:06,447 --> 00:01:09,382
+Um codec sem perdas não perde nada.
+
+19
+00:01:09,382 --> 00:01:14,193
+Decodifique sua saída, e você recupera os números originais, bit a bit,
+
+20
+00:01:14,193 --> 00:01:16,599
+pixel a pixel, todas as vezes.
+
+21
+00:01:16,599 --> 00:01:20,643
+Essa é a promessa certa para um trabalho que você vai editar de novo.
+
+22
+00:01:20,643 --> 00:01:24,056
+Um codec com perdas perde algo de propósito.
+
+23
+00:01:24,056 --> 00:01:29,094
+Decodifique sua saída, e você obtém números próximos do original, mas não iguais,
+
+24
+00:01:29,094 --> 00:01:34,133
+e a diferença se foi para sempre: codifique de novo a imagem decodificada,
+
+25
+00:01:34,133 --> 00:01:36,458
+e você perde um pouco mais.
+
+26
+00:01:36,458 --> 00:01:40,512
+Isso parece um defeito, e usado sem cuidado, é.
+
+27
+00:01:40,512 --> 00:01:44,447
+Mas a perda também é toda a fonte do seu poder.
+
+28
+00:01:44,447 --> 00:01:47,774
+Um codificador sem perdas só pode remover desperdício:
+
+29
+00:01:47,774 --> 00:01:50,686
+padrões que ele pode descrever mais brevemente.
+
+30
+00:01:50,686 --> 00:01:53,782
+Um codificador com perdas também pode remover informação,
+
+31
+00:01:53,782 --> 00:01:58,425
+e informação é a maior parte do que uma fotografia é feita.
+
+32
+00:01:58,425 --> 00:02:01,764
+Assim, arquivos com perdas podem ser muitas vezes menores,
+
+33
+00:02:01,764 --> 00:02:03,990
+a um custo que você escolhe.
+
+34
+00:02:03,990 --> 00:02:08,830
+Aumente a qualidade, guarde mais, pague mais bytes; diminua, pague menos,
+
+35
+00:02:08,830 --> 00:02:14,990
+até que o dano aparece — cada codec fica em algum lugar nessa linha.
+
+36
+00:02:15,803 --> 00:02:19,520
+A compressão funciona, para começar, porque uma imagem não é aleatória.
+
+37
+00:02:19,520 --> 00:02:22,346
+Imagens reais são cheias de redundância.
+
+38
+00:02:22,346 --> 00:02:28,114
+Pixels vizinhos costumam ser próximos em valor: céus, paredes e pele mudam devagar,
+
+39
+00:02:28,114 --> 00:02:32,107
+e bordas nítidas são a exceção, não a regra.
+
+40
+00:02:32,107 --> 00:02:37,107
+Isso é redundância espacial, a semelhança dentro de uma mesma imagem.
+
+41
+00:02:37,107 --> 00:02:38,837
+Há também redundância estatística:
+
+42
+00:02:38,837 --> 00:02:43,593
+alguns valores e padrões aparecem com muito mais frequência que outros,
+
+43
+00:02:43,593 --> 00:02:48,781
+então ganham códigos mais curtos, enquanto os raros pagam o preço cheio.
+
+44
+00:02:48,781 --> 00:02:53,629
+A compressão sem perdas vive inteiramente desses dois tipos de desperdício.
+
+45
+00:02:53,629 --> 00:02:57,607
+A compressão com perdas adiciona uma terceira alavanca: a percepção.
+
+46
+00:02:57,607 --> 00:03:02,663
+Ele é muito mais sensível ao brilho do que ao detalhe fino de cor,
+
+47
+00:03:02,663 --> 00:03:05,912
+e a formas amplas do que a textura fina.
+
+48
+00:03:05,912 --> 00:03:10,420
+Então um codificador com perdas gasta seus bits onde o olho é rigoroso,
+
+49
+00:03:10,420 --> 00:03:12,846
+e os economiza onde o olho perdoa.
+
+50
+00:03:12,846 --> 00:03:16,929
+Compressão não é mágica: uma conta cuidadosa do que uma imagem repete,
+
+51
+00:03:16,929 --> 00:03:19,651
+e do que o espectador não vai perceber.
+
+52
+00:03:20,408 --> 00:03:22,027
+Codecs diferem nos detalhes,
+
+53
+00:03:22,027 --> 00:03:27,694
+mas a maioria dos codecs de imagem com perdas segue uma mesma receita compartilhada,
+
+54
+00:03:27,694 --> 00:03:28,908
+em quatro passos.
+
+55
+00:03:28,908 --> 00:03:34,506
+Primeiro, dividir a imagem em blocos pequenos e trabalhar um bloco por vez,
+
+56
+00:03:34,506 --> 00:03:37,951
+porque a semelhança é mais forte de perto.
+
+57
+00:03:37,951 --> 00:03:42,424
+Segundo, transformar cada bloco: reescrever seus pixels como coeficientes,
+
+58
+00:03:42,424 --> 00:03:48,886
+a maioria descrevendo uma mudança ampla e suave, alguns descrevendo o detalhe fino.
+
+59
+00:03:48,886 --> 00:03:54,536
+Uma boa transformada concentra a energia de um bloco típico em um punhado de
+
+60
+00:03:54,536 --> 00:03:55,343
+coeficientes grandes.
+
+61
+00:03:55,343 --> 00:03:56,408
+Terceiro, quantizar:
+
+62
+00:03:56,408 --> 00:04:01,734
+dividir esses coeficientes por tamanhos de passo escolhidos e arredondar.
+
+63
+00:04:01,734 --> 00:04:03,909
+Este é o passo com perda,
+
+64
+00:04:03,909 --> 00:04:07,535
+o único lugar onde a informação é jogada fora deliberadamente,
+
+65
+00:04:07,535 --> 00:04:11,886
+de forma grosseira para o detalhe fino, suavemente para as formas amplas.
+
+66
+00:04:11,886 --> 00:04:16,973
+Quarto, codificar por entropia o que resta: valores comuns em códigos curtos,
+
+67
+00:04:16,973 --> 00:04:20,365
+raros em códigos mais longos, sem perder nada.
+
+68
+00:04:20,365 --> 00:04:22,691
+Guarde essa receita.
+
+69
+00:04:22,691 --> 00:04:25,419
+Nós a encontraremos primeiro em imagens fixas,
+
+70
+00:04:25,419 --> 00:04:30,487
+depois nas texturas comprimidas que uma GPU amostra diretamente, e depois no vídeo,
+
+71
+00:04:30,487 --> 00:04:33,995
+onde as mesmas ideias aprendem a usar o tempo.

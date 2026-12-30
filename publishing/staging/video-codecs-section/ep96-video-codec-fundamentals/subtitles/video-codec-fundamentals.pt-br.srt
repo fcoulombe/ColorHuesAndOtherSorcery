@@ -1,0 +1,287 @@
+1
+00:00:00,000 --> 00:00:05,426
+Comece pela maneira óbvia: pegue um codec de imagem estática — uma imagem por vez,
+
+2
+00:00:05,426 --> 00:00:09,043
+como o JPEG — e rode-o trinta vezes por segundo.
+
+3
+00:00:09,043 --> 00:00:10,174
+Funciona.
+
+4
+00:00:10,174 --> 00:00:14,022
+Também é um desperdício, porque quase nada mudou.
+
+5
+00:00:14,022 --> 00:00:16,783
+A parede atrás de quem fala é a mesma parede.
+
+6
+00:00:16,783 --> 00:00:21,587
+A mesa, a luz da janela, a maioria dos rostos: quadro após quadro,
+
+7
+00:00:21,587 --> 00:00:26,761
+os mesmos pixels chegam, e um codec de imagem estática os descreve de novo,
+
+8
+00:00:26,761 --> 00:00:28,239
+por inteiro, toda vez.
+
+9
+00:00:28,239 --> 00:00:34,071
+Numa imagem estática, a redundância vive dentro da imagem — áreas suaves,
+
+10
+00:00:34,071 --> 00:00:35,043
+padrões repetidos.
+
+11
+00:00:35,043 --> 00:00:40,043
+A redundância no vídeo vive principalmente entre as imagens, no tempo.
+
+12
+00:00:40,043 --> 00:00:43,196
+Então um codec de vídeo faz uma pergunta diferente.
+
+13
+00:00:43,196 --> 00:00:45,413
+Não: como é este quadro?
+
+14
+00:00:45,413 --> 00:00:49,613
+Mas: o que mudou desde o último — e o decodificador,
+
+15
+00:00:49,613 --> 00:00:54,576
+que já detém esse último quadro, pode reconstruir este a partir da resposta?
+
+16
+00:00:54,576 --> 00:00:57,304
+Envie a mudança, não a imagem.
+
+17
+00:00:57,304 --> 00:01:00,381
+Essa troca é a maior parte da compressão de vídeo;
+
+18
+00:01:00,381 --> 00:01:05,304
+o que se segue torna a mudança o menor e o mais barato de descrever possível.
+
+19
+00:01:06,039 --> 00:01:09,343
+Essa maquinaria separa os quadros em três tipos.
+
+20
+00:01:09,343 --> 00:01:15,465
+Um quadro I — I de intra, codificado dentro de si mesmo — é uma imagem completa,
+
+21
+00:01:15,465 --> 00:01:20,506
+comprimida como uma imagem estática: ele não precisa de nada de nenhum outro quadro,
+
+22
+00:01:20,506 --> 00:01:23,387
+então um decodificador pode começar ali, a frio.
+
+23
+00:01:23,387 --> 00:01:26,930
+Ele também é, de longe, o maior tipo.
+
+24
+00:01:26,930 --> 00:01:31,561
+Um quadro P, predito, não armazena nenhuma imagem inteira.
+
+25
+00:01:31,561 --> 00:01:36,517
+Ele olha para trás: um rearranjo dos quadros anteriores, mais correções.
+
+26
+00:01:36,517 --> 00:01:39,761
+Um quadro B, bidirecional, olha para os dois lados,
+
+27
+00:01:39,761 --> 00:01:43,726
+pegando emprestado de um quadro antes e de um quadro depois,
+
+28
+00:01:43,726 --> 00:01:47,691
+às vezes tirando a média dos dois palpites em um melhor.
+
+29
+00:01:47,691 --> 00:01:53,865
+Ao escolher o lado que combina melhor, um quadro B costuma ser o menor dos três.
+
+30
+00:01:53,865 --> 00:01:57,361
+O padrão é uma barganha repetida por todo o vídeo:
+
+31
+00:01:57,361 --> 00:02:02,256
+os quadros que carregam menos informação são os que mais se apoiam nos vizinhos.
+
+32
+00:02:02,256 --> 00:02:05,669
+Um quadro I fica sozinho e paga o preço cheio.
+
+33
+00:02:05,669 --> 00:02:08,249
+Quadros P e B pagam apenas pelo
+
+34
+00:02:08,249 --> 00:02:11,566
+que suas referências não podem dizer ao decodificador —
+
+35
+00:02:11,566 --> 00:02:13,409
+referências são gratuitas para reutilizar.
+
+36
+00:02:14,186 --> 00:02:16,969
+Como um quadro se apoia em outro?
+
+37
+00:02:16,969 --> 00:02:18,403
+Bloco a bloco.
+
+38
+00:02:18,403 --> 00:02:23,224
+O codificador corta a imagem em blocos e procura num quadro de referência,
+
+39
+00:02:23,224 --> 00:02:28,417
+para cada bloco, o trecho que combina melhor — um rosto deslocado seis pixels,
+
+40
+00:02:28,417 --> 00:02:30,643
+um carro dois pixels para baixo.
+
+41
+00:02:30,643 --> 00:02:33,556
+Essa busca é a estimação de movimento.
+
+42
+00:02:33,556 --> 00:02:38,943
+Seu resumo é um vetor de movimento — a instrução: pegue aquele trecho,
+
+43
+00:02:38,943 --> 00:02:40,186
+mova-o para cá.
+
+44
+00:02:40,186 --> 00:02:44,311
+Construí-lo a partir de trechos deslocados é a compensação de movimento;
+
+45
+00:02:44,311 --> 00:02:48,811
+o resultado é uma predição do quadro atual a partir de quadros
+
+46
+00:02:48,811 --> 00:02:50,686
+que o decodificador já tem.
+
+47
+00:02:50,686 --> 00:02:56,290
+Subtraia a predição do quadro real; o que resta — o residual — é enviado,
+
+48
+00:02:56,290 --> 00:03:00,773
+comprimido com as ferramentas de transformação de um codec de imagem estática.
+
+49
+00:03:00,773 --> 00:03:06,882
+Onde o palpite foi bom, o residual é quase vazio: plano, esparso, barato.
+
+50
+00:03:06,882 --> 00:03:11,625
+Onde a cena desafiou a predição — objetos novos entrando, luzes piscando,
+
+51
+00:03:11,625 --> 00:03:14,391
+detalhes finos fervilhando — o residual cresce,
+
+52
+00:03:14,391 --> 00:03:19,925
+e o codificador pode recorrer a codificar aquele bloco do zero, dentro do quadro.
+
+53
+00:03:19,925 --> 00:03:21,729
+O movimento é o palpite.
+
+54
+00:03:21,729 --> 00:03:24,251
+O residual é a correção.
+
+55
+00:03:24,251 --> 00:03:28,034
+A codificação de vídeo é a arte de manter a correção minúscula.
+
+56
+00:03:28,873 --> 00:03:34,619
+Os quadros são organizados num grupo de imagens — um GOP — de um quadro I,
+
+57
+00:03:34,619 --> 00:03:38,569
+passando por quadros P e B, até o próximo quadro I.
+
+58
+00:03:38,569 --> 00:03:41,916
+Essa estrutura define onde um reprodutor pode começar.
+
+59
+00:03:41,916 --> 00:03:45,199
+Aperte buscar, e a reprodução pousa num quadro I,
+
+60
+00:03:45,199 --> 00:03:47,388
+o único tipo que decodifica sozinho;
+
+61
+00:03:47,388 --> 00:03:51,764
+o resto decodifica para frente até que seu quadro possa ser mostrado.
+
+62
+00:03:51,764 --> 00:03:54,395
+As dependências também dobram o tempo.
+
+63
+00:03:54,395 --> 00:03:58,057
+Um quadro B precisa que um quadro futuro seja decodificado primeiro,
+
+64
+00:03:58,057 --> 00:04:02,384
+então os quadros viajam em ordem de decodificação, não em ordem de exibição,
+
+65
+00:04:02,384 --> 00:04:05,379
+e o reprodutor os reordena antes de mostrá-los —
+
+66
+00:04:05,379 --> 00:04:09,373
+uma espera que o vídeo ao vivo e interativo mal pode pagar.
+
+67
+00:04:09,373 --> 00:04:14,060
+Dependência significa que o dano também viaja: perca ou corrompa um quadro,
+
+68
+00:04:14,060 --> 00:04:17,966
+e cada quadro predito a partir dele herda o erro,
+
+69
+00:04:17,966 --> 00:04:21,090
+até o próximo quadro I cortar a corrente.
+
+70
+00:04:21,090 --> 00:04:26,743
+Grupos mais longos comprimem melhor, porque os quadros I são caros e distantes.
+
+71
+00:04:26,743 --> 00:04:31,677
+Grupos mais curtos buscam mais rápido, se recuperam mais cedo e atrasam menos.
+
+72
+00:04:31,677 --> 00:04:37,243
+Cada vídeo que você já assistiu é esse compromisso, feito por alguém, de propósito.

@@ -1,0 +1,387 @@
+1
+00:00:00,000 --> 00:00:04,457
+Heat a block of material that absorbs everything, and it glows:
+
+2
+00:00:04,457 --> 00:00:09,217
+dull red, then orange, then yellow-white, white, blue-white.
+
+3
+00:00:09,217 --> 00:00:11,304
+Physicists call it a black body;
+
+4
+00:00:11,304 --> 00:00:14,978
+because its glow depends on temperature alone,
+
+5
+00:00:14,978 --> 00:00:19,261
+its color can be named by that temperature, in kelvin — and
+
+6
+00:00:19,261 --> 00:00:23,087
+that naming became photography's ruler for the color
+
+7
+00:00:23,087 --> 00:00:24,870
+of light itself.
+
+8
+00:00:24,870 --> 00:00:28,739
+A candle flame glows at under two thousand kelvin.
+
+9
+00:00:28,739 --> 00:00:32,370
+A household bulb sits around two thousand seven hundred;
+
+10
+00:00:32,370 --> 00:00:36,304
+a studio tungsten lamp at three thousand two hundred.
+
+11
+00:00:36,304 --> 00:00:40,065
+Daylight at noon is near five thousand six hundred,
+
+12
+00:00:40,065 --> 00:00:43,804
+an overcast sky nearer six thousand five hundred,
+
+13
+00:00:43,804 --> 00:00:46,413
+and open shade higher yet.
+
+14
+00:00:46,413 --> 00:00:51,348
+Notice the trap in the scale: the light we call warm — candlelight,
+
+15
+00:00:51,348 --> 00:00:54,283
+lamplight — is the cold light on the ruler,
+
+16
+00:00:54,283 --> 00:00:59,783
+and the light we call cool, the blue of shade, is the hottest.
+
+17
+00:00:59,783 --> 00:01:02,326
+Warm and cool describe the room;
+
+18
+00:01:02,326 --> 00:01:06,130
+kelvin describes the furnace that would match it.
+
+19
+00:01:06,130 --> 00:01:10,348
+Lamps that are not hot metal — fluorescent tubes, LEDs —
+
+20
+00:01:10,348 --> 00:01:13,739
+get a correlated color temperature instead:
+
+21
+00:01:13,739 --> 00:01:17,478
+the black-body temperature their color most resembles,
+
+22
+00:01:17,478 --> 00:01:21,109
+with a green-to-magenta tint the number cannot say.
+
+23
+00:01:21,838 --> 00:01:24,925
+So: if lamplight is that orange,
+
+24
+00:01:24,925 --> 00:01:28,447
+why does a white page look white under it?
+
+25
+00:01:28,447 --> 00:01:33,534
+Because your visual system cheats, continuously and well.
+
+26
+00:01:33,534 --> 00:01:36,664
+It estimates the color of the light falling on the scene
+
+27
+00:01:36,664 --> 00:01:40,425
+and discounts it — turns down the orange,
+
+28
+00:01:40,425 --> 00:01:41,664
+rebalances the world —
+
+29
+00:01:41,664 --> 00:01:45,881
+so that objects keep the colors you know them by.
+
+30
+00:01:45,881 --> 00:01:48,903
+The trick is called chromatic adaptation,
+
+31
+00:01:48,903 --> 00:01:52,664
+and it is why you never notice walking from daylight into a
+
+32
+00:01:52,664 --> 00:01:54,142
+lamplit room,
+
+33
+00:01:54,142 --> 00:01:58,642
+though the light on your retina has changed beyond recognition.
+
+34
+00:01:58,642 --> 00:02:01,686
+A camera sensor has no such reflex.
+
+35
+00:02:01,686 --> 00:02:03,947
+It counts photons through red,
+
+36
+00:02:03,947 --> 00:02:08,142
+green and blue filters and reports what actually arrived,
+
+37
+00:02:08,142 --> 00:02:09,903
+cast included.
+
+38
+00:02:09,903 --> 00:02:10,338
+Photograph
+
+39
+00:02:10,338 --> 00:02:13,729
+that white page under the household bulb with the camera
+
+40
+00:02:13,729 --> 00:02:18,229
+set for daylight, and the file says the page is orange — because,
+
+41
+00:02:18,229 --> 00:02:20,903
+at the sensor, it was.
+
+42
+00:02:20,903 --> 00:02:24,925
+White balance is the camera's substitute for the adaptation your
+
+43
+00:02:24,925 --> 00:02:28,903
+brain performs for free: an estimate of the light's color,
+
+44
+00:02:28,903 --> 00:02:31,208
+and a correction that removes it,
+
+45
+00:02:31,208 --> 00:02:36,447
+so that things neutral in the world come out neutral in the file.
+
+46
+00:02:36,447 --> 00:02:39,186
+Everything else here is how the estimate is made,
+
+47
+00:02:39,186 --> 00:02:41,555
+and the interesting ways it fails.
+
+48
+00:02:42,283 --> 00:02:46,413
+The correction itself is almost disappointingly simple.
+
+49
+00:02:46,413 --> 00:02:49,218
+Warm light drives the red channel hard
+
+50
+00:02:49,218 --> 00:02:54,348
+and starves the blue; the fix is gains — green as the reference,
+
+51
+00:02:54,348 --> 00:02:56,348
+blue multiplied up, red down —
+
+52
+00:02:56,348 --> 00:03:01,370
+until a neutral surface returns equal values in all three.
+
+53
+00:03:01,370 --> 00:03:05,087
+Three volume knobs, set once for the whole picture.
+
+54
+00:03:05,087 --> 00:03:07,718
+The craft is in the estimating.
+
+55
+00:03:07,718 --> 00:03:11,566
+A camera on automatic white balance must guess the light's
+
+56
+00:03:11,566 --> 00:03:13,457
+color from the picture alone,
+
+57
+00:03:13,457 --> 00:03:17,587
+and its founding bet is the gray world assumption:
+
+58
+00:03:17,587 --> 00:03:20,196
+a whole scene's colors, averaged,
+
+59
+00:03:20,196 --> 00:03:21,826
+should come out gray —
+
+60
+00:03:21,826 --> 00:03:25,326
+so whatever tint the average has must be the light's,
+
+61
+00:03:25,326 --> 00:03:28,022
+and can be divided away.
+
+62
+00:03:28,022 --> 00:03:30,196
+The bet wins surprisingly often,
+
+63
+00:03:30,196 --> 00:03:34,261
+and its failures are a catalogue of good photographs:
+
+64
+00:03:34,261 --> 00:03:37,283
+fill the frame with green lawn, and the camera,
+
+65
+00:03:37,283 --> 00:03:40,066
+certain the world cannot average green,
+
+66
+00:03:40,066 --> 00:03:44,500
+drags the grass toward gray and pushes skin the opposite way.
+
+67
+00:03:44,500 --> 00:03:49,479
+Or the failure no single setting can fix: mixed light.
+
+68
+00:03:49,479 --> 00:03:53,348
+Stand a subject between a tungsten lamp and a window —
+
+69
+00:03:53,348 --> 00:03:55,435
+two colors of light in one frame,
+
+70
+00:03:55,435 --> 00:04:00,783
+and one pair of gains can neutralize either, never both.
+
+71
+00:04:00,783 --> 00:04:04,674
+The professional's gray card, held up in the scene's own light,
+
+72
+00:04:04,674 --> 00:04:10,326
+exists to end the guessing: measure the light, do not infer it.
+
+73
+00:04:11,060 --> 00:04:13,777
+Film had no knobs to turn after the fact,
+
+74
+00:04:13,777 --> 00:04:16,582
+so the decision lived in the material.
+
+75
+00:04:16,582 --> 00:04:20,582
+Color film came in two balances — daylight and tungsten —
+
+76
+00:04:20,582 --> 00:04:23,169
+and choosing wrong meant living with the cast,
+
+77
+00:04:23,169 --> 00:04:26,103
+or fighting it with a colored gel over the lens
+
+78
+00:04:26,103 --> 00:04:30,625
+that did physically what the gains now do arithmetically.
+
+79
+00:04:30,625 --> 00:04:32,777
+Digital capture moved the decision,
+
+80
+00:04:32,777 --> 00:04:35,886
+and where it lands depends on the file.
+
+81
+00:04:35,886 --> 00:04:40,321
+In a raw file, white balance is not applied to the data at all:
+
+82
+00:04:40,321 --> 00:04:41,973
+it is written down as a note —
+
+83
+00:04:41,973 --> 00:04:45,125
+this is what the light was estimated to be —
+
+84
+00:04:45,125 --> 00:04:48,495
+and the gains are applied later, at conversion,
+
+85
+00:04:48,495 --> 00:04:52,364
+by software that can re-decide freely.
+
+86
+00:04:52,364 --> 00:04:57,430
+In a JPEG, the camera applies the gains before saving;
+
+87
+00:04:57,430 --> 00:04:59,451
+the correction is baked into the pixels,
+
+88
+00:04:59,451 --> 00:05:03,734
+and a badly balanced JPEG can be nudged,
+
+89
+00:05:03,734 --> 00:05:06,190
+never truly re-decided.
+
+90
+00:05:06,190 --> 00:05:11,538
+Which leaves the last word: neutrality is a target, not a law.
+
+91
+00:05:11,538 --> 00:05:13,343
+Set the balance for the window light
+
+92
+00:05:13,343 --> 00:05:16,951
+and let the lamplight go theatrical orange.
+
+93
+00:05:16,951 --> 00:05:20,669
+Keep a sunset's fire instead of correcting it away.
+
+94
+00:05:20,669 --> 00:05:22,712
+White balance is the camera admitting
+
+95
+00:05:22,712 --> 00:05:27,712
+that color is an interpretation — and handing it to you.
+
+96
+00:05:27,712 --> 00:05:31,669
+That closes the capture side of the series: light steered,
+
+97
+00:05:31,669 --> 00:05:33,582
+counted, and finally interpreted.

@@ -1,0 +1,311 @@
+1
+00:00:10,000 --> 00:00:14,652
+Le flou boîte de l'épisode précédent donne à chaque voisin la même voix.
+
+2
+00:00:14,652 --> 00:00:17,884
+Le flou gaussien pondère le vote selon la distance,
+
+3
+00:00:17,884 --> 00:00:21,834
+à l'aide de la courbe en cloche — la fonction gaussienne,
+
+4
+00:00:21,834 --> 00:00:23,630
+nommée d'après Carl Friedrich Gauss.
+
+5
+00:00:23,630 --> 00:00:27,652
+Imaginez une colline basse garée au-dessus du pixel en train d'être remplacé.
+
+6
+00:00:27,652 --> 00:00:32,943
+Le centre de la colline, le pixel lui-même, reçoit le poids le plus élevé ;
+
+7
+00:00:32,943 --> 00:00:37,176
+les voisins reçoivent moins à chaque pas, et la chute est douce,
+
+8
+00:00:37,176 --> 00:00:38,587
+sans falaise nulle part.
+
+9
+00:00:38,587 --> 00:00:41,630
+Un seul nombre règle la largeur de la colline : sigma.
+
+10
+00:00:41,630 --> 00:00:47,592
+Petit sigma, une colline étroite, un flou léger ; grand sigma, une colline large,
+
+11
+00:00:47,592 --> 00:00:48,870
+un flou prononcé.
+
+12
+00:00:48,870 --> 00:00:52,689
+La colline est coupée là où elle s'est estompée jusqu'à presque rien —
+
+13
+00:00:52,689 --> 00:00:54,157
+au-delà d'environ trois sigma —
+
+14
+00:00:54,157 --> 00:00:57,976
+et les poids sont mis à l'échelle pour que leur somme fasse un,
+
+15
+00:00:57,976 --> 00:01:00,913
+ce qui laisse la luminosité de l'image où elle était.
+
+16
+00:01:00,913 --> 00:01:06,918
+La plus petite version tient dans la grille trois par trois du tableau de l'épisode
+
+17
+00:01:06,918 --> 00:01:10,120
+précédent : des rangées de un-deux-un, deux-quatre-deux, un-deux-un,
+
+18
+00:01:10,120 --> 00:01:12,522
+toute la grille divisée par seize.
+
+19
+00:01:12,522 --> 00:01:15,739
+Cette petite grille, c'est la cloche, échantillonnée.
+
+20
+00:01:16,567 --> 00:01:20,197
+Pourquoi se donner ce mal, quand le flou boîte est plus simple ?
+
+21
+00:01:20,197 --> 00:01:23,263
+Parce que des poids égaux laissent des empreintes.
+
+22
+00:01:23,263 --> 00:01:28,557
+Une boîte donne à un pixel situé deux pas plus loin exactement le même mot à dire
+
+23
+00:01:28,557 --> 00:01:32,606
+qu'au pixel lui-même, puis coupe à zéro au bord de la grille —
+
+24
+00:01:32,606 --> 00:01:36,654
+et cette coupure nette apparaît dans le flou sous forme d'artefacts en blocs.
+
+25
+00:01:36,654 --> 00:01:40,863
+La cloche n'a aucune coupure : l'influence s'estompe continuellement —
+
+26
+00:01:40,863 --> 00:01:43,809
+l'image vue à travers un écran translucide,
+
+27
+00:01:43,809 --> 00:01:47,176
+le détail dissous plutôt que découpé en dés.
+
+28
+00:01:47,176 --> 00:01:52,396
+Un flou est un filtre passe-bas : il laisse passer les changements lents —
+
+29
+00:01:52,396 --> 00:01:57,989
+les ombres larges, les grandes formes — et retire les rapides : le détail fin,
+
+30
+00:01:57,989 --> 00:01:59,480
+le grain, le bruit.
+
+31
+00:01:59,480 --> 00:02:00,763
+Tout flou fait cela,
+
+32
+00:02:00,763 --> 00:02:04,935
+mais la réponse en fréquence de la gaussienne est une autre gaussienne —
+
+33
+00:02:04,935 --> 00:02:07,502
+l'échange le plus doux possible, sans aucune ondulation.
+
+34
+00:02:07,502 --> 00:02:12,215
+Les filtres à bords nets sonnent, en dépassant à côté des contours forts ;
+
+35
+00:02:12,215 --> 00:02:13,898
+la gaussienne ne sonne jamais,
+
+36
+00:02:13,898 --> 00:02:17,937
+parce qu'il n'y a de bord net nulle part dans ses mathématiques.
+
+37
+00:02:17,937 --> 00:02:21,128
+Mieux — pas parfaitement : en travers d'un contour,
+
+38
+00:02:21,128 --> 00:02:23,610
+elle mélange quand même les deux côtés.
+
+39
+00:02:23,610 --> 00:02:27,110
+Le filtre qui refuse de les mélanger ferme cette section.
+
+40
+00:02:28,007 --> 00:02:30,746
+Une gaussienne large semble coûteuse.
+
+41
+00:02:30,746 --> 00:02:35,927
+Un sigma de huit demande une grille de quelque quarante-neuf cellules de large,
+
+42
+00:02:35,927 --> 00:02:40,311
+quarante-neuf au carré : deux mille quatre cents multiplications par pixel.
+
+43
+00:02:40,311 --> 00:02:43,681
+Le secours, c'est le tour le plus élégant de la cloche.
+
+44
+00:02:43,681 --> 00:02:48,165
+La gaussienne bidimensionnelle est le produit de deux gaussiennes
+
+45
+00:02:48,165 --> 00:02:50,159
+unidimensionnelles, une par axe.
+
+46
+00:02:50,159 --> 00:02:53,316
+Floutez chaque rangée avec la cloche unidimensionnelle,
+
+47
+00:02:53,316 --> 00:02:56,925
+puis chaque colonne avec la même cloche :
+
+48
+00:02:56,925 --> 00:03:01,436
+le résultat est identique à la convolution bidimensionnelle complète —
+
+49
+00:03:01,436 --> 00:03:06,398
+quarante-neuf plus quarante-neuf multiplications au lieu de deux mille quatre cents.
+
+50
+00:03:06,398 --> 00:03:09,667
+Un noyau qui se sépare ainsi s'appelle séparable,
+
+51
+00:03:09,667 --> 00:03:12,529
+et la gaussienne en est la vitrine.
+
+52
+00:03:12,529 --> 00:03:15,333
+Deux cadeaux comptables accompagnent la cloche.
+
+53
+00:03:15,333 --> 00:03:18,719
+Les flous se composent selon une règle pythagoricienne :
+
+54
+00:03:18,719 --> 00:03:24,364
+un flou de six suivi d'un flou de huit égale un seul flou de dix,
+
+55
+00:03:24,364 --> 00:03:26,246
+les rayons s'additionnant en carrés.
+
+56
+00:03:26,246 --> 00:03:32,854
+Et puisque le noyau est calculé par une formule plutôt que stocké, un seul cadran —
+
+57
+00:03:32,854 --> 00:03:35,333
+sigma — constitue toute l'interface utilisateur.
+
+58
+00:03:35,333 --> 00:03:40,489
+Chaque commande de flou gaussien que vous avez jamais touchée est ce seul nombre,
+
+59
+00:03:40,489 --> 00:03:41,594
+déguisé en curseur.
+
+60
+00:03:42,400 --> 00:03:46,863
+La gaussienne est le flou par défaut des logiciels d'image ;
+
+61
+00:03:46,863 --> 00:03:48,487
+ses tâches sont discrètes.
+
+62
+00:03:48,487 --> 00:03:53,246
+C'est le réducteur de bruit standard : le grain est haute fréquence,
+
+63
+00:03:53,246 --> 00:03:55,625
+la cloche retire les hautes fréquences,
+
+64
+00:03:55,625 --> 00:03:59,195
+et une photographie bruitée en ressort plus calme —
+
+65
+00:03:59,195 --> 00:04:03,161
+au prix honnête du détail fin dans la même bande.
+
+66
+00:04:03,161 --> 00:04:06,353
+Elle prépare les images pour la mesure :
+
+67
+00:04:06,353 --> 00:04:09,944
+les détecteurs de contours sont des machines à dérivées,
+
+68
+00:04:09,944 --> 00:04:12,338
+et les dérivées amplifient le bruit,
+
+69
+00:04:12,338 --> 00:04:15,929
+alors l'image est floutée d'abord et mesurée ensuite —
+
+70
+00:04:15,929 --> 00:04:21,117
+flou et laplacien voyagent ensemble sous un seul nom, le laplacien de gaussienne.
+
+71
+00:04:21,117 --> 00:04:25,882
+C'est la façon polie de rétrécir une image : floutez avant de sous-échantillonner,
+
+72
+00:04:25,882 --> 00:04:31,380
+et le détail que la grille plus petite ne peut pas contenir est retiré proprement,
+
+73
+00:04:31,380 --> 00:04:34,313
+au lieu de se replier en aliasing scintillant.
+
+74
+00:04:34,313 --> 00:04:36,822
+Et elle a une tâche de plus :
+
+75
+00:04:36,822 --> 00:04:40,900
+elle est la moitié de l'outil de netteté le plus utilisé qui soit.
+
+76
+00:04:40,900 --> 00:04:43,688
+La netteté est construite à partir d'un flou —
+
+77
+00:04:43,688 --> 00:04:48,335
+à partir de la différence entre une image et son jumeau flouté à la gaussienne.
+
+78
+00:04:48,335 --> 00:04:50,748
+Cette différence est l'épisode suivant.

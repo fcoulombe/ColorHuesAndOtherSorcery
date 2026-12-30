@@ -1,0 +1,315 @@
+1
+00:00:10,000 --> 00:00:14,652
+Parti dalla texture ordinaria in cui ogni immagine è vissuta finora.
+
+2
+00:00:14,652 --> 00:00:17,577
+Otto bit per canale: duecentocinquantasei passi,
+
+3
+00:00:17,577 --> 00:00:21,478
+distribuiti in modo uniforme tra zero e uno.
+
+4
+00:00:21,478 --> 00:00:24,130
+Per un'immagine finita, è più che sufficiente.
+
+5
+00:00:24,130 --> 00:00:27,783
+Per la luce stessa, fallisce a entrambe le estremità.
+
+6
+00:00:27,783 --> 00:00:30,761
+In alto, la luce non si ferma a uno.
+
+7
+00:00:30,761 --> 00:00:32,161
+In una pipeline lineare,
+
+8
+00:00:32,161 --> 00:00:36,360
+uno è solo la luminosità che hai scelto di chiamare riferimento —
+
+9
+00:00:36,360 --> 00:00:39,859
+un disco solare può stare mille volte più in alto.
+
+10
+00:00:39,859 --> 00:00:44,652
+Una texture a interi taglia tutto allo stesso valore piatto.
+
+11
+00:00:44,652 --> 00:00:47,724
+In basso, la spaziatura uniforme si esaurisce:
+
+12
+00:00:47,724 --> 00:00:52,989
+nelle ombre ogni passo è una frazione grande della luce realmente presente,
+
+13
+00:00:52,989 --> 00:00:56,500
+e i gradienti morbidi si spezzano in bande.
+
+14
+00:00:56,500 --> 00:01:01,331
+Più bit interi spostano solo il muro: i passi restano uniformi,
+
+15
+00:01:01,331 --> 00:01:05,283
+sprecati sui valori enormi e affamati su quelli minuscoli.
+
+16
+00:01:05,283 --> 00:01:10,245
+Ciò di cui la luce ha bisogno è un passo che cresca con il valore che misura:
+
+17
+00:01:10,245 --> 00:01:11,413
+una precisione che galleggia.
+
+18
+00:01:12,143 --> 00:01:15,817
+Prendi quindi sedici bit e spendili in modo diverso.
+
+19
+00:01:15,817 --> 00:01:19,698
+Un bit contiene il segno, cinque bit contengono un esponente —
+
+20
+00:01:19,698 --> 00:01:25,342
+una potenza di due che scala tutto il resto — e dieci bit contengono la mantissa,
+
+21
+00:01:25,342 --> 00:01:26,752
+le cifre del valore.
+
+22
+00:01:26,752 --> 00:01:31,794
+Questo è un mezzo float: il membro a sedici bit della famiglia dei float
+
+23
+00:01:31,794 --> 00:01:35,034
+che i tuoi shader usano già a trentadue bit.
+
+24
+00:01:35,034 --> 00:01:36,702
+L'esponente compra l'intervallo:
+
+25
+00:01:36,702 --> 00:01:41,148
+da quasi zero fino a sessantacinquemila cinquecentoquattro —
+
+26
+00:01:41,148 --> 00:01:43,926
+circa trenta stop di luce.
+
+27
+00:01:43,926 --> 00:01:50,574
+La mantissa stabilisce il prezzo: mille ventiquattro passi dentro ogni raddoppio,
+
+28
+00:01:50,574 --> 00:01:52,991
+circa tre cifre decimali.
+
+29
+00:01:52,991 --> 00:01:57,556
+Ma i passi non sono uniformi — ed è il giusto compromesso per la luce.
+
+30
+00:01:57,556 --> 00:02:00,687
+Raddoppia il valore e il passo raddoppia con esso —
+
+31
+00:02:00,687 --> 00:02:02,878
+in tutto il suo intervallo di lavoro,
+
+32
+00:02:02,878 --> 00:02:07,887
+la distanza tra vicini non è mai più di circa un decimo dell'uno per cento del
+
+33
+00:02:07,887 --> 00:02:08,513
+valore stesso.
+
+34
+00:02:08,513 --> 00:02:12,643
+Passi fini nelle ombre, dove il tuo occhio li conta uno per uno.
+
+35
+00:02:12,643 --> 00:02:17,643
+Passi grossolani nelle alte luci, dove un decimo dell'uno per cento è invisibile.
+
+36
+00:02:17,643 --> 00:02:21,187
+La luce si misura in rapporti — stop, raddoppi —
+
+37
+00:02:21,187 --> 00:02:24,730
+e la precisione di questo numero funziona allo stesso modo.
+
+38
+00:02:25,459 --> 00:02:31,427
+Sulla GPU, è un formato di texture di prima classe — RGBA16F,
+
+39
+00:02:31,427 --> 00:02:34,908
+quattro canali a mezzi float — campionato,
+
+40
+00:02:34,908 --> 00:02:37,394
+filtrato e miscelato nativamente dall'hardware.
+
+41
+00:02:37,394 --> 00:02:41,676
+Renderizza al suo interno, e la luminosità si accumula ben oltre uno,
+
+42
+00:02:41,676 --> 00:02:43,459
+in attesa del tone mapping.
+
+43
+00:02:43,459 --> 00:02:48,980
+È anche lo scRGB dell'episodio sulla swapchain: float, lineare,
+
+44
+00:02:48,980 --> 00:02:52,046
+sotto zero e sopra uno.
+
+45
+00:02:52,046 --> 00:02:55,867
+Quel sotto zero non è un errore: in scRGB,
+
+46
+00:02:55,867 --> 00:03:03,084
+un valore negativo è il modo in cui il formato chiama un colore più saturo dei suoi
+
+47
+00:03:03,084 --> 00:03:07,329
+stessi primari, quindi l'intervallo si allunga in entrambe le direzioni.
+
+48
+00:03:07,329 --> 00:03:12,742
+E poiché i valori sono lineari, l'aritmetica del rendering funziona e basta.
+
+49
+00:03:12,742 --> 00:03:17,931
+La luce si somma alla luce; un centinaio di lampade si accumula in un solo pixel;
+
+50
+00:03:17,931 --> 00:03:20,850
+niente viene tagliato finché non sei tu a deciderlo.
+
+51
+00:03:20,850 --> 00:03:23,263
+Esposizione, bloom, tone mapping —
+
+52
+00:03:23,263 --> 00:03:30,017
+l'intera catena di finitura HDR gira su numeri come questi, in buffer come questi,
+
+53
+00:03:30,017 --> 00:03:33,394
+prima che un display veda un valore.
+
+54
+00:03:33,394 --> 00:03:38,706
+È anche il motivo per cui la swapchain ha potuto offrire questo formato al display:
+
+55
+00:03:38,706 --> 00:03:41,893
+ciò che il renderer ha prodotto è già ciò
+
+56
+00:03:41,893 --> 00:03:44,372
+che la catena di visualizzazione si aspetta.
+
+57
+00:03:44,372 --> 00:03:48,981
+Il numero non è una codifica che l'hardware deve prima spacchettare.
+
+58
+00:03:48,981 --> 00:03:52,263
+È il modo proprio dell'hardware di tenere la luce.
+
+59
+00:03:52,997 --> 00:03:54,519
+Niente di tutto questo è gratuito.
+
+60
+00:03:54,519 --> 00:03:59,165
+Quattro canali da due byte ciascuno fanno otto byte per pixel —
+
+61
+00:03:59,165 --> 00:04:02,263
+il doppio della normale texture a otto bit,
+
+62
+00:04:02,263 --> 00:04:06,910
+e un singolo fotogramma 4K occupa circa sessantasei megabyte prima delle mipmap.
+
+63
+00:04:06,910 --> 00:04:10,568
+Peggio, le texture non vengono solo memorizzate; vengono campionate, costantemente,
+
+64
+00:04:10,568 --> 00:04:15,323
+quindi il conto della larghezza di banda arriva a scadenza a ogni fotogramma.
+
+65
+00:04:15,323 --> 00:04:18,954
+E l'hardware non è sempre stato disposto a pagare.
+
+66
+00:04:18,954 --> 00:04:23,643
+Le GPU più vecchie e mobili non avevano affatto texture a mezzi float,
+
+67
+00:04:23,643 --> 00:04:26,168
+oppure le memorizzavano ma non le filtravano,
+
+68
+00:04:26,168 --> 00:04:30,497
+oppure le facevano pagare così tanto che il budget si rompeva comunque.
+
+69
+00:04:30,497 --> 00:04:34,301
+È in quel vuoto che vive il resto di questa famiglia.
+
+70
+00:04:34,301 --> 00:04:38,939
+Dove il mezzo float è offerto, è semplicemente la risposta — luce,
+
+71
+00:04:38,939 --> 00:04:41,258
+memorizzata come luce, niente da decodificare.
+
+72
+00:04:41,258 --> 00:04:42,102
+E su disco,
+
+73
+00:04:42,102 --> 00:04:46,040
+la luce memorizzata come luce ha ancora bisogno di un posto in cui vivere.
+
+74
+00:04:46,040 --> 00:04:51,359
+Un formato di lavoro non è un file: un file viene salvato, spedito e archiviato,
+
+75
+00:04:51,359 --> 00:04:56,323
+e anni dopo lo apriranno strumenti che non hanno mai incontrato il tuo renderer.
+
+76
+00:04:56,323 --> 00:04:59,295
+Il mezzo float ha trovato quella casa presto —
+
+77
+00:04:59,295 --> 00:05:03,258
+un formato di file progettato intorno a esso fin dal primo byte,
+
+78
+00:05:03,258 --> 00:05:04,910
+costruito dentro uno studio cinematografico.
+
+79
+00:05:04,910 --> 00:05:10,845
+La storia HDR finisce con il numero stesso: luce, memorizzata come luce.

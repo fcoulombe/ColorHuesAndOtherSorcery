@@ -1,0 +1,307 @@
+1
+00:00:00,000 --> 00:00:03,940
+Porter-Duff a décidé où la peinture d'un calque survit —
+
+2
+00:00:03,940 --> 00:00:06,304
+quelles parties du pixel elle couvre.
+
+3
+00:00:06,304 --> 00:00:08,686
+Cet épisode parle de ce qui se passe
+
+4
+00:00:08,686 --> 00:00:13,152
+quand deux couleurs se rencontrent dans ce pixel et que la réponse est une somme.
+
+5
+00:00:13,152 --> 00:00:18,261
+La famille de Porter-Duff avait un membre qui ne divisait jamais rien : plus.
+
+6
+00:00:18,261 --> 00:00:21,666
+Plus additionne les deux pixels ensemble — couleur à couleur —
+
+7
+00:00:21,666 --> 00:00:24,761
+et le résultat est plus lumineux que chacun des deux.
+
+8
+00:00:24,761 --> 00:00:28,252
+Cela ressemble à un tour de comptabilité jusqu'à ce qu'on se rappelle ce
+
+9
+00:00:28,252 --> 00:00:29,326
+que les nombres sont.
+
+10
+00:00:29,326 --> 00:00:34,566
+Dans un pipeline linéaire, la valeur d'un pixel est de la lumière, et la lumière —
+
+11
+00:00:34,566 --> 00:00:38,823
+comme cette série l'a établi dès l'épisode du modèle de couleur — s'additionne,
+
+12
+00:00:38,823 --> 00:00:39,478
+tout simplement.
+
+13
+00:00:39,478 --> 00:00:44,957
+Deux lampes visant un même mur ne se relaient pas ; le mur reçoit les deux.
+
+14
+00:00:44,957 --> 00:00:49,198
+Plus est l'opérateur de composition qui dit la vérité sur la lumière,
+
+15
+00:00:49,198 --> 00:00:53,792
+et dans les éditeurs d'images il survit sous un nom plus simple :
+
+16
+00:00:53,792 --> 00:00:57,326
+éclaircissement linéaire, qui n'est que la somme des deux calques.
+
+17
+00:00:57,326 --> 00:00:59,750
+Son caractère découle de l'arithmétique.
+
+18
+00:00:59,750 --> 00:01:04,413
+Ajouter du noir ne change rien — le noir n'est aucune lumière du tout.
+
+19
+00:01:04,413 --> 00:01:08,279
+Ajouter quoi que ce soit d'assez lumineux écrête au blanc et y reste,
+
+20
+00:01:08,279 --> 00:01:12,739
+parce que dans un fichier huit bits la somme n'a nulle part ailleurs où aller.
+
+21
+00:01:12,739 --> 00:01:17,050
+Mais lancez plus dans les tampons en demi-flottant des épisodes HDR
+
+22
+00:01:17,050 --> 00:01:22,536
+et les sommes ont de la marge : elles s'empilent au-delà de un, intactes,
+
+23
+00:01:22,536 --> 00:01:27,239
+et attendent que le mappage tonal décide ce que blanc signifie finalement.
+
+24
+00:01:27,239 --> 00:01:32,719
+C'est pourquoi la fusion additive est la langue maternelle de la lueur : le feu,
+
+25
+00:01:32,719 --> 00:01:34,180
+les étincelles, la foudre,
+
+26
+00:01:34,180 --> 00:01:38,930
+et l'éclat que les épisodes HDR n'ont cessé de nommer sont tous plus,
+
+27
+00:01:38,930 --> 00:01:40,391
+appliqué encore et encore.
+
+28
+00:01:41,096 --> 00:01:43,683
+L'addition n'est pas un truc de graphisme.
+
+29
+00:01:43,683 --> 00:01:45,770
+C'est ce que la lumière fait.
+
+30
+00:01:45,770 --> 00:01:50,854
+Là où deux faisceaux se croisent, le mur reçoit la somme des deux —
+
+31
+00:01:50,854 --> 00:01:51,944
+photon pour photon.
+
+32
+00:01:51,944 --> 00:01:54,900
+Les physiciens appellent cela la superposition.
+
+33
+00:01:54,900 --> 00:01:59,733
+C'est pourquoi plus possède la propriété qu'aucun opérateur de la famille de
+
+34
+00:01:59,733 --> 00:02:02,553
+Porter-Duff ne pouvait offrir : il commute.
+
+35
+00:02:02,553 --> 00:02:05,857
+Échangez les deux calques et la somme est la somme.
+
+36
+00:02:05,857 --> 00:02:10,351
+Il n'y a ni avant ni arrière, aucun ordre à respecter —
+
+37
+00:02:10,351 --> 00:02:14,096
+l'algorithme du peintre n'a tout simplement rien à décider ici.
+
+38
+00:02:14,096 --> 00:02:18,139
+Over dépense l'arrière-plan : tout ce que le calque de devant couvre,
+
+39
+00:02:18,139 --> 00:02:20,161
+le calque de derrière le perd.
+
+40
+00:02:20,161 --> 00:02:22,466
+Plus ne dépense rien.
+
+41
+00:02:22,466 --> 00:02:24,584
+Chaque calque contribue toute sa lumière,
+
+42
+00:02:24,584 --> 00:02:28,468
+et une pile d'additions peut être construite dans n'importe quel ordre,
+
+43
+00:02:28,468 --> 00:02:32,705
+en n'importe quel nombre de passes, et arriver à la même image.
+
+44
+00:02:33,402 --> 00:02:37,967
+Une fois qu'on connaît son nom, plus est partout où la lumière est imitée.
+
+45
+00:02:37,967 --> 00:02:41,021
+Le feu d'un moteur de jeu est plus :
+
+46
+00:02:41,021 --> 00:02:45,433
+chaque particule ajoute sa couleur à ce qui est déjà dans le tampon,
+
+47
+00:02:45,433 --> 00:02:48,826
+si bien qu'une centaine d'étincelles faibles construisent une seule flamme
+
+48
+00:02:48,826 --> 00:02:51,880
+brillante, et l'arrière-plan transparaît encore à travers la somme.
+
+49
+00:02:51,880 --> 00:02:56,990
+Les faisceaux de lumière, la lueur des moteurs, le halo autour d'un réverbère —
+
+50
+00:02:56,990 --> 00:02:58,450
+l'addition, accumulée en flottant,
+
+51
+00:02:58,450 --> 00:03:02,829
+s'empilant au-delà du blanc jusqu'à ce que le mappage tonal décide ce
+
+52
+00:03:02,829 --> 00:03:03,924
+que blanc signifie.
+
+53
+00:03:03,924 --> 00:03:06,076
+La photographie fonctionne aussi avec :
+
+54
+00:03:06,076 --> 00:03:09,305
+empilez les expositions d'une nuit dans un seul tampon
+
+55
+00:03:09,305 --> 00:03:13,250
+et les traînées d'étoiles s'écrivent toutes seules, image ajoutée à image,
+
+56
+00:03:13,250 --> 00:03:14,685
+rien que des sommes.
+
+57
+00:03:14,685 --> 00:03:19,359
+Et dans un vrai pipeline, il prend la forme que l'épisode précédent a construite.
+
+58
+00:03:19,359 --> 00:03:22,690
+Un pixel prémultiplié est déjà sa propre contribution —
+
+59
+00:03:22,690 --> 00:03:26,022
+la couleur mise à l'échelle par sa couverture —
+
+60
+00:03:26,022 --> 00:03:30,833
+alors plus n'a besoin ni de pondération ni d'ordre : devant plus derrière,
+
+61
+00:03:30,833 --> 00:03:33,424
+couleur et couverture ensemble, exactement comme stockés.
+
+62
+00:03:34,123 --> 00:03:37,949
+Plus est le seul membre de l'étagère qui soit de la physique.
+
+63
+00:03:37,949 --> 00:03:42,182
+Les autres sont des conventions — de petites fonctions de deux nombres,
+
+64
+00:03:42,182 --> 00:03:46,768
+chacune avec sa propre carrière : produit, qui ne peut qu'assombrir ; superposition,
+
+65
+00:03:46,768 --> 00:03:52,058
+son miroir éclaircissant ; la famille des contrastes qui plie le milieu de la plage.
+
+66
+00:03:52,058 --> 00:03:54,611
+Cette série leur donne de la place ailleurs :
+
+67
+00:03:54,611 --> 00:03:58,580
+un atlas à la fin prend les modes de fusion un à la fois.
+
+68
+00:03:58,580 --> 00:04:03,145
+Ce que cet épisode garde, c'est celui que la lumière elle-même utilise.
+
+69
+00:04:03,145 --> 00:04:04,753
+Un avertissement voyage avec lui.
+
+70
+00:04:04,753 --> 00:04:08,007
+Plus est défini sur les nombres dans le fichier,
+
+71
+00:04:08,007 --> 00:04:13,068
+et dans un éditeur huit bits ces nombres sont encodés — compressés en gamma,
+
+72
+00:04:13,068 --> 00:04:14,514
+pas de la lumière.
+
+73
+00:04:14,514 --> 00:04:18,704
+Additionnez des valeurs encodées et la somme est facile à calculer
+
+74
+00:04:18,704 --> 00:04:19,847
+et discrètement fausse,
+
+75
+00:04:19,847 --> 00:04:24,036
+fausse dans la même direction que chaque mélange en espace gamma.
+
+76
+00:04:24,036 --> 00:04:27,854
+Ce que cela coûte — et à quoi ressemble l'alternative linéaire —
+
+77
+00:04:27,854 --> 00:04:30,080
+est le dernier épisode de cette section.

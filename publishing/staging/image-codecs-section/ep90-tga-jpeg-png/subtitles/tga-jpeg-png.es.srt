@@ -1,0 +1,263 @@
+1
+00:00:00,000 --> 00:00:03,391
+Empecemos por el más simple de los tres: TGA.
+
+2
+00:00:03,391 --> 00:00:08,850
+El formato se definió en 1984, para tarjetas de video entre las primeras
+
+3
+00:00:08,850 --> 00:00:12,630
+que podían mostrar color verdadero en una computadora personal.
+
+4
+00:00:12,630 --> 00:00:16,239
+Un archivo TGA apenas es un formato.
+
+5
+00:00:16,239 --> 00:00:21,163
+Comienza con un encabezado corto y fijo: qué tan ancha, qué tan alta,
+
+6
+00:00:21,163 --> 00:00:23,435
+y cuántos bits lleva cada píxel.
+
+7
+00:00:23,435 --> 00:00:26,630
+Luego vienen los píxeles mismos, en orden.
+
+8
+00:00:26,630 --> 00:00:28,783
+Eso es casi todo.
+
+9
+00:00:28,783 --> 00:00:34,130
+Hay un truco opcional: la codificación por longitud de racha, hecha en paquetes.
+
+10
+00:00:34,130 --> 00:00:37,730
+Cada paquete o bien almacena sus píxeles literalmente,
+
+11
+00:00:37,730 --> 00:00:43,130
+o bien repite un solo valor de píxel, hasta ciento veintiocho veces.
+
+12
+00:00:43,130 --> 00:00:48,507
+El color plano se comprime bien así; las fotografías apenas se reducen,
+
+13
+00:00:48,507 --> 00:00:51,196
+y TGA no pretende lo contrario.
+
+14
+00:00:51,196 --> 00:00:57,045
+Y sin embargo nunca desapareció: todavía se lee y se escribe constantemente,
+
+15
+00:00:57,045 --> 00:01:00,457
+por una razón sencilla: hacerlo es trivial.
+
+16
+00:01:00,457 --> 00:01:02,973
+Sin ningún estado enredado, sin tablas;
+
+17
+00:01:02,973 --> 00:01:07,587
+un programa lector o escritor correcto es trabajo de una tarde.
+
+18
+00:01:07,587 --> 00:01:11,087
+Cuando una herramienta necesita una imagen en disco, lo simple gana.
+
+19
+00:01:11,685 --> 00:01:16,501
+JPEG es el trato opuesto: un verdadero estándar de compresión,
+
+20
+00:01:16,501 --> 00:01:17,946
+construido para fotografías.
+
+21
+00:01:17,946 --> 00:01:28,315
+Llegó en 1992, como Recommendation T.81 de la ITU y estándar ISO 10918-1.
+
+22
+00:01:28,315 --> 00:01:33,228
+El JPEG básico aplica la receta compartida del episodio anterior.
+
+23
+00:01:33,228 --> 00:01:39,316
+La imagen se escribe primero como brillo más dos canales de diferencia de color,
+
+24
+00:01:39,316 --> 00:01:40,185
+generalmente submuestreados.
+
+25
+00:01:40,185 --> 00:01:45,020
+Luego cada canal se corta en bloques de ocho por ocho,
+
+26
+00:01:45,020 --> 00:01:50,294
+y cada bloque pasa por la transformada de coseno discreta, el DCT.
+
+27
+00:01:50,294 --> 00:01:54,425
+Sus sesenta y cuatro píxeles se convierten en sesenta y cuatro coeficientes:
+
+28
+00:01:54,425 --> 00:01:58,555
+uno para el promedio, el resto para patrones cada vez más finos.
+
+29
+00:01:58,555 --> 00:02:01,273
+Después, la cuantización, el paso con pérdida:
+
+30
+00:02:01,273 --> 00:02:06,319
+cada coeficiente se divide por su entrada en la tabla y se redondea,
+
+31
+00:02:06,319 --> 00:02:12,142
+con pasos grandes para el detalle fino, de modo que la mayoría se vuelven cero.
+
+32
+00:02:12,142 --> 00:02:16,724
+Los sobrevivientes se leen en zigzag, de lo amplio a lo fino,
+
+33
+00:02:16,724 --> 00:02:20,924
+y la codificación de entropía empaqueta los ceros reunidos sin pérdida.
+
+34
+00:02:20,924 --> 00:02:25,228
+Decodifica, y obtienes una imagen cercana, nunca la exacta.
+
+35
+00:02:25,911 --> 00:02:30,802
+PNG fue construido para hacer la promesa opuesta, por una razón legal.
+
+36
+00:02:30,802 --> 00:02:36,270
+GIF, el formato de imagen de la web, usaba LZW —
+
+37
+00:02:36,270 --> 00:02:41,737
+y a finales de 1994 Unisys anunció regalías por su patente.
+
+38
+00:02:41,737 --> 00:02:42,781
+En pocas semanas,
+
+39
+00:02:42,781 --> 00:02:46,607
+los desarrolladores estaban diseñando uno por el que nadie pudiera cobrar.
+
+40
+00:02:46,607 --> 00:02:48,638
+PNG, Portable Network Graphics,
+
+41
+00:02:48,638 --> 00:02:55,237
+se convirtió en una Recommendation del World Wide Web Consortium el primero de
+
+42
+00:02:55,237 --> 00:02:56,759
+octubre de 1996.
+
+43
+00:02:56,759 --> 00:02:59,346
+Nunca pierde un píxel.
+
+44
+00:02:59,346 --> 00:03:01,650
+Su método tiene dos etapas.
+
+45
+00:03:01,650 --> 00:03:04,479
+Primero, cada línea de escaneo se filtra:
+
+46
+00:03:04,479 --> 00:03:10,540
+el codificador elige una de cinco formas de predecir cada byte a partir de píxeles
+
+47
+00:03:10,540 --> 00:03:13,368
+ya vistos, y almacena solo la diferencia.
+
+48
+00:03:13,368 --> 00:03:18,002
+Segundo, Deflate — RFC 1951 — combina LZ77,
+
+49
+00:03:18,002 --> 00:03:24,374
+que reemplaza los tramos repetidos con punteros a su aparición anterior,
+
+50
+00:03:24,374 --> 00:03:31,324
+con la codificación Huffman, que da códigos cortos a los valores frecuentes.
+
+51
+00:03:31,324 --> 00:03:36,563
+PNG lleva un canal alfa completo: un valor de opacidad para cada píxel.
+
+52
+00:03:37,428 --> 00:03:41,185
+Tres formatos, tres respuestas a la misma pregunta:
+
+53
+00:03:41,185 --> 00:03:44,471
+¿qué puede desechar un archivo de imagen?
+
+54
+00:03:44,471 --> 00:03:48,875
+TGA desecha casi nada y pide casi nada: un encabezado, los píxeles,
+
+55
+00:03:48,875 --> 00:03:52,544
+un simple truco de codificación por longitud de racha —
+
+56
+00:03:52,544 --> 00:03:56,580
+para cuando leer el archivo nunca debe ser la parte difícil.
+
+57
+00:03:56,580 --> 00:04:01,129
+JPEG desecha lo que el ojo tiene menos probabilidades de echar de menos,
+
+58
+00:04:01,129 --> 00:04:03,228
+guiado por sus tablas de cuantización,
+
+59
+00:04:03,228 --> 00:04:07,776
+y hace que las fotografías sean lo bastante pequeñas para almacenarlas por miles.
+
+60
+00:04:07,776 --> 00:04:10,797
+Sin embargo, su daño es real: los bordes afilados,
+
+61
+00:04:10,797 --> 00:04:16,167
+el color plano y el texto son exactamente donde se notan sus bloques y su redondeo.
+
+62
+00:04:16,167 --> 00:04:20,212
+PNG no desecha nada: el filtrado y Deflate eliminan solo desperdicio,
+
+63
+00:04:20,212 --> 00:04:25,360
+de modo que la imagen decodificada coincide con la original píxel por píxel —
+
+64
+00:04:25,360 --> 00:04:29,037
+por lo que conviene a gráficos y capturas de pantalla.
+
+65
+00:04:29,037 --> 00:04:34,211
+Su precio es el tamaño: en una fotografía no puede acercarse a JPEG.
+
+66
+00:04:34,211 --> 00:04:37,471
+Cada respuesta es correcta para el trabajo para el que fue construida.

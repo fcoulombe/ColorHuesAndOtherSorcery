@@ -1,0 +1,227 @@
+1
+00:00:10,000 --> 00:00:14,352
+A confissão do episódio passado tinha um resto: a cerca de tela,
+
+2
+00:00:14,352 --> 00:00:17,978
+o galho recortado de uma textura por um teste alfa.
+
+3
+00:00:17,978 --> 00:00:22,724
+O recorte é decidido por pixel — cada amostra sobrevive, ou nenhuma —
+
+4
+00:00:22,724 --> 00:00:26,010
+então a borda do recorte não recebe mistura alguma,
+
+5
+00:00:26,010 --> 00:00:28,565
+e rasteja quando a vista se move.
+
+6
+00:00:28,565 --> 00:00:31,739
+Mas olhe o que o teste alfa joga fora.
+
+7
+00:00:31,739 --> 00:00:36,520
+O pixel de borda da textura nunca foi simplesmente folha ou não-folha:
+
+8
+00:00:36,520 --> 00:00:42,098
+seu alfa registra uma fração — a folha cobre tanto do pixel, nada mais.
+
+9
+00:00:42,098 --> 00:00:46,174
+O teste arredonda essa fração para tudo ou nada.
+
+10
+00:00:46,174 --> 00:00:49,696
+O alfa-para-cobertura é a recusa de arredondar.
+
+11
+00:00:49,696 --> 00:00:55,874
+Ele guarda a fração, e a paga na única moeda que o episódio passado cunhou:
+
+12
+00:00:55,874 --> 00:00:57,522
+cobertura, amostra por amostra.
+
+13
+00:00:58,250 --> 00:01:03,758
+A cerca é desenhada exatamente como antes — um sombreamento por pixel,
+
+14
+00:01:03,758 --> 00:01:06,054
+o acordo do MSAA intocado.
+
+15
+00:01:06,054 --> 00:01:07,603
+Mas ligue o alfa-para-cobertura,
+
+16
+00:01:07,603 --> 00:01:13,026
+e o alfa do sombreamento deixa de ser uma nota de aprovação ou reprovação
+
+17
+00:01:13,026 --> 00:01:14,576
+e vira um orçamento.
+
+18
+00:01:14,576 --> 00:01:18,231
+O hardware o converte em uma máscara de cobertura:
+
+19
+00:01:18,231 --> 00:01:22,293
+uma parcela das amostras do pixel, em proporção ao alfa.
+
+20
+00:01:22,293 --> 00:01:25,076
+Um alfa de um cobre cada amostra.
+
+21
+00:01:25,076 --> 00:01:27,446
+Um alfa de zero não cobre nenhuma.
+
+22
+00:01:27,446 --> 00:01:31,815
+Um alfa de um meio, com quatro amostras, cobre duas delas.
+
+23
+00:01:31,815 --> 00:01:36,056
+Essa máscara se combina com a cobertura do próprio triângulo —
+
+24
+00:01:36,056 --> 00:01:41,069
+uma amostra precisa estar dentro da geometria e ser escolhida pelo alfa —
+
+25
+00:01:41,069 --> 00:01:46,854
+e as amostras escolhidas são escritas com a cor do pixel e sua própria profundidade,
+
+26
+00:01:46,854 --> 00:01:48,011
+como geometria opaca.
+
+27
+00:01:48,011 --> 00:01:51,772
+Nenhuma especificação dita quais amostras são escolhidas.
+
+28
+00:01:51,772 --> 00:01:58,598
+As garantias são só a contagem: nenhuma em zero, todas em um, e subindo no meio.
+
+29
+00:01:58,598 --> 00:02:02,239
+O padrão é do próprio hardware — normalmente um dithering —
+
+30
+00:02:02,239 --> 00:02:05,880
+então as amostras escolhidas se espalham em vez de se amontoar.
+
+31
+00:02:06,607 --> 00:02:13,150
+Agora a resolução — a média que encerra cada pixel multissamostrado — faz o resto.
+
+32
+00:02:13,150 --> 00:02:18,856
+Um pixel de borda cujo alfa cobria três de suas oito amostras termina na imagem
+
+33
+00:02:18,856 --> 00:02:23,802
+pronta como três oitavos de folha e cinco oitavos do que estiver atrás:
+
+34
+00:02:23,802 --> 00:02:27,226
+a mistura que o teste alfa não podia dar,
+
+35
+00:02:27,226 --> 00:02:29,890
+calculada sem uma única operação de mistura.
+
+36
+00:02:29,890 --> 00:02:32,942
+E como as amostras cobertas carregam profundidade,
+
+37
+00:02:32,942 --> 00:02:36,868
+os recortes sobrepostos se ordenam sozinhos, amostra por amostra.
+
+38
+00:02:36,868 --> 00:02:41,564
+Desenhe a cerca antes da sebe ou depois dela — a imagem sai a mesma.
+
+39
+00:02:41,564 --> 00:02:45,281
+Sem ordenação, sem ordem de desenho, sem passe especial.
+
+40
+00:02:45,281 --> 00:02:51,604
+É o truque da porta de tela do episódio vinte e oito, reconstruído dentro do pixel:
+
+41
+00:02:51,604 --> 00:02:55,161
+lá, um padrão de pixels inteiros fingia uma transparência;
+
+42
+00:02:55,161 --> 00:03:00,694
+aqui o padrão é tecido de amostras, e o próprio alfa segura o estêncil.
+
+43
+00:03:00,694 --> 00:03:04,962
+A folhagem densa, as cercas, o cabelo — superfícies feitas de buracos —
+
+44
+00:03:04,962 --> 00:03:06,933
+são onde ele ganha seu lugar.
+
+45
+00:03:07,665 --> 00:03:09,861
+A conta chega em níveis.
+
+46
+00:03:09,861 --> 00:03:16,077
+Quatro amostras compram cinco alfas e nem um a mais — zero, um quarto, um meio,
+
+47
+00:03:16,077 --> 00:03:21,904
+três quartos, um — então um degradê suave de alfa sobe uma escada de cobertura.
+
+48
+00:03:21,904 --> 00:03:22,645
+O dithering
+
+49
+00:03:22,645 --> 00:03:27,090
+que espalha as amostras transforma os desvanecimentos suaves em um grão fino
+
+50
+00:03:27,090 --> 00:03:31,535
+e visível, e uma vista em movimento pode fazer o padrão cintilar.
+
+51
+00:03:31,535 --> 00:03:35,740
+Duas camadas translúcidas sobre um pixel compartilham suas amostras por
+
+52
+00:03:35,740 --> 00:03:38,684
+profundidade, não pela equação de mistura —
+
+53
+00:03:38,684 --> 00:03:43,730
+uma aproximação que só fica honesta conforme o número de amostras sobe.
+
+54
+00:03:43,730 --> 00:03:48,188
+E não existe versão alguma sem multissamostragem: sem amostras,
+
+55
+00:03:48,188 --> 00:03:50,665
+não há cobertura para gastar.
+
+56
+00:03:50,665 --> 00:03:54,589
+O próximo método abandona as amostras por completo,
+
+57
+00:03:54,589 --> 00:03:58,513
+e conserta a imagem depois de pronta: FXAA.

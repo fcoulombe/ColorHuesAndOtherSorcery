@@ -1,0 +1,291 @@
+1
+00:00:00,000 --> 00:00:05,563
+Ogni episodio sui codec a venire farà la stessa promessa con parole diverse:
+
+2
+00:00:05,563 --> 00:00:08,130
+la stessa immagine, con meno bit.
+
+3
+00:00:08,130 --> 00:00:10,413
+Meno bit è facile da contare.
+
+4
+00:00:10,413 --> 00:00:12,954
+La stessa immagine no —
+
+5
+00:00:12,954 --> 00:00:18,543
+e il numero dell'industria è il rapporto segnale-rumore di picco: PSNR.
+
+6
+00:00:18,543 --> 00:00:24,761
+Gli servono due immagini, l'originale e la copia elaborata, e pone loro la domanda.
+
+7
+00:00:24,761 --> 00:00:28,326
+Pixel per pixel, quanto sono distanti?
+
+8
+00:00:28,326 --> 00:00:33,144
+Eleva ogni differenza al quadrato e fanne la media su tutta l'immagine:
+
+9
+00:00:33,144 --> 00:00:35,152
+quello è l'errore quadratico medio.
+
+10
+00:00:35,152 --> 00:00:38,043
+Poi il PSNR lo veste.
+
+11
+00:00:38,043 --> 00:00:44,809
+Confronta quell'errore con il segnale più grande — 255, per un'immagine a otto bit —
+
+12
+00:00:44,809 --> 00:00:47,065
+e lo riporta in decibel.
+
+13
+00:00:47,065 --> 00:00:49,957
+Nessun errore, e il punteggio è infinito.
+
+14
+00:00:49,957 --> 00:00:54,783
+La compressione con perdita di immagini atterra tra trenta e cinquanta decibel.
+
+15
+00:00:54,783 --> 00:00:56,652
+Più alto è più vicino.
+
+16
+00:00:56,652 --> 00:00:58,457
+È tutta la metrica.
+
+17
+00:00:58,457 --> 00:01:02,435
+Nessun modello dell'occhio, nessun contenuto — aritmetica.
+
+18
+00:01:03,784 --> 00:01:08,480
+Uno strumento così rozzo guida un'industria — per ragioni reali.
+
+19
+00:01:08,480 --> 00:01:14,023
+Il PSNR è economico: costa nulla calcolarlo, su qualsiasi hardware.
+
+20
+00:01:14,023 --> 00:01:18,140
+È inequivocabile: due laboratori, date le stesse due immagini,
+
+21
+00:01:18,140 --> 00:01:23,630
+ottengono lo stesso numero fino all'ultimo decimale — niente panel di spettatori,
+
+22
+00:01:23,630 --> 00:01:24,545
+niente discussioni.
+
+23
+00:01:24,545 --> 00:01:30,120
+È liscio: rendi l'immagine un po' peggiore, il numero scivola un po' —
+
+24
+00:01:30,120 --> 00:01:33,980
+una manopola perfetta contro cui un codificatore può ottimizzare.
+
+25
+00:01:33,980 --> 00:01:37,897
+Dentro un singolo codificatore, su un singolo contenuto,
+
+26
+00:01:37,897 --> 00:01:42,793
+confrontando due impostazioni della stessa macchina, l'errore è la domanda,
+
+27
+00:01:42,793 --> 00:01:45,241
+e il PSNR risponde esattamente.
+
+28
+00:01:45,241 --> 00:01:47,610
+Gli standard sono stati tarati contro di esso.
+
+29
+00:01:47,610 --> 00:01:50,719
+Il problema non è che la metrica menta.
+
+30
+00:01:50,719 --> 00:01:54,107
+Il problema è il passo fatto dopo averla calcolata:
+
+31
+00:01:54,107 --> 00:01:57,871
+leggere un punteggio di fedeltà come un punteggio di qualità.
+
+32
+00:01:57,871 --> 00:01:59,436
+Quanto sembra buona.
+
+33
+00:01:59,436 --> 00:02:04,414
+Sono domande diverse, e quel divario è dove il PSNR crolla.
+
+34
+00:02:05,524 --> 00:02:07,691
+Nel 2004, Wang, Bovik,
+
+35
+00:02:07,691 --> 00:02:12,567
+Sheikh e Simoncelli pubblicarono una dimostrazione di quel divario.
+
+36
+00:02:12,567 --> 00:02:16,942
+Presero una fotografia di una barca e la danneggiarono in cinque modi,
+
+37
+00:02:16,942 --> 00:02:18,765
+tarati in modo che tutti
+
+38
+00:02:18,765 --> 00:02:22,046
+e cinque portassero esattamente lo stesso errore quadratico medio.
+
+39
+00:02:22,046 --> 00:02:24,154
+Una fu leggermente schiarita.
+
+40
+00:02:24,154 --> 00:02:26,241
+A una fu stirato il contrasto.
+
+41
+00:02:26,241 --> 00:02:27,611
+Una fu sfocata.
+
+42
+00:02:27,611 --> 00:02:29,828
+Una fu compressa in JPEG.
+
+43
+00:02:29,828 --> 00:02:32,785
+Una fu cosparsa di granelli di rumore.
+
+44
+00:02:32,785 --> 00:02:36,872
+Per il PSNR, le cinque portano lo stesso errore e lo stesso punteggio.
+
+45
+00:02:36,872 --> 00:02:41,154
+Per chiunque le guardi, non si assomigliano affatto.
+
+46
+00:02:41,154 --> 00:02:43,720
+La barca schiarita sembra intatta.
+
+47
+00:02:43,720 --> 00:02:47,481
+Le barche sfocata e JPEG sembrano visibilmente danneggiate.
+
+48
+00:02:47,481 --> 00:02:51,415
+La metrica non può distinguerle: il suo errore non ha indirizzo —
+
+49
+00:02:51,415 --> 00:02:55,022
+sa di quanto si sono mossi i numeri, ma non dove,
+
+50
+00:02:55,022 --> 00:02:59,611
+né se il danno sta in un cielo piatto o in una texture fitta.
+
+51
+00:02:59,611 --> 00:03:02,850
+La visione umana non è un comparatore di pixel.
+
+52
+00:03:02,850 --> 00:03:08,328
+È un estrattore di struttura — legge bordi, giudicando il danno che fa loro.
+
+53
+00:03:08,328 --> 00:03:13,034
+Una metrica che ignora la struttura dà lo stesso voto a un'immagine rovinata
+
+54
+00:03:13,034 --> 00:03:14,481
+e a una ritoccata.
+
+55
+00:03:15,656 --> 00:03:20,982
+La loro risposta fu l'indice di similarità strutturale — SSIM.
+
+56
+00:03:20,982 --> 00:03:25,572
+Invece di pixel, confronta finestre, in tre modi: la loro luminosità,
+
+57
+00:03:25,572 --> 00:03:31,830
+il loro contrasto, e se i loro motivi salgono e scendono insieme — la struttura.
+
+58
+00:03:31,830 --> 00:03:36,514
+Moltiplica i tre giudizi, fai scorrere la finestra e fai la media:
+
+59
+00:03:36,514 --> 00:03:40,417
+un punteggio tra zero e uno, dove uno significa identico.
+
+60
+00:03:40,417 --> 00:03:46,288
+Sulle cinque barche, SSIM separa ciò che il PSNR aveva fuso:
+
+61
+00:03:46,288 --> 00:03:51,091
+l'immagine schiarita segna vicino alla cima, quelle danneggiate crollano.
+
+62
+00:03:51,091 --> 00:03:55,521
+Non è un occhio — metriche successive, apprese da spettatori, fanno ancora meglio —
+
+63
+00:03:55,521 --> 00:03:59,318
+ma fu la prova che una metrica deve modellare la visione prima
+
+64
+00:03:59,318 --> 00:04:02,482
+che i suoi numeri seguano ciò che la visione riporta.
+
+65
+00:04:02,482 --> 00:04:05,699
+Allora a cosa serve ancora il PSNR?
+
+66
+00:04:05,699 --> 00:04:08,986
+Un controllo di fedeltà veloce, dentro un solo sistema,
+
+67
+00:04:08,986 --> 00:04:11,178
+su un solo insieme di contenuti.
+
+68
+00:04:11,178 --> 00:04:13,895
+Leggilo così: un buono strumento.
+
+69
+00:04:13,895 --> 00:04:20,091
+Leggilo come «quanto sembra buona», e certifica danni che non può vedere.
+
+70
+00:04:20,091 --> 00:04:25,877
+La prossima domanda è quella del colore: non quanto sono distanti le immagini,
+
+71
+00:04:25,877 --> 00:04:28,547
+ma quanto due colori sembrano diversi.
+
+72
+00:04:28,547 --> 00:04:30,923
+Quella differenza ha una metrica —
+
+73
+00:04:30,923 --> 00:04:34,091
+e una discussione di cinquant'anni su come calcolarla.

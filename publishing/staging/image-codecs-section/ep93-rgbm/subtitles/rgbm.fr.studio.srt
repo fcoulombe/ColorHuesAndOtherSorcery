@@ -1,0 +1,303 @@
+1
+00:00:10,000 --> 00:00:12,000
+Voici un problème familier.
+
+2
+00:00:12,000 --> 00:00:16,289
+Vous avez des données HDR — une lightmap, une sonde de réflexion,
+
+3
+00:00:16,289 --> 00:00:20,935
+quelque chose avec une vraie luminosité dedans, des valeurs bien au-delà de un.
+
+4
+00:00:20,935 --> 00:00:25,917
+Et le matériel devant vous ne vous offre qu'une texture ordinaire de huit bits
+
+5
+00:00:25,917 --> 00:00:30,543
+et rien d'autre : pas de demi-flottants, pas de compression par blocs HDR.
+
+6
+00:00:30,543 --> 00:00:33,196
+Huit bits par canal s'arrêtent à un.
+
+7
+00:00:33,196 --> 00:00:35,674
+Tout ce qui est plus lumineux est écrêté.
+
+8
+00:00:35,674 --> 00:00:35,963
+L'astuce
+
+9
+00:00:35,963 --> 00:00:40,590
+qui donne son nom à cet épisode est un moyen de faire passer cette luminosité en
+
+10
+00:00:40,590 --> 00:00:41,457
+contrebande malgré tout.
+
+11
+00:00:41,457 --> 00:00:45,708
+Vous divisez la couleur par un multiplicateur unique avant de la stocker,
+
+12
+00:00:45,708 --> 00:00:51,022
+ce qui ramène les valeurs dans la plage qu'une texture de huit bits peut contenir.
+
+13
+00:00:51,022 --> 00:00:56,581
+Et le multiplicateur lui-même va dans le seul canal que vous n'utilisiez pas :
+
+14
+00:00:56,581 --> 00:00:56,978
+l'alpha.
+
+15
+00:00:56,978 --> 00:00:57,875
+À l'échantillonnage,
+
+16
+00:00:57,875 --> 00:01:02,809
+le shader relit le multiplicateur dans l'alpha et multiplie une fois,
+
+17
+00:01:02,809 --> 00:01:05,500
+et la luminosité d'origine est restaurée.
+
+18
+00:01:05,500 --> 00:01:09,457
+Quatre canaux de huit bits, qui transportent une lumière bien au-delà de un.
+
+19
+00:01:10,183 --> 00:01:12,618
+L'idée est plus ancienne qu'elle n'en a l'air.
+
+20
+00:01:12,618 --> 00:01:17,044
+Le format d'image Radiance l'a fait le premier, avec RGBE :
+
+21
+00:01:17,044 --> 00:01:19,862
+trois canaux de couleur de huit bits,
+
+22
+00:01:19,862 --> 00:01:23,483
+et le quatrième octet contenant un exposant partagé —
+
+23
+00:01:23,483 --> 00:01:29,118
+une seule puissance de deux qui remet les trois canaux à l'échelle au décodage.
+
+24
+00:01:29,118 --> 00:01:34,074
+RGBM garde la forme et remplace l'exposant par un multiplicateur.
+
+25
+00:01:34,074 --> 00:01:38,011
+La couleur stockée est la vraie couleur divisée par ce multiplicateur,
+
+26
+00:01:38,011 --> 00:01:40,158
+et l'alpha contient le multiplicateur lui-même,
+
+27
+00:01:40,158 --> 00:01:44,096
+mis à l'échelle par rapport à un maximum que vous choisissez.
+
+28
+00:01:44,096 --> 00:01:46,811
+Le décodage est une seule multiplication :
+
+29
+00:01:46,811 --> 00:01:51,466
+la couleur obtenue égale la couleur stockée fois l'alpha fois ce maximum.
+
+30
+00:01:51,466 --> 00:01:53,596
+Et le maximum est un bouton de réglage.
+
+31
+00:01:53,596 --> 00:01:57,476
+Montez-le et la texture peut contenir une lumière plus vive —
+
+32
+00:01:57,476 --> 00:02:02,416
+mais les mêmes deux cent cinquante-six pas s'étirent alors sur une plage plus large,
+
+33
+00:02:02,416 --> 00:02:05,944
+et les dégradés sombres et doux se brisent en bandes.
+
+34
+00:02:05,944 --> 00:02:08,161
+Baissez-le et les pas restent fins,
+
+35
+00:02:08,161 --> 00:02:11,118
+mais les valeurs lumineuses sont écrêtées plus tôt.
+
+36
+00:02:11,118 --> 00:02:14,127
+Autre chose que le partage vous apporte :
+
+37
+00:02:14,127 --> 00:02:17,889
+comme les trois canaux sont divisés par le même nombre,
+
+38
+00:02:17,889 --> 00:02:19,770
+leurs proportions ne changent jamais.
+
+39
+00:02:19,770 --> 00:02:21,618
+La luminosité est compressée.
+
+40
+00:02:21,618 --> 00:02:23,226
+La teinte est intacte.
+
+41
+00:02:23,957 --> 00:02:28,044
+Maintenant, le défaut honnête, et il est intégré à l'astuce.
+
+42
+00:02:28,044 --> 00:02:31,914
+Le filtrage de texture ne sait rien de tout cela.
+
+43
+00:02:31,914 --> 00:02:35,545
+Quand le matériel filtre la texture de façon bilinéaire,
+
+44
+00:02:35,545 --> 00:02:38,773
+il fait la moyenne des valeurs stockées :
+
+45
+00:02:38,773 --> 00:02:42,000
+les couleurs encodées et les multiplicateurs encodés, séparément.
+
+46
+00:02:42,000 --> 00:02:47,693
+Mais la moyenne de deux couleurs encodées n'est pas l'encodage de la lumière
+
+47
+00:02:47,693 --> 00:02:48,131
+moyenne.
+
+48
+00:02:48,131 --> 00:02:52,345
+Deux texels voisins avec des multiplicateurs différents se décodent en des
+
+49
+00:02:52,345 --> 00:02:56,942
+luminosités très différentes, et les moyenner avant le décodage aboutit quelque part
+
+50
+00:02:56,942 --> 00:02:59,240
+qui n'est ni l'une ni l'autre.
+
+51
+00:02:59,240 --> 00:03:00,805
+Où est-ce que ça se voit ?
+
+52
+00:03:00,805 --> 00:03:06,109
+Exactement là où la luminosité change le plus vite : les bords à fort contraste.
+
+53
+00:03:06,109 --> 00:03:11,116
+Un texel de lightmap lumineux à côté d'un texel sombre laisse fuir la mauvaise
+
+54
+00:03:11,116 --> 00:03:16,481
+couleur à travers la frontière — une frange trop lumineuse, ou un halo trop sombre,
+
+55
+00:03:16,481 --> 00:03:20,414
+et les mipmaps héritent de la même erreur à chaque niveau.
+
+56
+00:03:20,414 --> 00:03:25,629
+Les données que RGBM transporte habituellement sont douces — lightmaps, sondes,
+
+57
+00:03:25,629 --> 00:03:30,370
+dégradés doux — et c'est pourquoi le défaut est supportable.
+
+58
+00:03:30,370 --> 00:03:32,979
+Mais il ne disparaît jamais.
+
+59
+00:03:32,979 --> 00:03:37,522
+Vous filtrez des nombres qui ne sont pas de la lumière, et les bords le savent.
+
+60
+00:03:38,254 --> 00:03:42,471
+Alors, où RGBM est-il réellement utilisé ?
+
+61
+00:03:42,471 --> 00:03:47,363
+Partout où les données sont HDR et où le budget matériel ne l'est pas.
+
+62
+00:03:47,363 --> 00:03:49,651
+Les lightmaps sont le cas classique :
+
+63
+00:03:49,651 --> 00:03:52,266
+un éclairage précalculé avec une vraie plage dedans,
+
+64
+00:03:52,266 --> 00:03:56,515
+livré à des machines qui n'ont peut-être que des textures de huit bits.
+
+65
+00:03:56,515 --> 00:03:57,698
+Les sondes de lumière
+
+66
+00:03:57,698 --> 00:04:00,950
+et les sondes de réflexion voyagent dedans pour la même raison.
+
+67
+00:04:00,950 --> 00:04:06,404
+Et il a eu une longue carrière dans le HDR mobile, sur des téléphones
+
+68
+00:04:06,404 --> 00:04:11,079
+et des tablettes dont les GPU n'avaient pas de textures en demi-flottants,
+
+69
+00:04:11,079 --> 00:04:15,754
+ou les facturaient trop cher, et n'avaient aucune compression par blocs HDR.
+
+70
+00:04:15,754 --> 00:04:19,254
+C'est la place de RGBM dans la famille.
+
+71
+00:04:19,254 --> 00:04:22,902
+Ce n'est pas un format que le matériel comprend —
+
+72
+00:04:22,902 --> 00:04:27,645
+le matériel voit une texture ordinaire de huit bits et un canal alpha.
+
+73
+00:04:27,645 --> 00:04:32,754
+Le côté HDR vit entièrement dans une convention entre l'encodeur
+
+74
+00:04:32,754 --> 00:04:35,819
+et une multiplication dans votre shader.
+
+75
+00:04:35,819 --> 00:04:40,711
+Quand le matériel vous offre un vrai stockage HDR, vous le prenez.
+
+76
+00:04:40,711 --> 00:04:44,037
+RGBM est l'astuce que vous gardez pour quand il ne le fait pas.

@@ -1,0 +1,299 @@
+1
+00:00:10,000 --> 00:00:14,630
+Commencez par la question qui coupe en deux toute cette fin de série.
+
+2
+00:00:14,630 --> 00:00:18,087
+Le multi-échantillonnage est-il une sorte de filtrage ?
+
+3
+00:00:18,087 --> 00:00:21,022
+Non — et la différence est précisément le point.
+
+4
+00:00:21,022 --> 00:00:25,712
+Les épisodes sur le filtrage parlaient de la façon dont une texture est lue :
+
+5
+00:00:25,712 --> 00:00:29,152
+beaucoup de texels sous un seul pixel, combinés en une couleur.
+
+6
+00:00:29,152 --> 00:00:31,957
+Le MSAA ne touche jamais à cela.
+
+7
+00:00:31,957 --> 00:00:36,812
+Il répond à une autre question : non pas, de quelle couleur est la surface ici,
+
+8
+00:00:36,812 --> 00:00:39,543
+mais, quelle part de ce pixel elle couvre ?
+
+9
+00:00:39,543 --> 00:00:45,041
+Le suréchantillonnage, épisode précédent, payait le prix fort à chaque échantillon —
+
+10
+00:00:45,041 --> 00:00:45,957
+ombrage compris.
+
+11
+00:00:45,957 --> 00:00:49,935
+La géométrie est testée en plusieurs points à l'intérieur du pixel.
+
+12
+00:00:49,935 --> 00:00:54,865
+L'ombrage — la partie coûteuse — est calculé une seule fois par pixel,
+
+13
+00:00:54,865 --> 00:00:56,761
+comme si rien n'avait changé.
+
+14
+00:00:56,761 --> 00:00:58,891
+La couverture est suréchantillonnée.
+
+15
+00:00:58,891 --> 00:01:00,543
+La couleur ne l'est pas.
+
+16
+00:01:00,543 --> 00:01:05,442
+Alors quand un menu de réglages vous propose deux, quatre, huit fois MSAA,
+
+17
+00:01:05,442 --> 00:01:08,456
+le multiplicateur compte les questions de couverture ;
+
+18
+00:01:08,456 --> 00:01:11,848
+les questions de couleur restent à une fois, toujours.
+
+19
+00:01:12,535 --> 00:01:17,374
+Voici la machinerie, qui vit dans le matériel graphique
+
+20
+00:01:17,374 --> 00:01:20,600
+et suit la spécification multi-échantillon d'OpenGL.
+
+21
+00:01:20,600 --> 00:01:26,118
+Dispersez une poignée de points d'échantillonnage dans le pixel — deux, quatre,
+
+22
+00:01:26,118 --> 00:01:26,578
+huit.
+
+23
+00:01:26,578 --> 00:01:31,877
+À mesure que chaque triangle est dessiné, le matériel demande à chaque point :
+
+24
+00:01:31,877 --> 00:01:33,013
+es-tu dedans ?
+
+25
+00:01:33,013 --> 00:01:35,471
+Les échantillons qui passent sont marqués couverts,
+
+26
+00:01:35,471 --> 00:01:37,928
+et chacun garde sa propre profondeur —
+
+27
+00:01:37,928 --> 00:01:41,791
+si bien que deux triangles traversant un pixel se trient correctement,
+
+28
+00:01:41,791 --> 00:01:44,600
+à une précision plus fine que le pixel.
+
+29
+00:01:44,600 --> 00:01:49,926
+L'ombrage unique du pixel est ensuite écrit dans les seuls échantillons couverts.
+
+30
+00:01:49,926 --> 00:01:55,841
+Un pixel dans un triangle a tous ses échantillons couverts par la même surface,
+
+31
+00:01:55,841 --> 00:01:59,644
+dans la même couleur — rien gagné, rien dépensé.
+
+32
+00:01:59,644 --> 00:02:03,631
+Un pixel sur la silhouette a cinq échantillons sur huit couverts :
+
+33
+00:02:03,631 --> 00:02:06,289
+ces cinq portent la couleur de la surface,
+
+34
+00:02:06,289 --> 00:02:08,948
+les trois autres ce qui se trouve derrière.
+
+35
+00:02:08,948 --> 00:02:15,384
+À la fin, les échantillons sont moyennés — résolus — en la couleur que vous voyez :
+
+36
+00:02:15,384 --> 00:02:18,035
+cinq huitièmes de surface, trois huitièmes d'arrière-plan.
+
+37
+00:02:18,035 --> 00:02:20,912
+Une fois résolus, les échantillons supplémentaires disparaissent —
+
+38
+00:02:20,912 --> 00:02:25,948
+tout ce qui suit voit la même grille plate que n'importe quelle autre image.
+
+39
+00:02:25,948 --> 00:02:29,709
+Retenez cela ; c'est le monde pour lequel la méthode suivante est construite.
+
+40
+00:02:30,443 --> 00:02:34,400
+Voilà tout le tour, et remarquez où l'argent est passé.
+
+41
+00:02:34,400 --> 00:02:39,557
+Les intérieurs — la majeure partie de l'écran, la plupart du temps —
+
+42
+00:02:39,557 --> 00:02:43,921
+coûtent à peine plus que l'absence totale d'anti-crénelage : un ombrage,
+
+43
+00:02:43,921 --> 00:02:45,508
+copié sur les échantillons.
+
+44
+00:02:45,508 --> 00:02:48,092
+Ce que vous achetez est l'artefact
+
+45
+00:02:48,092 --> 00:02:54,120
+qui criait le plus fort dans les deux épisodes précédents : l'arête géométrique —
+
+46
+00:02:54,120 --> 00:02:56,704
+la silhouette, l'escalier sur chaque modèle.
+
+47
+00:02:56,704 --> 00:02:59,444
+Même une géométrie plus fine qu'un pixel —
+
+48
+00:02:59,444 --> 00:03:04,239
+le mât ou le fil de balustrade que le rendu ordinaire laisse tomber —
+
+49
+00:03:04,239 --> 00:03:07,322
+peut survivre : si un point d'échantillonnage tombe dessus,
+
+50
+00:03:07,322 --> 00:03:10,747
+il s'inscrit dans la moyenne finale au lieu de disparaître.
+
+51
+00:03:10,747 --> 00:03:14,907
+Pour l'ère du rendu direct, c'était le point idéal :
+
+52
+00:03:14,907 --> 00:03:19,900
+l'essentiel de la qualité d'arête du suréchantillonnage pour un petit multiple de
+
+53
+00:03:19,900 --> 00:03:22,812
+son coût — le trafic supplémentaire modeste,
+
+54
+00:03:22,812 --> 00:03:27,388
+car profondeur et couleur se compressent bien — intégré au matériel,
+
+55
+00:03:27,388 --> 00:03:29,052
+pratiquement gratuit à activer.
+
+56
+00:03:29,052 --> 00:03:33,095
+Les arêtes géométriques, résolues — tant que le problème est la géométrie.
+
+57
+00:03:33,823 --> 00:03:38,040
+Mais un ombrage par pixel est aussi l'aveu.
+
+58
+00:03:38,040 --> 00:03:42,366
+Tout ce qui cloche dans cet ombrage unique reste faux.
+
+59
+00:03:42,366 --> 00:03:46,946
+Un reflet spéculaire qui scintille et rampe quand la vue bouge —
+
+60
+00:03:46,946 --> 00:03:48,853
+le crénelage de shader —
+
+61
+00:03:48,853 --> 00:03:53,432
+est calculé une fois et écrit dans chaque échantillon couvert, sans filtrage.
+
+62
+00:03:53,432 --> 00:03:55,731
+Une clôture grillagée, ou une branche dessinée
+
+63
+00:03:55,731 --> 00:03:59,671
+comme une texture dont les trous sont découpés par un test alpha,
+
+64
+00:03:59,671 --> 00:04:03,283
+s'en sort plus mal : la découpe se décide par pixel,
+
+65
+00:04:03,283 --> 00:04:05,910
+donc soit tous les échantillons survivent, soit aucun,
+
+66
+00:04:05,910 --> 00:04:09,193
+et le bord de la découpe ne reçoit aucun fondu.
+
+67
+00:04:09,193 --> 00:04:14,889
+Et le miroitement de texture — le mur de briques minifié de l'épisode cent neuf —
+
+68
+00:04:14,889 --> 00:04:17,736
+n'est pas du tout le domaine du MSAA.
+
+69
+00:04:17,736 --> 00:04:19,975
+C'est une texture lue trop grossièrement,
+
+70
+00:04:19,975 --> 00:04:24,453
+et cela appartient aux épisodes sur le filtrage et à leurs mipmaps.
+
+71
+00:04:24,453 --> 00:04:30,627
+Le MSAA lisse les contours des choses ; il ne peut pas voir à l'intérieur.
+
+72
+00:04:30,627 --> 00:04:34,407
+Puis l'industrie a changé sa façon de rendre :
+
+73
+00:04:34,407 --> 00:04:38,606
+l'ombrage différé a rendu les tampons multi-échantillons maladroits et coûteux.
+
+74
+00:04:38,606 --> 00:04:41,954
+Le remède suivant renonce entièrement aux échantillons —
+
+75
+00:04:41,954 --> 00:04:45,301
+et répare simplement l'image terminée : le FXAA.

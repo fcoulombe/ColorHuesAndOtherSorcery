@@ -1,0 +1,19 @@
+What is a Bilateral Filter?
+
+Every blur in this section shares the same built-in flaw: it smears the edges it crosses. The bilateral filter fixes it by asking a second question of every neighbor — not just how far away it is, but how different it looks. Two Gaussians, multiplied: one falls off with distance, the other with difference, so noise gets averaged while edges come through untouched. Two sigmas steer it, the price is real, and the edge-aware family it started now sits inside phone cameras and renderers.
+
+Series: Color, Hues, And Other Sorcery — the science of color for computer graphics, one idea per episode.
+
+▶ Next episode: What is CIELAB? — https://www.youtube.com/playlist?list=PLWO5bX6m1JgA
+▶ Previous episode: What is Edge Detection? — https://youtu.be/QXR2BpAP2_A
+
+CHAPTERS
+0:00 Introduction
+0:10 The Blur That Stops at Edges
+1:21 Two Gaussians, One Weight
+2:37 Two Sigmas, and the Price
+3:59 The End of the Kernel
+
+#ColorScience #ComputerGraphics #ImageProcessing #BilateralFilter #Convolution
+
+© 2026 François Coulombe

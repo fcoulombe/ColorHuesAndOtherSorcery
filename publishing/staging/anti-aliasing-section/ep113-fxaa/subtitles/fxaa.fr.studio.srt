@@ -1,0 +1,315 @@
+1
+00:00:10,000 --> 00:00:14,826
+Chaque méthode jusqu'ici est intervenue pendant que l'image était dessinée.
+
+2
+00:00:14,826 --> 00:00:20,935
+L'anti-crénelage approximatif rapide — FXAA — attend qu'elle soit terminée.
+
+3
+00:00:20,935 --> 00:00:26,582
+C'est une technique d'espace écran : une seule passe de shader sur l'image achevée,
+
+4
+00:00:26,582 --> 00:00:30,213
+écrite par Timothy Lottes chez Nvidia et publiée pour
+
+5
+00:00:30,213 --> 00:00:31,826
+que quiconque puisse l'utiliser.
+
+6
+00:00:31,826 --> 00:00:35,978
+Il ne voit jamais un triangle, une texture, ni un tampon de profondeur.
+
+7
+00:00:35,978 --> 00:00:38,297
+Il voit une grille de pixels colorés,
+
+8
+00:00:38,297 --> 00:00:41,609
+et il traite l'anti-crénelage comme un problème de lecture :
+
+9
+00:00:41,609 --> 00:00:44,921
+quelque part dans cette grille se trouvent des bords dentelés,
+
+10
+00:00:44,921 --> 00:00:48,565
+laissés là par un moteur de rendu déjà rentré chez lui.
+
+11
+00:00:48,565 --> 00:00:51,174
+Trouvez-les, et adoucissez-les.
+
+12
+00:00:51,174 --> 00:00:56,043
+Parce qu'il ne demande rien au moteur de rendu, il fonctionne sur tout —
+
+13
+00:00:56,043 --> 00:00:58,478
+n'importe quel moteur, n'importe quel matériel —
+
+14
+00:00:58,478 --> 00:01:00,913
+pour environ le coût d'un filtre d'image.
+
+15
+00:01:00,913 --> 00:01:01,871
+Il est arrivé
+
+16
+00:01:01,871 --> 00:01:05,384
+comme un shader qu'un développeur pouvait glisser dans un moteur terminé,
+
+17
+00:01:05,384 --> 00:01:09,217
+publié ouvertement par Lottes, alors rien ne l'a empêché de se répandre.
+
+18
+00:01:09,885 --> 00:01:12,168
+Comment trouve-t-on un bord dans une image terminée ?
+
+19
+00:01:12,168 --> 00:01:14,102
+Par la luminosité.
+
+20
+00:01:14,102 --> 00:01:19,714
+FXAA travaille à partir de la luminance de l'image — la luminosité de chaque pixel,
+
+21
+00:01:19,714 --> 00:01:23,081
+transportée dans l'image ou estimée depuis son canal vert.
+
+22
+00:01:23,081 --> 00:01:25,264
+Il chasse le fxaae élevé :
+
+23
+00:01:25,264 --> 00:01:30,357
+un pixel dont la luminosité saute contre ses voisins est probablement sur un bord,
+
+24
+00:01:30,357 --> 00:01:33,994
+et les pixels à faible fxaae sont laissés strictement tranquilles.
+
+25
+00:01:33,994 --> 00:01:39,441
+Pour chaque pixel suspect, il demande dans quel sens le bord court — horizontal,
+
+26
+00:01:39,441 --> 00:01:44,109
+ou vertical — parce que l'adoucissement doit mélanger à travers le bord,
+
+27
+00:01:44,109 --> 00:01:45,276
+jamais le long.
+
+28
+00:01:45,276 --> 00:01:46,907
+Ensuite il part en promenade.
+
+29
+00:01:46,907 --> 00:01:50,785
+Il cherche le long du bord pour trouver où il se termine,
+
+30
+00:01:50,785 --> 00:01:53,047
+afin qu'un long escalier diagonal soit mélangé
+
+31
+00:01:53,047 --> 00:01:56,602
+comme un seul élément au lieu d'une rangée de devinettes séparées.
+
+32
+00:01:56,602 --> 00:02:01,063
+Le facteur de mélange vient du fxaae local et de cette recherche —
+
+33
+00:02:01,063 --> 00:02:04,494
+quelle part du voisin de l'autre côté du bord mélanger.
+
+34
+00:02:04,494 --> 00:02:09,715
+La même logique de fxaae monte la garde pour l'artefact le plus solitaire :
+
+35
+00:02:09,715 --> 00:02:14,564
+le pixel unique qui clignote bien plus fort que tout ce qui l'entoure,
+
+36
+00:02:14,564 --> 00:02:16,428
+une étincelle sans bord attaché.
+
+37
+00:02:16,428 --> 00:02:22,447
+Il n'y a rien à mélanger en travers, mais un pixel crie hors de proportion,
+
+38
+00:02:22,447 --> 00:02:25,255
+et FXAA le ramène vers ses voisins.
+
+39
+00:02:25,255 --> 00:02:27,333
+Son seul cadran est l'effort :
+
+40
+00:02:27,333 --> 00:02:30,795
+cherchez plus loin et les mélanges deviennent plus justes pendant
+
+41
+00:02:30,795 --> 00:02:34,950
+que la passe ralentit ; cherchez moins, et elle est presque gratuite.
+
+42
+00:02:35,617 --> 00:02:41,095
+Le gain est réel, et c'est exactement l'angle mort de MSAA.
+
+43
+00:02:41,095 --> 00:02:45,030
+Un bord est un bord pour FXAA, quoi qu'il l'ait fait.
+
+44
+00:02:45,030 --> 00:02:49,367
+Le bord coupé scintillant à l'intérieur d'une texture mélangée en alpha,
+
+45
+00:02:49,367 --> 00:02:53,705
+la ligne dure qu'un shader a dessinée à l'intérieur d'un triangle,
+
+46
+00:02:53,705 --> 00:02:57,649
+le miroitement d'un artefact spéculaire — aucun n'existe comme géométrie,
+
+47
+00:02:57,649 --> 00:03:01,987
+mais tous existent comme fxaae dans l'image, alors tous sont adoucis.
+
+48
+00:03:01,987 --> 00:03:04,465
+Donnez-lui une photographie, ou une cinématique pré-rendue,
+
+49
+00:03:04,465 --> 00:03:09,069
+et elle les traitera aussi — elle ne peut pas faire la différence,
+
+50
+00:03:09,069 --> 00:03:12,965
+parce que pour la grille terminée, il n'y en a aucune.
+
+51
+00:03:12,965 --> 00:03:15,965
+Mais la même cécité est le prix.
+
+52
+00:03:15,965 --> 00:03:18,907
+Un bord à fort fxaae à l'intérieur d'une texture —
+
+53
+00:03:18,907 --> 00:03:23,321
+les lignes de mortier dans un mur de briques, les lettres sur un panneau —
+
+54
+00:03:23,321 --> 00:03:27,147
+ressemble exactement à un bord de géométrie pour un lecteur qui ne voit
+
+55
+00:03:27,147 --> 00:03:28,030
+que la luminosité.
+
+56
+00:03:28,030 --> 00:03:31,117
+Alors FXAA les adoucit aussi.
+
+57
+00:03:31,117 --> 00:03:35,323
+Les textures sortent un peu floues, le détail fin étalé,
+
+58
+00:03:35,323 --> 00:03:37,846
+et l'image entière prend une douceur
+
+59
+00:03:37,846 --> 00:03:40,791
+que les méthodes d'échantillonnage n'ont jamais imposée.
+
+60
+00:03:40,791 --> 00:03:43,030
+Il ne lisse pas la scène.
+
+61
+00:03:43,030 --> 00:03:45,813
+Il lisse tout ce qui ressemble à un escalier.
+
+62
+00:03:46,565 --> 00:03:50,695
+Deux limites de plus, toutes deux conséquences d'arriver tard.
+
+63
+00:03:50,695 --> 00:03:55,152
+Premièrement : ce qui n'est pas dans l'image ne peut pas être récupéré.
+
+64
+00:03:55,152 --> 00:04:00,520
+La balustrade mince tombée entre les centres des pixels ne se cache pas dans l'image
+
+65
+00:04:00,520 --> 00:04:04,456
+— elle est partie, et aucun post-traitement ne peut la ressusciter.
+
+66
+00:04:04,456 --> 00:04:05,236
+Deuxièmement :
+
+67
+00:04:05,236 --> 00:04:09,522
+la passe doit s'exécuter avant que l'affichage tête haute soit dessiné.
+
+68
+00:04:09,522 --> 00:04:12,623
+Le texte, les réticules, les menus —
+
+69
+00:04:12,623 --> 00:04:17,052
+pour FXAA ce sont juste d'autres bords à fort fxaae,
+
+70
+00:04:17,052 --> 00:04:20,152
+et il adoucira votre interface en bouillie.
+
+71
+00:04:20,152 --> 00:04:23,668
+Alors les moteurs dessinent l'interface utilisateur après,
+
+72
+00:04:23,668 --> 00:04:25,174
+par-dessus l'image traitée.
+
+73
+00:04:25,174 --> 00:04:27,783
+Et parce que chaque image est jugée seule,
+
+74
+00:04:27,783 --> 00:04:31,044
+un bord peut être mélangé d'une façon dans cette image
+
+75
+00:04:31,044 --> 00:04:33,326
+et d'une autre dans la suivante —
+
+76
+00:04:33,326 --> 00:04:36,913
+un léger scintillement le long des bords quand les choses bougent.
+
+77
+00:04:36,913 --> 00:04:40,826
+La méthode suivante prend cette faiblesse comme point de départ.
+
+78
+00:04:40,826 --> 00:04:44,087
+Et si la passe pouvait se souvenir de l'image précédente ?
+
+79
+00:04:44,087 --> 00:04:45,348
+C'est TAA.

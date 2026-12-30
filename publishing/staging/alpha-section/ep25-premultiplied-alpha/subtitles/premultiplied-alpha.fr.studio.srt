@@ -1,0 +1,303 @@
+1
+00:00:10,000 --> 00:00:13,239
+Chaque opération over dépense une multiplication.
+
+2
+00:00:13,239 --> 00:00:15,758
+Avant qu'un pixel de devant puisse se fondre,
+
+3
+00:00:15,758 --> 00:00:18,276
+sa couleur est pondérée par son alpha —
+
+4
+00:00:18,276 --> 00:00:21,739
+un vert à moitié couvert contribue la moitié de son vert.
+
+5
+00:00:21,739 --> 00:00:22,741
+L'article de Porter
+
+6
+00:00:22,741 --> 00:00:27,415
+et Duff a demandé pourquoi cette multiplication devrait se répéter à chaque étape de
+
+7
+00:00:27,415 --> 00:00:31,087
+chaque composition, alors qu'elle pouvait être faite une fois, à l'avance.
+
+8
+00:00:31,087 --> 00:00:33,696
+C'est cela, l'alpha prémultiplié.
+
+9
+00:00:33,696 --> 00:00:34,770
+En alpha direct,
+
+10
+00:00:34,770 --> 00:00:39,426
+les canaux de couleur contiennent la couleur de la surface à pleine force,
+
+11
+00:00:39,426 --> 00:00:40,500
+l'alpha gardé séparé.
+
+12
+00:00:40,500 --> 00:00:41,283
+Prenez un pixel
+
+13
+00:00:41,283 --> 00:00:44,935
+qui est vert à soixante-dix pour cent avec une couverture de cinquante pour cent.
+
+14
+00:00:44,935 --> 00:00:49,543
+L'alpha direct stocke vert zéro virgule sept, alpha zéro virgule cinq.
+
+15
+00:00:49,543 --> 00:00:54,024
+Le prémultiplié stocke le produit : vert zéro virgule trois cinq,
+
+16
+00:00:54,024 --> 00:00:58,913
+alpha zéro virgule cinq — la couleur déjà multipliée par sa couverture.
+
+17
+00:00:58,913 --> 00:01:04,312
+C'est la quantité de lumière que ce pixel contribue réellement — son émission —
+
+18
+00:01:04,312 --> 00:01:07,783
+et l'alpha est ce qu'il bloque : son occlusion.
+
+19
+00:01:07,783 --> 00:01:10,015
+La formule de over s'effondre :
+
+20
+00:01:10,015 --> 00:01:13,362
+front over back devient la couleur stockée du devant,
+
+21
+00:01:13,362 --> 00:01:17,826
+plus la couleur stockée du derrière fois un moins l'alpha du devant.
+
+22
+00:01:17,826 --> 00:01:22,334
+La prémultiplication n'est pas une optimisation posée par-dessus l'algèbre ;
+
+23
+00:01:22,334 --> 00:01:26,391
+c'est la forme dans laquelle l'algèbre a été écrite.
+
+24
+00:01:27,039 --> 00:01:32,778
+Le gain apparaît dès qu'une image est redimensionnée, floutée ou filtrée.
+
+25
+00:01:32,778 --> 00:01:36,364
+Le filtrage fait la moyenne des pixels voisins —
+
+26
+00:01:36,364 --> 00:01:38,756
+et les voisins incluent les transparents.
+
+27
+00:01:38,756 --> 00:01:39,903
+En alpha direct,
+
+28
+00:01:39,903 --> 00:01:44,492
+un pixel entièrement transparent porte encore une couleur à pleine force —
+
+29
+00:01:44,492 --> 00:01:47,169
+le rouge autour du bord d'un sprite.
+
+30
+00:01:47,169 --> 00:01:52,343
+Cette couleur est censée être invisible, mais la moyenne ne le sait pas.
+
+31
+00:01:52,343 --> 00:01:56,860
+Réduisez l'image et les couleurs invisibles saignent dans les visibles :
+
+32
+00:01:56,860 --> 00:01:59,735
+le sprite se fait pousser un halo.
+
+33
+00:01:59,735 --> 00:02:02,608
+Les pixels semi-transparents sont mal pondérés aussi :
+
+34
+00:02:02,608 --> 00:02:07,278
+leur couleur compte comme si elle était entièrement là, au-dessus de sa couverture.
+
+35
+00:02:07,278 --> 00:02:10,800
+L'alpha prémultiplié rend la moyenne honnête.
+
+36
+00:02:10,800 --> 00:02:14,512
+La couleur stockée d'un pixel transparent est déjà zéro —
+
+37
+00:02:14,512 --> 00:02:20,452
+réduite à rien par son alpha — alors il ne contribue à rien dans aucune moyenne.
+
+38
+00:02:20,452 --> 00:02:24,283
+L'épisode huit a imputé les franges à la fusion dans l'espace gamma ;
+
+39
+00:02:24,283 --> 00:02:28,409
+les franges poussent aussi partout où des images en alpha direct se font filtrer.
+
+40
+00:02:28,409 --> 00:02:34,387
+Même symptôme, cause différente — le dernier épisode de cette section les sépare.
+
+41
+00:02:35,114 --> 00:02:37,425
+Le stockage prémultiplié peut dire quelque chose
+
+42
+00:02:37,425 --> 00:02:40,397
+que l'alpha direct ne peut pas dire du tout.
+
+43
+00:02:40,397 --> 00:02:44,810
+Considérez un pixel contenant une vraie couleur avec un alpha de zéro.
+
+44
+00:02:44,810 --> 00:02:49,285
+En alpha direct, ce pixel est une contradiction — entièrement transparent,
+
+45
+00:02:49,285 --> 00:02:53,353
+et pourtant coloré — et les outils rejettent sa couleur.
+
+46
+00:02:53,353 --> 00:02:55,965
+En termes prémultipliés, il est précis :
+
+47
+00:02:55,965 --> 00:03:00,071
+quelque chose qui émet de la lumière mais ne bloque rien.
+
+48
+00:03:00,071 --> 00:03:01,266
+Une flamme de bougie.
+
+49
+00:03:01,266 --> 00:03:02,440
+Un reflet d'objectif.
+
+50
+00:03:02,440 --> 00:03:04,484
+Une lueur.
+
+51
+00:03:04,484 --> 00:03:07,538
+OpenEXR est construit exactement sur cette lecture :
+
+52
+00:03:07,538 --> 00:03:10,974
+chaque canal de couleur est stocké prémultiplié par l'alpha,
+
+53
+00:03:10,974 --> 00:03:16,701
+et un pixel avec de la couleur mais un alpha de zéro y est légal.
+
+54
+00:03:16,701 --> 00:03:20,288
+Dans les tampons en virgule flottante, il cesse d'être une préférence.
+
+55
+00:03:20,288 --> 00:03:24,269
+Les pixels en demi-flottant peuvent contenir des valeurs dans les milliers,
+
+56
+00:03:24,269 --> 00:03:29,336
+et un alpha de zéro sur des valeurs pareilles est une fuite chargée :
+
+57
+00:03:29,336 --> 00:03:30,060
+filtrez l'image,
+
+58
+00:03:30,060 --> 00:03:33,679
+et les milliers invisibles se moyennent dans leurs voisins visibles.
+
+59
+00:03:33,679 --> 00:03:38,114
+En virgule flottante, le prémultiplié est presque obligatoire.
+
+60
+00:03:38,866 --> 00:03:41,605
+La prémultiplication n'est pas gratuite.
+
+61
+00:03:41,605 --> 00:03:46,199
+Presser la couleur à travers un petit alpha coûte de la précision :
+
+62
+00:03:46,199 --> 00:03:48,673
+la couleur stockée est un petit nombre,
+
+63
+00:03:48,673 --> 00:03:53,975
+et si l'image est plus tard éclaircie ou son alpha retiré, la grossièreté se montre.
+
+64
+00:03:53,975 --> 00:03:57,990
+Récupérer la couleur directe signifie diviser par l'alpha —
+
+65
+00:03:57,990 --> 00:04:03,344
+à alpha zéro la division échoue, et la couleur d'origine est partie.
+
+66
+00:04:03,344 --> 00:04:05,050
+Rien de tout cela n'a d'importance tant
+
+67
+00:04:05,050 --> 00:04:06,757
+que les données restent en virgule flottante.
+
+68
+00:04:06,757 --> 00:04:13,124
+Dans les fichiers huit bits, les formats se divisent : PNG stocke l'alpha direct,
+
+69
+00:04:13,124 --> 00:04:18,127
+OpenEXR stocke le prémultiplié, et aucun des deux fichiers n'annonce lequel.
+
+70
+00:04:18,127 --> 00:04:24,893
+Confonds les deux et la même image se compose deux fois multipliée et trop sombre,
+
+71
+00:04:24,893 --> 00:04:27,149
+ou jamais multipliée et délavée.
+
+72
+00:04:27,149 --> 00:04:32,966
+Et le pixel prémultiplié le plus étrange — de la couleur sans aucune occlusion —
+
+73
+00:04:32,966 --> 00:04:34,518
+s'avère être une porte.
+
+74
+00:04:34,518 --> 00:04:39,273
+C'est exactement ainsi que les effets additifs, les lueurs et les flammes,
+
+75
+00:04:39,273 --> 00:04:43,236
+sont stockés dans la même image que la fusion ordinaire.
+
+76
+00:04:43,236 --> 00:04:44,996
+C'est l'épisode suivant.

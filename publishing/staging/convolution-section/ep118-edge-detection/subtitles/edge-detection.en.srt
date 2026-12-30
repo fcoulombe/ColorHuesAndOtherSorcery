@@ -1,0 +1,331 @@
+1
+00:00:00,000 --> 00:00:05,239
+This section exists because of a fair question: is Sobel a filter?
+
+2
+00:00:05,239 --> 00:00:09,109
+Yes — and the answer is the section in miniature.
+
+3
+00:00:09,109 --> 00:00:13,652
+Sobel is a filter in the convolution sense: two grids of weights,
+
+4
+00:00:13,652 --> 00:00:15,674
+slid across the image,
+
+5
+00:00:15,674 --> 00:00:19,152
+every output a weighted sum of a neighborhood.
+
+6
+00:00:19,152 --> 00:00:23,848
+It is not a filter in the sampling sense of the filtering episodes:
+
+7
+00:00:23,848 --> 00:00:27,261
+those rebuild a signal between its samples.
+
+8
+00:00:27,261 --> 00:00:29,109
+Sobel rebuilds nothing.
+
+9
+00:00:29,109 --> 00:00:30,261
+It measures.
+
+10
+00:00:30,261 --> 00:00:34,283
+Its output is not a better picture but a report:
+
+11
+00:00:34,283 --> 00:00:38,522
+how fast is brightness changing here, and in which direction?
+
+12
+00:00:38,522 --> 00:00:42,196
+That report is what edge detection is made of.
+
+13
+00:00:42,196 --> 00:00:45,522
+An edge is a place where brightness changes sharply —
+
+14
+00:00:45,522 --> 00:00:48,826
+and sharp changes are rarely accidents.
+
+15
+00:00:48,826 --> 00:00:50,935
+They mark the structure of a scene:
+
+16
+00:00:50,935 --> 00:00:54,130
+where one object ends and another begins,
+
+17
+00:00:54,130 --> 00:00:57,848
+a fold in a surface, a change of material.
+
+18
+00:00:57,848 --> 00:01:01,304
+Find the changes, and you have the skeleton of the picture.
+
+19
+00:01:02,102 --> 00:01:05,254
+Measuring change means taking a derivative:
+
+20
+00:01:05,254 --> 00:01:10,667
+the simplest kernel is three cells long: minus one, zero, one —
+
+21
+00:01:10,667 --> 00:01:13,841
+subtract the left neighbor from the right one.
+
+22
+00:01:13,841 --> 00:01:17,928
+Flat ground gives zero; a ramp gives its slope.
+
+23
+00:01:17,928 --> 00:01:22,254
+But a bare difference is a noise amplifier: one hot pixel,
+
+24
+00:01:22,254 --> 00:01:25,102
+and the derivative shouts.
+
+25
+00:01:25,102 --> 00:01:28,406
+Practical operators smooth while they differentiate —
+
+26
+00:01:28,406 --> 00:01:31,254
+averaging across the direction of measurement,
+
+27
+00:01:31,254 --> 00:01:33,145
+differencing along it.
+
+28
+00:01:33,145 --> 00:01:36,645
+Central differences use the bare three cells.
+
+29
+00:01:36,645 --> 00:01:41,645
+The Prewitt operator widens the smoothing to three equal votes.
+
+30
+00:01:41,645 --> 00:01:46,059
+The Sobel operator weights the middle vote double — one, two,
+
+31
+00:01:46,059 --> 00:01:46,798
+one —
+
+32
+00:01:46,798 --> 00:01:50,493
+the same little bell shape from the Gaussian episode's smallest
+
+33
+00:01:50,493 --> 00:01:51,624
+grid.
+
+34
+00:01:51,624 --> 00:01:54,319
+That weighting makes Sobel's answer steadier,
+
+35
+00:01:54,319 --> 00:01:56,972
+and its direction more even-handed,
+
+36
+00:01:56,972 --> 00:01:59,276
+than its plainer cousins.
+
+37
+00:01:59,276 --> 00:02:03,428
+Each operator runs as two convolutions, one per axis:
+
+38
+00:02:03,428 --> 00:02:06,167
+how fast brightness changes left-to-right,
+
+39
+00:02:06,167 --> 00:02:09,059
+and how fast top-to-bottom.
+
+40
+00:02:09,059 --> 00:02:12,993
+Two numbers per pixel — enough to describe change completely.
+
+41
+00:02:14,010 --> 00:02:18,727
+The Sobel operator comes from a nineteen sixty-eight talk by Irwin
+
+42
+00:02:18,727 --> 00:02:21,119
+Sobel and Gary Feldman at Stanford —
+
+43
+00:02:21,119 --> 00:02:24,836
+from a paper never formally published.
+
+44
+00:02:24,836 --> 00:02:27,923
+It is two three-by-three grids.
+
+45
+00:02:27,923 --> 00:02:33,075
+The first, call it G x, subtracts the left column from the right,
+
+46
+00:02:33,075 --> 00:02:35,053
+with the middle row counted twice
+
+47
+00:02:35,053 --> 00:02:37,988
+and the center column zeroed out:
+
+48
+00:02:37,988 --> 00:02:41,597
+it answers how fast brightness changes horizontally —
+
+49
+00:02:41,597 --> 00:02:43,793
+vertical edges light up.
+
+50
+00:02:43,793 --> 00:02:48,162
+The second, G y, is the same grid on its side,
+
+51
+00:02:48,162 --> 00:02:52,706
+answering for vertical change — horizontal edges light up.
+
+52
+00:02:52,706 --> 00:02:53,858
+Each grid factors —
+
+53
+00:02:53,858 --> 00:02:57,140
+a one-two-one smoothing in one direction,
+
+54
+00:02:57,140 --> 00:03:01,706
+times a minus-one-zero-one difference in the other —
+
+55
+00:03:01,706 --> 00:03:04,640
+making the pair separable, and cheap:
+
+56
+00:03:04,640 --> 00:03:07,684
+the kernel episode's two-pass trick.
+
+57
+00:03:07,684 --> 00:03:08,988
+The gradient magnitude —
+
+58
+00:03:08,988 --> 00:03:13,336
+the square root of G x squared plus G y squared —
+
+59
+00:03:13,336 --> 00:03:17,662
+is the strength of the change, blind to direction.
+
+60
+00:03:17,662 --> 00:03:19,249
+The gradient direction says
+
+61
+00:03:19,249 --> 00:03:22,401
+which way brightness climbs fastest:
+
+62
+00:03:22,401 --> 00:03:24,488
+square across the edge itself.
+
+63
+00:03:25,393 --> 00:03:29,350
+A magnitude at every pixel is not yet an edge map;
+
+64
+00:03:29,350 --> 00:03:31,176
+two decisions remain.
+
+65
+00:03:31,176 --> 00:03:33,263
+The first is a threshold:
+
+66
+00:03:33,263 --> 00:03:37,045
+how strong must a change be to count as an edge?
+
+67
+00:03:37,045 --> 00:03:41,523
+Set it low, and noise and texture flood in as false edges.
+
+68
+00:03:41,523 --> 00:03:45,436
+Set it high, and real edges break into fragments.
+
+69
+00:03:45,436 --> 00:03:49,284
+Then thinning: a strong change spans several pixels,
+
+70
+00:03:49,284 --> 00:03:53,958
+so detectors keep only the peak along the gradient's direction,
+
+71
+00:03:53,958 --> 00:03:57,371
+cutting edges down to single-pixel curves.
+
+72
+00:03:57,371 --> 00:04:00,523
+Assemble the pipeline — Gaussian smoothing,
+
+73
+00:04:00,523 --> 00:04:04,110
+gradient measurement, thinning, and a two-level threshold
+
+74
+00:04:04,110 --> 00:04:08,480
+that lets strong edges vouch for their faint continuations —
+
+75
+00:04:08,480 --> 00:04:13,284
+and you have the Canny detector, published in nineteen eighty-six.
+
+76
+00:04:13,284 --> 00:04:16,806
+A rival family works from the second derivative:
+
+77
+00:04:16,806 --> 00:04:19,002
+the zero crossings of the Laplacian,
+
+78
+00:04:19,002 --> 00:04:23,176
+wrapped around a Gaussian — the Marr–Hildreth operator,
+
+79
+00:04:23,176 --> 00:04:26,002
+today mostly of historical interest.
+
+80
+00:04:26,002 --> 00:04:28,284
+Every kernel so far has been fixed —
+
+81
+00:04:28,284 --> 00:04:31,436
+the same weights at every pixel.
+
+82
+00:04:31,436 --> 00:04:34,697
+The last filter of this section computes its weights fresh,
+
+83
+00:04:34,697 --> 00:04:36,806
+at every pixel it touches.

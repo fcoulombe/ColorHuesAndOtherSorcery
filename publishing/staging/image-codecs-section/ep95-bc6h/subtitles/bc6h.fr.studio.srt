@@ -1,0 +1,291 @@
+1
+00:00:10,000 --> 00:00:13,235
+Quand les données HDR méritent mieux qu’une astuce,
+
+2
+00:00:13,235 --> 00:00:16,065
+elles obtiennent un format bien à elles.
+
+3
+00:00:16,065 --> 00:00:20,618
+BC6H est une compression par blocs conçue pour le HDR,
+
+4
+00:00:20,618 --> 00:00:24,261
+issue de la même famille BPTC que BC7.
+
+5
+00:00:24,261 --> 00:00:29,109
+Comme tout format par blocs, il ne stocke pas les pixels un par un.
+
+6
+00:00:29,109 --> 00:00:32,998
+Il stocke la texture en blocs de quatre par quatre,
+
+7
+00:00:32,998 --> 00:00:37,665
+et chaque bloc coûte cent vingt-huit bits — huit bits par pixel,
+
+8
+00:00:37,665 --> 00:00:41,554
+exactement ce que coûte une texture ordinaire de huit bits.
+
+9
+00:00:41,554 --> 00:00:44,696
+La différence, c’est ce que ces bits signifient.
+
+10
+00:00:44,696 --> 00:00:49,626
+BC6H stocke des valeurs linéaires sur toute la plage des demi-flottants :
+
+11
+00:00:49,626 --> 00:00:53,733
+de la vraie lumière, de zéro jusqu’au sommet du demi-flottant,
+
+12
+00:00:53,733 --> 00:00:56,609
+sans courbe de transfert, sans astuce d’encodage.
+
+13
+00:00:56,609 --> 00:00:58,217
+Il existe en deux modes.
+
+14
+00:00:58,217 --> 00:01:01,268
+Le demi-flottant non signé, pour la lumière et la couleur,
+
+15
+00:01:01,268 --> 00:01:03,098
+qui ne descendent jamais sous zéro.
+
+16
+00:01:03,098 --> 00:01:06,304
+Et le demi-flottant signé, pour les données qui le peuvent.
+
+17
+00:01:06,304 --> 00:01:10,011
+Dans les deux cas, ce qui sort de l’échantillonneur, c’est de la lumière,
+
+18
+00:01:10,011 --> 00:01:11,152
+prête pour le pipeline.
+
+19
+00:01:11,882 --> 00:01:17,447
+Comment faire tenir seize pixels HDR dans cent vingt-huit bits ?
+
+20
+00:01:17,447 --> 00:01:19,795
+Le bloc ne stocke pas les pixels.
+
+21
+00:01:19,795 --> 00:01:22,882
+Il stocke une recette pour les reconstruire.
+
+22
+00:01:22,882 --> 00:01:25,308
+Chaque bloc transporte des points d’extrémité —
+
+23
+00:01:25,308 --> 00:01:29,814
+une paire de couleurs en demi-flottant qui ancrent un petit dégradé — et,
+
+24
+00:01:29,814 --> 00:01:35,360
+pour chaque pixel, un petit indice indiquant où il se situe le long de ce dégradé.
+
+25
+00:01:35,360 --> 00:01:36,375
+Lisez un pixel,
+
+26
+00:01:36,375 --> 00:01:40,773
+et le matériel mélange les points d’extrémité selon le poids de ce pixel.
+
+27
+00:01:40,773 --> 00:01:43,258
+Un seul dégradé ne suffit pas toujours,
+
+28
+00:01:43,258 --> 00:01:48,581
+alors les blocs peuvent se diviser en partitions : deux régions dans le même bloc,
+
+29
+00:01:48,581 --> 00:01:52,130
+chacune avec ses propres points d’extrémité, pour qu’un bord dur
+
+30
+00:01:52,130 --> 00:01:57,099
+qui traverse le bloc reste dur au lieu de se fondre dans le dégradé.
+
+31
+00:01:57,099 --> 00:02:03,186
+C’est avec perte — seize pixels arbitraires ne survivront pas exactement au voyage —
+
+32
+00:02:03,186 --> 00:02:08,404
+mais les points d’extrémité sont des demi-flottants, alors la recette est précise,
+
+33
+00:02:08,404 --> 00:02:11,447
+et en pratique la qualité est élevée.
+
+34
+00:02:11,447 --> 00:02:16,774
+Et le décodage ne vous coûte rien : comme pour tout format par blocs,
+
+35
+00:02:16,774 --> 00:02:20,578
+il se fait dans l’unité de texture, à l’échantillonnage, gratuitement.
+
+36
+00:02:20,578 --> 00:02:25,013
+Ce que le filtre moyenne ensuite, c’est de la lumière décodée et linéaire —
+
+37
+00:02:25,013 --> 00:02:27,230
+alors le filtrage est juste, lui aussi.
+
+38
+00:02:27,958 --> 00:02:32,654
+C’est le domicile compressé standard des données HDR sur ordinateur de bureau
+
+39
+00:02:32,654 --> 00:02:33,828
+et sur console.
+
+40
+00:02:33,828 --> 00:02:36,557
+Les cartes d’environnement sont l’usage vedette :
+
+41
+00:02:36,557 --> 00:02:39,285
+un ciel capturé ou un environnement rendu,
+
+42
+00:02:39,285 --> 00:02:42,404
+avec tous ses reflets et ses disques solaires,
+
+43
+00:02:42,404 --> 00:02:48,252
+stockés à un octet par pixel au lieu des huit octets par pixel qu’une texture
+
+44
+00:02:48,252 --> 00:02:51,370
+demi-flottante non compressée coûterait — et échantillonnés constamment,
+
+45
+00:02:51,370 --> 00:02:52,930
+depuis chaque surface réfléchissante,
+
+46
+00:02:52,930 --> 00:02:56,828
+alors l’économie de bande passante compte autant que la mémoire.
+
+47
+00:02:56,828 --> 00:03:02,158
+Les cartes de lumière HDR vivent ici aussi, et les textures sources HDR en général :
+
+48
+00:03:02,158 --> 00:03:07,154
+tout ce qui est créé en lumière linéaire et doit être livré dans un jeu
+
+49
+00:03:07,154 --> 00:03:08,154
+ou une application.
+
+50
+00:03:08,154 --> 00:03:12,328
+Une absence à connaître : il n’y a pas de canal alpha.
+
+51
+00:03:12,328 --> 00:03:15,175
+BC6H, c’est la couleur seulement.
+
+52
+00:03:15,175 --> 00:03:19,422
+L’alpha appartient à BC7, le membre LDR de la famille,
+
+53
+00:03:19,422 --> 00:03:25,368
+et les données HDR qui ont vraiment besoin d’un canal alpha vont ailleurs —
+
+54
+00:03:25,368 --> 00:03:27,067
+habituellement en demi-flottant ordinaire.
+
+55
+00:03:27,067 --> 00:03:32,741
+Dans son travail, pourtant, rien dans BC6H n’est un compromis à gérer.
+
+56
+00:03:32,741 --> 00:03:35,328
+Vous compressez, vous échantillonnez, vous obtenez de la lumière.
+
+57
+00:03:36,057 --> 00:03:40,826
+Ce qui nous amène à la comparaison dont il est vraiment question dans cette paire
+
+58
+00:03:40,826 --> 00:03:41,144
+d’épisodes.
+
+59
+00:03:41,144 --> 00:03:48,335
+BC6H et RGBM règlent le même problème — des données HDR, des bits limités —
+
+60
+00:03:48,335 --> 00:03:50,253
+par des extrémités opposées.
+
+61
+00:03:50,253 --> 00:03:54,768
+BC6H est un vrai format : le matériel le connaît,
+
+62
+00:03:54,768 --> 00:03:58,831
+le décompresse à l’échantillonnage, filtre correctement la lumière décodée,
+
+63
+00:03:58,831 --> 00:04:01,992
+et ne demande rien à votre shader.
+
+64
+00:04:01,992 --> 00:04:05,766
+Ses valeurs sont de la lumière linéaire dès le départ ;
+
+65
+00:04:05,766 --> 00:04:09,883
+il n’y a aucun réglage à ajuster et aucun décodage à écrire.
+
+66
+00:04:09,883 --> 00:04:14,492
+RGBM est ce vers quoi vous vous tournez quand rien de tout cela n’est offert —
+
+67
+00:04:14,492 --> 00:04:18,813
+quand le matériel vous donne une texture ordinaire de huit bits et un canal alpha
+
+68
+00:04:18,813 --> 00:04:20,253
+et vous souhaite bonne chance.
+
+69
+00:04:20,253 --> 00:04:21,927
+L’un est de la compression.
+
+70
+00:04:21,927 --> 00:04:24,035
+L’autre est une astuce.
+
+71
+00:04:24,035 --> 00:04:28,809
+Si votre plateforme a BC6H, et sur ordinateur de bureau et sur console elle l’a,
+
+72
+00:04:28,809 --> 00:04:33,583
+l’astuce prend sa retraite : vos textures HDR vivent dans un format qui les traite
+
+73
+00:04:33,583 --> 00:04:36,448
+comme de la lumière du début à la fin.

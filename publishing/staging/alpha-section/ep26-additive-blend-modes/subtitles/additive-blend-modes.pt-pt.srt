@@ -1,0 +1,283 @@
+1
+00:00:00,000 --> 00:00:04,203
+Porter e Duff decidiram onde a tinta de uma camada sobrevive —
+
+2
+00:00:04,203 --> 00:00:06,304
+que partes do pixel ela cobre.
+
+3
+00:00:06,304 --> 00:00:11,098
+Este episódio é sobre o que acontece quando duas cores se encontram nesse pixel
+
+4
+00:00:11,098 --> 00:00:13,152
+e a resposta é uma soma.
+
+5
+00:00:13,152 --> 00:00:18,261
+A família de Porter e Duff tinha um membro que nunca dividia nada: plus.
+
+6
+00:00:18,261 --> 00:00:21,511
+Plus soma os dois pixels em conjunto — cor com cor —
+
+7
+00:00:21,511 --> 00:00:24,761
+e o resultado é mais brilhante do que qualquer um dos dois.
+
+8
+00:00:24,761 --> 00:00:29,326
+Parece um truque de contabilidade até nos lembrarmos do que os números são.
+
+9
+00:00:29,326 --> 00:00:34,227
+Num pipeline linear, o valor de um pixel é luz, e a luz —
+
+10
+00:00:34,227 --> 00:00:39,478
+como esta série estabeleceu lá no episódio do modelo de cor — simplesmente se soma.
+
+11
+00:00:39,478 --> 00:00:43,131
+Duas lâmpadas apontadas para uma mesma parede não se revezam;
+
+12
+00:00:43,131 --> 00:00:44,957
+a parede recebe as duas.
+
+13
+00:00:44,957 --> 00:00:49,686
+Plus é o operador de composição que conta a verdade sobre a luz,
+
+14
+00:00:49,686 --> 00:00:54,416
+e nos editores de imagem sobrevive com um nome mais simples: subexposição linear,
+
+15
+00:00:54,416 --> 00:00:57,326
+que é apenas a soma das duas camadas.
+
+16
+00:00:57,326 --> 00:00:59,750
+O seu caráter decorre da aritmética.
+
+17
+00:00:59,750 --> 00:01:04,413
+Somar preto não muda nada — preto não é luz nenhuma.
+
+18
+00:01:04,413 --> 00:01:08,113
+Somar qualquer coisa suficientemente brilhante corta para o branco e fica lá,
+
+19
+00:01:08,113 --> 00:01:12,739
+porque num ficheiro de oito bits a soma não tem outro sítio para onde ir.
+
+20
+00:01:12,739 --> 00:01:19,368
+Mas corra plus nos buffers de meia precisão dos episódios HDR e as somas têm folga:
+
+21
+00:01:19,368 --> 00:01:21,853
+empilham-se para além do um, intactas,
+
+22
+00:01:21,853 --> 00:01:27,239
+e esperam que o mapeamento de tom decida o que branco significa afinal.
+
+23
+00:01:27,239 --> 00:01:33,041
+É por isso que a mistura aditiva é a língua nativa do brilho: fogo, faíscas,
+
+24
+00:01:33,041 --> 00:01:38,457
+relâmpago e o florescimento que os episódios HDR viviam a nomear são todos plus,
+
+25
+00:01:38,457 --> 00:01:40,391
+aplicado outra e outra vez.
+
+26
+00:01:41,096 --> 00:01:43,683
+A adição não é um truque de gráficos.
+
+27
+00:01:43,683 --> 00:01:45,770
+É o que a luz faz.
+
+28
+00:01:45,770 --> 00:01:51,944
+Onde dois feixes se cruzam, a parede recebe a soma de ambos — fotão por fotão.
+
+29
+00:01:51,944 --> 00:01:54,900
+Os físicos chamam-lhe sobreposição.
+
+30
+00:01:54,900 --> 00:01:58,525
+É por isso que o plus possui a propriedade
+
+31
+00:01:58,525 --> 00:02:02,553
+que nenhum operador da família de Porter-Duff podia oferecer: comuta.
+
+32
+00:02:02,553 --> 00:02:05,857
+Troque as duas camadas e a soma é a soma.
+
+33
+00:02:05,857 --> 00:02:09,780
+Não há frente nem fundo, nenhuma ordem para acertar —
+
+34
+00:02:09,780 --> 00:02:14,096
+o algoritmo do pintor simplesmente não tem nada para decidir aqui.
+
+35
+00:02:14,096 --> 00:02:20,161
+O over gasta o fundo: tudo o que a camada da frente cobre, a camada de trás perde.
+
+36
+00:02:20,161 --> 00:02:22,466
+O plus não gasta nada.
+
+37
+00:02:22,466 --> 00:02:25,290
+Cada camada contribui com toda a sua luz,
+
+38
+00:02:25,290 --> 00:02:29,174
+e uma pilha de adições pode ser construída por qualquer ordem,
+
+39
+00:02:29,174 --> 00:02:32,705
+em qualquer número de passagens, e chegar à mesma imagem.
+
+40
+00:02:33,402 --> 00:02:37,967
+Depois de conheceres o seu nome, o plus está em todo o lado onde a luz é fingida.
+
+41
+00:02:37,967 --> 00:02:41,021
+O fogo de um motor de jogo é plus:
+
+42
+00:02:41,021 --> 00:02:45,093
+cada partícula adiciona a sua cor ao que já está no buffer,
+
+43
+00:02:45,093 --> 00:02:48,826
+de modo que cem faíscas fracas constroem uma única chama brilhante,
+
+44
+00:02:48,826 --> 00:02:51,880
+e o fundo continua a ver-se através da soma.
+
+45
+00:02:51,880 --> 00:02:57,748
+Feixes de luz, o brilho de um motor, o halo à volta de um candeeiro de rua — adição,
+
+46
+00:02:57,748 --> 00:02:58,983
+acumulada em vírgula flutuante,
+
+47
+00:02:58,983 --> 00:03:02,998
+empilhando-se para lá do branco até que o mapeamento de tons decida o
+
+48
+00:03:02,998 --> 00:03:03,924
+que branco significa.
+
+49
+00:03:03,924 --> 00:03:06,007
+A fotografia também funciona com ela:
+
+50
+00:03:06,007 --> 00:03:09,131
+empilha as exposições de uma noite num único buffer
+
+51
+00:03:09,131 --> 00:03:12,950
+e os rastos de estrelas escrevem-se sozinhos, fotograma somado a fotograma,
+
+52
+00:03:12,950 --> 00:03:14,685
+nada mais do que somas.
+
+53
+00:03:14,685 --> 00:03:19,359
+E numa pipeline real ele veste a forma que o episódio anterior construiu.
+
+54
+00:03:19,359 --> 00:03:23,161
+Um pixel pré-multiplicado já é a sua própria contribuição —
+
+55
+00:03:23,161 --> 00:03:25,441
+cor escalada pela sua cobertura —
+
+56
+00:03:25,441 --> 00:03:30,763
+por isso o plus não precisa de ponderação nem de ordem: frente mais fundo,
+
+57
+00:03:30,763 --> 00:03:33,424
+cor e cobertura juntos, exatamente como guardados.
+
+58
+00:03:34,123 --> 00:03:37,949
+O plus é o único membro da prateleira que é física.
+
+59
+00:03:37,949 --> 00:03:41,662
+Os restantes são convenções — pequenas funções de dois números,
+
+60
+00:03:41,662 --> 00:03:46,489
+cada uma com a sua própria carreira: multiplicação, que só pode escurecer; ecrã,
+
+61
+00:03:46,489 --> 00:03:52,058
+o seu espelho que clareia; a família do contraste que dobra o meio da gama.
+
+62
+00:03:52,058 --> 00:03:54,118
+Esta série dá-lhes espaço noutro lugar:
+
+63
+00:03:54,118 --> 00:03:58,580
+um atlas no final aborda os modos de mistura um de cada vez.
+
+64
+00:03:58,580 --> 00:04:03,145
+O que este episódio mantém é aquele que a própria luz usa.
+
+65
+00:04:03,145 --> 00:04:04,753
+Um aviso viaja com ele.
+
+66
+00:04:04,753 --> 00:04:08,267
+O plus está definido sobre os números no ficheiro,
+
+67
+00:04:08,267 --> 00:04:13,734
+e num editor de oito bits esses números estão codificados — comprimidos em gama,
+
+68
+00:04:13,734 --> 00:04:14,514
+não luz.
+
+69
+00:04:14,514 --> 00:04:19,896
+Some valores codificados e a soma é fácil de calcular e silenciosamente errada,
+
+70
+00:04:19,896 --> 00:04:24,036
+errada na mesma direção de cada mistura em espaço gama.
+
+71
+00:04:24,036 --> 00:04:30,080
+O que isso custa — e como é a alternativa linear — é o último episódio desta secção.

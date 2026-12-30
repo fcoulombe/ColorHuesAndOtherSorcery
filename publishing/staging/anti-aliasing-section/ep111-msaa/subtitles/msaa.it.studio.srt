@@ -1,0 +1,287 @@
+1
+00:00:10,000 --> 00:00:14,630
+Parti dalla domanda che divide in due tutto questo finale di serie.
+
+2
+00:00:14,630 --> 00:00:18,087
+Il multisampling è una specie di filtraggio?
+
+3
+00:00:18,087 --> 00:00:21,022
+No — e la differenza è proprio il punto.
+
+4
+00:00:21,022 --> 00:00:25,087
+Gli episodi sul filtraggio riguardavano come si legge una texture:
+
+5
+00:00:25,087 --> 00:00:29,152
+molti texel sotto un solo pixel, combinati in un colore.
+
+6
+00:00:29,152 --> 00:00:31,957
+L'MSAA non lo tocca mai.
+
+7
+00:00:31,957 --> 00:00:37,547
+Risponde a una domanda diversa: non, di che colore è la superficie qui, ma,
+
+8
+00:00:37,547 --> 00:00:39,543
+quanto di questo pixel copre?
+
+9
+00:00:39,543 --> 00:00:44,970
+Il supersampling, episodio scorso, pagava prezzo pieno a ogni campione —
+
+10
+00:00:44,970 --> 00:00:45,957
+ombreggiatura inclusa.
+
+11
+00:00:45,957 --> 00:00:49,935
+La geometria viene testata in diversi punti dentro il pixel.
+
+12
+00:00:49,935 --> 00:00:54,753
+L'ombreggiatura — la parte costosa — viene calcolata una volta per pixel,
+
+13
+00:00:54,753 --> 00:00:56,761
+come se nulla fosse cambiato.
+
+14
+00:00:56,761 --> 00:00:58,891
+La copertura è supercampionata.
+
+15
+00:00:58,891 --> 00:01:00,543
+Il colore no.
+
+16
+00:01:00,543 --> 00:01:05,611
+Quindi quando un menu di impostazioni ti offre due, quattro, otto volte MSAA,
+
+17
+00:01:05,611 --> 00:01:08,340
+il moltiplicatore conta le domande di copertura;
+
+18
+00:01:08,340 --> 00:01:11,848
+le domande di colore restano a una volta, sempre.
+
+19
+00:01:12,535 --> 00:01:14,263
+Ecco la macchina,
+
+20
+00:01:14,263 --> 00:01:20,600
+che vive nell'hardware grafico e segue la specifica multisample di OpenGL.
+
+21
+00:01:20,600 --> 00:01:26,578
+Spargi una manciata di punti campione dentro il pixel — due, quattro, otto.
+
+22
+00:01:26,578 --> 00:01:32,023
+Mentre ogni triangolo viene disegnato, l'hardware chiede a ogni punto campione:
+
+23
+00:01:32,023 --> 00:01:33,013
+sei dentro?
+
+24
+00:01:33,013 --> 00:01:35,716
+I campioni che passano sono marcati coperti,
+
+25
+00:01:35,716 --> 00:01:38,420
+e ciascuno conserva la propria profondità —
+
+26
+00:01:38,420 --> 00:01:42,282
+così due triangoli che attraversano un pixel si ordinano correttamente,
+
+27
+00:01:42,282 --> 00:01:44,600
+con precisione più fine del pixel.
+
+28
+00:01:44,600 --> 00:01:49,926
+L'unica ombreggiatura del pixel viene poi scritta solo nei campioni coperti.
+
+29
+00:01:49,926 --> 00:01:55,757
+Un pixel in un triangolo ha ogni campione coperto dalla stessa superficie,
+
+30
+00:01:55,757 --> 00:01:59,644
+nello stesso colore — niente guadagnato, niente speso.
+
+31
+00:01:59,644 --> 00:02:03,520
+Un pixel sulla sagoma ha cinque campioni su otto coperti:
+
+32
+00:02:03,520 --> 00:02:08,948
+quei cinque portano il colore della superficie, gli altri tre ciò che sta dietro.
+
+33
+00:02:08,948 --> 00:02:14,573
+Alla fine, i campioni vengono mediati — risolti — nel colore che vedi:
+
+34
+00:02:14,573 --> 00:02:18,035
+cinque ottavi di superficie, tre ottavi di sfondo.
+
+35
+00:02:18,035 --> 00:02:21,272
+Una volta risolti, i campioni extra sono spariti —
+
+36
+00:02:21,272 --> 00:02:25,948
+tutto ciò che segue vede la stessa griglia piatta di qualsiasi altra immagine.
+
+37
+00:02:25,948 --> 00:02:29,709
+Ricordalo; è il mondo per cui è costruito il metodo successivo.
+
+38
+00:02:30,443 --> 00:02:34,400
+Questo è tutto il trucco, e nota dove sono andati i soldi.
+
+39
+00:02:34,400 --> 00:02:40,621
+Gli interni — la maggior parte dello schermo, la maggior parte del tempo —
+
+40
+00:02:40,621 --> 00:02:43,731
+costano appena più di nessun anti-aliasing: un'ombreggiatura,
+
+41
+00:02:43,731 --> 00:02:45,508
+copiata tra i campioni.
+
+42
+00:02:45,508 --> 00:02:51,778
+Ciò che compri è l'artefatto che ha gridato più forte negli ultimi due episodi:
+
+43
+00:02:51,778 --> 00:02:56,704
+il bordo geometrico — la sagoma, la scala su ogni modello.
+
+44
+00:02:56,704 --> 00:03:00,030
+Anche la geometria più sottile di un pixel —
+
+45
+00:03:00,030 --> 00:03:04,465
+l'albero o il filo della ringhiera che il rendering semplice scarta —
+
+46
+00:03:04,465 --> 00:03:07,791
+può sopravvivere: se un punto campione ci cade sopra,
+
+47
+00:03:07,791 --> 00:03:10,747
+si registra nella media finale invece di svanire.
+
+48
+00:03:10,747 --> 00:03:15,124
+Per l'era del rendering in avanti, questo era il punto dolce:
+
+49
+00:03:15,124 --> 00:03:20,695
+la maggior parte della qualità di bordo del supersampling a un piccolo multiplo del
+
+50
+00:03:20,695 --> 00:03:23,481
+suo costo — il traffico extra modesto,
+
+51
+00:03:23,481 --> 00:03:27,460
+perché profondità e colore si comprimono bene — integrato nell'hardware,
+
+52
+00:03:27,460 --> 00:03:29,052
+essenzialmente gratuito da attivare.
+
+53
+00:03:29,052 --> 00:03:33,095
+Bordi geometrici, risolti — finché il problema è la geometria.
+
+54
+00:03:33,823 --> 00:03:38,040
+Ma un'ombreggiatura per pixel è anche la confessione.
+
+55
+00:03:38,040 --> 00:03:42,366
+Qualsiasi cosa sia sbagliata dentro quell'unica ombreggiatura resta sbagliata.
+
+56
+00:03:42,366 --> 00:03:47,327
+Un riflesso speculare che scintilla e striscia mentre la vista si muove —
+
+57
+00:03:47,327 --> 00:03:52,669
+aliasing da shader — viene calcolato una volta e scritto in ogni campione coperto,
+
+58
+00:03:52,669 --> 00:03:53,432
+senza filtro.
+
+59
+00:03:53,432 --> 00:03:54,833
+Una recinzione a maglie,
+
+60
+00:03:54,833 --> 00:03:59,737
+o un ramo disegnato come texture con i buchi ritagliati da un test alfa,
+
+61
+00:03:59,737 --> 00:04:03,239
+se la passa peggio: il ritaglio si decide per pixel,
+
+62
+00:04:03,239 --> 00:04:06,041
+quindi o sopravvivono tutti i campioni o nessuno,
+
+63
+00:04:06,041 --> 00:04:09,193
+e il bordo del ritaglio non riceve alcuna fusione.
+
+64
+00:04:09,193 --> 00:04:15,488
+E il tremolio di texture — il muro di mattoni minificato dell'episodio centonove —
+
+65
+00:04:15,488 --> 00:04:17,736
+non è affatto compito dell'MSAA.
+
+66
+00:04:17,736 --> 00:04:20,502
+Quella è una texture letta troppo grossolanamente,
+
+67
+00:04:20,502 --> 00:04:24,453
+e appartiene agli episodi sul filtraggio e alle loro mipmap.
+
+68
+00:04:24,453 --> 00:04:30,627
+L'MSAA leviga i contorni delle cose; non può vedere dentro di esse.
+
+69
+00:04:30,627 --> 00:04:34,407
+Poi l'industria ha cambiato il suo modo di renderizzare:
+
+70
+00:04:34,407 --> 00:04:38,606
+l'ombreggiatura differita ha reso i buffer multisample scomodi e costosi.
+
+71
+00:04:38,606 --> 00:04:42,623
+La prossima cura rinuncia del tutto ai campioni —
+
+72
+00:04:42,623 --> 00:04:45,301
+e aggiusta semplicemente l'immagine finita: FXAA.

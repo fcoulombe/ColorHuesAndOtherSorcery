@@ -1,0 +1,207 @@
+1
+00:00:10,000 --> 00:00:14,957
+Toma una muestra de color, con un solo conjunto de números XYZ,
+
+2
+00:00:14,957 --> 00:00:17,022
+y mírala en dos habitaciones.
+
+3
+00:00:17,022 --> 00:00:21,860
+En una habitación tenue se ve apagada y suave; bajo una luz brillante,
+
+4
+00:00:21,860 --> 00:00:26,326
+la misma muestra se ve vívida, y sus contrastes parecen más fuertes.
+
+5
+00:00:26,326 --> 00:00:30,587
+Nada en la muestra cambió: cambiaron las condiciones de observación.
+
+6
+00:00:30,587 --> 00:00:36,109
+Ese es el efecto Hunt: la coloración aumenta a medida que sube el nivel de luz.
+
+7
+00:00:36,109 --> 00:00:38,254
+Su compañero, el efecto Stevens,
+
+8
+00:00:38,254 --> 00:00:42,543
+dice que el contraste percibido también aumenta con la luminancia.
+
+9
+00:00:42,543 --> 00:00:47,155
+Y la pared detrás de la muestra importa: un fondo oscuro
+
+10
+00:00:47,155 --> 00:00:51,348
+y uno brillante empujan su luminosidad aparente en direcciones opuestas.
+
+11
+00:00:51,348 --> 00:00:55,576
+Un modelo que solo conoce XYZ no puede decir nada de esto:
+
+12
+00:00:55,576 --> 00:00:58,043
+no tiene ninguna entrada para la habitación.
+
+13
+00:00:59,508 --> 00:01:04,683
+CAM16 es un modelo de apariencia del color: toma la habitación como una entrada,
+
+14
+00:01:04,683 --> 00:01:06,161
+junto con el color.
+
+15
+00:01:06,161 --> 00:01:11,072
+Pide el blanco adoptado —la luz que tu ojo trata como blanca—
+
+16
+00:01:11,072 --> 00:01:15,574
+y la luminancia de adaptación, qué tan brillante es esa luz.
+
+17
+00:01:15,574 --> 00:01:22,058
+También pide el fondo detrás del color, y el entorno: medio, tenue u oscuro,
+
+18
+00:01:22,058 --> 00:01:26,226
+como un salón, una oficina tenue o un cine.
+
+19
+00:01:26,226 --> 00:01:31,704
+A partir de esas entradas devuelve cómo se ve el color, no solo lo que es.
+
+20
+00:01:31,704 --> 00:01:38,154
+El trío cotidiano es J, luminosidad; C, croma; y h, el ángulo de tono,
+
+21
+00:01:38,154 --> 00:01:41,378
+todos juzgados en relación con el blanco.
+
+22
+00:01:41,378 --> 00:01:49,415
+Sus compañeros absolutos son Q, brillo; M, coloración; y s, saturación, más H,
+
+23
+00:01:49,415 --> 00:01:51,269
+composición de tono.
+
+24
+00:01:51,269 --> 00:01:55,275
+J y C describen el color en relación con su contexto;
+
+25
+00:01:55,275 --> 00:01:58,552
+Q y M lo describen en una escala absoluta.
+
+26
+00:01:59,299 --> 00:02:08,641
+CAM16 llegó en 2017, en un artículo de Changjun Li y nueve coautores,
+
+27
+00:02:08,641 --> 00:02:12,234
+como una reparación de CIECAM02.
+
+28
+00:02:12,234 --> 00:02:19,473
+El modelo anterior adaptaba el color en un espacio y la luminosidad en otro,
+
+29
+00:02:19,473 --> 00:02:23,609
+y para algunos colores saturados —famosamente algunos azules—
+
+30
+00:02:23,609 --> 00:02:26,712
+podía devolver resultados inverosímiles, incluso negativos.
+
+31
+00:02:26,712 --> 00:02:32,746
+CAM16 realiza ambas adaptaciones en un solo espacio, lo que es más simple,
+
+32
+00:02:32,746 --> 00:02:34,603
+y las fallas desaparecen.
+
+33
+00:02:34,603 --> 00:02:41,386
+En los datos visuales, predice la apariencia tan bien como su predecesor, o mejor.
+
+34
+00:02:41,386 --> 00:02:47,041
+El paquete trae tres herramientas: el modelo mismo; CAT16,
+
+35
+00:02:47,041 --> 00:02:53,954
+su transformada de adaptación cromática, que reemplaza a CAT02; y CAM16-UCS,
+
+36
+00:02:53,954 --> 00:02:58,353
+un espacio uniforme construido desde sus correlatos,
+
+37
+00:02:58,353 --> 00:03:01,495
+para medir diferencias de color.
+
+38
+00:03:01,495 --> 00:03:02,794
+Esa transformada es lo
+
+39
+00:03:02,794 --> 00:03:07,344
+que la gestión moderna del color usa para mover colores con honestidad entre blancos
+
+40
+00:03:07,344 --> 00:03:07,669
+diferentes.
+
+41
+00:03:08,422 --> 00:03:15,237
+La CIE adoptó el modelo como CIECAM16, en la CIE 248, en 2022:
+
+42
+00:03:15,237 --> 00:03:22,052
+su modelo actual de apariencia del color para sistemas de gestión del color.
+
+43
+00:03:22,052 --> 00:03:27,301
+Y ya está en tu bolsillo: el sistema HCT de Google,
+
+44
+00:03:27,301 --> 00:03:32,074
+detrás de Material You en Android, está construido sobre CAM16.
+
+45
+00:03:32,074 --> 00:03:41,618
+HCT toma su tono y su croma de CAM16, y su valor tonal del L estrella de CIELAB.
+
+46
+00:03:41,618 --> 00:03:42,206
+Así que
+
+47
+00:03:42,206 --> 00:03:46,326
+cuando un teléfono Android construye una paleta de interfaz desde un solo color de
+
+48
+00:03:46,326 --> 00:03:49,857
+fondo de pantalla, la modelación de la apariencia es la que elige.
+
+49
+00:03:49,857 --> 00:03:51,631
+El episodio anterior, IPT,
+
+50
+00:03:51,631 --> 00:03:56,065
+suponía que la adaptación ya estaba resuelta antes de empezar;
+
+51
+00:03:56,065 --> 00:04:00,944
+CAM16 es la apuesta opuesta: la habitación es parte del color.
+
+52
+00:04:00,944 --> 00:04:07,270
+A continuación, el atlas vuelve a los espacios de trabajo, empezando por Adobe RGB.

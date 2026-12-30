@@ -1,0 +1,259 @@
+1
+00:00:00,000 --> 00:00:03,391
+Comece pelo mais simples dos três: TGA.
+
+2
+00:00:03,391 --> 00:00:08,850
+O formato foi definido em 1984, para placas de vídeo entre as primeiras
+
+3
+00:00:08,850 --> 00:00:12,630
+que podiam mostrar cor verdadeira em um computador pessoal.
+
+4
+00:00:12,630 --> 00:00:16,239
+Um arquivo TGA mal é um formato.
+
+5
+00:00:16,239 --> 00:00:21,472
+Ele começa com um cabeçalho curto e fixo: qual é a largura, qual é a altura,
+
+6
+00:00:21,472 --> 00:00:23,435
+e quantos bits cada pixel carrega.
+
+7
+00:00:23,435 --> 00:00:26,630
+Depois vêm os próprios pixels, em ordem.
+
+8
+00:00:26,630 --> 00:00:28,783
+Isso é quase tudo.
+
+9
+00:00:28,783 --> 00:00:34,130
+Há um truque opcional: codificação por comprimento de sequência, feita em pacotes.
+
+10
+00:00:34,130 --> 00:00:40,130
+Cada pacote ou armazena seus pixels literalmente, ou repete um único valor de pixel,
+
+11
+00:00:40,130 --> 00:00:43,130
+até cento e vinte e oito vezes.
+
+12
+00:00:43,130 --> 00:00:48,059
+A cor plana comprime bem dessa forma; as fotografias mal encolhem,
+
+13
+00:00:48,059 --> 00:00:51,196
+e o TGA não finge o contrário.
+
+14
+00:00:51,196 --> 00:00:56,753
+E ainda assim ele nunca desapareceu: ainda é lido e escrito constantemente,
+
+15
+00:00:56,753 --> 00:01:00,457
+por um motivo simples: fazer isso é trivial.
+
+16
+00:01:00,457 --> 00:01:02,834
+Nenhum estado emaranhado, nenhuma tabela;
+
+17
+00:01:02,834 --> 00:01:07,587
+um leitor ou gravador correto é trabalho de uma tarde.
+
+18
+00:01:07,587 --> 00:01:11,087
+Quando uma ferramenta precisa de uma imagem em disco, o simples vence.
+
+19
+00:01:11,685 --> 00:01:17,946
+JPEG é o acordo oposto: um padrão de compressão de verdade, feito para fotografias.
+
+20
+00:01:17,946 --> 00:01:28,315
+Ele chegou em 1992, como Recommendation T.81 da ITU e padrão ISO 10918-1.
+
+21
+00:01:28,315 --> 00:01:33,228
+O JPEG básico aplica a receita compartilhada do episódio anterior.
+
+22
+00:01:33,228 --> 00:01:39,316
+A imagem é primeiro escrita como brilho mais dois canais de diferença de cor,
+
+23
+00:01:39,316 --> 00:01:40,185
+geralmente subamostrados.
+
+24
+00:01:40,185 --> 00:01:45,240
+Depois, cada canal é cortado em blocos de oito por oito,
+
+25
+00:01:45,240 --> 00:01:50,294
+e cada bloco passa pela transformada discreta de cosseno, o DCT.
+
+26
+00:01:50,294 --> 00:01:54,245
+Seus sessenta e quatro pixels se tornam sessenta e quatro coeficientes:
+
+27
+00:01:54,245 --> 00:01:58,555
+um para a média, o restante para padrões cada vez mais finos.
+
+28
+00:01:58,555 --> 00:02:01,849
+Em seguida, a quantização, a etapa com perdas:
+
+29
+00:02:01,849 --> 00:02:06,378
+cada coeficiente é dividido por sua entrada na tabela e arredondado,
+
+30
+00:02:06,378 --> 00:02:12,142
+com passos grandes para detalhes finos, de modo que a maioria se torna zero.
+
+31
+00:02:12,142 --> 00:02:16,324
+Os sobreviventes são lidos em zigue-zague, do amplo ao fino,
+
+32
+00:02:16,324 --> 00:02:20,924
+e a codificação de entropia empacota os zeros reunidos sem perdas.
+
+33
+00:02:20,924 --> 00:02:25,228
+Decodifique, e você obtém uma imagem próxima, nunca a exata.
+
+34
+00:02:25,911 --> 00:02:30,802
+PNG foi feito para fazer a promessa oposta, por um motivo legal.
+
+35
+00:02:30,802 --> 00:02:35,773
+GIF, o formato de imagem da web, usava LZW —
+
+36
+00:02:35,773 --> 00:02:41,737
+e no final de 1994 a Unisys anunciou royalties pela sua patente.
+
+37
+00:02:41,737 --> 00:02:42,861
+Em poucas semanas,
+
+38
+00:02:42,861 --> 00:02:46,607
+os desenvolvedores estavam projetando um pelo qual ninguém pudesse cobrar.
+
+39
+00:02:46,607 --> 00:02:48,863
+PNG, Portable Network Graphics,
+
+40
+00:02:48,863 --> 00:02:56,195
+tornou-se uma Recommendation do World Wide Web Consortium em primeiro de outubro de
+
+41
+00:02:56,195 --> 00:02:56,759
+1996.
+
+42
+00:02:56,759 --> 00:02:59,346
+Ele nunca perde um pixel.
+
+43
+00:02:59,346 --> 00:03:01,650
+Seu método tem dois estágios.
+
+44
+00:03:01,650 --> 00:03:04,479
+Primeiro, cada linha de varredura é filtrada:
+
+45
+00:03:04,479 --> 00:03:10,540
+o codificador escolhe uma de cinco maneiras de prever cada byte a partir de pixels
+
+46
+00:03:10,540 --> 00:03:13,368
+já vistos, e armazena apenas a diferença.
+
+47
+00:03:13,368 --> 00:03:18,157
+Segundo, Deflate — RFC 1951 — combina LZ77,
+
+48
+00:03:18,157 --> 00:03:24,142
+que substitui trechos repetidos por ponteiros para sua ocorrência anterior,
+
+49
+00:03:24,142 --> 00:03:31,324
+com a codificação de Huffman, que dá códigos curtos a valores frequentes.
+
+50
+00:03:31,324 --> 00:03:36,563
+PNG carrega um canal alfa completo: um valor de opacidade para cada pixel.
+
+51
+00:03:37,428 --> 00:03:40,743
+Três formatos, três respostas para a mesma pergunta:
+
+52
+00:03:40,743 --> 00:03:44,471
+o que um arquivo de imagem pode jogar fora?
+
+53
+00:03:44,471 --> 00:03:49,101
+TGA joga fora quase nada e pede quase nada: um cabeçalho, os pixels,
+
+54
+00:03:49,101 --> 00:03:52,663
+um truque simples de codificação por comprimento de sequência —
+
+55
+00:03:52,663 --> 00:03:56,580
+para quando ler o arquivo nunca deve ser a parte difícil.
+
+56
+00:03:56,580 --> 00:04:01,432
+JPEG joga fora o que o olho tem menos probabilidade de sentir falta,
+
+57
+00:04:01,432 --> 00:04:03,671
+guiado por suas tabelas de quantização,
+
+58
+00:04:03,671 --> 00:04:07,776
+e torna as fotografias pequenas o suficiente para armazená-las aos milhares.
+
+59
+00:04:07,776 --> 00:04:10,868
+Seu dano é real, porém: bordas nítidas,
+
+60
+00:04:10,868 --> 00:04:16,167
+cor plana e texto são exatamente onde seus blocos e arredondamentos aparecem.
+
+61
+00:04:16,167 --> 00:04:20,457
+PNG não joga fora nada: a filtragem e o Deflate removem apenas desperdício,
+
+62
+00:04:20,457 --> 00:04:24,747
+de modo que a imagem decodificada corresponde à original pixel por pixel —
+
+63
+00:04:24,747 --> 00:04:29,037
+e é por isso que ele serve para gráficos e capturas de tela.
+
+64
+00:04:29,037 --> 00:04:34,211
+Seu preço é o tamanho: em uma fotografia ele não pode se aproximar do JPEG.
+
+65
+00:04:34,211 --> 00:04:37,471
+Cada resposta é certa para o trabalho para o qual foi feita.

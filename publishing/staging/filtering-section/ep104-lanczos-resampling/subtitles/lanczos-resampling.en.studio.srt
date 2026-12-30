@@ -1,0 +1,263 @@
+1
+00:00:10,000 --> 00:00:12,870
+There is a perfect reconstruction filter.
+
+2
+00:00:12,870 --> 00:00:16,370
+If the samples kept everything slower than half the sampling
+
+3
+00:00:16,370 --> 00:00:21,196
+rate, one curve rebuilds the signal exactly: the sinc —
+
+4
+00:00:21,196 --> 00:00:26,935
+sine of pi x over pi x — an endless ripple of shrinking lobes.
+
+5
+00:00:26,935 --> 00:00:31,500
+Lay a copy on each sample, scaled by its value, add them up,
+
+6
+00:00:31,500 --> 00:00:35,348
+and the original signal reappears between the samples.
+
+7
+00:00:35,348 --> 00:00:39,435
+This section has been spending that perfection down: the tent,
+
+8
+00:00:39,435 --> 00:00:44,239
+the cubics — every filter a cheaper stand-in for the sinc.
+
+9
+00:00:44,239 --> 00:00:49,587
+The sinc itself is unusable for one reason: it never ends.
+
+10
+00:00:49,587 --> 00:00:51,630
+Its lobes decay so slowly
+
+11
+00:00:51,630 --> 00:00:55,783
+that every output pixel would need every sample in the image,
+
+12
+00:00:55,783 --> 00:00:57,370
+every time.
+
+13
+00:00:57,370 --> 00:00:59,087
+Perfection needs a window.
+
+14
+00:00:59,812 --> 00:01:02,203
+The window is a second sinc.
+
+15
+00:01:02,203 --> 00:01:05,725
+Multiply the sinc by another sinc, stretched —
+
+16
+00:01:05,725 --> 00:01:10,247
+positive at the center, through zero exactly a samples out —
+
+17
+00:01:10,247 --> 00:01:13,834
+and the product keeps the true sinc's shape inside,
+
+18
+00:01:13,834 --> 00:01:17,334
+and is exactly zero outside it.
+
+19
+00:01:17,334 --> 00:01:22,529
+The stretch, a, is the only choice, and it is a small integer.
+
+20
+00:01:22,529 --> 00:01:25,442
+A equals two keeps the central lobe
+
+21
+00:01:25,442 --> 00:01:30,290
+and one negative lobe on each side: a curve four samples wide,
+
+22
+00:01:30,290 --> 00:01:34,290
+sixteen samples under every pixel of a picture.
+
+23
+00:01:34,290 --> 00:01:38,203
+A equals three keeps one lobe more on each side:
+
+24
+00:01:38,203 --> 00:01:42,073
+six samples wide, thirty-six under a pixel.
+
+25
+00:01:42,073 --> 00:01:46,160
+Both are named for Cornelius Lanczos, whose window this is —
+
+26
+00:01:46,160 --> 00:01:49,508
+and both pass through the samples untouched,
+
+27
+00:01:49,508 --> 00:01:54,790
+since the kernel is zero at every whole sample but the center:
+
+28
+00:01:54,790 --> 00:01:57,638
+an output that lands on an input copies it.
+
+29
+00:01:58,356 --> 00:02:01,573
+The negative lobes are the product and the price.
+
+30
+00:02:01,573 --> 00:02:05,769
+They are what let Lanczos hold detail the cubics dissolve:
+
+31
+00:02:05,769 --> 00:02:07,247
+shrunk to a third,
+
+32
+00:02:07,247 --> 00:02:11,899
+the ivy wall keeps four fifths of its fine detail under two lobes —
+
+33
+00:02:11,899 --> 00:02:15,878
+and all of it, and then some, under three.
+
+34
+00:02:15,878 --> 00:02:20,508
+But a negative weight can push a rebuilt value below the darkest
+
+35
+00:02:20,508 --> 00:02:25,747
+sample beside it, or above the brightest: on this rooftop edge,
+
+36
+00:02:25,747 --> 00:02:29,639
+three lobes dip three point eight percent under the darkest
+
+37
+00:02:29,639 --> 00:02:31,313
+sample read.
+
+38
+00:02:31,313 --> 00:02:35,247
+That is ringing, and real tools clamp it back into range.
+
+39
+00:02:35,247 --> 00:02:38,508
+Shrinking costs more, too: reduce by three,
+
+40
+00:02:38,508 --> 00:02:41,660
+and the kernel stretches threefold —
+
+41
+00:02:41,660 --> 00:02:45,226
+the two-lobe footprint under each output pixel grows from
+
+42
+00:02:45,226 --> 00:02:49,030
+sixteen samples to a hundred forty-four.
+
+43
+00:02:49,030 --> 00:02:50,486
+In nineteen ninety,
+
+44
+00:02:50,486 --> 00:02:54,204
+Turkowski's tables found Lanczos keeping more of the
+
+45
+00:02:54,204 --> 00:02:56,878
+passing band than everything but the box,
+
+46
+00:02:56,878 --> 00:03:00,378
+and cutting more of the stopped band than everything
+
+47
+00:03:00,378 --> 00:03:05,247
+but one Gaussian — three lobes closest to the ideal shape.
+
+48
+00:03:05,963 --> 00:03:07,506
+The field kept it.
+
+49
+00:03:07,506 --> 00:03:10,724
+Experiments at Ampex in nineteen seventy-nine,
+
+50
+00:03:10,724 --> 00:03:12,637
+reported by Turkowski,
+
+51
+00:03:12,637 --> 00:03:15,659
+had found the Lanczos-windowed sinc the best
+
+52
+00:03:15,659 --> 00:03:18,572
+compromise of aliasing, sharpness,
+
+53
+00:03:18,572 --> 00:03:21,811
+and minimal ringing of the filters they tried.
+
+54
+00:03:21,811 --> 00:03:24,854
+Shrink a photograph in ImageMagick without choosing a
+
+55
+00:03:24,854 --> 00:03:29,311
+filter, and Lanczos is the default it reaches for.
+
+56
+00:03:29,311 --> 00:03:31,920
+FFmpeg's scaler offers it by name,
+
+57
+00:03:31,920 --> 00:03:35,224
+its width a parameter defaulting to three.
+
+58
+00:03:35,224 --> 00:03:40,159
+On the graphics card it runs as a shader: mpv scales with it — and
+
+59
+00:03:40,159 --> 00:03:44,050
+when AMD built the upscaler inside FidelityFX Super
+
+60
+00:03:44,050 --> 00:03:46,202
+Resolution, its kernel began
+
+61
+00:03:46,202 --> 00:03:49,680
+as an approximation to the two-lobe Lanczos,
+
+62
+00:03:49,680 --> 00:03:53,441
+clamped to the neighborhood's own range against the ringing.
+
+63
+00:03:53,441 --> 00:03:56,137
+The texture unit still cannot afford it.
+
+64
+00:03:56,137 --> 00:03:58,485
+Everything with a budget can.
+
+65
+00:03:58,485 --> 00:04:03,072
+What sampling threw away before any filter ran has a name
+
+66
+00:04:03,072 --> 00:04:06,072
+— and it opens the next episode: aliasing.

@@ -1,0 +1,295 @@
+1
+00:00:10,000 --> 00:00:15,120
+O episódio de abertura desta seção terminou sua história da mistura com uma
+
+2
+00:00:15,120 --> 00:00:18,665
+confissão: multiplique os espectros, como manda o modelo ideal,
+
+3
+00:00:18,665 --> 00:00:22,210
+e a tinta real se recusa a concordar —
+
+4
+00:00:22,210 --> 00:00:26,543
+azul e amarelo saem cinza no papel e verde na parede.
+
+5
+00:00:26,543 --> 00:00:29,184
+Em mil novecentos e trinta e um,
+
+6
+00:00:29,184 --> 00:00:32,957
+Paul Kubelka e Franz Munk publicaram o modelo que concorda.
+
+7
+00:00:32,957 --> 00:00:35,739
+Eles não estavam fazendo uma pergunta abstrata.
+
+8
+00:00:35,739 --> 00:00:38,337
+O artigo deles faz uma pergunta de pintor:
+
+9
+00:00:38,337 --> 00:00:43,534
+se eu sei do que uma tinta é feita e com que espessura eu a espalho,
+
+10
+00:00:43,534 --> 00:00:46,132
+que cor a superfície coberta vai mostrar —
+
+11
+00:00:46,132 --> 00:00:49,380
+e quão espessa a demão precisa ser antes que o
+
+12
+00:00:49,380 --> 00:00:51,978
+que está embaixo pare de aparecer através dela?
+
+13
+00:00:51,978 --> 00:00:55,924
+Essa segunda metade tem um nome no ofício: poder de cobertura,
+
+14
+00:00:55,924 --> 00:00:59,870
+a capacidade da tinta de obscurecer um fundo de cor contrastante,
+
+15
+00:00:59,870 --> 00:01:05,609
+e o artigo de mil novecentos e trinta e um o define a caminho da resposta.
+
+16
+00:01:05,609 --> 00:01:09,775
+Tudo o que o computador de uma loja de tintas faz hoje,
+
+17
+00:01:09,775 --> 00:01:14,981
+quando promete igualar a cor do seu tecido de cortina, é a pergunta daquele artigo,
+
+18
+00:01:14,981 --> 00:01:16,370
+respondida em velocidade industrial.
+
+19
+00:01:17,126 --> 00:01:19,884
+O modelo ideal falhou por uma razão física:
+
+20
+00:01:19,884 --> 00:01:23,676
+ele trata uma camada de tinta como uma pilha de filtros,
+
+21
+00:01:23,676 --> 00:01:26,778
+com a luz passando direto através de cada um.
+
+22
+00:01:26,778 --> 00:01:31,148
+Dentro de um filme real de tinta, a luz não faz nada disso.
+
+23
+00:01:31,148 --> 00:01:34,377
+O filme está lotado de partículas de pigmento,
+
+24
+00:01:34,377 --> 00:01:40,430
+e cada partícula é uma pista de obstáculos — a luz é absorvida um pouco,
+
+25
+00:01:40,430 --> 00:01:45,273
+espalhada muito, rebatida em todas as direções até o filme brilhar difusamente,
+
+26
+00:01:45,273 --> 00:01:46,887
+como névoa ao meio-dia.
+
+27
+00:01:46,887 --> 00:01:53,031
+Kubelka e Munk modelaram essa névoa com a imagem mais barata que podia funcionar:
+
+28
+00:01:53,031 --> 00:01:53,909
+dois fluxos.
+
+29
+00:01:53,909 --> 00:01:58,327
+Uma corrente difusa de luz viajando para baixo através da camada,
+
+30
+00:01:58,327 --> 00:02:02,343
+uma viajando para cima, cada uma alimentando a outra —
+
+31
+00:02:02,343 --> 00:02:06,359
+a corrente descendente perde luz para absorção e para retroespalhamento,
+
+32
+00:02:06,359 --> 00:02:09,974
+que é exatamente o que alimenta a corrente ascendente.
+
+33
+00:02:09,974 --> 00:02:16,313
+E cada pigmento no filme é resumido, comprimento de onda por comprimento de onda,
+
+34
+00:02:16,313 --> 00:02:21,293
+em apenas dois números: K, quão fortemente ele absorve, e S,
+
+35
+00:02:21,293 --> 00:02:23,104
+quão fortemente ele espalha.
+
+36
+00:02:23,104 --> 00:02:25,843
+Dois fluxos, duas constantes.
+
+37
+00:02:25,843 --> 00:02:30,496
+Essa é toda a máquina — o resto do episódio é o que decorre dela.
+
+38
+00:02:30,925 --> 00:02:34,715
+Pergunte por uma camada espessa o bastante para esconder inteiramente o
+
+39
+00:02:34,715 --> 00:02:37,816
+que está embaixo — e a resposta se simplifica.
+
+40
+00:02:37,816 --> 00:02:43,621
+A refletância dessa camada opaca não depende de K e S separadamente.
+
+41
+00:02:43,621 --> 00:02:47,903
+Ela depende apenas da razão entre eles, K sobre S.
+
+42
+00:02:47,903 --> 00:02:51,305
+Existe até uma função organizada da reflectância medida —
+
+43
+00:02:51,305 --> 00:02:57,353
+um menos R ao quadrado sobre dois R — que devolve a razão: meça uma camada,
+
+44
+00:02:57,353 --> 00:02:59,621
+leia o seu K sobre S.
+
+45
+00:02:59,621 --> 00:03:00,990
+Agora misture.
+
+46
+00:03:00,990 --> 00:03:04,469
+Numa mistura, as absorções somam-se em proporção à concentração,
+
+47
+00:03:04,469 --> 00:03:06,402
+e as dispersões também —
+
+48
+00:03:06,402 --> 00:03:13,360
+o K sobre S da mistura é a soma dos K ponderados sobre a soma dos S ponderados.
+
+49
+00:03:13,360 --> 00:03:19,561
+E no caso que move a indústria de tintas — um pouco de pigmento numa base branca —
+
+50
+00:03:19,561 --> 00:03:21,973
+o branco faz quase toda a dispersão,
+
+51
+00:03:21,973 --> 00:03:24,729
+então o resultado é proporcional ao pigmento adicionado.
+
+52
+00:03:24,729 --> 00:03:28,339
+Predição, enfim: a partir de dois números por ingrediente,
+
+53
+00:03:28,339 --> 00:03:32,751
+a cor de qualquer mistura, antes que uma lata se abra.
+
+54
+00:03:33,569 --> 00:03:37,547
+Essa aditividade é o motivo pelo qual o modelo passou do papel ao trabalho.
+
+55
+00:03:37,547 --> 00:03:44,168
+Meça cada pigmento uma vez — o seu K e o seu S em cada comprimento de onda —
+
+56
+00:03:44,168 --> 00:03:48,002
+e um computador executa a aritmética ao contrário: dada uma cor-alvo,
+
+57
+00:03:48,002 --> 00:03:49,047
+resolver as concentrações.
+
+58
+00:03:49,047 --> 00:03:52,119
+Isso é a correspondência de cor por computador —
+
+59
+00:03:52,119 --> 00:03:55,873
+a ferramenta diária das indústrias de tintas e papel há décadas.
+
+60
+00:03:55,873 --> 00:03:58,699
+As fábricas de papel executam a aritmética ao contrário:
+
+61
+00:03:58,699 --> 00:04:02,154
+conheça os números de cada polpa, carga e corante na cuba,
+
+62
+00:04:02,154 --> 00:04:07,178
+e a reflectância e a opacidade da folha são previstas antes que o lote seja feito.
+
+63
+00:04:07,178 --> 00:04:10,917
+A honestidade exige os limites, e o modelo os tem.
+
+64
+00:04:10,917 --> 00:04:15,145
+É uma aproximação de dois fluxos de uma bagunça tridimensional,
+
+65
+00:04:15,145 --> 00:04:17,259
+suas constantes supostas independentes —
+
+66
+00:04:17,259 --> 00:04:21,486
+e em materiais fortemente absorventes elas param de se comportar:
+
+67
+00:04:21,486 --> 00:04:26,982
+a teoria falha ali, e uma prateleira de extensões existe por causa disso.
+
+68
+00:04:26,982 --> 00:04:30,417
+Mas as extensões em sua maioria ficaram na prateleira.
+
+69
+00:04:30,417 --> 00:04:33,410
+A simplicidade, e uma precisão boa o bastante,
+
+70
+00:04:33,410 --> 00:04:37,526
+mantiveram o modelo de dois fluxos como padrão por noventa anos.
+
+71
+00:04:37,526 --> 00:04:43,361
+Que é a nota certa para terminar: a tinta começou, cinco episódios atrás,
+
+72
+00:04:43,361 --> 00:04:45,156
+como luz sendo retirada.
+
+73
+00:04:45,156 --> 00:04:49,429
+Ela termina como luz sendo contabilizada — dois números por pigmento,
+
+74
+00:04:49,429 --> 00:04:50,982
+e as contas batem.

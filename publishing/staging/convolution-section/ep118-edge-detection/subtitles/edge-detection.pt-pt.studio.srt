@@ -1,0 +1,271 @@
+1
+00:00:10,000 --> 00:00:15,239
+Esta secção existe por causa de uma pergunta justa: Sobel é um filtro?
+
+2
+00:00:15,239 --> 00:00:19,109
+Sim — e a resposta é a secção em miniatura.
+
+3
+00:00:19,109 --> 00:00:24,131
+Sobel é um filtro no sentido da convolução: duas grelhas de pesos,
+
+4
+00:00:24,131 --> 00:00:29,152
+deslizadas sobre a imagem, cada saída uma soma ponderada de uma vizinhança.
+
+5
+00:00:29,152 --> 00:00:34,017
+Não é um filtro no sentido de amostragem dos episódios de filtragem:
+
+6
+00:00:34,017 --> 00:00:37,261
+esses reconstroem um sinal entre as suas amostras.
+
+7
+00:00:37,261 --> 00:00:39,109
+Sobel não reconstrói nada.
+
+8
+00:00:39,109 --> 00:00:40,261
+Ele mede.
+
+9
+00:00:40,261 --> 00:00:44,212
+A sua saída não é uma imagem melhor, mas um relatório:
+
+10
+00:00:44,212 --> 00:00:48,522
+quão depressa está o brilho a mudar aqui, e em que direção?
+
+11
+00:00:48,522 --> 00:00:52,196
+É desse relatório que é feita a deteção de arestas.
+
+12
+00:00:52,196 --> 00:00:56,486
+Uma aresta é um lugar onde o brilho muda bruscamente —
+
+13
+00:00:56,486 --> 00:00:58,826
+e mudanças bruscas raramente são acidentes.
+
+14
+00:00:58,826 --> 00:01:04,411
+Marcam a estrutura de uma cena: onde um objeto termina e outro começa,
+
+15
+00:01:04,411 --> 00:01:07,848
+uma dobra numa superfície, uma mudança de material.
+
+16
+00:01:07,848 --> 00:01:11,304
+Encontre as mudanças, e tem o esqueleto da imagem.
+
+17
+00:01:12,102 --> 00:01:15,389
+Medir a mudança significa tirar uma derivada:
+
+18
+00:01:15,389 --> 00:01:21,024
+o núcleo mais simples tem três células: menos um, zero, um —
+
+19
+00:01:21,024 --> 00:01:23,841
+subtrair o vizinho esquerdo do direito.
+
+20
+00:01:23,841 --> 00:01:27,928
+Terreno plano dá zero; uma rampa dá a sua inclinação.
+
+21
+00:01:27,928 --> 00:01:33,309
+Mas uma diferença nua é um amplificador de ruído: um píxel quente,
+
+22
+00:01:33,309 --> 00:01:35,102
+e a derivada grita.
+
+23
+00:01:35,102 --> 00:01:38,065
+Os operadores práticos suavizam enquanto derivam —
+
+24
+00:01:38,065 --> 00:01:43,145
+fazendo a média através da direção de medição, diferenciando ao longo dela.
+
+25
+00:01:43,145 --> 00:01:46,645
+As diferenças centrais usam as três células nuas.
+
+26
+00:01:46,645 --> 00:01:51,645
+O operador de Prewitt alarga a suavização a três votos iguais.
+
+27
+00:01:51,645 --> 00:01:57,151
+O operador de Sobel pesa o voto do meio em dobro — um, dois, um —
+
+28
+00:01:57,151 --> 00:02:01,624
+a mesma pequena forma de sino da grelha mais pequena do episódio gaussiano.
+
+29
+00:02:01,624 --> 00:02:04,618
+Essa ponderação torna a resposta de Sobel mais estável,
+
+30
+00:02:04,618 --> 00:02:09,276
+e a sua direção mais equilibrada, do que a dos seus primos mais simples.
+
+31
+00:02:09,276 --> 00:02:12,663
+Cada operador corre como duas convoluções, uma por eixo:
+
+32
+00:02:12,663 --> 00:02:16,425
+quão depressa muda o brilho da esquerda para a direita,
+
+33
+00:02:16,425 --> 00:02:19,059
+e quão depressa de cima para baixo.
+
+34
+00:02:19,059 --> 00:02:22,993
+Dois números por píxel — chegam para descrever a mudança completamente.
+
+35
+00:02:24,010 --> 00:02:28,408
+O operador de Sobel vem de uma palestra de mil novecentos e sessenta
+
+36
+00:02:28,408 --> 00:02:32,130
+e oito de Irwin Sobel e Gary Feldman, em Stanford —
+
+37
+00:02:32,130 --> 00:02:34,836
+de um artigo que nunca foi formalmente publicado.
+
+38
+00:02:34,836 --> 00:02:37,923
+São duas grelhas de três por três.
+
+39
+00:02:37,923 --> 00:02:42,935
+A primeira, chame-lhe G x, subtrai a coluna esquerda da coluna direita,
+
+40
+00:02:42,935 --> 00:02:48,364
+com a fila do meio contada duas vezes e a coluna central anulada:
+
+41
+00:02:48,364 --> 00:02:52,123
+responde a quão depressa muda o brilho horizontalmente —
+
+42
+00:02:52,123 --> 00:02:53,793
+as arestas verticais acendem.
+
+43
+00:02:53,793 --> 00:03:01,009
+A segunda, G y, é a mesma grelha virada de lado, a responder pela mudança vertical —
+
+44
+00:03:01,009 --> 00:03:02,706
+as arestas horizontais acendem.
+
+45
+00:03:02,706 --> 00:03:07,112
+Cada grelha se fatoriza — uma suavização um-dois-um numa direção,
+
+46
+00:03:07,112 --> 00:03:12,839
+vezes uma diferença menos-um-zero-um na outra — o que torna o par separável,
+
+47
+00:03:12,839 --> 00:03:17,684
+e barato: o truque de duas passagens do episódio do núcleo.
+
+48
+00:03:17,684 --> 00:03:24,706
+A magnitude do gradiente — a raiz quadrada de G x ao quadrado mais G y ao quadrado —
+
+49
+00:03:24,706 --> 00:03:27,662
+é a força da mudança, cega à direção.
+
+50
+00:03:27,662 --> 00:03:32,882
+A direção do gradiente diz para onde o brilho sobe mais depressa —
+
+51
+00:03:32,882 --> 00:03:34,488
+perpendicular à própria aresta.
+
+52
+00:03:35,393 --> 00:03:41,176
+Uma magnitude em cada píxel ainda não é um mapa de arestas; restam duas decisões.
+
+53
+00:03:41,176 --> 00:03:47,045
+A primeira é um limiar: quão forte tem de ser uma mudança para contar como aresta?
+
+54
+00:03:47,045 --> 00:03:51,523
+Ponha-o baixo, e o ruído e a textura inundam como falsas arestas.
+
+55
+00:03:51,523 --> 00:03:55,436
+Ponha-o alto, e as arestas reais partem-se em fragmentos.
+
+56
+00:03:55,436 --> 00:03:58,793
+Depois o afinamento: uma mudança forte abrange vários píxeis,
+
+57
+00:03:58,793 --> 00:04:04,015
+por isso os detetores mantêm apenas o pico ao longo da direção do gradiente,
+
+58
+00:04:04,015 --> 00:04:07,371
+cortando as arestas até curvas de um único píxel.
+
+59
+00:04:07,371 --> 00:04:11,253
+Monte a pipeline — suavização gaussiana, medição do gradiente, afinamento,
+
+60
+00:04:11,253 --> 00:04:13,581
+e um limiar de dois níveis
+
+61
+00:04:13,581 --> 00:04:17,851
+que deixa as arestas fortes abonarem as suas continuações fracas —
+
+62
+00:04:17,851 --> 00:04:23,284
+e tem o detetor de Canny, publicado em mil novecentos e oitenta e seis.
+
+63
+00:04:23,284 --> 00:04:26,977
+Uma família rival trabalha a partir da segunda derivada:
+
+64
+00:04:26,977 --> 00:04:29,438
+as passagens por zero do laplaciano,
+
+65
+00:04:29,438 --> 00:04:33,951
+envoltas em torno de uma gaussiana no operador de Marr–Hildreth —
+
+66
+00:04:33,951 --> 00:04:36,002
+hoje sobretudo de interesse histórico.
+
+67
+00:04:36,002 --> 00:04:41,436
+Cada núcleo até agora foi fixo — os mesmos pesos em cada píxel.
+
+68
+00:04:41,436 --> 00:04:46,806
+O último filtro desta secção calcula os seus pesos de novo, em cada píxel que toca.

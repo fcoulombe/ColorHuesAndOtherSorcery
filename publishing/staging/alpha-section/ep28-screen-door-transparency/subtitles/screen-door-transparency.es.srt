@@ -1,0 +1,247 @@
+1
+00:00:00,000 --> 00:00:04,887
+La transparencia independiente del orden puede comprar la respuesta correcta con
+
+2
+00:00:04,887 --> 00:00:07,109
+pasadas, listas o sumas ponderadas.
+
+3
+00:00:07,109 --> 00:00:10,800
+La transparencia de trama toma el trato más antiguo:
+
+4
+00:00:10,800 --> 00:00:13,261
+no mezclar la superficie en absoluto.
+
+5
+00:00:13,261 --> 00:00:17,739
+Asigna a cada píxel un umbral de un patrón que se repite.
+
+6
+00:00:17,739 --> 00:00:22,882
+Si el alfa de la superficie supera el umbral de ese píxel,
+
+7
+00:00:22,882 --> 00:00:26,739
+dibuja el fragmento como totalmente opaco; si no, descártalo.
+
+8
+00:00:26,739 --> 00:00:30,667
+En todo el patrón, la fracción que sobrevive coincide con el alfa:
+
+9
+00:00:30,667 --> 00:00:36,232
+una cuarta parte de los píxeles para un alfa de un cuarto, la mitad para un medio,
+
+10
+00:00:36,232 --> 00:00:38,196
+tres cuartas partes para tres cuartos.
+
+11
+00:00:38,196 --> 00:00:43,000
+Los fragmentos conservados escriben profundidad como la geometría opaca ordinaria.
+
+12
+00:00:43,000 --> 00:00:47,118
+Así, las superficies que se solapan pueden llegar en el orden equivocado
+
+13
+00:00:47,118 --> 00:00:50,892
+y resolverse igualmente por profundidad: gana el fragmento conservado más cercano,
+
+14
+00:00:50,892 --> 00:00:55,696
+mientras que una superficie más lejana solo se ve a través de los agujeros.
+
+15
+00:00:55,696 --> 00:00:58,935
+No hay pasada de ordenación ni ecuación de mezcla.
+
+16
+00:00:58,935 --> 00:01:03,022
+La transparencia no está en ningún píxel.
+
+17
+00:01:03,022 --> 00:01:05,152
+Está en el censo de píxeles.
+
+18
+00:01:05,876 --> 00:01:06,985
+El truco es antiguo.
+
+19
+00:01:06,985 --> 00:01:10,215
+Ya en mil novecientos ochenta y cinco,
+
+20
+00:01:10,215 --> 00:01:14,829
+la transparencia de trama reemplazaba una superficie transparente con píxeles
+
+21
+00:01:14,829 --> 00:01:17,137
+totalmente encendidos o totalmente apagados.
+
+22
+00:01:17,137 --> 00:01:22,098
+El patrón de polígono de OpenGL la convirtió en una máscara de pantalla:
+
+23
+00:01:22,098 --> 00:01:27,441
+un patrón de treinta y dos por treinta y dos decidía qué fragmentos sobrevivían.
+
+24
+00:01:27,441 --> 00:01:32,159
+Un shader puede ejecutar la misma prueba con una matriz de Bayer o con un hash.
+
+25
+00:01:32,159 --> 00:01:36,945
+La prueba de alfa con hash de Wyman y McGuire hace el umbral procedimental
+
+26
+00:01:36,945 --> 00:01:38,312
+y estable, de modo
+
+27
+00:01:38,312 --> 00:01:43,441
+que el patrón puede aferrarse a una superficie en lugar de hervir con el movimiento.
+
+28
+00:01:43,441 --> 00:01:47,771
+La transparencia estocástica lleva la idea por debajo del píxel:
+
+29
+00:01:47,771 --> 00:01:49,937
+máscaras de muestras aleatorias hacen
+
+30
+00:01:49,937 --> 00:01:56,000
+que cada fragmento cubra una parte de las muestras del píxel proporcional al alfa,
+
+31
+00:01:56,000 --> 00:01:59,898
+correcta en promedio, en una sola pasada, sin ordenación.
+
+32
+00:01:59,898 --> 00:02:02,680
+La vieja puerta sigue ganando bisagras nuevas.
+
+33
+00:02:03,403 --> 00:02:04,773
+La factura es visible.
+
+34
+00:02:04,773 --> 00:02:08,476
+Un píxel dado es la superficie o no lo es,
+
+35
+00:02:08,476 --> 00:02:12,179
+así que el propio patrón se convierte en textura: puntos,
+
+36
+00:02:12,179 --> 00:02:15,881
+rejillas y agujeros duros donde debería haber un degradado suave.
+
+37
+00:02:15,881 --> 00:02:18,794
+Un patrón pequeño también raciona el alfa.
+
+38
+00:02:18,794 --> 00:02:23,309
+Un patrón de Bayer de ocho por ocho tiene sesenta y cuatro umbrales,
+
+39
+00:02:23,309 --> 00:02:26,087
+así que la cobertura avanza en pasos gruesos,
+
+40
+00:02:26,087 --> 00:02:28,866
+y un detalle fino de alfa puede desaparecer
+
+41
+00:02:28,866 --> 00:02:32,338
+cuando su alfa filtrado cae por debajo del umbral local.
+
+42
+00:02:32,338 --> 00:02:35,643
+Aleatoriza la máscara en cada fotograma y la superficie titila;
+
+43
+00:02:35,643 --> 00:02:40,599
+ánclala a la pantalla y la geometría en movimiento se arrastra a través de ella.
+
+44
+00:02:40,599 --> 00:02:44,360
+Para las formas estocásticas, la cura es la acumulación.
+
+45
+00:02:44,360 --> 00:02:49,952
+Más muestras en un píxel, o más fotogramas promediados por el antialiasing temporal,
+
+46
+00:02:49,952 --> 00:02:52,964
+empujan el censo hacia la respuesta mezclada,
+
+47
+00:02:52,964 --> 00:02:58,555
+pero el movimiento y las superficies recién expuestas no dejan de quitar muestras.
+
+48
+00:02:58,555 --> 00:03:04,338
+La trama compra la independencia del orden gastando certeza, un píxel a la vez.
+
+49
+00:03:05,058 --> 00:03:10,145
+Por eso sus descendientes viven donde la profundidad importa más que la suavidad.
+
+50
+00:03:10,145 --> 00:03:13,287
+Los juegos someten a prueba de alfa el follaje,
+
+51
+00:03:13,287 --> 00:03:17,477
+las cercas y las calcomanías porque los fragmentos que sobreviven son opacos:
+
+52
+00:03:17,477 --> 00:03:21,318
+escriben un búfer de profundidad coherente, resuelven la visibilidad por profundidad
+
+53
+00:03:21,318 --> 00:03:26,555
+y pueden pasar por la etapa de geometría de un renderizador diferido junto con la
+
+54
+00:03:26,555 --> 00:03:27,254
+escena opaca.
+
+55
+00:03:27,254 --> 00:03:30,989
+Los desvanecimientos tramados toman prestado el mismo censo para objetos
+
+56
+00:03:30,989 --> 00:03:34,351
+que aparecen, desaparecen o cambian de nivel de detalle.
+
+57
+00:03:34,351 --> 00:03:38,318
+Un dosel de vidrio puede incluso llevar el patrón abiertamente,
+
+58
+00:03:38,318 --> 00:03:41,493
+siempre que sus capas usen máscaras descorrelacionadas para
+
+59
+00:03:41,493 --> 00:03:46,254
+que los agujeros de una superficie no repitan simplemente los de otra.
+
+60
+00:03:46,254 --> 00:03:51,493
+La trama no es la respuesta exacta, y no es la respuesta suave.
+
+61
+00:03:51,493 --> 00:03:55,232
+Es la respuesta que cabe en una instrucción de descarte.
+
+62
+00:03:55,232 --> 00:03:59,710
+A continuación, la mezcla aditiva: la luz que no necesita ningún agujero.

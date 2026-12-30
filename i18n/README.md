@@ -48,7 +48,8 @@ No re-generating visuals, no re-editing video by hand.
 ## Voice support reality check (TTS used for narration)
 
 - Supported: French, Spanish, Italian, Portuguese, Chinese — narration regenerates
-  the same way as English.
+  the same way as English. (Portuguese subtitles/scripts are TWO tracks since
+  Dec 2, 2026: pt-BR and pt-PT — see Context.md, Languages.)
 - NOT supported: Punjabi. The speech synthesizer refuses pa (same for ur, fa, ru…).
   Punjabi plan until that changes: subtitles + overlay text in Gurmukhi, with either
   the English voiceover, a human-recorded voiceover dropped into the same chapter

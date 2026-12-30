@@ -1,0 +1,303 @@
+1
+00:00:00,000 --> 00:00:03,239
+Ogni operazione over spende una moltiplicazione.
+
+2
+00:00:03,239 --> 00:00:05,364
+Prima che un pixel frontale possa fondersi,
+
+3
+00:00:05,364 --> 00:00:08,400
+il suo colore viene pesato per il suo alfa —
+
+4
+00:00:08,400 --> 00:00:11,739
+un verde coperto a metà contribuisce con metà del suo verde.
+
+5
+00:00:11,739 --> 00:00:13,983
+L'articolo di Porter e Duff chiese
+
+6
+00:00:13,983 --> 00:00:18,096
+perché quella moltiplicazione dovesse ripetersi a ogni passo di ogni composizione,
+
+7
+00:00:18,096 --> 00:00:21,087
+quando poteva essere fatta una volta, in anticipo.
+
+8
+00:00:21,087 --> 00:00:23,696
+Questo è l'alfa premoltiplicato.
+
+9
+00:00:23,696 --> 00:00:24,452
+Nell'alfa diretto,
+
+10
+00:00:24,452 --> 00:00:28,988
+i canali di colore contengono il colore della superficie a piena forza,
+
+11
+00:00:28,988 --> 00:00:30,500
+con l'alfa tenuto separato.
+
+12
+00:00:30,500 --> 00:00:31,283
+Prendete un pixel
+
+13
+00:00:31,283 --> 00:00:34,935
+che è verde al settanta per cento con una copertura del cinquanta per cento.
+
+14
+00:00:34,935 --> 00:00:39,543
+L'alfa diretto memorizza verde zero virgola sette, alfa zero virgola cinque.
+
+15
+00:00:39,543 --> 00:00:43,617
+Il premoltiplicato memorizza il prodotto: verde zero virgola tre cinque,
+
+16
+00:00:43,617 --> 00:00:48,913
+alfa zero virgola cinque — il colore già scalato per la sua copertura.
+
+17
+00:00:48,913 --> 00:00:54,235
+È la quantità di luce che questo pixel contribuisce davvero — la sua emissione —
+
+18
+00:00:54,235 --> 00:00:57,783
+e l'alfa è ciò che esso blocca: la sua occlusione.
+
+19
+00:00:57,783 --> 00:00:59,714
+La formula di over collassa:
+
+20
+00:00:59,714 --> 00:01:03,191
+front over back diventa il colore memorizzato del frontale,
+
+21
+00:01:03,191 --> 00:01:07,826
+più il colore memorizzato del posteriore per uno meno l'alfa del frontale.
+
+22
+00:01:07,826 --> 00:01:11,857
+La premoltiplicazione non è un'ottimizzazione posata sopra l'algebra;
+
+23
+00:01:11,857 --> 00:01:16,391
+è la forma in cui l'algebra è stata scritta.
+
+24
+00:01:17,039 --> 00:01:21,453
+Il guadagno appare nel momento in cui un'immagine viene ridimensionata,
+
+25
+00:01:21,453 --> 00:01:22,778
+sfocata o filtrata.
+
+26
+00:01:22,778 --> 00:01:26,364
+Il filtraggio fa la media dei pixel vicini —
+
+27
+00:01:26,364 --> 00:01:28,756
+e i vicini includono quelli trasparenti.
+
+28
+00:01:28,756 --> 00:01:29,521
+Nell'alfa diretto,
+
+29
+00:01:29,521 --> 00:01:34,109
+un pixel completamente trasparente porta ancora un colore a piena forza —
+
+30
+00:01:34,109 --> 00:01:37,169
+il rosso intorno al bordo di uno sprite.
+
+31
+00:01:37,169 --> 00:01:42,343
+Quel colore dovrebbe essere invisibile, ma la media non lo sa.
+
+32
+00:01:42,343 --> 00:01:47,271
+Restringete l'immagine e i colori invisibili sanguinano in quelli visibili:
+
+33
+00:01:47,271 --> 00:01:49,735
+allo sprite cresce un alone.
+
+34
+00:01:49,735 --> 00:01:52,135
+Anche i pixel semitrasparenti sono pesati male:
+
+35
+00:01:52,135 --> 00:01:55,221
+il loro colore conta come se fosse interamente presente,
+
+36
+00:01:55,221 --> 00:01:57,278
+al di sopra della sua copertura.
+
+37
+00:01:57,278 --> 00:02:00,800
+L'alfa premoltiplicato rende la media onesta.
+
+38
+00:02:00,800 --> 00:02:05,047
+Il colore memorizzato di un pixel trasparente è già zero —
+
+39
+00:02:05,047 --> 00:02:10,452
+scalato via dal suo alfa — così non contribuisce a nulla in nessuna media.
+
+40
+00:02:10,452 --> 00:02:14,589
+L'episodio otto ha dato la colpa delle frange alla fusione nello spazio gamma;
+
+41
+00:02:14,589 --> 00:02:18,409
+le frange crescono anche ovunque le immagini in alfa diretto vengano filtrate.
+
+42
+00:02:18,409 --> 00:02:24,387
+Stesso sintomo, causa diversa — l'ultimo episodio di questa sezione li separa.
+
+43
+00:02:25,114 --> 00:02:27,552
+La memorizzazione premoltiplicata può dire qualcosa
+
+44
+00:02:27,552 --> 00:02:30,397
+che l'alfa diretto non può dire affatto.
+
+45
+00:02:30,397 --> 00:02:34,810
+Considerate un pixel che contiene colore vero con un alfa di zero.
+
+46
+00:02:34,810 --> 00:02:39,081
+Nell'alfa diretto quel pixel è una contraddizione — completamente trasparente,
+
+47
+00:02:39,081 --> 00:02:43,353
+eppure colorato — e gli strumenti scartano il suo colore.
+
+48
+00:02:43,353 --> 00:02:50,071
+In termini premoltiplicati è preciso: qualcosa che emette luce ma non blocca nulla.
+
+49
+00:02:50,071 --> 00:02:51,266
+Una fiamma di candela.
+
+50
+00:02:51,266 --> 00:02:52,440
+Un riflesso di lente.
+
+51
+00:02:52,440 --> 00:02:54,484
+Un bagliore.
+
+52
+00:02:54,484 --> 00:02:57,651
+OpenEXR è costruito esattamente su questa lettura:
+
+53
+00:02:57,651 --> 00:03:01,724
+ogni canale di colore è memorizzato premoltiplicato per l'alfa,
+
+54
+00:03:01,724 --> 00:03:06,701
+e un pixel con colore ma alfa zero è legale lì.
+
+55
+00:03:06,701 --> 00:03:10,288
+Nei buffer in virgola mobile, smette di essere una preferenza.
+
+56
+00:03:10,288 --> 00:03:14,226
+I pixel in mezza precisione possono contenere valori nelle migliaia,
+
+57
+00:03:14,226 --> 00:03:19,740
+e un alfa di zero su valori simili è una perdita carica: filtrate l'immagine,
+
+58
+00:03:19,740 --> 00:03:23,679
+e le migliaia invisibili si mediano nei loro vicini visibili.
+
+59
+00:03:23,679 --> 00:03:28,114
+In virgola mobile, il premoltiplicato è quasi obbligatorio.
+
+60
+00:03:28,866 --> 00:03:31,605
+La premoltiplicazione non è gratuita.
+
+61
+00:03:31,605 --> 00:03:35,196
+Spremere il colore attraverso un alfa piccolo costa precisione:
+
+62
+00:03:35,196 --> 00:03:37,989
+il colore memorizzato è un numero piccolo,
+
+63
+00:03:37,989 --> 00:03:42,379
+e se l'immagine viene poi schiarita o il suo alfa rimosso,
+
+64
+00:03:42,379 --> 00:03:43,975
+la grossolanità si mostra.
+
+65
+00:03:43,975 --> 00:03:47,990
+Riottenere il colore diretto significa dividere per l'alfa —
+
+66
+00:03:47,990 --> 00:03:53,344
+ad alfa zero la divisione fallisce, e il colore originale è andato.
+
+67
+00:03:53,344 --> 00:03:56,757
+Niente di tutto questo conta finché i dati restano in virgola mobile.
+
+68
+00:03:56,757 --> 00:04:02,915
+Nei file a otto bit i formati si dividono: PNG memorizza l'alfa diretto,
+
+69
+00:04:02,915 --> 00:04:08,127
+OpenEXR memorizza il premoltiplicato, e nessuno dei due file annuncia quale.
+
+70
+00:04:08,127 --> 00:04:13,540
+Confondete i due e la stessa immagine si compone due volte moltiplicata
+
+71
+00:04:13,540 --> 00:04:17,149
+e troppo scura, o mai moltiplicata e slavata.
+
+72
+00:04:17,149 --> 00:04:22,675
+E il pixel premoltiplicato più strano — colore senza alcuna occlusione —
+
+73
+00:04:22,675 --> 00:04:24,518
+si rivela una porta.
+
+74
+00:04:24,518 --> 00:04:29,824
+È esattamente il modo in cui gli effetti additivi, i bagliori e le fiamme,
+
+75
+00:04:29,824 --> 00:04:33,236
+sono memorizzati dentro la stessa immagine della fusione ordinaria.
+
+76
+00:04:33,236 --> 00:04:34,996
+Questo è l'episodio successivo.

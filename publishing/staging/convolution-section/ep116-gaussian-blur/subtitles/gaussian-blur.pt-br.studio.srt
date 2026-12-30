@@ -1,0 +1,283 @@
+1
+00:00:10,000 --> 00:00:14,652
+O desfoque de caixa do episódio anterior dá a cada vizinho o mesmo voto.
+
+2
+00:00:14,652 --> 00:00:19,889
+O desfoque gaussiano pondera o voto pela distância, usando a curva em sino —
+
+3
+00:00:19,889 --> 00:00:23,630
+a função gaussiana, batizada em homenagem a Carl Friedrich Gauss.
+
+4
+00:00:23,630 --> 00:00:27,652
+Imagine uma colina baixa estacionada sobre o pixel que está sendo substituído.
+
+5
+00:00:27,652 --> 00:00:31,948
+O centro da colina, o próprio pixel, recebe o maior peso;
+
+6
+00:00:31,948 --> 00:00:36,634
+os vizinhos recebem menos a cada passo, e a queda é suave,
+
+7
+00:00:36,634 --> 00:00:38,587
+sem penhasco em lugar nenhum.
+
+8
+00:00:38,587 --> 00:00:41,630
+Um único número define a largura da colina: sigma.
+
+9
+00:00:41,630 --> 00:00:46,155
+Sigma pequeno, uma colina estreita, um desfoque gentil; sigma grande,
+
+10
+00:00:46,155 --> 00:00:48,870
+uma colina larga, um desfoque pesado.
+
+11
+00:00:48,870 --> 00:00:52,776
+A colina é cortada onde ela já desvaneceu até quase nada —
+
+12
+00:00:52,776 --> 00:00:57,658
+além de cerca de três sigma — e os pesos são escalados para somarem um,
+
+13
+00:00:57,658 --> 00:01:00,913
+o que mantém o brilho da imagem onde ele estava.
+
+14
+00:01:00,913 --> 00:01:07,610
+A menor versão cabe na grade de três por três da tabela do episódio anterior:
+
+15
+00:01:07,610 --> 00:01:09,843
+linhas de um-dois-um, dois-quatro-dois, um-dois-um,
+
+16
+00:01:09,843 --> 00:01:12,522
+a grade inteira dividida por dezesseis.
+
+17
+00:01:12,522 --> 00:01:15,739
+Aquela gradezinha é o sino, amostrado.
+
+18
+00:01:16,567 --> 00:01:20,197
+Por que o trabalho, se o desfoque de caixa é mais simples?
+
+19
+00:01:20,197 --> 00:01:23,263
+Porque pesos iguais deixam impressões digitais.
+
+20
+00:01:23,263 --> 00:01:29,215
+Uma caixa dá a um pixel a dois passos exatamente a mesma voz do próprio pixel,
+
+21
+00:01:29,215 --> 00:01:32,562
+depois corta para zero na borda da grade —
+
+22
+00:01:32,562 --> 00:01:36,654
+e esse corte duro aparece no desfoque como artefatos em blocos.
+
+23
+00:01:36,654 --> 00:01:40,863
+O sino não tem corte: a influência desvanece continuamente —
+
+24
+00:01:40,863 --> 00:01:44,230
+a imagem vista através de uma tela translúcida,
+
+25
+00:01:44,230 --> 00:01:47,176
+o detalhe dissolvido em vez de picado.
+
+26
+00:01:47,176 --> 00:01:53,328
+Um desfoque é um filtro passa-baixas: ele deixa passar as mudanças lentas —
+
+27
+00:01:53,328 --> 00:01:59,480
+sombreamento amplo, formas grandes — e remove as rápidas: detalhe fino, grão, ruído.
+
+28
+00:01:59,480 --> 00:02:00,939
+Todo desfoque faz isso,
+
+29
+00:02:00,939 --> 00:02:04,950
+mas a resposta em frequência da gaussiana é outra gaussiana —
+
+30
+00:02:04,950 --> 00:02:07,502
+a troca mais suave possível, sem ondulações.
+
+31
+00:02:07,502 --> 00:02:11,917
+Filtros de borda afiada tocam, ultrapassando ao lado de bordas fortes;
+
+32
+00:02:11,917 --> 00:02:13,522
+a gaussiana nunca toca,
+
+33
+00:02:13,522 --> 00:02:17,937
+porque não há borda afiada em lugar nenhum de sua matemática.
+
+34
+00:02:17,937 --> 00:02:23,610
+Melhor — não perfeitamente: através de uma borda, ela ainda mistura os dois lados.
+
+35
+00:02:23,610 --> 00:02:27,110
+O filtro que se recusa a misturá-los fecha esta seção.
+
+36
+00:02:28,007 --> 00:02:30,746
+Uma gaussiana larga parece cara.
+
+37
+00:02:30,746 --> 00:02:36,059
+Um sigma de oito quer uma grade de umas quarenta e nove células de largura:
+
+38
+00:02:36,059 --> 00:02:40,311
+quarenta e nove ao quadrado, duas mil e quatrocentas multiplicações por pixel.
+
+39
+00:02:40,311 --> 00:02:43,681
+O resgate é o truque mais elegante do sino.
+
+40
+00:02:43,681 --> 00:02:48,664
+A gaussiana bidimensional é o produto de duas gaussianas unidimensionais,
+
+41
+00:02:48,664 --> 00:02:50,159
+uma por eixo.
+
+42
+00:02:50,159 --> 00:02:55,842
+Desfoque cada linha com o sino unidimensional, depois cada coluna com o mesmo sino,
+
+43
+00:02:55,842 --> 00:02:59,902
+e o resultado é idêntico à convolução bidimensional completa —
+
+44
+00:02:59,902 --> 00:03:05,586
+a quarenta e nove mais quarenta e nove multiplicações em vez de duas mil
+
+45
+00:03:05,586 --> 00:03:06,398
+e quatrocentas.
+
+46
+00:03:06,398 --> 00:03:12,529
+Um núcleo que se divide assim é chamado de separável, e a gaussiana é sua vitrine.
+
+47
+00:03:12,529 --> 00:03:15,333
+Dois presentes contábeis vêm com o sino.
+
+48
+00:03:15,333 --> 00:03:17,879
+Desfoques se compõem por uma regra pitagórica:
+
+49
+00:03:17,879 --> 00:03:23,699
+um desfoque de seis seguido de um de oito equivale a um único desfoque de dez,
+
+50
+00:03:23,699 --> 00:03:26,246
+com os raios se somando como quadrados.
+
+51
+00:03:26,246 --> 00:03:31,294
+E como o núcleo é calculado a partir de uma fórmula, em vez de armazenado,
+
+52
+00:03:31,294 --> 00:03:35,333
+um único controle — sigma — é toda a interface do usuário.
+
+53
+00:03:35,333 --> 00:03:40,120
+Todo controle de desfoque gaussiano que você já tocou é esse único número,
+
+54
+00:03:40,120 --> 00:03:41,594
+vestindo um controle deslizante.
+
+55
+00:03:42,400 --> 00:03:46,747
+A gaussiana é o desfoque padrão dos softwares de imagem;
+
+56
+00:03:46,747 --> 00:03:48,487
+seus trabalhos são silenciosos.
+
+57
+00:03:48,487 --> 00:03:53,518
+Ela é o redutor de ruído padrão: o grão é alta frequência,
+
+58
+00:03:53,518 --> 00:03:59,387
+o sino remove as altas frequências, e uma fotografia ruidosa sai mais calma —
+
+59
+00:03:59,387 --> 00:04:03,161
+ao preço honesto do detalhe fino na mesma faixa.
+
+60
+00:04:03,161 --> 00:04:06,153
+Ela prepara as imagens para a medição:
+
+61
+00:04:06,153 --> 00:04:11,284
+detectores de borda são máquinas de derivadas, e derivadas amplificam o ruído,
+
+62
+00:04:11,284 --> 00:04:15,559
+então a imagem é desfocada primeiro e medida depois —
+
+63
+00:04:15,559 --> 00:04:21,117
+desfoque e laplaciano viajam juntos sob um único nome, o laplaciano da gaussiana.
+
+64
+00:04:21,117 --> 00:04:24,086
+Ela é a maneira educada de encolher uma imagem:
+
+65
+00:04:24,086 --> 00:04:26,065
+desfoque antes da redução de resolução,
+
+66
+00:04:26,065 --> 00:04:31,014
+e o detalhe que a grade menor não consegue guardar é removido de forma limpa,
+
+67
+00:04:31,014 --> 00:04:34,313
+em vez de se dobrar de volta como aliasing cintilante.
+
+68
+00:04:34,313 --> 00:04:40,900
+E ela tem mais um trabalho: é metade da ferramenta de nitidez mais usada que existe.
+
+69
+00:04:40,900 --> 00:04:44,617
+A nitidez é construída a partir de um desfoque —
+
+70
+00:04:44,617 --> 00:04:48,335
+da diferença entre uma imagem e sua gêmea desfocada gaussianamente.
+
+71
+00:04:48,335 --> 00:04:50,748
+Essa diferença é o próximo episódio.

@@ -1,0 +1,183 @@
+1
+00:00:10,000 --> 00:00:16,358
+Da decenni il video viaggia come YCbCr: un segnale di luminosità, chiamato luma,
+
+2
+00:00:16,358 --> 00:00:18,804
+più due differenze di colore.
+
+3
+00:00:18,804 --> 00:00:21,970
+Quel patto fu costruito per la gamma dinamica standard,
+
+4
+00:00:21,970 --> 00:00:26,543
+dove il luma è ricavato da rosso, verde e blu codificati in gamma.
+
+5
+00:00:26,543 --> 00:00:30,635
+Alla luminosità HDR, nell’ampio gamut BT.2020, il patto perde:
+
+6
+00:00:30,635 --> 00:00:37,000
+cambia solo il colore di un pixel, e anche il suo luma si muove.
+
+7
+00:00:37,000 --> 00:00:40,193
+Così, quando un codec sottocampiona o comprime il colore,
+
+8
+00:00:40,193 --> 00:00:43,742
+gli errori di luminosità lo seguono — i bordi tremolano,
+
+9
+00:00:43,742 --> 00:00:46,935
+e i colori saturi si spengono o si accendono.
+
+10
+00:00:46,935 --> 00:00:51,449
+Dolby Laboratories ha ricostruito la divisione per la televisione HDR,
+
+11
+00:00:51,449 --> 00:00:54,609
+partendo da uno spazio progettato intorno all’occhio.
+
+12
+00:00:54,609 --> 00:01:00,022
+Il risultato, adottato in BT.2100 nel 2016, è ICtCp.
+
+13
+00:01:01,391 --> 00:01:07,472
+La trasformazione inizia dove inizia la visione: l’RGB lineare, con primari BT.2020,
+
+14
+00:01:07,472 --> 00:01:14,565
+passa attraverso una matrice in LMS — segnali modellati sui tre tipi di coni.
+
+15
+00:01:14,565 --> 00:01:18,239
+Quella matrice mescola una diafonia deliberata del quattro per cento,
+
+16
+00:01:18,239 --> 00:01:21,913
+regolata per mantenere più dritte le linee di tinta costante.
+
+17
+00:01:21,913 --> 00:01:30,737
+Poi PQ — SMPTE ST 2084 — o HLG viene applicato a ogni segnale di cono, non a R,
+
+18
+00:01:30,737 --> 00:01:32,130
+G e B.
+
+19
+00:01:32,130 --> 00:01:40,530
+Una seconda matrice li ruota in I, per l’intensità; CT, l’asse tritano blu-giallo;
+
+20
+00:01:40,530 --> 00:01:43,761
+e CP, l’asse protano rosso-verde.
+
+21
+00:01:43,761 --> 00:01:49,174
+I è esattamente una metà di L′ più una metà di M′.
+
+22
+00:01:49,174 --> 00:01:55,921
+I va da zero a uno; CT e CP vanno da meno un mezzo a più un mezzo —
+
+23
+00:01:55,921 --> 00:01:58,761
+gli intervalli che i codec già si aspettano.
+
+24
+00:01:59,508 --> 00:02:02,965
+Poiché l’intensità è costruita dai segnali dei coni,
+
+25
+00:02:02,965 --> 00:02:07,719
+trattiene quasi tutta la luminosità: cambia un colore tenendo I fisso,
+
+26
+00:02:07,719 --> 00:02:10,312
+e la luminosità si muove appena.
+
+27
+00:02:10,312 --> 00:02:15,324
+È la luminanza quasi costante — la proprietà che il luma non ha mai avuto,
+
+28
+00:02:15,324 --> 00:02:19,334
+perché il luma è una somma pesata presa dopo la codifica gamma.
+
+29
+00:02:19,334 --> 00:02:22,909
+Il vantaggio appare dove il video viene schiacciato:
+
+30
+00:02:22,909 --> 00:02:26,037
+sottocampiona CT e CP fino al 4:2:0,
+
+31
+00:02:26,037 --> 00:02:31,399
+e la struttura di luminosità sopravvive mentre solo il colore si ammorbidisce.
+
+32
+00:02:31,399 --> 00:02:34,181
+La compressione riceve lo stesso aiuto,
+
+33
+00:02:34,181 --> 00:02:39,747
+perché i bit spesi sull’intensità comprano dettaglio vero invece di riparare colore
+
+34
+00:02:39,747 --> 00:02:41,138
+filtrato nella luminosità.
+
+35
+00:02:41,138 --> 00:02:49,462
+E la forma è familiare: come YCbCr, supporta il campionamento 4:4:4, 4:2:2 e 4:2:0,
+
+36
+00:02:49,462 --> 00:02:53,030
+così i codec esistenti possono trasportarlo.
+
+37
+00:02:53,780 --> 00:03:00,910
+La stessa separazione crea un righello: Delta E ITP, da BT.2124.
+
+38
+00:03:00,910 --> 00:03:06,294
+Scala CT di un mezzo — lo spazio scalato è ITP —
+
+39
+00:03:06,294 --> 00:03:10,780
+prendi la distanza in linea retta e moltiplica per settecentoventi.
+
+40
+00:03:10,780 --> 00:03:16,671
+Su quella scala, un valore intorno a uno è circa una differenza appena percettibile.
+
+41
+00:03:16,671 --> 00:03:20,989
+In pratica lo incontrerai raramente come formato di trasmissione:
+
+42
+00:03:20,989 --> 00:03:23,867
+non ha sostituito YCbCr in onda.
+
+43
+00:03:23,867 --> 00:03:29,690
+Vive dentro le pipeline e la misurazione — e in famiglia:
+
+44
+00:03:29,690 --> 00:03:34,454
+Dolby Vision Profile 5 trasporta un suo parente, IPTPQc2.
+
+45
+00:03:34,454 --> 00:03:40,766
+Non è un caso: ICtCp è IPT ricostruito per la televisione HDR —
+
+46
+00:03:40,766 --> 00:03:43,193
+il prossimo episodio torna all’originale.

@@ -1,0 +1,219 @@
+1
+00:00:10,000 --> 00:00:16,333
+CIELAB, hace dos episodios, dobló XYZ hasta que la distancia coincidió con el ojo —
+
+2
+00:00:16,333 --> 00:00:20,978
+y en los azules todavía se dobla en la dirección equivocada.
+
+3
+00:00:20,978 --> 00:00:21,839
+Durante décadas,
+
+4
+00:00:21,839 --> 00:00:27,870
+la respuesta a un espacio de color defectuoso fue otro comité y otro estándar.
+
+5
+00:00:27,870 --> 00:00:30,217
+OKLab tomó un camino diferente.
+
+6
+00:00:30,217 --> 00:00:35,649
+En diciembre de 2020, Björn Ottosson —un programador de gráficos, no un comité—
+
+7
+00:00:35,649 --> 00:00:40,662
+publicó un espacio de color completo en una sola entrada de blog:
+
+8
+00:00:40,662 --> 00:00:43,587
+A Perceptual Color Space for Image Processing.
+
+9
+00:00:43,587 --> 00:00:46,913
+Sin estándar, sin grupo de trabajo, sin votación.
+
+10
+00:00:46,913 --> 00:00:51,000
+Se extendió como se extiende el buen código: la gente lo probó,
+
+11
+00:00:51,000 --> 00:00:53,043
+lo midió y se lo quedó.
+
+12
+00:00:53,043 --> 00:00:56,457
+Este episodio trata de lo que construyó, y de por qué funciona.
+
+13
+00:00:57,203 --> 00:01:01,911
+Empieza con el sRGB lineal —los valores de luz en sí,
+
+14
+00:01:01,911 --> 00:01:04,051
+antes de cualquier codificación gamma.
+
+15
+00:01:04,051 --> 00:01:08,372
+Una matriz, M1, convierte esos tres números en LMS:
+
+16
+00:01:08,372 --> 00:01:15,094
+las respuestas de los tres tipos de conos del ojo, largos, medianos y cortos.
+
+17
+00:01:15,094 --> 00:01:18,866
+Luego viene la curva que ya conoces de CIELAB:
+
+18
+00:01:18,866 --> 00:01:22,638
+una raíz cúbica —pero una raíz cúbica con signo.
+
+19
+00:01:22,638 --> 00:01:27,450
+Los colores fuera de gama pueden empujar una respuesta de cono por debajo de cero,
+
+20
+00:01:27,450 --> 00:01:31,299
+y una función de potencia ingenua responde que no es un número;
+
+21
+00:01:31,299 --> 00:01:34,507
+la raíz con signo hace pasar el signo y sobrevive.
+
+22
+00:01:34,507 --> 00:01:36,581
+Una segunda matriz, M2,
+
+23
+00:01:36,581 --> 00:01:41,246
+mezcla las tres respuestas curvadas en las propias coordenadas.
+
+24
+00:01:41,246 --> 00:01:44,116
+L es la luminosidad, de cero a uno.
+
+25
+00:01:44,116 --> 00:01:49,420
+A es el eje de verde a rojo, y b es el eje de azul a amarillo.
+
+26
+00:01:49,420 --> 00:01:53,406
+Dos matrices y una raíz cúbica —esa es toda la máquina,
+
+27
+00:01:53,406 --> 00:01:55,942
+y funciona hacia atrás igual de barato.
+
+28
+00:01:56,690 --> 00:02:01,386
+¿Para qué molestarse, si CIELAB ya existe?
+
+29
+00:02:01,386 --> 00:02:02,820
+Por los azules.
+
+30
+00:02:02,820 --> 00:02:06,863
+Mantén fijo un tono en CIELAB y eleva su croma,
+
+31
+00:02:06,863 --> 00:02:12,929
+y un azul se desliza hacia el púrpura —el defecto que midieron Hung y Berns.
+
+32
+00:02:12,929 --> 00:02:16,799
+OKLab fue ajustado para matar exactamente eso.
+
+33
+00:02:16,799 --> 00:02:22,010
+Ottosson afinó sus números por optimización numérica, frente a dos objetivos:
+
+34
+00:02:22,010 --> 00:02:26,748
+un comportamiento de luminosidad y croma extraído de datos CAM16,
+
+35
+00:02:26,748 --> 00:02:33,381
+y una linealidad de tono extraída del trabajo IPT —las mediciones de tono constante
+
+36
+00:02:33,381 --> 00:02:35,277
+de Ebner y Fairchild.
+
+37
+00:02:35,277 --> 00:02:41,123
+La estructura también sigue a IPT: un espacio de conos, una raíz cúbica,
+
+38
+00:02:41,123 --> 00:02:42,473
+una matriz oponente.
+
+39
+00:02:42,473 --> 00:02:44,690
+El resultado es visible.
+
+40
+00:02:44,690 --> 00:02:48,823
+Las líneas de tono constante se mantienen rectas, el azul sigue siendo azul,
+
+41
+00:02:48,823 --> 00:02:52,638
+y los degradados mezclados en OKLab cruzan el centro de manera uniforme,
+
+42
+00:02:52,638 --> 00:02:54,864
+en lugar de hundirse en el barro.
+
+43
+00:02:55,618 --> 00:02:59,613
+Un espacio construido para el procesamiento de imágenes debe esperar ser usado,
+
+44
+00:02:59,613 --> 00:03:00,944
+y este lo es.
+
+45
+00:03:00,944 --> 00:03:02,486
+Degradados, mezclas, redimensionados,
+
+46
+00:03:02,486 --> 00:03:08,138
+selección y mezcla de colores —dondequiera que el código empuje píxeles,
+
+47
+00:03:08,138 --> 00:03:12,248
+los pasos uniformes mantienen honestos los colores intermedios.
+
+48
+00:03:12,248 --> 00:03:14,818
+La web lo adoptó sin rodeos:
+
+49
+00:03:14,818 --> 00:03:20,384
+CSS Color 4 da a cada navegador oklab y oklch como funciones nativas,
+
+50
+00:03:20,384 --> 00:03:26,379
+y las herramientas de diseño y las bibliotecas gráficas lo han seguido desde 2021.
+
+51
+00:03:26,379 --> 00:03:29,227
+Y la historia tiene una segunda mitad.
+
+52
+00:03:29,227 --> 00:03:34,922
+Todo hasta ahora es una caja: una luminosidad y dos ejes oponentes.
+
+53
+00:03:34,922 --> 00:03:41,017
+Gíralo a coordenadas polares —croma y un ángulo de tono, en lugar de a y b—
+
+54
+00:03:41,017 --> 00:03:42,922
+y obtienes a su hermano.
+
+55
+00:03:42,922 --> 00:03:46,140
+Ese hermano, OKLCH, es el siguiente.

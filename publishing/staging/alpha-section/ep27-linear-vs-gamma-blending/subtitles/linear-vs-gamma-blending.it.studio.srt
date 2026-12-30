@@ -1,0 +1,331 @@
+1
+00:00:10,000 --> 00:00:14,359
+L'episodio otto ha chiuso il suo passaggio sulla fusione con un avvertimento:
+
+2
+00:00:14,359 --> 00:00:16,175
+fondete nei valori memorizzati, codificati,
+
+3
+00:00:16,175 --> 00:00:18,718
+e le sovrapposizioni traslucide escono troppo scure,
+
+4
+00:00:18,718 --> 00:00:21,261
+con una frangia visibile dove si incontrano.
+
+5
+00:00:21,261 --> 00:00:24,868
+Questo episodio ritorna al bug nella sua altra casa: la composizione,
+
+6
+00:00:24,868 --> 00:00:29,130
+dove i livelli sono impilati a mano e la fusione è pesata dall'alfa.
+
+7
+00:00:29,130 --> 00:00:32,565
+I valori in un'immagine ordinaria non sono luce.
+
+8
+00:00:32,565 --> 00:00:35,332
+Sono codificati in gamma — compressi da una curva di potenza così
+
+9
+00:00:35,332 --> 00:00:37,638
+che pochi bit siano spesi dove l'occhio è più sensibile,
+
+10
+00:00:37,638 --> 00:00:40,174
+il patto che questa serie ha stretto fin dagli episodi SDR.
+
+11
+00:00:40,174 --> 00:00:45,391
+La composizione non è altro che aritmetica: medie ponderate per la copertura,
+
+12
+00:00:45,391 --> 00:00:48,000
+pixel dopo pixel, livello dopo livello.
+
+13
+00:00:48,000 --> 00:00:53,619
+Eseguite la media sui numeri codificati e ogni bordo traslucido, ogni ombra morbida,
+
+14
+00:00:53,619 --> 00:00:55,348
+ogni sovrapposizione eredita l'errore.
+
+15
+00:00:56,059 --> 00:00:58,340
+Prendete il codice di mezzo: zero virgola cinque,
+
+16
+00:00:58,340 --> 00:01:00,621
+centoventotto su un quadrante a otto bit —
+
+17
+00:01:00,621 --> 00:01:03,472
+il valore che tutti chiamano grigio al cinquanta per cento.
+
+18
+00:01:03,472 --> 00:01:06,624
+Come luce, non è niente del genere.
+
+19
+00:01:06,624 --> 00:01:09,798
+Annullate la codifica, con il solito esponente di circa due virgola due,
+
+20
+00:01:09,798 --> 00:01:12,443
+e zero virgola cinque diventa circa zero virgola due due:
+
+21
+00:01:12,443 --> 00:01:14,559
+circa un quinto della luce, non la metà.
+
+22
+00:01:14,559 --> 00:01:19,539
+Una vera metà della luce si codifica a zero virgola sette tre —
+
+23
+00:01:19,539 --> 00:01:20,689
+centottantasei sul quadrante.
+
+24
+00:01:20,689 --> 00:01:25,232
+Metà della luce si può costruire a mano, senza alcuna aritmetica:
+
+25
+00:01:25,232 --> 00:01:30,602
+una fine scacchiera, con metà delle sue caselle completamente accese e metà spente,
+
+26
+00:01:30,602 --> 00:01:33,494
+emette esattamente metà della luce, per costruzione.
+
+27
+00:01:33,494 --> 00:01:34,820
+Strizzate gli occhi davanti a essa.
+
+28
+00:01:34,820 --> 00:01:37,399
+Strizzare gli occhi sfuma le caselle insieme,
+
+29
+00:01:37,399 --> 00:01:41,820
+e il vostro occhio riceve la loro media — un grigio piatto.
+
+30
+00:01:41,820 --> 00:01:44,233
+Quel grigio non è il codice di mezzo.
+
+31
+00:01:44,233 --> 00:01:48,342
+È la pastiglia più chiara — quella a centottantasei.
+
+32
+00:01:48,342 --> 00:01:52,337
+Ora eseguite la composizione più semplice che esista: nero e bianco,
+
+33
+00:01:52,337 --> 00:01:54,516
+al cinquanta per cento di copertura.
+
+34
+00:01:54,516 --> 00:01:58,244
+In luce lineare la risposta è metà della luce,
+
+35
+00:01:58,244 --> 00:02:01,559
+che si ri-codifica per la visualizzazione come centottantasei.
+
+36
+00:02:01,559 --> 00:02:05,724
+Fate invece la media dei codici codificati e la risposta è centoventotto —
+
+37
+00:02:05,724 --> 00:02:07,647
+una fusione visibilmente, misurabilmente troppo scura,
+
+38
+00:02:07,647 --> 00:02:10,211
+più scura della fisica che pretende di mescolare.
+
+39
+00:02:10,211 --> 00:02:12,560
+Ogni gradiente, ogni bordo anti-alias,
+
+40
+00:02:12,560 --> 00:02:16,788
+ogni pixel semitrasparente in ogni composizione è questa media,
+
+41
+00:02:16,788 --> 00:02:18,668
+calcolata da qualche parte.
+
+42
+00:02:19,466 --> 00:02:22,683
+La fusione opaca a volte può nascondere questo errore.
+
+43
+00:02:22,683 --> 00:02:26,270
+L'alfa non può, perché l'alfa lo mira.
+
+44
+00:02:26,270 --> 00:02:30,467
+Src-over pesa il primo piano per la sua copertura e lo sfondo per ciò
+
+45
+00:02:30,467 --> 00:02:34,664
+che il primo piano lascia aperto — e quando entrambi i colori sono codificati,
+
+46
+00:02:34,664 --> 00:02:36,763
+i pesi sono applicati alle quantità sbagliate,
+
+47
+00:02:36,763 --> 00:02:39,162
+di una quantità che cambia con la copertura.
+
+48
+00:02:39,162 --> 00:02:42,966
+A copertura piena o zero, l'errore svanisce.
+
+49
+00:02:42,966 --> 00:02:47,785
+Nel mezzo — esattamente dove vivono bordi, fumo, vetro e ombre morbide —
+
+50
+00:02:47,785 --> 00:02:50,750
+raggiunge il picco: la sovrapposizione esce troppo scura,
+
+51
+00:02:50,750 --> 00:02:52,974
+e la sua tonalità si sposta,
+
+52
+00:02:52,974 --> 00:02:57,423
+perché l'errore di ogni canale dipende dai valori propri di quel canale.
+
+53
+00:02:57,423 --> 00:03:03,988
+La frangia è la firma: una cucitura scura che traccia ogni confine traslucido.
+
+54
+00:03:03,988 --> 00:03:06,176
+Anche la premoltiplicazione è trascinata dentro —
+
+55
+00:03:06,176 --> 00:03:08,677
+moltiplicate il colore per l'alfa nello spazio gamma
+
+56
+00:03:08,677 --> 00:03:12,428
+e il colore memorizzato è sbagliato prima ancora che la fusione cominci,
+
+57
+00:03:12,428 --> 00:03:16,492
+ed è per questo che l'ordine corretto è fisso: premoltiplicare nello spazio lineare,
+
+58
+00:03:16,492 --> 00:03:17,118
+poi codificare.
+
+59
+00:03:17,118 --> 00:03:20,435
+Eppure la composizione nello spazio gamma è ovunque,
+
+60
+00:03:20,435 --> 00:03:23,337
+perché per decenni è stata l'opzione abbordabile:
+
+61
+00:03:23,337 --> 00:03:28,313
+le pipeline a otto bit sono state costruite intorno ai valori memorizzati,
+
+62
+00:03:28,313 --> 00:03:34,118
+e l'errore è educato — scurisce e sfrangia invece di rompere l'immagine del tutto.
+
+63
+00:03:34,118 --> 00:03:37,547
+Molto software distribuito fonde ancora oggi nello spazio gamma,
+
+64
+00:03:37,547 --> 00:03:40,596
+e le sue ombre morbide portano la cucitura.
+
+65
+00:03:41,237 --> 00:03:44,585
+Decodificate tutto in luce lineare all'ingresso.
+
+66
+00:03:44,585 --> 00:03:48,172
+Componete lì, in valori proporzionali alla luce.
+
+67
+00:03:48,172 --> 00:03:50,240
+Tenete i buffer di lavoro in virgola mobile,
+
+68
+00:03:50,240 --> 00:03:52,824
+dove niente viene tagliato e niente viene arrotondato in volo.
+
+69
+00:03:52,824 --> 00:03:57,063
+Codificate esattamente una volta, alla fine, per il display.
+
+70
+00:03:57,063 --> 00:04:01,476
+Un canale resta fuori dalla codifica: l'alfa stesso.
+
+71
+00:04:01,476 --> 00:04:03,454
+L'alfa non è una luminosità.
+
+72
+00:04:03,454 --> 00:04:06,786
+È una frazione di copertura — una quantità geometrica —
+
+73
+00:04:06,786 --> 00:04:09,452
+ed è trasportato linearmente in entrambi i mondi,
+
+74
+00:04:09,452 --> 00:04:13,117
+perché codificarlo corromperebbe i pesi che la pipeline esiste per proteggere.
+
+75
+00:04:13,117 --> 00:04:15,304
+Ecco perché il mondo moderno del rendering,
+
+76
+00:04:15,304 --> 00:04:19,677
+che vive in virgola mobile lineare di scena dalla prima luce alla mappatura tonale
+
+77
+00:04:19,677 --> 00:04:24,051
+finale, azzecca la composizione quasi per caso — e perché l'editor a otto bit,
+
+78
+00:04:24,051 --> 00:04:26,237
+componendo nello spazio gamma, deve essere educato.
+
+79
+00:04:26,237 --> 00:04:30,454
+Sei episodi fa, l'alfa era solo il numero che fonde.
+
+80
+00:04:30,454 --> 00:04:34,998
+Si scopre che è il punto dove colore, copertura e luce si incontrano tutti.
+
+81
+00:04:34,998 --> 00:04:39,725
+Ciò che fa funzionare questa pipeline per mestiere è dove la serie va ora:
+
+82
+00:04:39,725 --> 00:04:43,439
+Color in Software — gli strumenti a colori gestiti del settore,
+
+83
+00:04:43,439 --> 00:04:45,802
+a cominciare dallo spazio colore di lavoro.

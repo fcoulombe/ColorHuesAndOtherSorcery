@@ -1,0 +1,219 @@
+1
+00:00:10,000 --> 00:00:15,443
+XYZ, visto in precedenza in questa serie, conta la luce come fa un misuratore —
+
+2
+00:00:15,443 --> 00:00:19,435
+ma un misuratore non può dirti quanto due colori appaiano diversi.
+
+3
+00:00:19,435 --> 00:00:24,435
+Due campioni di vernice possono trovarsi alla stessa distanza l'uno dall'altro in
+
+4
+00:00:24,435 --> 00:00:26,935
+XYZ e sembrare gemelli, o estranei.
+
+5
+00:00:26,935 --> 00:00:31,914
+Nel 1976 la CIE — la Commissione Internazionale per l'Illuminazione —
+
+6
+00:00:31,914 --> 00:00:33,725
+pubblicò la sua risposta:
+
+7
+00:00:33,725 --> 00:00:39,609
+uno spazio ricostruito da XYZ in modo che la distanza stessa significasse qualcosa.
+
+8
+00:00:39,609 --> 00:00:45,435
+Passi uguali, ovunque nello spazio, dovevano apparire ugualmente diversi.
+
+9
+00:00:45,435 --> 00:00:51,217
+Quello spazio è CIELAB — quasi sempre abbreviato in Lab.
+
+10
+00:00:51,217 --> 00:00:53,348
+Non ha sostituito XYZ.
+
+11
+00:00:53,348 --> 00:00:58,696
+Ha piegato XYZ — deliberatamente — finché la geometria non ha coinciso con l'occhio.
+
+12
+00:00:59,447 --> 00:01:05,982
+La ricetta inizia con un bianco di riferimento: l'XYZ della luce che chiami bianca —
+
+13
+00:01:05,982 --> 00:01:09,904
+luce diurna D65 per gli schermi, D50 in stampa.
+
+14
+00:01:09,904 --> 00:01:13,042
+Dividi ogni valore per la sua controparte nel bianco,
+
+15
+00:01:13,042 --> 00:01:17,226
+poi fai passare tutti e tre i rapporti attraverso la stessa piega:
+
+16
+00:01:17,226 --> 00:01:18,273
+una radice cubica.
+
+17
+00:01:18,273 --> 00:01:22,296
+La radice cubica schiaccia i rapporti grandi e allunga quelli piccoli,
+
+18
+00:01:22,296 --> 00:01:26,686
+imitando il modo in cui la percezione della luminosità stessa si comprime.
+
+19
+00:01:26,686 --> 00:01:29,816
+Vicino al nero la radice cubica diventa troppo ripida,
+
+20
+00:01:29,816 --> 00:01:34,686
+così sotto una soglia la piega passa il testimone a una linea retta —
+
+21
+00:01:34,686 --> 00:01:36,773
+i due pezzi si incontrano esattamente.
+
+22
+00:01:36,773 --> 00:01:40,056
+Dai tre rapporti piegati arrivano le coordinate.
+
+23
+00:01:40,056 --> 00:01:41,518
+L stella, la luminosità,
+
+24
+00:01:41,518 --> 00:01:46,273
+va da zero per il nero a cento per il bianco di riferimento.
+
+25
+00:01:46,273 --> 00:01:51,664
+A stella va dal verde alla sua estremità negativa al rosso alla positiva.
+
+26
+00:01:51,664 --> 00:01:54,295
+B stella va dal blu al giallo.
+
+27
+00:01:54,295 --> 00:01:58,748
+Due assi opponenti — nessun colore è mai rossastro-verde, o bluastro-giallo,
+
+28
+00:01:58,748 --> 00:02:04,012
+e gli assi di Lab sono costruiti esattamente su questo fatto della visione.
+
+29
+00:02:04,760 --> 00:02:07,397
+Poiché gli assi condividono un'unica scala piegata,
+
+30
+00:02:07,397 --> 00:02:14,180
+una differenza in Lab è un solo numero: la distanza in linea retta tra i due punti —
+
+31
+00:02:14,180 --> 00:02:14,934
+Delta E.
+
+32
+00:02:14,934 --> 00:02:19,134
+Un'unità di esso fu progettata per essere circa la più piccola differenza
+
+33
+00:02:19,134 --> 00:02:21,235
+che un occhio attento possa cogliere;
+
+34
+00:02:21,235 --> 00:02:25,086
+due o tre unità è dove un cliente inizia a lamentarsi.
+
+35
+00:02:25,086 --> 00:02:29,390
+Così Lab è diventato il righello di lavoro delle industrie del colore.
+
+36
+00:02:29,390 --> 00:02:31,803
+Una fabbrica di vernici, un'azienda tessile
+
+37
+00:02:31,803 --> 00:02:36,227
+e una tipografia possono discutere di un lotto negli stessi numeri,
+
+38
+00:02:36,227 --> 00:02:40,651
+misurati con strumenti, senza spedirsi campioni in giro per il mondo.
+
+39
+00:02:40,651 --> 00:02:43,764
+Anche la gestione del colore passa di lì:
+
+40
+00:02:43,764 --> 00:02:49,211
+Lab è lo spazio di connessione dei profili al centro del sistema ICC —
+
+41
+00:02:49,211 --> 00:02:52,325
+il terreno neutrale attraverso cui ogni profilo traduce.
+
+42
+00:02:53,079 --> 00:02:54,731
+Il righello, però, si piega.
+
+43
+00:02:54,731 --> 00:03:00,258
+L'uniformità di Lab è approssimativa, e fallisce nel modo più visibile nei blu:
+
+44
+00:03:00,258 --> 00:03:05,785
+nel 1995, Hung e Berns misurarono linee di tonalità percepita costante dentro Lab
+
+45
+00:03:05,785 --> 00:03:12,587
+e le videro curvare — tieni fisso l'angolo di tonalità nella regione blu e il colore
+
+46
+00:03:12,587 --> 00:03:17,688
+che vedi deriva verso il viola man mano che diventa più saturo.
+
+47
+00:03:17,688 --> 00:03:21,870
+I numeri non significano nulla nemmeno senza il loro bianco:
+
+48
+00:03:21,870 --> 00:03:26,469
+lo stesso campione calcola valori Lab diversi sotto D65 e D50,
+
+49
+00:03:26,469 --> 00:03:31,905
+quindi un valore Lab citato da solo è solo metà di una specifica.
+
+50
+00:03:31,905 --> 00:03:36,717
+Le toppe sono arrivate come formule di differenza migliori —
+
+51
+00:03:36,717 --> 00:03:42,011
+CIEDE2000 assegna un punteggio alle differenze dentro Lab perdonandone le pieghe
+
+52
+00:03:42,011 --> 00:03:42,492
+peggiori.
+
+53
+00:03:42,492 --> 00:03:45,699
+E la CIE pubblicò un fratello lo stesso anno,
+
+54
+00:03:45,699 --> 00:03:48,905
+per colori fatti di luce invece che di vernice.
+
+55
+00:03:48,905 --> 00:03:50,188
+Quel fratello è il prossimo.

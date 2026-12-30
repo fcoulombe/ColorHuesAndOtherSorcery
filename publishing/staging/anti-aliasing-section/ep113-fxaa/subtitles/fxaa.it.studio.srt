@@ -1,0 +1,295 @@
+1
+00:00:10,000 --> 00:00:14,826
+Ogni metodo finora è intervenuto mentre l'immagine veniva disegnata.
+
+2
+00:00:14,826 --> 00:00:20,935
+L'anti-aliasing approssimato veloce — FXAA — aspetta che sia finita.
+
+3
+00:00:20,935 --> 00:00:23,448
+È una tecnica in spazio schermo:
+
+4
+00:00:23,448 --> 00:00:26,799
+una singola passata di shader sul fotogramma completato,
+
+5
+00:00:26,799 --> 00:00:31,826
+scritta da Timothy Lottes in Nvidia e rilasciata perché chiunque la usi.
+
+6
+00:00:31,826 --> 00:00:35,978
+Non vede mai un triangolo, una texture o un buffer di profondità.
+
+7
+00:00:35,978 --> 00:00:38,136
+Vede una griglia di pixel colorati,
+
+8
+00:00:38,136 --> 00:00:41,013
+e tratta l'anti-aliasing come un problema di lettura:
+
+9
+00:00:41,013 --> 00:00:44,609
+da qualche parte in questa griglia ci sono bordi frastagliati,
+
+10
+00:00:44,609 --> 00:00:48,565
+lasciati lì da un renderer che è già andato a casa.
+
+11
+00:00:48,565 --> 00:00:51,174
+Trovali, e ammorbidiscili.
+
+12
+00:00:51,174 --> 00:00:56,449
+Poiché non chiede nulla al renderer, funziona su qualsiasi cosa — qualsiasi motore,
+
+13
+00:00:56,449 --> 00:01:00,913
+qualsiasi hardware — per circa il costo di un filtro d'immagine.
+
+14
+00:01:00,913 --> 00:01:05,563
+È arrivato come uno shader che uno sviluppatore poteva inserire in un motore finito,
+
+15
+00:01:05,563 --> 00:01:09,217
+pubblicato apertamente da Lottes, così niente gli ha impedito di diffondersi.
+
+16
+00:01:09,885 --> 00:01:12,168
+Come si trova un bordo in un'immagine finita?
+
+17
+00:01:12,168 --> 00:01:14,102
+Dalla luminosità.
+
+18
+00:01:14,102 --> 00:01:19,490
+FXAA lavora dalla luminanza del fotogramma — la luminosità a ogni pixel,
+
+19
+00:01:19,490 --> 00:01:23,081
+trasportata nell'immagine o stimata dal suo canale verde.
+
+20
+00:01:23,081 --> 00:01:24,536
+Caccia il fxaao alto:
+
+21
+00:01:24,536 --> 00:01:29,993
+un pixel la cui luminosità salta contro i suoi vicini è probabilmente su un bordo,
+
+22
+00:01:29,993 --> 00:01:33,994
+e i pixel a basso fxaao vengono lasciati rigorosamente in pace.
+
+23
+00:01:33,994 --> 00:01:39,426
+Per ogni pixel sospetto chiede in che direzione corre il bordo — orizzontale,
+
+24
+00:01:39,426 --> 00:01:43,605
+o verticale — perché l'ammorbidimento deve mescolare attraverso il bordo,
+
+25
+00:01:43,605 --> 00:01:45,276
+mai lungo di esso.
+
+26
+00:01:45,276 --> 00:01:46,907
+Poi va a passeggio.
+
+27
+00:01:46,907 --> 00:01:49,890
+Cerca lungo il bordo per trovare dove finisce,
+
+28
+00:01:49,890 --> 00:01:52,500
+così una lunga scala diagonale viene mescolata
+
+29
+00:01:52,500 --> 00:01:56,602
+come un unico elemento invece di una fila di congetture separate.
+
+30
+00:01:56,602 --> 00:02:01,488
+Il fattore di mescolanza viene dal fxaao locale e da quella ricerca —
+
+31
+00:02:01,488 --> 00:02:04,494
+quanto del vicino dall'altra parte del bordo mescolare.
+
+32
+00:02:04,494 --> 00:02:09,114
+La stessa logica di fxaao fa la guardia per l'artefatto più solitario:
+
+33
+00:02:09,114 --> 00:02:14,503
+il singolo pixel che lampeggia molto più luminoso di tutto ciò che lo circonda,
+
+34
+00:02:14,503 --> 00:02:16,428
+una scintilla senza bordo attaccato.
+
+35
+00:02:16,428 --> 00:02:21,724
+Non c'è niente attraverso cui mescolare, ma un pixel urla fuori proporzione,
+
+36
+00:02:21,724 --> 00:02:25,255
+e FXAA lo frena verso i suoi vicini.
+
+37
+00:02:25,255 --> 00:02:28,718
+Il suo unico quadrante è lo sforzo: cerca più lontano
+
+38
+00:02:28,718 --> 00:02:33,565
+e le mescolanze diventano più vere mentre la passata diventa più lenta; cerca meno,
+
+39
+00:02:33,565 --> 00:02:34,950
+ed è quasi gratuita.
+
+40
+00:02:35,617 --> 00:02:41,095
+Il guadagno è reale, ed è esattamente il punto cieco di MSAA.
+
+41
+00:02:41,095 --> 00:02:45,030
+Un bordo è un bordo per FXAA, qualunque cosa lo abbia fatto.
+
+42
+00:02:45,030 --> 00:02:48,973
+Il bordo tagliato scintillante dentro una texture mescolata in alfa,
+
+43
+00:02:48,973 --> 00:02:53,311
+la linea dura che uno shader ha disegnato dentro un triangolo,
+
+44
+00:02:53,311 --> 00:02:57,649
+il luccichio di un artefatto speculare — nessuno esiste come geometria,
+
+45
+00:02:57,649 --> 00:03:01,987
+ma tutti esistono come fxaao nel fotogramma, così tutti vengono ammorbiditi.
+
+46
+00:03:01,987 --> 00:03:06,691
+Dagli una fotografia, o una scena prerenderizzata, e tratterà anche quelle —
+
+47
+00:03:06,691 --> 00:03:11,396
+non può dire la differenza, perché per quanto riguarda la griglia finita,
+
+48
+00:03:11,396 --> 00:03:12,965
+non ce n'è nessuna.
+
+49
+00:03:12,965 --> 00:03:15,965
+Ma la stessa cecità è il prezzo.
+
+50
+00:03:15,965 --> 00:03:21,834
+Un bordo ad alto fxaao dentro una texture — le linee di malta in un muro di mattoni,
+
+51
+00:03:21,834 --> 00:03:23,790
+le lettere su un cartello —
+
+52
+00:03:23,790 --> 00:03:28,030
+sembra esattamente un bordo di geometria a un lettore che vede solo luminosità.
+
+53
+00:03:28,030 --> 00:03:31,117
+Così FXAA ammorbidisce anche quelli.
+
+54
+00:03:31,117 --> 00:03:34,986
+Le texture escono un po' sfocate, il dettaglio fine spalato,
+
+55
+00:03:34,986 --> 00:03:37,308
+e l'intera immagine assume una morbidezza
+
+56
+00:03:37,308 --> 00:03:40,791
+che i metodi di campionamento non hanno mai imposto.
+
+57
+00:03:40,791 --> 00:03:43,030
+Non sta lisciando la scena.
+
+58
+00:03:43,030 --> 00:03:45,813
+Sta lisciando qualsiasi cosa assomigli a una scala.
+
+59
+00:03:46,565 --> 00:03:50,695
+Altri due limiti, entrambi conseguenze dell'arrivare tardi.
+
+60
+00:03:50,695 --> 00:03:55,152
+Primo: ciò che non è nel fotogramma non può essere recuperato.
+
+61
+00:03:55,152 --> 00:04:00,650
+La ringhiera sottile caduta tra i centri dei pixel non si sta nascondendo
+
+62
+00:04:00,650 --> 00:04:04,456
+nell'immagine — è andata, e nessun post-processo può resuscitarla.
+
+63
+00:04:04,456 --> 00:04:04,794
+Secondo:
+
+64
+00:04:04,794 --> 00:04:09,522
+la passata deve essere eseguita prima che venga disegnato il display a testa alta.
+
+65
+00:04:09,522 --> 00:04:16,432
+Testo, mirini, menu — per FXAA sono solo altri bordi ad alto fxaao,
+
+66
+00:04:16,432 --> 00:04:20,152
+e ammorbidirà la tua interfaccia in poltiglia.
+
+67
+00:04:20,152 --> 00:04:25,174
+Così i motori disegnano l'interfaccia utente dopo, sopra il fotogramma trattato.
+
+68
+00:04:25,174 --> 00:04:27,712
+E poiché ogni fotogramma è giudicato da solo,
+
+69
+00:04:27,712 --> 00:04:31,202
+un bordo può essere mescolato in un modo in questo fotogramma
+
+70
+00:04:31,202 --> 00:04:33,423
+e in un altro nel successivo —
+
+71
+00:04:33,423 --> 00:04:36,913
+un lieve sfarfallio lungo i bordi quando le cose si muovono.
+
+72
+00:04:36,913 --> 00:04:40,826
+Il metodo successivo prende quella debolezza come punto di partenza.
+
+73
+00:04:40,826 --> 00:04:44,087
+E se la passata potesse ricordare il fotogramma precedente?
+
+74
+00:04:44,087 --> 00:04:45,348
+Questo è TAA.

@@ -1,0 +1,275 @@
+1
+00:00:10,000 --> 00:00:15,543
+H.264 ha più nomi di qualsiasi codec di questa serie.
+
+2
+00:00:15,543 --> 00:00:22,049
+Per il mondo della radiodiffusione è H.264, una raccomandazione dell'ITU,
+
+3
+00:00:22,049 --> 00:00:24,652
+l'Unione internazionale delle telecomunicazioni.
+
+4
+00:00:24,652 --> 00:00:32,728
+Per il mondo MPEG è MPEG-4 AVC — Advanced Video Coding —
+
+5
+00:00:32,728 --> 00:00:41,478
+la parte dieci della suite MPEG-4, la norma 14496-10, di ISO e IEC.
+
+6
+00:00:41,478 --> 00:00:44,304
+Non sono due codec simili.
+
+7
+00:00:44,304 --> 00:00:49,614
+Sono un unico testo con due copertine, scritto da un'unica squadra:
+
+8
+00:00:49,614 --> 00:00:51,545
+il Joint Video Team,
+
+9
+00:00:51,545 --> 00:00:58,304
+formato nel 2001 quando gli esperti video dell'ITU e MPEG si sono seduti insieme.
+
+10
+00:00:58,304 --> 00:01:02,799
+Il loro incarico era brutale — prendere la codifica video dell'epoca, MPEG-2,
+
+11
+00:01:02,799 --> 00:01:08,043
+e dimezzare il bit rate di cui aveva bisogno per la stessa qualità d'immagine.
+
+12
+00:01:08,043 --> 00:01:15,304
+Nel maggio 2003, dopo un anno e mezzo, la prima versione della norma era completa.
+
+13
+00:01:15,304 --> 00:01:18,957
+Ciò che hanno consegnato non era un ritocco di MPEG-2.
+
+14
+00:01:18,957 --> 00:01:23,953
+Era un affilamento di ogni passo che l'episodio precedente ha presentato:
+
+15
+00:01:23,953 --> 00:01:27,587
+indovinare l'immagine, inviare la differenza, impacchettare il risultato.
+
+16
+00:01:27,587 --> 00:01:31,304
+H.264 indovina meglio, a ogni passo.
+
+17
+00:01:31,865 --> 00:01:33,300
+Iniziate dal movimento.
+
+18
+00:01:33,300 --> 00:01:37,806
+I codec più vecchi predicevano il movimento in un'unica dimensione di blocco fissa;
+
+19
+00:01:37,806 --> 00:01:41,965
+H.264 intaglia ogni blocco per adattarsi a ciò che si muove —
+
+20
+00:01:41,965 --> 00:01:45,778
+un blocco grande per una lenta panoramica su un muro piatto.
+
+21
+00:01:45,778 --> 00:01:49,061
+Un adattamento migliore significa un resto più piccolo.
+
+22
+00:01:49,061 --> 00:01:52,430
+Poi, la predizione all'interno del fotogramma stesso.
+
+23
+00:01:52,430 --> 00:01:55,152
+La predizione intra-fotogramma precedente era grossolana —
+
+24
+00:01:55,152 --> 00:01:59,039
+poco più della media di un blocco dal blocco precedente.
+
+25
+00:01:59,039 --> 00:02:03,865
+H.264 predice ogni blocco dai pixel ricostruiti sopra e alla sua sinistra,
+
+26
+00:02:03,865 --> 00:02:07,887
+e solo allora codifica ciò che la predizione ha mancato.
+
+27
+00:02:07,887 --> 00:02:10,918
+La predizione tra fotogrammi arriva più lontano:
+
+28
+00:02:10,918 --> 00:02:15,248
+i fotogrammi P di MPEG-2 guardavano una sola immagine precedente;
+
+29
+00:02:15,248 --> 00:02:17,413
+H.264 conserva diverse immagini decodificate,
+
+30
+00:02:17,413 --> 00:02:21,310
+e ogni blocco sceglie quella che gli corrisponde —
+
+31
+00:02:21,310 --> 00:02:23,908
+persino l'immagine da prima di un'occlusione.
+
+32
+00:02:23,908 --> 00:02:28,187
+Più candidati, blocchi più fini, predizioni dall'interno e dall'esterno:
+
+33
+00:02:28,187 --> 00:02:31,039
+ogni strumento da solo è modesto.
+
+34
+00:02:31,039 --> 00:02:34,452
+Insieme, restringono il residuo per primo.
+
+35
+00:02:35,186 --> 00:02:41,137
+Dopo predizione e trasformazione, tutto ciò che resta — vettori di movimento,
+
+36
+00:02:41,137 --> 00:02:45,601
+coefficienti, decisioni — deve ancora essere scritto in bit,
+
+37
+00:02:45,601 --> 00:02:48,577
+e qui H.264 offre due impacchettatori.
+
+38
+00:02:48,577 --> 00:02:51,642
+CAVLC, codifica a lunghezza variabile adattiva al contesto,
+
+39
+00:02:51,642 --> 00:02:55,858
+assegna parole di codice da tabelle che si adattano a ciò
+
+40
+00:02:55,858 --> 00:03:01,990
+che i blocchi vicini hanno appena fatto; è il più semplice, il più leggero dei due.
+
+41
+00:03:01,990 --> 00:03:06,553
+CABAC, codifica aritmetica binaria adattiva al contesto, va oltre:
+
+42
+00:03:06,553 --> 00:03:10,102
+trasforma ogni simbolo in un flusso binario
+
+43
+00:03:10,102 --> 00:03:16,187
+e lo comprime con un codificatore aritmetico le cui probabilità continuano a
+
+44
+00:03:16,187 --> 00:03:17,708
+imparare dal contesto.
+
+45
+00:03:17,708 --> 00:03:21,640
+CABAC impacchetta più stretto; chiede anche di più al decodificatore,
+
+46
+00:03:21,640 --> 00:03:26,360
+ed è per questo che la norma non lo impone a tutti.
+
+47
+00:03:26,360 --> 00:03:31,406
+Invece, la norma è tagliata in profili — sottoinsiemi nominati dei suoi strumenti,
+
+48
+00:03:31,406 --> 00:03:31,794
+così
+
+49
+00:03:31,794 --> 00:03:37,229
+che un decodificatore debba implementare solo ciò di cui il suo lavoro ha bisogno.
+
+50
+00:03:37,229 --> 00:03:39,799
+Baseline, presente dalla prima versione,
+
+51
+00:03:39,799 --> 00:03:45,455
+è l'insieme snello per il video a basso costo e conversazionale,
+
+52
+00:03:45,455 --> 00:03:47,512
+e lascia fuori CABAC.
+
+53
+00:03:47,512 --> 00:03:52,469
+Main aggiunge i fotogrammi bidirezionali e CABAC.
+
+54
+00:03:52,469 --> 00:03:54,560
+E High, aggiunto da un'estensione precoce,
+
+55
+00:03:54,560 --> 00:03:58,045
+ha portato l'insieme di strumenti più ampio dei tre —
+
+56
+00:03:58,045 --> 00:04:02,577
+il profilo su cui si sono installati la televisione trasmessa e il Blu-ray.
+
+57
+00:04:03,134 --> 00:04:04,417
+Ha funzionato?
+
+58
+00:04:04,417 --> 00:04:08,426
+I rapporti della stessa squadra congiunta dichiarano risparmi del cinquanta per
+
+59
+00:04:08,426 --> 00:04:12,436
+cento o più rispetto a MPEG-2 a parità di qualità —
+
+60
+00:04:12,436 --> 00:04:15,351
+la stessa immagine per circa metà dei bit.
+
+61
+00:04:15,351 --> 00:04:18,783
+È diventato un formato obbligatorio su Blu-ray e il codec
+
+62
+00:04:18,783 --> 00:04:23,243
+che i sistemi di trasmissione hanno adottato per la televisione ad alta definizione.
+
+63
+00:04:23,243 --> 00:04:26,680
+Codec più recenti lo hanno battuto in efficienza,
+
+64
+00:04:26,680 --> 00:04:30,546
+ma a dicembre 2026 resta la cosa più vicina
+
+65
+00:04:30,546 --> 00:04:33,982
+che il video abbia a una lingua universale.
+
+66
+00:04:33,982 --> 00:04:36,395
+Un filo resta però pendente.
+
+67
+00:04:36,395 --> 00:04:41,019
+Un flusso H.264 trasporta anche le etichette di colore che dicono
+
+68
+00:04:41,019 --> 00:04:43,961
+come quelle immagini devono essere lette —
+
+69
+00:04:43,961 --> 00:04:49,004
+le etichette che un episodio successivo smonta sotto il nome di CICP.

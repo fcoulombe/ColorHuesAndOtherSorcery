@@ -1,0 +1,311 @@
+1
+00:00:10,000 --> 00:00:14,391
+Sharpening has a backwards name, and the name is a fossil.
+
+2
+00:00:14,391 --> 00:00:18,804
+The technique is called unsharp masking, from the darkroom:
+
+3
+00:00:18,804 --> 00:00:22,848
+a photographer contact-copied a negative into a blurred —
+
+4
+00:00:22,848 --> 00:00:24,696
+unsharp — positive,
+
+5
+00:00:24,696 --> 00:00:28,652
+then sandwiched the two and printed through the stack.
+
+6
+00:00:28,652 --> 00:00:31,913
+The blurred positive cancels the negative's broad,
+
+7
+00:00:31,913 --> 00:00:35,957
+slow information and leaves the fine detail standing,
+
+8
+00:00:35,957 --> 00:00:38,478
+so the print comes out crisper.
+
+9
+00:00:38,478 --> 00:00:40,435
+No detail is created.
+
+10
+00:00:40,435 --> 00:00:44,761
+What it does is exaggerate the differences already there,
+
+11
+00:00:44,761 --> 00:00:47,848
+where brightness changes — the edges —
+
+12
+00:00:47,848 --> 00:00:50,913
+until the picture reads as sharper to an eye
+
+13
+00:00:50,913 --> 00:00:54,348
+that judges sharpness exactly there.
+
+14
+00:00:54,348 --> 00:00:56,304
+The digital version keeps the recipe
+
+15
+00:00:56,304 --> 00:01:00,891
+and drops the glass plates: blur a copy of the picture,
+
+16
+00:01:00,891 --> 00:01:05,304
+compare it with the original, and let the difference do the work.
+
+17
+00:01:05,304 --> 00:01:09,152
+The comparison is arithmetic, and it fits in one line.
+
+18
+00:01:09,818 --> 00:01:11,905
+Here is the whole computation.
+
+19
+00:01:11,905 --> 00:01:16,079
+Take the original, and subtract its blurred twin.
+
+20
+00:01:16,079 --> 00:01:20,579
+What remains is a detail layer: zero where the picture is flat —
+
+21
+00:01:20,579 --> 00:01:24,622
+and large where the original holds fine structure the blur
+
+22
+00:01:24,622 --> 00:01:25,840
+removed.
+
+23
+00:01:25,840 --> 00:01:30,035
+Multiply the difference by a strength, and add it back.
+
+24
+00:01:30,035 --> 00:01:34,014
+Sharpened equals original, plus original minus blurred,
+
+25
+00:01:34,014 --> 00:01:35,709
+times amount.
+
+26
+00:01:35,709 --> 00:01:39,253
+Straddling an edge, the recipe overshoots on purpose:
+
+27
+00:01:39,253 --> 00:01:43,861
+the bright side pushed brighter, the dark side darker,
+
+28
+00:01:43,861 --> 00:01:46,035
+the step between them steepened —
+
+29
+00:01:46,035 --> 00:01:49,992
+which is precisely what the eye reads as sharpness.
+
+30
+00:01:49,992 --> 00:01:55,122
+Seen through this section's lens, unsharp masking is still a kernel:
+
+31
+00:01:55,122 --> 00:02:00,057
+the recipe collapses into a single grid — the identity, boosted,
+
+32
+00:02:00,057 --> 00:02:02,166
+minus a Gaussian.
+
+33
+00:02:02,166 --> 00:02:05,427
+The canned sharpen grid from the kernel episode —
+
+34
+00:02:05,427 --> 00:02:11,231
+five in the center, minus ones around it — is exactly this recipe,
+
+35
+00:02:11,231 --> 00:02:15,296
+with a cross-shaped blur and the strength folded in.
+
+36
+00:02:15,296 --> 00:02:19,166
+And the blur inside is last episode's Gaussian,
+
+37
+00:02:19,166 --> 00:02:21,557
+whose width matters as much.
+
+38
+00:02:21,557 --> 00:02:23,470
+That is what the dials are for.
+
+39
+00:02:24,175 --> 00:02:28,110
+Every unsharp mask tool offers the same three dials,
+
+40
+00:02:28,110 --> 00:02:31,240
+and each guards against a different failure.
+
+41
+00:02:31,240 --> 00:02:34,305
+Amount is the strength of the overshoot —
+
+42
+00:02:34,305 --> 00:02:38,023
+how far the two sides of an edge get pushed apart.
+
+43
+00:02:38,023 --> 00:02:42,066
+Amount changes the size of the effect, not its width.
+
+44
+00:02:42,066 --> 00:02:45,914
+Radius is the width: it sets the blur's scale,
+
+45
+00:02:45,914 --> 00:02:48,023
+deciding how wide the bright
+
+46
+00:02:48,023 --> 00:02:51,066
+and dark rims beside an edge become.
+
+47
+00:02:51,066 --> 00:02:54,501
+Half a pixel to two pixels suits fine detail.
+
+48
+00:02:54,501 --> 00:02:58,827
+Push the radius up and the rims fatten into halos —
+
+49
+00:02:58,827 --> 00:03:00,023
+the glowing outline
+
+50
+00:03:00,023 --> 00:03:03,414
+that gives over-sharpened photographs away.
+
+51
+00:03:03,414 --> 00:03:07,153
+Threshold is the gatekeeper: the minimum brightness difference
+
+52
+00:03:07,153 --> 00:03:09,349
+that gets sharpened at all.
+
+53
+00:03:09,349 --> 00:03:14,436
+Set it above zero and gentle variations — skin, sky —
+
+54
+00:03:14,436 --> 00:03:18,588
+are left alone, while real edges still qualify.
+
+55
+00:03:18,588 --> 00:03:19,588
+Threshold exists
+
+56
+00:03:19,588 --> 00:03:23,175
+because the recipe cannot tell detail from noise,
+
+57
+00:03:23,175 --> 00:03:26,892
+and without a gate it sharpens both, happily.
+
+58
+00:03:27,642 --> 00:03:31,359
+The overshoot is effect and artifact in one.
+
+59
+00:03:31,359 --> 00:03:35,881
+Strong, it draws a light rim down one side of every edge
+
+60
+00:03:35,881 --> 00:03:41,251
+and a dark rim down the other — halos — and amplifies noise,
+
+61
+00:03:41,251 --> 00:03:43,968
+speckling skies and shadows.
+
+62
+00:03:43,968 --> 00:03:48,142
+The defenses are the dials, plus two refinements:
+
+63
+00:03:48,142 --> 00:03:50,751
+sharpen only the brightness channel,
+
+64
+00:03:50,751 --> 00:03:53,338
+so edges do not grow colored fringes;
+
+65
+00:03:53,338 --> 00:03:58,099
+or sharpen only where an edge-detection pass finds real
+
+66
+00:03:58,099 --> 00:04:03,164
+edges — smart sharpening, the next episode's whole subject.
+
+67
+00:04:03,164 --> 00:04:05,772
+One contrast is worth drawing.
+
+68
+00:04:05,772 --> 00:04:08,664
+Unsharp masking sharpens blind:
+
+69
+00:04:08,664 --> 00:04:11,294
+it assumes nothing about the blur.
+
+70
+00:04:11,294 --> 00:04:15,207
+Deconvolution tries to invert a known blur —
+
+71
+00:04:15,207 --> 00:04:17,055
+a measured point spread function —
+
+72
+00:04:17,055 --> 00:04:22,468
+and can genuinely recover detail, at a far higher price —
+
+73
+00:04:22,468 --> 00:04:25,859
+the approach that repaired Hubble's flawed early images.
+
+74
+00:04:25,859 --> 00:04:28,120
+And the recipe stretches:
+
+75
+00:04:28,120 --> 00:04:31,620
+turn the radius up and the amount down,
+
+76
+00:04:31,620 --> 00:04:35,599
+and the same arithmetic becomes local contrast —
+
+77
+00:04:35,599 --> 00:04:40,012
+broad tonal separation instead of fine detail.
+
+78
+00:04:40,012 --> 00:04:44,577
+Next, the kernels stop polishing edges and start reporting them.

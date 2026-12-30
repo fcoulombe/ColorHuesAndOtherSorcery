@@ -1,0 +1,259 @@
+1
+00:00:00,000 --> 00:00:05,332
+A transparência independente da ordem pode comprar a resposta certa com passadas,
+
+2
+00:00:05,332 --> 00:00:07,109
+listas ou somas ponderadas.
+
+3
+00:00:07,109 --> 00:00:10,869
+A transparência de porta de tela faz a barganha mais antiga:
+
+4
+00:00:10,869 --> 00:00:13,261
+não misturar a superfície de jeito nenhum.
+
+5
+00:00:13,261 --> 00:00:17,739
+Dê a cada pixel um limiar vindo de um padrão que se repete.
+
+6
+00:00:17,739 --> 00:00:22,689
+Se o alfa da superfície estiver acima do limiar daquele pixel,
+
+7
+00:00:22,689 --> 00:00:26,739
+desenhe o fragmento como totalmente opaco; se não, descarte-o.
+
+8
+00:00:26,739 --> 00:00:30,940
+Em todo o padrão, a fração que sobrevive corresponde ao alfa:
+
+9
+00:00:30,940 --> 00:00:36,287
+um quarto dos pixels para um alfa de um quarto, metade para um meio,
+
+10
+00:00:36,287 --> 00:00:38,196
+três quartos para três quartos.
+
+11
+00:00:38,196 --> 00:00:43,000
+Os fragmentos mantidos gravam profundidade como a geometria opaca comum.
+
+12
+00:00:43,000 --> 00:00:47,378
+Assim, superfícies sobrepostas podem chegar na ordem errada e ainda
+
+13
+00:00:47,378 --> 00:00:51,756
+se resolver pela profundidade: o fragmento mantido mais próximo vence,
+
+14
+00:00:51,756 --> 00:00:55,696
+enquanto uma superfície mais distante só aparece pelos furos.
+
+15
+00:00:55,696 --> 00:00:58,935
+Não há passada de ordenação nem equação de mistura.
+
+16
+00:00:58,935 --> 00:01:03,022
+A transparência não está em nenhum pixel.
+
+17
+00:01:03,022 --> 00:01:05,152
+Ela está no censo dos pixels.
+
+18
+00:01:05,876 --> 00:01:06,985
+O truque é antigo.
+
+19
+00:01:06,985 --> 00:01:09,827
+Em mil novecentos e oitenta e cinco,
+
+20
+00:01:09,827 --> 00:01:14,700
+a transparência de porta de tela já substituía uma superfície transparente por
+
+21
+00:01:14,700 --> 00:01:17,137
+pixels totalmente ligados ou totalmente desligados.
+
+22
+00:01:17,137 --> 00:01:22,098
+O padrão de polígono do OpenGL a transformou em uma máscara de tela:
+
+23
+00:01:22,098 --> 00:01:27,441
+um padrão de trinta e dois por trinta e dois decidia quais fragmentos sobreviviam.
+
+24
+00:01:27,441 --> 00:01:32,159
+Um shader pode executar o mesmo teste com uma matriz de Bayer ou com um hash.
+
+25
+00:01:32,159 --> 00:01:37,468
+O teste de alfa com hash de Wyman e McGuire torna o limiar procedural e estável,
+
+26
+00:01:37,468 --> 00:01:39,459
+de modo que o padrão pode
+
+27
+00:01:39,459 --> 00:01:43,441
+se agarrar a uma superfície em vez de ferver com o movimento.
+
+28
+00:01:43,441 --> 00:01:48,012
+A transparência estocástica leva a ideia para baixo do pixel:
+
+29
+00:01:48,012 --> 00:01:53,498
+máscaras de amostras aleatórias fazem cada fragmento cobrir uma parte das amostras
+
+30
+00:01:53,498 --> 00:01:58,983
+do pixel proporcional ao alfa, correta em média, em uma única passada,
+
+31
+00:01:58,983 --> 00:01:59,898
+sem ordenação.
+
+32
+00:01:59,898 --> 00:02:02,680
+A velha porta continua ganhando dobradiças novas.
+
+33
+00:02:03,403 --> 00:02:04,773
+A conta é visível.
+
+34
+00:02:04,773 --> 00:02:11,356
+Um pixel qualquer ou é a superfície ou não é, então o próprio padrão vira textura:
+
+35
+00:02:11,356 --> 00:02:15,881
+pontos, grades e furos duros onde deveria haver um gradiente suave.
+
+36
+00:02:15,881 --> 00:02:18,794
+Um padrão pequeno também raciona o alfa.
+
+37
+00:02:18,794 --> 00:02:23,428
+Um padrão de Bayer de oito por oito tem sessenta e quatro limiares,
+
+38
+00:02:23,428 --> 00:02:25,923
+então a cobertura avança em passos grosseiros,
+
+39
+00:02:25,923 --> 00:02:28,774
+e um detalhe fino de alfa pode desaparecer
+
+40
+00:02:28,774 --> 00:02:32,338
+quando o seu alfa filtrado cai abaixo do limiar local.
+
+41
+00:02:32,338 --> 00:02:36,272
+Randomize a máscara a cada quadro e a superfície cintila;
+
+42
+00:02:36,272 --> 00:02:40,599
+ancore-a na tela e a geometria em movimento rasteja por ela.
+
+43
+00:02:40,599 --> 00:02:44,360
+Para as formas estocásticas, a cura é a acumulação.
+
+44
+00:02:44,360 --> 00:02:46,578
+Mais amostras em um pixel,
+
+45
+00:02:46,578 --> 00:02:50,571
+ou mais quadros calculados em média pela antisserrilhamento temporal,
+
+46
+00:02:50,571 --> 00:02:54,120
+empurram o censo em direção à resposta misturada,
+
+47
+00:02:54,120 --> 00:02:58,555
+mas o movimento e as superfícies recém-expostas continuam retirando amostras.
+
+48
+00:02:58,555 --> 00:03:02,531
+A porta de tela compra a independência da ordem gastando certeza,
+
+49
+00:03:02,531 --> 00:03:04,338
+um pixel de cada vez.
+
+50
+00:03:05,058 --> 00:03:09,247
+É por isso que os seus descendentes vivem onde a profundidade importa mais do
+
+51
+00:03:09,247 --> 00:03:10,145
+que a suavidade.
+
+52
+00:03:10,145 --> 00:03:13,120
+Os jogos aplicam teste de alfa em folhagem,
+
+53
+00:03:13,120 --> 00:03:16,840
+cercas e decalques porque os fragmentos que sobrevivem são opacos:
+
+54
+00:03:16,840 --> 00:03:19,443
+eles gravam um buffer de profundidade consistente,
+
+55
+00:03:19,443 --> 00:03:21,303
+resolvem a visibilidade pela profundidade
+
+56
+00:03:21,303 --> 00:03:26,510
+e podem passar pelo estágio de geometria de um renderizador diferido junto com a
+
+57
+00:03:26,510 --> 00:03:27,254
+cena opaca.
+
+58
+00:03:27,254 --> 00:03:30,989
+Os esmaecimentos pontilhados tomam emprestado o mesmo censo para objetos
+
+59
+00:03:30,989 --> 00:03:34,351
+que aparecem, desaparecem ou mudam de nível de detalhe.
+
+60
+00:03:34,351 --> 00:03:38,191
+Uma marquise de vidro pode até usar o padrão abertamente,
+
+61
+00:03:38,191 --> 00:03:41,262
+desde que as suas camadas usem máscaras descorrelacionadas,
+
+62
+00:03:41,262 --> 00:03:46,254
+para que os furos de uma superfície não repitam simplesmente os de outra.
+
+63
+00:03:46,254 --> 00:03:51,493
+A porta de tela não é a resposta exata, e não é a resposta suave.
+
+64
+00:03:51,493 --> 00:03:55,232
+É a resposta que cabe em uma instrução de descarte.
+
+65
+00:03:55,232 --> 00:03:59,710
+A seguir, a mistura aditiva: a luz que não precisa de furo nenhum.

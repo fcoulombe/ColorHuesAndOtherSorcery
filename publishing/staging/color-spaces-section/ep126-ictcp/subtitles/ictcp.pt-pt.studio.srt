@@ -1,0 +1,179 @@
+1
+00:00:10,000 --> 00:00:16,487
+Há décadas que o vídeo viaja como YCbCr: um sinal de brilho, chamado luma,
+
+2
+00:00:16,487 --> 00:00:18,804
+mais duas diferenças de cor.
+
+3
+00:00:18,804 --> 00:00:21,483
+Esse compromisso foi construído para a gama dinâmica padrão,
+
+4
+00:00:21,483 --> 00:00:26,543
+onde o luma é feito a partir do vermelho, do verde e do azul codificados em gama.
+
+5
+00:00:26,543 --> 00:00:31,144
+No brilho HDR, na ampla gama BT.2020, o compromisso tem fugas:
+
+6
+00:00:31,144 --> 00:00:37,000
+altere apenas a cor de um píxel, e o seu luma também se move.
+
+7
+00:00:37,000 --> 00:00:40,312
+Assim, quando um codec subamostra ou comprime a cor,
+
+8
+00:00:40,312 --> 00:00:44,359
+os erros de brilho seguem com ela — os contornos tremem,
+
+9
+00:00:44,359 --> 00:00:46,935
+e as cores saturadas escurecem ou inflamam.
+
+10
+00:00:46,935 --> 00:00:50,772
+A Dolby Laboratories reconstruiu a divisão para a televisão HDR,
+
+11
+00:00:50,772 --> 00:00:54,609
+a partir de um espaço concebido em torno do olho.
+
+12
+00:00:54,609 --> 00:01:00,022
+O resultado, adotado no BT.2100 em 2016, é o ICtCp.
+
+13
+00:01:01,391 --> 00:01:07,734
+A transformação começa onde a visão começa: o RGB linear, com primárias BT.2020,
+
+14
+00:01:07,734 --> 00:01:14,565
+passa por uma matriz para LMS — sinais modelados nos três tipos de cones.
+
+15
+00:01:14,565 --> 00:01:18,239
+Essa matriz mistura uma diafonia deliberada de quatro por cento,
+
+16
+00:01:18,239 --> 00:01:21,913
+afinada para manter as linhas de matiz constante mais direitas.
+
+17
+00:01:21,913 --> 00:01:30,798
+Depois, PQ — SMPTE ST 2084 — ou HLG é aplicado a cada sinal de cone, e não a R,
+
+18
+00:01:30,798 --> 00:01:32,130
+G e B.
+
+19
+00:01:32,130 --> 00:01:40,088
+Uma segunda matriz roda-os para I, de intensidade; CT, o eixo tritão azul-amarelo;
+
+20
+00:01:40,088 --> 00:01:43,761
+e CP, o eixo protão vermelho-verde.
+
+21
+00:01:43,761 --> 00:01:49,174
+I é exatamente uma metade de L′ mais uma metade de M′.
+
+22
+00:01:49,174 --> 00:01:55,965
+I vai de zero a um; CT e CP vão de menos meio a mais meio —
+
+23
+00:01:55,965 --> 00:01:58,761
+os intervalos que os codecs já esperam.
+
+24
+00:01:59,508 --> 00:02:03,752
+Como a intensidade é construída a partir dos sinais dos cones,
+
+25
+00:02:03,752 --> 00:02:10,312
+guarda quase todo o brilho: altere uma cor mantendo I fixo, e o brilho mal se move.
+
+26
+00:02:10,312 --> 00:02:15,003
+Isso é luminância quase constante — a propriedade que o luma nunca teve,
+
+27
+00:02:15,003 --> 00:02:19,334
+porque o luma é uma soma ponderada feita depois da codificação gama.
+
+28
+00:02:19,334 --> 00:02:26,090
+O retorno aparece onde o vídeo é apertado: subamostre CT e CP até 4:2:0,
+
+29
+00:02:26,090 --> 00:02:31,399
+e a estrutura de brilho sobrevive enquanto só a cor suaviza.
+
+30
+00:02:31,399 --> 00:02:33,736
+A compressão recebe a mesma ajuda,
+
+31
+00:02:33,736 --> 00:02:39,190
+porque os bits gastos em intensidade compram detalhe real em vez de reparar cor
+
+32
+00:02:39,190 --> 00:02:41,138
+que fugiu para o brilho.
+
+33
+00:02:41,138 --> 00:02:48,893
+E a forma é familiar: tal como o YCbCr, suporta amostragem 4:4:4, 4:2:2 e 4:2:0,
+
+34
+00:02:48,893 --> 00:02:53,030
+logo a maquinaria de codecs existente pode transportá-lo.
+
+35
+00:02:53,780 --> 00:03:00,910
+A mesma separação cria uma régua: Delta E ITP, do BT.2124.
+
+36
+00:03:00,910 --> 00:03:05,845
+Escale CT por meio — o espaço escalado é o ITP —
+
+37
+00:03:05,845 --> 00:03:10,780
+tome a distância em linha reta e multiplique por setecentos e vinte.
+
+38
+00:03:10,780 --> 00:03:11,622
+Nessa escala,
+
+39
+00:03:11,622 --> 00:03:16,671
+um valor à volta de um é aproximadamente uma diferença apenas perceptível.
+
+40
+00:03:16,671 --> 00:03:20,989
+Na prática, raramente o encontrará como formato de emissão:
+
+41
+00:03:20,989 --> 00:03:23,867
+não substituiu o YCbCr no ar.
+
+42
+00:03:23,867 --> 00:03:29,161
+Vive dentro de pipelines e da medição — e em família:
+
+43
+00:03:29,161 --> 00:03:34,454
+o Dolby Vision Profile 5 transporta um parente seu, o IPTPQc2.
+
+44
+00:03:34,454 --> 00:03:40,572
+Não é acidente: o ICtCp é o IPT reconstruído para a televisão HDR —
+
+45
+00:03:40,572 --> 00:03:43,193
+o próximo episódio regressa ao original.

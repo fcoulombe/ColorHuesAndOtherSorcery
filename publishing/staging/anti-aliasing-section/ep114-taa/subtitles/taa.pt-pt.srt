@@ -1,0 +1,295 @@
+1
+00:00:00,000 --> 00:00:03,710
+O anti-aliasing temporal tem um problema de identidade,
+
+2
+00:00:03,710 --> 00:00:05,565
+então vamos resolvê-lo primeiro.
+
+3
+00:00:05,565 --> 00:00:08,652
+O nome já foi usado para duas coisas diferentes.
+
+4
+00:00:08,652 --> 00:00:14,531
+A mais antiga é toda uma classe de técnicas contra o próprio aliasing temporal —
+
+5
+00:00:14,531 --> 00:00:20,410
+o efeito de roda de carroça do episódio cento e nove, rodas girando para trás,
+
+6
+00:00:20,410 --> 00:00:22,761
+movimento estroboscópico de quadro em quadro.
+
+7
+00:00:22,761 --> 00:00:25,718
+Sua caixa de ferramentas era exposição e desfoque:
+
+8
+00:00:25,718 --> 00:00:29,783
+fingir o rastro que uma câmera dá a uma roda rápida.
+
+9
+00:00:29,783 --> 00:00:33,819
+A técnica moderna que veste o nome — formalmente,
+
+10
+00:00:33,819 --> 00:00:38,304
+supersamostragem amortizada temporalmente — é um método de anti-aliasing espacial.
+
+11
+00:00:38,304 --> 00:00:44,329
+Seu resumo em uma linha: a supersamostragem é a referência, e ninguém pode pagá-la —
+
+12
+00:00:44,329 --> 00:00:46,739
+então espalhe seu custo pelo tempo.
+
+13
+00:00:46,739 --> 00:00:50,008
+Pegue algumas amostras neste quadro, mais algumas no próximo,
+
+14
+00:00:50,008 --> 00:00:55,457
+e guarde o trabalho de cada quadro, misturado na imagem que você está olhando agora.
+
+15
+00:00:55,457 --> 00:00:59,587
+As primeiras vitrines foram Halo: Reach e Crysis 2.
+
+16
+00:00:59,587 --> 00:01:00,582
+Em uma década,
+
+17
+00:01:00,582 --> 00:01:04,895
+ela havia se tornado a resposta padrão na renderização em tempo real —
+
+18
+00:01:04,895 --> 00:01:07,217
+o anti-aliasing mais comum nos motores modernos.
+
+19
+00:01:07,949 --> 00:01:12,645
+O motor disso é uma imperfeição deliberada chamada jitter.
+
+20
+00:01:12,645 --> 00:01:17,187
+A cada quadro, a cena é renderizada deslocada por uma fração de pixel —
+
+21
+00:01:17,187 --> 00:01:20,755
+um empurrãozinho, para o lado e para cima ou para baixo,
+
+22
+00:01:20,755 --> 00:01:23,675
+seguindo um padrão projetado para espalhar os empurrões uniformemente,
+
+23
+00:01:23,675 --> 00:01:25,297
+como a sequência de Halton.
+
+24
+00:01:25,297 --> 00:01:26,297
+Quadro a quadro,
+
+25
+00:01:26,297 --> 00:01:30,297
+cada pixel é amostrado em uma posição ligeiramente diferente dentro de si:
+
+26
+00:01:30,297 --> 00:01:34,297
+neste quadro perto do centro, no próximo em direção a um canto.
+
+27
+00:01:34,297 --> 00:01:37,232
+Sozinho, isso só faria a imagem tremer.
+
+28
+00:01:37,232 --> 00:01:41,307
+Em vez disso, o renderizador guarda um buffer de histórico —
+
+29
+00:01:41,307 --> 00:01:46,123
+a imagem acumulada dos quadros anteriores — e mistura cada quadro novo nele.
+
+30
+00:01:46,123 --> 00:01:49,638
+As amostras são amortizadas — pagas em parcelas —
+
+31
+00:01:49,638 --> 00:01:55,105
+e uma cena parada converge para a resposta da força bruta a pouco mais
+
+32
+00:01:55,105 --> 00:01:57,058
+que uma amostra por quadro.
+
+33
+00:01:57,058 --> 00:02:00,939
+Segure a câmera parada e, em um punhado de quadros,
+
+34
+00:02:00,939 --> 00:02:04,819
+a imagem reuniu suas dezenas de amostras e se acomodou.
+
+35
+00:02:04,819 --> 00:02:07,860
+Corte para um plano novo e o buffer começa do nada —
+
+36
+00:02:07,860 --> 00:02:11,914
+é por isso que o primeiro quadro depois de um corte é a imagem mais áspera
+
+37
+00:02:11,914 --> 00:02:13,688
+que o TAA jamais vai lhe mostrar.
+
+38
+00:02:14,372 --> 00:02:18,024
+O problema é que o mundo não fica parado.
+
+39
+00:02:18,024 --> 00:02:22,841
+A superfície sob um pixel neste quadro estava em outro lugar no quadro passado —
+
+40
+00:02:22,841 --> 00:02:25,089
+a câmera se moveu, o personagem correu.
+
+41
+00:02:25,089 --> 00:02:27,437
+Então o renderizador reprojeta.
+
+42
+00:02:27,437 --> 00:02:31,209
+Cada pixel carrega uma velocidade, registrada enquanto é desenhado,
+
+43
+00:02:31,209 --> 00:02:34,981
+declarando onde sua superfície estava um quadro atrás —
+
+44
+00:02:34,981 --> 00:02:40,430
+e essa contabilidade cobre tudo, incluindo o movimento que nada na cena fez:
+
+45
+00:02:40,430 --> 00:02:45,459
+quando a câmera gira, cada superfície ganha uma velocidade só pelo giro.
+
+46
+00:02:45,459 --> 00:02:50,435
+O histórico é buscado naquele endereço antigo, não na mesma posição de tela,
+
+47
+00:02:50,435 --> 00:02:54,263
+então o histórico de um personagem correndo segue o personagem.
+
+48
+00:02:54,263 --> 00:02:56,546
+Mas o histórico também mente.
+
+49
+00:02:56,546 --> 00:03:01,068
+Uma parede revelada neste quadro, escondida atrás de um caminhão no quadro passado,
+
+50
+00:03:01,068 --> 00:03:03,851
+não tem passado honesto — busque-o mesmo assim,
+
+51
+00:03:03,851 --> 00:03:06,981
+e as cores do caminhão se espalham pela parede.
+
+52
+00:03:06,981 --> 00:03:08,633
+Isso é ghosting.
+
+53
+00:03:08,633 --> 00:03:12,785
+Então cada amostra de histórico é interrogada antes de ser acreditada —
+
+54
+00:03:12,785 --> 00:03:15,208
+sua profundidade contra as profundidades agora registradas,
+
+55
+00:03:15,208 --> 00:03:20,052
+sua cor contra as cores ao redor do pixel hoje — e, se reprovar,
+
+56
+00:03:20,052 --> 00:03:25,242
+o histórico é rejeitado, ou contido, e o pixel começa de novo só deste quadro.
+
+57
+00:03:26,080 --> 00:03:28,656
+Erre o interrogatório em uma direção,
+
+58
+00:03:28,656 --> 00:03:32,950
+e fantasmas se arrastam atrás de tudo que se move.
+
+59
+00:03:32,950 --> 00:03:38,307
+Erre na outra — rejeite com avidez demais — e o acúmulo nunca se constrói:
+
+60
+00:03:38,307 --> 00:03:40,450
+você está de volta às escadas.
+
+61
+00:03:40,450 --> 00:03:45,537
+Misturar o histórico é um tipo de média, e tirar média amacia:
+
+62
+00:03:45,537 --> 00:03:49,776
+imagens TAA são famosamente macias, um pouco borradas em movimento.
+
+63
+00:03:49,776 --> 00:03:54,391
+E as coisas transparentes — fumaça, vidro, partículas, reflexos —
+
+64
+00:03:54,391 --> 00:03:59,928
+carregam velocidades não confiáveis, então é ali que os artefatos se reúnem.
+
+65
+00:03:59,928 --> 00:04:03,373
+Ele também exige ajuste — por jogo, por cena, por efeito —
+
+66
+00:04:03,373 --> 00:04:06,819
+de um jeito que os métodos mais velhos nunca pediram a ninguém.
+
+67
+00:04:06,819 --> 00:04:08,645
+E ainda assim ele venceu.
+
+68
+00:04:08,645 --> 00:04:13,884
+Ele trabalha de mãos dadas com a renderização diferida que quebrou o MSAA.
+
+69
+00:04:13,884 --> 00:04:17,645
+Ele suaviza o aliasing de shader junto com as silhuetas.
+
+70
+00:04:17,645 --> 00:04:23,775
+Isso fecha o arco desta seção: força bruta, depois cobertura, depois adivinhação,
+
+71
+00:04:23,775 --> 00:04:24,797
+depois memória.
+
+72
+00:04:24,797 --> 00:04:27,072
+Quatro respostas para uma lei —
+
+73
+00:04:27,072 --> 00:04:30,863
+você não pode mostrar detalhe mais fino que suas amostras.
+
+74
+00:04:30,863 --> 00:04:34,602
+Você só pode escolher onde, e quando, gastá-las.

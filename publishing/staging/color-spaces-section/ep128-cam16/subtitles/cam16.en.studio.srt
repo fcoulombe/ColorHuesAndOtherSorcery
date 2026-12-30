@@ -1,0 +1,243 @@
+1
+00:00:10,000 --> 00:00:14,554
+Take one color patch, with one set of XYZ numbers,
+
+2
+00:00:14,554 --> 00:00:17,022
+and look at it in two rooms.
+
+3
+00:00:17,022 --> 00:00:20,674
+In a dim room it looks muted and soft;
+
+4
+00:00:20,674 --> 00:00:23,391
+under bright light the same patch looks vivid,
+
+5
+00:00:23,391 --> 00:00:26,326
+and its contrasts look stronger.
+
+6
+00:00:26,326 --> 00:00:30,587
+Nothing about the patch changed — the viewing conditions did.
+
+7
+00:00:30,587 --> 00:00:32,522
+That is the Hunt effect:
+
+8
+00:00:32,522 --> 00:00:36,109
+colorfulness rises as the light level rises.
+
+9
+00:00:36,109 --> 00:00:37,978
+Its partner, the Stevens effect,
+
+10
+00:00:37,978 --> 00:00:42,543
+says perceived contrast rises with luminance too.
+
+11
+00:00:42,543 --> 00:00:46,283
+And the wall behind the patch matters: a dark background
+
+12
+00:00:46,283 --> 00:00:49,804
+and a bright one push its apparent lightness in opposite
+
+13
+00:00:49,804 --> 00:00:51,348
+directions.
+
+14
+00:00:51,348 --> 00:00:56,217
+A model that only knows XYZ cannot say any of this —
+
+15
+00:00:56,217 --> 00:00:58,043
+it has no input for the room.
+
+16
+00:00:59,508 --> 00:01:02,661
+CAM16 is a color appearance model:
+
+17
+00:01:02,661 --> 00:01:06,161
+it takes the room as an input, alongside the color.
+
+18
+00:01:06,161 --> 00:01:08,813
+It asks for the adopted white —
+
+19
+00:01:08,813 --> 00:01:10,726
+the light your eye treats as white —
+
+20
+00:01:10,726 --> 00:01:15,574
+and for the adapting luminance, how bright that light is.
+
+21
+00:01:15,574 --> 00:01:18,248
+It also asks for the background behind the color,
+
+22
+00:01:18,248 --> 00:01:23,791
+and for the surround: average, dim, or dark, like a living room,
+
+23
+00:01:23,791 --> 00:01:26,226
+a dim office, or a cinema.
+
+24
+00:01:26,226 --> 00:01:31,704
+From those inputs it returns how the color looks, not just what it is.
+
+25
+00:01:31,704 --> 00:01:37,334
+The everyday trio is J, lightness; C, chroma; and h,
+
+26
+00:01:37,334 --> 00:01:41,378
+the hue angle — all judged relative to the white.
+
+27
+00:01:41,378 --> 00:01:46,030
+Their absolute partners are Q, brightness; M, colorfulness;
+
+28
+00:01:46,030 --> 00:01:51,269
+and s, saturation, plus H, hue composition.
+
+29
+00:01:51,269 --> 00:01:55,248
+J and C describe the color relative to its setting;
+
+30
+00:01:55,248 --> 00:01:58,552
+Q and M describe it on an absolute scale.
+
+31
+00:01:59,299 --> 00:02:02,647
+CAM16 arrived in 2017,
+
+32
+00:02:02,647 --> 00:02:07,016
+in a paper by Changjun Li and nine co-authors,
+
+33
+00:02:07,016 --> 00:02:12,234
+as a repair of CIECAM02.
+
+34
+00:02:12,234 --> 00:02:15,342
+The older model adapted color in one space
+
+35
+00:02:15,342 --> 00:02:19,973
+and lightness in another, and for some saturated colors —
+
+36
+00:02:19,973 --> 00:02:24,016
+famously some blues — it could return implausible,
+
+37
+00:02:24,016 --> 00:02:26,712
+even negative, results.
+
+38
+00:02:26,712 --> 00:02:31,038
+CAM16 performs both adaptations in one space,
+
+39
+00:02:31,038 --> 00:02:34,603
+which is simpler, and the breakdowns go away.
+
+40
+00:02:34,603 --> 00:02:38,256
+On the visual data, it predicts appearance as well as,
+
+41
+00:02:38,256 --> 00:02:41,386
+or better than, its predecessor.
+
+42
+00:02:41,386 --> 00:02:46,864
+The package ships three tools: the model itself; CAT16,
+
+43
+00:02:46,864 --> 00:02:51,669
+its chromatic adaptation transform, replacing CAT02;
+
+44
+00:02:51,669 --> 00:02:58,516
+and CAM16-UCS, a uniform space built from its correlates,
+
+45
+00:02:58,516 --> 00:03:01,495
+for measuring color differences.
+
+46
+00:03:01,495 --> 00:03:05,582
+That transform is what modern color management uses to move
+
+47
+00:03:05,582 --> 00:03:07,669
+colors honestly between whites.
+
+48
+00:03:08,422 --> 00:03:17,748
+The CIE adopted the model as CIECAM16, in CIE 248, in 2022 —
+
+49
+00:03:17,748 --> 00:03:20,922
+its current color appearance model for color management
+
+50
+00:03:20,922 --> 00:03:22,052
+systems.
+
+51
+00:03:22,052 --> 00:03:26,596
+And it is already in your pocket: Google's HCT system,
+
+52
+00:03:26,596 --> 00:03:32,074
+behind Material You on Android, is built on CAM16.
+
+53
+00:03:32,074 --> 00:03:36,509
+HCT takes its hue and its chroma from CAM16,
+
+54
+00:03:36,509 --> 00:03:41,618
+and its tone from the L* of CIELAB.
+
+55
+00:03:41,618 --> 00:03:45,357
+So when an Android phone builds an interface palette from one
+
+56
+00:03:45,357 --> 00:03:49,857
+wallpaper color, appearance modeling is doing the choosing.
+
+57
+00:03:49,857 --> 00:03:52,509
+The previous episode, IPT,
+
+58
+00:03:52,509 --> 00:03:56,379
+assumed adaptation was handled before it started;
+
+59
+00:03:56,379 --> 00:04:00,944
+CAM16 is the opposite bet — the room is part of the color.
+
+60
+00:04:00,944 --> 00:04:05,205
+Next, the atlas turns back to working spaces,
+
+61
+00:04:05,205 --> 00:04:07,270
+starting with Adobe RGB.

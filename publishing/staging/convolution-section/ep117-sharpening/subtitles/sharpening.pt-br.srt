@@ -1,0 +1,259 @@
+1
+00:00:00,000 --> 00:00:04,391
+A nitidez tem um nome ao contrário, e o nome é um fóssil.
+
+2
+00:00:04,391 --> 00:00:08,585
+A técnica se chama máscara de nitidez, da câmara escura:
+
+3
+00:00:08,585 --> 00:00:14,877
+um fotógrafo copiava por contato um negativo em um positivo borrado — sem nitidez —,
+
+4
+00:00:14,877 --> 00:00:18,652
+depois juntava os dois e imprimia através da pilha.
+
+5
+00:00:18,652 --> 00:00:23,156
+O positivo borrado cancela a informação ampla e lenta do negativo
+
+6
+00:00:23,156 --> 00:00:28,478
+e deixa o detalhe fino de pé, então a cópia sai mais crocante.
+
+7
+00:00:28,478 --> 00:00:30,435
+Nenhum detalhe é criado.
+
+8
+00:00:30,435 --> 00:00:36,659
+O que ela faz é exagerar as diferenças que já estão lá, onde o brilho muda —
+
+9
+00:00:36,659 --> 00:00:42,151
+as bordas — até que a imagem seja lida como mais nítida por um olho
+
+10
+00:00:42,151 --> 00:00:44,348
+que julga a nitidez exatamente ali.
+
+11
+00:00:44,348 --> 00:00:49,649
+A versão digital mantém a receita da câmara escura e dispensa as placas de vidro:
+
+12
+00:00:49,649 --> 00:00:51,416
+borre uma cópia da imagem,
+
+13
+00:00:51,416 --> 00:00:55,304
+compare-a com o original e deixe a diferença fazer o trabalho.
+
+14
+00:00:55,304 --> 00:00:59,152
+A comparação é aritmética, e cabe em uma linha.
+
+15
+00:00:59,818 --> 00:01:01,905
+Aqui está todo o cálculo.
+
+16
+00:01:01,905 --> 00:01:06,079
+Pegue o original e subtraia seu gêmeo borrado.
+
+17
+00:01:06,079 --> 00:01:11,502
+O que resta é uma camada de detalhe: zero onde a imagem é plana —
+
+18
+00:01:11,502 --> 00:01:15,840
+e grande onde o original guarda estrutura fina que o desfoque removeu.
+
+19
+00:01:15,840 --> 00:01:20,035
+Multiplique a diferença por uma força e some-a de volta.
+
+20
+00:01:20,035 --> 00:01:25,709
+Nítido é igual a original, mais original menos borrado, vezes quantidade.
+
+21
+00:01:25,709 --> 00:01:29,092
+Montada sobre uma borda, a receita exagera de propósito:
+
+22
+00:01:29,092 --> 00:01:33,227
+o lado claro empurrado mais claro, o lado escuro mais escuro,
+
+23
+00:01:33,227 --> 00:01:36,234
+e o degrau entre eles mais íngreme —
+
+24
+00:01:36,234 --> 00:01:39,992
+que é precisamente o que o olho lê como nitidez.
+
+25
+00:01:39,992 --> 00:01:46,079
+Vista através da lente desta seção, a máscara de nitidez ainda é um kernel:
+
+26
+00:01:46,079 --> 00:01:52,166
+a receita colapsa em uma única grade — a identidade, reforçada, menos uma gaussiana.
+
+27
+00:01:52,166 --> 00:01:57,339
+A grade de nitidez enlatada do episódio dos kernels — cinco no centro,
+
+28
+00:01:57,339 --> 00:02:00,920
+menos uns ao redor — é exatamente essa receita,
+
+29
+00:02:00,920 --> 00:02:05,296
+com um desfoque em forma de cruz e a força dobrada.
+
+30
+00:02:05,296 --> 00:02:11,557
+E o desfoque dentro é a gaussiana do episódio passado, cuja largura importa tanto.
+
+31
+00:02:11,557 --> 00:02:13,470
+É para isso que servem os botões.
+
+32
+00:02:14,175 --> 00:02:18,265
+Toda ferramenta de máscara de nitidez oferece os mesmos três botões,
+
+33
+00:02:18,265 --> 00:02:21,240
+e cada um guarda contra uma falha diferente.
+
+34
+00:02:21,240 --> 00:02:23,398
+Quantidade é a força do exagero —
+
+35
+00:02:23,398 --> 00:02:28,023
+o quanto os dois lados de uma borda são empurrados para longe um do outro.
+
+36
+00:02:28,023 --> 00:02:32,066
+A quantidade muda o tamanho do efeito, não sua largura.
+
+37
+00:02:32,066 --> 00:02:35,873
+O raio é a largura: ele define a escala do desfoque,
+
+38
+00:02:35,873 --> 00:02:41,066
+que decide quão largas ficam as margens claras e escuras ao lado de uma borda.
+
+39
+00:02:41,066 --> 00:02:44,501
+Meio pixel a dois pixels serve para o detalhe fino.
+
+40
+00:02:44,501 --> 00:02:49,362
+Empurre o raio para cima e as margens engordam em halos —
+
+41
+00:02:49,362 --> 00:02:53,414
+o contorno brilhante que entrega as fotografias com nitidez demais.
+
+42
+00:02:53,414 --> 00:02:59,349
+O limiar é o porteiro: a diferença mínima de brilho que será acentuada.
+
+43
+00:02:59,349 --> 00:03:05,776
+Defina-o acima de zero e as variações gentis — pele, céu — são deixadas em paz,
+
+44
+00:03:05,776 --> 00:03:08,588
+enquanto as bordas reais ainda se qualificam.
+
+45
+00:03:08,588 --> 00:03:13,333
+O limiar existe porque a receita não sabe distinguir detalhe de ruído,
+
+46
+00:03:13,333 --> 00:03:16,892
+e sem um portão ela acentua os dois, alegremente.
+
+47
+00:03:17,642 --> 00:03:21,359
+O exagero é o efeito e o artefato em um só.
+
+48
+00:03:21,359 --> 00:03:26,708
+Forte, ele desenha uma margem clara ao longo de um lado de cada borda
+
+49
+00:03:26,708 --> 00:03:32,439
+e uma margem escura ao longo do outro — halos — e amplifica o ruído,
+
+50
+00:03:32,439 --> 00:03:33,968
+salpicando céus e sombras.
+
+51
+00:03:33,968 --> 00:03:37,567
+As defesas são os próprios botões, mais dois refinamentos:
+
+52
+00:03:37,567 --> 00:03:39,966
+acentue apenas o canal de brilho,
+
+53
+00:03:39,966 --> 00:03:43,566
+para que as bordas não façam crescer franjas coloridas;
+
+54
+00:03:43,566 --> 00:03:49,165
+ou acentue apenas onde uma passada de detecção de bordas encontra bordas reais —
+
+55
+00:03:49,165 --> 00:03:53,164
+a nitidez inteligente, e o assunto inteiro do próximo episódio.
+
+56
+00:03:53,164 --> 00:03:55,772
+Vale a pena traçar um contraste.
+
+57
+00:03:55,772 --> 00:04:01,294
+A máscara de nitidez acentua às cegas: ela não supõe nada sobre o desfoque.
+
+58
+00:04:01,294 --> 00:04:04,281
+A deconvolução tenta inverter um desfoque conhecido —
+
+59
+00:04:04,281 --> 00:04:09,510
+uma função de espalhamento de ponto medida — e pode recuperar detalhe de verdade,
+
+60
+00:04:09,510 --> 00:04:12,124
+a um preço muito mais alto —
+
+61
+00:04:12,124 --> 00:04:15,859
+a abordagem que reparou as primeiras imagens defeituosas do Hubble.
+
+62
+00:04:15,859 --> 00:04:22,463
+E a receita se estica: gire o raio para cima e abaixe a quantidade,
+
+63
+00:04:22,463 --> 00:04:26,238
+e a mesma aritmética vira contraste local —
+
+64
+00:04:26,238 --> 00:04:30,012
+separação tonal ampla em vez de detalhe fino.
+
+65
+00:04:30,012 --> 00:04:34,577
+A seguir, os kernels param de polir bordas e começam a relatá-las.

@@ -1,0 +1,303 @@
+1
+00:00:10,000 --> 00:00:12,075
+En mille neuf cent quatre-vingt-quatre,
+
+2
+00:00:12,075 --> 00:00:18,298
+Thomas Porter et Tom Duff ont publié un court article à la longue ombre :
+
+3
+00:00:18,298 --> 00:00:19,543
+Compositing Digital Images.
+
+4
+00:00:19,543 --> 00:00:23,568
+Prenez deux pixels, chacun avec une couleur et un alpha —
+
+5
+00:00:23,568 --> 00:00:26,130
+chacun couvrant une partie de son carré.
+
+6
+00:00:26,130 --> 00:00:28,043
+Posez-les l'un sur l'autre.
+
+7
+00:00:28,043 --> 00:00:31,739
+Quelles sont toutes les manières sensées de les combiner ?
+
+8
+00:00:31,739 --> 00:00:33,826
+Leur approche était géométrique.
+
+9
+00:00:33,826 --> 00:00:38,800
+Là où les deux pixels se chevauchent, il n'y a que quatre régions :
+
+10
+00:00:38,800 --> 00:00:43,064
+couverte seulement par le devant, seulement par le derrière, par les deux,
+
+11
+00:00:43,064 --> 00:00:44,130
+et par aucun.
+
+12
+00:00:44,130 --> 00:00:48,587
+Chaque opération de composition est une décision sur ces régions :
+
+13
+00:00:48,587 --> 00:00:53,043
+lesquelles survivent, et la couleur de qui remplit celles qui survivent.
+
+14
+00:00:53,043 --> 00:00:58,348
+Répondez pour les quatre et vous avez un opérateur ; répondez autrement, un autre.
+
+15
+00:00:58,348 --> 00:01:03,919
+Leurs noms pour ses membres — over, in, out, atop, xor, plus —
+
+16
+00:01:03,919 --> 00:01:06,919
+sont encore le vocabulaire de chaque compositeur,
+
+17
+00:01:06,919 --> 00:01:10,348
+bibliothèque graphique et unité de fusion de GPU.
+
+18
+00:01:11,143 --> 00:01:12,219
+D'abord, over —
+
+19
+00:01:12,219 --> 00:01:16,165
+l'opérateur autour duquel les deux derniers épisodes n'ont cessé de tourner.
+
+20
+00:01:16,165 --> 00:01:17,882
+Le devant par-dessus le derrière.
+
+21
+00:01:17,882 --> 00:01:21,477
+L'alpha du résultat est la couverture du pixel de devant,
+
+22
+00:01:21,477 --> 00:01:25,432
+plus la couverture du pixel de derrière multipliée par la fraction
+
+23
+00:01:25,432 --> 00:01:27,230
+que le devant laisse découverte.
+
+24
+00:01:27,230 --> 00:01:29,513
+La couleur suit la même forme.
+
+25
+00:01:29,513 --> 00:01:34,541
+Le devant contribue sa couleur pondérée par sa couverture ; le derrière,
+
+26
+00:01:34,541 --> 00:01:39,569
+sa couleur pondérée par sa couverture et cette même fraction découverte ;
+
+27
+00:01:39,569 --> 00:01:45,435
+le total est divisé par l'alpha du résultat pour reconvertir la lumière accumulée en
+
+28
+00:01:45,435 --> 00:01:46,273
+une couleur.
+
+29
+00:01:46,273 --> 00:01:49,505
+L'algorithme du peintre était un ordre de dessin ;
+
+30
+00:01:49,505 --> 00:01:53,815
+Porter et Duff l'ont transformé en une arithmétique qui fonctionne par pixel,
+
+31
+00:01:53,815 --> 00:01:55,252
+pour des couvertures partielles.
+
+32
+00:01:55,252 --> 00:01:56,926
+Et over s'enchaîne.
+
+33
+00:01:56,926 --> 00:02:01,875
+Empilez trois couches : la paire du dessus se combine en un seul résultat,
+
+34
+00:02:01,875 --> 00:02:03,643
+qui passe par-dessus la troisième.
+
+35
+00:02:03,643 --> 00:02:06,697
+C'est ce qu'un compositeur fait toute la journée —
+
+36
+00:02:06,697 --> 00:02:11,110
+et l'arithmétique reste aussi simple uniquement en raison de la façon dont la
+
+37
+00:02:11,110 --> 00:02:14,165
+couleur est stockée, un fil que l'épisode suivant reprend.
+
+38
+00:02:14,937 --> 00:02:18,094
+Les autres opérateurs traitent la couverture d'un pixel
+
+39
+00:02:18,094 --> 00:02:20,067
+comme un pochoir pour l'autre.
+
+40
+00:02:20,067 --> 00:02:24,248
+In ne garde le devant que là où le derrière couvre :
+
+41
+00:02:24,248 --> 00:02:27,733
+le premier plan découpé à la forme de l'arrière-plan —
+
+42
+00:02:27,733 --> 00:02:29,475
+l'équivalent alpha d'un emporte-pièce —
+
+43
+00:02:29,475 --> 00:02:32,263
+et la couleur propre du derrière n'apparaît jamais.
+
+44
+00:02:32,263 --> 00:02:37,633
+Out est le pochoir inversé : le devant gardé seulement là où le derrière est absent.
+
+45
+00:02:37,633 --> 00:02:42,296
+L'arrière-plan perce un trou dans le premier plan — d'où son nom complet,
+
+46
+00:02:42,296 --> 00:02:45,524
+held out by, des mattes de retenue du cinéma.
+
+47
+00:02:45,524 --> 00:02:48,160
+Atop met le devant par-dessus le derrière,
+
+48
+00:02:48,160 --> 00:02:51,926
+mais seulement à l'intérieur de la couverture du derrière :
+
+49
+00:02:51,926 --> 00:02:56,068
+le résultat garde exactement l'alpha du derrière — sa silhouette —
+
+50
+00:02:56,068 --> 00:02:58,328
+avec l'apparence du devant déposée dedans.
+
+51
+00:02:58,328 --> 00:03:02,720
+Recolorer une forme sans toucher à ses bords, c'est atop.
+
+52
+00:03:02,720 --> 00:03:08,973
+Xor ne garde chaque pixel que là où l'autre est absent : là où ils se chevauchent,
+
+53
+00:03:08,973 --> 00:03:12,284
+les deux s'annulent et le résultat est transparent —
+
+54
+00:03:12,284 --> 00:03:14,491
+un ou exclusif sur la couverture.
+
+55
+00:03:14,491 --> 00:03:19,947
+In et out découpent les mattes ; atop ajuste une texture à l'intérieur d'une forme ;
+
+56
+00:03:19,947 --> 00:03:23,698
+tous se calculent à partir des mêmes quatre régions que over.
+
+57
+00:03:24,384 --> 00:03:27,427
+Un membre de la famille brise son motif.
+
+58
+00:03:27,427 --> 00:03:33,219
+Plus ne divise pas le pixel entre devant et derrière : il les additionne —
+
+59
+00:03:33,219 --> 00:03:35,536
+couleur à couleur, couverture à couverture.
+
+60
+00:03:35,536 --> 00:03:38,191
+Là où over demande qui est devant,
+
+61
+00:03:38,191 --> 00:03:43,123
+plus demande ce qui se passe quand deux lumières occupent le même pixel.
+
+62
+00:03:43,123 --> 00:03:45,879
+C'est le cas à part de la famille —
+
+63
+00:03:45,879 --> 00:03:50,473
+et il revient deux épisodes plus tard comme un épisode entier à lui tout seul,
+
+64
+00:03:50,473 --> 00:03:53,536
+là où ajouter de la lumière est tout le sujet.
+
+65
+00:03:53,536 --> 00:03:58,101
+Prenez du recul : Porter et Duff n'ont pas publié une liste d'effets.
+
+66
+00:03:58,101 --> 00:04:01,885
+Ils ont publié une algèbre : un petit ensemble d'opérateurs,
+
+67
+00:04:01,885 --> 00:04:06,804
+chacun défini pour chaque pixel à partir de la même géométrie de couverture,
+
+68
+00:04:06,804 --> 00:04:10,210
+enchaînables en tout empilement dont un compositeur a besoin.
+
+69
+00:04:10,210 --> 00:04:13,156
+Quand un éditeur de photos empile ses couches,
+
+70
+00:04:13,156 --> 00:04:16,839
+quand un système d'exploitation dessine une fenêtre par-dessus une autre,
+
+71
+00:04:16,839 --> 00:04:19,786
+quand un moteur de jeu fond une particule,
+
+72
+00:04:19,786 --> 00:04:22,732
+l'arithmétique en dessous est celle de cet article.
+
+73
+00:04:22,732 --> 00:04:26,834
+Mille neuf cent quatre-vingt-quatre est aussi l'année où l'algèbre a supposé quelque
+
+74
+00:04:26,834 --> 00:04:30,594
+chose sur la façon dont la couleur devrait être stockée —
+
+75
+00:04:30,594 --> 00:04:32,645
+multipliée par son alpha à l'avance.
+
+76
+00:04:32,645 --> 00:04:38,145
+Cette supposition a un nom, et c'est l'épisode suivant : l'alpha prémultiplié.

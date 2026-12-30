@@ -1,0 +1,287 @@
+1
+00:00:10,000 --> 00:00:12,727
+En mil novecientos ochenta y cuatro,
+
+2
+00:00:12,727 --> 00:00:18,180
+Thomas Porter y Tom Duff publicaron un artículo corto de sombra larga:
+
+3
+00:00:18,180 --> 00:00:19,543
+Compositing Digital Images.
+
+4
+00:00:19,543 --> 00:00:23,568
+Toma dos píxeles, cada uno con un color y un alfa,
+
+5
+00:00:23,568 --> 00:00:26,130
+cada uno cubriendo parte de su cuadrado.
+
+6
+00:00:26,130 --> 00:00:28,043
+Ponlos uno encima del otro.
+
+7
+00:00:28,043 --> 00:00:31,739
+¿Cuáles son todas las formas sensatas de combinarlos?
+
+8
+00:00:31,739 --> 00:00:33,826
+Su enfoque era geométrico.
+
+9
+00:00:33,826 --> 00:00:38,119
+Donde los dos píxeles se solapan, solo hay cuatro regiones:
+
+10
+00:00:38,119 --> 00:00:44,130
+cubierta solo por el frontal, solo por el trasero, por ambos y por ninguno.
+
+11
+00:00:44,130 --> 00:00:48,181
+Toda operación de composición es una decisión sobre esas regiones:
+
+12
+00:00:48,181 --> 00:00:53,043
+cuáles sobreviven, y el color de quién rellena las que lo hacen.
+
+13
+00:00:53,043 --> 00:00:58,348
+Responde para las cuatro y tienes un operador; responde diferente, otro.
+
+14
+00:00:58,348 --> 00:01:03,425
+Sus nombres para sus miembros —over, in, out, atop, xor, plus—
+
+15
+00:01:03,425 --> 00:01:06,656
+siguen siendo el vocabulario de cada compositor,
+
+16
+00:01:06,656 --> 00:01:10,348
+biblioteca gráfica y unidad de mezcla de GPU.
+
+17
+00:01:11,143 --> 00:01:16,165
+Primero, over — el operador alrededor del cual giraron los dos últimos episodios.
+
+18
+00:01:16,165 --> 00:01:17,882
+El frente sobre el fondo.
+
+19
+00:01:17,882 --> 00:01:21,621
+El alfa del resultado es la cobertura del píxel frontal,
+
+20
+00:01:21,621 --> 00:01:25,360
+más la cobertura del píxel trasero escalada por la fracción
+
+21
+00:01:25,360 --> 00:01:27,230
+que el frontal deja descubierta.
+
+22
+00:01:27,230 --> 00:01:29,513
+El color sigue la misma forma.
+
+23
+00:01:29,513 --> 00:01:34,009
+El frontal aporta su color ponderado por su cobertura; el trasero,
+
+24
+00:01:34,009 --> 00:01:38,506
+su color ponderado por su cobertura y esa misma fracción descubierta;
+
+25
+00:01:38,506 --> 00:01:44,637
+el total se divide por el alfa del resultado para convertir la luz acumulada de
+
+26
+00:01:44,637 --> 00:01:46,273
+nuevo en un color.
+
+27
+00:01:46,273 --> 00:01:49,786
+El algoritmo del pintor era un orden de dibujo;
+
+28
+00:01:49,786 --> 00:01:54,080
+Porter y Duff lo convirtieron en aritmética que funciona por píxel,
+
+29
+00:01:54,080 --> 00:01:55,252
+para cobertura parcial.
+
+30
+00:01:55,252 --> 00:01:56,926
+Y over se encadena.
+
+31
+00:01:56,926 --> 00:02:01,667
+Apila tres capas: el par superior se combina en un solo resultado,
+
+32
+00:02:01,667 --> 00:02:03,643
+que va sobre la tercera.
+
+33
+00:02:03,643 --> 00:02:06,931
+Eso es lo que un compositor hace todo el día,
+
+34
+00:02:06,931 --> 00:02:11,863
+y la aritmética se mantiene así de simple solo por cómo se almacena el color,
+
+35
+00:02:11,863 --> 00:02:14,165
+un hilo que retoma el siguiente episodio.
+
+36
+00:02:14,937 --> 00:02:18,015
+Los demás operadores tratan la cobertura de un píxel
+
+37
+00:02:18,015 --> 00:02:20,067
+como una plantilla para el otro.
+
+38
+00:02:20,067 --> 00:02:23,203
+In conserva el frontal solo donde cubre el trasero:
+
+39
+00:02:23,203 --> 00:02:28,430
+el primer plano recortado a la forma del fondo —el equivalente en alfa de un
+
+40
+00:02:28,430 --> 00:02:32,263
+cortador de galletas— y el color propio del trasero nunca aparece.
+
+41
+00:02:32,263 --> 00:02:34,181
+Out es la plantilla invertida:
+
+42
+00:02:34,181 --> 00:02:37,633
+el frontal conservado solo donde el trasero está ausente.
+
+43
+00:02:37,633 --> 00:02:42,683
+El fondo perfora un agujero en el primer plano —por eso su nombre completo es held
+
+44
+00:02:42,683 --> 00:02:45,524
+out by, de los mattes de reserva del cine.
+
+45
+00:02:45,524 --> 00:02:51,526
+Atop pone el frontal sobre el trasero, pero solo dentro de la cobertura del trasero:
+
+46
+00:02:51,526 --> 00:02:55,527
+el resultado conserva exactamente el alfa del trasero —su silueta—
+
+47
+00:02:55,527 --> 00:02:58,328
+con la apariencia del frontal depositada dentro.
+
+48
+00:02:58,328 --> 00:03:02,720
+Recolorear una forma sin tocar sus bordes es atop.
+
+49
+00:03:02,720 --> 00:03:08,387
+Xor conserva cada píxel solo donde el otro está ausente: donde se solapan,
+
+50
+00:03:08,387 --> 00:03:14,491
+ambos se cancelan y el resultado es transparente: un o exclusivo sobre la cobertura.
+
+51
+00:03:14,491 --> 00:03:19,449
+In y out cortan los mattes; atop ajusta una textura dentro de una forma;
+
+52
+00:03:19,449 --> 00:03:23,698
+todos se calculan a partir de las mismas cuatro regiones que over.
+
+53
+00:03:24,384 --> 00:03:27,427
+Un miembro de la familia rompe su patrón.
+
+54
+00:03:27,427 --> 00:03:34,105
+Plus no divide el píxel entre frente y fondo: los suma, color a color,
+
+55
+00:03:34,105 --> 00:03:35,536
+cobertura a cobertura.
+
+56
+00:03:35,536 --> 00:03:38,214
+Donde over pregunta quién está delante,
+
+57
+00:03:38,214 --> 00:03:43,123
+plus pregunta qué pasa cuando dos luces ocupan el mismo píxel.
+
+58
+00:03:43,123 --> 00:03:46,039
+Es la excepción de la familia —
+
+59
+00:03:46,039 --> 00:03:50,620
+y vuelve dentro de dos episodios como un episodio entero propio,
+
+60
+00:03:50,620 --> 00:03:53,536
+donde sumar luz es todo el tema.
+
+61
+00:03:53,536 --> 00:03:58,101
+Da un paso atrás: Porter y Duff no publicaron una lista de efectos.
+
+62
+00:03:58,101 --> 00:04:01,561
+Publicaron un álgebra: un pequeño conjunto de operadores,
+
+63
+00:04:01,561 --> 00:04:06,750
+cada uno definido para cada píxel desde la misma geometría de cobertura,
+
+64
+00:04:06,750 --> 00:04:10,210
+encadenables en cualquier apilado que un compositor necesite.
+
+65
+00:04:10,210 --> 00:04:13,072
+Cuando un editor de fotos apila sus capas,
+
+66
+00:04:13,072 --> 00:04:16,292
+cuando un sistema operativo dibuja una ventana sobre otra,
+
+67
+00:04:16,292 --> 00:04:19,154
+cuando un motor de juego mezcla una partícula,
+
+68
+00:04:19,154 --> 00:04:22,732
+la aritmética que hay debajo es la de este artículo.
+
+69
+00:04:22,732 --> 00:04:26,403
+Mil novecientos ochenta y cuatro es también el año en
+
+70
+00:04:26,403 --> 00:04:30,442
+que el álgebra asumió algo sobre cómo debería almacenarse el color:
+
+71
+00:04:30,442 --> 00:04:32,645
+multiplicado por su alfa por adelantado.
+
+72
+00:04:32,645 --> 00:04:38,145
+Esa suposición tiene un nombre, y es el siguiente episodio: el alfa premultiplicado.

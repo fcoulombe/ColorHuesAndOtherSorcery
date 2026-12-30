@@ -1,0 +1,303 @@
+1
+00:00:00,000 --> 00:00:03,630
+Une image rendue n'est pas une fenêtre sur la scène.
+
+2
+00:00:03,630 --> 00:00:06,427
+C'est une grille de réponses, une par pixel,
+
+3
+00:00:06,427 --> 00:00:10,972
+et chaque réponse vient d'une seule question posée en un seul point :
+
+4
+00:00:10,972 --> 00:00:12,370
+qu'y a-t-il ici ?
+
+5
+00:00:12,370 --> 00:00:16,152
+Un bord diagonal qui traverse cette grille ne peut pas dire :
+
+6
+00:00:16,152 --> 00:00:18,674
+je passe par le coin de ce carré.
+
+7
+00:00:18,674 --> 00:00:22,964
+Il ne peut qu'être dedans ou dehors, pixel par pixel —
+
+8
+00:00:22,964 --> 00:00:25,304
+alors le bord sort en escalier.
+
+9
+00:00:25,304 --> 00:00:28,261
+Ces marches sont les fameux crénelages.
+
+10
+00:00:28,261 --> 00:00:31,956
+Rendez un mur de briques ou une chemise rayée de loin,
+
+11
+00:00:31,956 --> 00:00:37,330
+et le motif se déforme en larges bandes qui n'ont jamais été dans la scène :
+
+12
+00:00:37,330 --> 00:00:38,674
+un motif de moiré.
+
+13
+00:00:38,674 --> 00:00:42,242
+Les deux apparaissent quand le détail de la scène est plus fin
+
+14
+00:00:42,242 --> 00:00:44,919
+que la grille d'échantillons envoyée pour le capturer —
+
+15
+00:00:44,919 --> 00:00:47,000
+et les deux portent le même nom.
+
+16
+00:00:47,000 --> 00:00:49,304
+C'est le crénelage.
+
+17
+00:00:49,304 --> 00:00:54,739
+Remarquez ce que la grille ne fait jamais : elle ne regarde jamais entre ses points.
+
+18
+00:00:54,739 --> 00:00:59,209
+Tout ce qui se trouve entre deux échantillons voisins n'est jamais interrogé —
+
+19
+00:00:59,209 --> 00:01:04,022
+alors l'image ment : des marches pour une pente, des rayures pour un tissage.
+
+20
+00:01:04,822 --> 00:01:07,887
+Le crénelage n'est pas qu'une affaire d'espace.
+
+21
+00:01:07,887 --> 00:01:10,956
+Échantillonnez quoi que ce soit dans le temps, trop grossièrement,
+
+22
+00:01:10,956 --> 00:01:13,105
+et il ment de la même façon.
+
+23
+00:01:13,105 --> 00:01:17,093
+Une caméra de cinéma prend ses échantillons vingt-quatre fois par seconde,
+
+24
+00:01:17,093 --> 00:01:23,258
+et une roue à rayons qui tourne assez vite rompt le marché : d'une image à l'autre,
+
+25
+00:01:23,258 --> 00:01:27,246
+chaque rayon atterrit presque là où le rayon suivant se trouvait,
+
+26
+00:01:27,246 --> 00:01:31,235
+et la roue semble ralentir, s'arrêter — même tourner à l'envers.
+
+27
+00:01:31,235 --> 00:01:36,474
+C'est l'effet de roue de chariot, et c'est le crénelage affublé d'une horloge.
+
+28
+00:01:36,474 --> 00:01:40,186
+Vous avez vu ses cousins dans des vidéos de téléphone :
+
+29
+00:01:40,186 --> 00:01:43,561
+des hélices figées en pleine rotation alors qu'elles devraient hurler.
+
+30
+00:01:43,561 --> 00:01:46,996
+La cadence d'images de la caméra est la fréquence d'échantillonnage,
+
+31
+00:01:46,996 --> 00:01:52,148
+la rotation est le signal, et le marché se rompt exactement comme pour la roue.
+
+32
+00:01:52,148 --> 00:01:57,623
+Les bords immobiles se comportent bien ; poussez la caméra, et l'escalier rampe,
+
+33
+00:01:57,623 --> 00:02:02,257
+les textures scintillent, les lignes fines clignotent hors et dans l'existence.
+
+34
+00:02:02,257 --> 00:02:05,156
+Les échantillons sont repris, image après image,
+
+35
+00:02:05,156 --> 00:02:09,713
+et chaque nouvelle grille est légèrement en désaccord avec la précédente.
+
+36
+00:02:09,713 --> 00:02:12,844
+Le mouvement ne crée pas un nouvel artefact.
+
+37
+00:02:12,844 --> 00:02:14,757
+Il anime l'ancien.
+
+38
+00:02:15,513 --> 00:02:17,404
+Voici pourquoi cela arrive.
+
+39
+00:02:17,404 --> 00:02:21,165
+Prenez une ondulation fine et rapide et échantillonnez-la parcimonieusement :
+
+40
+00:02:21,165 --> 00:02:24,550
+les points peuvent être reliés en l'ondulation véritable —
+
+41
+00:02:24,550 --> 00:02:29,817
+ou en une onde plus lente et plus douce passant par les mêmes points.
+
+42
+00:02:29,817 --> 00:02:33,383
+Deux signaux différents, des échantillons identiques.
+
+43
+00:02:33,383 --> 00:02:35,759
+L'image est reconstruite à partir des points —
+
+44
+00:02:35,759 --> 00:02:39,622
+et les points ne peuvent pas vous dire quel signal les a envoyés.
+
+45
+00:02:39,622 --> 00:02:45,124
+Alors la reconstruction choisit un candidat — et passé une certaine finesse,
+
+46
+00:02:45,124 --> 00:02:49,252
+elle choisit l'imposteur : l'onde lente, pas la rapide.
+
+47
+00:02:49,252 --> 00:02:55,714
+Le faux motif s'appelle un alias, dans le sens ancien du mot : un nom d'emprunt,
+
+48
+00:02:55,714 --> 00:02:56,926
+une fausse identité.
+
+49
+00:02:56,926 --> 00:02:59,462
+Poussez l'ondulation véritable toujours plus fine,
+
+50
+00:02:59,462 --> 00:03:04,535
+et l'imposteur fait quelque chose de révélateur : il devient plus lent.
+
+51
+00:03:04,535 --> 00:03:08,753
+La finesse ajoutée, passé le point que vos échantillons peuvent décrire,
+
+52
+00:03:08,753 --> 00:03:14,122
+se relit comme de la lenteur ajoutée — le spectre se replie sur lui-même.
+
+53
+00:03:14,122 --> 00:03:19,085
+C'est pourquoi les rayures d'un moiré sont si convaincantes, et si fausses :
+
+54
+00:03:19,085 --> 00:03:22,904
+une reconstruction réelle, d'un signal qui n'a jamais été là.
+
+55
+00:03:23,565 --> 00:03:27,695
+Il y a une ligne dure, et elle a un nom : Nyquist.
+
+56
+00:03:27,695 --> 00:03:29,325
+Pour capturer une ondulation honnêtement,
+
+57
+00:03:29,325 --> 00:03:34,217
+il vous faut au moins deux échantillons par ondulation — un près de la crête,
+
+58
+00:03:34,217 --> 00:03:35,522
+un près du creux.
+
+59
+00:03:35,522 --> 00:03:40,177
+Échantillonnez plus lentement que deux fois le détail le plus fin présent,
+
+60
+00:03:40,177 --> 00:03:43,280
+et les imposteurs s'installent ; échantillonnez plus vite,
+
+61
+00:03:43,280 --> 00:03:45,608
+et la reconstruction peut être vraie.
+
+62
+00:03:45,608 --> 00:03:49,753
+La musique est échantillonnée un peu plus de deux fois la hauteur la plus élevée
+
+63
+00:03:49,753 --> 00:03:50,858
+que nous puissions entendre,
+
+64
+00:03:50,858 --> 00:03:54,174
+avec un filtre qui rase tout ce qui dépasse la ligne d'abord.
+
+65
+00:03:54,174 --> 00:03:57,708
+Un bord dur n'est pas une ondulation bien rangée ;
+
+66
+00:03:57,708 --> 00:04:01,949
+il porte du détail à toutes les échelles, plus fin sans limite,
+
+67
+00:04:01,949 --> 00:04:05,130
+alors aucune grille de pixels ne l'échantillonne assez vite.
+
+68
+00:04:05,130 --> 00:04:08,022
+Un peu de crénelage survit toujours.
+
+69
+00:04:08,022 --> 00:04:12,779
+En principe, il n'y a que deux défenses : échantillonner plus vite,
+
+70
+00:04:12,779 --> 00:04:16,346
+ou retirer le détail trop fin avant d'échantillonner —
+
+71
+00:04:16,346 --> 00:04:21,500
+chaque remède de cette section est l'un de ces gestes, ou un faux-semblant.
+
+72
+00:04:21,500 --> 00:04:26,340
+Les épisodes sur le filtrage ont combattu cette même loi à l'intérieur des textures,
+
+73
+00:04:26,340 --> 00:04:28,761
+au moment où une texture est lue.
+
+74
+00:04:28,761 --> 00:04:32,934
+Cette section la combat au moment où l'image elle-même est dessinée —
+
+75
+00:04:32,934 --> 00:04:38,151
+et elle commence, au prochain épisode, par le remède le plus brutal de tous :
+
+76
+00:04:38,151 --> 00:04:39,195
+prendre plus d'échantillons.

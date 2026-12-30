@@ -1,0 +1,319 @@
+1
+00:00:00,000 --> 00:00:06,910
+O episódio dos projetores alinhou as tecnologias lado a lado; este desmonta o DLP,
+
+2
+00:00:06,910 --> 00:00:08,391
+até ao chip.
+
+3
+00:00:08,391 --> 00:00:13,601
+No seu coração está o DMD, o dispositivo digital de microespelhos,
+
+4
+00:00:13,601 --> 00:00:15,022
+da Texas Instruments.
+
+5
+00:00:15,022 --> 00:00:19,969
+A sua superfície é uma grelha de minúsculos espelhos de alumínio —
+
+6
+00:00:19,969 --> 00:00:24,504
+várias centenas de milhares nos chips pequenos, milhões nos grandes —
+
+7
+00:00:24,504 --> 00:00:26,978
+e cada espelho representa um pixel.
+
+8
+00:00:26,978 --> 00:00:28,792
+Cada espelho assenta numa estrutura,
+
+9
+00:00:28,792 --> 00:00:33,870
+preso por duas finas dobradiças de torção que se torcem quando ele se mexe.
+
+10
+00:00:33,870 --> 00:00:36,692
+Inclinado para um lado, cerca de doze graus,
+
+11
+00:00:36,692 --> 00:00:41,630
+o espelho envia a luz através da objetiva: aquele pixel está ligado, e brilhante.
+
+12
+00:00:41,630 --> 00:00:45,889
+Inclinado para o outro lado, a mesma luz é atirada para o lado,
+
+13
+00:00:45,889 --> 00:00:50,149
+para um dissipador de calor chamado armadilha de luz: aquele pixel está desligado,
+
+14
+00:00:50,149 --> 00:00:50,804
+e escuro.
+
+15
+00:00:50,804 --> 00:00:54,652
+Não há posição intermédia, nem regulador de intensidade.
+
+16
+00:00:54,652 --> 00:00:57,360
+Um espelho é um interruptor, nada mais —
+
+17
+00:00:57,360 --> 00:01:03,453
+e tudo o que o DLP faz com o brilho e a cor constrói-se a partir da rapidez,
+
+18
+00:01:03,453 --> 00:01:06,500
+e da astúcia, com que esse interruptor é acionado.
+
+19
+00:01:06,500 --> 00:01:08,938
+Fixe isto: um espelho, duas posições,
+
+20
+00:01:08,938 --> 00:01:11,783
+nenhuma terceira opção escondida em lado nenhum.
+
+21
+00:01:12,174 --> 00:01:15,462
+Esse interruptor muda de estado milhares de vezes por segundo,
+
+22
+00:01:15,462 --> 00:01:17,435
+e o cinzento vem do tempo.
+
+23
+00:01:17,435 --> 00:01:21,951
+Uma imagem é fatiada em planos binários, cada um com um peso:
+
+24
+00:01:21,951 --> 00:01:26,466
+o primeiro dura uma unidade, o seguinte duas, depois quatro, depois oito,
+
+25
+00:01:26,466 --> 00:01:28,348
+a dobrar a cada passo.
+
+26
+00:01:28,348 --> 00:01:31,935
+Para cada plano, um espelho está simplesmente ligado ou desligado.
+
+27
+00:01:31,935 --> 00:01:36,391
+Some os planos em que ele ficou ligado: ligado metade do tempo, cinzento médio;
+
+28
+00:01:36,391 --> 00:01:40,848
+ligado por uma nesga do tempo, quase preto; ligado o tempo todo, branco total.
+
+29
+00:01:40,848 --> 00:01:41,815
+Empilhe planos suficientes,
+
+30
+00:01:41,815 --> 00:01:44,393
+espalhados pela imagem para que nenhuma cintilação sobreviva,
+
+31
+00:01:44,393 --> 00:01:49,226
+e o chip constrói mais de mil tonalidades — o equivalente a dez bits —
+
+32
+00:01:49,226 --> 00:01:51,804
+a partir de um espelho de dois estados.
+
+33
+00:01:51,804 --> 00:01:55,222
+A ideia tem uma data de nascimento: na Texas Instruments,
+
+34
+00:01:55,222 --> 00:01:58,981
+Larry Hornbeck começou a trabalhar em espelhos deformáveis em mil novecentos
+
+35
+00:01:58,981 --> 00:02:00,348
+e setenta e sete.
+
+36
+00:02:00,348 --> 00:02:04,596
+Em mil novecentos e oitenta e sete, tornou-os digitais — biestáveis,
+
+37
+00:02:04,596 --> 00:02:10,004
+ligados ou desligados — e nasceu o DMD: fazer uma única coisa na perfeição,
+
+38
+00:02:10,004 --> 00:02:11,935
+milhões de vezes, muito depressa.
+
+39
+00:02:12,435 --> 00:02:15,880
+Um único chip tem de criar a cor a partir da luz branca,
+
+40
+00:02:15,880 --> 00:02:19,326
+por isso a maioria dos projetores domésticos acrescenta uma roda de cores rotativa.
+
+41
+00:02:19,326 --> 00:02:24,534
+A roda é um disco de segmentos coloridos — vermelho, verde e azul no mínimo,
+
+42
+00:02:24,534 --> 00:02:28,006
+a girar à frente da lâmpada, ao ritmo do chip,
+
+43
+00:02:28,006 --> 00:02:31,131
+por vezes a várias vezes a cadência de imagens.
+
+44
+00:02:31,131 --> 00:02:36,069
+A imagem nunca está em cores completas em instante algum: é uma imagem vermelha,
+
+45
+00:02:36,069 --> 00:02:38,185
+depois uma verde, depois uma azul,
+
+46
+00:02:38,185 --> 00:02:42,065
+depressa o suficiente para o seu olho as fundir numa só.
+
+47
+00:02:42,065 --> 00:02:46,656
+Mexa os olhos rapidamente sobre um contorno brilhante num fundo escuro,
+
+48
+00:02:46,656 --> 00:02:48,326
+e a fusão quebra-se.
+
+49
+00:02:48,326 --> 00:02:51,581
+Cada campo de cor aterra num sítio ligeiramente diferente,
+
+50
+00:02:51,581 --> 00:02:55,922
+porque o seu olho continuou a mexer-se enquanto o projetor ficou quieto,
+
+51
+00:02:55,922 --> 00:03:00,263
+e por uma fração de segundo o contorno divide-se em franjas vermelhas,
+
+52
+00:03:00,263 --> 00:03:01,348
+verdes e azuis.
+
+53
+00:03:01,348 --> 00:03:05,304
+Esse é o artefacto arco-íris: não uma falha na imagem,
+
+54
+00:03:05,304 --> 00:03:09,261
+mas o seu olho em movimento a apanhar a sequência.
+
+55
+00:03:09,261 --> 00:03:13,174
+Muitas rodas acrescentam mais um segmento: branco transparente.
+
+56
+00:03:13,174 --> 00:03:18,251
+Deixa passar a luz sem filtro diretamente, e o valor do branco dispara —
+
+57
+00:03:18,251 --> 00:03:21,152
+enquanto a cor saturada não ganha absolutamente nada.
+
+58
+00:03:21,152 --> 00:03:22,935
+Tenha esse custo presente.
+
+59
+00:03:22,935 --> 00:03:25,298
+O episódio seguinte segue pelo outro caminho,
+
+60
+00:03:25,298 --> 00:03:28,674
+e mostra exatamente o que esse atalho faz à cor.
+
+61
+00:03:28,957 --> 00:03:33,109
+Dê três chips ao DLP, e a roda desaparece.
+
+62
+00:03:33,109 --> 00:03:37,267
+Um prisma divide a luz branca em vermelho, verde e azul,
+
+63
+00:03:37,267 --> 00:03:43,315
+envia cada cor para o seu próprio DMD, e depois os recombina numa só imagem —
+
+64
+00:03:43,315 --> 00:03:44,827
+sem sequência, sem arco-íris.
+
+65
+00:03:44,827 --> 00:03:50,218
+Esse é o design DLP Cinema, nas salas a partir de mil novecentos e noventa e nove.
+
+66
+00:03:50,218 --> 00:03:53,197
+Em casa, o deslocamento de pixels XPR ajuda:
+
+67
+00:03:53,197 --> 00:03:56,922
+um chip nativo de mil novecentos e vinte por mil
+
+68
+00:03:56,922 --> 00:04:01,764
+e oitenta desloca a sua imagem em meio pixel, quatro vezes por imagem,
+
+69
+00:04:01,764 --> 00:04:05,861
+colocando oito vírgula três milhões de pixels endereçáveis no ecrã —
+
+70
+00:04:05,861 --> 00:04:06,979
+vendido como 4K.
+
+71
+00:04:06,979 --> 00:04:09,131
+A própria luz também mudou.
+
+72
+00:04:09,131 --> 00:04:14,142
+A lâmpada clássica ficava atrás daquela roda; o LED não precisa de roda,
+
+73
+00:04:14,142 --> 00:04:18,382
+com os seus emissores vermelho, verde e azul a comutar eletronicamente,
+
+74
+00:04:18,382 --> 00:04:19,153
+em sequência.
+
+75
+00:04:19,153 --> 00:04:22,045
+O laser de fósforo mantém uma roda de fósforo:
+
+76
+00:04:22,045 --> 00:04:24,295
+o laser azul serve diretamente como azul,
+
+77
+00:04:24,295 --> 00:04:28,153
+e excita um fósforo amarelo dividido para o vermelho e o verde.
+
+78
+00:04:28,153 --> 00:04:34,348
+O laser RGB puro traz as suas próprias três cores, sequenciadas da mesma forma.
+
+79
+00:04:34,348 --> 00:04:37,359
+A seguir, o 3LCD: sem espelhos, sem sequência,
+
+80
+00:04:37,359 --> 00:04:40,370
+e uma resposta muito diferente quanto à cor.

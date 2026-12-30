@@ -1,0 +1,347 @@
+1
+00:00:10,000 --> 00:00:16,306
+Scalda un blocco di materiale che assorbe tutto, e si accende: rosso spento,
+
+2
+00:00:16,306 --> 00:00:19,217
+poi arancione, poi bianco-giallo, bianco, bianco-blu.
+
+3
+00:00:19,217 --> 00:00:21,889
+I fisici lo chiamano un corpo nero;
+
+4
+00:00:21,889 --> 00:00:24,944
+poiché il suo bagliore dipende solo dalla temperatura,
+
+5
+00:00:24,944 --> 00:00:29,525
+il suo colore può essere nominato da quella temperatura, in kelvin —
+
+6
+00:00:29,525 --> 00:00:34,488
+e quel nominare divenne il righello della fotografia per il colore della luce
+
+7
+00:00:34,488 --> 00:00:34,870
+stessa.
+
+8
+00:00:34,870 --> 00:00:38,739
+Una fiamma di candela brilla sotto i duemila kelvin.
+
+9
+00:00:38,739 --> 00:00:42,522
+Una lampadina domestica si situa intorno ai duemilasettecento;
+
+10
+00:00:42,522 --> 00:00:46,304
+una lampada al tungsteno da studio a tremiladuecento.
+
+11
+00:00:46,304 --> 00:00:50,699
+La luce del giorno a mezzogiorno è vicino ai cinquemilaseicento,
+
+12
+00:00:50,699 --> 00:00:56,413
+un cielo coperto più vicino ai seimilacinquecento, e l'ombra aperta ancora più su.
+
+13
+00:00:56,413 --> 00:01:02,085
+Nota la trappola nella scala: la luce che chiamiamo calda — candela, lampada —
+
+14
+00:01:02,085 --> 00:01:08,162
+è la luce fredda sul righello, e la luce che chiamiamo fredda, il blu dell'ombra,
+
+15
+00:01:08,162 --> 00:01:09,783
+è la più calda.
+
+16
+00:01:09,783 --> 00:01:12,712
+Caldo e freddo descrivono la stanza;
+
+17
+00:01:12,712 --> 00:01:16,130
+kelvin descrive la fornace che la eguaglierebbe.
+
+18
+00:01:16,130 --> 00:01:20,215
+Le lampade che non sono metallo caldo — tubi fluorescenti, LED —
+
+19
+00:01:20,215 --> 00:01:22,598
+ricevono invece una temperatura di colore correlata:
+
+20
+00:01:22,598 --> 00:01:26,683
+la temperatura di corpo nero a cui il loro colore più somiglia,
+
+21
+00:01:26,683 --> 00:01:31,109
+con una tinta da verde a magenta che il numero non può dire.
+
+22
+00:01:31,838 --> 00:01:35,143
+Quindi: se la luce di lampada è così arancione,
+
+23
+00:01:35,143 --> 00:01:38,447
+perché una pagina bianca sembra bianca sotto di essa?
+
+24
+00:01:38,447 --> 00:01:43,534
+Perché il tuo sistema visivo bara, continuamente e bene.
+
+25
+00:01:43,534 --> 00:01:49,708
+Stima il colore della luce che cade sulla scena e lo sconta — abbassa l'arancione,
+
+26
+00:01:49,708 --> 00:01:55,881
+riequilibra il mondo — così che gli oggetti mantengano i colori con cui li conosci.
+
+27
+00:01:55,881 --> 00:01:58,798
+Il trucco si chiama adattamento cromatico, ed è
+
+28
+00:01:58,798 --> 00:02:04,267
+perché non noti mai il passaggio dalla luce del giorno a una stanza illuminata a
+
+29
+00:02:04,267 --> 00:02:08,642
+lampada, benché la luce sulla tua retina sia cambiata oltre ogni riconoscimento.
+
+30
+00:02:08,642 --> 00:02:11,686
+Un sensore di fotocamera non ha un tale riflesso.
+
+31
+00:02:11,686 --> 00:02:14,425
+Conta i fotoni attraverso filtri rosso,
+
+32
+00:02:14,425 --> 00:02:19,903
+verde e blu e riporta ciò che è realmente arrivato, dominante inclusa.
+
+33
+00:02:19,903 --> 00:02:23,685
+Fotografa quella pagina bianca sotto la lampadina domestica con la fotocamera
+
+34
+00:02:23,685 --> 00:02:29,528
+impostata per la luce del giorno, e il file dice che la pagina è arancione — perché,
+
+35
+00:02:29,528 --> 00:02:30,903
+al sensore, lo era.
+
+36
+00:02:30,903 --> 00:02:35,178
+Il bilanciamento del bianco è il sostituto della fotocamera per l'adattamento
+
+37
+00:02:35,178 --> 00:02:39,841
+che il tuo cervello compie gratis: una stima del colore della luce,
+
+38
+00:02:39,841 --> 00:02:42,173
+e una correzione che la rimuove,
+
+39
+00:02:42,173 --> 00:02:46,447
+così che le cose neutre nel mondo escano neutre nel file.
+
+40
+00:02:46,447 --> 00:02:49,452
+Tutto il resto qui è come la stima viene fatta,
+
+41
+00:02:49,452 --> 00:02:51,555
+e i modi interessanti in cui fallisce.
+
+42
+00:02:52,283 --> 00:02:56,413
+La correzione stessa è quasi deludentemente semplice.
+
+43
+00:02:56,413 --> 00:03:00,686
+La luce calda spinge forte il canale rosso e affama il blu;
+
+44
+00:03:00,686 --> 00:03:05,672
+la cura sono i guadagni — il verde come riferimento, il blu moltiplicato su,
+
+45
+00:03:05,672 --> 00:03:07,096
+il rosso giù —
+
+46
+00:03:07,096 --> 00:03:11,370
+finché una superficie neutra non restituisce valori uguali in tutti e tre.
+
+47
+00:03:11,370 --> 00:03:15,087
+Tre manopole di volume, impostate una volta per l'intera immagine.
+
+48
+00:03:15,087 --> 00:03:17,718
+Il mestiere è nella stima.
+
+49
+00:03:17,718 --> 00:03:22,013
+Una fotocamera in bilanciamento del bianco automatico deve indovinare il colore
+
+50
+00:03:22,013 --> 00:03:23,965
+della luce dalla sola immagine,
+
+51
+00:03:23,965 --> 00:03:27,870
+e la sua scommessa fondante è l'assunzione del mondo grigio:
+
+52
+00:03:27,870 --> 00:03:31,774
+i colori di un'intera scena, mediati, dovrebbero uscire grigi —
+
+53
+00:03:31,774 --> 00:03:36,069
+così qualsiasi tinta abbia la media deve essere quella della luce,
+
+54
+00:03:36,069 --> 00:03:38,022
+e può essere divisa via.
+
+55
+00:03:38,022 --> 00:03:39,983
+La scommessa vince sorprendentemente spesso,
+
+56
+00:03:39,983 --> 00:03:43,907
+e i suoi fallimenti sono un catalogo di buone fotografie:
+
+57
+00:03:43,907 --> 00:03:47,045
+riempi l'inquadratura di prato verde, e la fotocamera,
+
+58
+00:03:47,045 --> 00:03:50,184
+certa che il mondo non possa mediare verde,
+
+59
+00:03:50,184 --> 00:03:54,500
+trascina l'erba verso il grigio e spinge la pelle dall'altra parte.
+
+60
+00:03:54,500 --> 00:03:59,479
+O il fallimento che nessuna singola impostazione può riparare: la luce mista.
+
+61
+00:03:59,479 --> 00:04:04,000
+Metti un soggetto tra una lampada al tungsteno e una finestra —
+
+62
+00:04:04,000 --> 00:04:06,261
+due colori di luce in un'inquadratura,
+
+63
+00:04:06,261 --> 00:04:10,783
+e un paio di guadagni può neutralizzare l'una o l'altra, mai entrambe.
+
+64
+00:04:10,783 --> 00:04:15,554
+La carta grigia del professionista, tenuta nella luce stessa della scena,
+
+65
+00:04:15,554 --> 00:04:20,326
+esiste per porre fine alle congetture: misura la luce, non inferirla.
+
+66
+00:04:21,060 --> 00:04:24,216
+La pellicola non aveva manopole da girare dopo,
+
+67
+00:04:24,216 --> 00:04:26,582
+così la decisione viveva nel materiale.
+
+68
+00:04:26,582 --> 00:04:31,849
+La pellicola a colori veniva in due bilanciamenti — luce del giorno e tungsteno —
+
+69
+00:04:31,849 --> 00:04:34,657
+e scegliere male significava vivere con la dominante,
+
+70
+00:04:34,657 --> 00:04:38,519
+o combatterla con un gel colorato sull'obiettivo che faceva fisicamente ciò
+
+71
+00:04:38,519 --> 00:04:40,625
+che i guadagni ora fanno aritmeticamente.
+
+72
+00:04:40,625 --> 00:04:45,886
+La cattura digitale ha spostato la decisione, e dove atterra dipende dal file.
+
+73
+00:04:45,886 --> 00:04:51,251
+In un file grezzo, il bilanciamento del bianco non viene affatto applicato ai dati:
+
+74
+00:04:51,251 --> 00:04:56,616
+viene annotato — questo è ciò che la luce è stata stimata essere —
+
+75
+00:04:56,616 --> 00:04:59,682
+e i guadagni sono applicati dopo, alla conversione,
+
+76
+00:04:59,682 --> 00:05:02,364
+da un software che può ridecidere liberamente.
+
+77
+00:05:02,364 --> 00:05:07,796
+In un JPEG, la fotocamera applica i guadagni prima di salvare;
+
+78
+00:05:07,796 --> 00:05:14,709
+la correzione è cotta nei pixel, e un JPEG mal bilanciato può essere ritoccato,
+
+79
+00:05:14,709 --> 00:05:16,190
+mai veramente rideciso.
+
+80
+00:05:16,190 --> 00:05:21,538
+Il che lascia l'ultima parola: la neutralità è un obiettivo, non una legge.
+
+81
+00:05:21,538 --> 00:05:24,723
+Imposta il bilanciamento per la luce della finestra e lascia
+
+82
+00:05:24,723 --> 00:05:26,951
+che la lampada vada in arancione teatrale.
+
+83
+00:05:26,951 --> 00:05:30,669
+Tieni il fuoco di un tramonto invece di correggerlo via.
+
+84
+00:05:30,669 --> 00:05:33,839
+Il bilanciamento del bianco è la fotocamera che ammette
+
+85
+00:05:33,839 --> 00:05:37,712
+che il colore è un'interpretazione — e la consegna a te.
+
+86
+00:05:37,712 --> 00:05:42,228
+Questo chiude il lato cattura della serie: luce guidata, contata,
+
+87
+00:05:42,228 --> 00:05:43,582
+e infine interpretata.

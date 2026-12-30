@@ -1,0 +1,263 @@
+1
+00:00:00,000 --> 00:00:03,783
+Tous les codecs ne viennent pas d'un comité de normalisation.
+
+2
+00:00:03,783 --> 00:00:07,402
+La famille VP vient d'On2 Technologies,
+
+3
+00:00:07,402 --> 00:00:13,435
+construite sur des codecs offerts comme alternatives aux normes MPEG.
+
+4
+00:00:13,435 --> 00:00:21,522
+Son dernier codec indépendant était VP8, publié en 2008 comme produit propriétaire.
+
+5
+00:00:21,522 --> 00:00:23,793
+En 2010, Google a acheté On2,
+
+6
+00:00:23,793 --> 00:00:27,957
+puis a fait la chose que personne n'était obligé de faire.
+
+7
+00:00:27,957 --> 00:00:34,142
+En mai, Google a publié VP8 en source ouverte, sous le projet WebM :
+
+8
+00:00:34,142 --> 00:00:39,886
+le code source sous une licence BSD, la spécification du flux binaire publiée,
+
+9
+00:00:39,886 --> 00:00:44,304
+et les brevets de Google sur celui-ci concédés sans redevance.
+
+10
+00:00:44,304 --> 00:00:51,344
+WebM a associé la vidéo VP8 à l'audio Vorbis dans un conteneur Matroska pour le web
+
+11
+00:00:51,344 --> 00:00:55,304
+ouvert : tout navigateur pourrait le livrer sans redevance.
+
+12
+00:00:55,304 --> 00:01:00,370
+Un codec commercial est devenu, par achat et par choix, une infrastructure publique.
+
+13
+00:01:01,430 --> 00:01:08,104
+VP9 est le successeur que Google a construit sur cette fondation, publié en 2013,
+
+14
+00:01:08,104 --> 00:01:14,778
+la même année que H.265, et visant le même problème depuis la direction opposée.
+
+15
+00:01:14,778 --> 00:01:18,418
+Là où H.265 est une norme que l'on licence,
+
+16
+00:01:18,418 --> 00:01:22,865
+VP9 est un codec que Google offre selon des conditions énoncées.
+
+17
+00:01:22,865 --> 00:01:28,676
+La concession de brevets du projet WebM, dans les propres mots de Google,
+
+18
+00:01:28,676 --> 00:01:33,592
+est perpétuelle, mondiale, non exclusive, sans frais, sans redevance et irrévocable,
+
+19
+00:01:33,592 --> 00:01:38,509
+avec une exception énoncée, couvrant les brevets que Google détient et
+
+20
+00:01:38,509 --> 00:01:41,638
+que ses implémentations WebM utilisent nécessairement ;
+
+21
+00:01:41,638 --> 00:01:45,213
+le code de référence est en source ouverte.
+
+22
+00:01:45,213 --> 00:01:47,830
+Dans les comparaisons publiées par la suite,
+
+23
+00:01:47,830 --> 00:01:52,690
+l'efficacité de VP9 se situait généralement dans à peu près la même fourchette
+
+24
+00:01:52,690 --> 00:01:54,185
+que H.265, de sorte
+
+25
+00:01:54,185 --> 00:01:58,670
+que l'alternative ouverte ne vous demandait pas d'accepter une image nettement moins
+
+26
+00:01:58,670 --> 00:02:00,539
+bonne pour éviter la licence.
+
+27
+00:02:00,539 --> 00:02:03,967
+Son centre de conception était le web lui-même :
+
+28
+00:02:03,967 --> 00:02:07,394
+la haute définition et la 4K livrées aux navigateurs,
+
+29
+00:02:07,394 --> 00:02:10,821
+à des débits assez bas pour de vraies connexions.
+
+30
+00:02:10,821 --> 00:02:13,388
+Cette combinaison — efficacité moderne, aucune redevance,
+
+31
+00:02:13,388 --> 00:02:18,887
+et un code source que quiconque pouvait lire et livrer — était toute la proposition.
+
+32
+00:02:18,887 --> 00:02:23,082
+Et son banc d'essai était tout prêt : YouTube.
+
+33
+00:02:23,838 --> 00:02:26,816
+Les chiffres rapportés par Google montrent l'échelle.
+
+34
+00:02:26,816 --> 00:02:27,675
+En 2015,
+
+35
+00:02:27,675 --> 00:02:34,117
+les spectateurs de YouTube ont regardé plus de 25 milliards d'heures de vidéo VP9 en
+
+36
+00:02:34,117 --> 00:02:35,405
+une seule année,
+
+37
+00:02:35,405 --> 00:02:40,988
+et Google lui créditait d'avoir coupé les débits jusqu'à moitié par rapport aux
+
+38
+00:02:40,988 --> 00:02:46,142
+codecs dont il parlait : ses propres chiffres, pour son propre service,
+
+39
+00:02:46,142 --> 00:02:47,860
+à une échelle inégalée.
+
+40
+00:02:47,860 --> 00:02:52,356
+YouTube a basculé son lecteur par défaut vers HTML5 cette année-là,
+
+41
+00:02:52,356 --> 00:02:56,034
+permettant à VP9 d'atteindre les spectateurs dans le navigateur.
+
+42
+00:02:56,034 --> 00:03:00,142
+Tout aussi important est l'endroit où VP9 pouvait être inclus.
+
+43
+00:03:00,142 --> 00:03:05,164
+Chrome et Firefox l'ont livré : aucun bassin avec qui négocier d'abord.
+
+44
+00:03:05,164 --> 00:03:09,256
+À côté de H.265 et de ses bassins : sur le web ouvert,
+
+45
+00:03:09,256 --> 00:03:13,664
+le codec qui pouvait être livré librement était le codec qui a été livré.
+
+46
+00:03:13,664 --> 00:03:18,077
+H.265 a pris le disque et une grande partie du monde de la diffusion.
+
+47
+00:03:18,077 --> 00:03:21,633
+VP9 est devenu le codec de travail du navigateur :
+
+48
+00:03:21,633 --> 00:03:26,612
+la preuve qu'un codec sans redevance pouvait porter le plus grand service vidéo sur
+
+49
+00:03:26,612 --> 00:03:26,968
+terre.
+
+50
+00:03:27,656 --> 00:03:32,526
+La famille a une branche images fixes, et elle précède VP9.
+
+51
+00:03:32,526 --> 00:03:36,867
+En 2010, la même année où VP8 a été ouvert,
+
+52
+00:03:36,867 --> 00:03:42,945
+Google a pris la partie de VP8 qui code une seule image de l'intérieur,
+
+53
+00:03:42,945 --> 00:03:47,286
+son codage intra-image, et l'a enveloppée dans un conteneur léger.
+
+54
+00:03:47,286 --> 00:03:52,090
+Le résultat était WebP, un format d'image fixe pour le web :
+
+55
+00:03:52,090 --> 00:03:56,493
+une photographie compressée comme une image clé de vidéo est compressée.
+
+56
+00:03:56,493 --> 00:03:59,059
+Dans le propre test de Google,
+
+57
+00:03:59,059 --> 00:04:05,902
+ré-encoder environ un million d'images web en WebP a réduit leur taille de 39 % en
+
+58
+00:04:05,902 --> 00:04:06,330
+moyenne.
+
+59
+00:04:06,330 --> 00:04:11,491
+WebP a ensuite gagné le codage sans perte, la transparence et l'animation,
+
+60
+00:04:11,491 --> 00:04:16,221
+mais son cœur avec perte est resté cette unique image VP8.
+
+61
+00:04:16,221 --> 00:04:21,208
+WebP est la raison pour laquelle l'histoire des images fixes de cette famille vit
+
+62
+00:04:21,208 --> 00:04:25,482
+ici, avec VP8 et VP9, et non avec la famille qui suit.
+
+63
+00:04:25,482 --> 00:04:29,562
+Une lignée de codecs, donc : achetée, ouverte et donnée,
+
+64
+00:04:29,562 --> 00:04:33,235
+faisant tourner le plus grand site vidéo du monde
+
+65
+00:04:33,235 --> 00:04:36,091
+et rétrécissant discrètement ses images fixes aussi.
+
+66
+00:04:36,091 --> 00:04:39,004
+La lignée ouverte ne s'est pas arrêtée à VP9.

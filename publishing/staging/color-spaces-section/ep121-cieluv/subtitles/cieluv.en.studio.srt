@@ -1,0 +1,251 @@
+1
+00:00:10,000 --> 00:00:14,565
+The episode's CIELAB rebuilt XYZ so
+
+2
+00:00:14,565 --> 00:00:17,913
+that distance would mean something — for paint,
+
+3
+00:00:17,913 --> 00:00:20,739
+print and surfaces that reflect light.
+
+4
+00:00:20,739 --> 00:00:28,826
+But the CIE published a sibling the same year, in 1976: CIELUV,
+
+5
+00:00:28,826 --> 00:00:32,109
+built for colors that make their own light.
+
+6
+00:00:32,109 --> 00:00:36,413
+The two spaces share the same L star — identical lightness,
+
+7
+00:00:36,413 --> 00:00:40,674
+from the identical cube-root bend of Y over its reference
+
+8
+00:00:40,674 --> 00:00:41,728
+white.
+
+9
+00:00:41,728 --> 00:00:45,696
+Know Lab's lightness and you already know Luv's.
+
+10
+00:00:45,696 --> 00:00:48,848
+What differs is everything sideways of it:
+
+11
+00:00:48,848 --> 00:00:52,478
+where Lab bends opponent axes out of ratios,
+
+12
+00:00:52,478 --> 00:00:55,804
+Luv builds its plane from chromaticity —
+
+13
+00:00:55,804 --> 00:00:59,609
+the color of a light with its brightness factored out.
+
+14
+00:00:59,609 --> 00:01:06,043
+It also retired an older attempt, the 1964 CIEUVW,
+
+15
+00:01:06,043 --> 00:01:09,870
+whose diagram warped color mixtures too much to trust.
+
+16
+00:01:10,624 --> 00:01:13,559
+Start from XYZ and divide:
+
+17
+00:01:13,559 --> 00:01:18,494
+u' is four X over X plus fifteen Y plus three Z,
+
+18
+00:01:18,494 --> 00:01:22,776
+and v' is nine Y over the same sum.
+
+19
+00:01:22,776 --> 00:01:23,754
+Plotted,
+
+20
+00:01:23,754 --> 00:01:30,276
+those two numbers make the CIE 1976 uniform chromaticity scale
+
+21
+00:01:30,276 --> 00:01:36,146
+diagram — a projective rescaling of the 1931 x y diagram,
+
+22
+00:01:36,146 --> 00:01:40,298
+stretched so equal steps look nearly equal.
+
+23
+00:01:40,298 --> 00:01:43,515
+The coordinates then measure out from the white:
+
+24
+00:01:43,515 --> 00:01:49,559
+u star is thirteen L star times u' minus the white's u',
+
+25
+00:01:49,559 --> 00:01:52,776
+and v star works the same way.
+
+26
+00:01:52,776 --> 00:01:54,885
+The thirteen is deliberate:
+
+27
+00:01:54,885 --> 00:01:59,015
+a chromaticity step of one thirteenth is meant to match one
+
+28
+00:01:59,015 --> 00:02:00,907
+step of L star.
+
+29
+00:02:00,907 --> 00:02:05,646
+And here is the prize: because the diagram is projective,
+
+30
+00:02:05,646 --> 00:02:09,678
+mixing two lights travels in a straight line between them.
+
+31
+00:02:09,678 --> 00:02:13,363
+That is the geometry additive mixing actually follows —
+
+32
+00:02:13,363 --> 00:02:17,689
+and Lab's opponent plane cannot promise it.
+
+33
+00:02:17,689 --> 00:02:18,798
+One warning:
+
+34
+00:02:18,798 --> 00:02:23,624
+in the full space the line stays straight only at constant L star,
+
+35
+00:02:23,624 --> 00:02:26,711
+when both lights share a lightness;
+
+36
+00:02:26,711 --> 00:02:30,102
+mix lights of different lightness and the path curves.
+
+37
+00:02:30,851 --> 00:02:33,677
+Change the white and the siblings part again.
+
+38
+00:02:33,677 --> 00:02:36,612
+Lab adapts by ratio, dividing X,
+
+39
+00:02:36,612 --> 00:02:39,199
+Y and Z by the white's own values —
+
+40
+00:02:39,199 --> 00:02:42,155
+a scaling in the spirit of von Kries.
+
+41
+00:02:42,155 --> 00:02:44,286
+Luv adapts by translation,
+
+42
+00:02:44,286 --> 00:02:46,242
+subtracting the white's chromaticity
+
+43
+00:02:46,242 --> 00:02:50,068
+and sliding the whole diagram until the new white sits at the
+
+44
+00:02:50,068 --> 00:02:53,503
+origin — a shift in the spirit of Judd.
+
+45
+00:02:53,503 --> 00:02:55,742
+Distances keep the familiar form:
+
+46
+00:02:55,742 --> 00:03:00,047
+Delta E in Luv is the straight-line distance between two points,
+
+47
+00:03:00,047 --> 00:03:04,394
+the 1976 formula wearing Luv's coordinates.
+
+48
+00:03:04,394 --> 00:03:06,612
+So the guidance follows the geometry:
+
+49
+00:03:06,612 --> 00:03:11,525
+Luv for self-luminous color — screens, television and lighting,
+
+50
+00:03:11,525 --> 00:03:15,786
+anywhere lights add together — and Lab for surfaces and print.
+
+51
+00:03:16,533 --> 00:03:21,663
+Luv is not more uniform than Lab; it is differently uniform.
+
+52
+00:03:21,663 --> 00:03:23,772
+Its hue lines bend too,
+
+53
+00:03:23,772 --> 00:03:29,011
+and in neither 1976 space do equal steps look perfectly equal
+
+54
+00:03:29,011 --> 00:03:30,250
+everywhere.
+
+55
+00:03:30,250 --> 00:03:34,120
+And its famous straight lines govern the flat diagram;
+
+56
+00:03:34,120 --> 00:03:37,337
+lift a mixture through the space at changing lightness
+
+57
+00:03:37,337 --> 00:03:40,990
+and the path curves, exactly as warned.
+
+58
+00:03:40,990 --> 00:03:43,794
+For decades the pair split the world:
+
+59
+00:03:43,794 --> 00:03:48,685
+Lab for the surfaces you hold, Luv for the lights you watch.
+
+60
+00:03:48,685 --> 00:03:52,490
+Then in 2020 a new space took aim at both —
+
+61
+00:03:52,490 --> 00:03:56,294
+built on modern data, keeping the opponent shape,
+
+62
+00:03:56,294 --> 00:03:58,468
+shedding the worst bends.
+
+63
+00:03:58,468 --> 00:04:01,555
+That space is OKLab, and it is next.

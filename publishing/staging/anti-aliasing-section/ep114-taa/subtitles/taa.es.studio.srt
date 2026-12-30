@@ -1,0 +1,303 @@
+1
+00:00:10,000 --> 00:00:13,710
+El antialiasing temporal tiene un problema de identidad,
+
+2
+00:00:13,710 --> 00:00:15,565
+así que resolvámoslo primero.
+
+3
+00:00:15,565 --> 00:00:18,652
+El nombre se ha usado para dos cosas diferentes.
+
+4
+00:00:18,652 --> 00:00:24,372
+La más antigua es toda una clase de técnicas contra el propio aliasing temporal —
+
+5
+00:00:24,372 --> 00:00:30,092
+el efecto de rueda de carro del episodio ciento nueve, ruedas que giran hacia atrás,
+
+6
+00:00:30,092 --> 00:00:32,761
+movimiento que estroboscopia de fotograma en fotograma.
+
+7
+00:00:32,761 --> 00:00:36,105
+Su caja de herramientas era la exposición y el desenfoque:
+
+8
+00:00:36,105 --> 00:00:39,783
+fingir la estela que una cámara da a una rueda rápida.
+
+9
+00:00:39,783 --> 00:00:43,819
+La técnica moderna que lleva el nombre — formalmente,
+
+10
+00:00:43,819 --> 00:00:48,304
+supermuestreo amortizado temporalmente — es un método de antialiasing espacial.
+
+11
+00:00:48,304 --> 00:00:53,805
+Su resumen en una línea: el supermuestreo es la referencia, y nadie puede pagarlo —
+
+12
+00:00:53,805 --> 00:00:56,739
+así que reparte su coste en el tiempo.
+
+13
+00:00:56,739 --> 00:01:00,427
+Toma unas muestras en este fotograma, unas más en el siguiente,
+
+14
+00:01:00,427 --> 00:01:02,775
+y guarda el trabajo de cada fotograma,
+
+15
+00:01:02,775 --> 00:01:05,457
+mezclado en la imagen que estás mirando ahora.
+
+16
+00:01:05,457 --> 00:01:09,587
+Los primeros escaparates fueron Halo: Reach y Crysis 2.
+
+17
+00:01:09,587 --> 00:01:13,989
+En una década se había convertido en la respuesta por defecto en el renderizado en
+
+18
+00:01:13,989 --> 00:01:17,217
+tiempo real — el antialiasing más común en los motores modernos.
+
+19
+00:01:17,949 --> 00:01:22,645
+Su motor es una imperfección deliberada llamada jitter.
+
+20
+00:01:22,645 --> 00:01:27,432
+En cada fotograma, la escena se renderiza desplazada por una fracción de píxel —
+
+21
+00:01:27,432 --> 00:01:30,510
+un empujoncito, de lado y hacia arriba o abajo,
+
+22
+00:01:30,510 --> 00:01:33,587
+siguiendo un patrón diseñado para repartir los empujes uniformemente,
+
+23
+00:01:33,587 --> 00:01:35,297
+como la secuencia de Halton.
+
+24
+00:01:35,297 --> 00:01:36,336
+Fotograma a fotograma,
+
+25
+00:01:36,336 --> 00:01:40,836
+cada píxel se muestrea en una posición ligeramente distinta dentro de sí mismo:
+
+26
+00:01:40,836 --> 00:01:44,297
+este fotograma cerca del centro, el siguiente hacia una esquina.
+
+27
+00:01:44,297 --> 00:01:47,232
+Solo, eso simplemente haría temblar la imagen.
+
+28
+00:01:47,232 --> 00:01:50,994
+En su lugar, el renderizador guarda un búfer de historia —
+
+29
+00:01:50,994 --> 00:01:53,729
+la imagen acumulada de los fotogramas anteriores —
+
+30
+00:01:53,729 --> 00:01:56,123
+y mezcla cada fotograma nuevo en él.
+
+31
+00:01:56,123 --> 00:01:59,894
+Las muestras se amortizan — se pagan en cuotas —
+
+32
+00:01:59,894 --> 00:02:05,173
+y una escena quieta converge hacia la respuesta de fuerza bruta a apenas más
+
+33
+00:02:05,173 --> 00:02:07,058
+que una muestra por fotograma.
+
+34
+00:02:07,058 --> 00:02:10,586
+Mantén la cámara quieta y, en un puñado de fotogramas,
+
+35
+00:02:10,586 --> 00:02:14,819
+la imagen ha reunido sus docenas de muestras y se ha asentado.
+
+36
+00:02:14,819 --> 00:02:18,252
+Corta a un plano nuevo y el búfer empieza de cero —
+
+37
+00:02:18,252 --> 00:02:21,972
+por eso el primer fotograma tras un corte es la imagen más áspera
+
+38
+00:02:21,972 --> 00:02:23,688
+que el TAA te mostrará jamás.
+
+39
+00:02:24,372 --> 00:02:28,024
+El problema es que el mundo no se queda quieto.
+
+40
+00:02:28,024 --> 00:02:32,325
+La superficie bajo un píxel en este fotograma estaba en otro sitio el fotograma
+
+41
+00:02:32,325 --> 00:02:35,089
+pasado — la cámara se movió, el personaje corrió.
+
+42
+00:02:35,089 --> 00:02:37,437
+Así que el renderizador reproyecta.
+
+43
+00:02:37,437 --> 00:02:40,571
+Cada píxel lleva una velocidad, registrada al dibujarse,
+
+44
+00:02:40,571 --> 00:02:44,489
+que indica dónde estaba su superficie un fotograma antes —
+
+45
+00:02:44,489 --> 00:02:50,366
+y esa contabilidad lo cubre todo, incluido el movimiento que nada en la escena hizo:
+
+46
+00:02:50,366 --> 00:02:55,459
+cuando la cámara gira, cada superficie gana una velocidad solo por el giro.
+
+47
+00:02:55,459 --> 00:02:58,068
+La historia se trae desde esa dirección antigua,
+
+48
+00:02:58,068 --> 00:03:00,350
+no desde la misma posición en pantalla,
+
+49
+00:03:00,350 --> 00:03:04,263
+así que la historia de un personaje que corre sigue al personaje.
+
+50
+00:03:04,263 --> 00:03:06,546
+Pero la historia también miente.
+
+51
+00:03:06,546 --> 00:03:10,657
+Una pared revelada en este fotograma, oculta tras un camión el fotograma pasado,
+
+52
+00:03:10,657 --> 00:03:13,819
+no tiene un pasado honesto — ve a buscarla igualmente,
+
+53
+00:03:13,819 --> 00:03:16,981
+y los colores del camión se untan por la pared.
+
+54
+00:03:16,981 --> 00:03:18,633
+Eso es el ghosting.
+
+55
+00:03:18,633 --> 00:03:22,952
+Así que cada muestra de historia es contra-interrogada antes de ser creída —
+
+56
+00:03:22,952 --> 00:03:25,277
+su profundidad contra las profundidades ahora registradas,
+
+57
+00:03:25,277 --> 00:03:29,927
+su color contra los colores que rodean al píxel hoy — y si suspende,
+
+58
+00:03:29,927 --> 00:03:31,920
+la historia es rechazada, o refrenada,
+
+59
+00:03:31,920 --> 00:03:35,242
+y el píxel empieza de nuevo desde este fotograma solo.
+
+60
+00:03:36,080 --> 00:03:38,611
+Equivócate en el contra-interrogatorio en una dirección,
+
+61
+00:03:38,611 --> 00:03:42,950
+y los fantasmas se arrastran detrás de todo lo que se mueve.
+
+62
+00:03:42,950 --> 00:03:46,700
+Equivócate en la otra — rechaza con demasiada avidez —
+
+63
+00:03:46,700 --> 00:03:50,450
+y la acumulación nunca se construye: vuelves a las escaleras.
+
+64
+00:03:50,450 --> 00:03:55,113
+Mezclar la historia es una clase de promedio, y promediar suaviza:
+
+65
+00:03:55,113 --> 00:03:59,776
+las imágenes TAA son famosamente blandas, un poco untadas en movimiento.
+
+66
+00:03:59,776 --> 00:04:04,190
+Y las cosas transparentes — humo, cristal, partículas, reflejos —
+
+67
+00:04:04,190 --> 00:04:09,928
+llevan velocidades poco fiables, así que ahí es donde se reúnen los artefactos.
+
+68
+00:04:09,928 --> 00:04:13,224
+También exige ajuste — por juego, por escena, por efecto —
+
+69
+00:04:13,224 --> 00:04:16,819
+de un modo que los métodos más viejos nunca pidieron a nadie.
+
+70
+00:04:16,819 --> 00:04:18,645
+Y aun así ganó.
+
+71
+00:04:18,645 --> 00:04:23,884
+Trabaja mano a mano con el renderizado diferido que rompió el MSAA.
+
+72
+00:04:23,884 --> 00:04:27,645
+Suaviza el aliasing de shader junto con las siluetas.
+
+73
+00:04:27,645 --> 00:04:33,843
+Eso cierra el arco de esta sección: fuerza bruta, luego cobertura, luego adivinanza,
+
+74
+00:04:33,843 --> 00:04:34,797
+luego memoria.
+
+75
+00:04:34,797 --> 00:04:40,863
+Cuatro respuestas a una ley — no puedes mostrar detalle más fino que tus muestras.
+
+76
+00:04:40,863 --> 00:04:44,602
+Solo puedes elegir dónde, y cuándo, gastarlas.

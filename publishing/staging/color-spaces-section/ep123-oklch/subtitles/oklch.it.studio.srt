@@ -1,0 +1,207 @@
+1
+00:00:10,000 --> 00:00:15,205
+L'episodio precedente ci ha dato OKLab: la luminosità L e due assi opponenti,
+
+2
+00:00:15,205 --> 00:00:19,609
+a e b — ogni colore, un punto in una scatola.
+
+3
+00:00:19,609 --> 00:00:25,957
+OKLCH mantiene esattamente lo stesso spazio e cambia solo le coordinate.
+
+4
+00:00:25,957 --> 00:00:29,615
+Al posto della scatola, immagina un cilindro: mantieni la luminosità,
+
+5
+00:00:29,615 --> 00:00:33,639
+poi individua il punto con la sua distanza dall'asse dei grigi
+
+6
+00:00:33,639 --> 00:00:36,565
+e con il suo angolo attorno a quell'asse.
+
+7
+00:00:36,565 --> 00:00:42,152
+La distanza è la croma, C: la radice quadrata di a al quadrato più b al quadrato.
+
+8
+00:00:42,152 --> 00:00:48,334
+L'angolo è la tonalità, h: l'arcotangente a due argomenti di b e a,
+
+9
+00:00:48,334 --> 00:00:49,761
+espressa in gradi.
+
+10
+00:00:49,761 --> 00:00:54,109
+Nulla nel colore cambia — cambia solo il suo indirizzo.
+
+11
+00:00:54,109 --> 00:00:57,940
+Ma l'indirizzo è il modo in cui le persone chiedono davvero un colore:
+
+12
+00:00:57,940 --> 00:01:02,065
+non con a e b, ma un blu, con questa forza, con questa luce.
+
+13
+00:01:02,812 --> 00:01:06,899
+Una volta che la tonalità è un solo numero, interi lavori diventano diretti.
+
+14
+00:01:06,899 --> 00:01:11,195
+Tieni fisso l'angolo di tonalità e fai camminare la luminosità dal buio alla luce,
+
+15
+00:01:11,195 --> 00:01:15,491
+e la rampa resta in un'unica famiglia di colore per tutto il percorso —
+
+16
+00:01:15,491 --> 00:01:18,253
+esattamente ciò che serve a un sistema di design
+
+17
+00:01:18,253 --> 00:01:20,095
+quando costruisce una scala di tonalità.
+
+18
+00:01:20,095 --> 00:01:24,259
+Tieni fisse luminosità e croma e fai camminare l'angolo invece,
+
+19
+00:01:24,259 --> 00:01:28,008
+e giri la ruota delle tonalità a passi uguali.
+
+20
+00:01:28,008 --> 00:01:31,486
+Gli strumenti per palette vivono di esattamente questi percorsi.
+
+21
+00:01:31,486 --> 00:01:38,638
+CSS scrive lo spazio direttamente: oklch, luminosità, croma, tonalità.
+
+22
+00:01:38,638 --> 00:01:42,533
+La luminosità va da zero a uno, o come percentuale;
+
+23
+00:01:42,533 --> 00:01:48,377
+la croma dei colori che uno schermo può mostrare di solito resta sotto circa 0,4.
+
+24
+00:01:48,377 --> 00:01:54,060
+E un grigio non ha tonalità da dare: a croma zero, la tonalità è impotente,
+
+25
+00:01:54,060 --> 00:01:56,334
+e CSS la scrive come none.
+
+26
+00:01:57,082 --> 00:01:59,212
+Il cilindro promette troppo.
+
+27
+00:01:59,212 --> 00:02:01,335
+Suggerisce che qualsiasi luminosità, qualsiasi croma,
+
+28
+00:02:01,335 --> 00:02:04,519
+a qualsiasi tonalità dovrebbe essere un colore reale —
+
+29
+00:02:04,519 --> 00:02:09,473
+ma la maggior parte di quelle terne è fuori da ogni gamut di schermo.
+
+30
+00:02:09,473 --> 00:02:17,452
+Il gamut sRGB, disegnato dentro OKLCH, è un solido irregolare, pizzicato e sbilenco,
+
+31
+00:02:17,452 --> 00:02:19,908
+per niente un cilindro.
+
+32
+00:02:19,908 --> 00:02:23,259
+Il solido si restringe anche verso entrambe le estremità:
+
+33
+00:02:23,259 --> 00:02:28,473
+vicino al nero e vicino al bianco, quasi nessuna croma entra, a nessuna tonalità.
+
+34
+00:02:28,473 --> 00:02:32,598
+Quanta croma esista in assoluto dipende fortemente dalla tonalità
+
+35
+00:02:32,598 --> 00:02:33,973
+e dalla luminosità.
+
+36
+00:02:33,973 --> 00:02:38,675
+Il giallo raggiunge la sua croma più alta in alto, a luminosità elevata;
+
+37
+00:02:38,675 --> 00:02:41,930
+il blu raggiunge la sua in basso, nel buio.
+
+38
+00:02:41,930 --> 00:02:46,114
+Chiedi un giallo profondo e vivido, o un blu pallido e luminoso,
+
+39
+00:02:46,114 --> 00:02:50,995
+e la terna nomina un colore che il tuo schermo semplicemente non può mostrare.
+
+40
+00:02:51,746 --> 00:02:56,811
+Così, quando un colore cade fuori dal gamut, qualcosa deve cedere.
+
+41
+00:02:56,811 --> 00:03:00,380
+La vecchia correzione tagliava ogni canale RGB separatamente —
+
+42
+00:03:00,380 --> 00:03:03,949
+e il taglio trascinava tonalità e luminosità con sé,
+
+43
+00:03:03,949 --> 00:03:08,311
+così il colore che ottenevi non era quello che avevi chiesto.
+
+44
+00:03:08,311 --> 00:03:14,431
+CSS Color 4 lo mappa invece: tieni luminosità e tonalità esattamente dove sono,
+
+45
+00:03:14,431 --> 00:03:16,785
+e riduci solo la croma,
+
+46
+00:03:16,785 --> 00:03:22,906
+cercando verso il basso finché il risultato non rientra entro una differenza appena
+
+47
+00:03:22,906 --> 00:03:24,789
+percettibile del colore tagliato.
+
+48
+00:03:24,789 --> 00:03:29,333
+La tonalità sopravvive; la luminosità sopravvive; la croma paga.
+
+49
+00:03:29,333 --> 00:03:32,572
+È il patto polare, incassato.
+
+50
+00:03:32,572 --> 00:03:38,378
+E il patto è più vecchio della matematica: un secolo prima di OKLCH,
+
+51
+00:03:38,378 --> 00:03:42,398
+un pittore costruì la stessa idea con campioni dipinti.
+
+52
+00:03:42,398 --> 00:03:44,572
+Il suo sistema è il prossimo: Munsell.

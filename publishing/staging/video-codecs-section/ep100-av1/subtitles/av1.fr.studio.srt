@@ -1,0 +1,279 @@
+1
+00:00:10,000 --> 00:00:17,663
+Les derniers épisodes ont suivi deux familles : la lignée MPEG, de H.264 à H.265,
+
+2
+00:00:17,663 --> 00:00:22,261
+et la lignée ouverte, de VP9 et ses parents.
+
+3
+00:00:22,261 --> 00:00:27,739
+AV1 est l'endroit où la lignée ouverte affronte H.265 de front.
+
+4
+00:00:27,739 --> 00:00:30,741
+Il vient de l'Alliance for Open Media,
+
+5
+00:00:30,741 --> 00:00:35,460
+un consortium industriel lancé en 2015 pour construire une technologie média
+
+6
+00:00:35,460 --> 00:00:38,891
+que quiconque pourrait utiliser sans payer de redevances.
+
+7
+00:00:38,891 --> 00:00:41,297
+Ses membres, tels que l'Alliance les nomme,
+
+8
+00:00:41,297 --> 00:00:43,703
+couvrent les services de diffusion en continu,
+
+9
+00:00:43,703 --> 00:00:47,141
+les fabricants de navigateurs et les entreprises de puces —
+
+10
+00:00:47,141 --> 00:00:49,891
+toute la chaîne qu'un codec web doit traverser.
+
+11
+00:00:49,891 --> 00:00:56,492
+AV1 a été conçu comme le successeur sans redevance de VP9 : le même travail,
+
+12
+00:00:56,492 --> 00:01:00,453
+déplacer des images sur internet, en 4K et au-delà,
+
+13
+00:01:00,453 --> 00:01:06,174
+sur tout appareil moderne à toute bande passante, mais une génération plus efficace.
+
+14
+00:01:06,174 --> 00:01:09,840
+Sa spécification de flux binaire a été publiée en 2018,
+
+15
+00:01:09,840 --> 00:01:14,239
+gelée pour que les fabricants de puces puissent la construire en silicium.
+
+16
+00:01:14,239 --> 00:01:18,690
+Aucun frais de licence pour encoder, aucun frais de licence pour décoder,
+
+17
+00:01:18,690 --> 00:01:20,174
+aucun frais pour distribuer.
+
+18
+00:01:20,174 --> 00:01:23,739
+Cette liberté était le but, autant que la compression elle-même.
+
+19
+00:01:24,561 --> 00:01:28,584
+La compression vient du fait de donner à l'encodeur plus de choix,
+
+20
+00:01:28,584 --> 00:01:33,278
+et des choix plus fins, à chaque étape que les épisodes précédents ont décrite.
+
+21
+00:01:33,278 --> 00:01:39,443
+Là où VP9 partait de blocs de 64×64, AV1 part de superblocs allant jusqu'à 128×128,
+
+22
+00:01:39,443 --> 00:01:42,731
+et les divise en beaucoup plus de formes,
+
+23
+00:01:42,731 --> 00:01:47,252
+des formes en T et de longues bandes minces parmi elles,
+
+24
+00:01:47,252 --> 00:01:52,185
+de sorte que les zones plates restent dans un seul grand bloc,
+
+25
+00:01:52,185 --> 00:01:54,651
+économisant des bits à les décrire,
+
+26
+00:01:54,651 --> 00:01:59,583
+et que les bords chargés reçoivent de petits blocs qui suivent l'image.
+
+27
+00:01:59,583 --> 00:02:03,728
+À l'intérieur d'une image, la prédiction peut pointer dans 56 directions,
+
+28
+00:02:03,728 --> 00:02:05,235
+contre 8 dans VP9,
+
+29
+00:02:05,235 --> 00:02:11,264
+de sorte qu'un bord à presque n'importe quel angle peut être bien deviné à partir de
+
+30
+00:02:11,264 --> 00:02:12,018
+ses voisins.
+
+31
+00:02:12,018 --> 00:02:13,128
+Entre les images,
+
+32
+00:02:13,128 --> 00:02:17,567
+le mouvement n'est plus seulement un glissement latéral en lignes droites :
+
+33
+00:02:17,567 --> 00:02:20,896
+le mouvement déformé peut suivre un zoom, une rotation,
+
+34
+00:02:20,896 --> 00:02:24,965
+ou un panoramique de caméra qui change de forme en bougeant,
+
+35
+00:02:24,965 --> 00:02:29,034
+et la compensation de mouvement à blocs chevauchants mélange les prédictions
+
+36
+00:02:29,034 --> 00:02:30,144
+voisines aux bords,
+
+37
+00:02:30,144 --> 00:02:34,583
+de sorte que les frontières de blocs n'apparaissent pas comme des coutures.
+
+38
+00:02:34,583 --> 00:02:38,606
+Chaque choix supplémentaire est une chance de mieux deviner l'image —
+
+39
+00:02:38,606 --> 00:02:40,800
+et moins de reste à stocker.
+
+40
+00:02:41,360 --> 00:02:46,664
+Après la prédiction, AV1 nettoie son travail à l'intérieur de la boucle de décodage.
+
+41
+00:02:46,664 --> 00:02:49,388
+La restauration de boucle répare le détail perdu avant
+
+42
+00:02:49,388 --> 00:02:51,204
+que l'image ne devienne une référence,
+
+43
+00:02:51,204 --> 00:02:54,534
+de sorte que les erreurs ne sont pas copiées vers l'avant.
+
+44
+00:02:54,534 --> 00:02:57,664
+Puis vient l'astuce que les amoureux du film devraient connaître.
+
+45
+00:02:57,664 --> 00:02:59,345
+Le grain est presque aléatoire,
+
+46
+00:02:59,345 --> 00:03:03,382
+et le détail aléatoire est la chose la plus coûteuse à stocker.
+
+47
+00:03:03,382 --> 00:03:06,404
+Alors AV1 retire le grain, envoie l'image propre,
+
+48
+00:03:06,404 --> 00:03:11,317
+et ne transporte qu'une description de celui-ci — sa force et sa texture.
+
+49
+00:03:11,317 --> 00:03:15,273
+Le décodeur synthétise du grain à partir de cette description
+
+50
+00:03:15,273 --> 00:03:17,251
+et le pose sur l'image.
+
+51
+00:03:17,251 --> 00:03:21,401
+Le grain que vous voyez n'est pas le grain filmé, mais lui ressemble,
+
+52
+00:03:21,401 --> 00:03:23,317
+et il ne coûte presque rien.
+
+53
+00:03:23,317 --> 00:03:28,441
+Ses créateurs revendiquent environ 30 % de compression de mieux que VP9
+
+54
+00:03:28,441 --> 00:03:30,576
+et H.265 à qualité égale,
+
+55
+00:03:30,576 --> 00:03:35,273
+bien que le gain exact dépende de l'image et de l'encodeur.
+
+56
+00:03:35,273 --> 00:03:39,635
+Le prix était la vitesse : le premier encodeur était une référence non optimisée,
+
+57
+00:03:39,635 --> 00:03:41,817
+bien plus lent que ce qu'il remplaçait.
+
+58
+00:03:42,787 --> 00:03:51,004
+Une image AV1 est une image fixe : AVIF, le format de fichier image AV1.
+
+59
+00:03:51,004 --> 00:03:56,946
+Il stocke une image intra AV1 dans une boîte de style HEIF,
+
+60
+00:03:56,946 --> 00:03:59,917
+reprenant là où WebP s'était arrêté.
+
+61
+00:03:59,917 --> 00:04:06,900
+AVIF est sans perte ou avec perte, transporte la transparence, et garde sa plage :
+
+62
+00:04:06,900 --> 00:04:11,091
+couleur jusqu'à 12 bits, avec HDR et large gamut.
+
+63
+00:04:11,091 --> 00:04:12,939
+L'adoption a attendu le matériel.
+
+64
+00:04:12,939 --> 00:04:17,667
+Netflix a d'abord diffusé AV1 vers les téléphones en 2020,
+
+65
+00:04:17,667 --> 00:04:20,504
+et vers les téléviseurs l'année suivante.
+
+66
+00:04:20,504 --> 00:04:27,970
+Fin 2026, Netflix rapporte que plus d'un tiers de son visionnage se diffuse en AV1,
+
+67
+00:04:27,970 --> 00:04:32,450
+et le décodage matériel se trouve dans les puces,
+
+68
+00:04:32,450 --> 00:04:39,917
+de l'A17 Pro d'Apple aux cartes RTX 40 de NVIDIA, qui l'encodent aussi en matériel.
+
+69
+00:04:39,917 --> 00:04:41,917
+Les images voyagent désormais petites.
+
+70
+00:04:41,917 --> 00:04:45,287
+Ce qu'elles signifient est une question d'étiquetage.

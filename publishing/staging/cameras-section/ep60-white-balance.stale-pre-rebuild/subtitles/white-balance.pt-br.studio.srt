@@ -1,0 +1,327 @@
+1
+00:00:10,000 --> 00:00:16,306
+Aqueça um bloco de material que absorve tudo, e ele brilha: vermelho opaco,
+
+2
+00:00:16,306 --> 00:00:19,217
+depois laranja, depois branco-amarelado, branco, branco-azulado.
+
+3
+00:00:19,217 --> 00:00:24,696
+Os físicos o chamam de corpo negro; porque seu brilho depende apenas da temperatura,
+
+4
+00:00:24,696 --> 00:00:29,000
+sua cor pode ser nomeada por essa temperatura, em kelvin —
+
+5
+00:00:29,000 --> 00:00:34,870
+e esse nomear se tornou a régua da fotografia para a cor da própria luz.
+
+6
+00:00:34,870 --> 00:00:38,739
+Uma chama de vela brilha abaixo de dois mil kelvin.
+
+7
+00:00:38,739 --> 00:00:42,522
+Uma lâmpada doméstica fica em torno de dois mil e setecentos;
+
+8
+00:00:42,522 --> 00:00:46,304
+uma lâmpada de tungstênio de estúdio em três mil e duzentos.
+
+9
+00:00:46,304 --> 00:00:50,685
+A luz do dia ao meio-dia está perto de cinco mil e seiscentos,
+
+10
+00:00:50,685 --> 00:00:54,054
+um céu nublado mais perto de seis mil e quinhentos,
+
+11
+00:00:54,054 --> 00:00:56,413
+e a sombra aberta ainda mais alto.
+
+12
+00:00:56,413 --> 00:01:01,984
+Note a armadilha na escala: a luz que chamamos de quente — vela, lâmpada —
+
+13
+00:01:01,984 --> 00:01:08,297
+é a luz fria na régua, e a luz que chamamos de fria, o azul da sombra,
+
+14
+00:01:08,297 --> 00:01:09,783
+é a mais quente.
+
+15
+00:01:09,783 --> 00:01:12,503
+Quente e frio descrevem o ambiente;
+
+16
+00:01:12,503 --> 00:01:16,130
+kelvin descreve a fornalha que corresponderia a ele.
+
+17
+00:01:16,130 --> 00:01:19,792
+Lâmpadas que não são metal quente — tubos fluorescentes, LEDs —
+
+18
+00:01:19,792 --> 00:01:22,787
+recebem em vez disso uma temperatura de cor correlata:
+
+19
+00:01:22,787 --> 00:01:26,782
+a temperatura de corpo negro à qual sua cor mais se assemelha,
+
+20
+00:01:26,782 --> 00:01:31,109
+com um matiz de verde a magenta que o número não pode dizer.
+
+21
+00:01:31,838 --> 00:01:35,143
+Então: se a luz da lâmpada é tão laranja,
+
+22
+00:01:35,143 --> 00:01:38,447
+por que uma página branca parece branca sob ela?
+
+23
+00:01:38,447 --> 00:01:43,534
+Porque seu sistema visual trapaceia, continuamente e bem.
+
+24
+00:01:43,534 --> 00:01:50,071
+Ele estima a cor da luz que cai sobre a cena e a desconta — abaixa o laranja,
+
+25
+00:01:50,071 --> 00:01:51,523
+reequilibra o mundo —
+
+26
+00:01:51,523 --> 00:01:55,881
+para que os objetos mantenham as cores pelas quais você os conhece.
+
+27
+00:01:55,881 --> 00:01:59,426
+O truque se chama adaptação cromática, e é por isso
+
+28
+00:01:59,426 --> 00:02:04,743
+que você nunca percebe passar da luz do dia para um ambiente iluminado por lâmpada,
+
+29
+00:02:04,743 --> 00:02:08,642
+embora a luz em sua retina tenha mudado além do reconhecimento.
+
+30
+00:02:08,642 --> 00:02:11,686
+Um sensor de câmera não tem tal reflexo.
+
+31
+00:02:11,686 --> 00:02:14,882
+Ele conta fótons através de filtros vermelho,
+
+32
+00:02:14,882 --> 00:02:19,903
+verde e azul e relata o que realmente chegou, dominante incluída.
+
+33
+00:02:19,903 --> 00:02:24,516
+Fotografe aquela página branca sob a lâmpada doméstica com a câmera ajustada para
+
+34
+00:02:24,516 --> 00:02:30,903
+luz do dia, e o arquivo diz que a página é laranja — porque, no sensor, ela era.
+
+35
+00:02:30,903 --> 00:02:35,566
+O balanço de branco é o substituto da câmera para a adaptação
+
+36
+00:02:35,566 --> 00:02:40,230
+que seu cérebro realiza de graça: uma estimativa da cor da luz,
+
+37
+00:02:40,230 --> 00:02:42,561
+e uma correção que a remove,
+
+38
+00:02:42,561 --> 00:02:46,447
+para que coisas neutras no mundo saiam neutras no arquivo.
+
+39
+00:02:46,447 --> 00:02:49,452
+Todo o resto aqui é como a estimativa é feita,
+
+40
+00:02:49,452 --> 00:02:51,555
+e as maneiras interessantes como ela falha.
+
+41
+00:02:52,283 --> 00:02:56,413
+A correção em si é quase decepcionantemente simples.
+
+42
+00:02:56,413 --> 00:03:01,042
+A luz quente empurra o canal vermelho com força e faminta o azul;
+
+43
+00:03:01,042 --> 00:03:06,028
+a solução são ganhos — o verde como referência, o azul multiplicado para cima,
+
+44
+00:03:06,028 --> 00:03:07,808
+o vermelho para baixo —
+
+45
+00:03:07,808 --> 00:03:11,370
+até que uma superfície neutra devolva valores iguais nos três.
+
+46
+00:03:11,370 --> 00:03:15,087
+Três botões de volume, ajustados uma vez para toda a imagem.
+
+47
+00:03:15,087 --> 00:03:17,718
+O ofício está na estimativa.
+
+48
+00:03:17,718 --> 00:03:23,417
+Uma câmera em balanço de branco automático deve adivinhar a cor da luz a partir da
+
+49
+00:03:23,417 --> 00:03:27,692
+imagem sozinha, e sua aposta fundadora é a suposição do mundo cinza:
+
+50
+00:03:27,692 --> 00:03:31,610
+as cores de uma cena inteira, mediadas, deveriam sair cinza —
+
+51
+00:03:31,610 --> 00:03:35,884
+então qualquer matiz que a média tenha deve ser o da luz,
+
+52
+00:03:35,884 --> 00:03:38,022
+e pode ser dividido para fora.
+
+53
+00:03:38,022 --> 00:03:40,125
+A aposta vence surpreendentemente com frequência,
+
+54
+00:03:40,125 --> 00:03:45,384
+e suas falhas são um catálogo de boas fotografias: encha o quadro com gramado verde,
+
+55
+00:03:45,384 --> 00:03:49,591
+e a câmera, certa de que o mundo não pode mediar verde,
+
+56
+00:03:49,591 --> 00:03:54,500
+arrasta a grama em direção ao cinza e empurra a pele no sentido contrário.
+
+57
+00:03:54,500 --> 00:03:59,479
+Ou a falha que nenhum ajuste único pode consertar: luz mista.
+
+58
+00:03:59,479 --> 00:04:04,000
+Coloque um assunto entre uma lâmpada de tungstênio e uma janela —
+
+59
+00:04:04,000 --> 00:04:10,029
+duas cores de luz em um quadro, e um par de ganhos pode neutralizar qualquer uma,
+
+60
+00:04:10,029 --> 00:04:10,783
+nunca ambas.
+
+61
+00:04:10,783 --> 00:04:15,347
+O cartão cinza do profissional, segurado na própria luz da cena,
+
+62
+00:04:15,347 --> 00:04:20,326
+existe para acabar com as adivinhações: meça a luz, não a infira.
+
+63
+00:04:21,060 --> 00:04:26,582
+O filme não tinha botões para girar depois, então a decisão vivia no material.
+
+64
+00:04:26,582 --> 00:04:31,378
+O filme colorido vinha em dois balanços — luz do dia e tungstênio —
+
+65
+00:04:31,378 --> 00:04:34,118
+e escolher errado significava viver com a dominante,
+
+66
+00:04:34,118 --> 00:04:38,570
+ou combatê-la com um gel colorido sobre a lente que fazia fisicamente o
+
+67
+00:04:38,570 --> 00:04:40,625
+que os ganhos agora fazem aritmeticamente.
+
+68
+00:04:40,625 --> 00:04:45,886
+A captura digital moveu a decisão, e onde ela pousa depende do arquivo.
+
+69
+00:04:45,886 --> 00:04:51,745
+Em um arquivo raw, o balanço de branco não é aplicado aos dados de forma alguma:
+
+70
+00:04:51,745 --> 00:04:56,872
+ele é anotado — isto é o que a luz foi estimada ser —
+
+71
+00:04:56,872 --> 00:04:59,801
+e os ganhos são aplicados depois, na conversão,
+
+72
+00:04:59,801 --> 00:05:02,364
+por um software que pode redecidir livremente.
+
+73
+00:05:02,364 --> 00:05:07,796
+Em um JPEG, a câmera aplica os ganhos antes de salvar;
+
+74
+00:05:07,796 --> 00:05:14,709
+a correção está cozida nos pixels, e um JPEG mal balanceado pode ser ajustado,
+
+75
+00:05:14,709 --> 00:05:16,190
+nunca verdadeiramente redecidido.
+
+76
+00:05:16,190 --> 00:05:21,538
+O que deixa a última palavra: a neutralidade é um alvo, não uma lei.
+
+77
+00:05:21,538 --> 00:05:26,951
+Ajuste o balanço para a luz da janela e deixe a lâmpada ir para o laranja teatral.
+
+78
+00:05:26,951 --> 00:05:30,669
+Mantenha o fogo de um pôr do sol em vez de corrigi-lo para fora.
+
+79
+00:05:30,669 --> 00:05:36,230
+O balanço de branco é a câmera admitindo que a cor é uma interpretação —
+
+80
+00:05:36,230 --> 00:05:37,712
+e entregando-a a você.
+
+81
+00:05:37,712 --> 00:05:42,325
+Isso fecha o lado da captura da série: luz dirigida, contada,
+
+82
+00:05:42,325 --> 00:05:43,582
+e finalmente interpretada.

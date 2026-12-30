@@ -1,0 +1,283 @@
+1
+00:00:10,000 --> 00:00:14,630
+Comece com a pergunta que parte ao meio todo este fim de série.
+
+2
+00:00:14,630 --> 00:00:18,087
+A multissamostragem é um tipo de filtragem?
+
+3
+00:00:18,087 --> 00:00:21,022
+Não — e a diferença é exatamente o ponto.
+
+4
+00:00:21,022 --> 00:00:25,281
+Os episódios de filtragem tratavam de como uma textura é lida:
+
+5
+00:00:25,281 --> 00:00:29,152
+muitos texels sob um único pixel, combinados em uma cor.
+
+6
+00:00:29,152 --> 00:00:31,957
+O MSAA nunca toca nisso.
+
+7
+00:00:31,957 --> 00:00:37,646
+Ele responde a uma pergunta diferente: não, qual é a cor da superfície aqui, mas,
+
+8
+00:00:37,646 --> 00:00:39,543
+quanto deste pixel ela cobre?
+
+9
+00:00:39,543 --> 00:00:45,102
+A supersamostragem, no episódio passado, pagou o preço cheio em cada amostra —
+
+10
+00:00:45,102 --> 00:00:45,957
+sombreamento incluído.
+
+11
+00:00:45,957 --> 00:00:49,935
+A geometria é testada em vários pontos dentro do pixel.
+
+12
+00:00:49,935 --> 00:00:54,865
+O sombreamento — a parte cara — é calculado uma vez por pixel,
+
+13
+00:00:54,865 --> 00:00:56,761
+como se nada tivesse mudado.
+
+14
+00:00:56,761 --> 00:00:58,891
+A cobertura é supersamostrada.
+
+15
+00:00:58,891 --> 00:01:00,543
+A cor, não.
+
+16
+00:01:00,543 --> 00:01:05,388
+Então, quando um menu de configurações oferece duas, quatro, oito vezes MSAA,
+
+17
+00:01:05,388 --> 00:01:08,214
+o multiplicador conta as perguntas de cobertura;
+
+18
+00:01:08,214 --> 00:01:11,848
+as perguntas de cor ficam em uma vez, sempre.
+
+19
+00:01:12,535 --> 00:01:14,432
+Aqui está a maquinaria,
+
+20
+00:01:14,432 --> 00:01:20,600
+que vive no hardware gráfico e segue a especificação de multissamostragem do OpenGL.
+
+21
+00:01:20,600 --> 00:01:26,578
+Espalhe um punhado de pontos de amostra dentro do pixel — dois, quatro, oito.
+
+22
+00:01:26,578 --> 00:01:29,080
+À medida que cada triângulo é desenhado,
+
+23
+00:01:29,080 --> 00:01:33,013
+o hardware pergunta a cada ponto de amostra: você está dentro?
+
+24
+00:01:33,013 --> 00:01:35,739
+As amostras que passam são marcadas como cobertas,
+
+25
+00:01:35,739 --> 00:01:38,465
+e cada uma guarda sua própria profundidade —
+
+26
+00:01:38,465 --> 00:01:42,214
+de modo que dois triângulos cruzando um pixel se ordenam corretamente,
+
+27
+00:01:42,214 --> 00:01:44,600
+com precisão mais fina que o pixel.
+
+28
+00:01:44,600 --> 00:01:49,926
+O único sombreamento do pixel é então escrito apenas nas amostras cobertas.
+
+29
+00:01:49,926 --> 00:01:55,942
+Um pixel em um triângulo tem todas as amostras cobertas pela mesma superfície,
+
+30
+00:01:55,942 --> 00:01:59,644
+na mesma cor — nada ganho, nada gasto.
+
+31
+00:01:59,644 --> 00:02:03,520
+Um pixel na silhueta tem cinco de oito amostras cobertas:
+
+32
+00:02:03,520 --> 00:02:08,948
+essas cinco carregam a cor da superfície, as outras três o que estiver atrás.
+
+33
+00:02:08,948 --> 00:02:14,730
+No fim, as amostras são mediadas — resolvidas — na cor que você vê:
+
+34
+00:02:14,730 --> 00:02:18,035
+cinco oitavos de superfície, três oitavos de fundo.
+
+35
+00:02:18,035 --> 00:02:20,912
+Uma vez resolvidas, as amostras extras somem —
+
+36
+00:02:20,912 --> 00:02:25,948
+tudo o que vem depois vê a mesma grade plana de qualquer outra imagem.
+
+37
+00:02:25,948 --> 00:02:29,709
+Lembre-se disso; é o mundo para o qual o próximo método foi construído.
+
+38
+00:02:30,443 --> 00:02:34,400
+Esse é todo o truque, e repare para onde foi o dinheiro.
+
+39
+00:02:34,400 --> 00:02:40,381
+Os interiores — a maior parte da tela, na maior parte do tempo —
+
+40
+00:02:40,381 --> 00:02:43,799
+custam pouco mais que nenhum anti-aliasing: um sombreamento,
+
+41
+00:02:43,799 --> 00:02:45,508
+copiado entre as amostras.
+
+42
+00:02:45,508 --> 00:02:51,778
+O que você compra é o artefato que mais gritou nos dois últimos episódios:
+
+43
+00:02:51,778 --> 00:02:56,704
+a aresta geométrica — a silhueta, a escada em cada modelo.
+
+44
+00:02:56,704 --> 00:02:59,713
+Até a geometria mais fina que um pixel —
+
+45
+00:02:59,713 --> 00:03:04,729
+o mastro ou o fio do corrimão que a renderização simples descarta — pode sobreviver:
+
+46
+00:03:04,729 --> 00:03:07,403
+se um ponto de amostra cai sobre ela,
+
+47
+00:03:07,403 --> 00:03:10,747
+ela se registra na média final em vez de desaparecer.
+
+48
+00:03:10,747 --> 00:03:15,124
+Para a era da renderização direta, este foi o ponto ideal:
+
+49
+00:03:15,124 --> 00:03:20,695
+a maior parte da qualidade de aresta da supersamostragem por um pequeno múltiplo do
+
+50
+00:03:20,695 --> 00:03:26,267
+seu custo — o tráfego extra modesto, porque profundidade e cor comprimem bem —
+
+51
+00:03:26,267 --> 00:03:29,052
+embutido no hardware, essencialmente gratuito de ligar.
+
+52
+00:03:29,052 --> 00:03:33,095
+Arestas geométricas, resolvidas — enquanto o problema for geometria.
+
+53
+00:03:33,823 --> 00:03:38,040
+Mas um sombreamento por pixel também é a confissão.
+
+54
+00:03:38,040 --> 00:03:42,366
+Qualquer coisa errada dentro desse único sombreamento continua errada.
+
+55
+00:03:42,366 --> 00:03:47,327
+Um destaque especular que cintila e rasteja conforme a vista se move —
+
+56
+00:03:47,327 --> 00:03:52,669
+aliasing de shader — é calculado uma vez e escrito em cada amostra coberta,
+
+57
+00:03:52,669 --> 00:03:53,432
+sem filtragem.
+
+58
+00:03:53,432 --> 00:03:54,865
+Uma cerca de tela,
+
+59
+00:03:54,865 --> 00:03:59,880
+ou um galho desenhado como textura com seus buracos recortados por um teste alfa,
+
+60
+00:03:59,880 --> 00:04:03,104
+se sai pior: o recorte é decidido por pixel,
+
+61
+00:04:03,104 --> 00:04:05,970
+então ou todas as amostras sobrevivem ou nenhuma,
+
+62
+00:04:05,970 --> 00:04:09,193
+e a borda do recorte não recebe mistura alguma.
+
+63
+00:04:09,193 --> 00:04:15,003
+E o tremor de textura — a parede de tijolos minificada do episódio cento e nove —
+
+64
+00:04:15,003 --> 00:04:17,736
+não é assunto do MSAA de jeito nenhum.
+
+65
+00:04:17,736 --> 00:04:20,675
+Isso é uma textura lida grosseiramente demais,
+
+66
+00:04:20,675 --> 00:04:24,453
+e pertence aos episódios de filtragem e seus mipmaps.
+
+67
+00:04:24,453 --> 00:04:30,627
+O MSAA suaviza os contornos das coisas; ele não consegue ver dentro delas.
+
+68
+00:04:30,627 --> 00:04:33,987
+Então a indústria mudou o jeito de renderizar:
+
+69
+00:04:33,987 --> 00:04:38,606
+o sombreamento diferido tornou os buffers de multissamostragem desajeitados e caros.
+
+70
+00:04:38,606 --> 00:04:42,372
+A próxima cura desiste das amostras por completo —
+
+71
+00:04:42,372 --> 00:04:45,301
+e simplesmente conserta a imagem pronta: FXAA.

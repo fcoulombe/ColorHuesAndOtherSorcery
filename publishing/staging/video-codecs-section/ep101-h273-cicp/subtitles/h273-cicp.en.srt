@@ -1,0 +1,247 @@
+1
+00:00:00,000 --> 00:00:03,478
+Every episode so far has been about meaning.
+
+2
+00:00:03,478 --> 00:00:05,978
+Primaries say what the colors are.
+
+3
+00:00:05,978 --> 00:00:09,826
+A transfer function says how light became numbers.
+
+4
+00:00:09,826 --> 00:00:12,891
+A matrix says how those numbers mix.
+
+5
+00:00:12,891 --> 00:00:17,348
+But a picture that travels — a video file, a stream, a photo —
+
+6
+00:00:17,348 --> 00:00:20,413
+is just numbers in a box.
+
+7
+00:00:20,413 --> 00:00:23,978
+Nothing in the box says which primaries, which curve,
+
+8
+00:00:23,978 --> 00:00:25,652
+which matrix.
+
+9
+00:00:25,652 --> 00:00:29,913
+The swapchain episode showed the display being told, live,
+
+10
+00:00:29,913 --> 00:00:32,022
+at the swapchain.
+
+11
+00:00:32,022 --> 00:00:34,609
+Files cannot negotiate.
+
+12
+00:00:34,609 --> 00:00:37,652
+So the meaning has to be written down, once,
+
+13
+00:00:37,652 --> 00:00:42,370
+in a form every player on earth reads the same way.
+
+14
+00:00:42,370 --> 00:00:47,913
+That form is a dictionary of numbers, and it is called H.273 —
+
+15
+00:00:47,913 --> 00:00:50,196
+C I C P.
+
+16
+00:00:50,196 --> 00:00:53,674
+Guess wrong, and the picture still plays.
+
+17
+00:00:53,674 --> 00:00:57,478
+It just plays wrong: the wrong red, the wrong brightness,
+
+18
+00:00:57,478 --> 00:01:00,174
+and no error anywhere.
+
+19
+00:01:00,174 --> 00:01:01,478
+The numbers were fine.
+
+20
+00:01:01,478 --> 00:01:03,435
+The label was missing.
+
+21
+00:01:04,222 --> 00:01:08,831
+H.273 is not a way to make pictures at all:
+
+22
+00:01:08,831 --> 00:01:11,896
+it is the dictionary for labeling them.
+
+23
+00:01:11,896 --> 00:01:15,505
+It gives every color choice a number — three numbers,
+
+24
+00:01:15,505 --> 00:01:17,265
+traveling together.
+
+25
+00:01:17,265 --> 00:01:25,461
+The first names the primaries: one is BT.709, nine is BT.2020,
+
+26
+00:01:25,461 --> 00:01:28,374
+twelve is Display P3.
+
+27
+00:01:28,374 --> 00:01:35,179
+The second names the transfer: thirteen is sRGB, sixteen is PQ,
+
+28
+00:01:35,179 --> 00:01:38,613
+and eighteen is HLG.
+
+29
+00:01:38,613 --> 00:01:42,896
+The third names the matrix: one for seven oh nine,
+
+30
+00:01:42,896 --> 00:01:45,179
+nine for twenty twenty —
+
+31
+00:01:45,179 --> 00:01:50,483
+and zero when there is no matrix at all, plain RGB.
+
+32
+00:01:50,483 --> 00:01:55,548
+Put them together and a whole color pipeline fits in three digits.
+
+33
+00:01:55,548 --> 00:01:59,418
+Nine, sixteen, nine is HDR10.
+
+34
+00:01:59,418 --> 00:02:02,831
+One, thirteen, zero is sRGB.
+
+35
+00:02:03,566 --> 00:02:07,392
+Those three numbers ride inside the stream and the file.
+
+36
+00:02:07,392 --> 00:02:14,088
+In H.264 and H.265, they sit in the VUI —
+
+37
+00:02:14,088 --> 00:02:18,740
+the video usability information tucked into the stream's header.
+
+38
+00:02:18,740 --> 00:02:25,653
+In an MP4, they sit in the colr box, in the form called nclx.
+
+39
+00:02:25,653 --> 00:02:28,696
+AV1 carries them in its color configuration,
+
+40
+00:02:28,696 --> 00:02:35,327
+and even a PNG can carry them now, in a chunk called CICP.
+
+41
+00:02:35,327 --> 00:02:40,414
+A fourth value tags along: a flag for full range or limited range,
+
+42
+00:02:40,414 --> 00:02:43,827
+because the same numbers can span the whole scale,
+
+43
+00:02:43,827 --> 00:02:46,262
+or sit inside it.
+
+44
+00:02:46,262 --> 00:02:50,631
+And then there is the value that causes all the trouble: two.
+
+45
+00:02:50,631 --> 00:02:54,609
+In all three tables, two means unspecified.
+
+46
+00:02:54,609 --> 00:02:55,609
+No label at all.
+
+47
+00:02:56,337 --> 00:03:00,446
+Unspecified is where pictures go to be misunderstood.
+
+48
+00:03:00,446 --> 00:03:04,902
+A player handed no label does what players have always done:
+
+49
+00:03:04,902 --> 00:03:10,272
+it guesses by size — BT.601 for standard definition,
+
+50
+00:03:10,272 --> 00:03:13,772
+BT.709 for high definition.
+
+51
+00:03:13,772 --> 00:03:17,989
+Show it BT.2020 numbers and it still plays them —
+
+52
+00:03:17,989 --> 00:03:22,294
+through the wrong primaries, the wrong curve, the wrong matrix.
+
+53
+00:03:22,294 --> 00:03:25,750
+HDR arrives looking flat and washed out.
+
+54
+00:03:25,750 --> 00:03:28,359
+Saturated color lands muted.
+
+55
+00:03:28,359 --> 00:03:29,533
+Nothing crashes.
+
+56
+00:03:29,533 --> 00:03:35,207
+The picture is just quietly wrong, and the file cannot defend itself.
+
+57
+00:03:35,207 --> 00:03:38,380
+That is why three small numbers matter.
+
+58
+00:03:38,380 --> 00:03:41,141
+They convert nothing — the swapchain lesson,
+
+59
+00:03:41,141 --> 00:03:42,641
+one level down.
+
+60
+00:03:42,641 --> 00:03:44,272
+They testify.
+
+61
+00:03:44,272 --> 00:03:47,880
+Nine, sixteen, nine: this is what I am.
+
+62
+00:03:47,880 --> 00:03:49,967
+Play me as I was meant to look.

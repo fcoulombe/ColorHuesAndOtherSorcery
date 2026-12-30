@@ -1,0 +1,271 @@
+1
+00:00:00,000 --> 00:00:06,065
+Cuando los datos HDR merecen algo mejor que un truco, obtienen un formato propio.
+
+2
+00:00:06,065 --> 00:00:10,436
+BC6H es compresión por bloques construida para HDR,
+
+3
+00:00:10,436 --> 00:00:14,261
+de la misma familia BPTC que BC7.
+
+4
+00:00:14,261 --> 00:00:19,109
+Como todo formato por bloques, no almacena los píxeles uno por uno.
+
+5
+00:00:19,109 --> 00:00:22,843
+Almacena la textura en bloques de cuatro por cuatro,
+
+6
+00:00:22,843 --> 00:00:27,406
+y cada bloque cuesta ciento veintiocho bits: ocho bits por píxel,
+
+7
+00:00:27,406 --> 00:00:31,554
+exactamente lo que cuesta una textura ordinaria de ocho bits.
+
+8
+00:00:31,554 --> 00:00:34,696
+La diferencia es lo que significan esos bits.
+
+9
+00:00:34,696 --> 00:00:39,307
+BC6H almacena valores lineales en todo el rango de media precisión flotante:
+
+10
+00:00:39,307 --> 00:00:43,535
+luz real, desde cero hasta el tope de la media precisión,
+
+11
+00:00:43,535 --> 00:00:46,609
+sin curva de transferencia, sin truco de codificación.
+
+12
+00:00:46,609 --> 00:00:48,217
+Viene en dos modos.
+
+13
+00:00:48,217 --> 00:00:53,098
+Media precisión sin signo, para la luz y el color, que nunca bajan de cero.
+
+14
+00:00:53,098 --> 00:00:56,304
+Y media precisión con signo, para los datos que sí pueden.
+
+15
+00:00:56,304 --> 00:01:01,152
+En ambos casos, lo que sale del muestreador es luz, lista para el pipeline.
+
+16
+00:01:01,882 --> 00:01:07,447
+¿Cómo metes dieciséis píxeles HDR en ciento veintiocho bits?
+
+17
+00:01:07,447 --> 00:01:09,795
+El bloque no almacena los píxeles.
+
+18
+00:01:09,795 --> 00:01:12,882
+Almacena una receta para reconstruirlos.
+
+19
+00:01:12,882 --> 00:01:14,568
+Cada bloque lleva extremos —
+
+20
+00:01:14,568 --> 00:01:19,627
+un par de colores en media precisión flotante que anclan un pequeño degradado — y,
+
+21
+00:01:19,627 --> 00:01:20,639
+para cada píxel,
+
+22
+00:01:20,639 --> 00:01:25,360
+un pequeño índice que dice dónde se sitúa a lo largo de ese degradado.
+
+23
+00:01:25,360 --> 00:01:30,773
+Lees un píxel, y el hardware mezcla los extremos según el peso de ese píxel.
+
+24
+00:01:30,773 --> 00:01:32,950
+Un solo degradado no siempre basta,
+
+25
+00:01:32,950 --> 00:01:35,852
+así que los bloques pueden dividirse en particiones:
+
+26
+00:01:35,852 --> 00:01:40,206
+dos regiones dentro del mismo bloque, cada una con sus propios extremos,
+
+27
+00:01:40,206 --> 00:01:42,020
+para que un borde duro
+
+28
+00:01:42,020 --> 00:01:47,099
+que cruza el bloque se mantenga duro en lugar de difuminarse en el degradado.
+
+29
+00:01:47,099 --> 00:01:48,329
+Tiene pérdidas —
+
+30
+00:01:48,329 --> 00:01:52,428
+dieciséis píxeles arbitrarios no sobrevivirán el viaje con exactitud —
+
+31
+00:01:52,428 --> 00:01:58,168
+pero los extremos son valores de media precisión, así que la receta es precisa,
+
+32
+00:01:58,168 --> 00:02:01,447
+y en la práctica la calidad es alta.
+
+33
+00:02:01,447 --> 00:02:06,843
+Y la decodificación no te cuesta nada: como en todo formato por bloques,
+
+34
+00:02:06,843 --> 00:02:10,578
+ocurre en la unidad de texturas, al muestrear, gratis.
+
+35
+00:02:10,578 --> 00:02:14,779
+Lo que el filtro promedia después es luz decodificada y lineal —
+
+36
+00:02:14,779 --> 00:02:17,230
+así que el filtrado también es correcto.
+
+37
+00:02:17,958 --> 00:02:23,828
+Este es el hogar comprimido estándar para los datos HDR en escritorio y consola.
+
+38
+00:02:23,828 --> 00:02:26,616
+Los mapas de entorno son el uso estrella:
+
+39
+00:02:26,616 --> 00:02:31,494
+un cielo capturado o un entorno renderizado, con todos sus brillos y discos solares,
+
+40
+00:02:31,494 --> 00:02:36,373
+almacenado a un byte por píxel en lugar de los ocho bytes por píxel
+
+41
+00:02:36,373 --> 00:02:39,858
+que costaría una textura de media precisión sin comprimir —
+
+42
+00:02:39,858 --> 00:02:42,298
+y muestreado constantemente, desde cada superficie reflectante,
+
+43
+00:02:42,298 --> 00:02:46,828
+así que el ahorro de ancho de banda importa tanto como la memoria.
+
+44
+00:02:46,828 --> 00:02:52,308
+Los mapas de luz HDR también viven aquí, y las texturas fuente HDR en general:
+
+45
+00:02:52,308 --> 00:02:57,058
+cualquier cosa creada en luz lineal que tenga que viajar en un juego
+
+46
+00:02:57,058 --> 00:02:58,154
+o una aplicación.
+
+47
+00:02:58,154 --> 00:03:02,328
+Una ausencia que debes conocer: no hay canal alfa.
+
+48
+00:03:02,328 --> 00:03:05,175
+BC6H es solo color.
+
+49
+00:03:05,175 --> 00:03:09,263
+El alfa pertenece a BC7, el miembro LDR de la familia,
+
+50
+00:03:09,263 --> 00:03:15,209
+y los datos HDR que de verdad necesitan un canal alfa van a otra parte —
+
+51
+00:03:15,209 --> 00:03:17,067
+normalmente, media precisión sin comprimir.
+
+52
+00:03:17,067 --> 00:03:19,336
+Dentro de su trabajo, sin embargo,
+
+53
+00:03:19,336 --> 00:03:22,741
+nada en BC6H es un compromiso que debas gestionar.
+
+54
+00:03:22,741 --> 00:03:25,328
+Comprime, muestrea y obtienes luz.
+
+55
+00:03:26,057 --> 00:03:31,144
+Lo que nos lleva a la comparación de la que realmente trata este par de episodios.
+
+56
+00:03:31,144 --> 00:03:38,545
+BC6H y RGBM resuelven el mismo problema — datos HDR, bits limitados —
+
+57
+00:03:38,545 --> 00:03:40,253
+desde extremos opuestos.
+
+58
+00:03:40,253 --> 00:03:46,122
+BC6H es un formato real: el hardware lo conoce, lo descomprime al muestrear,
+
+59
+00:03:46,122 --> 00:03:51,992
+filtra correctamente la luz decodificada y no le pide nada a tu shader.
+
+60
+00:03:51,992 --> 00:03:55,314
+Sus valores son luz lineal desde el principio;
+
+61
+00:03:55,314 --> 00:03:59,883
+no hay ningún dial que ajustar ni ninguna decodificación que escribir.
+
+62
+00:03:59,883 --> 00:04:04,096
+RGBM es a lo que recurres cuando nada de eso está disponible —
+
+63
+00:04:04,096 --> 00:04:08,957
+cuando el hardware te da una textura ordinaria de ocho bits y un canal alfa
+
+64
+00:04:08,957 --> 00:04:10,253
+y te desea suerte.
+
+65
+00:04:10,253 --> 00:04:11,927
+Uno es compresión.
+
+66
+00:04:11,927 --> 00:04:14,035
+El otro es un truco.
+
+67
+00:04:14,035 --> 00:04:20,241
+Si tu plataforma tiene BC6H, y en escritorio y consola lo tiene, el truco se retira:
+
+68
+00:04:20,241 --> 00:04:26,448
+tus texturas HDR viven en un formato que las trata como luz de principio a fin.

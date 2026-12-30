@@ -1,0 +1,227 @@
+1
+00:00:10,000 --> 00:00:13,848
+The previous episode gave us OKLab: lightness L,
+
+2
+00:00:13,848 --> 00:00:19,609
+and two opponent axes, a and b — every color a point in a box.
+
+3
+00:00:19,609 --> 00:00:23,239
+OKLCH keeps that exact same space
+
+4
+00:00:23,239 --> 00:00:25,957
+and changes only the coordinates.
+
+5
+00:00:25,957 --> 00:00:30,000
+Instead of the box, picture a cylinder: keep lightness,
+
+6
+00:00:30,000 --> 00:00:33,598
+then locate the point by its distance from the gray axis,
+
+7
+00:00:33,598 --> 00:00:36,565
+and by its angle around that axis.
+
+8
+00:00:36,565 --> 00:00:39,065
+The distance is chroma, C:
+
+9
+00:00:39,065 --> 00:00:42,152
+the square root of a squared plus b squared.
+
+10
+00:00:42,152 --> 00:00:44,630
+The angle is hue, h:
+
+11
+00:00:44,630 --> 00:00:49,761
+the two-argument arc tangent of b and a, expressed in degrees.
+
+12
+00:00:49,761 --> 00:00:54,109
+Nothing about the color changes — only its address changes.
+
+13
+00:00:54,109 --> 00:00:57,848
+But the address is how people actually ask for color:
+
+14
+00:00:57,848 --> 00:01:02,065
+not by a and b, but a blue, this strong, this light.
+
+15
+00:01:02,812 --> 00:01:06,899
+Once hue is a single number, whole jobs become direct.
+
+16
+00:01:06,899 --> 00:01:11,160
+Hold the hue angle fixed and walk lightness from dark to light,
+
+17
+00:01:11,160 --> 00:01:15,551
+and the ramp stays in one color family the whole way —
+
+18
+00:01:15,551 --> 00:01:17,769
+exactly what a design system needs
+
+19
+00:01:17,769 --> 00:01:20,095
+when it builds a shade scale.
+
+20
+00:01:20,095 --> 00:01:24,290
+Hold lightness and chroma fixed and walk the angle instead,
+
+21
+00:01:24,290 --> 00:01:28,008
+and you circle the hue wheel in even steps.
+
+22
+00:01:28,008 --> 00:01:31,486
+Palette tools live on exactly these walks.
+
+23
+00:01:31,486 --> 00:01:38,638
+CSS writes the space directly: oklch, lightness, chroma, hue.
+
+24
+00:01:38,638 --> 00:01:42,508
+Lightness runs from zero to one, or as a percentage;
+
+25
+00:01:42,508 --> 00:01:46,725
+chroma for colors a screen can show usually stays under about
+
+26
+00:01:46,725 --> 00:01:48,377
+0.4.
+
+27
+00:01:48,377 --> 00:01:54,116
+And a gray has no hue to give: at zero chroma, hue is powerless,
+
+28
+00:01:54,116 --> 00:01:56,334
+and CSS writes it as none.
+
+29
+00:01:57,082 --> 00:01:59,212
+The cylinder promises too much.
+
+30
+00:01:59,212 --> 00:02:01,778
+It suggests any lightness, any chroma,
+
+31
+00:02:01,778 --> 00:02:04,625
+at any hue should be a real color —
+
+32
+00:02:04,625 --> 00:02:09,473
+but most of those triples are outside every display gamut.
+
+33
+00:02:09,473 --> 00:02:16,408
+The sRGB gamut, drawn inside OKLCH, is an irregular solid,
+
+34
+00:02:16,408 --> 00:02:19,908
+pinched and lopsided, nothing like a cylinder.
+
+35
+00:02:19,908 --> 00:02:22,995
+The solid also shrinks toward both ends:
+
+36
+00:02:22,995 --> 00:02:28,473
+near black and near white, almost no chroma fits at any hue.
+
+37
+00:02:28,473 --> 00:02:32,495
+How much chroma exists at all depends strongly on hue
+
+38
+00:02:32,495 --> 00:02:33,973
+and on lightness.
+
+39
+00:02:33,973 --> 00:02:38,430
+Yellow reaches its highest chroma up at high lightness;
+
+40
+00:02:38,430 --> 00:02:41,930
+blue reaches its highest down low, in the dark.
+
+41
+00:02:41,930 --> 00:02:46,452
+Ask for a deep, vivid yellow, or a pale, blazing blue,
+
+42
+00:02:46,452 --> 00:02:50,995
+and the triple names a color your screen simply cannot show.
+
+43
+00:02:51,746 --> 00:02:55,072
+So when a color lands outside the gamut,
+
+44
+00:02:55,072 --> 00:02:56,811
+something has to give.
+
+45
+00:02:56,811 --> 00:03:01,050
+The old fix clipped each RGB channel separately —
+
+46
+00:03:01,050 --> 00:03:04,072
+and clipping dragged hue and lightness with it,
+
+47
+00:03:04,072 --> 00:03:08,311
+so the color you got was not the color you asked for.
+
+48
+00:03:08,311 --> 00:03:11,942
+CSS Color 4 maps it instead:
+
+49
+00:03:11,942 --> 00:03:15,507
+hold lightness and hue exactly where they are,
+
+50
+00:03:15,507 --> 00:03:17,855
+and reduce chroma alone,
+
+51
+00:03:17,855 --> 00:03:22,355
+searching downward until the result sits within a just noticeable
+
+52
+00:03:22,355 --> 00:03:24,789
+difference of the clipped color.
+
+53
+00:03:24,789 --> 00:03:29,333
+Hue survives; lightness survives; chroma pays.
+
+54
+00:03:29,333 --> 00:03:32,572
+That is the polar bargain, cashed in.
+
+55
+00:03:32,572 --> 00:03:38,246
+And the bargain is older than the math: a century before OKLCH,
+
+56
+00:03:38,246 --> 00:03:42,398
+a painter built the same idea out of painted chips.
+
+57
+00:03:42,398 --> 00:03:44,572
+His system is next: Munsell.

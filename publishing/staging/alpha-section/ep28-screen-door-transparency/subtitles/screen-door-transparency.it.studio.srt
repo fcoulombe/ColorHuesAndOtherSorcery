@@ -1,0 +1,247 @@
+1
+00:00:10,000 --> 00:00:14,739
+La trasparenza indipendente dall'ordine può comprare la risposta giusta con
+
+2
+00:00:14,739 --> 00:00:17,109
+passaggi, elenchi o somme ponderate.
+
+3
+00:00:17,109 --> 00:00:21,064
+La trasparenza a retino sceglie il patto più antico:
+
+4
+00:00:21,064 --> 00:00:23,261
+non fondere affatto la superficie.
+
+5
+00:00:23,261 --> 00:00:27,739
+Assegna a ogni pixel una soglia tratta da un motivo che si ripete.
+
+6
+00:00:27,739 --> 00:00:32,739
+Se l'alfa della superficie supera la soglia di quel pixel,
+
+7
+00:00:32,739 --> 00:00:36,739
+disegna il frammento come completamente opaco; altrimenti, scartalo.
+
+8
+00:00:36,739 --> 00:00:40,690
+Su tutto il motivo, la frazione che sopravvive corrisponde all'alfa:
+
+9
+00:00:40,690 --> 00:00:46,221
+un quarto dei pixel per un alfa di un quarto, metà per un mezzo,
+
+10
+00:00:46,221 --> 00:00:48,196
+tre quarti per tre quarti.
+
+11
+00:00:48,196 --> 00:00:53,000
+I frammenti conservati scrivono la profondità come la normale geometria opaca.
+
+12
+00:00:53,000 --> 00:00:56,174
+Così le superfici sovrapposte possono arrivare nell'ordine sbagliato
+
+13
+00:00:56,174 --> 00:00:58,951
+e risolversi comunque in base alla profondità:
+
+14
+00:00:58,951 --> 00:01:01,332
+vince il frammento conservato più vicino,
+
+15
+00:01:01,332 --> 00:01:05,696
+mentre una superficie più lontana si vede solo attraverso i buchi.
+
+16
+00:01:05,696 --> 00:01:08,935
+Non c'è alcun passaggio di ordinamento né equazione di fusione.
+
+17
+00:01:08,935 --> 00:01:13,022
+La trasparenza non è in nessun pixel.
+
+18
+00:01:13,022 --> 00:01:15,152
+È nel censimento dei pixel.
+
+19
+00:01:15,876 --> 00:01:16,985
+Il trucco è vecchio.
+
+20
+00:01:16,985 --> 00:01:19,122
+Già nel mille novecentottantacinque,
+
+21
+00:01:19,122 --> 00:01:24,465
+la trasparenza a retino sostituiva una superficie trasparente con pixel
+
+22
+00:01:24,465 --> 00:01:27,137
+completamente accesi o completamente spenti.
+
+23
+00:01:27,137 --> 00:01:32,757
+Il motivo poligonale di OpenGL l'ha trasformata in una maschera a schermo:
+
+24
+00:01:32,757 --> 00:01:37,441
+un motivo da trentadue per trentadue decideva quali frammenti sopravvivevano.
+
+25
+00:01:37,441 --> 00:01:42,159
+Uno shader può eseguire lo stesso test con una matrice di Bayer o con un hash.
+
+26
+00:01:42,159 --> 00:01:47,994
+Il test alfa con hash di Wyman e McGuire rende la soglia procedurale e stabile,
+
+27
+00:01:47,994 --> 00:01:53,441
+così il motivo può aggrapparsi a una superficie invece di bollire con il movimento.
+
+28
+00:01:53,441 --> 00:01:57,313
+La trasparenza stocastica spinge l'idea sotto il pixel:
+
+29
+00:01:57,313 --> 00:02:03,605
+maschere di campioni casuali fanno coprire a ogni frammento una quota dei campioni
+
+30
+00:02:03,605 --> 00:02:08,930
+del pixel proporzionale all'alfa, corretta in media, in un solo passaggio,
+
+31
+00:02:08,930 --> 00:02:09,898
+senza ordinamento.
+
+32
+00:02:09,898 --> 00:02:12,680
+La vecchia porta continua ad acquisire nuove cerniere.
+
+33
+00:02:13,403 --> 00:02:14,773
+Il conto è visibile.
+
+34
+00:02:14,773 --> 00:02:18,888
+Un singolo pixel è la superficie oppure non lo è,
+
+35
+00:02:18,888 --> 00:02:21,767
+così il motivo stesso diventa texture: punti,
+
+36
+00:02:21,767 --> 00:02:25,881
+griglie e buchi netti dove dovrebbe esserci una sfumatura morbida.
+
+37
+00:02:25,881 --> 00:02:28,794
+Un motivo piccolo raziona anche l'alfa.
+
+38
+00:02:28,794 --> 00:02:32,778
+Un motivo di Bayer otto per otto ha sessantaquattro soglie,
+
+39
+00:02:32,778 --> 00:02:38,355
+così la copertura avanza a passi grossolani, e un dettaglio alfa sottile può sparire
+
+40
+00:02:38,355 --> 00:02:42,338
+quando il suo alfa filtrato scende sotto la soglia locale.
+
+41
+00:02:42,338 --> 00:02:46,469
+Rendi casuale la maschera a ogni fotogramma e la superficie scintilla;
+
+42
+00:02:46,469 --> 00:02:50,599
+ancorala allo schermo e la geometria in movimento vi striscia attraverso.
+
+43
+00:02:50,599 --> 00:02:54,360
+Per le forme stocastiche, la cura è l'accumulo.
+
+44
+00:02:54,360 --> 00:02:59,565
+Più campioni in un pixel, o più fotogrammi mediati dall'antialiasing temporale,
+
+45
+00:02:59,565 --> 00:03:02,877
+spingono il censimento verso la risposta fusa,
+
+46
+00:03:02,877 --> 00:03:08,555
+ma il movimento e le superfici appena esposte continuano a sottrarre campioni.
+
+47
+00:03:08,555 --> 00:03:14,338
+Il retino compra l'indipendenza dall'ordine spendendo certezza, un pixel alla volta.
+
+48
+00:03:15,058 --> 00:03:20,145
+Ecco perché i suoi discendenti vivono dove la profondità conta più della morbidezza.
+
+49
+00:03:20,145 --> 00:03:22,930
+I giochi sottopongono ad alfa test fogliame,
+
+50
+00:03:22,930 --> 00:03:26,511
+recinzioni e decalcomanie perché i frammenti superstiti sono opachi:
+
+51
+00:03:26,511 --> 00:03:28,898
+scrivono un buffer di profondità coerente,
+
+52
+00:03:28,898 --> 00:03:31,683
+risolvono la visibilità in base alla profondità
+
+53
+00:03:31,683 --> 00:03:36,458
+e possono attraversare la fase geometrica di un renderer differito insieme alla
+
+54
+00:03:36,458 --> 00:03:37,254
+scena opaca.
+
+55
+00:03:37,254 --> 00:03:41,647
+Le dissolvenze a retino prendono in prestito lo stesso censimento per gli oggetti
+
+56
+00:03:41,647 --> 00:03:44,351
+che appaiono, scompaiono o cambiano livello di dettaglio.
+
+57
+00:03:44,351 --> 00:03:48,455
+Una pensilina di vetro può persino indossare il motivo apertamente,
+
+58
+00:03:48,455 --> 00:03:51,328
+purché i suoi strati usino maschere decorrelate,
+
+59
+00:03:51,328 --> 00:03:56,254
+così i buchi di una superficie non ripetono semplicemente quelli di un'altra.
+
+60
+00:03:56,254 --> 00:04:01,493
+Il retino non è la risposta esatta, e non è quella morbida.
+
+61
+00:04:01,493 --> 00:04:05,232
+È la risposta che sta in un'istruzione di scarto.
+
+62
+00:04:05,232 --> 00:04:09,710
+Ora, la fusione additiva: la luce che non ha bisogno di alcun buco.

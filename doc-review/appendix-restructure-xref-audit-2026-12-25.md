@@ -336,3 +336,14 @@ audits.
 - Positional pile carried forward with recomputed values (§2);
   staged RGBM/BC6H/CICP numbers recomputed (§4) — parked.
 - NO narration was changed by this audit or this pass.
+
+---
+**Owner ruling — Dec 26, 2026 (CLOSED-BY-VETO):** the §1 row
+"Polarization (35), beat 2 — 'Go back to Episode Seventy-Two's
+Fresnel bookkeeping'" is closed by owner veto. The Dec 26, 2026
+trim production corrected the citation to Episode Thirty-One;
+the owner vetoed the correction the same evening (19:04 EST),
+and the original "Episode Seventy-Two" wording was restored
+verbatim and beat 2 re-recorded whole. This is a known,
+owner-accepted inaccuracy — do NOT re-raise it as an open
+defect in future audits.

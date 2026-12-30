@@ -1,0 +1,287 @@
+1
+00:00:00,000 --> 00:00:03,630
+Una imagen renderizada no es una ventana a la escena.
+
+2
+00:00:03,630 --> 00:00:06,543
+Es una cuadrícula de respuestas, una por píxel,
+
+3
+00:00:06,543 --> 00:00:12,370
+y cada respuesta viene de hacer una sola pregunta en un solo punto: ¿qué hay aquí?
+
+4
+00:00:12,370 --> 00:00:16,078
+Un borde diagonal que cruza esa cuadrícula no puede decir:
+
+5
+00:00:16,078 --> 00:00:18,674
+paso por la esquina de este cuadrado.
+
+6
+00:00:18,674 --> 00:00:22,357
+Solo puede estar dentro o fuera, píxel a píxel —
+
+7
+00:00:22,357 --> 00:00:25,304
+así que el borde sale como una escalera.
+
+8
+00:00:25,304 --> 00:00:28,261
+Esos escalones son los famosos dientes de sierra.
+
+9
+00:00:28,261 --> 00:00:32,426
+Renderiza una pared de ladrillos o una camisa de rayas desde lejos,
+
+10
+00:00:32,426 --> 00:00:37,286
+y el patrón se deforma en bandas anchas que nunca estuvieron en la escena:
+
+11
+00:00:37,286 --> 00:00:38,674
+un patrón de moiré.
+
+12
+00:00:38,674 --> 00:00:42,197
+Ambos aparecen cuando el detalle de la escena es más fino
+
+13
+00:00:42,197 --> 00:00:45,079
+que la cuadrícula de muestras enviada para capturarlo —
+
+14
+00:00:45,079 --> 00:00:47,000
+y ambos tienen el mismo nombre.
+
+15
+00:00:47,000 --> 00:00:49,304
+Esto es el aliasing.
+
+16
+00:00:49,304 --> 00:00:54,739
+Fíjate en lo que la cuadrícula nunca hace: nunca mira entre sus puntos.
+
+17
+00:00:54,739 --> 00:00:59,195
+Todo lo que hay entre dos muestras vecinas nunca es interrogado —
+
+18
+00:00:59,195 --> 00:01:04,022
+así que la imagen miente: escaleras por una pendiente, rayas por un tejido.
+
+19
+00:01:04,822 --> 00:01:07,887
+El aliasing no es solo cosa del espacio.
+
+20
+00:01:07,887 --> 00:01:13,105
+Muestrea cualquier cosa en el tiempo, demasiado grueso, y miente de la misma manera.
+
+21
+00:01:13,105 --> 00:01:17,440
+Una cámara de cine toma sus muestras veinticuatro veces por segundo,
+
+22
+00:01:17,440 --> 00:01:23,352
+y una rueda de radios que gira lo bastante rápido rompe el trato: entre fotogramas,
+
+23
+00:01:23,352 --> 00:01:28,870
+cada radio cae casi donde estaba el radio siguiente, y la rueda parece frenar,
+
+24
+00:01:28,870 --> 00:01:31,235
+detenerse — incluso girar hacia atrás.
+
+25
+00:01:31,235 --> 00:01:36,474
+Ese es el efecto de rueda de carro, y es el aliasing con un reloj puesto.
+
+26
+00:01:36,474 --> 00:01:40,017
+Has visto a sus primos en vídeos de teléfono:
+
+27
+00:01:40,017 --> 00:01:43,561
+hélices congeladas en pleno giro cuando deberían estar gritando.
+
+28
+00:01:43,561 --> 00:01:47,377
+La velocidad de fotogramas de la cámara es la frecuencia de muestreo,
+
+29
+00:01:47,377 --> 00:01:52,148
+el giro es la señal, y el trato se rompe exactamente como con la rueda.
+
+30
+00:01:52,148 --> 00:01:57,202
+Los bordes quietos se comportan; empuja la cámara, y la escalera se arrastra,
+
+31
+00:01:57,202 --> 00:02:02,257
+las texturas titilan, las líneas finas parpadean dentro y fuera de la existencia.
+
+32
+00:02:02,257 --> 00:02:05,985
+Las muestras se vuelven a tomar, fotograma tras fotograma,
+
+33
+00:02:05,985 --> 00:02:09,713
+y cada nueva cuadrícula discrepa ligeramente de la anterior.
+
+34
+00:02:09,713 --> 00:02:12,844
+El movimiento no crea un artefacto nuevo.
+
+35
+00:02:12,844 --> 00:02:14,757
+Anima el antiguo.
+
+36
+00:02:15,513 --> 00:02:17,404
+He aquí por qué ocurre.
+
+37
+00:02:17,404 --> 00:02:20,895
+Toma una ondulación fina y rápida y muéstreala escasamente:
+
+38
+00:02:20,895 --> 00:02:24,386
+los puntos pueden unirse en la ondulación verdadera —
+
+39
+00:02:24,386 --> 00:02:29,817
+o en una onda más lenta y suave que pasa por los mismos puntos.
+
+40
+00:02:29,817 --> 00:02:33,383
+Dos señales diferentes, muestras idénticas.
+
+41
+00:02:33,383 --> 00:02:36,155
+La imagen se reconstruye desde los puntos —
+
+42
+00:02:36,155 --> 00:02:39,622
+y los puntos no pueden decirte qué señal los envió.
+
+43
+00:02:39,622 --> 00:02:45,124
+Así que la reconstrucción elige un candidato — y pasada cierta finura,
+
+44
+00:02:45,124 --> 00:02:49,252
+elige al impostor: la onda lenta, no la rápida.
+
+45
+00:02:49,252 --> 00:02:54,623
+El patrón falso se llama un alias, en el sentido antiguo de la palabra:
+
+46
+00:02:54,623 --> 00:02:56,926
+un nombre asumido, una identidad falsa.
+
+47
+00:02:56,926 --> 00:03:02,844
+Empuja la ondulación verdadera cada vez más fina, y el impostor hace algo revelador:
+
+48
+00:03:02,844 --> 00:03:04,535
+se vuelve más lento.
+
+49
+00:03:04,535 --> 00:03:08,591
+La finura añadida, pasado el punto que tus muestras pueden describir,
+
+50
+00:03:08,591 --> 00:03:14,122
+se lee de vuelta como lentitud añadida — el espectro se pliega sobre sí mismo.
+
+51
+00:03:14,122 --> 00:03:19,085
+Por eso las rayas de un moiré son tan convincentes, y tan falsas:
+
+52
+00:03:19,085 --> 00:03:22,904
+una reconstrucción real, de una señal que nunca estuvo allí.
+
+53
+00:03:23,565 --> 00:03:27,695
+Hay una línea dura, y tiene un nombre: Nyquist.
+
+54
+00:03:27,695 --> 00:03:29,474
+Para capturar una ondulación honestamente,
+
+55
+00:03:29,474 --> 00:03:34,099
+necesitas al menos dos muestras por ondulación — una cerca de la cresta,
+
+56
+00:03:34,099 --> 00:03:35,522
+una cerca del valle.
+
+57
+00:03:35,522 --> 00:03:39,960
+Muestrea más lento que el doble del detalle más fino presente,
+
+58
+00:03:39,960 --> 00:03:43,187
+y los impostores se instalan; muestrea más rápido,
+
+59
+00:03:43,187 --> 00:03:45,608
+y la reconstrucción puede ser verdadera.
+
+60
+00:03:45,608 --> 00:03:50,029
+La música se muestrea un poco más del doble del tono más alto que podemos oír,
+
+61
+00:03:50,029 --> 00:03:54,174
+con un filtro que afeita todo lo que está por encima de la línea primero.
+
+62
+00:03:54,174 --> 00:03:59,260
+Un borde duro no es una ondulación ordenada; lleva detalle en cada escala,
+
+63
+00:03:59,260 --> 00:04:00,826
+más fino sin límite,
+
+64
+00:04:00,826 --> 00:04:05,130
+así que ninguna cuadrícula de píxeles lo muestrea lo bastante rápido.
+
+65
+00:04:05,130 --> 00:04:08,022
+Algo de aliasing siempre sobrevive.
+
+66
+00:04:08,022 --> 00:04:11,589
+En principio solo hay dos defensas: muestrear más rápido,
+
+67
+00:04:11,589 --> 00:04:15,554
+o eliminar el detalle demasiado fino antes de muestrear —
+
+68
+00:04:15,554 --> 00:04:21,500
+cada cura de esta sección es uno de esos movimientos, o una falsificación de ellos.
+
+69
+00:04:21,500 --> 00:04:25,790
+Los episodios de filtrado lucharon contra esta misma ley dentro de las texturas,
+
+70
+00:04:25,790 --> 00:04:28,761
+en el momento en que una textura se lee.
+
+71
+00:04:28,761 --> 00:04:34,483
+Esta sección la lucha en el momento en que la propia imagen se dibuja — y empieza,
+
+72
+00:04:34,483 --> 00:04:39,195
+en el próximo episodio, con la cura más contundente de todas: tomar más muestras.

@@ -1,0 +1,347 @@
+1
+00:00:00,000 --> 00:00:02,565
+This series has used the word filter before,
+
+2
+00:00:02,565 --> 00:00:07,304
+for a different machine, so the difference goes on the table first.
+
+3
+00:00:07,304 --> 00:00:10,043
+The filtering episodes were about sampling:
+
+4
+00:00:10,043 --> 00:00:12,370
+a signal exists between its samples,
+
+5
+00:00:12,370 --> 00:00:16,326
+and a filter rebuilds the in-between values.
+
+6
+00:00:16,326 --> 00:00:19,543
+A convolution kernel does no rebuilding.
+
+7
+00:00:19,543 --> 00:00:22,109
+The picture is already all there.
+
+8
+00:00:22,109 --> 00:00:24,696
+A kernel is a small grid of numbers —
+
+9
+00:00:24,696 --> 00:00:27,043
+three by three is the common size —
+
+10
+00:00:27,043 --> 00:00:29,609
+and it answers a narrower question:
+
+11
+00:00:29,609 --> 00:00:33,978
+what should this pixel become, given the pixels around it?
+
+12
+00:00:33,978 --> 00:00:36,043
+Park the grid over a pixel,
+
+13
+00:00:36,043 --> 00:00:40,826
+multiply each neighbor by its weight, and add everything up.
+
+14
+00:00:40,826 --> 00:00:43,522
+That single sum is the new pixel.
+
+15
+00:00:43,522 --> 00:00:47,065
+Then the grid slides one pixel over and does it again —
+
+16
+00:00:47,065 --> 00:00:50,413
+millions of times, once for every pixel.
+
+17
+00:00:50,413 --> 00:00:53,674
+Same grid, same weights, everywhere.
+
+18
+00:00:53,674 --> 00:00:55,522
+That is the whole machine:
+
+19
+00:00:55,522 --> 00:00:58,065
+a weighted sum of a neighborhood, repeated.
+
+20
+00:00:58,065 --> 00:01:03,174
+The grid is also called a convolution matrix, or a mask.
+
+21
+00:01:03,174 --> 00:01:05,130
+And by choosing the weights,
+
+22
+00:01:05,130 --> 00:01:06,804
+you choose what the machine does —
+
+23
+00:01:06,804 --> 00:01:09,109
+where the rest of this section lives.
+
+24
+00:01:09,865 --> 00:01:12,561
+Look closer at one stop of the slide.
+
+25
+00:01:12,561 --> 00:01:15,169
+The kernel has a center, called its origin,
+
+26
+00:01:15,169 --> 00:01:18,408
+which parks on the pixel being replaced.
+
+27
+00:01:18,408 --> 00:01:22,843
+Every weight in the grid now sits on one input pixel:
+
+28
+00:01:22,843 --> 00:01:25,148
+the center weight on the pixel itself,
+
+29
+00:01:25,148 --> 00:01:27,930
+the corner weights on the diagonal neighbors.
+
+30
+00:01:27,930 --> 00:01:32,235
+Multiply each pair, add the nine products, and the sum —
+
+31
+00:01:32,235 --> 00:01:35,300
+which can be any number, including a negative one —
+
+32
+00:01:35,300 --> 00:01:37,235
+becomes the output.
+
+33
+00:01:37,235 --> 00:01:40,756
+Then everything repeats at the next pixel.
+
+34
+00:01:40,756 --> 00:01:42,365
+One honesty note,
+
+35
+00:01:42,365 --> 00:01:45,908
+because the name promises more than the tools deliver:
+
+36
+00:01:45,908 --> 00:01:47,604
+in strict mathematics,
+
+37
+00:01:47,604 --> 00:01:51,952
+convolution flips the grid before the multiply-and-add.
+
+38
+00:01:51,952 --> 00:01:54,974
+Most image software quietly skips the flip,
+
+39
+00:01:54,974 --> 00:01:58,387
+and computes what mathematicians call a correlation
+
+40
+00:01:58,387 --> 00:01:59,669
+instead.
+
+41
+00:01:59,669 --> 00:02:04,365
+For the symmetric grids in this section the two agree exactly;
+
+42
+00:02:04,365 --> 00:02:06,974
+where they do not — the edge detectors,
+
+43
+00:02:06,974 --> 00:02:10,278
+three episodes from now — the difference is a sign,
+
+44
+00:02:10,278 --> 00:02:11,800
+not a substance.
+
+45
+00:02:11,800 --> 00:02:15,735
+The arithmetic runs once per color channel: red, green,
+
+46
+00:02:15,735 --> 00:02:18,778
+and blue each take their own pass,
+
+47
+00:02:18,778 --> 00:02:22,452
+and the three sums recombine into the output pixel.
+
+48
+00:02:22,968 --> 00:02:26,903
+The fastest way to feel the machine is to watch four grids
+
+49
+00:02:26,903 --> 00:02:27,881
+work.
+
+50
+00:02:27,881 --> 00:02:31,685
+First, the identity: a single one in the center,
+
+51
+00:02:31,685 --> 00:02:33,794
+zeros everywhere else.
+
+52
+00:02:33,794 --> 00:02:37,946
+Second, the box blur: ones in all nine cells —
+
+53
+00:02:37,946 --> 00:02:40,272
+the plain average of the neighborhood,
+
+54
+00:02:40,272 --> 00:02:42,642
+the crudest blur there is.
+
+55
+00:02:42,642 --> 00:02:45,707
+Third, sharpen: five in the center,
+
+56
+00:02:45,707 --> 00:02:50,577
+minus ones on the four direct neighbors, zeros in the corners.
+
+57
+00:02:50,577 --> 00:02:53,990
+The center is amplified, the neighbors subtracted —
+
+58
+00:02:53,990 --> 00:02:57,946
+so edges, where a pixel disagrees with its neighbors,
+
+59
+00:02:57,946 --> 00:03:00,142
+get exaggerated.
+
+60
+00:03:00,142 --> 00:03:03,685
+Fourth, an edge kernel: four in the center,
+
+61
+00:03:03,685 --> 00:03:06,664
+minus ones on the neighbors around it.
+
+62
+00:03:06,664 --> 00:03:11,533
+On flat ground the sum cancels to zero and the output is black;
+
+63
+00:03:11,533 --> 00:03:15,338
+where brightness changes, the pixel lights up.
+
+64
+00:03:15,338 --> 00:03:17,577
+Four grids, four behaviors —
+
+65
+00:03:17,577 --> 00:03:21,033
+and the same table also holds the Gaussian blur
+
+66
+00:03:21,033 --> 00:03:23,294
+and the unsharp mask,
+
+67
+00:03:23,294 --> 00:03:25,859
+important enough to get episodes of their own.
+
+68
+00:03:26,439 --> 00:03:30,569
+Two housekeeping rules decide whether a kernel behaves.
+
+69
+00:03:30,569 --> 00:03:32,917
+The first is the sum of the weights.
+
+70
+00:03:32,917 --> 00:03:37,700
+Divide every weight by that sum — a step called normalization —
+
+71
+00:03:37,700 --> 00:03:40,896
+and the kernel preserves average brightness:
+
+72
+00:03:40,896 --> 00:03:44,526
+the box blur's nine ones become ninths.
+
+73
+00:03:44,526 --> 00:03:46,678
+The second rule is the border.
+
+74
+00:03:46,678 --> 00:03:49,243
+When the grid parks on an edge pixel,
+
+75
+00:03:49,243 --> 00:03:54,200
+some cells hang off the image, over pixels that do not exist.
+
+76
+00:03:54,200 --> 00:03:56,613
+Software answers in a handful of ways:
+
+77
+00:03:56,613 --> 00:03:59,613
+stretch the border pixels outward,
+
+78
+00:03:59,613 --> 00:04:03,461
+mirror the image at its edge, wrap to the opposite side,
+
+79
+00:04:03,461 --> 00:04:07,287
+or crop to the region the grid can fully cover.
+
+80
+00:04:07,287 --> 00:04:10,635
+The last housekeeping fact is cost.
+
+81
+00:04:10,635 --> 00:04:12,069
+A grid of width M
+
+82
+00:04:12,069 --> 00:04:17,026
+and height N costs M times N multiplications per pixel,
+
+83
+00:04:17,026 --> 00:04:20,200
+and big grids get expensive fast —
+
+84
+00:04:20,200 --> 00:04:24,309
+unless the grid splits into two one-dimensional passes,
+
+85
+00:04:24,309 --> 00:04:26,939
+which cost M plus N instead.
+
+86
+00:04:26,939 --> 00:04:31,135
+A kernel that splits that way is called separable.
+
+87
+00:04:31,135 --> 00:04:35,309
+The most useful kernel of all is separable, and it is next.

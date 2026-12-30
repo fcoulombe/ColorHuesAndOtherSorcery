@@ -1,0 +1,255 @@
+1
+00:00:10,000 --> 00:00:15,000
+La scatola di uno schermo dice: 100% DCI-P3.
+
+2
+00:00:15,000 --> 00:00:18,043
+Sembra una misurazione — un punteggio perfetto.
+
+3
+00:00:18,043 --> 00:00:23,870
+Ma 100% di cosa, misurato come, e confrontato con quale forma?
+
+4
+00:00:23,870 --> 00:00:28,051
+La copertura di gamut è l'ultima misurazione di questa sezione,
+
+5
+00:00:28,051 --> 00:00:30,978
+e quella citata spesso con meno carte.
+
+6
+00:00:30,978 --> 00:00:35,476
+Un gamut è l'insieme dei colori che un dispositivo può produrre —
+
+7
+00:00:35,476 --> 00:00:40,348
+sul diagramma di cromaticità, il triangolo dei suoi primari rosso, verde e blu.
+
+8
+00:00:40,348 --> 00:00:45,586
+La copertura chiede quanto di una qualche forma di riferimento quel triangolo
+
+9
+00:00:45,586 --> 00:00:46,022
+racchiude.
+
+10
+00:00:46,022 --> 00:00:49,217
+Il riferimento potrebbe essere il triangolo di un altro standard.
+
+11
+00:00:49,217 --> 00:00:53,261
+Potrebbe essere l'insieme dei colori che appaiono sulle superfici reali.
+
+12
+00:00:53,261 --> 00:00:59,243
+La risposta è una percentuale — ma cambia con il diagramma su cui la disegni,
+
+13
+00:00:59,243 --> 00:01:02,034
+con il contare l'area o il volume,
+
+14
+00:01:02,034 --> 00:01:06,022
+e con una confusione tra coprire una forma e sovrapporla.
+
+15
+00:01:06,022 --> 00:01:08,696
+Il numero sulla scatola non è una bugia.
+
+16
+00:01:08,696 --> 00:01:14,239
+È un riassunto con le condizioni tolte — e questa sezione le rimette.
+
+17
+00:01:15,306 --> 00:01:18,545
+La forma onesta non è un altro triangolo.
+
+18
+00:01:18,545 --> 00:01:24,035
+Nel 1980, Michael Pointer misurò le superfici — migliaia di campioni di vernice,
+
+19
+00:01:24,035 --> 00:01:30,371
+tessuto, pelle e fogliame — e tracciò il confine di tutto ciò che è apparso.
+
+20
+00:01:30,371 --> 00:01:34,328
+Il risultato, il gamut di Pointer, non è un triangolo.
+
+21
+00:01:34,328 --> 00:01:40,121
+È una macchia irregolare, larga nei ciani e nei verdi, pizzicata nei rossi,
+
+22
+00:01:40,121 --> 00:01:44,132
+perché il mondo non è obbligato a essere triangolare.
+
+23
+00:01:44,132 --> 00:01:51,686
+Contro quella forma, i triangoli segnano — nel diagramma xy CIE 1931,
+
+24
+00:01:51,686 --> 00:01:59,871
+secondo lo studio di TFTCentral: sRGB copre il 69,4% del gamut di Pointer.
+
+25
+00:01:59,871 --> 00:02:03,676
+DCI-P3 copre l'86,9%.
+
+26
+00:02:03,676 --> 00:02:04,436
+E Rec.
+
+27
+00:02:04,436 --> 00:02:11,784
+2020, il triangolo più largo, copre 99,9 — quasi ogni colore di superficie.
+
+28
+00:02:11,784 --> 00:02:14,100
+Rileggili con il riferimento nominato:
+
+29
+00:02:14,100 --> 00:02:21,048
+quasi un terzo dei colori del mondo sta fuori da sRGB, non perché siano esotici,
+
+30
+00:02:21,048 --> 00:02:23,828
+ma perché il triangolo è piccolo.
+
+31
+00:02:23,828 --> 00:02:26,023
+È a questo che serve la copertura.
+
+32
+00:02:26,023 --> 00:02:28,589
+Ora, i tre modi in cui può ingannare.
+
+33
+00:02:29,437 --> 00:02:32,785
+Primo: il diagramma mente per omissione.
+
+34
+00:02:32,785 --> 00:02:37,698
+Il grafico xy mostra solo la cromaticità — il colore con la luminosità tolta.
+
+35
+00:02:37,698 --> 00:02:43,841
+Un gamut è un solido tridimensionale che cresce e si restringe con la luminosità:
+
+36
+00:02:43,841 --> 00:02:47,350
+schermi con triangoli identici possono racchiudere volumi diversi.
+
+37
+00:02:47,350 --> 00:02:51,328
+Conta il volume, non l'area, e i numeri cambiano.
+
+38
+00:02:51,328 --> 00:02:54,198
+Secondo: il diagramma non è neutrale.
+
+39
+00:02:54,198 --> 00:02:59,506
+Il grafico xy allunga i verdi e schiaccia i blu,
+
+40
+00:02:59,506 --> 00:03:06,406
+così le aree pesano i colori in modo irregolare; ridisegnati nel diagramma u'v',
+
+41
+00:03:06,406 --> 00:03:13,836
+uniforme, le percentuali si muovono — DCI-P3 su Pointer si legge 86,9% in xy,
+
+42
+00:03:13,836 --> 00:03:15,959
+e 85,5 in u'v'.
+
+43
+00:03:15,959 --> 00:03:18,829
+Stesso schermo, stesso riferimento, numeri onesti,
+
+44
+00:03:18,829 --> 00:03:22,176
+che differiscono per la proiezione della mappa.
+
+45
+00:03:22,176 --> 00:03:26,350
+Terzo — quello sulla scatola — la copertura non è sovrapposizione.
+
+46
+00:03:26,350 --> 00:03:31,761
+Un triangolo può coprire il 90% di un gamut di riferimento mentre sporge,
+
+47
+00:03:31,761 --> 00:03:34,259
+spendendo colori che nessuno ha chiesto;
+
+48
+00:03:34,259 --> 00:03:40,086
+e una copertura al 100% non dice nulla sul territorio oltre il bordo del
+
+49
+00:03:40,086 --> 00:03:40,502
+riferimento.
+
+50
+00:03:40,502 --> 00:03:43,046
+La copertura conta ciò che è dentro.
+
+51
+00:03:43,046 --> 00:03:45,111
+È silenziosa su ciò che è fuori.
+
+52
+00:03:46,265 --> 00:03:53,613
+Leggi «100% DCI-P3» come un'affermazione le cui carte mancano per lo più.
+
+53
+00:03:53,613 --> 00:03:58,872
+Cento per cento dell'area del triangolo P3, nel diagramma xy,
+
+54
+00:03:58,872 --> 00:04:05,183
+dal test del produttore — un triangolo, non i colori del mondo;
+
+55
+00:04:05,183 --> 00:04:09,917
+contro le superfici di Pointer, quel punteggio è 86,9.
+
+56
+00:04:09,917 --> 00:04:12,569
+Niente di tutto ciò rende inutile la copertura.
+
+57
+00:04:12,569 --> 00:04:18,581
+La rende condizionale, come ogni misurazione: un delta E sotto una luce,
+
+58
+00:04:18,581 --> 00:04:23,091
+un PSNR su un'immagine, una corrispondenza per un osservatore.
+
+59
+00:04:23,091 --> 00:04:28,386
+Il numero onesto viaggia con il suo riferimento, il suo diagramma e il suo metodo;
+
+60
+00:04:28,386 --> 00:04:31,917
+senza di essi, la percentuale è un riassunto non controllato.
+
+61
+00:04:31,917 --> 00:04:36,258
+Questa serie lascia la misurazione con un'abitudine: chiedere cosa è stato misurato,
+
+62
+00:04:36,258 --> 00:04:40,961
+in quale spazio, sotto la luce di chi, per gli occhi di chi.
+
+63
+00:04:40,961 --> 00:04:42,222
+Il colore è complicato.
+
+64
+00:04:42,222 --> 00:04:48,178
+Misurato con cura, letto con sospetto, è almeno onestamente complicato.

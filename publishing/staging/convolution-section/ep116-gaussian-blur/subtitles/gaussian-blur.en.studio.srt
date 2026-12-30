@@ -1,0 +1,319 @@
+1
+00:00:10,000 --> 00:00:14,652
+Last episode's box blur gives every neighbor the same vote.
+
+2
+00:00:14,652 --> 00:00:17,717
+The Gaussian blur weights the vote by distance,
+
+3
+00:00:17,717 --> 00:00:20,913
+using the bell curve — the Gaussian function,
+
+4
+00:00:20,913 --> 00:00:23,630
+named for Carl Friedrich Gauss.
+
+5
+00:00:23,630 --> 00:00:27,652
+Picture a low hill parked over the pixel being replaced.
+
+6
+00:00:27,652 --> 00:00:32,326
+The center of the hill, the pixel itself, gets the tallest weight;
+
+7
+00:00:32,326 --> 00:00:36,261
+neighbors get less with every step away, and the fall is smooth,
+
+8
+00:00:36,261 --> 00:00:38,587
+with no cliff anywhere.
+
+9
+00:00:38,587 --> 00:00:41,630
+One number sets the hill's width: sigma.
+
+10
+00:00:41,630 --> 00:00:46,522
+Small sigma, a narrow hill, a gentle blur; large sigma,
+
+11
+00:00:46,522 --> 00:00:48,870
+a wide hill, a heavy one.
+
+12
+00:00:48,870 --> 00:00:52,478
+The hill is cut off where it has faded to almost nothing —
+
+13
+00:00:52,478 --> 00:00:54,761
+beyond about three sigma —
+
+14
+00:00:54,761 --> 00:00:57,870
+and the weights are scaled so they sum to one,
+
+15
+00:00:57,870 --> 00:01:00,913
+which keeps the image's brightness where it was.
+
+16
+00:01:00,913 --> 00:01:04,674
+The smallest version fits the three-by-three grid from last
+
+17
+00:01:04,674 --> 00:01:09,261
+episode's table: rows of one-two-one, two-four-two,
+
+18
+00:01:09,261 --> 00:01:12,522
+one-two-one, the whole grid divided by sixteen.
+
+19
+00:01:12,522 --> 00:01:15,739
+That little grid is the bell, sampled.
+
+20
+00:01:16,567 --> 00:01:20,197
+Why the trouble, when the box blur is simpler?
+
+21
+00:01:20,197 --> 00:01:23,263
+Because equal weights leave fingerprints.
+
+22
+00:01:23,263 --> 00:01:27,980
+A box gives a pixel two steps away exactly the say of the pixel
+
+23
+00:01:27,980 --> 00:01:31,741
+itself, then cuts to zero at the grid's edge —
+
+24
+00:01:31,741 --> 00:01:36,654
+and that hard cutoff shows up as blocky artifacts in the blur.
+
+25
+00:01:36,654 --> 00:01:41,263
+The bell has no cutoff: influence fades continuously —
+
+26
+00:01:41,263 --> 00:01:44,263
+the image seen through a translucent screen,
+
+27
+00:01:44,263 --> 00:01:47,176
+detail dissolved rather than diced.
+
+28
+00:01:47,176 --> 00:01:52,893
+A blur is a low-pass filter: it lets slow changes — broad shading,
+
+29
+00:01:52,893 --> 00:01:57,567
+large shapes — through, and removes fast ones: fine detail,
+
+30
+00:01:57,567 --> 00:01:59,480
+grain, noise.
+
+31
+00:01:59,480 --> 00:02:03,089
+The Gaussian's frequency response is another Gaussian —
+
+32
+00:02:03,089 --> 00:02:07,502
+the smoothest possible trade, with no ripples in it.
+
+33
+00:02:07,502 --> 00:02:09,502
+Sharp-edged filters ring,
+
+34
+00:02:09,502 --> 00:02:13,524
+overshooting beside strong edges; the Gaussian never rings,
+
+35
+00:02:13,524 --> 00:02:17,937
+because there is no sharp edge anywhere in its mathematics.
+
+36
+00:02:17,937 --> 00:02:23,610
+Better — not perfectly: across an edge, it still mixes both sides.
+
+37
+00:02:23,610 --> 00:02:27,110
+The filter that refuses to mix them closes this section.
+
+38
+00:02:28,007 --> 00:02:30,746
+A wide Gaussian sounds expensive.
+
+39
+00:02:30,746 --> 00:02:35,420
+A sigma of eight wants a grid some forty-nine cells across:
+
+40
+00:02:35,420 --> 00:02:40,311
+forty-nine squared, twenty-four hundred multiplications per pixel.
+
+41
+00:02:40,311 --> 00:02:43,681
+The rescue is the bell's neatest trick.
+
+42
+00:02:43,681 --> 00:02:46,594
+The two-dimensional Gaussian is the product of two
+
+43
+00:02:46,594 --> 00:02:50,159
+one-dimensional Gaussians, one per axis.
+
+44
+00:02:50,159 --> 00:02:53,529
+Blur every row with the one-dimensional bell,
+
+45
+00:02:53,529 --> 00:02:56,398
+then every column with the same bell:
+
+46
+00:02:56,398 --> 00:03:00,985
+the outcome is identical to the full two-dimensional convolution
+
+47
+00:03:00,985 --> 00:03:04,377
+— forty-nine plus forty-nine multiplications instead of
+
+48
+00:03:04,377 --> 00:03:06,398
+twenty-four hundred.
+
+49
+00:03:06,398 --> 00:03:09,703
+A kernel that splits this way is called separable,
+
+50
+00:03:09,703 --> 00:03:12,529
+and the Gaussian is its showcase.
+
+51
+00:03:12,529 --> 00:03:15,333
+Two bookkeeping gifts come with the bell.
+
+52
+00:03:15,333 --> 00:03:18,507
+Blurs compose by a Pythagorean rule:
+
+53
+00:03:18,507 --> 00:03:23,790
+a blur of six followed by a blur of eight equals a single blur of ten,
+
+54
+00:03:23,790 --> 00:03:26,246
+the radii adding as squares.
+
+55
+00:03:26,246 --> 00:03:30,746
+And since the kernel is computed from a formula, not stored,
+
+56
+00:03:30,746 --> 00:03:35,333
+one dial — sigma — is the entire user interface.
+
+57
+00:03:35,333 --> 00:03:39,029
+Every Gaussian blur control you have ever touched is
+
+58
+00:03:39,029 --> 00:03:41,594
+that one number, wearing a slider.
+
+59
+00:03:42,400 --> 00:03:46,422
+The Gaussian is the default blur of image software;
+
+60
+00:03:46,422 --> 00:03:48,487
+its jobs are quiet ones.
+
+61
+00:03:48,487 --> 00:03:53,465
+It is the standard noise reducer: grain is high-frequency,
+
+62
+00:03:53,465 --> 00:03:55,639
+the bell removes high frequencies,
+
+63
+00:03:55,639 --> 00:03:58,422
+and a noisy photograph comes out calmer —
+
+64
+00:03:58,422 --> 00:04:03,161
+at the honest price of the fine detail in the same band.
+
+65
+00:04:03,161 --> 00:04:05,639
+It prepares pictures for measurement:
+
+66
+00:04:05,639 --> 00:04:07,922
+edge detectors are derivative machines,
+
+67
+00:04:07,922 --> 00:04:10,943
+and derivatives amplify noise,
+
+68
+00:04:10,943 --> 00:04:14,922
+so the picture is blurred first and measured second —
+
+69
+00:04:14,922 --> 00:04:18,900
+blur and Laplacian together travel under one name,
+
+70
+00:04:18,900 --> 00:04:21,117
+the Laplacian of Gaussian.
+
+71
+00:04:21,117 --> 00:04:24,204
+It is the polite way to shrink an image:
+
+72
+00:04:24,204 --> 00:04:25,770
+blur before downsampling,
+
+73
+00:04:25,770 --> 00:04:30,596
+and detail the smaller grid cannot hold is removed cleanly,
+
+74
+00:04:30,596 --> 00:04:34,313
+instead of folding back as shimmering aliasing.
+
+75
+00:04:34,313 --> 00:04:36,357
+And it has one more job:
+
+76
+00:04:36,357 --> 00:04:40,900
+it is half of the most-used sharpening tool in existence.
+
+77
+00:04:40,900 --> 00:04:43,465
+Sharpening is built out of a blur —
+
+78
+00:04:43,465 --> 00:04:45,357
+out of the difference between a picture
+
+79
+00:04:45,357 --> 00:04:48,335
+and its Gaussian-blurred twin.
+
+80
+00:04:48,335 --> 00:04:50,748
+That difference is the next episode.

@@ -1,0 +1,287 @@
+1
+00:00:10,000 --> 00:00:14,017
+Esta série já usou a palavra filtro, para uma máquina diferente,
+
+2
+00:00:14,017 --> 00:00:17,304
+por isso a diferença vai para a mesa primeiro.
+
+3
+00:00:17,304 --> 00:00:20,311
+Os episódios de filtragem eram sobre amostragem:
+
+4
+00:00:20,311 --> 00:00:23,319
+um sinal existe entre as suas amostras,
+
+5
+00:00:23,319 --> 00:00:26,326
+e um filtro reconstrói os valores intermédios.
+
+6
+00:00:26,326 --> 00:00:29,543
+Um kernel de convolução não reconstrói nada.
+
+7
+00:00:29,543 --> 00:00:32,109
+A imagem já está toda lá.
+
+8
+00:00:32,109 --> 00:00:37,714
+Um kernel é uma pequena grelha de números — três por três é o tamanho comum —
+
+9
+00:00:37,714 --> 00:00:42,000
+e responde a uma pergunta mais estreita: o que deve este pixel tornar-se,
+
+10
+00:00:42,000 --> 00:00:43,978
+dados os pixels à volta dele?
+
+11
+00:00:43,978 --> 00:00:49,456
+Coloque a grelha sobre um pixel, multiplique cada vizinho pelo seu peso,
+
+12
+00:00:49,456 --> 00:00:50,826
+e some tudo.
+
+13
+00:00:50,826 --> 00:00:53,522
+Essa única soma é o novo pixel.
+
+14
+00:00:53,522 --> 00:00:58,962
+Então a grelha desliza um pixel e faz tudo outra vez — milhões de vezes,
+
+15
+00:00:58,962 --> 00:01:00,413
+uma para cada pixel.
+
+16
+00:01:00,413 --> 00:01:03,674
+A mesma grelha, os mesmos pesos, em todo o lado.
+
+17
+00:01:03,674 --> 00:01:08,065
+Essa é a máquina inteira: uma soma ponderada de uma vizinhança, repetida.
+
+18
+00:01:08,065 --> 00:01:13,174
+A grelha também é chamada matriz de convolução, ou máscara.
+
+19
+00:01:13,174 --> 00:01:17,131
+E ao escolher os pesos, escolhe o que a máquina faz —
+
+20
+00:01:17,131 --> 00:01:19,109
+onde vive o resto desta secção.
+
+21
+00:01:19,865 --> 00:01:22,561
+Olhe mais de perto uma paragem do deslize.
+
+22
+00:01:22,561 --> 00:01:25,657
+O kernel tem um centro, chamado a sua origem,
+
+23
+00:01:25,657 --> 00:01:28,408
+que pousa sobre o pixel a ser substituído.
+
+24
+00:01:28,408 --> 00:01:32,437
+Cada peso da grelha fica agora sobre um pixel de entrada:
+
+25
+00:01:32,437 --> 00:01:35,000
+o peso central sobre o próprio pixel,
+
+26
+00:01:35,000 --> 00:01:37,930
+os pesos dos cantos sobre os vizinhos diagonais.
+
+27
+00:01:37,930 --> 00:01:42,380
+Multiplique cada par, some os nove produtos, e a soma —
+
+28
+00:01:42,380 --> 00:01:47,235
+que pode ser qualquer número, incluindo um negativo — torna-se a saída.
+
+29
+00:01:47,235 --> 00:01:50,756
+Então tudo se repete no pixel seguinte.
+
+30
+00:01:50,756 --> 00:01:56,562
+Uma nota de honestidade, porque o nome promete mais do que as ferramentas entregam:
+
+31
+00:01:56,562 --> 00:02:01,952
+na matemática estrita, a convolução vira a grelha antes de multiplicar e somar.
+
+32
+00:02:01,952 --> 00:02:06,420
+A maioria do software de imagem salta a viragem em silêncio,
+
+33
+00:02:06,420 --> 00:02:09,669
+e calcula o que os matemáticos chamam correlação.
+
+34
+00:02:09,669 --> 00:02:13,582
+Para as grelhas simétricas desta secção, os dois coincidem exactamente;
+
+35
+00:02:13,582 --> 00:02:18,670
+onde não coincidem — os detectores de aresta, daqui a três episódios —
+
+36
+00:02:18,670 --> 00:02:21,800
+a diferença é um sinal, não uma substância.
+
+37
+00:02:21,800 --> 00:02:25,462
+A aritmética corre uma vez por canal de cor: o vermelho,
+
+38
+00:02:25,462 --> 00:02:29,456
+o verde e o azul fazem cada um a sua própria passagem,
+
+39
+00:02:29,456 --> 00:02:32,452
+e as três somas recombinam-se no pixel de saída.
+
+40
+00:02:32,968 --> 00:02:37,881
+A maneira mais rápida de sentir a máquina é ver quatro grelhas a trabalhar.
+
+41
+00:02:37,881 --> 00:02:43,794
+Primeira, a identidade: um único um no centro, zeros em todo o resto.
+
+42
+00:02:43,794 --> 00:02:48,411
+Segunda, a desfocagem de caixa: uns em todas as nove células —
+
+43
+00:02:48,411 --> 00:02:52,642
+a média simples da vizinhança, a desfocagem mais grosseira que existe.
+
+44
+00:02:52,642 --> 00:02:59,089
+Terceira, a nitidez: um cinco no centro, menos uns nos quatro vizinhos directos,
+
+45
+00:02:59,089 --> 00:03:00,577
+zeros nos cantos.
+
+46
+00:03:00,577 --> 00:03:06,043
+O centro é amplificado, os vizinhos subtraídos — por isso as arestas,
+
+47
+00:03:06,043 --> 00:03:10,142
+onde um pixel discorda dos seus vizinhos, são exageradas.
+
+48
+00:03:10,142 --> 00:03:16,664
+Quarta, um kernel de aresta: um quatro no centro, menos uns nos vizinhos à volta.
+
+49
+00:03:16,664 --> 00:03:24,037
+Em terreno plano a soma cancela para zero e a saída é preta; onde o brilho muda,
+
+50
+00:03:24,037 --> 00:03:25,338
+o pixel acende.
+
+51
+00:03:25,338 --> 00:03:27,217
+Quatro grelhas, quatro comportamentos —
+
+52
+00:03:27,217 --> 00:03:32,478
+e a mesma tabela também guarda a desfocagem gaussiana e a máscara de nitidez,
+
+53
+00:03:32,478 --> 00:03:35,859
+importantes o bastante para terem os seus próprios episódios.
+
+54
+00:03:36,439 --> 00:03:40,569
+Duas regras de manutenção decidem se um kernel se comporta.
+
+55
+00:03:40,569 --> 00:03:42,917
+A primeira é a soma dos pesos.
+
+56
+00:03:42,917 --> 00:03:47,892
+Divida cada peso por essa soma — um passo chamado normalização —
+
+57
+00:03:47,892 --> 00:03:50,794
+e o kernel preserva o brilho médio:
+
+58
+00:03:50,794 --> 00:03:54,526
+os nove uns da desfocagem de caixa tornam-se nonos.
+
+59
+00:03:54,526 --> 00:03:56,678
+A segunda regra é a borda.
+
+60
+00:03:56,678 --> 00:03:59,294
+Quando a grelha pousa num pixel da borda,
+
+61
+00:03:59,294 --> 00:04:02,564
+algumas das suas células ficam penduradas para fora da imagem,
+
+62
+00:04:02,564 --> 00:04:04,200
+sobre pixels que não existem.
+
+63
+00:04:04,200 --> 00:04:08,677
+O software responde de algumas maneiras: esticar os pixels da borda para fora,
+
+64
+00:04:08,677 --> 00:04:12,465
+espelhar a imagem na sua borda, envolver para o lado oposto,
+
+65
+00:04:12,465 --> 00:04:17,287
+ou recortar a saída para a região que a grelha pode cobrir por completo.
+
+66
+00:04:17,287 --> 00:04:20,635
+O último facto de manutenção é o custo.
+
+67
+00:04:20,635 --> 00:04:26,458
+Uma grelha de largura M e altura N custa M vezes N multiplicações por pixel,
+
+68
+00:04:26,458 --> 00:04:29,175
+e grelhas grandes ficam caras depressa —
+
+69
+00:04:29,175 --> 00:04:33,445
+a menos que a grelha se divida em duas passagens unidimensionais,
+
+70
+00:04:33,445 --> 00:04:36,939
+o que custa M mais N em vez disso.
+
+71
+00:04:36,939 --> 00:04:41,135
+Um kernel que se divide assim é chamado separável.
+
+72
+00:04:41,135 --> 00:04:45,309
+O kernel mais útil de todos é separável — e ele é o próximo.

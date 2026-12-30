@@ -1,0 +1,347 @@
+1
+00:00:00,000 --> 00:00:04,183
+L'épisode huit a terminé son passage sur la fusion par un avertissement :
+
+2
+00:00:04,183 --> 00:00:06,113
+fondez dans les valeurs stockées, encodées,
+
+3
+00:00:06,113 --> 00:00:08,365
+et les chevauchements translucides sortent trop sombres,
+
+4
+00:00:08,365 --> 00:00:11,261
+avec une frange visible là où ils se rencontrent.
+
+5
+00:00:11,261 --> 00:00:14,758
+Cet épisode retourne au bogue dans son autre demeure : la composition,
+
+6
+00:00:14,758 --> 00:00:19,130
+où les calques sont empilés à la main et la fusion est pondérée par l'alpha.
+
+7
+00:00:19,130 --> 00:00:22,565
+Les valeurs dans une image ordinaire ne sont pas de la lumière.
+
+8
+00:00:22,565 --> 00:00:25,238
+Elles sont encodées en gamma — compressées par une courbe de puissance afin
+
+9
+00:00:25,238 --> 00:00:27,912
+que peu de bits soient dépensés là où l'œil est le plus sensible,
+
+10
+00:00:27,912 --> 00:00:30,174
+le marché que cette série a conclu dès les épisodes SDR.
+
+11
+00:00:30,174 --> 00:00:33,528
+La composition n'est rien d'autre que de l'arithmétique :
+
+12
+00:00:33,528 --> 00:00:38,000
+des moyennes pondérées par la couverture, pixel après pixel, calque après calque.
+
+13
+00:00:38,000 --> 00:00:42,254
+Exécutez la moyenne sur les nombres encodés et chaque bord translucide,
+
+14
+00:00:42,254 --> 00:00:45,348
+chaque ombre douce, chaque chevauchement hérite de l'erreur.
+
+15
+00:00:46,059 --> 00:00:48,359
+Prenez le code du milieu : zéro virgule cinq,
+
+16
+00:00:48,359 --> 00:00:50,404
+cent vingt-huit sur un cadran huit bits —
+
+17
+00:00:50,404 --> 00:00:53,472
+la valeur que tout le monde appelle gris à cinquante pour cent.
+
+18
+00:00:53,472 --> 00:00:56,624
+Comme lumière, elle n'est rien de tel.
+
+19
+00:00:56,624 --> 00:00:59,086
+Défaites l'encodage, avec l'exposant habituel d'environ deux virgule deux,
+
+20
+00:00:59,086 --> 00:01:02,096
+et zéro virgule cinq devient environ zéro virgule deux deux :
+
+21
+00:01:02,096 --> 00:01:04,559
+environ un cinquième de la lumière, pas la moitié.
+
+22
+00:01:04,559 --> 00:01:08,986
+Une vraie moitié de la lumière s'encode à zéro virgule sept trois —
+
+23
+00:01:08,986 --> 00:01:10,689
+cent quatre-vingt-six sur le cadran.
+
+24
+00:01:10,689 --> 00:01:15,743
+La moitié de la lumière peut se construire à la main, sans aucune arithmétique :
+
+25
+00:01:15,743 --> 00:01:16,754
+un fin damier,
+
+26
+00:01:16,754 --> 00:01:20,461
+la moitié de ses cases pleinement allumées et l'autre moitié éteintes,
+
+27
+00:01:20,461 --> 00:01:23,494
+envoie exactement la moitié de la lumière, par construction.
+
+28
+00:01:23,494 --> 00:01:24,820
+Plissez les yeux devant lui.
+
+29
+00:01:24,820 --> 00:01:30,584
+Plisser les yeux brouille les cases ensemble, et votre œil reçoit leur moyenne —
+
+30
+00:01:30,584 --> 00:01:31,820
+un gris plat.
+
+31
+00:01:31,820 --> 00:01:34,233
+Ce gris n'est pas le code du milieu.
+
+32
+00:01:34,233 --> 00:01:38,342
+C'est la pastille la plus claire — celle à cent quatre-vingt-six.
+
+33
+00:01:38,342 --> 00:01:42,566
+Maintenant exécutez la composition la plus simple qui soit : noir et blanc,
+
+34
+00:01:42,566 --> 00:01:44,516
+à cinquante pour cent de couverture.
+
+35
+00:01:44,516 --> 00:01:48,593
+En lumière linéaire, la réponse est la moitié de la lumière,
+
+36
+00:01:48,593 --> 00:01:51,559
+qui se ré-encode pour l'affichage à cent quatre-vingt-six.
+
+37
+00:01:51,559 --> 00:01:55,885
+Faites plutôt la moyenne des codes encodés et la réponse est cent vingt-huit —
+
+38
+00:01:55,885 --> 00:01:57,739
+un mélange visiblement, mesurablement trop sombre,
+
+39
+00:01:57,739 --> 00:02:00,211
+plus sombre que la physique qu'il prétend mélanger.
+
+40
+00:02:00,211 --> 00:02:02,698
+Chaque dégradé, chaque bord anti-crénelé,
+
+41
+00:02:02,698 --> 00:02:07,175
+chaque pixel semi-transparent dans chaque composition est cette moyenne,
+
+42
+00:02:07,175 --> 00:02:08,668
+calculée quelque part.
+
+43
+00:02:09,466 --> 00:02:12,683
+La fusion opaque peut parfois cacher cette erreur.
+
+44
+00:02:12,683 --> 00:02:16,270
+L'alpha ne le peut pas, parce que l'alpha la vise.
+
+45
+00:02:16,270 --> 00:02:20,137
+Src-over pondère le premier plan par sa couverture et l'arrière-plan par ce
+
+46
+00:02:20,137 --> 00:02:24,649
+que le premier plan laisse ouvert — et quand les deux couleurs sont encodées,
+
+47
+00:02:24,649 --> 00:02:26,906
+les poids sont appliqués aux mauvaises quantités,
+
+48
+00:02:26,906 --> 00:02:29,162
+d'une quantité qui change avec la couverture.
+
+49
+00:02:29,162 --> 00:02:32,966
+À couverture pleine ou zéro, l'erreur s'évanouit.
+
+50
+00:02:32,966 --> 00:02:36,821
+Entre les deux — exactement là où vivent les bords, la fumée,
+
+51
+00:02:36,821 --> 00:02:41,640
+le verre et les ombres douces — elle culmine : le chevauchement sort trop sombre,
+
+52
+00:02:41,640 --> 00:02:43,246
+et sa teinte se déplace,
+
+53
+00:02:43,246 --> 00:02:47,423
+parce que l'erreur de chaque canal dépend des propres valeurs de ce canal.
+
+54
+00:02:47,423 --> 00:02:50,453
+La frange est la signature :
+
+55
+00:02:50,453 --> 00:02:53,988
+une couture sombre traçant chaque frontière translucide.
+
+56
+00:02:53,988 --> 00:02:55,957
+La prémultiplication est entraînée aussi —
+
+57
+00:02:55,957 --> 00:02:58,583
+multipliez la couleur par l'alpha dans l'espace gamma
+
+58
+00:02:58,583 --> 00:03:02,522
+et la couleur stockée est fausse avant même que la fusion commence,
+
+59
+00:03:02,522 --> 00:03:06,461
+et c'est pourquoi l'ordre correct est fixe : prémultiplier dans l'espace linéaire,
+
+60
+00:03:06,461 --> 00:03:07,118
+puis encoder.
+
+61
+00:03:07,118 --> 00:03:10,280
+Pourtant la composition dans l'espace gamma est partout,
+
+62
+00:03:10,280 --> 00:03:13,839
+parce que pendant des décennies c'était l'option abordable :
+
+63
+00:03:13,839 --> 00:03:18,187
+les pipelines huit bits ont été construits autour des valeurs stockées,
+
+64
+00:03:18,187 --> 00:03:20,164
+et l'erreur est polie —
+
+65
+00:03:20,164 --> 00:03:24,118
+elle assombrit et frange au lieu de briser l'image carrément.
+
+66
+00:03:24,118 --> 00:03:28,209
+Beaucoup de logiciels livrés fondent encore dans l'espace gamma à ce jour,
+
+67
+00:03:28,209 --> 00:03:30,596
+et leurs ombres douces portent la couture.
+
+68
+00:03:31,237 --> 00:03:34,585
+Décodez tout en lumière linéaire à l'entrée.
+
+69
+00:03:34,585 --> 00:03:38,172
+Composez là, dans des valeurs proportionnelles à la lumière.
+
+70
+00:03:38,172 --> 00:03:40,240
+Gardez les tampons de travail en virgule flottante,
+
+71
+00:03:40,240 --> 00:03:42,824
+où rien n'écrête et rien n'est arrondi en plein vol.
+
+72
+00:03:42,824 --> 00:03:47,063
+Encodez exactement une fois, à la fin, pour l'affichage.
+
+73
+00:03:47,063 --> 00:03:51,476
+Un canal reste en dehors de l'encodage : l'alpha lui-même.
+
+74
+00:03:51,476 --> 00:03:53,454
+L'alpha n'est pas une luminosité.
+
+75
+00:03:53,454 --> 00:03:56,571
+C'est une fraction de couverture — une quantité géométrique —
+
+76
+00:03:56,571 --> 00:03:59,377
+et il est transporté linéairement dans les deux mondes,
+
+77
+00:03:59,377 --> 00:04:03,117
+parce que l'encoder corromprait les poids que le pipeline existe pour protéger.
+
+78
+00:04:03,117 --> 00:04:05,114
+C'est pourquoi le monde moderne du rendu,
+
+79
+00:04:05,114 --> 00:04:09,392
+qui vit en virgule flottante linéaire par rapport à la scène de la première lumière
+
+80
+00:04:09,392 --> 00:04:12,815
+à la cartographie tonale finale, réussit la composition presque par accident —
+
+81
+00:04:12,815 --> 00:04:16,237
+et pourquoi l'éditeur huit bits, composant dans l'espace gamma, doit être éduqué.
+
+82
+00:04:16,237 --> 00:04:20,454
+Il y a six épisodes, l'alpha n'était que le nombre qui mélange.
+
+83
+00:04:20,454 --> 00:04:24,998
+Il s'avère être là où la couleur, la couverture et la lumière se rencontrent toutes.
+
+84
+00:04:24,998 --> 00:04:27,918
+Ce qui fait tourner ce pipeline pour gagner sa vie,
+
+85
+00:04:27,918 --> 00:04:31,422
+c'est là où la série va ensuite : Color in Software —
+
+86
+00:04:31,422 --> 00:04:33,466
+les outils gérés en couleur du métier,
+
+87
+00:04:33,466 --> 00:04:35,802
+en commençant par l'espace de couleur de travail.

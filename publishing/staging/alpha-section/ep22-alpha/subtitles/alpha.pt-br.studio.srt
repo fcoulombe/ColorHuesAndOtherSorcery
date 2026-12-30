@@ -1,0 +1,223 @@
+1
+00:00:10,000 --> 00:00:12,652
+Duas imagens têm de compartilhar um único pixel.
+
+2
+00:00:12,652 --> 00:00:15,130
+Um vidro pende sobre uma paisagem.
+
+3
+00:00:15,130 --> 00:00:17,674
+Uma janela flutua sobre a área de trabalho.
+
+4
+00:00:17,674 --> 00:00:22,391
+Nenhuma vence por completo — o pixel acaba sendo uma mistura das duas.
+
+5
+00:00:22,391 --> 00:00:24,348
+O que fixa as proporções?
+
+6
+00:00:24,348 --> 00:00:27,848
+Um número viaja com a imagem da frente: o alfa.
+
+7
+00:00:27,848 --> 00:00:30,565
+O alfa vai de zero a um.
+
+8
+00:00:30,565 --> 00:00:33,983
+Zero significa que o pixel é totalmente transparente —
+
+9
+00:00:33,983 --> 00:00:36,261
+nada dele chega à imagem final.
+
+10
+00:00:36,261 --> 00:00:41,043
+Um significa totalmente opaco — ele cobre completamente o que está atrás dele.
+
+11
+00:00:41,043 --> 00:00:45,935
+E tudo no meio é parcial: metade ali, um quarto ali.
+
+12
+00:00:45,935 --> 00:00:49,065
+RGB diz o que um pixel é.
+
+13
+00:00:49,065 --> 00:00:52,957
+O alfa diz se, e quanto, ele aparece.
+
+14
+00:00:53,684 --> 00:00:56,771
+O alfa é mais do que um botão de transparência.
+
+15
+00:00:56,771 --> 00:01:00,685
+Vidro, fumaça e sombra não são formas com bordas duras,
+
+16
+00:01:00,685 --> 00:01:06,554
+mas ainda deixam passar parte do que está atrás e adicionam parte de si mesmos.
+
+17
+00:01:06,554 --> 00:01:09,054
+Um único número comanda tudo isso.
+
+18
+00:01:09,054 --> 00:01:14,491
+A cor de um pixel diz que luz ele carrega: tanto de vermelho, tanto de verde,
+
+19
+00:01:14,491 --> 00:01:15,510
+tanto de azul.
+
+20
+00:01:15,510 --> 00:01:20,023
+O alfa é um quarto número, guardado ao lado da cor,
+
+21
+00:01:20,023 --> 00:01:24,945
+e responde a uma pergunta diferente: quanto deste pixel está realmente ali?
+
+22
+00:01:24,945 --> 00:01:31,278
+Em um arquivo de oito bits, essa escala tem duzentos e cinquenta e seis passos,
+
+23
+00:01:31,278 --> 00:01:34,656
+e os quatro canais viajam juntos tão rotineiramente
+
+24
+00:01:34,656 --> 00:01:40,988
+que o pacote tem um nome próprio: RGBA, o A pegando carona atrás da cor.
+
+25
+00:01:41,720 --> 00:01:45,169
+Compositores de cinema mantinham esse registro antes dos computadores:
+
+26
+00:01:45,169 --> 00:01:50,151
+cada elemento filmado para um composto carregava um matte dizendo onde o elemento
+
+27
+00:01:50,151 --> 00:01:52,068
+estava e onde não estava.
+
+28
+00:01:52,068 --> 00:01:55,959
+O alfa é esse matte, guardado para cada pixel.
+
+29
+00:01:55,959 --> 00:01:59,941
+O canal alfa foi introduzido no final dos anos setenta,
+
+30
+00:01:59,941 --> 00:02:04,323
+no Laboratório de Computação Gráfica do New York Institute of Technology,
+
+31
+00:02:04,323 --> 00:02:07,111
+por Alvy Ray Smith e Ed Catmull.
+
+32
+00:02:07,111 --> 00:02:09,571
+Smith explicou o nome mais tarde:
+
+33
+00:02:09,571 --> 00:02:15,312
+a fórmula clássica de interpolação escreve a mistura com a letra grega alfa —
+
+34
+00:02:15,312 --> 00:02:19,003
+alfa vezes A, mais um menos alfa vezes B.
+
+35
+00:02:19,003 --> 00:02:23,233
+Compor uma imagem sobre outra é exatamente essa interpolação —
+
+36
+00:02:23,233 --> 00:02:29,155
+então o valor que a controla, guardado por pixel, tomou o nome da letra.
+
+37
+00:02:29,155 --> 00:02:31,379
+Em mil novecentos e oitenta e quatro,
+
+38
+00:02:31,379 --> 00:02:35,191
+Thomas Porter e Tom Duff deram à ideia sua álgebra completa —
+
+39
+00:02:35,191 --> 00:02:37,416
+o assunto do episódio vinte e quatro.
+
+40
+00:02:37,416 --> 00:02:42,646
+Mas tudo nessa álgebra se apoia neste único número: uma resposta guardada,
+
+41
+00:02:42,646 --> 00:02:46,133
+por pixel, à pergunta de quanto há ali.
+
+42
+00:02:46,865 --> 00:02:51,713
+O alfa parece simples, e o problema começa com uma escolha que ele força.
+
+43
+00:02:51,713 --> 00:02:56,213
+Quando um pixel está só metade ali e sua cor é verde,
+
+44
+00:02:56,213 --> 00:02:59,213
+o que exatamente os canais de cor guardam?
+
+45
+00:02:59,213 --> 00:03:04,509
+Uma resposta: a própria cor, com força total, com o alfa mantido separado —
+
+46
+00:03:04,509 --> 00:03:08,669
+o verde que a superfície teria se você a visse inteira.
+
+47
+00:03:08,669 --> 00:03:13,517
+Isso se chama alfa direto, e é assim que o PNG o guarda.
+
+48
+00:03:13,517 --> 00:03:19,854
+A outra resposta: a cor já escalada pelo seu alfa — verde com metade da força,
+
+49
+00:03:19,854 --> 00:03:22,626
+porque só metade dele jamais será vista.
+
+50
+00:03:22,626 --> 00:03:28,561
+Isso é o alfa pré-multiplicado, e indústrias inteiras o guardam assim.
+
+51
+00:03:28,561 --> 00:03:31,295
+Os dois parecem idênticos em uma prateleira e
+
+52
+00:03:31,295 --> 00:03:34,029
+se comportam de forma diferente na matemática —
+
+53
+00:03:34,029 --> 00:03:37,104
+o episódio vinte e cinco é dedicado à diferença.
+
+54
+00:03:37,104 --> 00:03:42,995
+Se cada pixel sabe quanto dele está ali, em que ordem você empilha as camadas?
+
+55
+00:03:42,995 --> 00:03:46,187
+Pintores responderam isso séculos antes dos computadores —
+
+56
+00:03:46,187 --> 00:03:49,778
+e o próximo episódio pega emprestado o método deles.

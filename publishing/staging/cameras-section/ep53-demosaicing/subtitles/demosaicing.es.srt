@@ -1,0 +1,199 @@
+1
+00:00:00,000 --> 00:00:03,620
+Abre una captura en bruto antes de cualquier procesamiento
+
+2
+00:00:03,620 --> 00:00:07,239
+y no hay ninguna fotografía — solo el mosaico:
+
+3
+00:00:07,239 --> 00:00:12,467
+cada fotositio guarda el brillo de un solo color, rojo aquí, verde allá,
+
+4
+00:00:12,467 --> 00:00:13,674
+azul más lejos.
+
+5
+00:00:13,674 --> 00:00:16,478
+Un píxel terminado necesita los tres.
+
+6
+00:00:16,478 --> 00:00:22,623
+Así que dos de los tres valores de cada píxel faltan, y faltan siguiendo un patrón:
+
+7
+00:00:22,623 --> 00:00:28,000
+un sitio rojo tiene vecinos verdes en cuatro lados y azules en las diagonales.
+
+8
+00:00:28,000 --> 00:00:30,372
+El demosaicing es la reconstrucción —
+
+9
+00:00:30,372 --> 00:00:35,512
+el conjunto de algoritmos que estima los dos colores ausentes en cada fotositio,
+
+10
+00:00:35,512 --> 00:00:40,652
+convirtiendo un tablero de mediciones en la imagen continua que el ojo espera.
+
+11
+00:00:41,351 --> 00:00:44,308
+La estimación más simple es un promedio.
+
+12
+00:00:44,308 --> 00:00:47,720
+Para hallar el valor verde en un fotositio rojo,
+
+13
+00:00:47,720 --> 00:00:50,753
+promedia los cuatro vecinos verdes que lo rodean;
+
+14
+00:00:50,753 --> 00:00:53,786
+el azul viene de los cuatro azules diagonales.
+
+15
+00:00:53,786 --> 00:00:59,636
+Eso es el demosaicing bilineal, y funciona porque el mundo es localmente suave —
+
+16
+00:00:59,636 --> 00:01:05,068
+una superficie rara vez cambia de color entre un fotositio y el siguiente.
+
+17
+00:01:05,068 --> 00:01:09,514
+El verde es el canal fácil: fue muestreado con el doble de densidad,
+
+18
+00:01:09,514 --> 00:01:12,250
+así que su reconstrucción es casi una formalidad,
+
+19
+00:01:12,250 --> 00:01:14,986
+y con ella el detalle de la imagen,
+
+20
+00:01:14,986 --> 00:01:19,090
+ya que el detalle cabalga sobre la luminancia alimentada por el verde.
+
+21
+00:01:19,090 --> 00:01:23,994
+El rojo y el azul, muestreados a la mitad de densidad, vuelven más suaves —
+
+22
+00:01:23,994 --> 00:01:27,590
+el primer indicio de que esta reconstrucción tiene modos de fallo.
+
+23
+00:01:28,287 --> 00:01:33,265
+Promediar falla exactamente donde la imagen se pone interesante: en los bordes.
+
+24
+00:01:33,265 --> 00:01:37,523
+Mezcla a través de una frontera dura y la estimación inventa colores
+
+25
+00:01:37,523 --> 00:01:39,298
+que nunca estuvieron allí —
+
+26
+00:01:39,298 --> 00:01:43,557
+franjas de color falso a lo largo de bordes de alto contraste,
+
+27
+00:01:43,557 --> 00:01:47,461
+y una cremallera de tintes alternos arrastrándose por las líneas rectas.
+
+28
+00:01:47,461 --> 00:01:51,091
+Los mejores algoritmos se niegan a promediar a ciegas.
+
+29
+00:01:51,091 --> 00:01:56,139
+Miden los gradientes alrededor de cada sitio e interpolan a lo largo de un borde,
+
+30
+00:01:56,139 --> 00:02:00,852
+nunca a través de él, de modo que la frontera sobrevive a la reconstrucción.
+
+31
+00:02:00,852 --> 00:02:03,816
+El detalle fino y repetitivo derrota incluso eso:
+
+32
+00:02:03,816 --> 00:02:08,634
+fotografía el tejido de una tela cerca de la frecuencia propia del patrón
+
+33
+00:02:08,634 --> 00:02:12,340
+y las dos rejillas baten entre sí en muaré —
+
+34
+00:02:12,340 --> 00:02:16,417
+ondulaciones arcoíris que no pertenecen a ningún hilo de la tela.
+
+35
+00:02:16,417 --> 00:02:21,584
+Por eso muchas cámaras colocan un filtro paso bajo óptico sobre el sensor,
+
+36
+00:02:21,584 --> 00:02:23,175
+un ligero desenfoque deliberado,
+
+37
+00:02:23,175 --> 00:02:27,548
+intercambiando un susurro de nitidez por el silencio de los artefactos.
+
+38
+00:02:28,250 --> 00:02:33,641
+Nada de esto es visible en la imagen terminada, y todo está ahí dentro.
+
+39
+00:02:33,641 --> 00:02:38,619
+Cada JPEG que una cámara ha escrito alguna vez pasó por un demosaicing —
+
+40
+00:02:38,619 --> 00:02:43,242
+en el procesador de la cámara si la toma se guardó como JPEG,
+
+41
+00:02:43,242 --> 00:02:46,443
+en un convertidor si se guardó en bruto —
+
+42
+00:02:46,443 --> 00:02:51,777
+y la calidad de ese único paso está escrita en los bordes de todo lo
+
+43
+00:02:51,777 --> 00:02:52,489
+que fotografías.
+
+44
+00:02:52,489 --> 00:02:57,082
+Dos convertidores alimentados con el mismo archivo bruto devolverán imágenes
+
+45
+00:02:57,082 --> 00:02:58,001
+visiblemente diferentes,
+
+46
+00:02:58,001 --> 00:03:03,054
+porque las mediciones son fijas pero las estimaciones son una elección.
+
+47
+00:03:03,054 --> 00:03:07,054
+El sensor propone; el demosaicing dispone.
+
+48
+00:03:07,054 --> 00:03:11,532
+Y hay una manera de conservar la propuesta misma, intacta,
+
+49
+00:03:11,532 --> 00:03:13,772
+y hacer las elecciones después.
+
+50
+00:03:13,772 --> 00:03:17,837
+A continuación: el archivo que guarda el mosaico — el raw de la cámara.

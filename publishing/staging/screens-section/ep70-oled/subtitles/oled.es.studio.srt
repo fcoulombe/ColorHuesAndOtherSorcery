@@ -1,0 +1,275 @@
+1
+00:00:10,000 --> 00:00:13,457
+OLED tira la retroiluminación.
+
+2
+00:00:13,457 --> 00:00:17,565
+El nombre lo deletrea: diodo orgánico emisor de luz.
+
+3
+00:00:17,565 --> 00:00:20,726
+Los productores de luz son compuestos orgánicos:
+
+4
+00:00:20,726 --> 00:00:23,435
+películas de carbono entre dos electrodos.
+
+5
+00:00:23,435 --> 00:00:28,522
+Pasa corriente a través de uno y sus moléculas devuelven la energía como luz.
+
+6
+00:00:28,522 --> 00:00:32,275
+Ninguna lámpara detrás de la imagen, ningún obturador delante de ella:
+
+7
+00:00:32,275 --> 00:00:36,370
+las dos cosas que necesitaba el LCD del Episodio sesenta y ocho.
+
+8
+00:00:36,370 --> 00:00:41,645
+Cada subpíxel es su propia luz: encendido por su propia corriente,
+
+9
+00:00:41,645 --> 00:00:44,522
+atenuado al bajarla, apagado al retirarla.
+
+10
+00:00:44,522 --> 00:00:49,761
+Apagado es realmente apagado: sin brillo, sin gris, sin luz en absoluto.
+
+11
+00:00:49,761 --> 00:00:54,366
+Su negro es negro perfecto, su contraste está fijado píxel a píxel,
+
+12
+00:00:54,366 --> 00:00:58,587
+y una estrella puede arder a un píxel de la oscuridad.
+
+13
+00:00:58,587 --> 00:01:04,662
+La respuesta es casi instantánea: nada se retuerce ni se desenrolla: microsegundos,
+
+14
+00:01:04,662 --> 00:01:05,674
+no milisegundos.
+
+15
+00:01:05,674 --> 00:01:08,674
+Hacer tu propia luz es el regalo, y la factura.
+
+16
+00:01:09,257 --> 00:01:12,163
+Los paneles de televisión vienen en dos arquitecturas,
+
+17
+00:01:12,163 --> 00:01:14,344
+divididas por cómo crean el color.
+
+18
+00:01:14,344 --> 00:01:19,822
+La más antigua y más común es WRGB: OLED blanco.
+
+19
+00:01:19,822 --> 00:01:23,974
+Ningún subpíxel empieza siendo de color; todos empiezan siendo blancos.
+
+20
+00:01:23,974 --> 00:01:28,525
+El blanco se elabora a partir de emisores azules y amarillos, mezclándose en blanco;
+
+21
+00:01:28,525 --> 00:01:31,127
+los paneles más nuevos lo disponen en tándem.
+
+22
+00:01:31,127 --> 00:01:36,616
+Los filtros sobre tres de ellos conservan solo su parte del blanco y tiran el resto.
+
+23
+00:01:36,616 --> 00:01:42,369
+El cuarto se salta el filtro y muestra el propio blanco: el truco del brillo:
+
+24
+00:01:42,369 --> 00:01:45,822
+la luz sin filtrar llega entera, mucho más brillante.
+
+25
+00:01:45,822 --> 00:01:48,866
+Pero la luz blanca no lleva saturación.
+
+26
+00:01:48,866 --> 00:01:53,090
+Cuanto más brillo pide la imagen, más aporta el subpíxel blanco,
+
+27
+00:01:53,090 --> 00:01:56,931
+y más se diluyen los colores saturados hacia el pastel.
+
+28
+00:01:56,931 --> 00:02:00,947
+El volumen de color — los colores que quedan a medida que sube el brillo —
+
+29
+00:02:00,947 --> 00:02:02,453
+se estrecha en la parte superior.
+
+30
+00:02:02,453 --> 00:02:04,457
+Ese es el mecanismo del lavado:
+
+31
+00:02:04,457 --> 00:02:08,800
+el brillo comprado con blanco es brillo que el color no puede gastar.
+
+32
+00:02:09,513 --> 00:02:14,861
+El QD-OLED de Samsung Display olvida el blanco por completo.
+
+33
+00:02:14,861 --> 00:02:21,209
+Cada subpíxel empieza en azul: los emisores OLED azules, la luz de mayor energía.
+
+34
+00:02:21,209 --> 00:02:24,296
+Los subpíxeles azules muestran esa luz tal cual es.
+
+35
+00:02:24,296 --> 00:02:27,591
+Los subpíxeles rojos y verdes llevan puntos cuánticos —
+
+36
+00:02:27,591 --> 00:02:30,887
+los cristales ajustados por tamaño del episodio QLED —
+
+37
+00:02:30,887 --> 00:02:36,013
+que beben la luz azul y la reemiten, en rojo puro o verde puro.
+
+38
+00:02:36,013 --> 00:02:41,143
+Nada se filtra: la conversión cambia el color en lugar de tirar la luz.
+
+39
+00:02:41,143 --> 00:02:46,883
+Así que los colores suben con el brillo, todavía saturados: el rojo es todo rojo,
+
+40
+00:02:46,883 --> 00:02:48,796
+por conversión, no un rescate.
+
+41
+00:02:48,796 --> 00:02:52,670
+El volumen de color se mantiene abierto en la parte superior,
+
+42
+00:02:52,670 --> 00:02:54,078
+donde WRGB se estrecha.
+
+43
+00:02:54,078 --> 00:02:59,706
+Esa fue la separación que el Episodio sesenta y nueve dejó pendiente:
+
+44
+00:02:59,706 --> 00:03:02,990
+QLED gasta sus puntos purificando una retroiluminación;
+
+45
+00:03:02,990 --> 00:03:08,149
+QD-OLED les da un OLED para convertir: sin retroiluminación, sin filtros,
+
+46
+00:03:08,149 --> 00:03:09,556
+sin subpíxel blanco.
+
+47
+00:03:10,204 --> 00:03:12,791
+Ambas arquitecturas comparten un mismo presupuesto.
+
+48
+00:03:12,791 --> 00:03:15,074
+Iluminar unos pocos píxeles cuesta poco;
+
+49
+00:03:15,074 --> 00:03:18,878
+iluminar todos cuesta potencia y calor en todo el panel.
+
+50
+00:03:18,878 --> 00:03:21,733
+Eso es ABL, el limitador automático de brillo:
+
+51
+00:03:21,733 --> 00:03:24,231
+a medida que crece la parte brillante,
+
+52
+00:03:24,231 --> 00:03:27,443
+el panel atenúa todo para mantenerse en el presupuesto.
+
+53
+00:03:27,443 --> 00:03:31,498
+El brillo titular es un número de ventana pequeña — un haz de antorcha,
+
+54
+00:03:31,498 --> 00:03:35,552
+una estrella — mientras que el blanco a pantalla completa se asienta más bajo.
+
+55
+00:03:35,552 --> 00:03:40,764
+Los ingenieros contraatacan con pilas en tándem y una matriz de microlentes, MLA —
+
+56
+00:03:40,764 --> 00:03:44,487
+miles de millones de lentes que liberan la luz atrapada.
+
+57
+00:03:44,487 --> 00:03:47,247
+Ese mismo gasto es la razón por la que el panel se desgasta.
+
+58
+00:03:47,247 --> 00:03:50,034
+Un emisor envejece con la corriente que ha transportado:
+
+59
+00:03:50,034 --> 00:03:54,987
+si se le exige más y durante más tiempo, se desvanece más rápido que sus vecinos.
+
+60
+00:03:54,987 --> 00:04:00,465
+Mantén una forma brillante en un solo lugar y esos píxeles se quedan atrás,
+
+61
+00:04:00,465 --> 00:04:04,378
+dejando un fantasma: burn-in, envejecimiento diferencial que nunca se borra.
+
+62
+00:04:04,378 --> 00:04:07,334
+Los emisores azules envejecen más rápido que todos.
+
+63
+00:04:07,334 --> 00:04:11,042
+Las defensas son tareas de mantenimiento: desplazamiento de píxeles,
+
+64
+00:04:11,042 --> 00:04:15,574
+atenuación de logotipos y ciclos de compensación que igualan el desgaste.
+
+65
+00:04:15,574 --> 00:04:21,354
+LG Display fabrica los paneles WRGB de la mayoría de los televisores;
+
+66
+00:04:21,354 --> 00:04:27,134
+Samsung Display fabrica todos los QD-OLED; y los teléfonos usan emisores rojos,
+
+67
+00:04:27,134 --> 00:04:30,987
+verdes y azules sobre una matriz activa, AMOLED.
+
+68
+00:04:30,987 --> 00:04:31,797
+A continuación,
+
+69
+00:04:31,797 --> 00:04:36,247
+dos tecnologías que prometen el mismo truco sin el desgaste orgánico.

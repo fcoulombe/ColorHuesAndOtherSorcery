@@ -1,0 +1,319 @@
+1
+00:00:00,000 --> 00:00:03,674
+Episode Eight ended with a warning: blend in the stored,
+
+2
+00:00:03,674 --> 00:00:08,152
+encoded values, and translucent overlaps come out too dark,
+
+3
+00:00:08,152 --> 00:00:11,261
+with a visible fringe where they meet.
+
+4
+00:00:11,261 --> 00:00:15,217
+This episode returns to the bug in its other home: compositing,
+
+5
+00:00:15,217 --> 00:00:19,130
+where layers are stacked and blended by alpha.
+
+6
+00:00:19,130 --> 00:00:22,565
+The values in an ordinary image are not light.
+
+7
+00:00:22,565 --> 00:00:26,043
+They are gamma-encoded — compressed by a power curve
+
+8
+00:00:26,043 --> 00:00:30,174
+that spends few bits where the eye is most sensitive.
+
+9
+00:00:30,174 --> 00:00:32,957
+Compositing is nothing but arithmetic:
+
+10
+00:00:32,957 --> 00:00:38,000
+coverage-weighted averages, pixel after pixel, layer after layer.
+
+11
+00:00:38,000 --> 00:00:40,478
+Run the averaging on the encoded numbers
+
+12
+00:00:40,478 --> 00:00:42,848
+and every translucent edge,
+
+13
+00:00:42,848 --> 00:00:45,348
+every soft shadow inherits the error.
+
+14
+00:00:46,059 --> 00:00:49,711
+Take the middle code: point five, one twenty-eight —
+
+15
+00:00:49,711 --> 00:00:53,472
+the value everyone calls fifty percent gray.
+
+16
+00:00:53,472 --> 00:00:56,624
+As light, it is nothing of the kind.
+
+17
+00:00:56,624 --> 00:01:01,602
+Undo the encoding and point five becomes roughly point two two:
+
+18
+00:01:01,602 --> 00:01:04,559
+about a fifth of the light, not a half.
+
+19
+00:01:04,559 --> 00:01:08,472
+A true half of the light encodes to point seven three —
+
+20
+00:01:08,472 --> 00:01:10,689
+one eighty-six on the dial.
+
+21
+00:01:10,689 --> 00:01:14,929
+Half the light can be built by hand, with no arithmetic at all:
+
+22
+00:01:14,929 --> 00:01:19,494
+a fine checkerboard, half its squares full on and half off,
+
+23
+00:01:19,494 --> 00:01:23,494
+sends out exactly half the light, by construction.
+
+24
+00:01:23,494 --> 00:01:24,820
+Squint at it.
+
+25
+00:01:24,820 --> 00:01:26,994
+Squinting blurs the squares together,
+
+26
+00:01:26,994 --> 00:01:31,820
+and your eye receives their average — one flat gray.
+
+27
+00:01:31,820 --> 00:01:34,233
+That gray is not the middle code.
+
+28
+00:01:34,233 --> 00:01:38,342
+It is the brighter patch — the one at one eighty-six.
+
+29
+00:01:38,342 --> 00:01:42,276
+Now run the simplest composite there is: black and white,
+
+30
+00:01:42,276 --> 00:01:44,516
+at fifty percent coverage.
+
+31
+00:01:44,516 --> 00:01:47,472
+In linear light the answer is half the light,
+
+32
+00:01:47,472 --> 00:01:51,559
+which re-encodes for display as one eighty-six.
+
+33
+00:01:51,559 --> 00:01:54,385
+Average the encoded codes instead
+
+34
+00:01:54,385 --> 00:01:57,798
+and the answer is one twenty-eight — visibly,
+
+35
+00:01:57,798 --> 00:02:00,211
+measurably too dark.
+
+36
+00:02:00,211 --> 00:02:03,689
+Every gradient, every anti-aliased edge,
+
+37
+00:02:03,689 --> 00:02:07,124
+every semi-transparent pixel is this average,
+
+38
+00:02:07,124 --> 00:02:08,668
+computed somewhere.
+
+39
+00:02:09,466 --> 00:02:12,683
+Opaque blending can sometimes hide this error.
+
+40
+00:02:12,683 --> 00:02:16,270
+Alpha cannot, because alpha aims it.
+
+41
+00:02:16,270 --> 00:02:19,662
+Src-over weights the foreground by its coverage
+
+42
+00:02:19,662 --> 00:02:23,640
+and the background by what the foreground leaves open —
+
+43
+00:02:23,640 --> 00:02:26,118
+and when both colors are encoded,
+
+44
+00:02:26,118 --> 00:02:29,162
+those weights land on the wrong quantities.
+
+45
+00:02:29,162 --> 00:02:32,966
+At full or zero coverage, the error vanishes.
+
+46
+00:02:32,966 --> 00:02:36,423
+In between — exactly where edges, smoke,
+
+47
+00:02:36,423 --> 00:02:39,770
+glass and soft shadows live — it peaks:
+
+48
+00:02:39,770 --> 00:02:43,401
+the overlap comes out too dark, and its hue shifts,
+
+49
+00:02:43,401 --> 00:02:47,423
+because each channel errs by its own amount.
+
+50
+00:02:47,423 --> 00:02:49,466
+The fringe is the signature:
+
+51
+00:02:49,466 --> 00:02:53,988
+a dark seam tracing every translucent boundary.
+
+52
+00:02:53,988 --> 00:02:56,314
+Premultiplication is pulled in too:
+
+53
+00:02:56,314 --> 00:02:58,727
+multiply by alpha in gamma space
+
+54
+00:02:58,727 --> 00:03:03,140
+and the stored color is wrong before blending starts —
+
+55
+00:03:03,140 --> 00:03:07,118
+so premultiply in linear space, then encode.
+
+56
+00:03:07,118 --> 00:03:09,901
+Yet gamma-space compositing is everywhere,
+
+57
+00:03:09,901 --> 00:03:14,009
+because for decades it was the affordable option:
+
+58
+00:03:14,009 --> 00:03:17,075
+eight-bit pipelines were built around the stored values,
+
+59
+00:03:17,075 --> 00:03:19,640
+and the error is polite —
+
+60
+00:03:19,640 --> 00:03:24,118
+it darkens and fringes rather than breaking the picture.
+
+61
+00:03:24,118 --> 00:03:27,662
+Much shipped software blends in gamma space to this day,
+
+62
+00:03:27,662 --> 00:03:30,596
+and its soft shadows carry the seam.
+
+63
+00:03:31,237 --> 00:03:34,585
+Decode everything to linear light on the way in.
+
+64
+00:03:34,585 --> 00:03:38,172
+Composite there, in values proportional to light.
+
+65
+00:03:38,172 --> 00:03:42,824
+Keep the working buffers in float, where nothing clips mid-flight.
+
+66
+00:03:42,824 --> 00:03:47,063
+Encode exactly once, at the end, for the display.
+
+67
+00:03:47,063 --> 00:03:51,476
+One channel stays out of the encoding: alpha itself.
+
+68
+00:03:51,476 --> 00:03:53,454
+Alpha is not a brightness.
+
+69
+00:03:53,454 --> 00:03:56,976
+It is a fraction of coverage — a geometric quantity —
+
+70
+00:03:56,976 --> 00:03:59,628
+carried linearly in both worlds,
+
+71
+00:03:59,628 --> 00:04:03,117
+because encoding it would corrupt the weights.
+
+72
+00:04:03,117 --> 00:04:07,954
+This is why the modern rendering world, living in scene-linear float,
+
+73
+00:04:07,954 --> 00:04:10,737
+gets compositing right by accident —
+
+74
+00:04:10,737 --> 00:04:14,650
+and why the eight-bit editor, compositing in gamma space,
+
+75
+00:04:14,650 --> 00:04:16,237
+has to be taught.
+
+76
+00:04:16,237 --> 00:04:20,454
+Six episodes ago, alpha was just the number that blends.
+
+77
+00:04:20,454 --> 00:04:24,998
+It turns out to be where color, coverage and light all meet.
+
+78
+00:04:24,998 --> 00:04:28,498
+What runs this pipeline for a living is where the series goes
+
+79
+00:04:28,498 --> 00:04:33,259
+next: Color in Software — the color-managed tools of the trade,
+
+80
+00:04:33,259 --> 00:04:35,802
+beginning with the working color space.

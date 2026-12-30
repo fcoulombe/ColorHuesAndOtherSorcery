@@ -1,0 +1,219 @@
+1
+00:00:00,000 --> 00:00:05,239
+For decades, video has traveled as YCbCr: one brightness signal,
+
+2
+00:00:05,239 --> 00:00:08,804
+called luma, plus two color differences.
+
+3
+00:00:08,804 --> 00:00:11,783
+That bargain was built for standard dynamic range,
+
+4
+00:00:11,783 --> 00:00:15,065
+where luma is made from gamma-encoded red,
+
+5
+00:00:15,065 --> 00:00:16,543
+green and blue.
+
+6
+00:00:16,543 --> 00:00:21,304
+At HDR brightness, in the wide BT.2020 gamut,
+
+7
+00:00:21,304 --> 00:00:24,283
+the bargain leaks: change only a pixel's color,
+
+8
+00:00:24,283 --> 00:00:27,000
+and its luma moves too.
+
+9
+00:00:27,000 --> 00:00:30,196
+So when a codec subsamples or compresses the color,
+
+10
+00:00:30,196 --> 00:00:33,500
+brightness errors ride along — edges shimmer,
+
+11
+00:00:33,500 --> 00:00:36,935
+and saturated colors dim or flare.
+
+12
+00:00:36,935 --> 00:00:41,109
+Dolby Laboratories rebuilt the split for HDR television,
+
+13
+00:00:41,109 --> 00:00:44,609
+starting from a space designed around the eye.
+
+14
+00:00:44,609 --> 00:00:50,022
+The result, adopted into BT.2100 in 2016, is ICtCp.
+
+15
+00:00:51,391 --> 00:00:55,043
+The transform starts where vision starts: linear RGB,
+
+16
+00:00:55,043 --> 00:01:01,500
+in BT.2020 primaries, passes through a matrix into LMS —
+
+17
+00:01:01,500 --> 00:01:04,565
+signals modeled on the three cone types.
+
+18
+00:01:04,565 --> 00:01:08,587
+That matrix mixes in a deliberate four percent crosstalk,
+
+19
+00:01:08,587 --> 00:01:11,913
+tuned to keep lines of constant hue straighter.
+
+20
+00:01:11,913 --> 00:01:16,565
+Then PQ — SMPTE ST 2084 —
+
+21
+00:01:16,565 --> 00:01:22,130
+or HLG is applied to each cone signal, not to R, G and B.
+
+22
+00:01:22,130 --> 00:01:27,630
+A second matrix rotates them into I, for intensity; CT,
+
+23
+00:01:27,630 --> 00:01:33,761
+the blue-yellow tritan axis; and CP, the red-green protan axis.
+
+24
+00:01:33,761 --> 00:01:39,174
+I is exactly one half of L′ plus one half of M′.
+
+25
+00:01:39,174 --> 00:01:41,391
+I runs from zero to one;
+
+26
+00:01:41,391 --> 00:01:46,478
+CT and CP run from minus one half to plus one half —
+
+27
+00:01:46,478 --> 00:01:48,761
+the ranges codecs already expect.
+
+28
+00:01:49,508 --> 00:01:52,530
+Because intensity is built from the cone signals,
+
+29
+00:01:52,530 --> 00:01:55,030
+it holds nearly all the brightness:
+
+30
+00:01:55,030 --> 00:01:57,628
+change a color while holding I fixed,
+
+31
+00:01:57,628 --> 00:02:00,312
+and the brightness barely moves.
+
+32
+00:02:00,312 --> 00:02:04,247
+That is near-constant luminance — the property luma never had,
+
+33
+00:02:04,247 --> 00:02:09,334
+because luma is a weighted sum taken after gamma encoding.
+
+34
+00:02:09,334 --> 00:02:12,551
+The payoff appears where video gets squeezed:
+
+35
+00:02:12,551 --> 00:02:16,758
+subsample CT and CP down to 4:2:0,
+
+36
+00:02:16,758 --> 00:02:18,856
+and the brightness structure survives
+
+37
+00:02:18,856 --> 00:02:21,399
+while only the color softens.
+
+38
+00:02:21,399 --> 00:02:23,095
+Compression gets the same help,
+
+39
+00:02:23,095 --> 00:02:27,899
+because bits spent on intensity buy real detail instead of
+
+40
+00:02:27,899 --> 00:02:31,138
+repairing color that leaked into brightness.
+
+41
+00:02:31,138 --> 00:02:37,182
+And the shape is familiar: like YCbCr, it supports 4:4:4,
+
+42
+00:02:37,182 --> 00:02:39,834
+4:2:2 and 4:2:0 sampling,
+
+43
+00:02:39,834 --> 00:02:43,030
+so existing codec machinery can carry it.
+
+44
+00:02:43,780 --> 00:02:50,910
+The same separation makes a ruler: Delta E ITP, from BT.2124.
+
+45
+00:02:50,910 --> 00:02:56,106
+Scale CT by one half — the scaled space is ITP —
+
+46
+00:02:56,106 --> 00:02:57,497
+take the straight-line distance,
+
+47
+00:02:57,497 --> 00:03:00,780
+and multiply by seven hundred and twenty.
+
+48
+00:03:00,780 --> 00:03:01,910
+On that scale,
+
+49
+00:03:01,910 --> 00:03:06,671
+a value around one is about one just-noticeable difference.
+
+50
+00:03:06,671 --> 00:03:10,650
+In practice you will rarely meet it as a broadcast format:
+
+51
+00:03:10,650 --> 00:03:13,867
+it did not replace YCbCr on the air.
+
+52
+00:03:13,867 --> 00:03:18,476
+It lives inside pipelines and measurement — and in family:
+
+53
+00:03:18,476 --> 00:03:24,454
+Dolby Vision Profile 5 carries a relative, IPTPQc2.
+
+54
+00:03:24,454 --> 00:03:30,910
+No accident: ICtCp is IPT rebuilt for HDR television —
+
+55
+00:03:30,910 --> 00:03:33,193
+the next episode goes back to the original.

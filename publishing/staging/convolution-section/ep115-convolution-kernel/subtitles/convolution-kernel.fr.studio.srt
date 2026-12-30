@@ -1,0 +1,307 @@
+1
+00:00:10,000 --> 00:00:13,811
+Cette série a déjà utilisé le mot filtre, pour une autre machine,
+
+2
+00:00:13,811 --> 00:00:17,304
+alors la différence est mise sur la table dès le départ.
+
+3
+00:00:17,304 --> 00:00:20,741
+Les épisodes sur le filtrage parlaient d'échantillonnage :
+
+4
+00:00:20,741 --> 00:00:23,319
+un signal existe entre ses échantillons,
+
+5
+00:00:23,319 --> 00:00:26,326
+et un filtre reconstruit les valeurs intermédiaires.
+
+6
+00:00:26,326 --> 00:00:29,543
+Un noyau de convolution ne reconstruit rien.
+
+7
+00:00:29,543 --> 00:00:32,109
+L'image est déjà entièrement là.
+
+8
+00:00:32,109 --> 00:00:37,283
+Un noyau est une petite grille de nombres — trois par trois est la taille courante —
+
+9
+00:00:37,283 --> 00:00:41,543
+et il répond à une question plus étroite : que doit devenir ce pixel,
+
+10
+00:00:41,543 --> 00:00:43,978
+étant donné les pixels autour de lui ?
+
+11
+00:00:43,978 --> 00:00:49,114
+Placez la grille sur un pixel, multipliez chaque voisin par son poids,
+
+12
+00:00:49,114 --> 00:00:50,826
+et additionnez le tout.
+
+13
+00:00:50,826 --> 00:00:53,522
+Cette somme unique est le nouveau pixel.
+
+14
+00:00:53,522 --> 00:00:58,499
+Puis la grille glisse d'un pixel et recommence — des millions de fois,
+
+15
+00:00:58,499 --> 00:01:00,413
+une fois pour chaque pixel.
+
+16
+00:01:00,413 --> 00:01:03,674
+Même grille, mêmes poids, partout.
+
+17
+00:01:03,674 --> 00:01:08,065
+C'est toute la machine : une somme pondérée d'un voisinage, répétée.
+
+18
+00:01:08,065 --> 00:01:13,174
+La grille s'appelle aussi matrice de convolution, ou masque.
+
+19
+00:01:13,174 --> 00:01:16,848
+Et en choisissant les poids, vous choisissez ce que fait la machine —
+
+20
+00:01:16,848 --> 00:01:19,109
+là où vit le reste de cette section.
+
+21
+00:01:19,865 --> 00:01:22,561
+Regardez de plus près un arrêt du glissement.
+
+22
+00:01:22,561 --> 00:01:25,160
+Le noyau a un centre, appelé son origine,
+
+23
+00:01:25,160 --> 00:01:28,408
+qui se place sur le pixel en train d'être remplacé.
+
+24
+00:01:28,408 --> 00:01:32,640
+Chaque poids de la grille repose maintenant sur un pixel d'entrée :
+
+25
+00:01:32,640 --> 00:01:35,109
+le poids central sur le pixel lui-même,
+
+26
+00:01:35,109 --> 00:01:37,930
+les poids des coins sur les voisins diagonaux.
+
+27
+00:01:37,930 --> 00:01:41,867
+Multipliez chaque paire, additionnez les neuf produits, et la somme —
+
+28
+00:01:41,867 --> 00:01:46,162
+qui peut être n'importe quel nombre, y compris un nombre négatif —
+
+29
+00:01:46,162 --> 00:01:47,235
+devient la sortie.
+
+30
+00:01:47,235 --> 00:01:50,756
+Puis tout recommence au pixel suivant.
+
+31
+00:01:50,756 --> 00:01:56,933
+Une note d'honnêteté, parce que le nom promet plus que ce que les outils livrent :
+
+32
+00:01:56,933 --> 00:01:58,092
+en mathématiques strictes,
+
+33
+00:01:58,092 --> 00:02:01,952
+la convolution retourne la grille avant la multiplication et l'addition.
+
+34
+00:02:01,952 --> 00:02:05,811
+La plupart des logiciels d'image sautent discrètement le retournement,
+
+35
+00:02:05,811 --> 00:02:09,669
+et calculent ce que les mathématiciens appellent une corrélation.
+
+36
+00:02:09,669 --> 00:02:13,713
+Pour les grilles symétriques de cette section, les deux coïncident exactement ;
+
+37
+00:02:13,713 --> 00:02:19,104
+là où ce n'est pas le cas — les détecteurs de contours, dans trois épisodes —
+
+38
+00:02:19,104 --> 00:02:21,800
+la différence est un signe, pas une substance.
+
+39
+00:02:21,800 --> 00:02:25,462
+L'arithmétique s'exécute une fois par canal de couleur : le rouge,
+
+40
+00:02:25,462 --> 00:02:28,791
+le vert et le bleu font chacun leur propre passage,
+
+41
+00:02:28,791 --> 00:02:32,452
+et les trois sommes se recombinent dans le pixel de sortie.
+
+42
+00:02:32,968 --> 00:02:37,554
+La façon la plus rapide de sentir la machine est de regarder quatre grilles
+
+43
+00:02:37,554 --> 00:02:37,881
+travailler.
+
+44
+00:02:37,881 --> 00:02:43,794
+Premièrement, l'identité : un seul un au centre, des zéros partout ailleurs.
+
+45
+00:02:43,794 --> 00:02:48,218
+Deuxièmement, le flou boîte : des uns dans les neuf cellules —
+
+46
+00:02:48,218 --> 00:02:52,642
+la moyenne simple du voisinage, le flou le plus grossier qui soit.
+
+47
+00:02:52,642 --> 00:02:55,420
+Troisièmement, l'accentuation : un cinq au centre,
+
+48
+00:02:55,420 --> 00:03:00,577
+des moins un sur les quatre voisins directs, des zéros dans les coins.
+
+49
+00:03:00,577 --> 00:03:05,152
+Le centre est amplifié, les voisins soustraits — alors les contours,
+
+50
+00:03:05,152 --> 00:03:10,142
+là où un pixel n'est pas d'accord avec ses voisins, sont exagérés.
+
+51
+00:03:10,142 --> 00:03:13,979
+Quatrièmement, un noyau de contours : un quatre au centre,
+
+52
+00:03:13,979 --> 00:03:16,664
+des moins un sur les voisins autour.
+
+53
+00:03:16,664 --> 00:03:22,321
+Sur un terrain plat, la somme s'annule à zéro et la sortie est noire ;
+
+54
+00:03:22,321 --> 00:03:25,338
+là où la luminosité change, le pixel s'allume.
+
+55
+00:03:25,338 --> 00:03:27,442
+Quatre grilles, quatre comportements —
+
+56
+00:03:27,442 --> 00:03:32,913
+et la même table contient aussi le flou gaussien et le masque flou,
+
+57
+00:03:32,913 --> 00:03:35,859
+assez importants pour avoir leurs propres épisodes.
+
+58
+00:03:36,439 --> 00:03:40,569
+Deux règles d'entretien décident si un noyau se comporte bien.
+
+59
+00:03:40,569 --> 00:03:42,917
+La première est la somme des poids.
+
+60
+00:03:42,917 --> 00:03:47,720
+Divisez chaque poids par cette somme — une étape appelée normalisation —
+
+61
+00:03:47,720 --> 00:03:50,923
+et le noyau préserve la luminosité moyenne :
+
+62
+00:03:50,923 --> 00:03:54,526
+les neuf uns du flou boîte deviennent des neuvièmes.
+
+63
+00:03:54,526 --> 00:03:56,678
+La deuxième règle est le bord.
+
+64
+00:03:56,678 --> 00:03:59,948
+Quand la grille se place sur un pixel de bord,
+
+65
+00:03:59,948 --> 00:04:02,237
+certaines de ses cellules dépassent de l'image,
+
+66
+00:04:02,237 --> 00:04:04,200
+au-dessus de pixels qui n'existent pas.
+
+67
+00:04:04,200 --> 00:04:06,744
+Les logiciels répondent de quelques façons :
+
+68
+00:04:06,744 --> 00:04:11,107
+étirer les pixels du bord vers l'extérieur, refléter l'image à son bord,
+
+69
+00:04:11,107 --> 00:04:12,561
+boucler de l'autre côté,
+
+70
+00:04:12,561 --> 00:04:17,287
+ou rogner la sortie à la région que la grille peut couvrir entièrement.
+
+71
+00:04:17,287 --> 00:04:20,635
+Le dernier fait d'entretien est le coût.
+
+72
+00:04:20,635 --> 00:04:26,563
+Une grille de largeur M et de hauteur N coûte M fois N multiplications par pixel,
+
+73
+00:04:26,563 --> 00:04:29,528
+et les grandes grilles deviennent vite coûteuses —
+
+74
+00:04:29,528 --> 00:04:33,604
+à moins que la grille se sépare en deux passages unidimensionnels,
+
+75
+00:04:33,604 --> 00:04:36,939
+ce qui coûte M plus N à la place.
+
+76
+00:04:36,939 --> 00:04:41,135
+Un noyau qui se sépare ainsi s'appelle séparable.
+
+77
+00:04:41,135 --> 00:04:45,309
+Le noyau le plus utile de tous est séparable — et c'est le prochain.

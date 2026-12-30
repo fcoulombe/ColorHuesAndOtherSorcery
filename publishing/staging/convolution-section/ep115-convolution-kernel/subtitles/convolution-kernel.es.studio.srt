@@ -1,0 +1,299 @@
+1
+00:00:10,000 --> 00:00:14,017
+Esta serie ya usó la palabra filtro, para una máquina distinta,
+
+2
+00:00:14,017 --> 00:00:17,304
+así que la diferencia va sobre la mesa primero.
+
+3
+00:00:17,304 --> 00:00:20,462
+Los episodios de filtrado trataban del muestreo:
+
+4
+00:00:20,462 --> 00:00:23,168
+una señal existe entre sus muestras,
+
+5
+00:00:23,168 --> 00:00:26,326
+y un filtro reconstruye los valores intermedios.
+
+6
+00:00:26,326 --> 00:00:29,543
+Un núcleo de convolución no reconstruye nada.
+
+7
+00:00:29,543 --> 00:00:32,109
+La imagen ya está completa.
+
+8
+00:00:32,109 --> 00:00:38,044
+Un núcleo es una pequeña cuadrícula de números — tres por tres es el tamaño común —
+
+9
+00:00:38,044 --> 00:00:41,883
+y responde una pregunta más estrecha: ¿qué debe ser este píxel,
+
+10
+00:00:41,883 --> 00:00:43,978
+dados los píxeles que lo rodean?
+
+11
+00:00:43,978 --> 00:00:46,717
+Estaciona la cuadrícula sobre un píxel,
+
+12
+00:00:46,717 --> 00:00:50,826
+multiplica cada vecino por su peso y súmalo todo.
+
+13
+00:00:50,826 --> 00:00:53,522
+Esa única suma es el píxel nuevo.
+
+14
+00:00:53,522 --> 00:00:59,035
+Luego la cuadrícula se desliza un píxel y lo hace otra vez — millones de veces,
+
+15
+00:00:59,035 --> 00:01:00,413
+una por cada píxel.
+
+16
+00:01:00,413 --> 00:01:03,674
+La misma cuadrícula, los mismos pesos, en todas partes.
+
+17
+00:01:03,674 --> 00:01:08,065
+Esa es toda la máquina: una suma ponderada de un vecindario, repetida.
+
+18
+00:01:08,065 --> 00:01:13,174
+La cuadrícula también se llama matriz de convolución, o máscara.
+
+19
+00:01:13,174 --> 00:01:16,922
+Y al elegir los pesos, eliges lo que hace la máquina —
+
+20
+00:01:16,922 --> 00:01:19,109
+donde vive el resto de esta sección.
+
+21
+00:01:19,865 --> 00:01:22,561
+Mira más de cerca una parada del deslizamiento.
+
+22
+00:01:22,561 --> 00:01:25,160
+El núcleo tiene un centro, llamado su origen,
+
+23
+00:01:25,160 --> 00:01:28,408
+que se estaciona sobre el píxel que se está reemplazando.
+
+24
+00:01:28,408 --> 00:01:32,489
+Cada peso de la cuadrícula queda ahora sobre un píxel de entrada:
+
+25
+00:01:32,489 --> 00:01:34,870
+el peso central sobre el píxel mismo,
+
+26
+00:01:34,870 --> 00:01:37,930
+los pesos de las esquinas sobre los vecinos diagonales.
+
+27
+00:01:37,930 --> 00:01:42,024
+Multiplica cada par, suma los nueve productos, y la suma —
+
+28
+00:01:42,024 --> 00:01:47,235
+que puede ser cualquier número, incluido uno negativo — se convierte en la salida.
+
+29
+00:01:47,235 --> 00:01:50,756
+Luego todo se repite en el píxel siguiente.
+
+30
+00:01:50,756 --> 00:01:52,356
+Una nota de honestidad,
+
+31
+00:01:52,356 --> 00:01:56,754
+porque el nombre promete más de lo que las herramientas entregan:
+
+32
+00:01:56,754 --> 00:01:57,954
+en matemática estricta,
+
+33
+00:01:57,954 --> 00:02:01,952
+la convolución voltea la cuadrícula antes de multiplicar y sumar.
+
+34
+00:02:01,952 --> 00:02:06,362
+La mayoría del software de imagen se salta el volteo en silencio,
+
+35
+00:02:06,362 --> 00:02:09,669
+y calcula lo que los matemáticos llaman una correlación.
+
+36
+00:02:09,669 --> 00:02:13,713
+Para las cuadrículas simétricas de esta sección, ambas coinciden exactamente;
+
+37
+00:02:13,713 --> 00:02:18,565
+donde no — los detectores de bordes, dentro de tres episodios —
+
+38
+00:02:18,565 --> 00:02:21,800
+la diferencia es un signo, no una sustancia.
+
+39
+00:02:21,800 --> 00:02:25,560
+La aritmética se ejecuta una vez por canal de color: el rojo,
+
+40
+00:02:25,560 --> 00:02:29,006
+el verde y el azul hacen cada uno su propio paso,
+
+41
+00:02:29,006 --> 00:02:32,452
+y las tres sumas se recombinan en el píxel de salida.
+
+42
+00:02:32,968 --> 00:02:37,881
+La manera más rápida de sentir la máquina es ver trabajar cuatro cuadrículas.
+
+43
+00:02:37,881 --> 00:02:43,794
+Primera, la identidad: un solo uno en el centro, ceros en todas las demás partes.
+
+44
+00:02:43,794 --> 00:02:48,218
+Segunda, el desenfoque de caja: unos en las nueve celdas —
+
+45
+00:02:48,218 --> 00:02:52,642
+el promedio simple del vecindario, el desenfoque más burdo que existe.
+
+46
+00:02:52,642 --> 00:02:55,983
+Tercera, el enfoque: un cinco en el centro,
+
+47
+00:02:55,983 --> 00:03:00,577
+menos unos en los cuatro vecinos directos, ceros en las esquinas.
+
+48
+00:03:00,577 --> 00:03:05,360
+El centro se amplifica, los vecinos se restan — así los bordes,
+
+49
+00:03:05,360 --> 00:03:10,142
+donde un píxel no está de acuerdo con sus vecinos, se exageran.
+
+50
+00:03:10,142 --> 00:03:13,766
+Cuarta, un núcleo de bordes: un cuatro en el centro,
+
+51
+00:03:13,766 --> 00:03:16,664
+menos unos en los vecinos que lo rodean.
+
+52
+00:03:16,664 --> 00:03:22,184
+En terreno plano la suma se cancela a cero y la salida es negra;
+
+53
+00:03:22,184 --> 00:03:25,338
+donde cambia el brillo, el píxel se enciende.
+
+54
+00:03:25,338 --> 00:03:27,287
+Cuatro cuadrículas, cuatro comportamientos —
+
+55
+00:03:27,287 --> 00:03:32,742
+y la misma tabla también contiene el desenfoque gaussiano y la máscara de enfoque,
+
+56
+00:03:32,742 --> 00:03:35,859
+lo bastante importantes para tener sus propios episodios.
+
+57
+00:03:36,439 --> 00:03:40,569
+Dos reglas de mantenimiento deciden si un núcleo se comporta.
+
+58
+00:03:40,569 --> 00:03:42,917
+La primera es la suma de los pesos.
+
+59
+00:03:42,917 --> 00:03:47,720
+Divide cada peso por esa suma — un paso llamado normalización —
+
+60
+00:03:47,720 --> 00:03:50,523
+y el núcleo preserva el brillo promedio:
+
+61
+00:03:50,523 --> 00:03:54,526
+los nueve unos del desenfoque de caja se vuelven novenos.
+
+62
+00:03:54,526 --> 00:03:56,678
+La segunda regla es el borde.
+
+63
+00:03:56,678 --> 00:03:59,812
+Cuando la cuadrícula se estaciona en un píxel del borde,
+
+64
+00:03:59,812 --> 00:04:04,200
+algunas de sus celdas quedan fuera de la imagen, sobre píxeles que no existen.
+
+65
+00:04:04,200 --> 00:04:06,610
+El software responde de unas pocas maneras:
+
+66
+00:04:06,610 --> 00:04:11,088
+estirar los píxeles del borde hacia afuera, reflejar la imagen en su borde,
+
+67
+00:04:11,088 --> 00:04:12,465
+envolver al lado opuesto,
+
+68
+00:04:12,465 --> 00:04:17,287
+o recortar la salida a la región que la cuadrícula puede cubrir por completo.
+
+69
+00:04:17,287 --> 00:04:20,635
+El último hecho de mantenimiento es el costo.
+
+70
+00:04:20,635 --> 00:04:26,193
+Una cuadrícula de ancho M y alto N cuesta M por N multiplicaciones por píxel,
+
+71
+00:04:26,193 --> 00:04:29,528
+y las cuadrículas grandes se vuelven caras rápido —
+
+72
+00:04:29,528 --> 00:04:33,604
+a menos que la cuadrícula se divida en dos pasadas unidimensionales,
+
+73
+00:04:33,604 --> 00:04:36,939
+lo que cuesta M más N en su lugar.
+
+74
+00:04:36,939 --> 00:04:41,135
+Un núcleo que se divide así se llama separable.
+
+75
+00:04:41,135 --> 00:04:45,309
+El núcleo más útil de todos es separable — y es el siguiente.

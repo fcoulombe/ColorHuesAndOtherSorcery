@@ -1,0 +1,283 @@
+1
+00:00:00,000 --> 00:00:05,218
+Doce episodios de pantallas, y cada tecnología comparte un defecto silencioso:
+
+2
+00:00:05,218 --> 00:00:10,435
+ninguna unidad es igual a otra, y ninguna es exactamente correcta.
+
+3
+00:00:10,435 --> 00:00:14,717
+El blanco de un panel se inclina cálido; el siguiente se inclina frío.
+
+4
+00:00:14,717 --> 00:00:17,963
+Los tonos medios quedan oscuros, un primario se sobrepasa,
+
+5
+00:00:17,963 --> 00:00:20,848
+y los paneles derivan a medida que envejecen.
+
+6
+00:00:20,848 --> 00:00:23,826
+Los números de la caja describen la tecnología.
+
+7
+00:00:23,826 --> 00:00:28,304
+No describen tu unidad, en tu habitación, hoy.
+
+8
+00:00:28,304 --> 00:00:30,039
+La calibración es la solución:
+
+9
+00:00:30,039 --> 00:00:34,895
+ajustar la pantalla hasta que coincida con un objetivo, y luego medir de nuevo,
+
+10
+00:00:34,895 --> 00:00:36,630
+para probar que lo hizo.
+
+11
+00:00:36,630 --> 00:00:39,362
+Su compañera es la creación de perfiles:
+
+12
+00:00:39,362 --> 00:00:42,875
+medir la pantalla y escribirla como un perfil ICC,
+
+13
+00:00:42,875 --> 00:00:45,217
+para que el software pueda traducir.
+
+14
+00:00:45,217 --> 00:00:47,674
+La calibración cambia la pantalla.
+
+15
+00:00:47,674 --> 00:00:49,848
+Un perfil la describe.
+
+16
+00:00:49,848 --> 00:00:53,642
+Confunde los dos, y obtienes el fracaso más común:
+
+17
+00:00:53,642 --> 00:00:57,435
+una descripción perfecta de una pantalla nunca ajustada correctamente.
+
+18
+00:00:57,435 --> 00:01:00,783
+El perfil tendrá su propio episodio más adelante en la serie.
+
+19
+00:01:00,783 --> 00:01:03,848
+Este trata del ajuste, y de la comprobación.
+
+20
+00:01:04,691 --> 00:01:08,387
+Un objetivo son tres elecciones y un brillo.
+
+21
+00:01:08,387 --> 00:01:13,821
+Primero, el punto blanco: D65, el ancla de todo neutro.
+
+22
+00:01:13,821 --> 00:01:19,800
+Segundo, la curva de tono, la EOTF: cómo los valores de código se convierten en luz.
+
+23
+00:01:19,800 --> 00:01:26,666
+Para la mayoría de las pantallas, la curva sRGB; para transmisión, BT.1886;
+
+24
+00:01:26,666 --> 00:01:32,387
+para HDR, PQ, absoluta, en candelas, no relativa al panel.
+
+25
+00:01:32,387 --> 00:01:35,778
+Tercero, la gama: sRGB, Rec.
+
+26
+00:01:35,778 --> 00:01:40,561
+709, o DCI-P3, según el destino.
+
+27
+00:01:40,561 --> 00:01:45,582
+Y el brillo: cien candelas por metro cuadrado en una habitación poco iluminada,
+
+28
+00:01:45,582 --> 00:01:47,126
+más en una brillante.
+
+29
+00:01:47,126 --> 00:01:50,561
+El objetivo pertenece al trabajo, no al gusto.
+
+30
+00:01:50,561 --> 00:01:54,843
+Luego la primera pasada no cuesta nada: los controles de la pantalla.
+
+31
+00:01:54,843 --> 00:01:59,262
+El brillo fija el nivel de negro, el contraste fija el nivel de blanco,
+
+32
+00:01:59,262 --> 00:02:02,734
+y los controles de color llevan el punto blanco al objetivo.
+
+33
+00:02:02,734 --> 00:02:07,778
+Acércate a mano: cada corrección que el software se salta es precisión conservada.
+
+34
+00:02:08,557 --> 00:02:12,923
+Nada de esto puede juzgarse a ojo: la calibración necesita un medidor,
+
+35
+00:02:12,923 --> 00:02:15,470
+y los medidores vienen en dos tipos.
+
+36
+00:02:15,470 --> 00:02:19,140
+Un colorímetro lee la luz a través de tres filtros
+
+37
+00:02:19,140 --> 00:02:21,709
+que imitan las tres respuestas del ojo.
+
+38
+00:02:21,709 --> 00:02:25,992
+Nunca aprende el espectro; aprende tres sumas.
+
+39
+00:02:25,992 --> 00:02:28,690
+Rápido, barato y fuerte en la oscuridad:
+
+40
+00:02:28,690 --> 00:02:31,774
+donde las pantallas son más difíciles de juzgar.
+
+41
+00:02:31,774 --> 00:02:35,927
+Pero sus filtros suponen cómo es la luz de una pantalla.
+
+42
+00:02:35,927 --> 00:02:41,052
+Muéstrale los picos de un punto cuántico o de un primario OLED,
+
+43
+00:02:41,052 --> 00:02:44,470
+y sus sumas caen mal, reportadas con confianza.
+
+44
+00:02:44,470 --> 00:02:45,354
+La reparación:
+
+45
+00:02:45,354 --> 00:02:50,658
+un espectro medido de la familia de pantallas reajusta las matemáticas del
+
+46
+00:02:50,658 --> 00:02:51,100
+colorímetro.
+
+47
+00:02:51,100 --> 00:02:54,405
+El segundo tipo de medidor hace esa medición.
+
+48
+00:02:54,405 --> 00:03:00,285
+Un espectrofotómetro divide la luz en porciones de longitud de onda e informa del
+
+49
+00:03:00,285 --> 00:03:06,166
+espectro: más lento, más caro, la referencia contra la que se corrige el otro.
+
+50
+00:03:06,166 --> 00:03:10,209
+Un taller corrige su colorímetro frente a uno, sobre su propio panel.
+
+51
+00:03:10,209 --> 00:03:13,057
+Y ambos tipos envejecen.
+
+52
+00:03:13,057 --> 00:03:17,134
+Los filtros se desvanecen, las referencias derivan: así que el medidor se comprueba,
+
+53
+00:03:17,134 --> 00:03:19,644
+o sus lecturas se convierten en el error.
+
+54
+00:03:20,248 --> 00:03:24,791
+Objetivo elegido, medidor de confianza, el bucle: muestra un parche, mide,
+
+55
+00:03:24,791 --> 00:03:28,922
+ajusta un poco, repite, hasta que el error sea pequeño.
+
+56
+00:03:28,922 --> 00:03:31,899
+El software lo ejecuta y almacena dos resultados:
+
+57
+00:03:31,899 --> 00:03:37,482
+un perfil que describe la pantalla, y una corrección en una tabla de búsqueda —
+
+58
+00:03:37,482 --> 00:03:42,692
+la de la tarjeta gráfica, donde cuesta precisión, o, mejor, un 3D LUT dentro,
+
+59
+00:03:42,692 --> 00:03:47,531
+que corrige el color en volumen, no a lo largo de tres curvas.
+
+60
+00:03:47,531 --> 00:03:51,226
+Luego viene el paso que la gente se salta: la verificación.
+
+61
+00:03:51,226 --> 00:03:56,096
+Mide de nuevo, parches frescos, y lee el error como un número.
+
+62
+00:03:56,096 --> 00:04:00,422
+Ese número es delta E, y tendrá un episodio propio.
+
+63
+00:04:00,422 --> 00:04:03,096
+Dos límites honestos cierran la sección.
+
+64
+00:04:03,096 --> 00:04:08,790
+La calibración HDR deja que una pantalla siga la curva PQ solo hasta la luz
+
+65
+00:04:08,790 --> 00:04:13,726
+que tiene; más allá de su pico, elige la precisión sobre el brillo.
+
+66
+00:04:13,726 --> 00:04:19,103
+Y un informe de fábrica describe una unidad, en un día, en un modo:
+
+67
+00:04:19,103 --> 00:04:22,944
+antes del camión y un año de horas de retroiluminación.
+
+68
+00:04:22,944 --> 00:04:25,205
+La calibración no es una ceremonia.
+
+69
+00:04:25,205 --> 00:04:27,031
+Es mantenimiento.
+
+70
+00:04:27,031 --> 00:04:28,248
+A continuación, los proyectores:
+
+71
+00:04:28,248 --> 00:04:31,596
+las pantallas que lanzan su luz a través de una habitación.

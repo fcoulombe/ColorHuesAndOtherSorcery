@@ -1,0 +1,211 @@
+1
+00:00:00,000 --> 00:00:04,804
+In 1998, photographers faced a quiet mismatch.
+
+2
+00:00:04,804 --> 00:00:07,522
+Their working space was sRGB,
+
+3
+00:00:07,522 --> 00:00:10,196
+built for monitors and the young web —
+
+4
+00:00:10,196 --> 00:00:13,913
+but the printing press at the other end of the workflow could print
+
+5
+00:00:13,913 --> 00:00:18,130
+colors that sRGB simply did not contain.
+
+6
+00:00:18,130 --> 00:00:21,348
+The hole sat in the cyans and greens:
+
+7
+00:00:21,348 --> 00:00:26,196
+saturated teals in a product shot, deep greens in a landscape,
+
+8
+00:00:26,196 --> 00:00:26,913
+clipped away
+
+9
+00:00:26,913 --> 00:00:30,891
+because the numbers ran out of room before the press did.
+
+10
+00:00:30,891 --> 00:00:35,891
+Adobe Systems built its answer that same year: Adobe RGB,
+
+11
+00:00:35,891 --> 00:00:41,043
+1998 — a working space for photography and print,
+
+12
+00:00:41,043 --> 00:00:45,957
+drawn to hold most of the colors a CMYK press can produce,
+
+13
+00:00:45,957 --> 00:00:48,609
+in primaries a monitor can still show.
+
+14
+00:00:49,357 --> 00:00:52,400
+Remarkably, only one primary moves.
+
+15
+00:00:52,400 --> 00:01:00,683
+Red stays at 0.64, 0.33, and blue stays at 0.15, 0.06 —
+
+16
+00:01:00,683 --> 00:01:03,727
+exactly as in sRGB.
+
+17
+00:01:03,727 --> 00:01:11,944
+Green jumps from 0.30, 0.60 to 0.21, 0.71,
+
+18
+00:01:11,944 --> 00:01:14,618
+much closer to the spectral locus,
+
+19
+00:01:14,618 --> 00:01:17,661
+the pure colors at the edge of vision.
+
+20
+00:01:17,661 --> 00:01:20,466
+The white point stays D65.
+
+21
+00:01:20,466 --> 00:01:26,118
+The transfer is simpler than sRGB, too: one pure power law —
+
+22
+00:01:26,118 --> 00:01:33,248
+gamma 563/256, 2.1992, in practice 2.2 —
+
+23
+00:01:33,248 --> 00:01:36,531
+with no straight-line toe near black.
+
+24
+00:01:36,531 --> 00:01:38,727
+On the chromaticity diagram,
+
+25
+00:01:38,727 --> 00:01:44,618
+that one moved corner stretches the triangle from about 35.9% of
+
+26
+00:01:44,618 --> 00:01:48,227
+the visible area to about 52.1%.
+
+27
+00:01:48,978 --> 00:01:50,739
+That stretch is the whole bargain —
+
+28
+00:01:50,739 --> 00:01:54,108
+and it stops where it does on purpose.
+
+29
+00:01:54,108 --> 00:01:57,978
+A much wider space spreads its eight-bit steps so thinly
+
+30
+00:01:57,978 --> 00:02:02,087
+that smooth gradients break into visible bands.
+
+31
+00:02:02,087 --> 00:02:05,000
+Adobe RGB is big enough to hold the press,
+
+32
+00:02:05,000 --> 00:02:09,826
+and small enough that eight-bit encoding still survives it.
+
+33
+00:02:09,826 --> 00:02:12,413
+Its reference display is brighter, too:
+
+34
+00:02:12,413 --> 00:02:18,739
+white at 160 candelas per square meter, double sRGB's 80.
+
+35
+00:02:18,739 --> 00:02:22,282
+And it is a working space, not a scene capture:
+
+36
+00:02:22,282 --> 00:02:24,478
+an output-referred encoding —
+
+37
+00:02:24,478 --> 00:02:28,217
+colors already rendered for a display or a press,
+
+38
+00:02:28,217 --> 00:02:30,021
+not raw measurements of a scene.
+
+39
+00:02:30,769 --> 00:02:35,508
+There is one condition, and breaking it is the classic mistake.
+
+40
+00:02:35,508 --> 00:02:39,073
+An Adobe RGB file only means what it says
+
+41
+00:02:39,073 --> 00:02:44,052
+if every program in the chain honors its ICC profile —
+
+42
+00:02:44,052 --> 00:02:47,856
+the label that tells the numbers which space they live in.
+
+43
+00:02:47,856 --> 00:02:50,139
+Strip the profile, or ignore it,
+
+44
+00:02:50,139 --> 00:02:55,617
+and the same numbers get read as sRGB: the wide-gamut greens
+
+45
+00:02:55,617 --> 00:02:59,378
+and cyans get squeezed into the smaller triangle,
+
+46
+00:02:59,378 --> 00:03:03,812
+and the photograph comes out flat and desaturated.
+
+47
+00:03:03,812 --> 00:03:04,312
+That is why
+
+48
+00:03:04,312 --> 00:03:09,465
+so many careful Adobe RGB edits look dull on the web:
+
+49
+00:03:09,465 --> 00:03:13,573
+posted without converting to sRGB first.
+
+50
+00:03:13,573 --> 00:03:16,356
+Honor the profile, and convert on export,
+
+51
+00:03:16,356 --> 00:03:21,704
+and the space delivers exactly what it promised in 1998.
+
+52
+00:03:21,704 --> 00:03:25,682
+Next, the maximalist: ProPhoto RGB,
+
+53
+00:03:25,682 --> 00:03:29,508
+which pushes the primaries far past Adobe's compromise.

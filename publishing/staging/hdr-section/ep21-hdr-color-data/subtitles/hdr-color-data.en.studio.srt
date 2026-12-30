@@ -1,0 +1,347 @@
+1
+00:00:10,000 --> 00:00:14,652
+Start with the ordinary texture every picture so far has lived in.
+
+2
+00:00:14,652 --> 00:00:18,087
+Eight bits per channel: two hundred and fifty-six steps,
+
+3
+00:00:18,087 --> 00:00:21,478
+spread evenly between zero and one.
+
+4
+00:00:21,478 --> 00:00:24,130
+For a finished picture, that is plenty.
+
+5
+00:00:24,130 --> 00:00:27,783
+For light itself, it fails at both ends.
+
+6
+00:00:27,783 --> 00:00:30,761
+At the top, light does not stop at one.
+
+7
+00:00:30,761 --> 00:00:32,543
+In a linear pipeline,
+
+8
+00:00:32,543 --> 00:00:36,283
+one is only the brightness you chose to call reference —
+
+9
+00:00:36,283 --> 00:00:39,859
+a sun disc can sit a thousand times higher.
+
+10
+00:00:39,859 --> 00:00:44,652
+An integer texture clips all of it to the same flat value.
+
+11
+00:00:44,652 --> 00:00:47,978
+At the bottom, the even spacing runs out:
+
+12
+00:00:47,978 --> 00:00:52,370
+in the shadows each step is a large fraction of the light actually
+
+13
+00:00:52,370 --> 00:00:56,500
+there, and smooth gradients break into bands.
+
+14
+00:00:56,500 --> 00:01:01,043
+More integer bits only move the wall: the steps stay even,
+
+15
+00:01:01,043 --> 00:01:05,283
+wasted on the huge values and starved at the tiny ones.
+
+16
+00:01:05,283 --> 00:01:09,652
+What light needs is a step that grows with the value it measures:
+
+17
+00:01:09,652 --> 00:01:11,413
+precision that floats.
+
+18
+00:01:12,143 --> 00:01:15,817
+So take sixteen bits and spend them differently.
+
+19
+00:01:15,817 --> 00:01:19,708
+One bit holds the sign, five bits hold an exponent —
+
+20
+00:01:19,708 --> 00:01:22,665
+a power of two that scales everything else —
+
+21
+00:01:22,665 --> 00:01:26,752
+and ten bits hold the mantissa, the value's digits.
+
+22
+00:01:26,752 --> 00:01:28,426
+That is a half float:
+
+23
+00:01:28,426 --> 00:01:32,034
+the sixteen-bit member of the floating-point family your
+
+24
+00:01:32,034 --> 00:01:35,034
+shaders already use at thirty-two bits.
+
+25
+00:01:35,034 --> 00:01:36,773
+The exponent buys the range:
+
+26
+00:01:36,773 --> 00:01:39,469
+from near zero up to sixty-five thousand,
+
+27
+00:01:39,469 --> 00:01:43,926
+five hundred and four — about thirty stops of light.
+
+28
+00:01:43,926 --> 00:01:46,447
+The mantissa sets the price:
+
+29
+00:01:46,447 --> 00:01:50,382
+one thousand and twenty-four steps inside each doubling,
+
+30
+00:01:50,382 --> 00:01:52,991
+roughly three decimal digits.
+
+31
+00:01:52,991 --> 00:01:57,556
+But the steps are not even — and that is the right trade for light.
+
+32
+00:01:57,556 --> 00:02:00,969
+Double the value and the step doubles with it —
+
+33
+00:02:00,969 --> 00:02:02,621
+across its working range,
+
+34
+00:02:02,621 --> 00:02:06,491
+the gap between neighbours is never more than about a tenth of
+
+35
+00:02:06,491 --> 00:02:08,513
+a percent of the value itself.
+
+36
+00:02:08,513 --> 00:02:12,643
+Fine steps in the shadows, where your eye counts every one.
+
+37
+00:02:12,643 --> 00:02:14,230
+Coarse steps in the highlights,
+
+38
+00:02:14,230 --> 00:02:17,643
+where a tenth of a percent is invisible.
+
+39
+00:02:17,643 --> 00:02:21,426
+Light is measured in ratios — stops, doublings —
+
+40
+00:02:21,426 --> 00:02:24,730
+and this number's precision works the same way.
+
+41
+00:02:25,459 --> 00:02:31,872
+On the GPU, it is a first-class texture format — RGBA16F,
+
+42
+00:02:31,872 --> 00:02:34,176
+four half channels — sampled,
+
+43
+00:02:34,176 --> 00:02:37,394
+filtered and blended natively by the hardware.
+
+44
+00:02:37,394 --> 00:02:41,394
+Render into it, and brightness piles up far past one,
+
+45
+00:02:41,394 --> 00:02:43,459
+waiting for tone mapping.
+
+46
+00:02:43,459 --> 00:02:47,655
+It is also the scRGB of the swapchain episode:
+
+47
+00:02:47,655 --> 00:02:52,046
+floating point, linear, below zero and above one.
+
+48
+00:02:52,046 --> 00:02:57,024
+That below zero is not an error: in scRGB,
+
+49
+00:02:57,024 --> 00:03:01,111
+a negative value is how the format names a color more
+
+50
+00:03:01,111 --> 00:03:03,981
+saturated than its own primaries,
+
+51
+00:03:03,981 --> 00:03:07,329
+so the range stretches in both directions.
+
+52
+00:03:07,329 --> 00:03:09,785
+And because the values are linear,
+
+53
+00:03:09,785 --> 00:03:12,742
+the arithmetic of rendering simply works.
+
+54
+00:03:12,742 --> 00:03:17,676
+Light adds to light; a hundred lamps pile into one pixel;
+
+55
+00:03:17,676 --> 00:03:20,850
+nothing clips until you decide it does.
+
+56
+00:03:20,850 --> 00:03:23,242
+Exposure, bloom, tone mapping —
+
+57
+00:03:23,242 --> 00:03:28,589
+the whole HDR finishing chain runs on numbers like these,
+
+58
+00:03:28,589 --> 00:03:33,394
+in buffers like these, before a display ever sees a value.
+
+59
+00:03:33,394 --> 00:03:37,242
+It is also why the swapchain could offer this format to the
+
+60
+00:03:37,242 --> 00:03:38,742
+display at all:
+
+61
+00:03:38,742 --> 00:03:42,937
+what the renderer produced is already what the display pipeline
+
+62
+00:03:42,937 --> 00:03:44,372
+expects.
+
+63
+00:03:44,372 --> 00:03:48,981
+The number is not an encoding the hardware has to unpack first.
+
+64
+00:03:48,981 --> 00:03:52,263
+It is the hardware’s own way of holding light.
+
+65
+00:03:52,997 --> 00:03:54,519
+None of it is free.
+
+66
+00:03:54,519 --> 00:03:58,649
+Four channels at two bytes apiece is eight bytes a pixel —
+
+67
+00:03:58,649 --> 00:04:01,258
+twice the ordinary eight-bit texture,
+
+68
+00:04:01,258 --> 00:04:05,519
+and one 4K frame runs about sixty-six megabytes before
+
+69
+00:04:05,519 --> 00:04:06,910
+mipmaps.
+
+70
+00:04:06,910 --> 00:04:10,714
+Worse, textures are not just stored; they are sampled,
+
+71
+00:04:10,714 --> 00:04:15,323
+constantly, so the bandwidth bill comes due every frame.
+
+72
+00:04:15,323 --> 00:04:18,954
+And the hardware has not always been willing to pay.
+
+73
+00:04:18,954 --> 00:04:24,019
+Older and mobile GPUs lacked half-float textures outright,
+
+74
+00:04:24,019 --> 00:04:26,693
+or would store them but not filter them,
+
+75
+00:04:26,693 --> 00:04:30,497
+or charged so much that the budget broke anyway.
+
+76
+00:04:30,497 --> 00:04:34,301
+That gap is where the rest of this family lives.
+
+77
+00:04:34,301 --> 00:04:38,714
+Where half float is on offer, it is simply the answer — light,
+
+78
+00:04:38,714 --> 00:04:41,258
+stored as light, nothing to decode.
+
+79
+00:04:41,258 --> 00:04:46,040
+And on disk, light stored as light still needs somewhere to live.
+
+80
+00:04:46,040 --> 00:04:50,062
+A working format is not a file: a file gets saved,
+
+81
+00:04:50,062 --> 00:04:53,693
+shipped and archived, and opened years later by tools
+
+82
+00:04:53,693 --> 00:04:56,323
+that have never met your renderer.
+
+83
+00:04:56,323 --> 00:04:58,975
+Half float found that home early —
+
+84
+00:04:58,975 --> 00:05:02,301
+a file format designed around it from the first byte,
+
+85
+00:05:02,301 --> 00:05:04,910
+built inside a film studio.
+
+86
+00:05:04,910 --> 00:05:09,519
+The HDR story ends with the number itself: light,
+
+87
+00:05:09,519 --> 00:05:10,845
+stored as light.

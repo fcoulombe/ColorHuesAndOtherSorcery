@@ -1,0 +1,339 @@
+1
+00:00:00,000 --> 00:00:04,630
+The Projectors episode lined the technologies up side by side;
+
+2
+00:00:04,630 --> 00:00:08,391
+this one takes DLP apart, down to the chip.
+
+3
+00:00:08,391 --> 00:00:12,804
+At its heart sits the DMD, the digital micromirror device,
+
+4
+00:00:12,804 --> 00:00:15,022
+from Texas Instruments.
+
+5
+00:00:15,022 --> 00:00:19,043
+Its surface is a grid of tiny aluminum mirrors —
+
+6
+00:00:19,043 --> 00:00:21,717
+several hundred thousand on small chips,
+
+7
+00:00:21,717 --> 00:00:26,978
+millions on large ones — and each mirror stands for one pixel.
+
+8
+00:00:26,978 --> 00:00:29,000
+Every mirror rides on a yoke,
+
+9
+00:00:29,000 --> 00:00:33,870
+held by two thin torsion hinges that twist as it moves.
+
+10
+00:00:33,870 --> 00:00:36,500
+Tilt one way, about twelve degrees,
+
+11
+00:00:36,500 --> 00:00:40,326
+and the mirror sends light through the lens: that pixel is on,
+
+12
+00:00:40,326 --> 00:00:41,630
+and bright.
+
+13
+00:00:41,630 --> 00:00:45,065
+Tilt the other way, and the same light is thrown aside,
+
+14
+00:00:45,065 --> 00:00:50,804
+onto a heat sink called a light dump: that pixel is off, and dark.
+
+15
+00:00:50,804 --> 00:00:54,652
+There is no in-between position, and no dimmer.
+
+16
+00:00:54,652 --> 00:00:57,087
+A mirror is a switch, nothing more —
+
+17
+00:00:57,087 --> 00:01:00,239
+and everything DLP does with brightness
+
+18
+00:01:00,239 --> 00:01:04,348
+and color is built from how fast, and how cleverly,
+
+19
+00:01:04,348 --> 00:01:06,500
+that switch is flipped.
+
+20
+00:01:06,500 --> 00:01:09,609
+Hold on to that: one mirror, two positions,
+
+21
+00:01:09,609 --> 00:01:11,783
+no third option hiding anywhere.
+
+22
+00:01:12,174 --> 00:01:15,304
+That switch flips thousands of times a second,
+
+23
+00:01:15,304 --> 00:01:17,435
+and gray comes from time.
+
+24
+00:01:17,435 --> 00:01:21,826
+A frame is sliced into binary bit planes, each one weighted:
+
+25
+00:01:21,826 --> 00:01:26,283
+the first lasts one unit, the next two, then four, then eight,
+
+26
+00:01:26,283 --> 00:01:28,348
+doubling every step.
+
+27
+00:01:28,348 --> 00:01:31,935
+For each plane, a mirror is simply on or off.
+
+28
+00:01:31,935 --> 00:01:35,391
+Add up the planes where it stayed on: on half the time,
+
+29
+00:01:35,391 --> 00:01:40,848
+mid gray; on a sliver, near black; on the whole time, full white.
+
+30
+00:01:40,848 --> 00:01:42,370
+Stack enough planes,
+
+31
+00:01:42,370 --> 00:01:45,391
+spread through the frame so no flicker survives,
+
+32
+00:01:45,391 --> 00:01:48,413
+and the chip builds over a thousand shades —
+
+33
+00:01:48,413 --> 00:01:51,804
+ten bits' worth — from a two-state mirror.
+
+34
+00:01:51,804 --> 00:01:55,022
+The idea has a birthday: at Texas Instruments,
+
+35
+00:01:55,022 --> 00:01:58,239
+Larry Hornbeck began work on deformable mirrors in nineteen
+
+36
+00:01:58,239 --> 00:02:00,348
+seventy-seven.
+
+37
+00:02:00,348 --> 00:02:04,413
+In nineteen eighty-seven he made them digital — bistable,
+
+38
+00:02:04,413 --> 00:02:09,652
+on or off — and the DMD was born: do one thing perfectly,
+
+39
+00:02:09,652 --> 00:02:11,935
+millions of times, very fast.
+
+40
+00:02:12,435 --> 00:02:15,478
+One chip has to make color from white light,
+
+41
+00:02:15,478 --> 00:02:19,326
+so most home projectors add a spinning color wheel.
+
+42
+00:02:19,326 --> 00:02:22,957
+The wheel is a disc of colored segments — red, green,
+
+43
+00:02:22,957 --> 00:02:26,392
+and blue at minimum, turning in front of the lamp,
+
+44
+00:02:26,392 --> 00:02:31,131
+in step with the chip, sometimes at several times the frame rate.
+
+45
+00:02:31,131 --> 00:02:36,044
+The picture is never full color at any instant: it is a red picture,
+
+46
+00:02:36,044 --> 00:02:38,478
+then a green one, then a blue one,
+
+47
+00:02:38,478 --> 00:02:42,065
+fast enough that your eye fuses them into one.
+
+48
+00:02:42,065 --> 00:02:45,413
+Move your eyes quickly across a bright edge on a dark
+
+49
+00:02:45,413 --> 00:02:48,326
+background, and the fusion breaks.
+
+50
+00:02:48,326 --> 00:02:51,283
+Each color field lands in a slightly different place,
+
+51
+00:02:51,283 --> 00:02:55,435
+because your eye kept moving while the projector stayed put,
+
+52
+00:02:55,435 --> 00:02:59,565
+and for a split second the edge splits into red, green,
+
+53
+00:02:59,565 --> 00:03:01,348
+and blue fringes.
+
+54
+00:03:01,348 --> 00:03:05,283
+That is the rainbow artifact: not a flaw in the picture,
+
+55
+00:03:05,283 --> 00:03:09,261
+but your moving eye catching the sequence.
+
+56
+00:03:09,261 --> 00:03:13,174
+Many wheels add one more segment: clear white.
+
+57
+00:03:13,174 --> 00:03:15,478
+It lets unfiltered light straight through,
+
+58
+00:03:15,478 --> 00:03:17,457
+and the white number leaps —
+
+59
+00:03:17,457 --> 00:03:21,152
+while saturated color gains nothing at all.
+
+60
+00:03:21,152 --> 00:03:22,935
+Hold that cost in mind.
+
+61
+00:03:22,935 --> 00:03:25,044
+The next episode takes the other road,
+
+62
+00:03:25,044 --> 00:03:28,674
+and shows exactly what that shortcut does to color.
+
+63
+00:03:28,957 --> 00:03:33,109
+Give DLP three chips, and the wheel disappears.
+
+64
+00:03:33,109 --> 00:03:36,848
+A prism splits white light into red, green, and blue,
+
+65
+00:03:36,848 --> 00:03:39,609
+sends each to its own DMD,
+
+66
+00:03:39,609 --> 00:03:43,479
+then recombines them into one picture — no sequence,
+
+67
+00:03:43,479 --> 00:03:44,827
+no rainbows.
+
+68
+00:03:44,827 --> 00:03:47,087
+That is the DLP Cinema design,
+
+69
+00:03:47,087 --> 00:03:50,218
+in theaters from nineteen ninety-nine.
+
+70
+00:03:50,218 --> 00:03:53,348
+XPR pixel shifting helps at home:
+
+71
+00:03:53,348 --> 00:03:57,805
+a native nineteen twenty by ten eighty chip shifts its image by
+
+72
+00:03:57,805 --> 00:04:00,370
+half a pixel, four times per frame,
+
+73
+00:04:00,370 --> 00:04:04,761
+putting eight point three million addressable pixels on screen —
+
+74
+00:04:04,761 --> 00:04:06,979
+sold as 4K.
+
+75
+00:04:06,979 --> 00:04:09,131
+The light itself changed, too.
+
+76
+00:04:09,131 --> 00:04:14,218
+The classic lamp sat behind that wheel; LED needs no wheel,
+
+77
+00:04:14,218 --> 00:04:17,305
+switching red, green, and blue emitters electronically,
+
+78
+00:04:17,305 --> 00:04:19,153
+in sequence.
+
+79
+00:04:19,153 --> 00:04:22,066
+Laser phosphor keeps a phosphor wheel:
+
+80
+00:04:22,066 --> 00:04:23,783
+blue laser serves as blue,
+
+81
+00:04:23,783 --> 00:04:28,153
+and excites a yellow phosphor split for red and green.
+
+82
+00:04:28,153 --> 00:04:31,587
+Pure RGB laser brings its own three colors,
+
+83
+00:04:31,587 --> 00:04:34,348
+sequenced the same way.
+
+84
+00:04:34,348 --> 00:04:37,848
+Next, 3LCD: no mirrors, no sequence,
+
+85
+00:04:37,848 --> 00:04:40,370
+and a very different answer on color.

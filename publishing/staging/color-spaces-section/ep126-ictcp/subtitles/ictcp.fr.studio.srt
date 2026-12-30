@@ -1,0 +1,191 @@
+1
+00:00:10,000 --> 00:00:16,003
+Depuis des décennies, la vidéo voyage sous forme de YCbCr : un signal de luminosité,
+
+2
+00:00:16,003 --> 00:00:18,804
+appelé luma, plus deux différences de couleur.
+
+3
+00:00:18,804 --> 00:00:21,483
+Ce compromis a été conçu pour la dynamique standard,
+
+4
+00:00:21,483 --> 00:00:26,543
+où le luma est fabriqué à partir du rouge, du vert et du bleu encodés en gamma.
+
+5
+00:00:26,543 --> 00:00:31,981
+À la luminosité HDR, dans le large gamut BT.2020, le compromis fuit :
+
+6
+00:00:31,981 --> 00:00:37,000
+ne changez que la couleur d’un pixel, et son luma bouge aussi.
+
+7
+00:00:37,000 --> 00:00:40,577
+Alors, quand un codec sous-échantillonne ou compresse la couleur,
+
+8
+00:00:40,577 --> 00:00:44,153
+les erreurs de luminosité suivent — les contours scintillent,
+
+9
+00:00:44,153 --> 00:00:46,935
+et les couleurs saturées s’assombrissent ou s’embrasent.
+
+10
+00:00:46,935 --> 00:00:51,198
+Dolby Laboratories a reconstruit le partage pour la télévision HDR,
+
+11
+00:00:51,198 --> 00:00:54,609
+en partant d’un espace conçu autour de l’œil.
+
+12
+00:00:54,609 --> 00:01:00,022
+Le résultat, adopté dans BT.2100 en 2016, est ICtCp.
+
+13
+00:01:01,391 --> 00:01:06,491
+La transformation commence là où la vision commence : le RGB linéaire,
+
+14
+00:01:06,491 --> 00:01:10,741
+aux primaires BT.2020, passe par une matrice vers LMS —
+
+15
+00:01:10,741 --> 00:01:14,565
+des signaux modélisés sur les trois types de cônes.
+
+16
+00:01:14,565 --> 00:01:18,414
+Cette matrice y mélange une diaphonie délibérée de quatre pour cent,
+
+17
+00:01:18,414 --> 00:01:21,913
+réglée pour garder les lignes de teinte constante plus droites.
+
+18
+00:01:21,913 --> 00:01:29,021
+Ensuite, PQ — SMPTE ST 2084 — ou HLG est appliqué à chaque signal de cône,
+
+19
+00:01:29,021 --> 00:01:32,130
+et non à R, G et B.
+
+20
+00:01:32,130 --> 00:01:38,777
+Une seconde matrice les fait pivoter vers I, pour l’intensité ; CT,
+
+21
+00:01:38,777 --> 00:01:43,761
+l’axe tritan bleu-jaune ; et CP, l’axe protan rouge-vert.
+
+22
+00:01:43,761 --> 00:01:49,174
+I vaut exactement une moitié de L′ plus une moitié de M′.
+
+23
+00:01:49,174 --> 00:01:56,276
+I va de zéro à un ; CT et CP vont de moins un demi à plus un demi —
+
+24
+00:01:56,276 --> 00:01:58,761
+les plages que les codecs attendent déjà.
+
+25
+00:01:59,508 --> 00:02:03,342
+Parce que l’intensité est construite à partir des signaux de cônes,
+
+26
+00:02:03,342 --> 00:02:08,221
+elle détient presque toute la luminosité : changez une couleur en gardant I fixe,
+
+27
+00:02:08,221 --> 00:02:10,312
+et la luminosité bouge à peine.
+
+28
+00:02:10,312 --> 00:02:15,170
+C’est la luminance quasi constante — la propriété que le luma n’a jamais eue,
+
+29
+00:02:15,170 --> 00:02:19,334
+parce que le luma est une somme pondérée prise après l’encodage gamma.
+
+30
+00:02:19,334 --> 00:02:23,643
+Le bénéfice apparaît là où la vidéo est comprimée :
+
+31
+00:02:23,643 --> 00:02:26,228
+sous-échantillonnez CT et CP jusqu’au 4:2:0,
+
+32
+00:02:26,228 --> 00:02:31,399
+et la structure de luminosité survit pendant que seule la couleur s’adoucit.
+
+33
+00:02:31,399 --> 00:02:33,671
+La compression reçoit la même aide, parce
+
+34
+00:02:33,671 --> 00:02:38,541
+que les bits dépensés sur l’intensité achètent du vrai détail au lieu de réparer de
+
+35
+00:02:38,541 --> 00:02:41,138
+la couleur qui a fui dans la luminosité.
+
+36
+00:02:41,138 --> 00:02:47,541
+Et la forme est familière : comme YCbCr, il prend en charge l’échantillonnage 4:4:4,
+
+37
+00:02:47,541 --> 00:02:53,030
+4:2:2 et 4:2:0, donc la machinerie de codec existante peut le transporter.
+
+38
+00:02:53,780 --> 00:03:00,910
+La même séparation fabrique une règle : Delta E ITP, tiré de BT.2124.
+
+39
+00:03:00,910 --> 00:03:06,043
+Réduisez CT de moitié — l’espace ainsi mis à l’échelle est ITP —
+
+40
+00:03:06,043 --> 00:03:10,780
+prenez la distance en ligne droite, et multipliez par sept cent vingt.
+
+41
+00:03:10,780 --> 00:03:12,043
+Sur cette échelle,
+
+42
+00:03:12,043 --> 00:03:16,671
+une valeur autour de un vaut environ une différence juste perceptible.
+
+43
+00:03:16,671 --> 00:03:20,838
+En pratique, vous le rencontrerez rarement comme format de diffusion :
+
+44
+00:03:20,838 --> 00:03:23,867
+il n’a pas remplacé YCbCr sur les ondes.
+
+45
+00:03:23,867 --> 00:03:30,220
+Il vit à l’intérieur des pipelines et de la mesure — et en famille :
+
+46
+00:03:30,220 --> 00:03:34,454
+Dolby Vision Profile 5 transporte un de ses parents, IPTPQc2.
+
+47
+00:03:34,454 --> 00:03:40,280
+Aucun hasard : ICtCp est IPT reconstruit pour la télévision HDR —
+
+48
+00:03:40,280 --> 00:03:43,193
+le prochain épisode retourne à l’original.

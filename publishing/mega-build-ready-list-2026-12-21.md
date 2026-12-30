@@ -71,7 +71,7 @@ every non-syncing file pushed to the Mac byte-verified
 | 23 | painters-algorithm | What is Painter's Algorithm? |
 | 24 | porter-duff | What is Porter-Duff? |
 | 25 | premultiplied-alpha | What is Premultiplied Alpha? |
-| 26 | additive-blend-modes | What is Additive Blending? | ← RETITLED + REFOCUSED Dec 23, 2026 (was "What is Additive and Blend Modes?"): all 4 beats re-recorded, new two-lamp opening, 654 words, plain 270.43 s → expect final ≈287.4 s. REBUILD REQUIRED — the Dec 23 Mac final (364.23 s) is the old cut. |
+| 26 | additive-blend-modes | What is Additive Blending? | ← RETITLED + REFOCUSED Dec 23, 2026 (was "What is Additive and Blend Modes?"): all 4 beats re-recorded, new two-lamp opening, 654 words, plain 270.43 s → expect final ≈287.4 s. REBUILT Dec 23, 2026 evening — new Mac final 287.47 s (see the EVENING BUILD annotation in Counts). |
 | 27 | linear-vs-gamma-blending | What is Linear vs Gamma Blending? |
 | 28 | opencolorio | What is OpenColorIO? |
 | 29 | aces | What is ACES? |
@@ -312,6 +312,33 @@ framing is François's open ruling; narration untouched.
   The five are atlas STUBS: not in this ready list, no
   production inputs, nothing to build. Nothing renumbered.
   Series total: 151 episodes, 19 sections.
+- EVENING BUILD Dec 23, 2026: François ran the 11-episode Mac
+  build (alpha, painters-algorithm, porter-duff,
+  premultiplied-alpha, additive-blend-modes,
+  linear-vs-gamma-blending, gaussian-blur, mipmapping,
+  f-number, bilinear-filtering, trilinear-filtering) —
+  build-log.txt SUMMARY: all 11 OK. Verified finals
+  (landscape-with-intro-outro): alpha 237.23 s,
+  painters-algorithm 375.80 s, porter-duff 351.03 s,
+  premultiplied-alpha 382.73 s, additive-blend-modes
+  287.47 s (the retitled/refocused cut, new title "What is
+  Additive Blending?"), linear-vs-gamma-blending 400.53 s,
+  gaussian-blur 360.73 s (rebuilt against its new Ep109
+  card, resolving the stale-card note above), mipmapping
+  353.03 s, f-number 351.53 s, bilinear-filtering 356.80 s,
+  trilinear-filtering 359.23 s. The six Alpha staging
+  packages were refreshed with these finals and verified
+  Dec 23, 2026 (8 subtitle streams each, chapters and EN
+  cue counts checked against production) — READY FOR
+  REPLACEMENT UPLOAD.
+- NEWLY BUILD-READY Dec 23, 2026 (retry-driver queue
+  COMPLETE): anisotropic-filtering (clips finished) and
+  the four Paint timings episodes — cmyk, ink-vs-paint,
+  yellow-vs-green, kubelka-munk — are now build-ready and
+  join list A for the next Mac build run. (The driver's
+  one "failed" entry, gaussian-blur/clips, is the stale
+  bookkeeping of the line-597 bug fixed separately Dec 23,
+  2026; the episode was built successfully — see above.)
 - B — VM-built: 9 (all 9 are also in A)
 - C — Not ready: 10 (1 + 3 + 3 + 0 = 7 in the retry-driver queue —
   Measurement, PSNR, Delta E and Metamerism clips all completed
