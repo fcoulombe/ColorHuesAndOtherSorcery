@@ -20,7 +20,7 @@ Dual-layer delivery is real heritage — Profile 7 (Ultra HD
 Blu-ray) carries a base layer plus an enhancement layer (MEL/FEL),
 the FEL rebuilding the 12-bit master — while most streaming
 delivery is single-layer with dynamic metadata (Profiles 5 and 8).
-Trims are the colourist-authored per-target metadata (in Dolby's
+Trims are the colorist-authored per-target metadata (in Dolby's
 workflow, the Level 2 / Level 8 trim metadata derived from the
 Level 1 analysis) — profile and level numbers are on-screen
 material only. HDR10's static metadata is ST 2086 plus

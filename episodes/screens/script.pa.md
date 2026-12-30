@@ -1,4 +1,4 @@
-# Episode 27 — Screens Technology — script (ਪੰਜਾਬੀ)
+# Episode 38 — Screens Technology — script (ਪੰਜਾਬੀ)
 
 Machine draft — native review recommended before publishing.
 

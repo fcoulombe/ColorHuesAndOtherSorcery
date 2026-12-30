@@ -1,0 +1,9 @@
+# What is ISO Invariance? (Español)
+
+> Machine-drafted translation (Dec 20, 2026) — native-speaker review recommended before publishing.
+
+## Beat 1 — The Facts the Claim Stands On
+"La sensibilidad de un sensor nunca cambia en sí misma. Los fotones se cuentan primero, por la apertura y el obturador; el dial I S O habla después: es simplemente ganancia, amplificación aplicada tras el conteo, aclarando una señal ya fijada. Y el ruido en esa señal pertenece a la luz que la hizo, no al dial."
+
+## Beat 2 — Invariance, Second Natives, and the Honest Relabel
+"Sigue esa lógica y cae una afirmación extraña — en su mayor parte verdadera. Si el ruido de la cámara es lo bastante pequeño, pasado cierto ajuste el dial deja de importar: dispara a I S O ochocientos y aclara el archivo después, o dispara a seis mil cuatrocientos — las sombras salen iguales, porque ambos archivos contienen los mismos fotones y la misma oscilación, amplificados en lugares distintos. Eso es la invariancia I S O. Sostenla con precisión, porque se discute por una razón: es una propiedad del diseño de lectura de un sensor, no una ley de la naturaleza. No se sostiene en el I S O base en muchas cámaras, donde gana la ganancia interna, y dónde cruza un sensor es una medición, no una promesa. Algunos sensores se niegan a elegir: el doble I S O nativo construye dos circuitos de lectura, cada uno con su ganancia limpia — los dos nativos de una cámara de cine están en ochocientos y cinco mil — de modo que el camino alto reinicia en lugar de amplificar el ruido del camino bajo. Y el mundo del cine reetiqueta el dial con honestidad: E I, índice de exposición — una clasificación que eliges, que dice al fotómetro y al monitor dónde colocar la exposición alrededor de una sensibilidad que nunca cambia. Los fotógrafos de película inventaron esa honestidad también: clasificar el rollo con un número que la caja nunca reclamó, y saldar la diferencia en el revelador."

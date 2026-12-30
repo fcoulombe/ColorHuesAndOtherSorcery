@@ -1,0 +1,9 @@
+# What is Veiling Glare? (Français)
+
+> Machine-drafted translation (Dec 20, 2026) — native-speaker review recommended before publishing.
+
+## Beat 1 — The Lens Stands in Between
+"Une scène arrive portant un rapport : sa partie la plus lumineuse posée contre sa plus sombre, cent pour un, mille pour un, parfois plus. Ce rapport est le budget que le capteur espère dépenser — mais avant qu'il puisse en dépenser un seul cran, l'objectif se tient entre les deux."
+
+## Beat 2 — The Lens Spends Contrast Before the Sensor Sees It
+"Avant que le capteur puisse dépenser ce budget, l'objectif prend une part — pas de lumière, mais de rapport. L'épisode sur la réflexion a compté le péage : chaque surface de verre réfléchit quelques pour cent, et un objectif empile une douzaine de surfaces. La plupart de la lumière rebondie part ou est absorbée ; une part, rebondie deux fois et errante, atteint quand même le capteur — sans former l'image, étalée sur elle comme un lavage de lumière parasite, plus lumineuse là où la scène est la plus lumineuse. Son nom est l'éblouissement voilant, et l'addition est son arme. Un rapport se mesure depuis son plancher, et le lavage relève le plancher. Prenez une scène à mille pour un, et étalez sur elle un voile de lumière parasite valant un pour cent de sa partie la plus lumineuse. Les hautes lumières le remarquent à peine — mille devient mille dix. Les ombres se noient : un devient onze. Le rapport qui atteint le capteur n'est plus mille pour un mais sous cent pour un, et rien ne peut rendre le rapport manquant. C'est pourquoi les revêtements de l'épisode sur l'interférence comptent au-delà de la luminosité : couper la réflexion de chaque surface de quatre pour cent vers un affame le lavage à sa source. Un objectif peut être net — résoudre le détail fin — et perdre quand même ce combat ; le contraste et le détail sont des butins différents, et l'éblouissement prend le premier."

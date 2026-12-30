@@ -24,7 +24,7 @@ follows from the lower segment matching the SDR gamma-family
 curve: an SDR display shows an acceptable ordinary picture, which
 is a compromise rendering, not a dedicated SDR grade. In Vulkan
 the HLG signal is what Episode 16's VK_COLOR_SPACE_HDR10_HLG_EXT
-swapchain colour space labels. Episode 15's survey wording (BBC +
+swapchain color space labels. Episode 15's survey wording (BBC +
 NHK; gamma shadows, log highlights; SDR backward compatible;
 BT.2020 primaries, ten-bit) is preserved and extended, not
 repeated verbatim. None of the constants are in the spoken text;

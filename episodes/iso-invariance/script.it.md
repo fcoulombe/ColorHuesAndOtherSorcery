@@ -1,0 +1,9 @@
+# What is ISO Invariance? (Italiano)
+
+> Machine-drafted translation (Dec 20, 2026) — native-speaker review recommended before publishing.
+
+## Beat 1 — The Facts the Claim Stands On
+"La sensibilità di un sensore non cambia mai in sé. I fotoni sono contati prima, da diaframma e otturatore; il quadrante I S O parla dopo: è semplicemente guadagno, amplificazione applicata dopo il conteggio, che schiarisce un segnale già fissato. E il rumore in quel segnale appartiene alla luce che l'ha fatto, non al quadrante."
+
+## Beat 2 — Invariance, Second Natives, and the Honest Relabel
+"Segui quella logica e ne cade un'affermazione strana — vera, per lo più. Se il rumore della fotocamera è abbastanza piccolo, allora oltre una certa impostazione il quadrante smette di contare: scatta a I S O ottocento e schiarisci il file dopo, o scatta a seimilaquattrocento — le ombre escono uguali, perché entrambi i file contengono gli stessi fotoni e la stessa oscillazione, amplificati in posti diversi. È l'invarianza I S O. Tienila con precisione, perché se ne discute per una ragione: è una proprietà del progetto di lettura di un sensore, non una legge di natura. Non vale all'I S O base su molte fotocamere, dove vince il guadagno interno, e dove un sensore attraversa è una misura, non una promessa. Alcuni sensori rifiutano di scegliere: il doppio I S O nativo costruisce due circuiti di lettura, ciascuno con il suo guadagno pulito — i due nativi di una cinepresa stanno a ottocento e cinquemila — così la via alta riparte invece di amplificare il rumore della via bassa. E il mondo del cinema rietichetta il quadrante onestamente: E I, indice di esposizione — una classificazione che scegli, che dice all'esposimetro e al monitor dove piazzare l'esposizione intorno a una sensibilità che non cambia mai. Anche i fotografi su pellicola hanno inventato quell'onestà: classificare il rullino a un numero che la scatola non ha mai rivendicato, e saldare la differenza nello sviluppo."

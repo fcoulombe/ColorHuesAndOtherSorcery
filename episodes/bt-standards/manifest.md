@@ -412,7 +412,7 @@ named standards were audited against timings.json ASR onsets with
 frame checks: 17 were already legibly on screen in time; 5 were not
 and got chips in the episode's card language (dark rounded chip,
 designation in bold white, muted caption under it, outline in the
-standard's own card colour; fade + 10 px rise-in over 0.35 s at the
+standard's own card color; fade + 10 px rise-in over 0.35 s at the
 ASR onset): beat 1's opening trio — "Rec.709 / high-definition
 television", "Rec.2020 / ultra high definition · wide gamut",
 "ST 2084 / the PQ transfer function" (ST 2084 had never appeared

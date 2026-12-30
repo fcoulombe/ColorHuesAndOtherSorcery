@@ -68,7 +68,7 @@ color space; alpha always read as linear).
   swapping to an HDR TV making the HDR10 pair row appear; the
   mastering-display metadata travelling as a separate envelope
   labelled VK_EXT_hdr_metadata, never merging with the tag.
-  All clip text is white / light grey (no orange text); colour is
+  All clip text is white / light grey (no orange text); color is
   carried by diagram elements only.
 - `timings.json` — ASR-anchored caption timings (make_timings.py,
   faster-whisper word onsets; cache /tmp/ep16-swapchain-asr-cache).
@@ -442,7 +442,7 @@ before. Pre-fix files are backed up in /tmp
 preserved in-folder as
 audio-umbrella/beat2-pre-rec2100-fix.bak.mp3.
 
-1. BEAT-2 NARRATION (accuracy). The owner: listing the colour
+1. BEAT-2 NARRATION (accuracy). The owner: listing the color
    spaces is fine, "but you're making it sound like rec2020
    only had linear when its nonlinear equivalent is pq and
    hlg" — resolving the tension FLAGGED in the Dec 9, 2026
@@ -544,3 +544,94 @@ PLWO5bX6m1JgA at position 20; Ep19's YouTube description gained its
 Next line pointing here. Ep20 is YouTube LIVE. The Wed Mar 3, 2027
 feed launch (Facebook Reel, profile share, LinkedIn last) stands as
 scheduled in the release calendar.
+
+## Dec 28, 2026 — HDR cinematic redo pass: _SRGB slide fix + beat-4 re-base + M1 gates
+
+Owner-ordered HDR section redo (design doc:
+files/doc-review/hdr-cinematic-redo-design-2026-12-28.md). ONLY
+make_clips.py changed; narration, audio, subtitles, timings and
+cards untouched. Per the owner's Dec 28, 2026 directives this is a
+re-skin, not a re-design: every demonstration is carried over in
+substance — beat 1's plate travel + tag stamp + dial locks, the
+VkSurfaceFormatKHR two-halves tag diagram, the crossed conversion
+gear and the mirrored input/output inset; beat 2's 13-row menu and
+scRGB axis; beat 3's two-tags-one-frame, PROMISE stamp, pipeline
+with STAMPED LAST and the failure case; beat 4's surface query,
+pair list, display-path chain and separate metadata envelope.
+
+1. _SRGB SLIDE FIX (the Dec 9, 2026 flag, commissioned now). In
+   beat 1's enlarged-tag phase the Transfer function field is now
+   DUAL-FED: when the field unfolds (A[8] + 1.1 s, i.e. once both
+   tag halves have been named — format at A[7], color space at
+   A[8]), a second feed line in the format half's cyan runs from
+   the format half's centre bottom (440, 422) and joins the
+   color-space half's existing feed at its midpoint (915, 436,
+   marked with a junction dot), fading in with the field's own
+   fade. At the same moment a slide line lands under the tag —
+   centred at (640, 534), below the field boxes (bottom 508) and
+   clear of the crossed gear that arrives at A[9] (top 556) —
+   reading exactly: "_SRGB formats are the exception: the
+   transfer curve rides in the format itself." (816 px wide at
+   FR 21, fit_font cap 1100.) The tag's motion, the stamp timing
+   (T_STAMP/T_HIT in phase 1) and all other cues are unchanged;
+   narration does NOT change.
+2. BEAT 4 RE-BASED. Beat 4 was still on the flat background; it
+   now opens with suite_base("beat1-plate-opening.mp4", t,
+   seg_dur(4)) — the beats 2–3 idiom (suite plate slowed to span
+   the beat, darkened to 55%, feathered backing). Panel content,
+   wording, capitalization and timing cues are byte-identical.
+3. TEXT-PATTERN VERIFICATION (beats 1–3, Dec 27 patterns). Two
+   M1 violations found and fixed with the canonical hdr_gate()
+   helper (added to make_clips.py; HDR_CLEAR = 3.0): beat 2's
+   headline "One swapchain image — many possible declarations"
+   at (64, 64) and beat 3's headline "One finished frame" at
+   (640, 84) were both live in the top zone from local t=0 under
+   the header pill. M2: no successive same-baseline band lines
+   exist in beats 1–3 (checked). M5: beat 1's y=606 subline,
+   beat 3's field row (text at y 584) and failure-case stamp are
+   each the single owner of the bottom zone in their scenes —
+   no co-live second element; no change. Beat 1's top-zone items
+   (extension chip at A[5], "The swapchain image" at phase 2)
+   first appear mid-beat, after the pill window — no gate needed.
+   Beat 4's beat-start was also checked on the re-based render:
+   no text in the pill zone at local 0–2.9 s.
+   GRADE NOTE (owner art direction, Dec 28, 2026): the suite
+   plates are screens-in-a-dark-room material — deep blacks,
+   glowing monitors, a specular sun flare on the reference
+   display — and they carry the episode at full contrast around
+   the panel margins; beats 2–4's suite_base treatment (55%
+   plate + feathered backing under the panels only) is the
+   section-consistent grade from Dec 19, kept so the diagrams
+   stay legible without flattening the plate itself.
+
+BUILD: Mac over SSH, make_clips.py pushed byte-verified (md5
+dfb2c625edf306945d0625db3b1291a1 both sides), serialized through
+the HDR build lock behind the Optics redo (waited 14:18–15:31
+EST). First pass rendered all four clips and the umbrella, then
+join_umbrella.py refused: a stale Dec 20 plain cut
+(ep20-swapchain-colorspace-episode-landscape.mp4, old naming)
+sat in out/ beside the new plain, tripping its exactly-one-plain
+check. The two stale ep20-* plains were moved aside on the Mac
+(~/ep20-stale-out-2026-12-28/, not deleted) and join_umbrella.py
+alone was re-run under the lock — JOIN DONE, exit 0. No source
+other than make_clips.py was touched at any point.
+
+RESULT: landscape with-intro-outro 326.233 s (canonical 326.233
+± 0.05), portrait 326.333 s, exactly 8 subtitle streams each.
+Mac card files consumed unchanged by the chain (intro-card.mp4
+md5 a03c65d0bd88751160ed7607576b3c47, outro-card-landscape.mp4
+8f454d363c0b33c3dd8a08ed68adfe62 on the Mac — NOTE: the VM
+folder's card copies hash differently, 9ba5daae… / 8379fee5…;
+pre-existing VM↔Mac card mismatch, flagged for the coordinator;
+the build never writes cards). Proof frames (every beat start at
+local 0/0.3/1.5/2.6/2.75/2.9/3.2/3.8 s, the beat-1 tag phase at
+local 51.0–60.0 s around the dual-feed moment, beat-4 settled
+frames) in files/hidden_files/hdr-cinematic-backup-2026-12-28/
+proof/swapchain-colorspace/ — read and verified: pill alone in
+the top zone until 2.9 s on beats 2–3, headlines fully in at
+3.8 s, dual feed + slide line clean with air above the crossed
+gear, beat 4 fully legible over the suite plate. Staging package
+refreshed at files/publishing/staging/hdr-section/
+ep20-swapchain-colorspace/ (new master, thumbnail from the intro
+card settled frame at 6.5 s, description.txt, subtitles/ copied
+unchanged). NOT uploaded anywhere — staging only.

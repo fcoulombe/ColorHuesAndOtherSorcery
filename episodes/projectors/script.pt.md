@@ -1,4 +1,4 @@
-# Episode 26 — Projectors Technology — script (Português)
+# Episode 37 — Projectors Technology — script (Português)
 
 Machine draft — native review recommended before publishing.
 
@@ -20,5 +20,5 @@ follow files/i18n/glossary.md.
 ## Beat 5 — Light Sources
 "Agora, a própria luz. A antiga lâmpada UHP é brilhante e barata, mas enfraquece e a sua cor desvia com a idade, até precisar de ser substituída. A luz LED é extremamente estável e duradoura, mas mais fraca, por isso serve sobretudo aos portáteis. O laser-fósforo é o padrão atual: brilhante e duradouro, mas o seu gamut para em torno do DCI-P3. O laser RGB puro vai mais longe, além do P3 em direção ao Rec.2020, a preço de topo de gama, com um defeito granuloso chamado speckle laser."
 
-## Beat 6 — White vs Colour Brightness
+## Beat 6 — White vs Color Brightness
 "Por fim, leia a especificação de brilho com atenção. O brilho branco não é o brilho de cor. Alguns designs acrescentam um atalho: um segmento branco na roda de cores, ou um subpixel branco, que infla o número branco sem acrescentar cor. Assim, um projetor pode anunciar três mil lúmenes brancos, enquanto uma imagem totalmente colorida só chega a mil e quinhentos. O padrão de teste branco parece duas vezes mais brilhante do que o filme será. Quando comparar projetores, peça o número de cor, não apenas o branco."

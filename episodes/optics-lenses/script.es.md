@@ -1,4 +1,4 @@
-# Episode 24 — Optic and Lenses — script (Español)
+# Episode 35 — Optic and Lenses — script (Español)
 
 Machine draft — native review recommended before publishing.
 
@@ -23,5 +23,5 @@ follow files/i18n/glossary.md.
 ## Beat 6 — Exposure Range
 "El rango de exposición es el intervalo que un sistema puede capturar. Puede significar el rango de sensibilidad de una película o un sensor, o el rango de luminosidad de la propia escena. Suele expresarse en pasos, a partir del logaritmo de la relación de contraste. El vídeo digital medio cubre unos cinco pasos y medio. La película llega a unos catorce. Cambiar tu exposición te mueve dentro de ese rango. No cambia el rango en sí."
 
-## Beat 7 — White Balance
-"Por último, no todas las luces tienen el mismo color. La luz del sol se cita como luz blanca pura. Algunas luminarias domésticas dan una luz más cálida, que tiende al amarillo. El balance de blancos consiste en interpretar correctamente esa señal de luz, cuando la conviertes en colores digitales. A menudo, el objetivo es una piel de aspecto natural. Pero también puede ser una herramienta creativa, usada para impulsar un cierto ambiente y un cierto estilo."
+## Beat 7 — The Road Ahead
+"Así que una lente no es una ventana. Reúne la luz de cada punto de una escena y la dobla de nuevo para formar una imagen: nítida donde la geometría es perfecta, defectuosa donde no lo es. Cuánto dobla la luz determina la distancia focal. Donde el doblado falla, aparecen las aberraciones. Los recubrimientos doman los reflejos, y los objetivos zoom mueven sus elementos para cambiar el doblado. Ese es el camino por delante."

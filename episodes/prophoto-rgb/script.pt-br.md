@@ -1,0 +1,15 @@
+# What is ProPhoto RGB? (Português (Brasil))
+
+> Machine-drafted translation (Dec 21, 2026) — native-speaker review recommended before publishing.
+
+## Beat 1 — Lose Nothing the Camera Sees
+"O Adobe RGB era o compromisso: largo o bastante para a imprensa, pequeno o bastante para oito bits sobreviverem. Os engenheiros da Kodak receberam a tarefa oposta: construir um espaço de trabalho tão largo que praticamente todas as cores que uma câmera pode capturar, e todas as cores de superfície reais, caibam dentro dele — com espaço de sobra. O espaço que a Kodak construiu foi padronizado como ROMM RGB — Reference Output Medium Metric — e os produtos da Adobe o popularizaram com um nome mais amigável: ProPhoto RGB. Nada nele é ajustado a uma tela ou a uma prensa. Ele é, antes de tudo, um contêiner de edição e arquivamento: guardar tudo agora, e decidir depois o que cada saída pode mostrar."
+
+## Beat 2 — Primaries Past the Edge of Vision
+"Três primárias e um ponto de branco o definem — e dois dos números deveriam fazer você parar. O vermelho está em 0,7347, 0,2653 — essencialmente sobre o próprio locus espectral. O verde, em 0,1596, 0,8404, roça a borda da região visível. O azul é o choque: 0,0366, 0,0001 — inteiramente fora do locus, uma cor que nenhuma luz real pode ser. O ponto de branco é D50, o branco do mundo da impressão — não o D65 das telas. A transferência é um gama 1,8, com um trecho reto curto perto do preto, onde uma lei de potência pura esmagaria as sombras."
+
+## Beat 3 — The Tax: Imaginary Colors, Sixteen Bits
+"Um triângulo tão grande compra sua cobertura com cores que não existem. Aproximadamente um oitavo de tudo o que o ProPhoto pode codificar — cerca de 13% de sua gama — são cores imaginárias: valores de código que nenhum olho jamais verá. Esse espaço vazio é o objetivo: o triângulo cobre cerca de 90% das cores de superfície reais — a classe de cores que os objetos reais refletem. Mas o espaço tem um preço, e o preço são os bits. Espalhe oito bits por canal por tanto espaço, e os degraus entre códigos vizinhos ficam visíveis: céus suaves e fundos de estúdio se quebram em faixas. Dezesseis bits por canal são, na prática, obrigatórios — a orientação da Adobe é direta: nunca edite o ProPhoto em oito bits."
+
+## Beat 4 — A Master Space, Never a Delivery Space
+"Então o ProPhoto vive onde vivem os masters: no topo da cadeia de edição, não no fim dela. Os editores de raw mantêm nele seu espaço de trabalho — o espaço interno de revelação do Lightroom, por exemplo, compartilha as primárias do ProPhoto e seu branco D50, com uma curva tonal linear. Nada do que você possui pode exibir a maior parte desse espaço: cada monitor e cada impressora mostra um espaço menor, então a entrega sempre significa converter para baixo — para sRGB na web, ou para um perfil de prensa na impressão. Trate-o como o negativo, não como a cópia: o contêiner mais largo que você guarda, do qual cada versão menor é feita. A fotografia fixa respondeu a 'guardar tudo' indo para o largo — além da borda da própria visão. A seguir, a resposta do cinema ao mesmo instinto: o ACEScg, que guarda tudo ao se tornar referido à cena."

@@ -1,11 +1,11 @@
-# Episode 28 — How does paint work? — script (ਪੰਜਾਬੀ)
+# Episode 39 — How does paint work? — script (ਪੰਜਾਬੀ)
 
 Machine draft — native review recommended before publishing.
 
 Sentence-aligned 1:1 with script.md (English). Core technical terms
 follow files/i18n/glossary.md.
 
-## Beat 1 — Subtractive Colour
+## Beat 1 — Subtractive Color
 "ਪੇਂਟ ਘਟਾਉਵਾਂ ਹੈ। ਸਕ੍ਰੀਨ ਰੌਸ਼ਨੀ ਜੋੜ ਕੇ ਰੰਗ ਬਣਾਉਂਦੀ ਹੈ। ਪੇਂਟ ਇਸਦੇ ਉਲਟ ਕਰਦਾ ਹੈ: ਇਹ ਰੌਸ਼ਨੀ ਖੋਹ ਲੈਂਦਾ ਹੈ। ਚਿੱਟੀ ਰੌਸ਼ਨੀ ਪੇਂਟ ਦੀ ਇੱਕ ਪਰਤ 'ਤੇ ਪੈਂਦੀ ਹੈ, ਜੋ ਅੰਸ਼ਕ ਤੌਰ 'ਤੇ ਸੋਖਣ ਵਾਲਾ ਮਾਧਿਅਮ ਹੈ, ਅਤੇ ਪਰਤ ਇਸਨੂੰ ਛਾਣਦੀ ਹੈ। ਕੁਝ ਤਰੰਗ-ਲੰਬਾਈਆਂ ਨਿਗਲ ਲਈਆਂ ਜਾਂਦੀਆਂ ਹਨ। ਤੁਹਾਡੀ ਅੱਖ ਤੱਕ ਜੋ ਪਹੁੰਚਦਾ ਹੈ, ਉਹ ਸਿਰਫ਼ ਉਹੀ ਹੈ ਜੋ ਬਚਿਆ। ਇਹੀ ਛਾਣਨਾ ਰੰਗਾਂ ਅਤੇ ਰੰਗਦਾਰ ਪਦਾਰਥਾਂ ਪਿੱਛੇ ਦਾ ਮੂਲ ਸਿਧਾਂਤ ਹੈ: ਛਪਾਈ, ਫੋਟੋਗ੍ਰਾਫੀ ਅਤੇ ਪੇਂਟਿੰਗ ਵਿੱਚ।"
 
 ## Beat 2 — One Layer of Paint

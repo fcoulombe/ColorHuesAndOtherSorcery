@@ -242,10 +242,84 @@ replaced after the owner's clean rebuild.
 CAPITALIZATION (Context.md standard 17): headers to Title Case
 ("The Other Transfer Function", "The Hybrid Curve",
 "Scene-Referred, No Metadata", "Two Siblings, Two Problems");
-sentence-style annotations capitalized ("A colourist fixes the
+sentence-style annotations capitalized ("A colorist fixes the
 scale", "Gamma where SDR lives", "Log where the HDR headroom
 is", "Neither curve is the better one — each fits its pipe",
 …); noun-phrase labels to Title Case ("Live Camera", "Grading
 Suite", "Stadium Screen", "Older SDR Set", "Finished Film",
 "System Gamma", "Scene Light (Relative)", …). Formula labels
 ("signal > 0.5:") untouched. All four beats' clips re-rendered.
+
+## Dec 28, 2026 — HDR cinematic redo (owner order, HDR section)
+
+Full cinematic visual redo per files/doc-review/hdr-cinematic-
+redo-design-2026-12-28.md ("Ep17 — hlog"). ONLY make_clips.py
+changed; narration, audio, subtitles, timings and cards untouched.
+All on-screen text wording/capitalization identical to the previous
+build (incl. the owner's "HLOG" title spelling). Plates copied into
+clips/: plate-stadium.mp4 + plate-tvroom.mp4 (from
+files/assets-plates/hdr-cinematic-2026-12-28/) and plate-suite.mp4
+(from episodes/hdr-color-data/clips/). PlateReader idiom copied
+from hdr-color-data (plates ping-pong, no loop join). Text
+discipline per text-fix-patterns-2026-12-27.md: M1 hdr_gate() on
+every beat-start headline/top-zone line, M2 end-gated closing band
+line (beat 4), M3 measured chip/headline clearances (label strips,
+right-aligned "10,000 nits", moved OOTF dials), M5 bottom zone
+single owner, M6 shrink-to-fit _chip.
+
+Per beat — plate + composite built:
+- Beat 1 (Broadcast): plate-stadium full frame — one signal from
+  the floodlights fanning to four composited screens at the frame
+  edges (HDR television / Older SDR Set / Stadium Screen / phone),
+  each showing the same stadium plate with the same waveform;
+  constraint stamps as named ("live", "One Signal", "No grading
+  pass", "No metadata worth trusting", "SDR sets still watching");
+  greyed PQ ruler inset at the bottom ("PQ — mastered content /
+  The Other Problem"). On-screen: Hybrid Log-Gamma (HLG);
+  BBC + NHK; ITU-R BT.2100.
+- Beat 2 (Hybrid curve): plate-tvroom — the HLG curve draws in two
+  strokes on a feathered in-scene panel (gamma segment, knee at
+  signal 0.5, log segment, doubling markers, piecewise definition
+  panel at the side); from the SDR sentence the plate's own TV
+  shows the SDR reading of the stadium plate (its pixels re-graded:
+  gamma reading, highlights hard-clipped) while the SDR inset's
+  highlight rolls off along the log segment instead of clipping.
+- Beat 3 (Scene-referred): plate-tvroom reworked — two composited
+  display panels (500-nit / 2,000-nit classes) showing the same
+  stadium scene re-graded to different heights with the signal bar
+  stretched per panel; an OOTF block with system-gamma dial inside
+  each display (dial higher on the brighter panel); metadata
+  envelope fills on the ghosted PQ path while the HLG path's slot
+  stays empty, stamped "No metadata".
+- Beat 4 (Siblings): split screen — left plate-suite (PQ: grading
+  suite, finished film + metadata envelope, absolute ruler
+  0 / 92 / 10,000 nits, one display tone mapping down), right
+  plate-stadium (HLG: live camera, one feed, the same scene landing
+  in HDR on one screen and as an ordinary SDR-graded picture on the
+  other); the hybrid mini-curve sits under the HLG pipeline.
+
+Build: Mac over SSH, ~/build-hdr-ep17.sh (waited for the optics
+floor + the shared .hdr-build-lock; ffmpeg-full first in PATH;
+stale beat clips removed first). First join failed on a stale-file
+trap — out/ still held the Dec 20 ep17-hlog-episode-* plains beside
+the new hlog-episode-* plains ("expected exactly 1 plain cut");
+the stale pair was moved to out/stale-ep17-2026-12-28/ and
+join_umbrella.py re-run under the lock: JOIN DONE. Canonical
+results verified by ffprobe: landscape with-intro-outro
+274.166667 s (target 274.167 ± 0.05), portrait 274.233333 s
+(target 274.233 ± 0.05), 8 subtitle streams each. Intro/outro card
+frames match the previous master at PSNR ≈ 49.3 dB (cards
+unchanged; difference is encode generation only). Dense proof
+frames (every beat start local 0/0.3/1.5/2.6/2.75/2.9/3.2/3.8 s,
+band-line successor anchors −0.3/0/+0.3/+0.7 s around beat 4's
+closing line, settled frames of every scene) in
+files/hidden_files/hdr-cinematic-backup-2026-12-28/proof/hlog/ —
+read and verified: pill window clean in every beat, closing line
+single-owner, no chip/headline collisions, photographic register
+throughout. Pre-redo masters + sources backed up at
+files/hidden_files/hdr-cinematic-backup-2026-12-28/hlog/
+(untouched). Staging package:
+files/publishing/staging/hdr-section/ep17-hlog/ (new landscape
+master, thumbnail.png = intro-card settled frame, description.txt
+with Ep16/Ep18 chain URLs, subtitles/ copied unchanged).
+NOT published — YouTube untouched, per the redo brief.

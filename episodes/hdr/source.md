@@ -143,8 +143,8 @@ Dynamic metadata of Dolby Vision, HDR10+ and SMPTE ST 2094 describe what color v
 SMPTE ST 2094 or Dynamic Metadata for Color Volume Transform (DMCVT) is a standard for dynamic metadata published by SMPTE in 2016 as six parts. It is carried in HEVC SEI, ETSI TS 103 433, CTA 861-G. Core components of DMCVT are defined in SMPTE ST 2094-1. DMCVT includes four applications:
 
 * ST 2094–10 (from Dolby Laboratories), used for Dolby Vision.
-* ST 2094–20 (from Philips). Colour Volume Reconstruction Information (CVRI) is based on ST 2094–20.
-* ST 2094–30 (by Technicolor). Colour Remapping Information (CRI) conforms to ST 2094-30 and is standardized in HEVC.
+* ST 2094–20 (from Philips). Color Volume Reconstruction Information (CVRI) is based on ST 2094–20.
+* ST 2094–30 (by Technicolor). Color Remapping Information (CRI) conforms to ST 2094-30 and is standardized in HEVC.
 * ST 2094–40 (by Samsung), used for HDR10+.
 
 ETSI TS 103 572 is a technical specification published in October 2020 by ETSI for HDR signaling and carriage of ST 2094–10 (Dolby Vision) metadata.

@@ -14,7 +14,7 @@ In twenty fifteen, the Consumer Electronics Association — the body now called 
 
 The PQ curve, ST 2084, from the PQ episode.
 
-Rec. 2020 colour.
+Rec. 2020 color.
 
 Ten bits.
 

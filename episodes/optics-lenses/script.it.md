@@ -1,4 +1,4 @@
-# Episode 24 — Optic and Lenses — script (Italiano)
+# Episode 35 — Optic and Lenses — script (Italiano)
 
 Machine draft — native review recommended before publishing.
 
@@ -23,5 +23,5 @@ follow files/i18n/glossary.md.
 ## Beat 6 — Exposure Range
 "L'intervallo di esposizione è l'ampiezza che un sistema può catturare. Può indicare l'intervallo di sensibilità di una pellicola o di un sensore, o l'intervallo di luminosità della scena stessa. Di solito si esprime in stop, dal logaritmo del rapporto di contrasto. Il video digitale medio copre circa cinque stop e mezzo. La pellicola arriva a circa quattordici. Cambiare l'esposizione ti sposta dentro quell'intervallo. Non cambia l'intervallo stesso."
 
-## Beat 7 — White Balance
-"Infine, non tutte le luci hanno lo stesso colore. La luce del sole è citata come luce bianca pura. Alcuni apparecchi domestici danno una luce più calda, che tende al giallo. Il bilanciamento del bianco consiste nell'interpretare correttamente quel segnale luminoso, quando lo rimappi in colori digitali. Spesso, l'obiettivo è una pelle dall'aspetto naturale. Ma può anche essere uno strumento creativo, usato per spingere una certa atmosfera e un certo stile."
+## Beat 7 — The Road Ahead
+"Quindi una lente non è una finestra. Raccoglie la luce da ogni punto di una scena e la piega di nuovo insieme in un'immagine: nitida dove la geometria è perfetta, imperfetta dove non lo è. Quanto piega la luce determina la lunghezza focale. Dove la piegatura fallisce, si insinuano le aberrazioni. I rivestimenti domano i riflessi, e gli obiettivi zoom spostano i loro elementi per cambiare la piegatura. Questa è la strada che ci attende."

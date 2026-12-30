@@ -17,7 +17,7 @@ The Pantone Color Matching System is largely a standardized color reproduction s
 
 https://en.wikipedia.org/wiki/CIE_1931_color_space
 
-In 1931, the International Commission on Illumination (CIE) published the CIE 1931 color spaces which define the relationship between the visible spectrum and human colour vision. The CIE color spaces are mathematical models that comprise a "standard observer", which is a static idealization of the color vision of a normal human. A useful application of the CIEXYZ colorspace is that a mixture of two colors in some proportion lies on the straight line between those two colors. One disadvantage is that it is not perceptually uniform. This disadvantage is remedied in subsequent color models such as CIELUV and CIELAB, but these and modern color models still use the CIE 1931 color spaces as a foundation.
+In 1931, the International Commission on Illumination (CIE) published the CIE 1931 color spaces which define the relationship between the visible spectrum and human color vision. The CIE color spaces are mathematical models that comprise a "standard observer", which is a static idealization of the color vision of a normal human. A useful application of the CIEXYZ colorspace is that a mixture of two colors in some proportion lies on the straight line between those two colors. One disadvantage is that it is not perceptually uniform. This disadvantage is remedied in subsequent color models such as CIELUV and CIELAB, but these and modern color models still use the CIE 1931 color spaces as a foundation.
 
 ## LMS
 

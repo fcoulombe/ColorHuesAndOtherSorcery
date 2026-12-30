@@ -108,3 +108,29 @@ the mechanism is RGBM's own episode).
   order RGBM (50) PRECEDES OpenEXR (51) and BC6H (52) follows it,
   so the handoff is inverted. Flagged in the split-pass positional
   audit for the owner's call — no splice applied in this pass.
+- Dec 30, 2026 — TRIM + HANDOFF FIX (owner ruling Dec 30, 2026,
+  02:45 EST: "Trim Ep94 and fix the handoff in one pass").
+  Narration 790 → 657 words (beats 138/125/143/251; sentence counts
+  7/6/9/17); all four beats re-recorded whole (Rueful Umbrella),
+  timings re-derived (small-model ASR; every sentence's ASR word
+  count matches DISPLAY exactly), subtitles regenerated in all
+  8 tracks, word_start anchors re-verified (OpenEXR / Academy /
+  ACES land on their words). The inverted close was replaced with
+  the corrected draft text from
+  doc-review/ep50-openexr-script-draft-2026-12-20.md: the close now
+  looks back ("That was RGBM. This format never has to smuggle.")
+  and hands off to BC6H ("The section's last word belongs to the
+  range the hardware compresses itself — and that is where BC6H
+  comes in."). Zero occurrences of the old line remain in
+  narration, subtitles, or translations. Dec 27 header-pill gate
+  (HDR_CLEAR 3.0) applied to all four beat-start headlines;
+  frame-audited at every beat start incl. mid-transition frames —
+  pill and headline never coexist. Beat 2's stereo-views sentence
+  was cut with its drawn block. Built on the Mac: landscape
+  293.933 s, portrait 294.033 s, 8 subtitle tracks each — under
+  the 5:00 gate. Package refreshed at
+  publishing/staging/image-codecs-section/ep94-openexr/ (16
+  subtitle files; studio SRTs derived +10.000 s, EN derivation
+  byte-identical to the build's own studio file). Pre-trim backups:
+  files/hidden_files/openexr-trim-backup-2026-12-30/ (VM) and
+  ~/src/ColorScienceBook/.openexr-trim-backup-2026-12-30/ (Mac).

@@ -1,0 +1,9 @@
+# What is ISO Invariance? (Português (Brasil))
+
+> Machine-drafted translation (Dec 20, 2026) — native-speaker review recommended before publishing.
+
+## Beat 1 — The Facts the Claim Stands On
+"A sensibilidade de um sensor nunca muda em si mesma. Os fótons são contados primeiro, pela abertura e pelo obturador; o seletor ISO fala depois: é simplesmente ganho, amplificação aplicada depois da contagem, clareando um sinal já fixado. E o ruído nesse sinal pertence à luz que o fez, não ao seletor."
+
+## Beat 2 — Invariance, Second Natives, and the Honest Relabel
+"Siga essa lógica e cai uma afirmação estranha — verdadeira, na maior parte. Se o ruído da câmera for pequeno o bastante, então além de certo ajuste o seletor para de importar: fotografe em ISO oitocentos e clareie o arquivo depois, ou fotografe em seis mil e quatrocentos — as sombras saem iguais, porque ambos os arquivos contêm os mesmos fótons e a mesma oscilação, amplificados em lugares diferentes. Isso é a invariância ISO. Segure-a com precisão, porque ela é debatida por um motivo: é uma propriedade do projeto de leitura de um sensor, não uma lei da natureza. Ela não se sustenta no ISO base em muitas câmeras, onde o ganho interno vence, e onde um sensor cruza é uma medição, não uma promessa. Alguns sensores se recusam a escolher: o ISO nativo duplo constrói dois circuitos de leitura, cada um com seu ganho limpo — os dois nativos de uma câmera de cinema ficam em oitocentos e cinco mil — de modo que o caminho alto reinicia em vez de amplificar o ruído do caminho baixo. E o mundo do cinema reetiqueta o seletor com honestidade: EI, índice de exposição — uma classificação que você escolhe, dizendo ao fotômetro e ao monitor onde colocar a exposição em torno de uma sensibilidade que nunca muda. Os fotógrafos de filme inventaram essa honestidade também: classificar o rolo com um número que a caixa nunca reivindicou, e acertar a diferença no revelador."

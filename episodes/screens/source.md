@@ -17,11 +17,11 @@ The technology used to make pixels is always evolving.
 
 https://en.wikipedia.org/wiki/Liquid-crystal_display
 
-Liquid crystals twist to block light from a backlight, colour comes from RGB filters.
+Liquid crystals twist to block light from a backlight, color comes from RGB filters.
 
 Pro: Cheap, bright, no burn-in, long life, mature and available in every size.
 
-Con: Blacks are grey because the backlight always leaks through. Limited contrast, colour shifts off-angle, and edge-lit versions have poor uniformity.
+Con: Blacks are grey because the backlight always leaks through. Limited contrast, color shifts off-angle, and edge-lit versions have poor uniformity.
 
 ## Mini-LED
 
@@ -37,7 +37,7 @@ https://en.wikipedia.org/wiki/Quantum_dot_display
 
 An LCD with a quantum-dot layer between the backlight and the panel. The dots convert blue light into very pure red and green.
 
-Pro: Wider gamut, can hit DCI-P3 easily, very bright and saturated colours, no burn-in.
+Pro: Wider gamut, can hit DCI-P3 easily, very bright and saturated colors, no burn-in.
 
 Con: It's still an LCD underneath, so same black level / contrast / viewing-angle limits. "QLED" alone tells you nothing about dimming zones or brightness.
 
@@ -45,11 +45,11 @@ Con: It's still an LCD underneath, so same black level / contrast / viewing-angl
 
 https://en.wikipedia.org/wiki/OLED
 
-Each subpixel makes its own light, no backlight. WOLED uses a white OLED + colour filters (+ a white subpixel for brightness), QD-OLED uses a blue OLED + quantum dots.
+Each subpixel makes its own light, no backlight. WOLED uses a white OLED + color filters (+ a white subpixel for brightness), QD-OLED uses a blue OLED + quantum dots.
 
-Pro: Perfect blacks, infinite contrast, per-pixel control, wide viewing angle, fast response, excellent colour at low to mid brightness.
+Pro: Perfect blacks, infinite contrast, per-pixel control, wide viewing angle, fast response, excellent color at low to mid brightness.
 
-Con: Lower full-screen brightness than Mini-LED, ABL dims the picture when a lot of the screen is bright. Risk of burn-in / image retention, and WOLED in particular can wash out saturated colours at high brightness because of that white subpixel.
+Con: Lower full-screen brightness than Mini-LED, ABL dims the picture when a lot of the screen is bright. Risk of burn-in / image retention, and WOLED in particular can wash out saturated colors at high brightness because of that white subpixel.
 
 ## MicroLED
 
@@ -67,7 +67,7 @@ https://en.wikipedia.org/wiki/Plasma_display
 
 Gas cells that glow per-pixel.
 
-Pro: Excellent blacks and contrast for its time, wide viewing angle, smooth motion, natural colour.
+Pro: Excellent blacks and contrast for its time, wide viewing angle, smooth motion, natural color.
 
 Con: Heavy, power-hungry and hot, reflective glass, burn-in risk, low peak brightness, discontinued.
 

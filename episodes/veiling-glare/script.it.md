@@ -1,0 +1,9 @@
+# What is Veiling Glare? (Italiano)
+
+> Machine-drafted translation (Dec 20, 2026) — native-speaker review recommended before publishing.
+
+## Beat 1 — The Lens Stands in Between
+"Una scena arriva portando un rapporto: la sua parte più luminosa posta contro la più scura, cento a uno, mille a uno, a volte di più. Quel rapporto è il budget che il sensore spera di spendere — ma prima che possa spenderne un solo stop, l'obiettivo si frappone."
+
+## Beat 2 — The Lens Spends Contrast Before the Sensor Sees It
+"Prima che il sensore possa spendere quel budget, l'obiettivo prende una parte — non di luce, ma di rapporto. L'episodio sulla riflessione ha contato il pedaggio: ogni superficie di vetro riflette qualche per cento, e un obiettivo impila una dozzina di superfici. La maggior parte della luce rimbalzata esce o viene assorbita; una parte, rimbalzata due volte e vagante, raggiunge comunque il sensore — senza formare l'immagine, spalmata su di essa come un lavaggio di luce parassita, più luminosa dove la scena è più luminosa. Il suo nome è abbagliamento velante, e l'addizione è la sua arma. Un rapporto si misura dal suo pavimento, e il lavaggio alza il pavimento. Prendi una scena a mille a uno, e spalma su di essa un velo di luce parassita che vale l'uno per cento della sua parte più luminosa. Le alte luci se ne accorgono appena — mille diventa mille e dieci. Le ombre affogano: uno diventa undici. Il rapporto che raggiunge il sensore non è più mille a uno ma sotto cento a uno, e niente può restituire il rapporto mancante. Ecco perché i rivestimenti dell'episodio sull'interferenza contano oltre la luminosità: tagliare la riflessione di ogni superficie dal quattro per cento verso l'uno affama il lavaggio alla sua fonte. Un obiettivo può essere nitido — risolvere il dettaglio fine — e perdere comunque questa battaglia; contrasto e dettaglio sono bottini diversi, e l'abbagliamento prende il primo."

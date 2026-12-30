@@ -1,0 +1,15 @@
+# What is Camera RAW? (Português (Portugal))
+
+> Machine-drafted translation (Dec 30, 2026) — native-speaker review recommended before publishing.
+
+## Beat 1 — The Mosaic, Kept
+"Um ficheiro RAW é o testemunho do sensor antes de alguém o editar. Quando uma câmara guarda um JPEG, desmosaica o mosaico, define um equilíbrio de brancos, dobra os valores com uma curva de tom, comprime — e deita fora as medições originais. Um ficheiro RAW mantém-nas: as contagens dos fotossítios, uma por sítio, na ordem do próprio mosaico, mais uma página de metadados que descreve como foram obtidas. E apesar das maiúsculas, RAW não é um acrónimo nem um formato. É a palavra inglesa simples: cru, por cozinhar. Cada fabricante o tempera à sua maneira — a Canon, a Nikon e a Sony mantêm cada uma o seu próprio contentor — e o DNG da Adobe, o negativo digital, é a tentativa de uma receita aberta comum."
+
+## Beat 2 — Numbers with Room to Move
+"O que fica guardado é mais do que um JPEG alguma vez contém. Um sensor conta tipicamente a doze ou catorze bits por fotossítio; um JPEG guarda oito bits por canal — onde o JPEG tem duzentos e cinquenta e seis níveis para descrever um brilho, a contagem RAW tem milhares, e os passos entre eles são finos o suficiente para sobreviver a edições pesadas. As contagens também são honestas: sobem em proporção à luz que chegou — o dobro dos fotões, o dobro do número — sem nenhuma curva aplicada. E as decisões ficam adiadas. O equilíbrio de brancos num ficheiro RAW é uma nota nos metadados, não uma alteração aos dados — defina-o, altere-o, volte a alterá-lo, e nada se perde, porque o mosaico por baixo nunca se moveu."
+
+## Beat 3 — The Price of Keeping Everything
+"A fatura é o tamanho e o trabalho. Um ficheiro RAW ocupa comummente várias vezes o tamanho do JPEG que a mesma câmara teria escrito — as contagens do mosaico de cada fotossítio, guardadas com precisão total, sem perdas de compressão aceites para o encolher. E um ficheiro RAW ainda não é uma imagem que se consiga abrir em qualquer lado: tem de ser revelado — desmosaicado, equilibrado, curvado — por um programa que conhece o mosaico daquele sensor e o contentor daquele fabricante, e é por isso que os ficheiros de uma câmara novíssima podem baralhar um conversor antigo. O RAW troca a resposta instantânea da câmara pela sua, mais tarde. Se essa troca compensa depende de quanto da cena espera resgatar."
+
+## Beat 4 — The Negative
+"Os fotógrafos chamam ao ficheiro RAW um negativo digital, e a comparação é exacta. O negativo nunca foi a fotografia; era o registo fixo a partir do qual fotografias, no plural, podiam ser impressas — mais escuras, mais claras, mais quentes, mais frias, a impressão uma decisão, o negativo intocado. O RAW é o mesmo arranjo com maior fidelidade: a medição guardada inteira, cada interpretação sua revisível. É por isso que os episódios seguintes tratam a câmara como um instrumento para fazer boas medições. Começa com a própria luz — quanta, e durante quanto tempo. A seguir: a exposição."

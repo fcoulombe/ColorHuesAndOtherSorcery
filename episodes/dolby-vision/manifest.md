@@ -84,7 +84,7 @@ No other narration changes.
   of scenes under ONE static HDR10 card (ST 2086 · MaxCLL ·
   MaxFALL) while a television guesses (dashed, wobbling curve);
   the strip re-runs with a trim card clipped to EACH scene,
-  authored at a colourist's desk block, and the television reads
+  authored at a colorist's desk block, and the television reads
   the card for its "1,000-nit class" badge and redraws its curve to
   follow. Beat 3 — two parallel pipelines from one shared master:
   Dolby Vision path with a "licensed" stamp, HDR10+ path with an
@@ -319,7 +319,7 @@ pre-fix takes kept as audio-umbrella/beatN-pre-fact-check.bak.mp3):
    by scene, authored in much the same way." NEW: "H D R ten
    plus — last episode's subject — does a similar job on the
    same P Q base: dynamic metadata, scene by scene — but where
-   Dolby's trims are authored by the colourist, H D R ten plus
+   Dolby's trims are authored by the colorist, H D R ten plus
    metadata is measured from the picture itself: scene
    statistics and tone-curve parameters, generated at
    mastering." Gain 0.789; take 64.93 → 75.14 s; ASR
@@ -343,3 +343,95 @@ single layer of PQ", "The television follows the trims", …);
 noun-phrase labels to Title Case ("Authoring Tools",
 "Enhancement Layer", "Mastering Display", "Shot by Shot",
 …). All four beats' clips re-rendered.
+
+## Dec 28, 2026 — HDR cinematic redo (owner order, same day)
+
+Full cinematic visual redo per files/doc-review/
+hdr-cinematic-redo-design-2026-12-28.md ("Ep19 — dolby-vision").
+Only `make_clips.py` changed (md5 313b2dc9cd51ee026dd968fdb8a81b01);
+narration, audio, subtitles, timings and cards untouched —
+the Mac-regenerated SRTs are byte-identical to the previous set
+(all 16 md5-verified), and the new master's intro-card frame at
+6.5 s is byte-identical to the previous master's (proof
+intro_6.5.png vs intro_6.5_BACKUP.png, md5
+200f74e18d1edc31a3b005a5e6e385fd). Plates copied into clips/:
+plate-cinema / plate-candles / plate-tvroom (assets-plates/
+hdr-cinematic-2026-12-28), plate-canyon / plate-suite
+(hdr-color-data), plate-night (iso). PlateReader idiom from
+hdr-color-data (ping-pong, no loop join); its frame cache stores
+JPEG bytes instead of PIL images (six full RGB plate caches
+OOM-killed a VM test render — same reader behaviour, ~10× less
+memory). Text discipline per text-fix-patterns-2026-12-27.md:
+M1 hdr_gate() on both beat-start headlines (beats 1 and 4; beat
+2's dynamic headline and beat 3's elements all anchor after the
+pill window), M6 shrink-to-fit on the TV badge ("1,000-nit
+class") and the colorist-desk lines, measured M3/M4 clearances
+unchanged from the previous build, bottom-zone lines backed by
+the shared band plus per-line dark pills where they cross bright
+plate areas (cinema screen, candle flames, the TV meadow).
+On-screen wording/capitalization identical to the previous
+build in every scene.
+
+Per beat:
+- Beat 1 (plate-cinema): layer stack in-scene over the theater —
+  ST 2084 PQ base slab with 12-bit badge; enhancement slab
+  slides in (dual-layer heritage), then dissolves; single PQ
+  layer + metadata envelope remains. The plate's own grade
+  shifts as each layer lands (flat → full → rich → authored
+  brightness/saturation/contrast passes over the same pixels).
+- Beat 2 (plate-candles + plate-suite inset): first pass — one
+  static HDR10 card (ST 2086 · MaxCLL · MaxFALL) over a film
+  strip of six candle-plate scene crops in one flat grade, TV
+  panel guessing (dashed wobbling curve, flat candle thumbnail).
+  Re-run — a trim card clipped to each scene, authored at a
+  colorist's desk (plate-suite inset, lines shrink-to-fit the
+  desk box); the TV reads its "1,000-nit class" card, its curve
+  redraws solid, its thumbnail and each scene crop re-grade to
+  its per-scene trim, and the full-frame candle plate re-grades
+  flat → authored behind them.
+- Beat 3 (plate-tvroom + plate-canyon): one shared master panel
+  (canyon thumbnail) feeding two pipelines over the room's TV
+  wall; Dolby path badged with the "licensed" stamp, HDR10+
+  path with "Open — royalty-free" + SMPTE ST 2094-40; both run
+  per-scene cards and arrive at two canyon panels graded
+  near-identically (saturation 1.05 vs 1.04) — both paths
+  equally lit, no winner. The bottom band is now pasted before
+  the elements it backs (it previously sat in the draw order
+  where it would have darkened the HDR10+ stamp).
+- Beat 4 (plate-cinema; closing split plate-night /
+  plate-cinema): five-block certified chain composited over
+  the theater, certification stamp + check per link in
+  narration order, licence tag hanging from the chain. Closing
+  split: bare PQ curve panel over the night plate ("A standard
+  — free to use") vs the same curve inside the full chain over
+  the cinema plate ("a product").
+
+Build: Mac over SSH, ~/build-hdr-ep19.sh (optics wait-loop +
+.hdr-build-lock, ffmpeg-full first in PATH, stale beat clips
+removed, plates kept), sources pushed byte-verified (make_clips
++ all six plates, md5 both sides). First run completed
+make_clips / build_umbrella / make_subtitles, then
+join_umbrella stopped on a stale Dec 20 plain in out/
+(`ep19-dolby-vision-episode-landscape.mp4`, old ep19- slug
+prefix, twin portrait plain likewise): the two stale plains
+were moved aside to out/stale-ep19-prefix-2026-12-20/
+(recoverable, not deleted) and the join alone re-ran under the
+same lock (~/build-hdr-ep19-join.sh, JOIN DONE rc=0).
+Finals: landscape with-intro-outro 298.700 s, portrait
+298.733 s (canonical 298.70 / 298.733 ± 0.05), 8 subtitle
+streams each; master md5s 94deb56eb004eb041a7e3e28390f46cd
+(landscape) / ecf0c83960d9e4bae0c8c4881f944aac (portrait).
+Dense proof frames (every beat start at local 0 / 0.3 / 1.5 /
+2.6 / 2.75 / 2.9 / 3.2 / 3.8 s; beat-2 A[4]/A[5] anchors
+−0.3 / 0 / +0.3 / +0.7 s; both beat-2 passes; beat-3 twin
+panels settled; beat-4 split) in
+files/hidden_files/hdr-cinematic-backup-2026-12-28/proof/
+dolby-vision/ — read and verified: pill alone in the top zone
+until 2.9 s at every beat start, headlines fully in at 3.8 s,
+no band-line succession exists in this episode, all chips and
+desk lines inside their boxes, both rival paths equally lit.
+Staging package: files/publishing/staging/hdr-section/
+ep19-dolby-vision/ (master, thumbnail.png = intro-card settled
+frame at 6.5 s, description.txt with Ep18/Ep20 chain lines,
+subtitles/ copied unchanged). NOT launched — publishing is
+the owner's call.

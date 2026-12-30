@@ -30,7 +30,7 @@ exactly, no wording changes were needed in production (649 words,
 10/11/11/10 sentences). "R G B M", "R G B E", "H D R" and "G P Us"
 are letter-spaced in the TTS text; DISPLAY carries RGBM / RGBE /
 HDR / GPUs via panels._display replacements. The decode formula
-(colour = stored × (alpha × max)) and the format history are
+(color = stored × (alpha × max)) and the format history are
 carried by the on-screen text in the clips only where the draft's
 visual notes put them; the spoken text stays exactly as drafted.
 Factual anchors are in source.md (RGBE = Greg Ward's Radiance
@@ -68,7 +68,7 @@ shortened (y 220..420 → 220..368) and beat 4 alone re-rendered.
   ("stored × M → original brightness restored") and the bar
   springs back to 24.0. Beat 2 — RGBE (Radiance) and RGBM format
   cards side by side, the E tile flipping to M; the stored/decode
-  lines with the formula panel "colour = stored × (alpha × max)";
+  lines with the formula panel "color = stored × (alpha × max)";
   the maximum-range dial sweeping (max = 2 → 32 → back) while the
   brightness-ceiling line moves and the dark ramp bands, un-bands
   and clips; a hue strip whose brightness sweeps while its hue

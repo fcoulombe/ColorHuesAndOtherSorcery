@@ -117,7 +117,7 @@ this folder. Narration, headers, panels and subtitles untouched by this
 redesign. Header band kept clear in every clip; no baked-in titles.
 
 - Beat 1 (Standard Dynamic Range): stylized CRT in a dim room powering on
-  (vertical-squeeze turn-on) with a sunset test image + colour bars, warm
+  (vertical-squeeze turn-on) with a sunset test image + color bars, warm
   light spilling into the room and pooling on the floor. Log brightness
   meter animates 0.1 → 100 cd/m² with a live readout; "black ≈ 0.1",
   "peak ≈ 100", count-up "100 ÷ 0.1 ≈ 1,000 : 1 — the whole range";
@@ -127,9 +127,9 @@ redesign. Header band kept clear in every clip; no baked-in titles.
   warp live with the beam (shadows stretched, highlights compressed),
   greys cross-fading continuously; chip "BT.1886 — the display
   reference" lands as the beam reaches the end.
-- Beat 3 (sRGB): browser window fades in, 12 colourful image tiles flood
+- Beat 3 (sRGB): browser window fades in, 12 colorful image tiles flood
   in staggered; the one grey "?" untagged tile pulses with a dashed gold
-  border, then colourises as an "sRGB (assumed)" tag snaps onto it.
+  border, then colorises as an "sRGB (assumed)" tag snaps onto it.
   Timeline chips: "1996 — HP + Microsoft", then "IEC standard".
 - Beat 4 (sRGB Transfer Function): the TRUE sRGB decode curve traces
   (linear toe slope 1/12.92 below 0.04045, ~2.4 power above); pure-γ 2.2
@@ -142,7 +142,7 @@ redesign. Header band kept clear in every clip; no baked-in titles.
 Verification (VM rebuild of the plain cuts, Nov 26–27, 2026): landscape
 130.954 s, portrait 131.021 s; video == audio within ~6 ms in both;
 AAC stereo 48 kHz in both. Frame grabs checked at beat starts / mid /
-final states in both orientations: colourful, legible, no overlaps,
+final states in both orientations: colorful, legible, no overlaps,
 header band clear.
 
 NOTE — beat 4 narration was replaced mid-task by another actor (not this
@@ -236,7 +236,7 @@ Beat 3 (sRGB / browser gallery):
   payoff label is readable for the remaining ~30 s.
 - (b) Tiles flying in staggered (2.2–9.4 s): the gallery assembling;
   slot outlines are in the shell from frame 1. Kept.
-- (b) Untagged tile colourising 27–29 s: the demonstration of
+- (b) Untagged tile colorising 27–29 s: the demonstration of
   "assumed sRGB" taking effect, synced to the narration sentence
   that states it. Kept. (The dashed pulse 19–26.6 s and the solid
   outline after are a highlight, which the standard allows.)
@@ -272,7 +272,7 @@ Frame grabs from the BUILT plains (start/mid/end per beat,
 landscape + portrait mids) in verify/noreveal/: every fixed beat's
 page is complete in its start frame (under the build's 2.9 s topic
 header); beat 1 mid shows the power-on/fill demonstrations playing
-over the readable page; beat 3 end shows the colourised payoff with
+over the readable page; beat 3 end shows the colorised payoff with
 the tag in place.
 
 ## 2026-11-28 — format package rollout (caption position + intro card)

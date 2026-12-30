@@ -1,4 +1,4 @@
-# Episode 26 — Projectors Technology — script (Italiano)
+# Episode 37 — Projectors Technology — script (Italiano)
 
 Machine draft — native review recommended before publishing.
 
@@ -20,5 +20,5 @@ follow files/i18n/glossary.md.
 ## Beat 5 — Light Sources
 "Ora, la luce stessa. La vecchia lampada UHP è luminosa ed economica, ma si attenua e il suo colore deriva con l'età, finché va sostituita. La luce LED è stabilissima e longeva, ma più tenue, quindi adatta soprattutto ai portatili. Il laser-fosforo è il mainstream di oggi: luminoso e longevo, ma il suo gamut si ferma intorno al DCI-P3. Il laser RGB puro va oltre, oltre il P3 verso il Rec.2020, a prezzo da ammiraglia, con un difetto granuloso chiamato speckle laser."
 
-## Beat 6 — White vs Colour Brightness
+## Beat 6 — White vs Color Brightness
 "Infine, leggi la specifica di luminosità con attenzione. La luminosità bianca non è la luminosità colore. Alcuni progetti aggiungono una scorciatoia: un segmento bianco nella ruota colore, o un subpixel bianco, che gonfia il numero bianco senza aggiungere colore. Così un proiettore può dichiarare tremila lumen bianchi, mentre un'immagine interamente colorata arriva solo a millecinquecento. Il test pattern bianco sembra due volte più luminoso di quanto sarà il film. Quando confronti i proiettori, chiedi il numero colore, non solo quello bianco."

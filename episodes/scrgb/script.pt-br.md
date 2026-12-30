@@ -1,0 +1,15 @@
+# What is scRGB? (Português (Brasil))
+
+> Machine-drafted translation (Dec 21, 2026) — native-speaker review recommended before publishing.
+
+## Beat 1 — The Fence Around sRGB
+"O sRGB é a linguagem de cor da tela do dia a dia, e é um quintal cercado. Cada canal vai de zero a um: nada mais escuro que o preto, nada mais brilhante que o branco, e nenhuma cor fora do triângulo que suas três primárias desenham. Essa cerca servia bem para as páginas da web e as telas de escritório para as quais o sRGB foi criado. Ela não serve para um pôr do sol que brilha mais que o monitor, nem para um verde laser saturado que o triângulo simplesmente não contém. Empurre uma cor para além da cerca e os números são cortados: o brilho extra e a cor extra são simplesmente jogados fora. A solução óbvia seria primárias novas e um padrão novo. A Microsoft e a Hewlett-Packard escolheram uma mais estranha."
+
+## Beat 2 — Same Primaries, Bigger Numbers
+"Eles mantiveram os postes da cerca e removeram a cerca. O scRGB, padronizado como IEC 61966-2-2 em 2003, usa exatamente as primárias do sRGB — as mesmas cromaticidades vermelha, verde e azul, o mesmo branco D65. O que muda é a reta numérica. Os valores são luz linear — nenhuma curva gama na codificação base — e podem descer abaixo de zero e subir acima de um. Um componente negativo parece impossível — menos do que nenhum vermelho —, mas misturado com verde e azul positivos ele cai em cores reais fora do triângulo sRGB, cores que a cerca mantinha do lado de fora. E acima de um, os mesmos números continuam subindo para um brilho que o sRGB não consegue dizer."
+
+## Beat 3 — One Is Eighty Nits
+"A escala precisa de uma âncora, e o scRGB pega emprestada a da família: o branco em um, um, um é a luminância de referência da tela — oitenta candelas por metro quadrado, oitenta nits. Então a alta faixa dinâmica não é uma escala nova, só números maiores: um valor de doze e meio é mil nits. O padrão define duas codificações. A principal guarda dezesseis bits por canal, mapeados para que os números vão de menos meio até logo abaixo de sete e meio. Cerca de oitenta por cento das combinações que essa codificação consegue escrever descrevem cores imaginárias que nenhum olho pode ver. A segunda forma, o scRGB-nl, comprime a mesma faixa em doze bits por canal reutilizando a curva de transferência do sRGB, estendida simetricamente abaixo de zero."
+
+## Beat 4 — The Desktop Goes Linear
+"O scRGB chegou primeiro dentro do GDI+ com o Windows Vista, e o suporte a quarenta e oito bits veio depois em componentes do Windows 7 — Direct3D, o Windows Imaging Component e o Windows Color System. Seu lar de verdade hoje é a área de trabalho HDR do Windows. O compositor mistura as janelas em scRGB de meia precisão — primárias Rec 709 lineares, valores muito além das codificações inteiras — para que os brilhos sobrevivam à viagem até uma tela HDR. É o mesmo acordo que o ACEScg do episódio anterior fez para o cinema: manter as primárias que todos já têm, ficar linear e deixar os números saírem da faixa. A seguir, o atlas passa dos espaços de trabalho para a compressão de imagens — com o YCoCg."

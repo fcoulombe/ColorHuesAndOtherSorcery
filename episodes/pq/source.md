@@ -21,7 +21,7 @@ curve would need fifteen" is the same design claim with margin, and
 beat 2 is worded to sit consistently with it. HDR10 masters are
 commonly 1,000 or 4,000 nits (MaxCLL). No graphics API offers a PQ
 image format or hardware encode: Vulkan signals PQ only as a
-swapchain colour space (VK_COLOR_SPACE_HDR10_ST2084_EXT, Episode
+swapchain color space (VK_COLOR_SPACE_HDR10_ST2084_EXT, Episode
 16); the encode itself is application shader code after tone
 mapping. None of the constants are in the spoken text; they are
 on-screen material.

@@ -89,7 +89,7 @@ or explained anywhere in the episode.
   in timings.json, verified visible in extracted frames in both
   orientations. Full mentions audit at production: every other
   spoken designation is covered by a permanent on-screen label
-  (HDR10/HDR10+ tags, "PQ curve", "Rec. 2020 colour", the Panel A/B
+  (HDR10/HDR10+ tags, "PQ curve", "Rec. 2020 color", the Panel A/B
   callouts, the beat-4 envelope labels).
 - `timings.json` — ASR-anchored timings (make_timings.py,
   faster-whisper small, word timestamps; cache
@@ -213,7 +213,7 @@ capitalized — including the owner's three examples from the
 staged cut: "One curve for the whole film", "Planned around
 the explosion — 4,000 nits", "Candlelight squeezed into the
 bottom of the range"; noun-phrase labels to Title Case
-("Mastering Display Colour Volume", "Maximum Content Light
+("Mastering Display Color Volume", "Maximum Content Light
 Level", "Maximum Frame-Average Light Level", "White Point",
 …). All clips re-rendered in both orientations.
 
@@ -234,3 +234,174 @@ rebuilt, frames verified clean at 29 s / 84 s (landscape) and
 85 s (portrait beat 2). Separately verified: every embedded
 mov_text stream in the Ep15–19 finals is cue-identical to its
 Studio SRT with zero timing overlaps — the mux path is clean.
+
+CINEMATIC REDO (owner order Dec 28, 2026 — HDR section redo;
+design: files/doc-review/hdr-cinematic-redo-design-2026-12-28.md).
+RE-SKIN, NOT RE-DESIGN (owner directive Dec 28, 2026): every
+demonstration of the previous build survives in substance —
+recipe assembly (B1), ST 2086 + MaxCLL/MaxFALL steering with
+clip-vs-squash failure passes (B2), static-vs-scene-by-scene
+(B3), the two-TV layer test (B4), including the original phase
+gates and sentence anchors. Only make_clips.py changed;
+narration, audio, subtitles, timings and cards untouched.
+Per beat (plate + composite):
+- B1 "The Open Baseline" — plate-cinema (theater, projector
+  beam) full-bleed; the recipe assembles around a REAL film
+  frame (plate-canyon: blazing sun + deep shadow in one frame)
+  where the old build used a synthetic gradient "day" scene:
+  timeline + two name pills (gated M1 hdr_gate so the headline
+  never collides with the top-zone text), PQ mini-plot drawing
+  the real ST 2084 EOTF, Rec. 2020 locus panel, 10-bit ramp,
+  metadata dock, badge lock; stage B: three screens + disc
+  case, all showing the canyon frame.
+- B2 "Metadata Steers the Curve" — plate-window full-bleed
+  (blown window against a black room: genuine extreme range
+  in frame). ST 2086 panel + the film panel as glass panels
+  over the plate; MaxCLL/MaxFALL MEASURED off the plate's own
+  pixels (method: decode to linear light via the sRGB EOTF,
+  Y = 0.2126R+0.7152G+0.0722B, scaled so the mastering peak
+  4,000 nits = 1.0; full-res, all 240 frames): MaxCLL =
+  4,000 nits (the sun flare saturates the master), MaxFALL =
+  572 nits — replacing the old build's illustrative
+  2,800/420. The tone curve is drawn from those endpoints and
+  the PLATE ITSELF is re-graded through it live (per-channel
+  LUTs in linear light): planned grade, then metadata-off
+  passes — hard clip (the window genuinely blows to flat
+  white) and uniform squash (the whole plate dims flat) —
+  then the planned curve and grade return for the closing
+  line. Pixel-row lock, absolute bar, TV bar and in/out
+  strips kept from the original demonstration.
+- B3 "Scene by Scene" — film strip of REAL plates over a
+  plate-candles backdrop: six scenes (candles ×3 segments,
+  plate-night, plate-fireworks, plate-window), each labeled
+  with its MEASURED MaxFALL (248 / 40 / 224 / 410 / 567 /
+  242 nits; every plate's MaxCLL saturates at 4,000, so
+  MaxFALL is the honest per-scene discriminator). Static
+  phase: all outputs graded through the one curve planned
+  around 4,000. Dynamic phase: per-scene metadata blocks
+  drop, the curve re-draws at each cut (anchor rule: the
+  scene's measured MaxFALL maps to 500 display nits,
+  highlights roll off to MaxCLL 4,000 → 1,000), and each
+  output cell shows the scene's own frame re-graded through
+  its own curve — the candle scene visibly re-grades at its
+  cut. Alliance banner and ST 2094-40 chip kept.
+- B4 "An Extra Layer" — plate-tvroom (glowing TV in a dark
+  room). Phase 1: one stream card (plate-window frames)
+  between the static/dynamic envelopes. Phase 2: two TV
+  panels side by side playing the same cycling stream
+  (window 572 / candles 249 / fireworks 412, measured
+  MaxFALL, 3.4 s cycle): the HDR10 screen graded through
+  the one fixed static curve, the HDR10+ screen re-graded
+  through each scene's own curve, mini-curves re-drawing at
+  every cut. (plate-neon is not in this episode's set; the
+  stream uses window/candles/fireworks frames per the
+  design doc.)
+GRADE (owner art direction Dec 28, 2026 — deep contrast and
+shine): plates chosen for genuine in-frame range (a specular
+source and a near-black region in the same shot); grades are
+punchy — deep blacks with shadow detail, brilliant speculars.
+Backdrop dims use power-curve LUTs that deepen blacks and
+hold highlights (B3 candles γ1.8, B4 room γ1.3), never flat
+multiplies. The planned grades keep the plates' contrast;
+the squash pass is deliberately the opposite — a uniform
+4:1 linear squash that reads as a grade failure, dim and
+flat against the planned curve; the clip pass genuinely
+blows the window out.
+TEXT (text-fix-patterns-2026-12-27.md): M1 hdr_gate on B1's
+top-zone lines; M2 end-gated band lines (B2/B3 closers, B4
+successive lines); M3 clearance — glass panels over plates,
+a scrim behind B1 stage-B headlines where they cross the
+white cinema screen, dark pills behind B4's TV labels where
+the room's bright TV sits behind the text, extended backing
+behind B4's mini-plot labels; M5 single owner of the bottom
+zone per beat; M6 shrink-to-fit chips. Two proof-pass fixes
+after reading master frames: the stage-B scrim and the B4
+label pills (run 3).
+BUILD: Mac build.py under the HDR lock (runs 1–3, Dec 28,
+2026; run 1's join failed on a stale pre-rename plain in
+out/, removed in run 2; run 3 = the two text fixes). Finals:
+landscape 338.233 s, portrait 338.233 s, 8 subtitle streams
+each (ffprobe-verified). Cards untouched (Mac card mtimes
+Dec 28 05:02–05:03, the hue-v2 wave; the build only reads
+them). NOTE: portrait visuals come from make_portrait_clips.py,
+which the ONLY-make_clips rule left unchanged — the portrait
+master carries the previous diagram register at the same
+canonical duration/subtitles. Proof frames:
+files/hidden_files/hdr-cinematic-backup-2026-12-28/proof/hdr10-hdr10plus/
+(64 frames: beat-start dense sets, band anchors, B2
+clip/squash/planned passes, B3 candle cut — all read).
+Package: files/publishing/staging/hdr-section/ep18-hdr10-hdr10plus/
+(landscape master md5 0fe1b60905c3b0009bb2ede9759d6479,
+thumbnail from the settled intro card, description.txt,
+subtitles/ ×24 unchanged).
+
+PORTRAIT RE-SKIN (Dec 28, 2026 — follow-up to the cinematic
+redo above; the landscape entry's closing NOTE is superseded
+for portrait). ONLY make_portrait_clips.py changed; narration,
+audio, subtitles, timings and cards untouched. The portrait
+build now mirrors the new landscape beat by beat in native
+portrait composition (plates cover-cropped to 720×1280; main
+content y 190..840, closing text y 1010..1160, clear of the
+caption band; the persistent portrait header zone y < 190
+stays empty of in-scene text, per the portrait build's
+existing convention):
+- B1 — plate-cinema stage; recipe around the REAL
+  plate-canyon film frame (timeline, HDR10/HDR10+ tags, PQ
+  mini-plot and Rec. 2020 locus as glass panels, 10-bit
+  ramp, metadata dock, badge lock); stage B: three screens
+  + disc case in a 2×2 grid, all showing the canyon frame,
+  headline scrim as in landscape.
+- B2 — plate-window full-bleed as the film. ST 2086 panel +
+  film panel as glass panels; MaxCLL/MaxFALL MEASURED off
+  the plate's pixels (landscape measurement: MaxCLL 4,000 /
+  MaxFALL 572 — this file's old illustrative 2,800 / 420 are
+  gone; panel-B thumbnails and frame averages are measured
+  live from the plate, the brightest-pixel flash sits at the
+  measured argmax). Phases as before (panels → pixels/bars
+  → curve plot, the tall frame's existing structure); in
+  phase 3 the PLATE ITSELF re-grades through the curve on
+  stage (planned → hard clip → uniform squash → planned
+  returns), visible below/through the glass plot panel.
+- B3 — film strip of REAL plates over a plate-candles
+  backdrop (γ1.8 punch dim): six scenes in a 3×2 grid
+  (candles 248 / night 40 / candles 224 / fireworks 410 /
+  window 567 / candles 242, measured MaxFALL labels on dark
+  pills inside each frame's foot), each cell carrying its
+  graded output band under the raw frame (static curve for
+  all in the static phase; per-scene curves in the dynamic
+  phase — the candle cell re-grades at its own cut).
+  Metadata blocks dock onto each cell's top edge (the tall
+  frame's row pitch has no free row above row 2). Static
+  curve pinned by MaxCLL 4,000, landscape anchor rule in
+  the dynamic phase; alliance banner + ST 2094-40 chip kept.
+- B4 — plate-tvroom (γ1.3 punch dim). Phase 1: stream card
+  of plate-window frames between the static/dynamic
+  envelopes (landscape wording on both). Phase 2: two TV
+  panels side by side playing the same cycling stream
+  (window 572 / candles 249 / fireworks 412): HDR10 graded
+  through the fixed static curve, HDR10+ re-graded per
+  scene, mini-curves + "Re-drawn — peak NNN" labels;
+  dark pills behind the TV labels and the under-TV notes,
+  and a scrim behind the phase-1 closing line (M3 — in the
+  tall cover-crop the room's own TV picture is bright
+  behind all three).
+BUILD: Mac, portrait-only chain under the HDR lock (waited
+47 min for a sibling build; acquired 17:56 EST, Dec 28,
+2026): make_portrait_clips.py (curve anchors OK; beats
+73.66 / 97.36 / 85.71 / 64.44 s) → portrait segments from
+the new clips (landscape segments read from cache only —
+never rebuilt) → portrait plain (321.233 s) → portrait
+join only. Finals: portrait master 338.233 s, 8 subtitle
+streams (ffprobe-verified), md5
+dc25127e43a68d173534be372ae3452d (was
+37d63238c854e229d484e1212a794b3c). LANDSCAPE MASTER
+UNCHANGED: md5 0fe1b60905c3b0009bb2ede9759d6479 before
+and after (the landscape plain/master were never
+re-joined). Cards untouched. Proof frames (22, from the
+portrait master: every beat start +0/+3.8, B2
+planned/clip/squash/closing, B3 static/dynamic/fireworks
+cut/candle cut/closing, B4 phase 1/TVs/closing — all read
+for collisions against the persistent header and the
+caption zone): files/hidden_files/hdr-cinematic-backup-
+2026-12-28/proof/hdr10-hdr10plus-portrait/. Package
+unchanged (it carries the landscape master only).

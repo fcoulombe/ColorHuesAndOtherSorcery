@@ -32,7 +32,7 @@ Nov 26, 2026 build — see Completion; build.py remains the canonical build.)
   - beat5: EM spectrum bar (radio → X-ray) with the visible slice
     highlighted + a zoomed visible band with a wavelength marker
     travelling 400→700 nm and a live nm readout.
-  - beat6: black body — a matte sphere heating up: its glow colour and
+  - beat6: black body — a matte sphere heating up: its glow color and
     halo follow an eased log ramp 800→12000 K (bb_rgb, clamped at
     6600 K then blended to blue-white), with a large live Kelvin
     readout and a log temperature scale bar (candle 1900 K, tungsten
@@ -157,16 +157,16 @@ Verification: ffprobe on all 7 clips = 1280x720, avg_frame_rate 30/1,
 10.000 s. Beat 1 ball centroid on consecutive frames 30-33: x = 409.5,
 419.5, 430.5, 441.5 (steps +10/+11/+11 px, theory 1120/(3.4*30) = 11 px).
 Frame at t=1.7 s: ball centre x=639.5 (inside RETINA box 540-750) with
-DETECT lit orange (875 ACC-coloured px in its label region; TRANSDUCE and
+DETECT lit orange (875 ACC-colored px in its label region; TRANSDUCE and
 INTERPRET 0). make_clips.py + all 7 clips synced to the Mac byte-verified
 (make_clips.py 9,752 B; beat1 139,586; beat2 829,358; beat3 76,797;
 beat4 84,102; beat5 104,536; beat6 187,171; beat7 103,420 B).
 
 ## Eye-scene redesign — beats 2, 3 and 6 (Nov 26, 2026)
-User asked for the abstract rods/cones drawings to become a colourful
+User asked for the abstract rods/cones drawings to become a colorful
 animation of an eye with light going in and lighting up the rods and
 cones, and for beat 6 a black body visibly heating up with its glow
-colour tracking the Kelvin number. Only b2()/b3()/b6() in make_clips.py
+color tracking the Kelvin number. Only b2()/b3()/b6() in make_clips.py
 changed; other beats, narration and build scripts untouched.
 - Shared eye scene (new helpers mix/add_glow/draw_eye/beam_poly/
   cell_wave): stylized eye in cross-section — cornea arc, iris + pupil,
@@ -178,7 +178,7 @@ changed; other beats, narration and build scripts untouched.
   gently shimmering lit state (loop-friendly).
 - Beat 2 (rods): deep-blue night palette, crescent moon source, faint
   cool beam; 26 tall slender rod cells flare pale blue-grey —
-  brightness without colour, per the narration. Label "RODS".
+  brightness without color, per the narration. Label "RODS".
 - Beat 3 (cones): warm daylight palette, sun source, strong warm beam
   with three crisp red/green/blue spectrum rays converging to the
   spot; 24 tapered cone cells flare in repeating L/M/S red/green/blue.
@@ -186,11 +186,11 @@ changed; other beats, narration and build scripts untouched.
   gone; beat 4 still covers LMS.)
 - Beat 6 (black body): matte sphere, centre-left, with radial
   self-glow shading, a halo and floor spill that grow with temperature,
-  and a large live Kelvin readout ("COLOUR TEMPERATURE" / e.g.
+  and a large live Kelvin readout ("COLOR TEMPERATURE" / e.g.
   "5 950 K"). Temperature follows an eased LOG ramp 800→12000 K over
   7.5 s then holds (log spacing gives ember / candle / tungsten /
   daylight / blue-white each its share of the clip; a linear-eased ramp
-  rushed the mid-range). Glow colour = bb_hot(K): the existing bb_rgb
+  rushed the mid-range). Glow color = bb_hot(K): the existing bb_rgb
   is used up to 6600 K (above that it pins red at 255 and goes
   magenta), then blended toward blue-white (186,206,255); a brightness
   factor (K-500)/2400 clamped [0.10, 1] keeps 800 K a dull ember.
@@ -208,7 +208,7 @@ changed; other beats, narration and build scripts untouched.
   (910 K, dull red ember, marker at bar start), 3 s (2 080 K, candle
   orange, marker just past the candle tick), 5 s (5 950 K, warm
   daylight white), 9 s (12 000 K held, blue-white, marker at bar end).
-  Readout, glow colour and marker position agree at every grab.
+  Readout, glow color and marker position agree at every grab.
 - Mac sync (Nov 26, 2026): SYNCED byte-verified to
   /Users/fcoulombe/src/ColorScienceBook/episodes/ep7-light-perception/
   via files.write — make_clips.py 16,592 B; clips/beat2.mp4 160,664 B;
@@ -245,7 +245,7 @@ Following the Dec 14, 2026 Ep20–23 / Ep28–29 wirings (owner-approved
 proof, Dec 17, 2026): beat 3 (Cones — daylight detail) is now carried
 by a generated plate, `clips/plate-landscape.mp4` (1280×720, 24 fps,
 10 s, 18,257,034 B — one continuous landscape starting as monochrome
-moonlight and blooming into full saturated colour as dawn rises, the
+moonlight and blooming into full saturated color as dawn rises, the
 rods-to-cones transition itself), read through a `PlateReader`
 (ffprobe-probed fps with fallback, ffmpeg rawvideo RGB24 pipe,
 sequential reads; PIL + numpy + stdlib only, matching this episode's
@@ -276,7 +276,7 @@ test cut built with the production segment recipes in
 both orientations, with-intro-outro 230.333 s in both orientations,
 exactly the episode's established 230.33 s total; frame-checked in
 both orientations (monochrome head + scotopic label under the
-"Cones — Daylight Detail" header, bloom + photopic label, full-colour
+"Cones — Daylight Detail" header, bloom + photopic label, full-color
 tail with the cone-type and trichromacy lines, portrait band +
 header + captions, and the beat-2 rods and beat-4 LMS diagrams
 unchanged). NOT staged or published — production finals rebuild on

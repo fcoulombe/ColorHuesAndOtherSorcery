@@ -1,0 +1,17 @@
+# What is Adobe RGB?
+
+Episode 129 of the series (Color Spaces and Models atlas, Episodes 120–133; order per files/build-tools/sections.json). Previous: Ep128 CAM16. Next: Ep130 ProPhoto RGB. Authored Dec 30, 2026 under the owner's atlas production commission. Atlas entry template: (1) the problem the space solves; (2) its coordinates; (3) primaries, white point and transfer function; (4) linear vs encoded form; (5) where it is used; (6) conversion pitfalls. Facts, hedges and withheld claims are anchored in source.md. Spoken forms follow the series rules (letter acronyms spaced, years and decimals spelled); panels.py carries the DISPLAY form for captions (1998 / 0.64 / 563/256 / 2.1992 / 35.9% / 52.1% / D65 as digits).
+
+Narration: 510 words total (beats 123 / 144 / 102 / 141; sentences 4 / 6 / 5 / 6), counted from panels.NARR before recording.
+
+## Beat 1 — The Colors the Press Could Print (clip: beat1.mp4)
+"In 1998, photographers faced a quiet mismatch. Their working space was sRGB, built for monitors and the young web — but the printing press at the other end of the workflow could print colors that sRGB simply did not contain. The hole sat in the cyans and greens: saturated teals in a product shot, deep greens in a landscape, clipped away because the numbers ran out of room before the press did. Adobe Systems built its answer that same year: Adobe RGB, 1998 — a working space for photography and print, drawn to hold most of the colors a CMYK press can produce, in primaries a monitor can still show."
+
+## Beat 2 — One Primary Moves (clip: beat2.mp4)
+"Remarkably, only one primary moves. Red stays at 0.64, 0.33, and blue stays at 0.15, 0.06 — exactly as in sRGB. Green jumps from 0.30, 0.60 to 0.21, 0.71, much closer to the spectral locus, the pure colors at the edge of vision. The white point stays D65. The transfer is simpler than sRGB, too: one pure power law — gamma 563/256, 2.1992, in practice 2.2 — with no straight-line toe near black. On the chromaticity diagram, that one moved corner stretches the triangle from about 35.9% of the visible area to about 52.1%."
+
+## Beat 3 — Big Enough, Small Enough (clip: beat3.mp4)
+"That stretch is the whole bargain — and it stops where it does on purpose. A much wider space spreads its eight-bit steps so thinly that smooth gradients break into visible bands. Adobe RGB is big enough to hold the press, and small enough that eight-bit encoding still survives it. Its reference display is brighter, too: white at 160 candelas per square meter, double sRGB's 80. And it is a working space, not a scene capture: an output-referred encoding — colors already rendered for a display or a press, not raw measurements of a scene."
+
+## Beat 4 — The Profile Trap (clip: beat4.mp4)
+"There is one condition, and breaking it is the classic mistake. An Adobe RGB file only means what it says if every program in the chain honors its ICC profile — the label that tells the numbers which space they live in. Strip the profile, or ignore it, and the same numbers get read as sRGB: the wide-gamut greens and cyans get squeezed into the smaller triangle, and the photograph comes out flat and desaturated. That is why so many careful Adobe RGB edits look dull on the web: posted without converting to sRGB first. Honor the profile, and convert on export, and the space delivers exactly what it promised in 1998. Next, the maximalist: ProPhoto RGB, which pushes the primaries far past Adobe's compromise."

@@ -48,7 +48,7 @@ log input → display buffer, GPU 3D-texture sampling).
   per-channel 1D table rows; a matrix's cross-channel arrows show
   why one list per channel is not enough; the rows extrude into a
   real animated 3D lattice (density stages labelled 17³ / 33³ /
-  65³) with an input colour glowing inside one highlighted cell; a
+  65³) with an input color glowing inside one highlighted cell; a
   magnified cell shows the TRILINEAR blend of its 8 corners, then
   the TETRAHEDRAL blend of 4 (Kuhn tetrahedron), each with its
   blended output chip; a flat log frame enters the cube and a
@@ -58,8 +58,8 @@ log input → display buffer, GPU 3D-texture sampling).
   gauge) vs TABLE (a pixel burst at one read; a matrix→curve→tone
   map chain collapsing into one cube; a GPU sampling the cube as a
   3D texture past 60 fps plus a display controller's own LUT; three
-  "no formula" feeders — measured data, film stock, a colourist's
-  grade). Beat 4 — one .cube file travels: colourist panel →
+  "no formula" feeders — measured data, film stock, a colorist's
+  grade). Beat 4 — one .cube file travels: colorist panel →
   email → film-stock emulation + a show's signature grade → a film
   set (recorded feed stays log-flat, the monitor blooms into the
   show LUT) → a grey-box game level whose boxes take the mood grade
@@ -67,7 +67,7 @@ log input → display buffer, GPU 3D-texture sampling).
   in the same visual language: a frozen cube whose slider will not
   move (a second cube bakes beside it), a table that cannot see the
   picture, a coarsening lattice breaking a gradient into bands, and
-  a colour outside the cube stopping at its wall, unanswered;
+  a color outside the cube stopping at its wall, unanswered;
   closing frame: the file between "engineering" and "art".
 - `timings.json` — ASR-anchored caption timings (make_timings.py,
   faster-whisper word onsets).

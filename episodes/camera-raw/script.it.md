@@ -1,0 +1,15 @@
+# What is Camera RAW? (Italiano)
+
+> Machine-drafted translation (Dec 30, 2026) — native-speaker review recommended before publishing.
+
+## Beat 1 — The Mosaic, Kept
+"Un file RAW è la testimonianza del sensore prima che chiunque la modifichi. Quando una fotocamera salva un JPEG, demosaica il mosaico, imposta un bilanciamento del bianco, piega i valori con una curva tonale, comprime — e butta via le misure originali. Un file RAW le conserva: i conteggi dei fotositi, uno per sito, nell'ordine stesso del mosaico, più una pagina di metadati che descrive come sono stati presi. E nonostante le maiuscole, RAW non è un acronimo e non è un formato. È la parola inglese comune: crudo, non cotto. Ogni produttore lo condisce a modo suo — Canon, Nikon e Sony mantengono ciascuno il proprio contenitore — e il DNG di Adobe, il negativo digitale, è il tentativo di un'unica ricetta aperta."
+
+## Beat 2 — Numbers with Room to Move
+"Ciò che viene conservato è più di quanto un JPEG possa mai contenere. Un sensore conta tipicamente a dodici o quattordici bit per fotosito; un JPEG memorizza otto bit per canale — così dove il JPEG ha duecentocinquantasei livelli per descrivere una luminosità, il conteggio RAW ne ha migliaia, e i passi tra loro sono abbastanza fini da sopravvivere a modifiche pesanti. I conteggi sono anche onesti: salgono in proporzione alla luce arrivata — il doppio dei fotoni, il doppio del numero — senza nessuna curva applicata. E le decisioni sono rinviate. Il bilanciamento del bianco in un file RAW è una nota nei metadati, non un cambiamento dei dati — impostalo, cambialo, cambialo di nuovo, e non si perde nulla, perché il mosaico sottostante non si è mai mosso."
+
+## Beat 3 — The Price of Keeping Everything
+"Il conto è la dimensione e il lavoro. Un file RAW occupa comunemente diverse volte la dimensione del JPEG che la stessa fotocamera avrebbe scritto — i conteggi del mosaico per ogni fotosito, conservati a piena precisione, senza perdite di compressione accettate per rimpicciolirlo. E un file RAW non è ancora un'immagine apribile ovunque: deve essere sviluppato — demosaicato, bilanciato, curvato — da un software che conosce il mosaico di quel sensore e il contenitore di quel produttore, ed è per questo che i file di una fotocamera nuovissima possono mettere in crisi un vecchio convertitore. RAW scambia la risposta istantanea della fotocamera con la tua, successiva. Se quello scambio valga la pena dipende da quanta parte della scena ti aspetti di salvare."
+
+## Beat 4 — The Negative
+"I fotografi chiamano il file RAW un negativo digitale, e il confronto è esatto. Il negativo non è mai stato la fotografia; era la registrazione fissa da cui fotografie, al plurale, potevano essere stampate — più scure, più chiare, più calde, più fredde, la stampa una decisione, il negativo intatto. RAW è lo stesso accordo a fedeltà più alta: la misura conservata intera, ogni sua resa rivedibile. Ecco perché i prossimi episodi trattano la fotocamera come uno strumento per fare buone misure. Si comincia dalla luce stessa — quanta, e per quanto tempo. Prossimo: l'esposizione."

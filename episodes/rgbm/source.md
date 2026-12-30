@@ -14,15 +14,15 @@ eight-bit mantissas and one shared exponent byte (a power of two
 that scales all three channels back up at decode). RGBM replaces
 the exponent with a plain multiplier and was popularised in the
 mobile era (engine and SDK lightmap/probe encodings, notably
-Unity's); the stored colour is the true colour divided by the
+Unity's); the stored color is the true color divided by the
 multiplier, alpha holds the multiplier itself scaled against a
 maximum chosen per texture at encode time, and decode is one
-multiply: colour out = stored colour x alpha x maximum. Turning
+multiply: color out = stored color x alpha x maximum. Turning
 the maximum up widens the range but stretches the same 256 steps
 across it (dark gradients band); turning it down keeps the steps
 fine but clips bright values sooner. Because all three channels
 share one multiplier, their proportions — the hue — never change.
-Texture filtering averages the ENCODED values (colours and
+Texture filtering averages the ENCODED values (colors and
 multipliers separately), which is not the encoding of the average
 light, so high-contrast edges fringe and mipmaps inherit the error
 at every level; the data RGBM usually carries (lightmaps, probes,

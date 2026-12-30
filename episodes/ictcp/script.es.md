@@ -1,0 +1,15 @@
+# What is ICtCp? (Español)
+
+> Machine-drafted translation (Dec 21, 2026) — native-speaker review recommended before publishing.
+
+## Beat 1 — When HDR Broke YCbCr
+"Durante décadas, el video ha viajado como YCbCr: una señal de brillo, llamada luma, más dos diferencias de color. Ese pacto fue construido para el rango dinámico estándar, donde el luma se fabrica a partir del rojo, el verde y el azul codificados en gamma. Con el brillo HDR, en la amplia gama BT.2020, el pacto se filtra: cambia solo el color de un píxel, y su luma también se mueve. Así, cuando un códec submuestrea o comprime el color, los errores de brillo vienen con él: los bordes tiemblan, y los colores saturados se apagan o se encienden. Dolby Laboratories reconstruyó la división para la televisión HDR, partiendo de un espacio diseñado alrededor del ojo. El resultado, adoptado en BT.2100 en 2016, es ICtCp."
+
+## Beat 2 — Cones First, Then the Curve
+"La transformación empieza donde empieza la visión: el RGB lineal, con primarios BT.2020, pasa por una matriz hacia LMS, señales modeladas según los tres tipos de conos. Esa matriz mezcla una diafonía deliberada del cuatro por ciento, ajustada para mantener más rectas las líneas de tono constante. Luego PQ —SMPTE ST 2084— o HLG se aplica a cada señal de cono, no a R, G y B. Una segunda matriz las gira hacia I, para la intensidad; CT, el eje tritán azul-amarillo; y CP, el eje protán rojo-verde. I es exactamente una mitad de L′ más una mitad de M′. I va de cero a uno; CT y CP van de menos un medio a más un medio: los rangos que los códecs ya esperan."
+
+## Beat 3 — Intensity That Stays Put
+"Como la intensidad se construye desde las señales de conos, conserva casi todo el brillo: cambia un color manteniendo I fijo, y el brillo apenas se mueve. Eso es luminancia casi constante, la propiedad que el luma nunca tuvo, porque el luma es una suma ponderada tomada después de la codificación gamma. El beneficio aparece donde el video se aprieta: submuestrea CT y CP hasta 4:2:0, y la estructura de brillo sobrevive mientras solo el color se suaviza. La compresión recibe la misma ayuda, porque los bits gastados en intensidad compran detalle real en vez de reparar color que se filtró al brillo. Y la forma es familiar: como YCbCr, admite muestreo 4:4:4, 4:2:2 y 4:2:0, así que la maquinaria de códecs existente puede transportarlo."
+
+## Beat 4 — A Ruler Built In
+"La misma separación fabrica una regla: Delta E ITP, de BT.2124. Escala CT por un medio —el espacio escalado es ITP—, toma la distancia en línea recta y multiplica por setecientos veinte. En esa escala, un valor alrededor de uno es aproximadamente una diferencia apenas perceptible. En la práctica rara vez lo encontrarás como formato de emisión: no reemplazó a YCbCr en el aire. Vive dentro de los flujos de trabajo y de la medición, y en familia: Dolby Vision Profile 5 lleva un pariente suyo, IPTPQc2. No es casualidad: ICtCp es IPT reconstruido para la televisión HDR; el próximo episodio vuelve al original."

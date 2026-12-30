@@ -1,4 +1,4 @@
-# Episode 27 — Screens Technology — script (Français)
+# Episode 38 — Screens Technology — script (Français)
 
 Machine draft — native review recommended before publishing.
 

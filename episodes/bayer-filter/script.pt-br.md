@@ -1,0 +1,15 @@
+# What is a Bayer Filter? (Português (Brasil))
+
+> Machine-drafted translation (Dec 30, 2026) — native-speaker review recommended before publishing.
+
+## Beat 1 — A Sensor That Cannot See Color
+"Reduza um sensor de câmera às suas peças básicas e ele não consegue ver cor alguma. É uma grade de fotossítios — milhões de pocinhos minúsculos, cada um contando os fótons que caem nele. A contagem é um brilho e nada mais: pergunte a um fotossítio qual era a cor da luz, e ele não tem resposta. O silício não guarda nenhum registro do comprimento de onda. Então toda fotografia colorida começa com uma ficção educada: a cor não é medida em todos os lugares. Ela é atribuída — por uma folha de filtros coloridos colocada sobre a grade, um filtro por fotossítio, decidindo com antecedência qual cor cada pocinho pode ver."
+
+## Beat 2 — Two Green, One Red, One Blue
+"A folha é um mosaico, e seu padrão foi definido em 1975. Bryce Bayer, na Eastman Kodak, patenteou uma matriz de imagem colorida que repete um bloco de quatro filtros: vermelho, verde, verde, azul. Metade dos fotossítios fica atrás do verde, um quarto atrás do vermelho, um quarto atrás do azul. O desequilíbrio é o projeto. Na patente de Bayer, os elementos verdes são os elementos de luminância — o canal de brilho — e o vermelho e o azul são a crominância, a diferença de cor. A visão humana funciona do mesmo jeito: resolvemos os detalhes finos principalmente por um sinal de luminância dominado pelo verde, e somos comparativamente descuidados sobre onde exatamente o vermelho e o azul caem. Então o padrão gasta suas amostras onde o olho gasta sua atenção: o verde, amostrado com o dobro da densidade de qualquer um dos outros."
+
+## Beat 3 — What a Megapixel Really Counts
+"Siga a aritmética e uma especificação muda de significado. Um sensor de vinte e quatro megapixels atrás de um filtro Bayer mede doze milhões de amostras verdes, seis milhões vermelhas e seis milhões azuis. Cada pixel do arquivo que ele alimenta contém exatamente uma cor medida; as outras duas nunca foram registradas naquele ponto. O bloco de Bayer não é o único arranjo — é o membro dominante de uma família. O X-Trans da Fujifilm embaralha o padrão em um bloco de seis por seis, para que nenhuma linha nem coluna fique sem alguma cor. Alguns sensores de celular agrupam quatro sítios da mesma cor. Os sensores Foveon recusam o mosaico por completo e empilham suas cores em camadas. Mas o acordo é o mesmo em todo lugar: um sensor, uma cor por sítio, e uma dívida de informação que falta."
+
+## Beat 4 — The Debt
+"O mosaico não é grátis. Cada filtro deixa passar sua própria cor e absorve o resto, então em cada fotossítio cerca de dois terços da luz que chega são rejeitados antes de poderem ser contados — a cor é comprada com sensibilidade. E o que o sensor entrega não é uma imagem. É um tabuleiro de xadrez de medições de uma só cor, um campo de aparência cinza cujo padrão só um computador consegue ler como cor. A fotografia ainda não existe. Dois de cada três valores de cor ainda precisam ser estimados nela — inventados, com cuidado, a partir dos vizinhos. A seguir, a própria estimativa: a demosaicação."

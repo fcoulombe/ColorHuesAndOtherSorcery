@@ -1,11 +1,11 @@
-# Episode 28 — How does paint work? — script (Português)
+# Episode 39 — How does paint work? — script (Português)
 
 Machine draft — native review recommended before publishing.
 
 Sentence-aligned 1:1 with script.md (English). Core technical terms
 follow files/i18n/glossary.md.
 
-## Beat 1 — Subtractive Colour
+## Beat 1 — Subtractive Color
 "A tinta é subtrativa. Uma tela cria a cor somando luz. A tinta faz o oposto: ela tira luz. A luz branca incide sobre uma camada de tinta, um meio parcialmente absorvente, e a camada filtra-a. Alguns comprimentos de onda são engolidos. O que chega ao seu olho é apenas o que resta. Essa filtragem é o princípio essencial por trás de corantes e pigmentos: na impressão, na fotografia e na pintura."
 
 ## Beat 2 — One Layer of Paint

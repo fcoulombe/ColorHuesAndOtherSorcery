@@ -186,7 +186,7 @@ The Ep16 treatment applied: every readable element appears complete from frame 1
 | 4 | "Lightness = perception of luminance, judged against its surroundings" | appeared only in the last 9 s, at y = 90 inside the header band | (a) withheld | frame 1, moved to y = 122 to clear the header band |
 | 4 | Marker travel bottom → top ×2 with live V % / L % readouts + swatches | — | (b) demonstration — travelling the axis IS value/lightness | kept |
 | 5 | Rotating cross-section pointer (10 s per turn) + θ readout | — | (b) demonstration — the rotation cycles the cross-section through every hue; all three profiles + axis labels frame 1 | kept |
-| 6 | Five worked examples cycling (sliders, swatch, cylinder marker, example name) | — | (b) demonstration — sliders driving a colour is the recap itself | kept |
+| 6 | Five worked examples cycling (sliders, swatch, cylinder marker, example name) | — | (b) demonstration — sliders driving a color is the recap itself | kept |
 | 6 | "Same colors — human coordinates" | appeared only in the last 6 s | (a) withheld | frame 1 |
 
 No highlight rings added: unlike Ep16's static summary pages, every Ep3 beat's narration-synced motion is already a genuine demonstration, so there is no static page for a ring to tour.

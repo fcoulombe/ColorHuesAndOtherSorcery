@@ -1,4 +1,4 @@
-# Golden-angle hue demo — per-episode intro-card colours (Nov 28, 2026)
+# Golden-angle hue demo — per-episode intro-card colors (Nov 28, 2026)
 
 DEMO ONLY, awaiting owner verdict. Production cards and the production
 EPISODE_HUES table in build-tools/make_intro_cards.py are UNCHANGED
@@ -33,7 +33,7 @@ the home base). Values computed in code from the formula
 
 \* Measured dominant hue of strongly saturated pixels in the settled
 frame — i.e. where the series orange (28.8°) actually lands after the
-rotation. This is the colour a viewer sees, as opposed to the rotation
+rotation. This is the color a viewer sees, as opposed to the rotation
 amount.
 
 ## How it was rendered
@@ -65,7 +65,7 @@ under the even wheel, adjacent episodes differ by 21.2° and Ep2 is
 barely distinguishable from Ep1; under golden-angle, consecutive
 episodes are ALWAYS 137.5° apart in rotation, so any two episodes a
 viewer sees back-to-back (or side by side in a playlist grid next to
-their neighbours) are unmistakably different colours — Ep2 lands on a
+their neighbours) are unmistakably different colors — Ep2 lands on a
 vivid teal (165.9°) against Ep1's orange, Ep3 on magenta-purple, Ep4
 on yellow-green. As a sequence, it reads as 17 distinct identities.
 The honest caveat is in absolute wheel terms: golden-angle's minimum

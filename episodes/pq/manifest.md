@@ -158,7 +158,7 @@ re-joined finals at the new hue. Reference audit for the move FLAGGED
 two lines in this episode (owner's call, NOT rewritten): beat 1's
 "Two episodes back, P Q got a paragraph." (PQ's paragraph is in
 Episode 15 — now ONE episode back) and the closing beat's "The
-swapchain colour space from the last episode only labels the result."
+swapchain color space from the last episode only labels the result."
 (the swapchain episode is now Episode 19, AFTER this one). Both lines
 also stand in all 7 subtitle languages in make_subtitles.py.
 
@@ -167,7 +167,7 @@ also stand in all 7 subtitle languages in make_subtitles.py.
 The owner approved the proposed fixes ("Fix the five lines as
 proposed", Dec 6, 2026), resolving the swapchain-move audit flags
 above. Beat 1 now opens "One episode back, P Q got a paragraph. This
-one takes it apart." and the closing beat reads "The swapchain colour
+one takes it apart." and the closing beat reads "The swapchain color
 space, when we get to it, only labels the result." Applied in
 script.md, panels.py NARR (DISPLAY derives), and make_subtitles.py's
 lists in all 7 languages. AUDIO: single-sentence splices per the
@@ -261,3 +261,113 @@ Title Case ("Linear Render", "Tone Map", "Finished Frame",
 "Power Curve", "Display Peak", "Code Value", "Highlight
 Headroom", "Smallest Visible Step", …). All four beats'
 clips re-rendered.
+
+## Dec 28, 2026 — HDR cinematic redo (Ep16, owner order 14:06 EST)
+
+RE-SKIN, NOT RE-DESIGN (owner directive 15:37 EST): every
+demonstration of the previous build is preserved in substance —
+same measured values, same comparisons, same on-screen wording —
+re-expressed over photographic plates. Only `make_clips.py`
+changed (md5 f3855dd5cf4d362e079f874fc3c64537, byte-verified on
+the Mac). Narration, audio, subtitles, timings and cards
+untouched: regenerated subtitle counts identical (en 74 · fr 66 ·
+es 63 · it 63 · pt-br 61 · pt-pt 60 · zh 52 · pa 61) and the EN
+SRT is byte-identical to the pre-build file; the new master's
+intro-card frame at 5 s is pixel-identical to the previous
+master's. Text discipline per doc-review/text-fix-patterns-
+2026-12-27.md: M1 hdr_gate() on B4's beat-start headline and the
+B2/B3 top-zone axis titles; M3 pin-label stagger in B1 (the
+shortened ruler crowded five nit labels — 0.25/0.75 labels raised
+one line with leader ticks) and the B1 scale-line clearance
+(Absolute line set one size down, ink ending x≈645 vs scale lines
+at x≥670); M6 shrink-to-fit in the B2 bit counter, B4 badges and
+the shared _chip helper. M2/M5: this episode draws no successive
+same-baseline band lines; each bottom caption owns a distinct
+baseline, verified at the succession anchors.
+
+Grade (owner art direction 15:38 EST — deep contrast and shine):
+B1's window plate runs at full brightness (blown window against
+the near-black room IS the absolute-scale subject); B2's night
+plate is multiplied only to 0.68 under the plot — never crushed,
+the threshold steps live in those shadows and the wet-street
+speculars stay brilliant; B3's night plate runs full with the
+feathered backing only; B4's suite runs full in the mastering
+phase and at the 0.55 suite_base darken only for the diagram
+phase.
+
+Per beat:
+- B1 Absolute — plate-window (ping-pong). The code axis draws
+  and locks into the ruler beside/under the window, pins at the
+  computed ST 2084 values (0 / 5.2 / 92 / 983 / 10,000 nits — the
+  same labels as the previous build). Gamma inset: the SAME
+  window plate re-graded with a 2.2 power curve at the sliding
+  display peak (label computed from the peak, 23↔87+ nits across
+  the swing in proof frames; dial as before), then greying out
+  from sentence 9 while the PQ ruler holds.
+- B2 Perceptual — plate-night. Barten JND curve, dark/bright grey
+  pairs and the threshold headline as before, over the darkened
+  plate with feathered backing. PQ step blocks (equal perceived
+  height, growing luminance width, same nit labels) now lie over
+  a real gradient strip sampled from the plate's wet-street
+  reflection band (crop 250,420–1150,640, 1.5x gain re-grade):
+  as each step lights, its strip segment snaps to that segment's
+  own mean plate color. Power-curve panel: the same sampled
+  strip quantized by the power curve — steps alternate
+  wasted/banding, a band flashes red in the strip; bit counter
+  ticks the power curve to 15 while PQ stops at 10 (all as
+  before).
+- B3 Shape — plate-night (SUBSTITUTION: plate-neon failed
+  generation permanently at the 6-video cap; the confirmed
+  fallback plate-night carries this beat too). PQ EOTF on log
+  axes as an in-scene panel, ghost power law, formula +
+  constants panel at the side (shown, never spoken — unchanged).
+  Markers light in turn and the PLATE responds at each: 0.50
+  (≈92 nits) — the plate's shadows lift (arr^0.72 blend); 0.75
+  (≈1,000 nits) — the lamp glow blooms (blurred bright pass);
+  1.00 (10,000 nits) — a radial flare on the plate's central
+  street lamp. Last quarter of the code axis highlighted as
+  Highlight Headroom, as before.
+- B4 Delivery — plate-suite. The suite's monitor is covered by
+  a composited display panel (the suite plate's camera pans, its
+  monitor drifting ~x300–820, so a fixed bezel panel sized to
+  cover it at every pan position carries the picture) showing
+  plate-window; mastering badges 1,000 / 4,000 / 10,000 nits pin
+  over the suite's dark right wall. The display tone-map is now
+  visible in the picture itself: the monitor's window image
+  re-grades (highlight roll-off, −30% settle) in step with the
+  4,000→800-nit bar animation over the same ruler. Format list
+  with the PQ slots stamped "Does not exist", pipeline chain
+  (Linear Render → Tone Map → "PQ encode / By hand — in the
+  shader" → Finished Frame) and the VK_COLOR_SPACE_HDR10_
+  ST2084_EXT swapchain tag — all as before, over the suite
+  darkened with the feathered backing.
+
+Build: Mac over SSH, ~/build-hdr-ep16.sh (optics wait-loop +
+.hdr-build-lock), ffmpeg-full first in PATH; stale beat clips
+removed first. First pass failed ONLY at join_umbrella: stale
+Dec 20 plains (ep16-pq-episode-landscape.mp4 /
+ep16-pq-episode-portrait-native.mp4) sat in out/ beside the new
+pq-* plains ("expected exactly 1 plain cut"); the two stale
+files were moved to ~/pq-stale-plains-2026-12-28/ on the Mac
+and join_umbrella.py was re-run alone under the lock
+(~/build-hdr-ep16-join.sh) — JOIN DONE, exit 0. Clip durations
+62.97 / 60.73 / 59.07 / 67.47 s (the design spec's numbers
+exactly). Finals: landscape pq-episode-landscape-with-intro-
+outro.mp4 = 267.000 s, portrait pq-episode-portrait-native-
+with-intro-outro.mp4 = 267.000 s, each 1×h264 + 1×AAC + 8
+mov_text subtitle streams (ffprobe-verified on the Mac and on
+the VM copies; VM copies md5-identical to the Mac's:
+33518324e5e4361ebf0b3746c92c3f3e / 87ea5955413d83d7e4262ae1f79db145).
+Plate transfers used 250 KB chunks (the SSH proxy breaks larger
+scp streams; every file md5-verified both sides: plate-window
+410cd5ac…, plate-night f9c506f4…, plate-suite 68ecf059…).
+Proof frames (72): files/hidden_files/hdr-cinematic-backup-
+2026-12-28/proof/pq/ — dense beat-start series (local 0, 0.3,
+1.5, 2.6, 2.75, 2.9, 3.2, 3.8 s), bottom-line succession anchors
+(−0.3/0/+0.3/+0.7), B1's two gamma re-grades + greyed state,
+B3's three marker moments, B4 tone-map/pipeline/tag, card
+frames. Staging package: files/publishing/staging/hdr-section/
+ep16-pq/ (master, thumbnail.png = intro card settled frame at
+6.5 s, description.txt with Ep15/Ep17 links per the current
+published URLs, subtitles/ copied unchanged). NOT uploaded
+anywhere — publishing is the owner's call.

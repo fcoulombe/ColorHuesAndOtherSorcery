@@ -1,31 +1,31 @@
-# What is Mitchell Filtering? — Ep102 (Filtering stub)
+# What is Mitchell Filtering? — production stub
 
-INSERT STUB — created Dec 26, 2026 (MITCHELL-LANCZOS INSERT
-PASS, records only). This episode was inserted at the END of the
-Filtering section, immediately after What is Anisotropic
-Filtering? (Ep101), on the owner's ruling (Color chat, Dec 26,
-2026, 11:12 EST): "Add both after Anisotropic and produce them
-in full" — "both" being this episode and What is Lanczos
-Resampling? (Ep103, slug lanczos-resampling), which follows it.
-
-Unlike the setup-only stubs elsewhere in the series, FULL
-PRODUCTION OF THIS EPISODE IS COMMISSIONED and is being
-dispatched separately (script, claim audit, narration, visuals,
-build, staging). This stub is the records placeholder only; it
-will be superseded by the full production folder contents.
-
-Position: Filtering §14.6 — Ep102 of 167. Previous episode:
-What is Anisotropic Filtering? (Ep101). Next episode: What is
-Lanczos Resampling? (Ep103).
-
-Note for production: Anisotropic Filtering's beat 4 sums up
-"the set" as five filters and closes the Filtering section —
-with this insert the section has seven filters and Anisotropic
-no longer closes it. That seam item (and the three downstream
-"Episode One Hundred Two" citations the shift falsifies) is
-recorded in doc-review/mitchell-lanczos-insert-xref-audit-2026-12-26.md.
-Narration of existing episodes is untouched by the insert pass.
-
-Intro/outro cards are NOT generated in records passes — they
-are made at production time (and carry no episode number, per
-the Dec 26, 2026 card ruling).
+- **Slug:** mitchell-filtering · **Episode:** 102 of 167 (Filtering
+  §14.6, directly after Anisotropic Filtering Ep101; next is
+  Lanczos Resampling Ep103) · **Status:** IN PRODUCTION
+  (commissioned Dec 26, 2026: "Add both after Anisotropic and
+  produce them in full"; records insert pass landed the same day —
+  this stub supersedes its records placeholder).
+- **Script:** 4 beats, 546 narration words (verified from
+  panels.py NARR before recording) — Rebuilding the Picture /
+  Two Knobs / Blur or Ring / Where It Lives.
+- **Claim audit:** files/doc-review/ep102-mitchell-claim-audit-2026-12-26.md
+  — 17 claims vs Mitchell & Netravali (SIGGRAPH 1988), the pbrt
+  source, ffmpeg and ImageMagick docs, and measurements on this
+  episode's own plates (kernel identities, rooftop-edge response,
+  ivy-wall detail retention).
+- **Visuals:** cinematic-first. Beat 1 opens on the facade plate
+  dissolving to its samples and rebuilding through a widening
+  kernel. All kernel curves are plotted from the true B/C formula;
+  all comparisons (B-spline / Mitchell / Catmull-Rom / bilinear)
+  are computed on the episode's own photographic plates.
+- **Build route:** MAC (owner direction, Dec 26, 2026). VM does
+  authoring, narration, timings, subtitles, proof frames and the
+  manifest; the Mac renders clips and finals.
+- **Plates:** plates/facade.jpg (glass facade grid),
+  plates/skyline.jpg (rooftop silhouette edge), plates/foliage.jpg
+  (ivy wall) — generated Dec 26, 2026, sidecars alongside.
+- **Seam note:** Anisotropic Filtering's beat-4 "the set" close
+  predates this insert; see the insert pass's xref audit
+  (doc-review/mitchell-lanczos-insert-xref-audit-2026-12-26.md).
+  Its narration is untouched.

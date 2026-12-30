@@ -1,0 +1,9 @@
+# What is Veiling Glare? (Español)
+
+> Machine-drafted translation (Dec 20, 2026) — native-speaker review recommended before publishing.
+
+## Beat 1 — The Lens Stands in Between
+"Una escena llega cargando una relación: su parte más brillante puesta contra la más oscura, cien a uno, mil a uno, a veces más. Esa relación es el presupuesto que el sensor espera gastar — pero antes de que pueda gastar un solo paso de él, el objetivo se interpone."
+
+## Beat 2 — The Lens Spends Contrast Before the Sensor Sees It
+"Antes de que el sensor pueda gastar ese presupuesto, el objetivo se lleva una parte — no de luz, sino de relación. El episodio de la reflexión contó el peaje: cada superficie de vidrio refleja unos pocos por ciento, y un objetivo apila una docena de superficies. La mayor parte de la luz rebotada se va o se absorbe; alguna, rebotada dos veces y errante, llega al sensor de todos modos — sin formar la imagen, extendida sobre ella como un lavado de luz parásita, más brillante donde la escena es más brillante. Su nombre es deslumbramiento velador, y la suma es su arma. Una relación se mide desde su suelo, y el lavado levanta el suelo. Toma una escena a mil a uno, y extiende sobre ella un velo de luz parásita que vale un uno por ciento de su parte más brillante. Las altas luces apenas lo notan — mil se convierte en mil diez. Las sombras se ahogan: uno se convierte en once. La relación que llega al sensor ya no es mil a uno sino menos de cien a uno, y nada puede devolver la relación que falta. Por eso los recubrimientos del episodio de la interferencia importan más allá del brillo: cortar la reflexión de cada superficie de un cuatro por ciento hacia un uno mata de hambre el lavado en su origen. Un objetivo puede ser nítido — resolver el detalle fino — y aun así perder esta pelea; contraste y detalle son botines distintos, y el deslumbramiento se lleva el primero."

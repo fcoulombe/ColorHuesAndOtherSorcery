@@ -1,11 +1,11 @@
-# Episode 28 — How does paint work? — script (中文（简体）)
+# Episode 39 — How does paint work? — script (中文（简体）)
 
 Machine draft — native review recommended before publishing.
 
 Sentence-aligned 1:1 with script.md (English). Core technical terms
 follow files/i18n/glossary.md.
 
-## Beat 1 — Subtractive Colour
+## Beat 1 — Subtractive Color
 "绘画是减色的。 屏幕通过叠加光线来制造颜色。 绘画正好相反：它把光拿走。 白光落在了一层颜料上——一种部分吸收的介质——这层颜料把光过滤了一遍。 有些波长被吞掉了。 到达你眼睛的，只是剩下的部分。 这种过滤，正是染料和颜料背后的基本原理：在印刷、摄影和绘画中都是如此。"
 
 ## Beat 2 — One Layer of Paint

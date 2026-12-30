@@ -25,7 +25,7 @@ https://en.wikipedia.org/wiki/Cathode_ray_tube
 
 Old technology that would use a cathode ray electron gun in a vacuum tube to render scanlines on a phosphor screen.
 
-Pro: Perfect blacks, excellent colour, no fixed native resolution.
+Pro: Perfect blacks, excellent color, no fixed native resolution.
 
 Con: Huge, heavy, dim, low resolution, discontinued.
 
@@ -43,11 +43,11 @@ https://en.wikipedia.org/wiki/Digital_light_processing
 
 Texas Instruments DMD, millions of tiny mirrors flipping on/off.
 
-Single-chip uses a spinning colour wheel to make colour sequentially, 3-chip uses one DMD per colour.
+Single-chip uses a spinning color wheel to make color sequentially, 3-chip uses one DMD per color.
 
 Pro: Sharp, fast, high contrast.
 
-Con: rainbow effect, and the wheel can wash out colour brightness.
+Con: rainbow effect, and the wheel can wash out color brightness.
 
 3LCD / LCD
 
@@ -55,7 +55,7 @@ https://en.wikipedia.org/wiki/3LCD
 
 three transmissive LCD panels, one each for red, green, blue, combined with a prism.
 
-Pro: No rainbow, colour brightness = white brightness, usually cheaper and brighter for the price.
+Pro: No rainbow, color brightness = white brightness, usually cheaper and brighter for the price.
 
 Con: weaker blacks / contrast, visible pixel grid up close.
 
@@ -69,7 +69,7 @@ Pro: The home-cinema pick: best native contrast and blacks, no rainbow, no scree
 
 Con: expensive, usually less bright than DLP / LCD.
 
-### By light source — where the colour comes from
+### By light source — where the color comes from
 
 UHP lamp
 
@@ -79,15 +79,15 @@ the old mercury lamp.
 
 Pro: Bright and cheap
 
-Con: dims and shifts colour over its life, needs replacing.
+Con: dims and shifts color over its life, needs replacing.
 
 LED
 
 https://en.wikipedia.org/wiki/Light-emitting_diode
 
-solid-state, instant on/off, long life, very stable colour over time, good gamut. Historically dimmer, now fine for portable / home use.
+solid-state, instant on/off, long life, very stable color over time, good gamut. Historically dimmer, now fine for portable / home use.
 
-Pro: Long life, Instant on/off, no warm-up or cool-down. Very stable colour over its life, minimal drift. Low power, low heat, quiet, compact, and mercury-free.
+Pro: Long life, Instant on/off, no warm-up or cool-down. Very stable color over its life, minimal drift. Low power, low heat, quiet, compact, and mercury-free.
 
 Con: Lower peak brightness for the price. It struggles with large screens and bright rooms compared to laser-phosphor — historically dimmer.
 
@@ -97,7 +97,7 @@ blue laser hitting a phosphor wheel to make white/yellow, then split into RGB.
 
 Pro: Bright, long life, the current mainstream for home and cinema.
 
-Con: Price, Gamut is limited — blue laser + phosphor makes a yellowish white, typically tops out around DCI-P3. The phosphor wheel is also a moving part that can wear and shift colour over time, and it needs active cooling, so it can be bulkier / noisier.
+Con: Price, Gamut is limited — blue laser + phosphor makes a yellowish white, typically tops out around DCI-P3. The phosphor wheel is also a moving part that can wear and shift color over time, and it needs active cooling, so it can be bulkier / noisier.
 
 RGB laser / pure laser
 
@@ -107,7 +107,7 @@ Pro: Widest gamut, can actually hit Rec.2020
 
 Con: expensive and can have speckle.
 
-Note: RGBW colour wheels (the white segment boosts white lumens but kills colour saturation), and the difference between white brightness vs colour brightness — a projector can claim 3,000 lumens white but only 1,500 lumens colour.
+Note: RGBW color wheels (the white segment boosts white lumens but kills color saturation), and the difference between white brightness vs color brightness — a projector can claim 3,000 lumens white but only 1,500 lumens color.
 
 ## Screens (from the Doc's "Episode 12: Screens Technology" section)
 
@@ -121,11 +121,11 @@ LCD / LED-LCD
 
 https://en.wikipedia.org/wiki/Liquid-crystal_display
 
-Liquid crystals twist to block light from a backlight, colour comes from RGB filters.
+Liquid crystals twist to block light from a backlight, color comes from RGB filters.
 
 Pro: Cheap, bright, no burn-in, long life, mature and available in every size.
 
-Con: Blacks are grey because the backlight always leaks through. Limited contrast, colour shifts off-angle, and edge-lit versions have poor uniformity.
+Con: Blacks are grey because the backlight always leaks through. Limited contrast, color shifts off-angle, and edge-lit versions have poor uniformity.
 
 Mini-LED
 
@@ -141,7 +141,7 @@ https://en.wikipedia.org/wiki/Quantum_dot_display
 
 An LCD with a quantum-dot layer between the backlight and the panel. The dots convert blue light into very pure red and green.
 
-Pro: Wider gamut, can hit DCI-P3 easily, very bright and saturated colours, no burn-in.
+Pro: Wider gamut, can hit DCI-P3 easily, very bright and saturated colors, no burn-in.
 
 Con: It's still an LCD underneath, so same black level / contrast / viewing-angle limits. "QLED" alone tells you nothing about dimming zones or brightness.
 
@@ -149,11 +149,11 @@ OLED
 
 https://en.wikipedia.org/wiki/OLED
 
-Each subpixel makes its own light, no backlight. WOLED uses a white OLED + colour filters (+ a white subpixel for brightness), QD-OLED uses a blue OLED + quantum dots.
+Each subpixel makes its own light, no backlight. WOLED uses a white OLED + color filters (+ a white subpixel for brightness), QD-OLED uses a blue OLED + quantum dots.
 
-Pro: Perfect blacks, infinite contrast, per-pixel control, wide viewing angle, fast response, excellent colour at low to mid brightness.
+Pro: Perfect blacks, infinite contrast, per-pixel control, wide viewing angle, fast response, excellent color at low to mid brightness.
 
-Con: Lower full-screen brightness than Mini-LED, ABL dims the picture when a lot of the screen is bright. Risk of burn-in / image retention, and WOLED in particular can wash out saturated colours at high brightness because of that white subpixel.
+Con: Lower full-screen brightness than Mini-LED, ABL dims the picture when a lot of the screen is bright. Risk of burn-in / image retention, and WOLED in particular can wash out saturated colors at high brightness because of that white subpixel.
 
 MicroLED
 
@@ -171,7 +171,7 @@ https://en.wikipedia.org/wiki/Plasma_display
 
 Gas cells that glow per-pixel.
 
-Pro: Excellent blacks and contrast for its time, wide viewing angle, smooth motion, natural colour.
+Pro: Excellent blacks and contrast for its time, wide viewing angle, smooth motion, natural color.
 
 Con: Heavy, power-hungry and hot, reflective glass, burn-in risk, low peak brightness, discontinued.
 

@@ -1,0 +1,15 @@
+# What is OKLab? (Português (Brasil))
+
+> Machine-drafted translation (Dec 21, 2026) — native-speaker review recommended before publishing.
+
+## Beat 1 — A Blog Post, Not a Standard
+"O CIELAB, dois episódios atrás, dobrou o XYZ até a distância coincidir com o olho — e nos azuis ele ainda se dobra para o lado errado. Por décadas, a resposta para um espaço de cor falho foi outro comitê e outro padrão. O OKLab pegou um caminho diferente. Em dezembro de 2020, Björn Ottosson — um programador de computação gráfica, não um comitê — publicou um espaço de cor completo em um único post de blog: A Perceptual Color Space for Image Processing. Sem padrão, sem grupo de trabalho, sem votação. Ele se espalhou como o bom código se espalha: as pessoas testaram, mediram e ficaram com ele. Este episódio é sobre o que ele construiu, e por que funciona."
+
+## Beat 2 — Two Matrices and a Cube Root
+"Comece com o sRGB linear — os valores de luz em si, antes de qualquer codificação gama. Uma matriz, M1, transforma esses três números em LMS: as respostas dos três tipos de cones do olho, longos, médios e curtos. Depois vem a dobra que você já conhece do CIELAB: uma raiz cúbica — mas uma raiz cúbica com sinal. Cores fora da gama podem empurrar uma resposta de cone para abaixo de zero, e uma função de potência ingênua responde que não é um número; a raiz com sinal carrega o sinal adiante e sobrevive. Uma segunda matriz, M2, mistura as três respostas dobradas nas próprias coordenadas. L é a luminosidade, de zero a um. A é o eixo do verde ao vermelho, e b é o eixo do azul ao amarelo. Duas matrizes e uma raiz cúbica — essa é a máquina inteira, e ela roda para trás pelo mesmo preço."
+
+## Beat 3 — Blue Stays Blue
+"Para que se dar ao trabalho, se o CIELAB já existe? Por causa dos azuis. Mantenha um matiz fixo no CIELAB e aumente o croma dele, e um azul desliza para o roxo — o defeito que Hung e Berns mediram. O OKLab foi ajustado para matar exatamente isso. Ottosson ajustou seus números por otimização numérica, contra dois alvos: um comportamento de luminosidade e croma tirado de dados CAM16, e uma linearidade de matiz tirada do trabalho IPT — as medições de matiz constante de Ebner e Fairchild. A estrutura também segue o IPT: um espaço de cones, uma raiz cúbica, uma matriz oponente. O ganho é visível. Linhas de matiz constante ficam retas, o azul continua azul, e gradientes misturados no OKLab cruzam o meio de forma uniforme, em vez de afundar na lama."
+
+## Beat 4 — Where OKLab Lives Now
+"Um espaço feito para processamento de imagens deve esperar ser usado, e este é. Gradientes, misturas, redimensionamentos, seleção e mistura de cores — em qualquer lugar onde o código empurre pixels, passos uniformes mantêm honestas as cores intermediárias. A web o adotou de imediato: o CSS Color 4 dá a cada navegador oklab e oklch como funções nativas, e ferramentas de design e bibliotecas gráficas seguiram desde 2021. E a história tem uma segunda metade. Tudo até aqui é uma caixa: uma luminosidade e dois eixos oponentes. Gire-o para coordenadas polares — croma e um ângulo de matiz, em vez de a e b — e você obtém o irmão dele. Esse irmão, o OKLCH, é o próximo."

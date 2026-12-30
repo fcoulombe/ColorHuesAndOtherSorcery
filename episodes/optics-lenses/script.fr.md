@@ -1,4 +1,4 @@
-# Episode 24 — Optic and Lenses — script (Français)
+# Episode 35 — Optic and Lenses — script (Français)
 
 Machine draft — native review recommended before publishing.
 
@@ -23,5 +23,5 @@ follow files/i18n/glossary.md.
 ## Beat 6 — Exposure Range
 "La plage d'exposition, c'est l'étendue qu'un système peut capturer. Elle peut désigner la plage de sensibilité d'un film ou d'un capteur, ou la plage de luminosité de la scène elle-même. Elle s'exprime habituellement en stops, à partir du logarithme du rapport de contraste. La vidéo numérique moyenne couvre environ cinq stops et demi. Le film atteint environ quatorze stops. Changer votre exposition vous déplace à l'intérieur de cette plage. Cela ne change pas la plage elle-même."
 
-## Beat 7 — White Balance
-"Enfin, toutes les lumières n'ont pas la même couleur. La lumière du soleil est citée comme une lumière blanche pure. Certains luminaires domestiques donnent une lumière plus chaude, qui tend vers le jaune. La balance des blancs consiste à interpréter correctement ce signal lumineux, quand on le convertit en couleurs numériques. Souvent, le but est une peau d'apparence naturelle. Mais cela peut aussi être un outil créatif, utilisé pour pousser une certaine ambiance et un certain style."
+## Beat 7 — The Road Ahead
+"Alors, une lentille n'est pas une fenêtre. Elle rassemble la lumière de chaque point d'une scène et la recourbe pour former une image — nette là où la géométrie est parfaite, imparfaite là où elle ne l'est pas. La distance à laquelle elle courbe la lumière définit la distance focale. Là où la courbure échoue, les aberrations s'installent. Les revêtements domptent les reflets, et les objectifs zoom déplacent leurs éléments pour changer la courbure. Voilà la route qui nous attend."

@@ -21,10 +21,14 @@ narration verbatim, with two exceptions: beat 2's
 relative-spacing sentence carries the Dec 20, 2026 fact audit's
 corrected wording ("across its working range, …" — the audit's
 only imprecise claim of 32), and beat 4's last two sentences moved
-to Episode 22's close (they set up RGBM), replaced here by a new
-closing that hands off to the file format by topic. Beat 3 is new
-around its first three sentences, which stand verbatim. OpenEXR
-is named exactly once, in the closing handoff. "H D R", "G P U(s)",
+to Episode 22's close (they set up RGBM), replaced here first by a
+new closing that handed off to the file format by topic. That
+handoff sentence was itself replaced after publication (Dec 20,
+2026, owner's decision: it read as promising OpenEXR next, which
+is false in the final order) by the HDR section close — "The
+H D R story ends with the number itself: light, stored as light" —
+so the episode no longer names OpenEXR at all. Beat 3 is new
+around its first three sentences, which stand verbatim. "H D R", "G P U(s)",
 "R G B A sixteen F", "sc R G B" and "Open E X R" are letter-spaced
 for the TTS voice; panels.py carries the display version for
 captions (HDR / GPU / RGBA16F / scRGB / OpenEXR).
@@ -39,4 +43,4 @@ captions (HDR / GPU / RGBA16F / scRGB / OpenEXR).
 "On the G P U, it is a first-class texture format — R G B A sixteen F, four half channels — sampled, filtered and blended natively by the hardware. Render into it, and brightness piles up far past one, waiting for tone mapping. It is also the sc R G B of the swapchain episode: floating point, linear, below zero and above one. That below zero is not an error: in sc R G B, a negative value is how the format names a color more saturated than its own primaries, so the range stretches in both directions. And because the values are linear, the arithmetic of rendering simply works. Light adds to light; a hundred lamps pile into one pixel; nothing clips until you decide it does. Exposure, bloom, tone mapping — the whole H D R finishing chain runs on numbers like these, in buffers like these, before a display ever sees a value. It is also why the swapchain could offer this format to the display at all: what the renderer produced is already what the display pipeline expects. The number is not an encoding the hardware has to unpack first. It is the hardware's own way of holding light."
 
 ## Beat 4 — Eight Bytes a Pixel (clip: beat4.mp4)
-"None of it is free. Four channels at two bytes apiece is eight bytes a pixel — twice the ordinary eight-bit texture, and one four K frame runs about sixty-six megabytes before mipmaps. Worse, textures are not just stored; they are sampled, constantly, so the bandwidth bill comes due every frame. And the hardware has not always been willing to pay. Older and mobile G P Us lacked half-float textures outright, or would store them but not filter them, or charged so much that the budget broke anyway. That gap is where the rest of this family lives. Where half float is on offer, it is simply the answer — light, stored as light, nothing to decode. And on disk, light stored as light still needs somewhere to live. A working format is not a file: a file gets saved, shipped and archived, and opened years later by tools that have never met your renderer. Half float found that home early — a file format designed around it from the first byte, built inside a film studio. It opens the next part of this series, and its name is Open E X R."
+"None of it is free. Four channels at two bytes apiece is eight bytes a pixel — twice the ordinary eight-bit texture, and one four K frame runs about sixty-six megabytes before mipmaps. Worse, textures are not just stored; they are sampled, constantly, so the bandwidth bill comes due every frame. And the hardware has not always been willing to pay. Older and mobile G P Us lacked half-float textures outright, or would store them but not filter them, or charged so much that the budget broke anyway. That gap is where the rest of this family lives. Where half float is on offer, it is simply the answer — light, stored as light, nothing to decode. And on disk, light stored as light still needs somewhere to live. A working format is not a file: a file gets saved, shipped and archived, and opened years later by tools that have never met your renderer. Half float found that home early — a file format designed around it from the first byte, built inside a film studio. The H D R story ends with the number itself: light, stored as light."

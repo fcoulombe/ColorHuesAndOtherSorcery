@@ -1,0 +1,23 @@
+# What is Diffraction?
+
+TRIMMED Dec 26, 2026 (owner ruling: the episode was way too long and
+treated aperture as a camera control, which belongs to the Cameras
+section's F-Number episode, Ep58). Narration 800 → 604 words; plan of
+record: files/doc-review/diffraction-trim-plan-2026-12-26.md. All four
+beats re-recorded whole (Rueful Umbrella) after the trim; beat 4 was
+rebuilt from its physics core and retitled "The Diffraction Limit".
+The text below is the CURRENT narration.
+
+Original production note (Dec 20, 2026): Episode 38 of the series (Light section, Episodes 36–40; final order per the locked 108-episode map, Dec 21, 2026). Produced Dec 20, 2026 on the owner-approved script draft (files/doc-review/ep27-diffraction-script-draft-2026-12-20.md), used VERBATIM. Facts, hedges and withheld claims are anchored in the draft's Draft facts and carried into source.md — production honors them exactly (rounded figures stay rounded on screen). Spoken forms are the draft's own; panels.py carries the DISPLAY form for captions.
+
+## Beat 1 — Light Refuses to Travel in Perfectly Straight Lines (clip: beat1.mp4)
+"The last two episodes treated light as rays — tidy lines that bounce and bend. Rays are a bookkeeping device, and here is where the bookkeeping fails. Light is a wave, and a wave does something no ray can do: it spreads. Pass a wave through a gap and it fans out on the far side, as if every point of the opening had become a small source of its own, radiating in all directions. That fanning is diffraction. You never notice it at the scale of doors and windows, because the gaps of daily life are millions of wavelengths wide and the fan is squeezed into a sliver dead ahead. But shrink the opening toward the wavelength of light itself — a few hundred nanometres — and the spread takes over completely: light through a pinhole does not make a small bright dot, it makes a broad, structured glow. Diffraction is the tax the wave nature of light charges on every attempt to confine it."
+
+## Beat 2 — The Pattern: Rings Around Every Point (clip: beat2.mp4)
+"What does the spread look like up close? Send light through a narrow slit and it lands not as a clean stripe but as a bright central band flanked by dimmer bands, fading in steps — the wavelets from across the opening reinforcing in some directions and cancelling in others. Send it through a round hole and the pattern is the most important shape in this section: a bright central disk ringed by faint concentric circles. It is called the Airy pattern, for the astronomer who first worked it out in eighteen thirty-five, and its size is set by one clean relation: the angle to the first dark ring is about one point two two times the wavelength, divided by the aperture's diameter. Bigger hole, tighter spot; longer wavelength, wider spot — red light spreads more than blue. And the disk is no minor halo: about eighty-four percent of the light lands inside it. Focus a perfect lens on a single star, and its entire portrait is this disk and its rings. The disk is not a flaw in the lens; it is what a point of light looks like, once waves are honest."
+
+## Beat 3 — Gratings: Diffraction as a Sorting Machine (clip: beat3.mp4)
+"Multiply the openings and the spreading turns into an instrument. Rule a surface with thousands of fine, evenly spaced grooves — a diffraction grating — and each groove diffracts, while together they conspire: their waves reinforce only at specific angles, different for every wavelength. White light goes in; separated colors come out, fanned in order, red to violet — a spectrum with no prism and no glass, sorted by pure geometry. You own several. The spiral track of a compact disc is fine enough to act as a grating, which is why a disc flashes rainbows under a lamp: its data tracks are sorting the light. Laboratories take the same trick seriously: a grating spectrograph spreads light finely enough to read which elements are glowing in a distant star, from the bright and dark lines the fan leaves exposed. Refraction sorted colors as a side effect, and lens makers called it a defect. Diffraction sorts them on purpose, precisely, and measurement is built on it."
+
+## Beat 4 — The Diffraction Limit (clip: beat4.mp4)
+"Two points whose disks overlap too much merge into one smudge, and no focus adjustment can separate them. That is the diffraction limit — set by the wave itself, not by bad glass or bad focus. What this does to a camera's aperture is the Cameras section's story — the F number episode strikes that bargain in numbers. Nothing is out of focus; the light itself has spread. Sharpness has a ceiling, and the ceiling is a wave."

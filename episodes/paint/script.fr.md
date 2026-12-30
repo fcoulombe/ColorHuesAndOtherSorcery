@@ -1,11 +1,11 @@
-# Episode 28 — How does paint work? — script (Français)
+# Episode 39 — How does paint work? — script (Français)
 
 Machine draft — native review recommended before publishing.
 
 Sentence-aligned 1:1 with script.md (English). Core technical terms
 follow files/i18n/glossary.md.
 
-## Beat 1 — Subtractive Colour
+## Beat 1 — Subtractive Color
 "La peinture est soustractive. Un écran crée la couleur en ajoutant de la lumière. La peinture fait l'inverse : elle retire de la lumière. La lumière blanche tombe sur une couche de peinture, un milieu partiellement absorbant, et la couche la filtre. Certaines longueurs d'onde sont avalées. Ce qui atteint votre œil, c'est seulement ce qui reste. Ce filtrage est le principe essentiel derrière les colorants et les pigments : dans l'impression, la photographie et la peinture."
 
 ## Beat 2 — One Layer of Paint

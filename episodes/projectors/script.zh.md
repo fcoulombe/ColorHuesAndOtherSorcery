@@ -1,4 +1,4 @@
-# Episode 26 — Projectors Technology — script (中文（简体）)
+# Episode 37 — Projectors Technology — script (中文（简体）)
 
 Machine draft — native review recommended before publishing.
 
@@ -20,5 +20,5 @@ follow files/i18n/glossary.md.
 ## Beat 5 — Light Sources
 "现在说光本身。 老式的 UHP 灯泡明亮又便宜，但随着老化会变暗、颜色也会漂移，直到需要更换。 LED 光源非常稳定、寿命长，但更暗，所以最适合便携投影机。 激光荧光是当今的主流：明亮、长寿，但它的色域上限大约在 DCI-P3。 纯 RGB 激光走得更远，越过 P3 迈向 Rec.2020，价格是旗舰级的，并带有一种颗粒状缺陷，叫做激光散斑。"
 
-## Beat 6 — White vs Colour Brightness
+## Beat 6 — White vs Color Brightness
 "最后，仔细看亮度规格。 白色亮度不是颜色亮度。 有些设计会加一个捷径：色轮中的白色段，或者一个白色子像素，它抬高白色数字却不增加任何颜色。 所以一台投影机可以宣称三千流明的白色亮度，而一幅全彩画面只能达到一千五百。 白色测试图案看起来比电影实际效果亮一倍。 比较投影机时，要问颜色数字，而不只是白色数字。"

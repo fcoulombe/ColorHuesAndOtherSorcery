@@ -67,7 +67,7 @@ topic named is covered by Episodes 1–20.
   the same numbers, closing with the tag stamped onto the file.
   Portrait clips are native 720×1280 re-layouts of the same
   diagrams (portrait parity). All clip text is white / light grey
-  (no orange text); colour is carried by diagram elements only.
+  (no orange text); color is carried by diagram elements only.
 - Standard-name chips (owner rule, Dec 5, 2026), timed from ASR
   word onsets in timings.json: beat 2 — "BT.709" and "BT.2020" on
   both spoken mentions each (sentence 3 words 7/10, sentence 5
@@ -220,7 +220,7 @@ Owner decision Dec 19, 2026: this episode moved from Episode 21
 back to Episode 29, immediately before the rainbow finale (the
 Dec 8, 2026 move into the HDR block is reversed — the episode is
 codec-specific and belongs after a codecs episode; Vulkan's
-swapchain spaces enumerate whole colour spaces and never carry
+swapchain spaces enumerate whole color spaces and never carry
 the three-number triple, so the Ep20 pairing was semantic only).
 Folder renamed ep21-h273-cicp → ep29-h273-cicp (two-phase
 rename); in-folder slug references updated throughout. Intro and

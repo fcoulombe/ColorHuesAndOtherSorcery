@@ -40,7 +40,7 @@ no alpha channel — alpha belongs to BC7).
 
 Deviations from the draft: NONE in the narration. On screen, two
 layout compressions of the draft's visual notes, for the record:
-beat 1's two mode glosses ("for light and colour, which never go
+beat 1's two mode glosses ("for light and color, which never go
 below zero" / "for data that can") are carried by the narration;
 the clip shows the compact name + value-range rows so the lower
 frame stays collision-free. Beat 4's platform strip renders as two
@@ -80,7 +80,7 @@ hardware — RGBM, the trick stays") instead of tick columns.
   ticks down from 8 bytes per pixel to 1 byte per pixel; HDR
   lightmap and HDR source texture cards join, stamped "linear
   light, compressed"; an alpha slot beside the RGB cells is
-  crossed out ("BC6H is colour only — no alpha channel") and BC7
+  crossed out ("BC6H is color only — no alpha channel") and BC7
   takes the alpha instead. Beat 4 — the two-column BC6H-vs-RGBM
   comparison builds row by row (BC6H: hardware decompresses at
   sampling / filtering averages decoded light / nothing in your

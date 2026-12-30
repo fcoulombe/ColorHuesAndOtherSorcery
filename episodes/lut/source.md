@@ -11,8 +11,8 @@ anchored on the owner's reference:
 https://en.wikipedia.org/wiki/3D_lookup_table
 
 Anchor points from that article, as carried by the script: a 3D
-LUT is a 3D lattice of output RGB colour values indexed by input
-RGB values, the input colour a point inside the lattice;
+LUT is a 3D lattice of output RGB color values indexed by input
+RGB values, the input color a point inside the lattice;
 trilinear interpolation is what most products use (tetrahedral
 is the alternative some grading tools prefer); 33×33×33 cubes
 are the common working size; the classic input is an RGB

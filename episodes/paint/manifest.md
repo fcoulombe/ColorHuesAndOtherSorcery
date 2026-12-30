@@ -57,7 +57,7 @@ this material supports.
      (0,0,0) BLACK — the standing project rule after a generated Venn
      got its overlaps wrong; pairwise overlaps also correct:
      C×M blue, C×Y green, M×Y red).
-  6. The three filters as colours: cyan absorbs red / reflects
+  6. The three filters as colors: cyan absorbs red / reflects
      490–520 nm; magenta absorbs green, midway between blue and red,
      printer's redder; yellow absorbs blue / 575–585 nm band; black =
      total absorption, achromatic endpoint. Spectrum mini-bars per row.
@@ -72,7 +72,7 @@ Mirror of ep1-intro/build.py + ep6 header pattern:
 1. Per beat: loop clip to narration length, narration atempo 0.92,
    stereo 48 kHz, programmatic topic-header overlay (~2.9 s, inside the
    beat's duration; headers/ in both orientations). Headers:
-   "Subtractive colour", "One layer of paint", "Mixing layers",
+   "Subtractive color", "One layer of paint", "Mixing layers",
    "Kubelka–Munk", "CMYK", "Cyan, magenta, yellow, black".
 2. Concat → plain landscape; portrait = blurred/darkened full-frame fill
    behind the full-width segment (NO persistent panel), header briefly
@@ -143,7 +143,7 @@ verify/, stills/).
   | Beat | Was | Class | Now |
   |---|---|---|---|
   | 1 | Paint layer faded in 1.2–3.2 s (alpha ramp); closing caption + swatch only at t > 5.2 s | (a) withheld | Layer at full strength and caption + swatch from frame 1. (b) The output spectrum's blend to its filtered state KEPT as the demonstration — the filtering IS the concept — re-timed to the filtering sentences (4–5); ring walks white bar → layer → output bar → caption |
-  | 2 | Reflectance curve drawn strip-by-strip 0.8–6.3 s; REFLECTED box only at t > 4.2 s; swatch coloured in with the draw; closing line only at t > 7.0 s | (a) withheld | Whole curve + filled spectrum, both boxes, red swatch and closing line from frame 1; ring: ABSORBED → REFLECTED → swatch |
+  | 2 | Reflectance curve drawn strip-by-strip 0.8–6.3 s; REFLECTED box only at t > 4.2 s; swatch colored in with the draw; closing line only at t > 7.0 s | (a) withheld | Whole curve + filled spectrum, both boxes, red swatch and closing line from frame 1; ring: ABSORBED → REFLECTED → swatch |
   | 3 | Rows 2 and 3 blended in from dim at 2.2 s / 4.6 s; both closing lines only at t > 6.6 s | (a) withheld | All three spectrum rows at final state and both closing lines from frame 1; ring follows the layer stack in narration order |
   | 4 | Ideal bar blended toward grey 1.0–4.0 s; "Simple multiplying points at grey…" + "?" only at t > 3.4 s; "…and comes out green" only at t > 5.2 s; whole Kubelka–Munk block only at t > 4.6 s | (a) withheld | Bar at its final grey state, both texts and the full KUBELKA–MUNK block from frame 1. (b) The blue/yellow blob merge KEPT as the demonstration, re-timed to the sentence that states the real outcome, then held merged; ring: mixture → KM block → closing line |
   | 5 | C/M/Y bars filled staggered (0.5/1.4/2.3 s + 1.4 s each); "= 300% ink" + muddy swatch only at t > 3.4 s; whole K section gated at t > 5.0 s with its bar filling 5.2–6.6 s | (a) withheld | All bars at 100%, the 300% line + muddy swatch, the complete K section and the closing line from frame 1 (the CMY multiply overlap was already static); ring: ink bars → overlap → K section → muddy swatch |

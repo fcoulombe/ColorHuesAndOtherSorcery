@@ -1,4 +1,4 @@
-# Episode 25 — Display Fundamentals — script (pa)
+# Episode 36 — Display Fundamentals — script (pa)
 
 Machine draft — native review recommended before publishing.
 

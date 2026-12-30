@@ -13,7 +13,7 @@ at atempo 0.92 like Episodes 1–16. Acronyms are spaced for the TTS voice
 ("C M Y K"); panels.py carries the display version for captions.
 Narration: ~372 words, 6 beats.
 
-## Beat 1 — Subtractive colour (clip: beat1.mp4)
+## Beat 1 — Subtractive color (clip: beat1.mp4)
 "Paint is subtractive. A screen makes color by adding light. Paint does the opposite: it takes light away. White light falls on a layer of paint, a partially absorbing medium, and the layer filters it. Some wavelengths are swallowed. What reaches your eye is only what is left. That filtering is the essential principle behind dyes and pigments: in printing, photography, and painting."
 
 ## Beat 2 — One layer of paint (clip: beat2.mp4)

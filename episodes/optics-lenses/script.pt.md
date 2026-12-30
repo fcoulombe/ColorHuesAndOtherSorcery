@@ -1,4 +1,4 @@
-# Episode 24 — Optic and Lenses — script (Português)
+# Episode 35 — Optic and Lenses — script (Português)
 
 Machine draft — native review recommended before publishing.
 
@@ -23,5 +23,5 @@ follow files/i18n/glossary.md.
 ## Beat 6 — Exposure Range
 "O intervalo de exposição é a amplitude que um sistema consegue capturar. Ele pode significar o intervalo de sensibilidade de um filme ou de um sensor, ou o intervalo de luminosidade da própria cena. Geralmente é expresso em stops, a partir do logaritmo da razão de contraste. O vídeo digital médio cobre cerca de cinco stops e meio. O filme chega a cerca de catorze. Mudar a sua exposição move você dentro desse intervalo. Não muda o intervalo em si."
 
-## Beat 7 — White Balance
-"Por fim, nem todas as luzes têm a mesma cor. A luz do sol é citada como luz branca pura. Algumas luminárias domésticas dão uma luz mais quente, tendendo para o amarelo. O equilíbrio de brancos consiste em interpretar corretamente esse sinal de luz, quando o remapeia para cores digitais. Frequentemente, o objetivo é uma pele de aspeto natural. Mas também pode ser uma ferramenta criativa, usada para impulsionar um certo ambiente e um certo estilo."
+## Beat 7 — The Road Ahead
+"Então, uma lente não é uma janela. Ela reúne a luz de cada ponto de uma cena e dobra-a de volta para formar uma imagem: nítida onde a geometria é perfeita, imperfeita onde não é. O quanto ela dobra a luz define a distância focal. Onde a dobra falha, as aberrações aparecem. Os revestimentos domam os reflexos, e as lentes zoom movem os seus elementos para mudar a dobra. Esse é o caminho à frente."

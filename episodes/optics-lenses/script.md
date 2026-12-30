@@ -7,7 +7,17 @@ tab, Optics / Luminance / Candela / Exposure / F-Number / Exposure Range /
 White Balance sections), paraphrased into spoken narration — never read
 verbatim. The Exposure Range beat is grounded in the linked Wikipedia
 article (fetched Nov 25, 2026), not Doc body text — see manifest.md.
-Voice: Helio (avocado_v2:MAI_03), assembled at atempo 0.92 like Episodes 1–8.
+Dec 27, 2026 note: Beat 7 replaced. The old beat 7 was a white-balance
+primer — a Cameras topic (covered in full by the White Balance episode,
+Ep60 in the current order) — so this Optics section opener wrongly ended
+as an intro to Cameras. Beat 7 is now a lenses close previewing the
+section ahead (forming an image, focal length, aberrations, coatings,
+zoom), 71 words against the old beat's 66. Beats 1–6 are unchanged.
+Beat 7 was re-recorded whole with Rueful Umbrella
+(avocado_v2:vd2_somber_umbrella) — the series standard and the voice of
+the current final — through files/build-tools/umbrella_record.py, and
+all seven subtitle tracks were regenerated from the new sentence.
+Voice: Helio (avocado_v2:MAI_03), assembled at atempo 0.92 like Episodes 1–8. [Legacy line — the current final's narration is Rueful Umbrella, see the Dec 27, 2026 note above.]
 Acronyms/units are written spaced or spelled out for the TTS voice
 ("C I E", "S I", "E V"); panels.py carries the display version for captions.
 Narration: ~480 words, 7 beats.
@@ -30,5 +40,5 @@ Narration: ~480 words, 7 beats.
 ## Beat 6 — Exposure range (clip: beat6.mp4, programmatic)
 "Exposure range is the span a system can capture. It can mean the sensitivity range of film or a sensor, or the luminosity range of the scene itself. It is usually expressed in stops, from the logarithm of the contrast ratio. Average digital video covers about five and a half stops. Film reaches roughly fourteen. Changing your exposure moves you inside that range. It does not change the range itself."
 
-## Beat 7 — White balance (clip: beat7.mp4, programmatic grade shift over generated still)
-"Finally, not all light is the same color. Sunlight is quoted as pure white light. Some household fixtures give a warmer light, tending toward yellow. White balance is about interpreting that light signal correctly, when you remap it into digital colors. Often, the goal is natural looking skin. But it can also be a creative tool, used to push a certain mood, and a certain style."
+## Beat 7 — The road ahead (clip: beat7.mp4, 3D lens montage)
+"So a lens is not a window. It gathers light from every point of a scene and bends it back together into an image — sharp where the geometry is perfect, flawed where it is not. How far it bends the light sets the focal length. Where the bending fails, aberrations creep in. Coatings tame the reflections, and zoom lenses move their elements to change the bend. That is the road ahead."
