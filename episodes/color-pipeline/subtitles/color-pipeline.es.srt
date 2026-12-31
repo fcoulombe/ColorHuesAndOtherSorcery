@@ -1,0 +1,247 @@
+1
+00:00:00,000 --> 00:00:03,981
+Los mismos cinco movimientos corren bajo cada herramienta con gestión de color,
+
+2
+00:00:03,981 --> 00:00:06,304
+sea para lo que sea la herramienta.
+
+3
+00:00:06,304 --> 00:00:10,629
+Primero, la herramienta identifica lo que entra: qué codificación,
+
+4
+00:00:10,629 --> 00:00:15,435
+y qué espacio de color, significan realmente los números entrantes.
+
+5
+00:00:15,435 --> 00:00:19,077
+Segundo, convierte esos números al espacio de trabajo,
+
+6
+00:00:19,077 --> 00:00:23,174
+el único espacio declarado donde ocurrirá todo el trabajo.
+
+7
+00:00:23,174 --> 00:00:27,945
+Tercero viene el trabajo mismo: etalonaje, renderizado, composición, pintura,
+
+8
+00:00:27,945 --> 00:00:32,717
+todo hecho en ese espacio y en ningún otro.
+
+9
+00:00:32,717 --> 00:00:35,494
+Cuarto, cuando el trabajo está terminado,
+
+10
+00:00:35,494 --> 00:00:40,584
+la herramienta transforma el resultado para una salida particular, esta pantalla,
+
+11
+00:00:40,584 --> 00:00:42,435
+ese proyector, ese archivo.
+
+12
+00:00:42,435 --> 00:00:47,326
+Quinto, la salida se muestra, y solo entonces la imagen está terminada.
+
+13
+00:00:47,326 --> 00:00:51,753
+Identificar, convertir, trabajar, transformar, mostrar: cinco movimientos,
+
+14
+00:00:51,753 --> 00:00:54,283
+siempre en ese orden.
+
+15
+00:00:54,985 --> 00:00:57,561
+Entre esos movimientos están las transformaciones,
+
+16
+00:00:57,561 --> 00:01:01,855
+y las transformaciones son la fontanería de todo el conjunto.
+
+17
+00:01:01,855 --> 00:01:05,860
+Una transformación de entrada es la conversión en la puerta:
+
+18
+00:01:05,860 --> 00:01:09,866
+toma números que significan una cosa, una codificación de cámara,
+
+19
+00:01:09,866 --> 00:01:15,072
+una codificación de pantalla, y los reformula honestamente en el espacio de trabajo.
+
+20
+00:01:15,072 --> 00:01:19,040
+Una transformación de salida es la conversión en la salida:
+
+21
+00:01:19,040 --> 00:01:21,817
+toma valores terminados del espacio de trabajo
+
+22
+00:01:21,817 --> 00:01:27,768
+y los renderiza para una pantalla específica, con su rango, su gama y su brillo.
+
+23
+00:01:27,768 --> 00:01:31,370
+Una transformación puede ser matemática: una fórmula, una curva,
+
+24
+00:01:31,370 --> 00:01:34,572
+aplicada exactamente, de la misma manera cada vez.
+
+25
+00:01:34,572 --> 00:01:39,852
+O puede ser una tabla precalculada, una tabla de búsqueda, una LUT,
+
+26
+00:01:39,852 --> 00:01:45,572
+donde la fórmula se muestreó de antemano en una cuadrícula de respuestas listas.
+
+27
+00:01:45,572 --> 00:01:50,022
+De cualquier manera, el trabajo es idéntico: llevar el significado a través,
+
+28
+00:01:50,022 --> 00:01:51,876
+y no cambiar nada más.
+
+29
+00:01:52,573 --> 00:01:56,438
+Una canalización tan regular puede sostenerse en manos muy distintas,
+
+30
+00:01:56,438 --> 00:02:01,077
+y las siguientes herramientas de este apéndice la sostienen de tres maneras
+
+31
+00:02:01,077 --> 00:02:01,464
+diferentes.
+
+32
+00:02:01,464 --> 00:02:04,082
+En DaVinci Resolve, la herramienta de etalonaje,
+
+33
+00:02:04,082 --> 00:02:09,319
+la canalización vive en una página de ajustes: menús que nombran lo que entra,
+
+34
+00:02:09,319 --> 00:02:12,312
+dónde ocurre el etalonaje y lo que sale.
+
+35
+00:02:12,312 --> 00:02:16,935
+En Blender, la herramienta gratuita, vive en un menú de vista,
+
+36
+00:02:16,935 --> 00:02:21,138
+sobre una biblioteca de color integrada dentro del propio programa.
+
+37
+00:02:21,138 --> 00:02:26,594
+En Unreal Engine, es un ajuste del motor que declara el espacio de trabajo,
+
+38
+00:02:26,594 --> 00:02:28,543
+más un complemento para producciones
+
+39
+00:02:28,543 --> 00:02:32,051
+que deben coincidir exactamente con una canalización de cine.
+
+40
+00:02:32,051 --> 00:02:38,573
+Tres interfaces, tres temperamentos, un diagrama debajo: los ajustes difieren,
+
+41
+00:02:38,573 --> 00:02:40,530
+la arquitectura no.
+
+42
+00:02:40,530 --> 00:02:42,410
+Aprende a leer el diagrama,
+
+43
+00:02:42,410 --> 00:02:47,299
+y cada herramienta nueva se vuelve cuestión de encontrar dónde guarda los mismos
+
+44
+00:02:47,299 --> 00:02:48,051
+cinco movimientos.
+
+45
+00:02:48,746 --> 00:02:52,441
+Las canalizaciones fallan de un pequeño número de maneras clásicas,
+
+46
+00:02:52,441 --> 00:02:56,137
+y cada una es un movimiento hecho dos veces, saltado,
+
+47
+00:02:56,137 --> 00:02:58,355
+o hecho sobre los números equivocados.
+
+48
+00:02:58,355 --> 00:03:03,082
+Aplica una transformación dos veces, y la imagen recibe la curva dos veces:
+
+49
+00:03:03,082 --> 00:03:06,355
+el contraste se duplica y los colores se desvían.
+
+50
+00:03:06,355 --> 00:03:08,647
+Alimenta una textura sin convertir,
+
+51
+00:03:08,647 --> 00:03:13,232
+sus valores codificados para pantalla leídos como si fueran lineales,
+
+52
+00:03:13,232 --> 00:03:16,442
+y el renderizado es silenciosamente, matemáticamente incorrecto.
+
+53
+00:03:16,442 --> 00:03:21,828
+Haz pasar datos por una transformación de color, un mapa de normales, una máscara,
+
+54
+00:03:21,828 --> 00:03:26,061
+números que nunca fueron color, y los datos mismos se corrompen.
+
+55
+00:03:26,061 --> 00:03:29,178
+O haz que el trabajo haga un viaje de ida
+
+56
+00:03:29,178 --> 00:03:31,671
+y vuelta por un archivo referido a pantalla,
+
+57
+00:03:31,671 --> 00:03:36,658
+y los valores de escena se recortan al rango de la pantalla: el margen se fue,
+
+58
+00:03:36,658 --> 00:03:38,529
+y ninguna transformación posterior puede reinventarlo.
+
+59
+00:03:38,529 --> 00:03:39,255
+Las herramientas
+
+60
+00:03:39,255 --> 00:03:43,611
+que vienen son cinco estudios de caso para evitar exactamente estos fallos,
+
+61
+00:03:43,611 --> 00:03:45,789
+empezando por la herramienta de etalonaje.
+
+62
+00:03:45,789 --> 00:03:49,529
+A continuación: ¿Qué es SDR en DaVinci Resolve?

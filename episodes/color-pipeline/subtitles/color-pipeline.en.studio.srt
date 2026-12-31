@@ -1,0 +1,279 @@
+1
+00:00:10,000 --> 00:00:13,000
+The same five moves run underneath every
+
+2
+00:00:13,000 --> 00:00:16,304
+color-managed tool, whatever the tool is for.
+
+3
+00:00:16,304 --> 00:00:20,696
+First, the tool identifies what comes in: which encoding,
+
+4
+00:00:20,696 --> 00:00:22,370
+and which color space,
+
+5
+00:00:22,370 --> 00:00:25,435
+the incoming numbers actually mean.
+
+6
+00:00:25,435 --> 00:00:29,391
+Second, it converts those numbers into the working space,
+
+7
+00:00:29,391 --> 00:00:33,174
+the one declared space where all the work will happen.
+
+8
+00:00:33,174 --> 00:00:37,935
+Third comes the work itself: grading, rendering, compositing,
+
+9
+00:00:37,935 --> 00:00:42,717
+painting, all of it done in that space and in no other.
+
+10
+00:00:42,717 --> 00:00:45,065
+Fourth, when the work is finished,
+
+11
+00:00:45,065 --> 00:00:49,087
+the tool transforms the result for one particular output,
+
+12
+00:00:49,087 --> 00:00:52,435
+this screen, that projector, that file.
+
+13
+00:00:52,435 --> 00:00:57,326
+Fifth, the output is shown, and only then is the picture done.
+
+14
+00:00:57,326 --> 00:01:02,717
+Identify, convert, work, transform, display: five moves,
+
+15
+00:01:02,717 --> 00:01:04,283
+always in that order.
+
+16
+00:01:04,985 --> 00:01:07,963
+Between those moves sit the transforms,
+
+17
+00:01:07,963 --> 00:01:11,855
+and transforms are the plumbing of the whole arrangement.
+
+18
+00:01:11,855 --> 00:01:15,507
+An input transform is the conversion at the door:
+
+19
+00:01:15,507 --> 00:01:19,659
+it takes numbers that mean one thing, a camera encoding,
+
+20
+00:01:19,659 --> 00:01:20,855
+a display encoding,
+
+21
+00:01:20,855 --> 00:01:25,072
+and restates them honestly in the working space.
+
+22
+00:01:25,072 --> 00:01:28,594
+An output transform is the conversion at the exit:
+
+23
+00:01:28,594 --> 00:01:30,855
+it takes finished working-space values
+
+24
+00:01:30,855 --> 00:01:35,072
+and renders them for a specific screen, with its range,
+
+25
+00:01:35,072 --> 00:01:37,768
+its gamut and its brightness.
+
+26
+00:01:37,768 --> 00:01:41,702
+A transform can be mathematics: a formula, a curve,
+
+27
+00:01:41,702 --> 00:01:44,572
+applied exactly, the same way every time.
+
+28
+00:01:44,572 --> 00:01:49,811
+Or it can be a baked table, a look-up table, an LUT,
+
+29
+00:01:49,811 --> 00:01:53,942
+where the formula has been sampled in advance into a grid of
+
+30
+00:01:53,942 --> 00:01:55,572
+ready answers.
+
+31
+00:01:55,572 --> 00:01:59,898
+Either way, the job is identical: carry the meaning across,
+
+32
+00:01:59,898 --> 00:02:01,876
+and change nothing else.
+
+33
+00:02:02,573 --> 00:02:06,530
+A pipeline this regular can be held in very different hands,
+
+34
+00:02:06,530 --> 00:02:10,225
+and the next tools in this appendix hold it three different
+
+35
+00:02:10,225 --> 00:02:11,464
+ways.
+
+36
+00:02:11,464 --> 00:02:14,334
+In DaVinci Resolve, the grading tool,
+
+37
+00:02:14,334 --> 00:02:16,921
+the pipeline lives on a settings page:
+
+38
+00:02:16,921 --> 00:02:20,269
+menus that name what comes in, where the grading happens,
+
+39
+00:02:20,269 --> 00:02:22,312
+and what goes out.
+
+40
+00:02:22,312 --> 00:02:26,312
+In Blender, the free tool, it lives in a view menu,
+
+41
+00:02:26,312 --> 00:02:30,095
+sitting over a color library embedded inside the program
+
+42
+00:02:30,095 --> 00:02:31,138
+itself.
+
+43
+00:02:31,138 --> 00:02:33,051
+In Unreal Engine,
+
+44
+00:02:33,051 --> 00:02:36,247
+it is an engine setting that declares the working space,
+
+45
+00:02:36,247 --> 00:02:38,530
+plus a plug-in for productions
+
+46
+00:02:38,530 --> 00:02:42,051
+that must match a film pipeline exactly.
+
+47
+00:02:42,051 --> 00:02:44,682
+Three interfaces, three temperaments,
+
+48
+00:02:44,682 --> 00:02:48,377
+one diagram underneath: the settings differ,
+
+49
+00:02:48,377 --> 00:02:50,530
+the architecture does not.
+
+50
+00:02:50,530 --> 00:02:51,921
+Learn to read the diagram,
+
+51
+00:02:51,921 --> 00:02:56,182
+and every new tool becomes a matter of finding where it keeps
+
+52
+00:02:56,182 --> 00:02:58,051
+the same five moves.
+
+53
+00:02:58,746 --> 00:03:02,072
+Pipelines fail in a small number of classic ways,
+
+54
+00:03:02,072 --> 00:03:05,876
+and every one of them is a move done twice, skipped,
+
+55
+00:03:05,876 --> 00:03:08,355
+or done to the wrong numbers.
+
+56
+00:03:08,355 --> 00:03:13,029
+Apply a transform twice, and the picture takes the curve twice:
+
+57
+00:03:13,029 --> 00:03:16,355
+contrast doubles down, and colors skew.
+
+58
+00:03:16,355 --> 00:03:18,920
+Feed a texture in unconverted,
+
+59
+00:03:18,920 --> 00:03:22,376
+its display-encoded values read as if they were linear,
+
+60
+00:03:22,376 --> 00:03:26,442
+and the render is quietly, mathematically wrong.
+
+61
+00:03:26,442 --> 00:03:31,116
+Run data through a color transform, a normal map, a mask,
+
+62
+00:03:31,116 --> 00:03:33,246
+numbers that were never color at all,
+
+63
+00:03:33,246 --> 00:03:36,061
+and the data itself is corrupted.
+
+64
+00:03:36,061 --> 00:03:39,616
+Or round-trip the work through a display-referred file,
+
+65
+00:03:39,616 --> 00:03:43,311
+and the scene values are clipped to the display range:
+
+66
+00:03:43,311 --> 00:03:44,442
+the headroom is gone,
+
+67
+00:03:44,442 --> 00:03:48,529
+and no later transform can invent it back.
+
+68
+00:03:48,529 --> 00:03:52,681
+The tools ahead are five case studies in avoiding exactly these
+
+69
+00:03:52,681 --> 00:03:55,789
+failures, starting with the grading tool.
+
+70
+00:03:55,789 --> 00:03:59,529
+Next: What is SDR in DaVinci Resolve?

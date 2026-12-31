@@ -1,0 +1,235 @@
+1
+00:00:00,000 --> 00:00:03,902
+Os mesmos cinco movimentos correm por baixo de cada ferramenta com gerenciamento de
+
+2
+00:00:03,902 --> 00:00:06,304
+cor, seja a ferramenta para o que for.
+
+3
+00:00:06,304 --> 00:00:10,413
+Primeiro, a ferramenta identifica o que entra: qual codificação,
+
+4
+00:00:10,413 --> 00:00:15,435
+e qual espaço de cor, os números que chegam realmente significam.
+
+5
+00:00:15,435 --> 00:00:19,305
+Segundo, ela converte esses números para o espaço de trabalho,
+
+6
+00:00:19,305 --> 00:00:23,174
+o único espaço declarado onde todo o trabalho vai acontecer.
+
+7
+00:00:23,174 --> 00:00:28,476
+Terceiro vem o trabalho em si: gradação, renderização, composição, pintura,
+
+8
+00:00:28,476 --> 00:00:32,717
+tudo feito nesse espaço e em nenhum outro.
+
+9
+00:00:32,717 --> 00:00:35,494
+Quarto, quando o trabalho está terminado,
+
+10
+00:00:35,494 --> 00:00:40,584
+a ferramenta transforma o resultado para uma saída específica, esta tela,
+
+11
+00:00:40,584 --> 00:00:42,435
+aquele projetor, aquele arquivo.
+
+12
+00:00:42,435 --> 00:00:47,326
+Quinto, a saída é mostrada, e só então a imagem está pronta.
+
+13
+00:00:47,326 --> 00:00:52,196
+Identificar, converter, trabalhar, transformar, exibir: cinco movimentos,
+
+14
+00:00:52,196 --> 00:00:54,283
+sempre nessa ordem.
+
+15
+00:00:54,985 --> 00:00:57,561
+Entre esses movimentos ficam as transformações,
+
+16
+00:00:57,561 --> 00:01:01,855
+e as transformações são o encanamento de todo o arranjo.
+
+17
+00:01:01,855 --> 00:01:05,572
+Uma transformação de entrada é a conversão na porta:
+
+18
+00:01:05,572 --> 00:01:10,116
+ela pega números que significam uma coisa, uma codificação de câmera,
+
+19
+00:01:10,116 --> 00:01:15,072
+uma codificação de tela, e os reformula honestamente no espaço de trabalho.
+
+20
+00:01:15,072 --> 00:01:18,643
+Uma transformação de saída é a conversão na saída:
+
+21
+00:01:18,643 --> 00:01:21,817
+ela pega valores terminados do espaço de trabalho
+
+22
+00:01:21,817 --> 00:01:27,768
+e os renderiza para uma tela específica, com seu alcance, sua gama e seu brilho.
+
+23
+00:01:27,768 --> 00:01:32,446
+Uma transformação pode ser matemática: uma fórmula, uma curva, aplicada exatamente,
+
+24
+00:01:32,446 --> 00:01:34,572
+do mesmo jeito toda vez.
+
+25
+00:01:34,572 --> 00:01:40,072
+Ou pode ser uma tabela pré-calculada, uma tabela de consulta, uma LUT,
+
+26
+00:01:40,072 --> 00:01:45,572
+onde a fórmula foi amostrada com antecedência numa grade de respostas prontas.
+
+27
+00:01:45,572 --> 00:01:49,906
+De qualquer jeito, o trabalho é idêntico: levar o significado através,
+
+28
+00:01:49,906 --> 00:01:51,876
+e não mudar mais nada.
+
+29
+00:01:52,573 --> 00:01:56,825
+Um pipeline tão regular pode ser segurado por mãos muito diferentes,
+
+30
+00:01:56,825 --> 00:02:01,464
+e as próximas ferramentas deste apêndice o seguram de três jeitos diferentes.
+
+31
+00:02:01,464 --> 00:02:04,176
+No DaVinci Resolve, a ferramenta de gradação,
+
+32
+00:02:04,176 --> 00:02:09,212
+o pipeline vive numa página de configurações: menus que nomeiam o que entra,
+
+33
+00:02:09,212 --> 00:02:12,312
+onde a gradação acontece e o que sai.
+
+34
+00:02:12,312 --> 00:02:16,935
+No Blender, a ferramenta gratuita, ele vive num menu de visualização,
+
+35
+00:02:16,935 --> 00:02:21,138
+sobre uma biblioteca de cor embutida dentro do próprio programa.
+
+36
+00:02:21,138 --> 00:02:26,594
+Na Unreal Engine, é uma configuração do motor que declara o espaço de trabalho,
+
+37
+00:02:26,594 --> 00:02:28,543
+mais um plug-in para produções
+
+38
+00:02:28,543 --> 00:02:32,051
+que precisam corresponder exatamente a um pipeline de filme.
+
+39
+00:02:32,051 --> 00:02:36,896
+Três interfaces, três temperamentos, um diagrama por baixo:
+
+40
+00:02:36,896 --> 00:02:40,530
+as configurações diferem, a arquitetura não.
+
+41
+00:02:40,530 --> 00:02:42,320
+Aprenda a ler o diagrama,
+
+42
+00:02:42,320 --> 00:02:47,692
+e cada ferramenta nova vira uma questão de encontrar onde ela guarda os mesmos cinco
+
+43
+00:02:47,692 --> 00:02:48,051
+movimentos.
+
+44
+00:02:48,746 --> 00:02:52,441
+Os pipelines falham de um pequeno número de jeitos clássicos,
+
+45
+00:02:52,441 --> 00:02:56,507
+e cada um deles é um movimento feito duas vezes, pulado,
+
+46
+00:02:56,507 --> 00:02:58,355
+ou feito nos números errados.
+
+47
+00:02:58,355 --> 00:03:03,555
+Aplique uma transformação duas vezes, e a imagem recebe a curva duas vezes:
+
+48
+00:03:03,555 --> 00:03:06,355
+o contraste dobra e as cores desviam.
+
+49
+00:03:06,355 --> 00:03:08,647
+Alimente uma textura sem converter,
+
+50
+00:03:08,647 --> 00:03:13,232
+seus valores codificados para exibição lidos como se fossem lineares,
+
+51
+00:03:13,232 --> 00:03:16,442
+e a renderização fica silenciosamente, matematicamente errada.
+
+52
+00:03:16,442 --> 00:03:21,652
+Passe dados por uma transformação de cor, um mapa de normais, uma máscara,
+
+53
+00:03:21,652 --> 00:03:26,061
+números que nunca foram cor, e os próprios dados são corrompidos.
+
+54
+00:03:26,061 --> 00:03:30,828
+Ou faça o trabalho ir e voltar por um arquivo referido à exibição,
+
+55
+00:03:30,828 --> 00:03:36,328
+e os valores de cena são cortados para o alcance da tela: a margem acabou,
+
+56
+00:03:36,328 --> 00:03:38,529
+e nenhuma transformação posterior pode reinventá-la.
+
+57
+00:03:38,529 --> 00:03:43,496
+As ferramentas a seguir são cinco estudos de caso para evitar exatamente essas
+
+58
+00:03:43,496 --> 00:03:45,789
+falhas, começando pela ferramenta de gradação.
+
+59
+00:03:45,789 --> 00:03:49,529
+A seguir: O que é SDR no DaVinci Resolve?

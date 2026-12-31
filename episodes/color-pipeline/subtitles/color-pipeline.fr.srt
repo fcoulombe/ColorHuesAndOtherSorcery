@@ -1,0 +1,243 @@
+1
+00:00:00,000 --> 00:00:04,553
+Les mêmes cinq gestes se retrouvent sous chaque outil à gestion de couleur,
+
+2
+00:00:04,553 --> 00:00:06,304
+quel que soit son usage.
+
+3
+00:00:06,304 --> 00:00:10,870
+Premièrement, l'outil identifie ce qui entre : quel encodage,
+
+4
+00:00:10,870 --> 00:00:15,435
+et quel espace colorimétrique, les nombres entrants signifient réellement.
+
+5
+00:00:15,435 --> 00:00:19,305
+Deuxièmement, il convertit ces nombres dans l'espace de travail,
+
+6
+00:00:19,305 --> 00:00:23,174
+l'unique espace déclaré où tout le travail aura lieu.
+
+7
+00:00:23,174 --> 00:00:27,945
+Troisièmement vient le travail lui-même : étalonnage, rendu, composition, peinture,
+
+8
+00:00:27,945 --> 00:00:32,717
+tout cela fait dans cet espace et dans aucun autre.
+
+9
+00:00:32,717 --> 00:00:35,632
+Quatrièmement, quand le travail est terminé,
+
+10
+00:00:35,632 --> 00:00:40,491
+l'outil transforme le résultat pour une sortie particulière, cet écran,
+
+11
+00:00:40,491 --> 00:00:42,435
+ce projecteur, ce fichier.
+
+12
+00:00:42,435 --> 00:00:47,326
+Cinquièmement, la sortie est affichée, et seulement alors l'image est terminée.
+
+13
+00:00:47,326 --> 00:00:51,964
+Identifier, convertir, travailler, transformer, afficher : cinq gestes,
+
+14
+00:00:51,964 --> 00:00:54,283
+toujours dans cet ordre.
+
+15
+00:00:54,985 --> 00:00:57,991
+Entre ces gestes se trouvent les transformées,
+
+16
+00:00:57,991 --> 00:01:01,855
+et les transformées sont la tuyauterie de tout l'ensemble.
+
+17
+00:01:01,855 --> 00:01:05,860
+Une transformée d'entrée est la conversion à la porte :
+
+18
+00:01:05,860 --> 00:01:10,667
+elle prend des nombres qui signifient une chose, un encodage de caméra,
+
+19
+00:01:10,667 --> 00:01:15,072
+un encodage d'écran, et les reformule honnêtement dans l'espace de travail.
+
+20
+00:01:15,072 --> 00:01:19,062
+Une transformée de sortie est la conversion à la sortie :
+
+21
+00:01:19,062 --> 00:01:22,327
+elle prend les valeurs finies de l'espace de travail
+
+22
+00:01:22,327 --> 00:01:27,768
+et les rend pour un écran précis, avec sa plage, son gamut et sa luminosité.
+
+23
+00:01:27,768 --> 00:01:31,510
+Une transformée peut être des mathématiques : une formule, une courbe,
+
+24
+00:01:31,510 --> 00:01:34,572
+appliquée exactement, de la même façon à chaque fois.
+
+25
+00:01:34,572 --> 00:01:39,679
+Ou ce peut être une table précalculée, une table de correspondance, une LUT,
+
+26
+00:01:39,679 --> 00:01:45,179
+où la formule a été échantillonnée à l'avance dans une grille de réponses toutes
+
+27
+00:01:45,179 --> 00:01:45,572
+prêtes.
+
+28
+00:01:45,572 --> 00:01:50,217
+Dans les deux cas, le travail est identique : transporter le sens à travers,
+
+29
+00:01:50,217 --> 00:01:51,876
+et ne rien changer d'autre.
+
+30
+00:01:52,573 --> 00:01:56,840
+Un pipeline aussi régulier peut être tenu par des mains très différentes,
+
+31
+00:01:56,840 --> 00:02:01,464
+et les prochains outils de cet appendice le tiennent de trois façons différentes.
+
+32
+00:02:01,464 --> 00:02:03,334
+Dans DaVinci Resolve, l'outil d'étalonnage,
+
+33
+00:02:03,334 --> 00:02:09,319
+le pipeline vit sur une page de réglages : des menus qui nomment ce qui entre,
+
+34
+00:02:09,319 --> 00:02:12,312
+où l'étalonnage a lieu, et ce qui sort.
+
+35
+00:02:12,312 --> 00:02:16,725
+Dans Blender, l'outil gratuit, il vit dans un menu d'affichage,
+
+36
+00:02:16,725 --> 00:02:21,138
+posé sur une bibliothèque de couleur intégrée au programme lui-même.
+
+37
+00:02:21,138 --> 00:02:26,204
+Dans Unreal Engine, c'est un réglage du moteur qui déclare l'espace de travail,
+
+38
+00:02:26,204 --> 00:02:28,543
+plus un plug-in pour les productions
+
+39
+00:02:28,543 --> 00:02:32,051
+qui doivent correspondre exactement à un pipeline de film.
+
+40
+00:02:32,051 --> 00:02:37,703
+Trois interfaces, trois tempéraments, un seul diagramme en dessous :
+
+41
+00:02:37,703 --> 00:02:40,530
+les réglages diffèrent, l'architecture non.
+
+42
+00:02:40,530 --> 00:02:42,320
+Apprenez à lire le diagramme,
+
+43
+00:02:42,320 --> 00:02:47,692
+et chaque nouvel outil devient une question de trouver où il garde les mêmes cinq
+
+44
+00:02:47,692 --> 00:02:48,051
+gestes.
+
+45
+00:02:48,746 --> 00:02:52,205
+Les pipelines échouent d'un petit nombre de façons classiques,
+
+46
+00:02:52,205 --> 00:02:56,048
+et chacune d'elles est un geste fait deux fois, sauté,
+
+47
+00:02:56,048 --> 00:02:58,355
+ou fait sur les mauvais nombres.
+
+48
+00:02:58,355 --> 00:03:03,307
+Appliquez une transformée deux fois, et l'image subit la courbe deux fois :
+
+49
+00:03:03,307 --> 00:03:06,355
+le contraste se durcit, et les couleurs dévient.
+
+50
+00:03:06,355 --> 00:03:08,876
+Alimentez une texture sans la convertir,
+
+51
+00:03:08,876 --> 00:03:13,500
+ses valeurs encodées pour l'écran lues comme si elles étaient linéaires,
+
+52
+00:03:13,500 --> 00:03:16,442
+et le rendu est discrètement, mathématiquement faux.
+
+53
+00:03:16,442 --> 00:03:20,610
+Faites passer des données par une transformée de couleur, une carte de normales,
+
+54
+00:03:20,610 --> 00:03:24,137
+un masque, des nombres qui n'ont jamais été de la couleur,
+
+55
+00:03:24,137 --> 00:03:26,061
+et les données elles-mêmes sont corrompues.
+
+56
+00:03:26,061 --> 00:03:30,326
+Ou faites faire un aller-retour au travail par un fichier référencé à l'écran,
+
+57
+00:03:30,326 --> 00:03:35,904
+et les valeurs de scène sont écrêtées à la plage de l'écran : la marge est partie,
+
+58
+00:03:35,904 --> 00:03:38,529
+et aucune transformée ultérieure ne peut la réinventer.
+
+59
+00:03:38,529 --> 00:03:43,878
+Les outils à venir sont cinq études de cas pour éviter exactement ces échecs,
+
+60
+00:03:43,878 --> 00:03:45,789
+en commençant par l'outil d'étalonnage.
+
+61
+00:03:45,789 --> 00:03:49,529
+Ensuite : Qu'est-ce que le SDR dans DaVinci Resolve ?
