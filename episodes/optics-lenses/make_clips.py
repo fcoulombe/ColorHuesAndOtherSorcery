@@ -956,9 +956,9 @@ def ov6(im, dr, t, T):
     for i in range(total):
         g = int(30 + 200 * i / (total - 1))
         dr.rectangle([x0 + i * seg + 1, y, x0 + (i + 1) * seg - 1, y + 80], fill=(g, g, int(g * 0.9)))
-    dr.text((90, 200), "FILM  —  ≈ 14 stops", font=F(FB, 30), fill=FG)
+    dr.text((90, 200), "NEGATIVE FILM  —  ≈ 14 stops", font=F(FB, 30), fill=FG)
     dr.rectangle([x0, y + 150, x0 + seg * 5.5, y + 230], fill=CYAN)
-    dr.text((90, y + 245), "DIGITAL VIDEO  —  ≈ 5.5 stops", font=F(FB, 30), fill=CYAN)
+    dr.text((90, y + 245), "STANDARD-DEFINITION VIDEO  —  ≈ 5.5 stops", font=F(FB, 30), fill=CYAN)
     dr.text((90, 620), "Changing exposure moves you INSIDE the range — the range itself stays", font=F(FB, 28), fill=FG)
     # the exposure marker slides inside the range for the whole clip;
     # the range itself never moves (the demonstration)
@@ -1519,9 +1519,9 @@ def diagram6(t, w, h, portrait=False):
     mx = x0 + (0.5 + 0.35 * math.sin(t * 0.9)) * (x1 - x0)
     dr.polygon([(mx, 428), (mx - 14, 400), (mx + 14, 400)], fill=RED + (255,))
     _paste(im, lay, a)
-    _text(im, (x0, 452), "FILM  —  ≈ 14 stops", F(FB, 22), FG, a,
+    _text(im, (x0, 452), "NEGATIVE FILM  —  ≈ 14 stops", F(FB, 22), FG, a,
           anchor="lm")
-    _text(im, (x0, 706), "DIGITAL VIDEO  —  ≈ 5.5 stops", F(FB, 22), CYAN,
+    _text(im, (x0, 706), "STANDARD-DEFINITION VIDEO  —  ≈ 5.5 stops", F(FB, 22), CYAN,
           a, anchor="lm")
     return im.convert("RGB")
 

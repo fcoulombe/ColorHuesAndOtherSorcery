@@ -1,5 +1,5 @@
-# Episode 35 — What is Optic and Lenses?
-> Numbering: renumbered Dec 20, 2026 (sections refactor) — this is Episode 35 of 40; files/build-tools/sections.json is the authoritative order. Header remarks below date from production and may cite the numbering of their time.
+# Episode 42 — What is Optic and Lenses?
+> Numbering: renumbered Dec 20, 2026 (sections refactor) — this is Episode 42 of 172; files/build-tools/sections.json is the authoritative order. Header remarks below date from production and may cite the numbering of their time.
 
 
 Camera arc, Episode 35. Source: source.md in this folder (the Doc's "Camera"
@@ -22,6 +22,8 @@ Acronyms/units are written spaced or spelled out for the TTS voice
 ("C I E", "S I", "E V"); panels.py carries the display version for captions.
 Narration: ~480 words, 7 beats.
 
+
+FIX PASS — Dec 31, 2026 (Optics fact-check register, doc-review/optics-fact-check-2026-12-31.md): beat 6 re-recorded whole — 'Average digital video covers about five and a half stops' corrected to 'Average standard-definition video covered about five and a half stops' and 'Film reaches roughly fourteen' to 'Negative film reaches roughly fourteen', with the on-screen span bars relabelled to match; subtitles regenerated in all tracks. The header episode number is corrected to the current sections.json order (it still carried the pre-atlas number).
 ## Beat 1 — Lenses bend light (clip: beat1.mp4, generated lens glass)
 "Before color ever becomes numbers, it passes through glass. More often than not, light travels through one lens, or many lenses, and they bend it, reshape it, on its way to the sensor. Lenses are interesting in their own right, and they come with their own set of color behaviors. So before displays, we need the language of light itself, measured at the lens."
 
@@ -38,7 +40,7 @@ Narration: ~480 words, 7 beats.
 "That F number deserves a closer look. An F number measures the light gathering ability of an optical system, like a camera lens. It is the ratio of the system's focal length to the diameter of its entrance pupil, its clear aperture. Written as F slash N, it is dimensionless. And it is key to three things at once: the depth of field, diffraction, and the exposure of a photograph."
 
 ## Beat 6 — Exposure range (clip: beat6.mp4, programmatic)
-"Exposure range is the span a system can capture. It can mean the sensitivity range of film or a sensor, or the luminosity range of the scene itself. It is usually expressed in stops, from the logarithm of the contrast ratio. Average digital video covers about five and a half stops. Film reaches roughly fourteen. Changing your exposure moves you inside that range. It does not change the range itself."
+"Exposure range is the span a system can capture. It can mean the sensitivity range of film or a sensor, or the luminosity range of the scene itself. It is usually expressed in stops, from the logarithm of the contrast ratio. Average standard-definition video covered about five and a half stops. Negative film reaches roughly fourteen. Changing your exposure moves you inside that range. It does not change the range itself."
 
 ## Beat 7 — The road ahead (clip: beat7.mp4, 3D lens montage)
 "So a lens is not a window. It gathers light from every point of a scene and bends it back together into an image — sharp where the geometry is perfect, flawed where it is not. How far it bends the light sets the focal length. Where the bending fails, aberrations creep in. Coatings tame the reflections, and zoom lenses move their elements to change the bend. That is the road ahead."

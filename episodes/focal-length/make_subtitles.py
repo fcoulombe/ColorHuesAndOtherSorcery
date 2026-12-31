@@ -60,7 +60,7 @@ FR = [
     [
         "Un raffinement avant que le nombre se mette au travail, car la définition cache une condition : la mise au point à l'infini.",
         "Visez un objectif vers quelque chose d'effectivement infiniment loin — la Lune convient — et l'image nette se forme exactement à une distance focale derrière le centre optique de l'objectif.",
-        "C'est là qu'un appareil tient son capteur, et faire la mise au point sur quelque chose de plus proche signifie faire glisser l'objectif un peu plus vers l'avant, en poursuivant l'image comme l'épisode sur les lentilles convexes l'a décrit — un cinquante mis au point sur un sujet à un mètre avance de moins de trois millimètres pour y arriver.",
+        "C'est là qu'un appareil tient son capteur, et faire la mise au point sur quelque chose de plus proche signifie faire glisser l'objectif un peu plus vers l'avant, en poursuivant l'image comme l'épisode sur l'image réelle l'a décrit — un cinquante mis au point sur un sujet à un mètre avance de moins de trois millimètres pour y arriver.",
         "Petit déplacement, adresse exacte : la distance focale est l'adresse autour de laquelle tout le mécanisme de mise au point est construit.",
         "Pour un objectif réel à plusieurs éléments, le centre optique devient un plan comptable à l'intérieur du verre, le plan principal arrière, et une conception astucieuse peut le déplacer.",
         "Un vrai téléobjectif place ce plan devant son propre élément frontal, et c'est ainsi qu'un objectif de quatre cents millimètres peut être physiquement plus court que quatre cents millimètres de long.",
@@ -87,7 +87,7 @@ ES = [
     [
         'Un refinamiento antes de que el número se ponga a trabajar, porque la definición esconde una condición: enfocado al infinito.',
         'Apunta un objetivo hacia algo efectivamente infinitamente lejano — la Luna sirve — y la imagen nítida se forma exactamente a una distancia focal detrás del centro óptico del objetivo.',
-        'Ahí es donde una cámara mantiene su sensor, y enfocar algo más cercano significa deslizar el objetivo un poco más hacia adelante, persiguiendo la imagen como describió el episodio convexo — un cincuenta enfocado en un sujeto a un metro avanza menos de tres milímetros para lograrlo.',
+        'Ahí es donde una cámara mantiene su sensor, y enfocar algo más cercano significa deslizar el objetivo un poco más hacia adelante, persiguiendo la imagen como describió el episodio de la imagen real — un cincuenta enfocado en un sujeto a un metro avanza menos de tres milímetros para lograrlo.',
         'Pequeño recorrido, dirección exacta: la distancia focal es la dirección alrededor de la cual está construido todo el mecanismo de enfoque.',
         'Para un objetivo real de muchos elementos, el centro óptico se convierte en un plano contable dentro del cristal, el plano principal posterior, y un diseño ingenioso puede moverlo.',
         'Un verdadero teleobjetivo aparca ese plano por delante de su propio elemento frontal, y así es como un objetivo de cuatrocientos milímetros puede ser físicamente más corto que cuatrocientos milímetros de largo.',
@@ -114,7 +114,7 @@ IT = [
     [
         "Un raffinamento prima che il numero si metta al lavoro, perché la definizione nasconde una condizione: messo a fuoco all'infinito.",
         "Punta un obiettivo verso qualcosa di effettivamente infinitamente lontano — la Luna va bene — e l'immagine nitida si forma esattamente a una lunghezza focale dietro il centro ottico dell'obiettivo.",
-        "È lì che una fotocamera tiene il suo sensore, e mettere a fuoco qualcosa di più vicino significa far scorrere l'obiettivo un po' più avanti, inseguendo l'immagine come descriveva l'episodio convesso — un cinquanta messo a fuoco su un soggetto a un metro avanza di meno di tre millimetri per farlo.",
+        "È lì che una fotocamera tiene il suo sensore, e mettere a fuoco qualcosa di più vicino significa far scorrere l'obiettivo un po' più avanti, inseguendo l'immagine come descriveva l'episodio dell'immagine reale — un cinquanta messo a fuoco su un soggetto a un metro avanza di meno di tre millimetri per farlo.",
         "Piccolo spostamento, indirizzo esatto: la lunghezza focale è l'indirizzo attorno al quale è costruito l'intero meccanismo di messa a fuoco.",
         'Per un obiettivo reale con molti elementi, il centro ottico diventa un piano contabile dentro il vetro, il piano principale posteriore, e un progetto ingegnoso può spostarlo.',
         'Un vero teleobiettivo parcheggia quel piano davanti al suo stesso elemento frontale, ed è così che un obiettivo da quattrocento millimetri può essere fisicamente più corto di quattrocento millimetri.',
@@ -141,7 +141,7 @@ PT_BR = [
     [
         'Um refinamento antes que o número comece a trabalhar, porque a definição esconde uma condição: focado no infinito.',
         'Aponte uma lente para algo efetivamente infinitamente distante — a Lua serve — e a imagem nítida se forma exatamente a uma distância focal atrás do centro óptico da lente.',
-        'É ali que uma câmera mantém seu sensor, e focar algo mais próximo significa deslizar a lente um pouco mais para frente, perseguindo a imagem como descreveu o episódio convexo — uma cinquenta focada em um assunto a um metro avança menos de três milímetros para fazer isso.',
+        'É ali que uma câmera mantém seu sensor, e focar algo mais próximo significa deslizar a lente um pouco mais para frente, perseguindo a imagem como descreveu o episódio da imagem real — uma cinquenta focada em um assunto a um metro avança menos de três milímetros para fazer isso.',
         'Pequeno deslocamento, endereço exato: a distância focal é o endereço em torno do qual todo o mecanismo de foco é construído.',
         'Para uma lente real de muitos elementos, o centro óptico se torna um plano contábil dentro do vidro, o plano principal traseiro, e um projeto inteligente pode movê-lo.',
         'Uma verdadeira teleobjetiva estaciona esse plano à frente do seu próprio elemento frontal, e é assim que uma lente de quatrocentos milímetros pode ser fisicamente mais curta do que quatrocentos milímetros de comprimento.',
@@ -168,7 +168,7 @@ PT_PT = [
     [
         'Um refinamento antes de o número começar a trabalhar, porque a definição esconde uma condição: focado no infinito.',
         'Aponte uma objetiva para algo efetivamente infinitamente distante — a Lua serve — e a imagem nítida forma-se exatamente a uma distância focal atrás do centro ótico da objetiva.',
-        'É aí que uma câmara mantém o seu sensor, e focar algo mais próximo significa fazer deslizar a objetiva um pouco mais para a frente, perseguindo a imagem como descreveu o episódio convexo — uma cinquenta focada num assunto a um metro avança menos de três milímetros para o fazer.',
+        'É aí que uma câmara mantém o seu sensor, e focar algo mais próximo significa fazer deslizar a objetiva um pouco mais para a frente, perseguindo a imagem como descreveu o episódio da imagem real — uma cinquenta focada num assunto a um metro avança menos de três milímetros para o fazer.',
         'Pequena deslocação, endereço exato: a distância focal é o endereço em torno do qual todo o mecanismo de focagem é construído.',
         'Para uma objetiva real de muitos elementos, o centro ótico torna-se um plano contabilístico dentro do vidro, o plano principal traseiro, e um projeto inteligente pode movê-lo.',
         'Uma verdadeira teleobjetiva estaciona esse plano à frente do seu próprio elemento frontal, e é assim que uma objetiva de quatrocentos milímetros pode ser fisicamente mais curta do que quatrocentos milímetros de comprimento.',
@@ -195,7 +195,7 @@ ZH = [
     [
         '在让这个数字发挥作用之前，先补充一点，因为定义里藏着一个条件：对焦于无穷远。',
         '把镜头对准某个实际上无限远的东西——月亮就可以——清晰的影像恰好在镜头光学中心后方一个焦距处形成。',
-        '相机正是把传感器放在那里，而对焦于更近的东西，就意味着把镜头稍微向前滑动，追逐影像，正如凸透镜那一集所描述的——一支五十毫米镜头对焦于一米外的被摄体时，为此向前移动不到三毫米。',
+        '相机正是把传感器放在那里，而对焦于更近的东西，就意味着把镜头稍微向前滑动，追逐影像，正如实像那一集所描述的——一支五十毫米镜头对焦于一米外的被摄体时，为此向前移动不到三毫米。',
         '移动很小，地址却精确：焦距就是整个对焦机构围绕其建造的地址。',
         '对于由许多镜片组成的真实镜头，光学中心变成了玻璃内部的一个记账平面，即后主平面，而巧妙的设计可以移动它。',
         '真正的长焦镜头把那个平面停在它自己最前面镜片的前方，这就是为什么一支四百毫米镜头在物理上可以比四百毫米还短。',
@@ -222,7 +222,7 @@ PA = [
     [
         'ਨੰਬਰ ਦੇ ਕੰਮ ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਇੱਕ ਸੁਧਾਰ, ਕਿਉਂਕਿ ਪਰਿਭਾਸ਼ਾ ਇੱਕ ਸ਼ਰਤ ਲੁਕਾਉਂਦੀ ਹੈ: ਅਨੰਤ ਉੱਤੇ ਫੋਕਸ ਕੀਤਾ ਹੋਇਆ।',
         'ਕਿਸੇ ਲੈਂਜ਼ ਨੂੰ ਕਿਸੇ ਅਸਲ ਵਿੱਚ ਅਨੰਤ ਦੂਰ ਚੀਜ਼ ਵੱਲ ਕਰੋ — ਚੰਦ ਚੱਲੇਗਾ — ਅਤੇ ਤਿੱਖੀ ਤਸਵੀਰ ਲੈਂਜ਼ ਦੇ ਆਪਟੀਕਲ ਕੇਂਦਰ ਦੇ ਪਿੱਛੇ ਠੀਕ ਇੱਕ ਫੋਕਲ ਲੰਬਾਈ ਉੱਤੇ ਬਣਦੀ ਹੈ।',
-        'ਇਹੀ ਉਹ ਥਾਂ ਹੈ ਜਿੱਥੇ ਕੈਮਰਾ ਆਪਣਾ ਸੈਂਸਰ ਰੱਖਦਾ ਹੈ, ਅਤੇ ਕਿਸੇ ਨੇੜਲੀ ਚੀਜ਼ ਉੱਤੇ ਫੋਕਸ ਕਰਨ ਦਾ ਮਤਲਬ ਹੈ ਲੈਂਜ਼ ਨੂੰ ਥੋੜ੍ਹਾ ਹੋਰ ਅੱਗੇ ਖਿਸਕਾਉਣਾ, ਤਸਵੀਰ ਦਾ ਪਿੱਛਾ ਕਰਨਾ ਜਿਵੇਂ ਉੱਤਲ ਐਪੀਸੋਡ ਨੇ ਦੱਸਿਆ ਸੀ — ਇੱਕ ਪੰਜਾਹ, ਇੱਕ ਮੀਟਰ ਦੂਰ ਵਿਸ਼ੇ ਉੱਤੇ ਫੋਕਸ ਕੀਤਾ ਹੋਇਆ, ਇਸ ਲਈ ਤਿੰਨ ਮਿਲੀਮੀਟਰ ਤੋਂ ਘੱਟ ਅੱਗੇ ਵਧਦਾ ਹੈ।',
+        'ਇਹੀ ਉਹ ਥਾਂ ਹੈ ਜਿੱਥੇ ਕੈਮਰਾ ਆਪਣਾ ਸੈਂਸਰ ਰੱਖਦਾ ਹੈ, ਅਤੇ ਕਿਸੇ ਨੇੜਲੀ ਚੀਜ਼ ਉੱਤੇ ਫੋਕਸ ਕਰਨ ਦਾ ਮਤਲਬ ਹੈ ਲੈਂਜ਼ ਨੂੰ ਥੋੜ੍ਹਾ ਹੋਰ ਅੱਗੇ ਖਿਸਕਾਉਣਾ, ਤਸਵੀਰ ਦਾ ਪਿੱਛਾ ਕਰਨਾ ਜਿਵੇਂ ਅਸਲ-ਤਸਵੀਰ ਐਪੀਸੋਡ ਨੇ ਦੱਸਿਆ ਸੀ — ਇੱਕ ਪੰਜਾਹ, ਇੱਕ ਮੀਟਰ ਦੂਰ ਵਿਸ਼ੇ ਉੱਤੇ ਫੋਕਸ ਕੀਤਾ ਹੋਇਆ, ਇਸ ਲਈ ਤਿੰਨ ਮਿਲੀਮੀਟਰ ਤੋਂ ਘੱਟ ਅੱਗੇ ਵਧਦਾ ਹੈ।',
         'ਛੋਟੀ ਯਾਤਰਾ, ਸਹੀ ਪਤਾ: ਫੋਕਲ ਲੰਬਾਈ ਉਹ ਪਤਾ ਹੈ ਜਿਸ ਦੇ ਆਲੇ-ਦੁਆਲੇ ਸਾਰਾ ਫੋਕਸ ਕਰਨ ਵਾਲਾ ਤੰਤਰ ਬਣਿਆ ਹੈ।',
         'ਬਹੁਤ ਸਾਰੇ ਤੱਤਾਂ ਵਾਲੇ ਅਸਲ ਲੈਂਜ਼ ਲਈ, ਆਪਟੀਕਲ ਕੇਂਦਰ ਸ਼ੀਸ਼ੇ ਦੇ ਅੰਦਰ ਇੱਕ ਹਿਸਾਬ-ਕਿਤਾਬ ਵਾਲਾ ਤਲ ਬਣ ਜਾਂਦਾ ਹੈ, ਪਿਛਲਾ ਪ੍ਰਮੁੱਖ ਤਲ, ਅਤੇ ਚਲਾਕ ਡਿਜ਼ਾਈਨ ਇਸ ਨੂੰ ਹਿਲਾ ਸਕਦਾ ਹੈ।',
         'ਇੱਕ ਸੱਚਾ ਟੈਲੀਫੋਟੋ ਉਸ ਤਲ ਨੂੰ ਆਪਣੇ ਸਭ ਤੋਂ ਅੱਗੇ ਵਾਲੇ ਤੱਤ ਦੇ ਸਾਹਮਣੇ ਖੜ੍ਹਾ ਕਰਦਾ ਹੈ, ਅਤੇ ਇਸੇ ਤਰ੍ਹਾਂ ਇੱਕ ਚਾਰ ਸੌ ਮਿਲੀਮੀਟਰ ਲੈਂਜ਼ ਸਰੀਰਕ ਤੌਰ ਉੱਤੇ ਚਾਰ ਸੌ ਮਿਲੀਮੀਟਰ ਲੰਬਾਈ ਤੋਂ ਛੋਟਾ ਹੋ ਸਕਦਾ ਹੈ।',
