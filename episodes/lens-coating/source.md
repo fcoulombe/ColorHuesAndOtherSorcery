@@ -57,3 +57,21 @@ PRODUCTION RULES from the draft's flags:
 - Withheld, do not add: Rayleigh's 1886 tarnish anecdote,
   index-matching as a separate named mechanism, hard /
   scratch coatings, dielectric mirror coatings.
+
+## With/without demonstration (added Dec 31, 2026, owner direction)
+
+Beat 1's close now shows one photograph (clips/demo-lake.png — a
+lake at dawn, shot into the sun) rendered two ways by the
+simulation in make_clips.py `_demo_frames`, keyed to the
+episode's own figures: UNCOATED — a chain of aperture-shaped
+ghosts along the sun-centre axis (each a double bounce between
+~4%-reflecting surfaces) plus a warm veiling lift, strongest
+near the sun, that raises the shadows and drops contrast;
+COATED — the untouched photograph, ghosts at ~1/16 strength
+tinted with the coating's residual magenta-green. Disclosure:
+the ghost stamps are amplified relative to a strict
+0.04 x 0.04 of scene luminance, because the sun in the frame is
+clipped far above scene luminance — they match the chain a real
+uncoated lens shows against the sun and are sized to read at
+phone size. No sharpening is applied anywhere; the coated frame
+is the photograph itself.

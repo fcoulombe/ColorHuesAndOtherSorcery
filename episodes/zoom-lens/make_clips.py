@@ -1665,6 +1665,59 @@ def _opening_cam(t, A2):
 # (text, chips, bands and timings unchanged from the 2D version;
 # only the scene graphics underneath are now genuine 3D)
 # ==================================================================
+_ZVIEW = {"src": None, "cache": {}}
+
+
+def _zoom_view(im, fl, alpha):
+    """The RESULTING IMAGE beside beat 1's sliding-groups
+    construction (Dec 31, 2026 — owner direction: "when you animate
+    the zoom lens, it should show a resulting image so that we see
+    the effect of the zoom"). One photograph (a lighthouse coast,
+    detail at every scale); the inset shows the crop the CURRENT
+    focal length implies — full frame at 24 mm, narrowing on the
+    lighthouse as fl rises to 70 mm, honest crop geometry
+    (visible width = 24/fl of the frame), driven by the same u as
+    the construction and the readout chip. Fades in with the
+    construction, out as the closing band arrives."""
+    if alpha <= 0.003:
+        return
+    if _ZVIEW["src"] is None:
+        _ZVIEW["src"] = Image.open(
+            os.path.join(CLIPS, "plate-lighthouse.png")).convert("RGB")
+    src = _ZVIEW["src"]
+    W2, H2 = 352, 176
+    key = int(fl * 2)
+    if key not in _ZVIEW["cache"]:
+        frac = 24.0 / max(24.0, fl)
+        cw, ch = src.width * frac, src.width * frac * H2 / W2
+        cx = min(max(0.488 * src.width, cw / 2), src.width - cw / 2)
+        cy = min(max(0.40 * src.height, ch / 2), src.height - ch / 2)
+        tile = src.crop((int(cx - cw / 2), int(cy - ch / 2),
+                         int(cx + cw / 2), int(cy + ch / 2)))
+        _ZVIEW["cache"][key] = tile.resize((W2, H2), Image.LANCZOS)
+    tile = _ZVIEW["cache"][key]
+    if alpha < 0.999:
+        tile = Image.blend(Image.new("RGB", (W2, H2), PANEL_BG), tile,
+                           alpha)
+    # below the focal-dimension line (y 508) and its F/H' labels:
+    # the inset occludes nothing of the construction
+    x0, y0 = 876, 524
+    im.paste(tile, (x0, y0))
+    dr = ImageDraw.Draw(im)
+    dr.rectangle([x0, y0, x0 + W2 - 1, y0 + H2 - 1],
+                 outline=mix(PANEL_BG, EDGE, alpha), width=2)
+    # label chip, photo-space, top-left of the inset
+    lab = "Resulting image"
+    f = F(FR, 19)
+    tw_ = dr.textlength(lab, font=f)
+    chip = Image.new("RGBA", (int(tw_) + 24, 34), (10, 10, 14, 0))
+    cd = ImageDraw.Draw(chip)
+    cd.rounded_rectangle([0, 0, chip.width - 1, chip.height - 1], 8,
+                         fill=(10, 10, 14, int(185 * alpha)))
+    im.paste(chip, (x0 + 10, y0 + 10), chip)
+    text_a(im, (x0 + 22, y0 + 27), lab, f, FG, alpha, anchor="lm")
+
+
 def beat1(t):
     A = anchors(1)
     im = Image.new("RGBA", (W, H), BG + (255,))
@@ -1720,6 +1773,10 @@ def beat1(t):
     if t >= A[5]:
         _chip(im, dr, (120, 492, 560, 580), "Ten, fifteen, twenty elements",
               "A prime might carry five", ease((t - A[5]) / 0.6))
+    _zv_a = ease((t - A[2]) / 0.6)
+    if t >= A[6]:
+        _zv_a *= 1.0 - ease((t - A[6]) / 0.6)
+    _zoom_view(im, fl, _zv_a)
     if t >= A[6]:
         _paste_band(im, ease((t - A[6]) / 0.6))
         _band_fit(im, 610, "When the groups move, the focus wants to move with them",

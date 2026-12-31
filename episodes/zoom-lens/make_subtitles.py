@@ -45,7 +45,7 @@ EN = [panels.split_sentences(t) for t in panels.DISPLAY]
 
 FR = [
     [
-        "L'épisode 47 a donné à l'objectif une identité fixe : une seule distance focale, gravée sur le barillet.",
+        "L'épisode 46 a donné à l'objectif une identité fixe : une seule distance focale, gravée sur le barillet.",
         "L'objectif zoom est le refus de cette identité.",
         "À l'intérieur du barillet se trouvent des groupes d'éléments — les pièces positives et négatives des épisodes précédents — et faire glisser ces groupes le long de l'axe, en les rapprochant et en les éloignant l'un de l'autre, modifie la distance focale de l'ensemble.",
         "Tournez la bague et l'objectif voyage de vingt-quatre millimètres à soixante-dix sans interruption, ou de soixante-dix à deux cents — l'angle de champ s'élargissant et se rétrécissant comme l'exige son association avec le capteur, selon l'épisode 47.",
@@ -72,26 +72,26 @@ FR = [
         'Poussez le rapport : un vingt-quatre à deux cent quarante est un superzoom dix fois, les zooms de diffusion vont bien au-delà — mais chaque pas de plage se paie.',
         "La facture se lit le plus facilement sur l'ouverture.",
         "Le nombre F est la distance focale divisée par le diamètre de la pupille — et à mesure que le zoom s'étire, la pupille ne peut pas toujours grandir en proportion.",
-        'Alors le zoom de kit honnête porte gravé F trois point cinq à cinq point six : lumineux à son extrémité grand-angle, un diaphragme et demi plus sombre à son extrémité longue.',
+        'Alors le zoom de kit honnête porte gravé F trois point cinq à cinq point six : lumineux à son extrémité grand-angle, un diaphragme et un tiers plus sombre à son extrémité longue.',
         "Un zoom à ouverture constante maintient F deux point huit d'un bout à l'autre, et paie en verre — des éléments plus nombreux, plus grands, plus de poids, plus d'argent.",
         "Le deuxième nombre sur le barillet est l'aveu du zoom sur ce que sa plage a coûté.",
     ],
     [
         "Placez le zoom à côté de l'objectif à focale fixe — une seule distance focale, fixe.",
         "Un objectif à focale fixe consacre son budget de correction à une seule distance focale : moins d'éléments, chacun avec un seul travail — plus net, plus rapide, plus petit et moins cher pour sa luminosité que tout zoom.",
-        "Un zoom dépense sur toute une plage : plus d'éléments, chacun taxé par la réflexion jusqu'à ce que les revêtements de l'épisode 50 rendent les surfaces bon marché, chacun ajoutant ses aberrations à la négociation de l'épisode 49 — et au-delà d'environ trois pour un, égaler un bon objectif à focale fixe est hors de portée.",
+        "Un zoom dépense sur toute une plage : plus d'éléments, chacun taxé par la réflexion jusqu'à ce que les revêtements de l'épisode 49 rendent les surfaces bon marché, chacun ajoutant ses aberrations à la négociation de l'épisode 48 — et au-delà d'environ trois pour un, égaler un bon objectif à focale fixe est hors de portée.",
         "Ce que le zoom achète, c'est le cadre : le bon angle de champ, trouvé en tournant une bague au lieu de bouger vos pieds ou de changer d'objectif pendant que le moment s'en va.",
         'Aucun des deux objectifs ne gagne.',
         'Ce sont des réponses différentes à ce à quoi sert un objectif.',
         "Vous savez maintenant ce qu'est l'objectif — ses formes, sa mesure, ses erreurs, sa peau, ses mouvements.",
-        "La section suivante demande ce que vous en faites, et elle s'ouvre avec la lumière elle-même : l'exposition.",
+        "La section suivante demande ce que vous en faites, et elle s'ouvre là où la lumière atterrit : sur le capteur lui-même.",
     ],
 ]
 
 
 ES = [
     [
-        'El episodio 47 le dio al objetivo una identidad fija: una sola distancia focal, grabada en el barrilete.',
+        'El episodio 46 le dio al objetivo una identidad fija: una sola distancia focal, grabada en el barrilete.',
         'El objetivo zoom es el rechazo de esa identidad.',
         'Dentro del barrilete se encuentran grupos de elementos — las piezas positivas y negativas de los episodios anteriores — y deslizar esos grupos a lo largo del eje, acercándolos y alejándolos entre sí, cambia la distancia focal del conjunto.',
         'Gira el anillo y el objetivo viaja de veinticuatro milímetros a setenta sin interrupción, o de setenta a doscientos — con el ángulo de visión ensanchándose y estrechándose como lo exige su asociación con el sensor, según el episodio 47.',
@@ -118,26 +118,26 @@ ES = [
         'Fuerza la relación: un veinticuatro a doscientos cuarenta es un superzoom de diez veces, los zooms de transmisión llegan mucho más allá — pero cada paso del rango se paga.',
         'La factura se lee más fácilmente en la apertura.',
         'El número F es la distancia focal dividida por el diámetro de la pupila — y a medida que un zoom se estira, la pupila no siempre puede crecer en proporción.',
-        'Así que el honesto zoom de kit lleva grabado F tres punto cinco a cinco punto seis: luminoso en su extremo ancho, un paso y medio más oscuro en su extremo largo.',
+        'Así que el honesto zoom de kit lleva grabado F tres punto cinco a cinco punto seis: luminoso en su extremo ancho, un paso y un tercio más oscuro en su extremo largo.',
         'Un zoom de apertura constante mantiene F dos punto ocho de extremo a extremo, y paga en cristal — elementos más numerosos, más grandes, más peso, más dinero.',
         'El segundo número del barrilete es la confesión del zoom sobre lo que costó su rango.',
     ],
     [
         'Coloca el zoom junto al objetivo de focal fija — una sola distancia focal, fija.',
         'Un objetivo de focal fija gasta su presupuesto de corrección en una sola distancia: menos elementos, cada uno con un solo trabajo — más nítido, más rápido, más pequeño y más barato para su luminosidad que cualquier zoom.',
-        'Un zoom gasta a lo largo de un rango: más elementos, cada uno gravado por la reflexión hasta que los recubrimientos del episodio 50 abarataron las superficies, cada uno añadiendo sus aberraciones a la negociación del episodio 49 — y más allá de aproximadamente tres a uno, igualar a un buen objetivo de focal fija está fuera de alcance.',
+        'Un zoom gasta a lo largo de un rango: más elementos, cada uno gravado por la reflexión hasta que los recubrimientos del episodio 49 abarataron las superficies, cada uno añadiendo sus aberraciones a la negociación del episodio 48 — y más allá de aproximadamente tres a uno, igualar a un buen objetivo de focal fija está fuera de alcance.',
         'Lo que el zoom compra es el encuadre: el ángulo de visión correcto, encontrado girando un anillo en lugar de mover los pies o cambiar de objetivo mientras el momento se escapa.',
         'Ningún objetivo gana.',
         'Son respuestas diferentes a para qué sirve un objetivo.',
         'Ahora sabes qué es el objetivo — sus formas, su medida, sus errores, su piel, sus movimientos.',
-        'La siguiente sección pregunta qué haces con él, y se abre con la luz misma: la exposición.',
+        'La siguiente sección pregunta qué haces con él, y se abre donde la luz aterriza: en el propio sensor.',
     ],
 ]
 
 
 IT = [
     [
-        "L'episodio 47 ha dato all'obiettivo un'identità fissa: una sola lunghezza focale, incisa sul barilotto.",
+        "L'episodio 46 ha dato all'obiettivo un'identità fissa: una sola lunghezza focale, incisa sul barilotto.",
         "L'obiettivo zoom è il rifiuto di quell'identità.",
         "All'interno del barilotto si trovano gruppi di elementi — i pezzi positivi e negativi degli episodi precedenti — e far scorrere quei gruppi lungo l'asse, avvicinandoli e allontanandoli l'uno dall'altro, cambia la lunghezza focale dell'insieme.",
         "Ruota l'anello e l'obiettivo viaggia da ventiquattro millimetri a settanta senza interruzione, o da settanta a duecento — con l'angolo di campo che si allarga e si restringe come deve, secondo l'episodio 47, la sua associazione con il sensore.",
@@ -164,26 +164,26 @@ IT = [
         "Spingi il rapporto: un ventiquattro a duecentoquaranta è un superzoom dieci volte, gli zoom da trasmissione arrivano ben oltre — ma ogni passo dell'intervallo si paga.",
         "Il conto si legge più facilmente sull'apertura.",
         'Il numero F è la lunghezza focale divisa per il diametro della pupilla — e man mano che uno zoom si allunga, la pupilla non può sempre crescere in proporzione.',
-        "Così l'onesto zoom da kit porta inciso F tre punto cinque a cinque punto sei: luminoso alla sua estremità larga, uno stop e mezzo più scuro a quella lunga.",
+        "Così l'onesto zoom da kit porta inciso F tre punto cinque a cinque punto sei: luminoso alla sua estremità larga, uno stop e un terzo più scuro a quella lunga.",
         "Uno zoom ad apertura costante mantiene F due punto otto da un'estremità all'altra, e paga in vetro — elementi più numerosi, più grandi, più peso, più denaro.",
         'Il secondo numero sul barilotto è la confessione dello zoom su quanto è costato il suo intervallo.',
     ],
     [
         "Metti lo zoom accanto all'obiettivo a focale fissa — una sola lunghezza focale, fissa.",
         'Un obiettivo a focale fissa spende tutto il suo budget di correzione su una sola lunghezza: meno elementi, ciascuno con un solo compito — più nitido, più veloce, più piccolo e più economico per la sua luminosità di qualsiasi zoom.',
-        "Uno zoom spende su un intervallo: più elementi, ciascuno tassato dalla riflessione finché i rivestimenti dell'episodio 50 non hanno reso economiche le superfici, ciascuno aggiungendo le sue aberrazioni alla negoziazione dell'episodio 49 — e oltre circa tre a uno, eguagliare un buon obiettivo a focale fissa è fuori portata.",
+        "Uno zoom spende su un intervallo: più elementi, ciascuno tassato dalla riflessione finché i rivestimenti dell'episodio 49 non hanno reso economiche le superfici, ciascuno aggiungendo le sue aberrazioni alla negoziazione dell'episodio 48 — e oltre circa tre a uno, eguagliare un buon obiettivo a focale fissa è fuori portata.",
         "Ciò che lo zoom compra è l'inquadratura: l'angolo di campo giusto, trovato ruotando un anello invece di muovere i piedi o cambiare obiettivo mentre il momento se ne va.",
         'Nessun obiettivo vince.',
         'Sono risposte diverse alla domanda su a cosa serve un obiettivo.',
         "Ora sai cos'è l'obiettivo — le sue forme, la sua misura, i suoi errori, la sua pelle, i suoi movimenti.",
-        "La sezione successiva chiede cosa ne fai, e si apre con la luce stessa: l'esposizione.",
+        "La sezione successiva chiede cosa ne fai, e si apre dove la luce atterra: sul sensore stesso.",
     ],
 ]
 
 
 PT_BR = [
     [
-        'O episódio 47 deu à lente uma identidade fixa: uma única distância focal, gravada no barril.',
+        'O episódio 46 deu à lente uma identidade fixa: uma única distância focal, gravada no barril.',
         'A lente zoom é a recusa dessa identidade.',
         'Dentro do barril ficam grupos de elementos — as peças positivas e negativas dos episódios anteriores — e deslizar esses grupos ao longo do eixo, aproximando-os e afastando-os um do outro, muda a distância focal de todo o conjunto.',
         'Gire o anel e a lente viaja de vinte e quatro milímetros a setenta sem interrupção, ou de setenta a duzentos — com o ângulo de visão se alargando e se estreitando exatamente como deve, segundo o episódio 47, sua parceria com o sensor.',
@@ -210,26 +210,26 @@ PT_BR = [
         'Force a razão: uma vinte e quatro a duzentos e quarenta é uma superzoom de dez vezes, e as zooms de transmissão vão muito além — mas cada passo da faixa é pago.',
         'A conta é mais fácil de ler na abertura.',
         'O número F é a distância focal dividida pelo diâmetro da pupila — e, à medida que uma zoom se estica, a pupila nem sempre pode crescer em proporção.',
-        'Então a honesta zoom de kit traz gravado F três ponto cinco a cinco ponto seis: clara na sua extremidade larga, um ponto e meio mais escura na sua extremidade longa.',
+        'Então a honesta zoom de kit traz gravado F três ponto cinco a cinco ponto seis: clara na sua extremidade larga, um ponto e um terço mais escura na sua extremidade longa.',
         'Uma zoom de abertura constante mantém F dois ponto oito de ponta a ponta, e paga em vidro — elementos mais numerosos, maiores, mais peso, mais dinheiro.',
         'O segundo número no barril é a confissão da zoom sobre o que sua faixa custou.',
     ],
     [
         'Coloque a zoom ao lado da prime — uma única distância focal, fixa.',
         'Uma prime gasta todo o seu orçamento de correção em uma única distância: menos elementos, cada um com um único trabalho — mais nítida, mais rápida, menor e mais barata pela sua luminosidade do que qualquer zoom.',
-        'Uma zoom gasta ao longo de uma faixa: mais elementos — cada um taxado pela reflexão até que os revestimentos do episódio 50 tornaram as superfícies baratas, cada um adicionando suas aberrações à negociação do episódio 49 — e além de aproximadamente três para um, igualar uma boa prime está fora de alcance.',
+        'Uma zoom gasta ao longo de uma faixa: mais elementos — cada um taxado pela reflexão até que os revestimentos do episódio 49 tornaram as superfícies baratas, cada um adicionando suas aberrações à negociação do episódio 48 — e além de aproximadamente três para um, igualar uma boa prime está fora de alcance.',
         'O que a zoom compra é o enquadramento: o ângulo de visão certo, encontrado girando um anel em vez de mover os pés ou trocar de lente enquanto o momento vai embora.',
         'Nenhuma lente vence.',
         'São respostas diferentes à pergunta sobre para que serve uma lente.',
         'Agora você sabe o que a lente é — suas formas, sua medida, seus erros, sua pele, seus movimentos.',
-        'A próxima seção pergunta o que você faz com ela, e abre com a própria luz: a exposição.',
+        'A próxima seção pergunta o que você faz com ela, e abre onde a luz pousa: no próprio sensor.',
     ],
 ]
 
 
 PT_PT = [
     [
-        'O episódio 47 deu à objetiva uma identidade fixa: uma única distância focal, gravada no corpo.',
+        'O episódio 46 deu à objetiva uma identidade fixa: uma única distância focal, gravada no corpo.',
         'A objetiva zoom é a recusa dessa identidade.',
         'Dentro do corpo encontram-se grupos de elementos — as peças positivas e negativas dos episódios anteriores — e deslizar esses grupos ao longo do eixo, aproximando-os e afastando-os um do outro, muda continuamente a distância focal de todo o conjunto.',
         'Rode o anel e a objetiva viaja de vinte e quatro milímetros a setenta sem interrupção, ou de setenta a duzentos, com o ângulo de visão a alargar e a estreitar exatamente como deve, segundo o episódio 47, a sua parceria com o sensor.',
@@ -256,26 +256,26 @@ PT_PT = [
         'Force o rácio e o projeto sofre: uma vinte e quatro a duzentos e quarenta é uma superzoom de dez vezes, e as zooms de transmissão vão muito além disso, mas cada passo da gama é pago em algum lugar.',
         'A fatura lê-se mais facilmente na abertura.',
         'O número F é a distância focal dividida pelo diâmetro da pupila — e, à medida que uma zoom se estica em direção à sua extremidade longa, a pupila nem sempre pode crescer em proporção.',
-        'Então a honesta zoom de kit traz gravado F três ponto cinco a cinco ponto seis: respeitavelmente luminosa na sua extremidade larga, um ponto e meio mais escura na sua extremidade longa.',
+        'Então a honesta zoom de kit traz gravado F três ponto cinco a cinco ponto seis: respeitavelmente luminosa na sua extremidade larga, um ponto e um terço mais escura na sua extremidade longa.',
         'Uma zoom de abertura constante mantém F dois ponto oito de ponta a ponta, e paga a promessa em vidro — elementos maiores, mais deles, mais peso, mais dinheiro.',
         'O segundo número no corpo é a confissão da zoom sobre o que a sua gama custou.',
     ],
     [
         'Coloque a zoom ao lado da objetiva que ela substituiu — a de focal fixa, uma única distância focal, fixa.',
         'Uma objetiva de focal fixa gasta todo o seu orçamento de correção numa única distância: menos elementos, cada um com um único trabalho, e o resultado é tipicamente mais nítido, mais rápido, mais pequeno e mais barato pela sua luminosidade do que qualquer zoom que cubra o mesmo ponto.',
-        'Uma zoom gasta o seu orçamento ao longo de uma gama, carregando mais elementos — cada um taxado pela reflexão até que os revestimentos do episódio 50 tornaram as superfícies baratas, cada um acrescentando as suas aberrações à negociação do episódio 49 — e os compromissos aprofundam-se à medida que o rácio se estica; para lá de aproximadamente três para um, igualar uma boa objetiva de focal fixa está geralmente fora de alcance.',
+        'Uma zoom gasta o seu orçamento ao longo de uma gama, carregando mais elementos — cada um taxado pela reflexão até que os revestimentos do episódio 49 tornaram as superfícies baratas, cada um acrescentando as suas aberrações à negociação do episódio 48 — e os compromissos aprofundam-se à medida que o rácio se estica; para lá de aproximadamente três para um, igualar uma boa objetiva de focal fixa está geralmente fora de alcance.',
         'O que a zoom compra com tudo isto é o próprio enquadramento: o ângulo de visão certo, encontrado rodando um anel em vez de mover os pés ou trocar de objetiva enquanto o momento se vai embora.',
         'Nenhuma objetiva vence.',
         'São respostas diferentes à pergunta sobre para que serve uma objetiva.',
         'Agora sabe o que a objetiva é — as suas formas, a sua medida, os seus erros, a sua pele, os seus movimentos.',
-        'A secção seguinte pergunta o que faz com ela, e abre com a própria luz: a exposição.',
+        'A secção seguinte pergunta o que faz com ela, e abre onde a luz pousa: no próprio sensor.',
     ],
 ]
 
 
 ZH = [
     [
-        '第47集给了镜头一个固定的身份：一个焦距，刻在镜筒上。',
+        '第46集给了镜头一个固定的身份：一个焦距，刻在镜筒上。',
         '变焦镜头就是对那个身份的拒绝。',
         '在它的镜筒内部，坐落着一组组镜片——之前几集里的正片和负片——沿着轴线滑动这些组，让它们彼此靠近和远离，就会改变整个组件的焦距。',
         '转动对焦环，镜头便从二十四毫米到七十毫米无间断地旅行，或者从七十毫米到二百毫米，视角变宽和变窄，完全按照第47集所说的它与传感器的伙伴关系所必须的那样。',
@@ -302,26 +302,26 @@ ZH = [
         '推高这个比率：一个二十四到二百四十是一个十倍超级变焦，而广播变焦镜头远远超过这一点，但范围的每一步都要付出代价。',
         '账单最容易从光圈上读出来。',
         'F数是焦距除以光瞳的直径——而当变焦镜头伸展时，光瞳并不总能按比例增长。',
-        '所以诚实的套装变焦镜头刻着F三点五到五点六：在其广角端明亮，在其长端暗了一档半。',
+        '所以诚实的套装变焦镜头刻着F三点五到五点六：在其广角端明亮，在其长端暗了一档又三分之一。',
         '一支恒定光圈变焦镜头从头到尾保持F二点八，并用玻璃来支付——更多的、更大的镜片，更多的重量，更多的钱。',
         '镜筒上的第二个数字是变焦镜头对它的范围所付出代价的自白。',
     ],
     [
         '把变焦镜头放在定焦镜头旁边——一个焦距，固定不变。',
         '一支定焦镜头把它的校正预算花在一个焦距上：更少的镜片，每片只有一个工作——比任何变焦镜头都更锐利、更快、更小，并且就其速度而言更便宜。',
-        '一支变焦镜头把预算花在一个范围上：更多的镜片——每片都被反射征税，直到第50集的镀膜让表面变得廉价，每片都把它的像差加入第49集的谈判中——而且超过大约三比一，匹敌一支好的定焦镜头是遥不可及的。',
+        '一支变焦镜头把预算花在一个范围上：更多的镜片——每片都被反射征税，直到第49集的镀膜让表面变得廉价，每片都把它的像差加入第48集的谈判中——而且超过大约三比一，匹敌一支好的定焦镜头是遥不可及的。',
         '变焦镜头买来的是画面本身：正确的视角，通过转动一个环来找到，而不是在瞬间离去时移动你的脚或更换镜头。',
         '没有哪支镜头获胜。',
         '它们是对镜头是用来做什么的这个问题给出的不同答案。',
         '你现在知道镜头是什么了——它的形状、它的量度、它的误差、它的皮肤、它的运动。',
-        '下一节问你用它做什么，它以光本身开启：曝光。',
+        '下一节问你用它做什么，它开启于光落下的地方：传感器本身。',
     ],
 ]
 
 
 PA = [
     [
-        'ਐਪੀਸੋਡ 47 ਨੇ ਲੈਂਜ਼ ਨੂੰ ਇੱਕ ਸਥਿਰ ਪਛਾਣ ਦਿੱਤੀ: ਇੱਕ ਫੋਕਲ ਲੰਬਾਈ, ਬੈਰਲ ਉੱਤੇ ਉੱਕਰੀ ਹੋਈ।',
+        'ਐਪੀਸੋਡ 46 ਨੇ ਲੈਂਜ਼ ਨੂੰ ਇੱਕ ਸਥਿਰ ਪਛਾਣ ਦਿੱਤੀ: ਇੱਕ ਫੋਕਲ ਲੰਬਾਈ, ਬੈਰਲ ਉੱਤੇ ਉੱਕਰੀ ਹੋਈ।',
         'ਜ਼ੂਮ ਲੈਂਜ਼ ਉਸ ਪਛਾਣ ਤੋਂ ਇਨਕਾਰ ਹੈ।',
         'ਇਸ ਦੇ ਬੈਰਲ ਦੇ ਅੰਦਰ ਤੱਤਾਂ ਦੇ ਸਮੂਹ ਬੈਠੇ ਹਨ — ਪਿਛਲੇ ਐਪੀਸੋਡਾਂ ਦੇ ਸਕਾਰਾਤਮਕ ਅਤੇ ਨਕਾਰਾਤਮਕ ਟੁਕੜੇ — ਅਤੇ ਉਨ੍ਹਾਂ ਸਮੂਹਾਂ ਨੂੰ ਧੁਰੇ ਦੇ ਨਾਲ-ਨਾਲ ਖਿਸਕਾਉਣ ਨਾਲ, ਉਨ੍ਹਾਂ ਨੂੰ ਇੱਕ ਦੂਜੇ ਦੇ ਨੇੜੇ ਅਤੇ ਦੂਰ ਲਿਜਾਣ ਨਾਲ, ਪੂਰੀ ਬਣਤਰ ਦੀ ਫੋਕਲ ਲੰਬਾਈ ਬਦਲ ਜਾਂਦੀ ਹੈ।',
         'ਰਿੰਗ ਘੁਮਾਓ ਅਤੇ ਲੈਂਜ਼ ਚੌਵੀ ਮਿਲੀਮੀਟਰ ਤੋਂ ਸੱਤਰ ਤੱਕ ਬਿਨਾਂ ਕਿਸੇ ਖੱਪੇ ਦੇ ਸਫ਼ਰ ਕਰਦਾ ਹੈ, ਜਾਂ ਸੱਤਰ ਤੋਂ ਦੋ ਸੌ ਤੱਕ, ਦ੍ਰਿਸ਼ ਦਾ ਕੋਣ ਬਿਲਕੁਲ ਉਸੇ ਤਰ੍ਹਾਂ ਚੌੜਾ ਅਤੇ ਤੰਗ ਹੁੰਦਾ ਹੈ ਜਿਵੇਂ ਐਪੀਸੋਡ 47 ਦੀ ਸੈਂਸਰ ਨਾਲ ਸਾਂਝੇਦਾਰੀ ਕਹਿੰਦੀ ਹੈ ਕਿ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।',
@@ -348,14 +348,14 @@ PA = [
         'ਅਨੁਪਾਤ ਨੂੰ ਧੱਕੋ: ਇੱਕ ਚੌਵੀ ਤੋਂ ਦੋ ਸੌ ਚਾਲੀ ਇੱਕ ਦਸ ਗੁਣਾ ਸੁਪਰਜ਼ੂਮ ਹੈ, ਅਤੇ ਪ੍ਰਸਾਰਣ ਜ਼ੂਮ ਇਸ ਤੋਂ ਕਿਤੇ ਅੱਗੇ ਜਾਂਦੇ ਹਨ, ਪਰ ਰੇਂਜ ਦਾ ਹਰ ਕਦਮ ਅਦਾ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।',
         'ਬਿੱਲ ਅਪਰਚਰ ਉੱਤੇ ਸਭ ਤੋਂ ਸੌਖਾ ਪੜ੍ਹਿਆ ਜਾਂਦਾ ਹੈ।',
         'F ਨੰਬਰ ਫੋਕਲ ਲੰਬਾਈ ਹੈ ਜਿਸ ਨੂੰ ਪਿਊਪਲ ਦੇ ਵਿਆਸ ਨਾਲ ਵੰਡਿਆ ਜਾਂਦਾ ਹੈ — ਅਤੇ ਜਿਵੇਂ ਹੀ ਇੱਕ ਜ਼ੂਮ ਖਿੱਚਦਾ ਹੈ, ਪਿਊਪਲ ਹਮੇਸ਼ਾ ਅਨੁਪਾਤ ਵਿੱਚ ਨਹੀਂ ਵਧ ਸਕਦਾ।',
-        'ਇਸ ਲਈ ਇਮਾਨਦਾਰ ਕਿੱਟ ਜ਼ੂਮ ਉੱਤੇ F ਤਿੰਨ ਪੁਆਇੰਟ ਪੰਜ ਤੋਂ ਪੰਜ ਪੁਆਇੰਟ ਛੇ ਉੱਕਰਿਆ ਹੁੰਦਾ ਹੈ: ਇਸ ਦੇ ਚੌੜੇ ਸਿਰੇ ਉੱਤੇ ਚਮਕਦਾਰ, ਇਸ ਦੇ ਲੰਬੇ ਸਿਰੇ ਉੱਤੇ ਡੇਢ ਸਟਾਪ ਮੱਧਮ।',
+        'ਇਸ ਲਈ ਇਮਾਨਦਾਰ ਕਿੱਟ ਜ਼ੂਮ ਉੱਤੇ F ਤਿੰਨ ਪੁਆਇੰਟ ਪੰਜ ਤੋਂ ਪੰਜ ਪੁਆਇੰਟ ਛੇ ਉੱਕਰਿਆ ਹੁੰਦਾ ਹੈ: ਇਸ ਦੇ ਚੌੜੇ ਸਿਰੇ ਉੱਤੇ ਚਮਕਦਾਰ, ਇਸ ਦੇ ਲੰਬੇ ਸਿਰੇ ਉੱਤੇ ਇੱਕ ਸਟਾਪ ਤੇ ਇੱਕ ਤਿਹਾਈ ਮੱਧਮ।',
         'ਇੱਕ ਸਥਿਰ-ਅਪਰਚਰ ਜ਼ੂਮ ਸਿਰੇ ਤੋਂ ਸਿਰੇ ਤੱਕ F ਦੋ ਪੁਆਇੰਟ ਅੱਠ ਬਣਾਈ ਰੱਖਦਾ ਹੈ, ਅਤੇ ਵਾਅਦੇ ਦੀ ਕੀਮਤ ਕੱਚ ਵਿੱਚ ਅਦਾ ਕਰਦਾ ਹੈ — ਵੱਡੇ ਤੱਤ, ਉਨ੍ਹਾਂ ਵਿੱਚੋਂ ਵੱਧ, ਵੱਧ ਭਾਰ, ਵੱਧ ਪੈਸਾ।',
         'ਬੈਰਲ ਦਾ ਦੂਜਾ ਨੰਬਰ ਜ਼ੂਮ ਦਾ ਇਕਬਾਲ ਹੈ ਕਿ ਇਸ ਦੀ ਰੇਂਜ ਦੀ ਕੀ ਕੀਮਤ ਪਈ।',
     ],
     [
         'ਜ਼ੂਮ ਨੂੰ ਪ੍ਰਾਈਮ ਦੇ ਕੋਲ ਰੱਖੋ — ਇੱਕ ਫੋਕਲ ਲੰਬਾਈ, ਸਥਿਰ।',
         'ਇੱਕ ਪ੍ਰਾਈਮ ਆਪਣਾ ਸਾਰਾ ਸੁਧਾਰ ਬਜਟ ਇੱਕੋ ਲੰਬਾਈ ਉੱਤੇ ਖਰਚ ਕਰਦਾ ਹੈ: ਘੱਟ ਤੱਤ, ਹਰ ਇੱਕ ਕੋਲ ਇੱਕ ਕੰਮ — ਕਿਸੇ ਵੀ ਜ਼ੂਮ ਨਾਲੋਂ ਤਿੱਖਾ, ਤੇਜ਼, ਛੋਟਾ ਅਤੇ ਇਸ ਦੀ ਗਤੀ ਲਈ ਸਸਤਾ।',
-        'ਇੱਕ ਜ਼ੂਮ ਇੱਕ ਰੇਂਜ ਵਿੱਚ ਖਰਚ ਕਰਦਾ ਹੈ: ਵੱਧ ਤੱਤ, ਹਰ ਇੱਕ ਉੱਤੇ ਪ੍ਰਤੀਬਿੰਬ ਦਾ ਟੈਕਸ ਲੱਗਦਾ ਹੈ ਜਦੋਂ ਤੱਕ ਐਪੀਸੋਡ 50 ਦੀਆਂ ਪਰਤਾਂ ਨੇ ਸਤਹਾਂ ਨੂੰ ਸਸਤਾ ਨਹੀਂ ਬਣਾ ਦਿੱਤਾ, ਹਰ ਇੱਕ ਆਪਣੀਆਂ ਵਿਗਾੜਾਂ ਨੂੰ ਐਪੀਸੋਡ 49 ਦੀ ਗੱਲਬਾਤ ਵਿੱਚ ਜੋੜਦਾ ਹੈ — ਅਤੇ ਲਗਭਗ ਤਿੰਨ ਤੋਂ ਇੱਕ ਤੋਂ ਅੱਗੇ, ਇੱਕ ਚੰਗੇ ਪ੍ਰਾਈਮ ਨਾਲ ਮੇਲ ਖਾਣਾ ਪਹੁੰਚ ਤੋਂ ਬਾਹਰ ਹੁੰਦਾ ਹੈ।',
+        'ਇੱਕ ਜ਼ੂਮ ਇੱਕ ਰੇਂਜ ਵਿੱਚ ਖਰਚ ਕਰਦਾ ਹੈ: ਵੱਧ ਤੱਤ, ਹਰ ਇੱਕ ਉੱਤੇ ਪ੍ਰਤੀਬਿੰਬ ਦਾ ਟੈਕਸ ਲੱਗਦਾ ਹੈ ਜਦੋਂ ਤੱਕ ਐਪੀਸੋਡ 49 ਦੀਆਂ ਪਰਤਾਂ ਨੇ ਸਤਹਾਂ ਨੂੰ ਸਸਤਾ ਨਹੀਂ ਬਣਾ ਦਿੱਤਾ, ਹਰ ਇੱਕ ਆਪਣੀਆਂ ਵਿਗਾੜਾਂ ਨੂੰ ਐਪੀਸੋਡ 48 ਦੀ ਗੱਲਬਾਤ ਵਿੱਚ ਜੋੜਦਾ ਹੈ — ਅਤੇ ਲਗਭਗ ਤਿੰਨ ਤੋਂ ਇੱਕ ਤੋਂ ਅੱਗੇ, ਇੱਕ ਚੰਗੇ ਪ੍ਰਾਈਮ ਨਾਲ ਮੇਲ ਖਾਣਾ ਪਹੁੰਚ ਤੋਂ ਬਾਹਰ ਹੁੰਦਾ ਹੈ।',
         'ਜ਼ੂਮ ਜੋ ਖਰੀਦਦਾ ਹੈ ਉਹ ਫਰੇਮ ਹੈ: ਦ੍ਰਿਸ਼ ਦਾ ਸਹੀ ਕੋਣ, ਆਪਣੇ ਪੈਰ ਹਿਲਾਉਣ ਜਾਂ ਪਲ ਦੇ ਚਲੇ ਜਾਣ ਵੇਲੇ ਲੈਂਜ਼ ਬਦਲਣ ਦੀ ਬਜਾਏ ਇੱਕ ਰਿੰਗ ਘੁਮਾ ਕੇ ਲੱਭਿਆ ਗਿਆ।',
         'ਕੋਈ ਵੀ ਲੈਂਜ਼ ਨਹੀਂ ਜਿੱਤਦਾ।',
         'ਉਹ ਇਸ ਸਵਾਲ ਦੇ ਵੱਖ-ਵੱਖ ਜਵਾਬ ਹਨ ਕਿ ਲੈਂਜ਼ ਕਿਸ ਲਈ ਹੁੰਦਾ ਹੈ।',

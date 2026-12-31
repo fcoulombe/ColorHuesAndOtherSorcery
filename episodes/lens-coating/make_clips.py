@@ -1101,6 +1101,103 @@ def scene_moth(t):
     return im, cam
 
 
+def _elem_pts(cx, cy, hh, ht, kind):
+    """True-profile element outline (circular-arc family, the
+    section's diagram language): biconvex, or a positive meniscus
+    whose two surfaces bow the same way."""
+    pts_r, pts_l = [], []
+    for i in range(25):
+        u = -1 + 2 * i / 24
+        y = cy + u * hh
+        s = math.sqrt(max(0.0, 1 - u * u))
+        if kind == "biconvex":
+            pts_r.append((cx + ht * s + 1.5, y))
+            pts_l.append((cx - ht * s - 1.5, y))
+        else:
+            pts_r.append((cx + ht * s + 1.5, y))
+            pts_l.append((cx + (ht - 11) * s - 9, y))
+    return pts_r + pts_l[::-1]
+
+
+_DEMO = {}
+
+
+def _demo_frames():
+    """The with/without coating demonstration (Dec 31, 2026 —
+    owner direction: "show an image with and without to show what
+    kind of problems it helps with"). One photograph shot into
+    the sun (a lake at dawn, the sun just over the ridge),
+    rendered two ways by a simulation keyed to this episode's own
+    verified figures. UNCOATED: every surface throws back ~4%, so
+    the double bounces land on the sensor as a chain of aperture
+    ghosts along the sun-centre axis, and the scattered light
+    veils the whole frame — a warm lift, strongest near the sun,
+    that raises the shadows and drops the contrast. COATED: the
+    photograph itself, contrast intact, the ghosts down to ~1/16
+    and tinted with the coating's residual magenta-green. The
+    ghost stamps are amplified relative to a strict 0.04 x 0.04
+    of scene luminance because the sun in the frame is clipped
+    far above the scene — they are the chain a real uncoated
+    lens shows against the sun, sized to read at phone size.
+    No sharpening anywhere: the coated frame is the untouched
+    photograph."""
+    if _DEMO:
+        return _DEMO["u"], _DEMO["c"]
+    src = Image.open(os.path.join(CLIPS, "demo-lake.png")).convert("RGB")
+    src = src.resize((W, H), Image.LANCZOS)
+    a = np.asarray(src).astype(np.float32) / 255.0
+    sun = np.array([0.59 * W, 0.395 * H], np.float32)
+    ctr = np.array([W / 2, H / 2], np.float32)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    d2 = ((xx - sun[0]) ** 2 + (yy - sun[1]) ** 2) / (0.55 * W) ** 2
+    # veiling glare: a warm lift, strongest near the sun
+    lift = 0.15 + 0.22 * np.exp(-d2)
+    wash = np.array([1.0, 0.96, 0.88], np.float32)
+    unc = a * (1 - lift[..., None]) + lift[..., None] * wash
+
+    def ghost(img, s, r, gain, col):
+        c = ctr + (sun - ctr) * s
+        pts = []
+        for k in range(8):
+            ang = math.pi / 8 + k * math.pi / 4
+            pts.append((c[0] + r * math.cos(ang),
+                        c[1] + r * math.sin(ang)))
+        lay = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(lay).polygon(pts, fill=255)
+        lay = lay.filter(_CineIF.GaussianBlur(r * 0.35))
+        m = np.asarray(lay).astype(np.float32) / 255.0
+        return img + m[..., None] * (gain * np.array(col, np.float32))
+
+    chain = [(0.60, 44, 0.50), (0.28, 32, 0.40), (-0.10, 24, 0.33),
+             (-0.42, 18, 0.27), (-0.70, 13, 0.22)]
+    warm = (1.0, 0.88, 0.66)
+    for s, r, g in chain:
+        unc = ghost(unc, s, r, g, warm)
+    unc = unc + np.exp(-d2 * 5.0)[..., None] * 0.25 \
+        * np.array(warm, np.float32)
+    unc_i = Image.fromarray((np.clip(unc, 0, 1) * 255).astype(np.uint8))
+    coa = a.copy()
+    tints = [(0.85, 1.0, 0.88), (1.0, 0.78, 0.95), (0.85, 1.0, 0.88),
+             (1.0, 0.78, 0.95), (0.85, 1.0, 0.88)]
+    for (s, r, g), tc in zip(chain, tints):
+        coa = ghost(coa, s, r, g * 0.06, tc)
+    coa_i = Image.fromarray((np.clip(coa, 0, 1) * 255).astype(np.uint8))
+    _DEMO["u"], _DEMO["c"] = unc_i, coa_i
+    return unc_i, coa_i
+
+
+def _state_chip(im, label):
+    """Small dark state chip over the demonstration photo."""
+    f = F(FR, 20)
+    dr = ImageDraw.Draw(im)
+    w_ = int(dr.textlength(label, font=f)) + 26
+    chip = Image.new("RGBA", (w_, 36), (0, 0, 0, 0))
+    cd = ImageDraw.Draw(chip)
+    cd.rounded_rectangle([0, 0, w_ - 1, 35], 9, fill=(10, 10, 14, 190))
+    im.paste(chip, (36, 36), chip)
+    text_a(im, (49, 54), label, f, FG, 1.0, anchor="lm")
+
+
 # ==================================================================
 # BEAT 1 — Four Percent, Multiplied
 # ==================================================================
@@ -1152,19 +1249,88 @@ def beat1(t):
             _chip(im, dr, (760, 520, 1140, 608), "After ten surfaces",
                   "Barely two-thirds arrives", ease((t - A[4]) / 0.6))
         return im
-    # the stolen light stays inside: 3D barrel, flare wash + ghosts
-    # on the sensor (rendered in scene_flare from the bare LUT)
-    im, _cam = scene_flare(t)
-    im = im.convert("RGBA")
+    # Dec 31, 2026 (owner direction): the 3D flare scene is gone —
+    # glossy fake-3D elements over a lens photograph broke the
+    # Dec 28 construction standard. The stolen light is now a
+    # clean flat 2D construction on the panel (true-profile
+    # elements, the transmitted bundle, one ghost bounce drawn
+    # true, the wash and ghost spots on the sensor), and from
+    # A[7] the episode SHOWS the thing itself: one photograph
+    # into the sun, uncoated, then coated (see _demo_frames).
+    # Panel mode throughout: frames are used exactly as drawn.
+    _PANEL_FLAG[0] = True
+    if t < A[7]:
+        im = panel_image()
+        dr = ImageDraw.Draw(im)
+        fa = ease((t - A[5]) / 0.6)
+        text_a(im, (480, 144), "The stolen light does not leave — it bounces inside the barrel",
+               f_lab, FG, fa, anchor="mm")
+        cy = 380
+        for cx, ht, kind in ((300, 24, "biconvex"), (480, 20, "meniscus"),
+                             (660, 27, "biconvex")):
+            poly = _elem_pts(cx, cy, 150, ht, kind)
+            dr.polygon(poly, fill=mix(GROUND, GLASS_FILL, fa))
+            dr.line(poly + [poly[0]], fill=mix(GROUND, GLASS_EDGE, fa),
+                    width=3)
+        dr.rectangle([1024, cy - 150, 1036, cy + 150],
+                     fill=mix(GROUND, PANEL, fa),
+                     outline=mix(GROUND, EDGE, fa), width=3)
+        text_a(im, (1030, cy + 178), "Sensor", f_sm, MUT, fa, anchor="mm")
+        # the transmitted bundle: parallel through the train,
+        # then bent to the focal point on the sensor
+        for yy in (300, 380, 460):
+            _ray2d(im, [(60, yy), (700, yy), (1030, 395)], GOLD, 6,
+                   alpha=fa)
+        # the ghost path: off the third element's front surface,
+        # back to the second, forward again — landing off-axis
+        ga = ease((t - A[5] - 0.35) / 0.6)
+        if ga > 0:
+            _ray2d(im, [(646, 318), (494, 262), (1030, 478)],
+                   (255, 140, 70), 5, alpha=ga)
+            lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            ld = ImageDraw.Draw(lay)
+            ld.ellipse([946, 246, 1034, 524], fill=(255, 240, 210, 34))
+            for gy, gr in ((478, 15), (300, 10), (408, 8)):
+                ld.ellipse([1030 - gr, gy - gr, 1030 + gr, gy + gr],
+                           fill=(255, 170, 90, 150))
+            lay = lay.filter(_CineIF.GaussianBlur(10))
+            if ga < 0.999:
+                lay.putalpha(lay.split()[3].point(
+                    lambda v: int(v * ga)))
+            im.alpha_composite(lay)
+        if t >= A[6]:
+            text_a(im, (880, 606), "Flare — a wash that lifts the shadows",
+                   f_sm, FG, ease((t - A[6]) / 0.6), anchor="mm")
+        return im
+    # the demonstration: the same frame into the sun — uncoated
+    # while the narration names the disease, crossfading to
+    # coated as the closing line lands
+    unc, coa = _demo_frames()
+    seg = seg_dur(1)
+    span = max(0.1, seg - A[8])
+    fu = ease((t - (A[8] + 0.45 * span)) / (0.35 * span))
+    if fu <= 0.0:
+        im = unc.copy().convert("RGBA")
+    elif fu >= 1.0:
+        im = coa.copy().convert("RGBA")
+    else:
+        im = Image.blend(unc, coa, fu).convert("RGBA")
     dr = ImageDraw.Draw(im)
-    text_a(im, (480, 144), "The stolen light does not leave — it bounces inside the barrel",
-           f_lab, FG, ease((t - A[5]) / 0.6), anchor="mm")
-    if t >= A[6]:
-        text_a(im, (1030, 555), "Flare — a wash that lifts the shadows",
-               f_sm, FG, ease((t - A[6]) / 0.6), anchor="mm")
-    if t >= A[7]:
-        text_a(im, (990, 200), "Ghosts — copies of the aperture itself",
-               f_sm, GOLD, ease((t - A[7]) / 0.6), anchor="mm")
+    # the caption sits over bright sky: a soft dark pill behind it
+    # (the chip idiom) keeps it legible over the photograph
+    _ga = ease((t - A[7]) / 0.6)
+    if _ga > 0:
+        _gt = "Ghosts — copies of the aperture itself"
+        _gw = dr.textlength(_gt, font=f_sm)
+        pill = Image.new("RGBA", (int(_gw) + 36, 40), (0, 0, 0, 0))
+        pd = ImageDraw.Draw(pill)
+        pd.rounded_rectangle([0, 0, pill.width - 1, 39], 10,
+                             fill=(10, 10, 14, int(150 * _ga)))
+        im.paste(pill, (int(990 - _gw / 2) - 18, 180), pill)
+        dr = ImageDraw.Draw(im)
+    text_a(im, (990, 200), "Ghosts — copies of the aperture itself",
+           f_sm, GOLD, _ga, anchor="mm")
+    _state_chip(im, "Coated" if fu >= 0.5 else "Uncoated")
     if t >= A[8]:
         _paste_band(im, ease((t - A[8]) / 0.6))
         _band_fit(im, 610, "Point an uncoated lens at the sun and the picture goes milky and pale",

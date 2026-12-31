@@ -77,7 +77,7 @@ FR = [
     ],
     [
         "Additionnez le tout : les revêtements sont la raison silencieuse pour laquelle les objectifs modernes ont le rendu qu'ils ont.",
-        "Les négociations de l'épisode 49 se règlent en ajoutant des éléments — plus de verre, plus de surfaces, plus d'occasions de courber la lumière en douceur.",
+        "Les négociations de l'épisode 48 se règlent en ajoutant des éléments — plus de verre, plus de surfaces, plus d'occasions de courber la lumière en douceur.",
         "Sans revêtements, chaque élément ajouté taxe l'image deux fois — lumière perdue et flare — et le zoom qui clôt cette section, avec ses nombreux éléments, photographierait comme une lampe de poche dans le brouillard.",
         'Les mêmes films gagnent aussi leur place loin des appareils photo — sur les lunettes, et sur les cellules solaires qui boivent la lumière du soleil.',
         'Avec eux, une surface coûte quelques dixièmes de pour cent ; les concepteurs dépensent les surfaces librement.',
@@ -122,7 +122,7 @@ ES = [
     ],
     [
         'Súmalo todo: los recubrimientos son la razón silenciosa por la que los objetivos modernos se ven como se ven.',
-        'Las negociaciones del episodio 49 se resuelven añadiendo elementos — más vidrio, más superficies, más oportunidades de curvar la luz suavemente.',
+        'Las negociaciones del episodio 48 se resuelven añadiendo elementos — más vidrio, más superficies, más oportunidades de curvar la luz suavemente.',
         'Sin recubrimientos, cada elemento añadido grava la imagen por partida doble — luz perdida y flare — y el zoom que cierra esta sección, con sus muchos elementos, fotografiaría como una linterna en la niebla.',
         'Las mismas películas también se ganan su lugar lejos de las cámaras — en las gafas, y en las células solares que beben la luz del sol.',
         'Con ellas, una superficie cuesta unas décimas de por ciento; los diseñadores gastan superficies libremente.',
@@ -167,7 +167,7 @@ IT = [
     ],
     [
         'Somma tutto: i rivestimenti sono la ragione silenziosa per cui gli obiettivi moderni appaiono come appaiono.',
-        "Le negoziazioni dell'episodio 49 si risolvono aggiungendo elementi — più vetro, più superfici, più occasioni per piegare la luce dolcemente.",
+        "Le negoziazioni dell'episodio 48 si risolvono aggiungendo elementi — più vetro, più superfici, più occasioni per piegare la luce dolcemente.",
         "Senza rivestimenti, ogni elemento aggiunto tasserebbe l'immagine due volte — luce perduta e flare — e lo zoom che chiude questa sezione, con i suoi molti elementi, fotograferebbe come una torcia nella nebbia.",
         'Le stesse pellicole si guadagnano il loro posto anche lontano dalle fotocamere — sugli occhiali, e sulle celle solari che bevono la luce del sole.',
         'Con esse, una superficie costa pochi decimi di per cento; i progettisti spendono le superfici liberamente.',
@@ -212,7 +212,7 @@ PT_BR = [
     ],
     [
         'Some tudo: os revestimentos são a razão silenciosa pela qual as objetivas modernas têm a aparência que têm.',
-        'As negociações do episódio 49 são resolvidas adicionando elementos — mais vidro, mais superfícies, mais chances de curvar a luz suavemente.',
+        'As negociações do episódio 48 são resolvidas adicionando elementos — mais vidro, mais superfícies, mais chances de curvar a luz suavemente.',
         'Sem revestimentos, cada elemento adicionado taxaria a imagem em dobro — luz perdida e flare — e o zoom que encerra esta seção, com seus muitos elementos, fotografaria como uma lanterna na névoa.',
         'Os mesmos filmes também ganham seu lugar longe das câmeras — nos óculos, e nas células solares que bebem a luz do sol.',
         'Com eles, uma superfície custa alguns décimos de por cento; os projetistas gastam superfícies livremente.',
@@ -257,7 +257,7 @@ PT_PT = [
     ],
     [
         'Soma tudo: os revestimentos são a razão silenciosa pela qual as objectivas modernas têm o aspecto que têm.',
-        'As negociações do episódio 49 resolvem-se adicionando elementos — mais vidro, mais superfícies, mais oportunidades de curvar a luz suavemente.',
+        'As negociações do episódio 48 resolvem-se adicionando elementos — mais vidro, mais superfícies, mais oportunidades de curvar a luz suavemente.',
         'Sem revestimentos, cada elemento adicionado taxaria a imagem a dobrar — luz perdida e flare — e o zoom que encerra esta secção, com os seus muitos elementos, fotografaria como uma lanterna no nevoeiro.',
         'As mesmas películas também ganham o seu lugar longe das câmaras — nos óculos, e nas células solares que bebem a luz do sol.',
         'Com elas, uma superfície custa alguns décimos de por cento; os projectistas gastam superfícies livremente.',
@@ -302,7 +302,7 @@ ZH = [
     ],
     [
         '总而言之，镀膜正是现代镜头成像呈现如今样子的默默原因。',
-        '第49集里的种种权衡，是靠增加镜片来解决的——更多的玻璃，更多的表面，更多让光线温和弯曲的机会。',
+        '第48集里的种种权衡，是靠增加镜片来解决的——更多的玻璃，更多的表面，更多让光线温和弯曲的机会。',
         '如果没有镀膜，每增加一片镜片都会在丢失的光线和眩光两方面对画面双倍收税，而本节收尾的那支变焦镜头，带着它的许多镜片，拍出来会像雾中的手电筒。',
         '同样的薄膜在远离相机的地方也同样物有所值——在眼镜上，在汲取阳光的太阳能电池上。',
         '有了它们，一个表面的代价只有百分之零点几；设计师们可以自由地使用表面。',
@@ -347,7 +347,7 @@ PA = [
     ],
     [
         'ਸਭ ਕੁਝ ਜੋੜ ਕੇ ਦੇਖੋ: ਕੋਟਿੰਗਾਂ ਹੀ ਉਹ ਚੁੱਪ ਕਾਰਨ ਹਨ ਜਿਨ੍ਹਾਂ ਕਰਕੇ ਆਧੁਨਿਕ ਲੈਂਸ ਅਜਿਹੇ ਦਿਖਾਈ ਦਿੰਦੇ ਹਨ ਜਿਹੋ ਜਿਹੇ ਉਹ ਹਨ।',
-        'ਐਪੀਸੋਡ 49 ਦੀਆਂ ਗੱਲਬਾਤਾਂ ਤੱਤ ਜੋੜ ਕੇ ਨਿਪਟਦੀਆਂ ਹਨ — ਵੱਧ ਕੱਚ, ਵੱਧ ਸਤ੍ਹਾਵਾਂ, ਨਰਮੀ ਨਾਲ ਮੁੜਨ ਦੇ ਵੱਧ ਮੌਕੇ।',
+        'ਐਪੀਸੋਡ 48 ਦੀਆਂ ਗੱਲਬਾਤਾਂ ਤੱਤ ਜੋੜ ਕੇ ਨਿਪਟਦੀਆਂ ਹਨ — ਵੱਧ ਕੱਚ, ਵੱਧ ਸਤ੍ਹਾਵਾਂ, ਨਰਮੀ ਨਾਲ ਮੁੜਨ ਦੇ ਵੱਧ ਮੌਕੇ।',
         'ਕੋਟਿੰਗਾਂ ਤੋਂ ਬਿਨਾਂ, ਹਰ ਜੋੜਿਆ ਗਿਆ ਤੱਤ ਤਸਵੀਰ ਉੱਤੇ ਦੁੱਗਣਾ ਟੈਕਸ ਲਗਾਉਂਦਾ — ਗੁਆਚੀ ਰੌਸ਼ਨੀ ਅਤੇ ਫਲੇਅਰ — ਅਤੇ ਇਸ ਭਾਗ ਨੂੰ ਸਮਾਪਤ ਕਰਨ ਵਾਲਾ ਜ਼ੂਮ, ਆਪਣੇ ਕਈ ਤੱਤਾਂ ਨਾਲ, ਧੁੰਦ ਵਿੱਚ ਇੱਕ ਟਾਰਚ ਵਾਂਗ ਫੋਟੋ ਖਿੱਚਦਾ।',
         'ਉਹੀ ਫਿਲਮਾਂ ਕੈਮਰਿਆਂ ਤੋਂ ਦੂਰ ਵੀ ਆਪਣਾ ਮੁੱਲ ਵਸੂਲਦੀਆਂ ਹਨ — ਐਨਕਾਂ ਉੱਤੇ, ਅਤੇ ਸੂਰਜ ਦੀ ਰੌਸ਼ਨੀ ਪੀਂਦੇ ਸੂਰਜੀ ਸੈੱਲਾਂ ਉੱਤੇ।',
         'ਉਨ੍ਹਾਂ ਨਾਲ, ਇੱਕ ਸਤ੍ਹਾ ਦੀ ਕੀਮਤ ਇੱਕ ਪ੍ਰਤੀਸ਼ਤ ਦੇ ਕੁਝ ਦਸਵੇਂ ਹਿੱਸੇ ਹੁੰਦੀ ਹੈ; ਡਿਜ਼ਾਈਨਰ ਸਤ੍ਹਾਵਾਂ ਨੂੰ ਖੁੱਲ੍ਹ ਕੇ ਖਰਚਦੇ ਹਨ।',

@@ -1654,9 +1654,43 @@ def beat2(t):
     return im
 
 
+_ROUTE_CACHE = {}
+
+
+def _route_plate(im, fname, slot, alpha):
+    """Cinematic photographic plate pasted into a beat-3 panel slot
+    (Dec 31, 2026 — owner direction: the four manufacturing routes
+    shown, not symbolized; the pictograms are gone). Cover-crops
+    the still to the slot, fades it in on the panel's own alpha,
+    thin edge in the panel idiom. Panel layout, gold headers and
+    captions are exactly as before."""
+    if alpha <= 0.003:
+        return
+    x0, y0, x1, y1 = [int(v) for v in slot]
+    w, h = x1 - x0, y1 - y0
+    key = (fname, w, h)
+    if key not in _ROUTE_CACHE:
+        src = Image.open(os.path.join(CLIPS, fname)).convert("RGB")
+        s = max(w / src.width, h / src.height)
+        r = src.resize((max(w, round(src.width * s)),
+                        max(h, round(src.height * s))), Image.LANCZOS)
+        cx, cy = (r.width - w) // 2, (r.height - h) // 2
+        _ROUTE_CACHE[key] = r.crop((cx, cy, cx + w, cy + h))
+    tile = _ROUTE_CACHE[key]
+    if alpha < 0.999:
+        tile = Image.blend(Image.new("RGB", (w, h), PANEL_BG), tile,
+                           alpha)
+    im.paste(tile, (x0, y0))
+    dr = ImageDraw.Draw(im)
+    dr.rectangle([x0, y0, x1 - 1, y1 - 1],
+                 outline=mix(PANEL_BG, EDGE, alpha), width=2)
+
+
 # ==================================================================
 # BEAT 3 — Making the Unround (the four routes as named panels on
-# the clean panel ground; wording, boxes and anchors unchanged)
+# the clean panel ground; wording, boxes and anchors unchanged.
+# Dec 31, 2026: each panel's pictogram is replaced by a cinematic
+# photographic plate of the actual process, in the same slot.)
 # ==================================================================
 def beat3(t):
     A = anchors(3)
@@ -1669,35 +1703,22 @@ def beat3(t):
     if t >= A[1]:
         a = ease((t - A[1]) / 0.7)
         _panel(im, dr, boxes[0], "Ground and polished", a)
-        dr.arc([200, 205, 400, 350], start=300, end=120,
-               fill=mix(PANEL_BG, GLASS, a), width=6)
-        dr.line([410, 205, 330, 280], fill=mix(PANEL_BG, GOLD, a), width=4)
+        _route_plate(im, "plate-grind.png", (108, 198, 592, 350), a)
         _cap_fit(im, (350, 372), "Computer-guided tools — one surface at a time, priced like it", a)
     if t >= A[2]:
         a = ease((t - A[2]) / 0.7)
         _panel(im, dr, boxes[1], "Molded glass", a)
-        dr.rectangle([790, 210, 1070, 236], fill=mix(PANEL_BG, EDGE, a))
-        dr.polygon([(830, 236), (1030, 236), (990, 300), (870, 300)],
-                   fill=mix(PANEL_BG, (255, 170, 90), a))
-        dr.rectangle([790, 330, 1070, 356], fill=mix(PANEL_BG, EDGE, a))
+        _route_plate(im, "plate-mold-glass.png", (688, 198, 1172, 350), a)
         _cap_fit(im, (930, 372), "Softened glass, pressed into an aspheric mold", a)
     if t >= A[3]:
         a = ease((t - A[3]) / 0.7)
         _panel(im, dr, boxes[2], "Molded plastic", a)
-        dr.polygon([(300, 500), (330, 500), (322, 548), (308, 548)],
-                   fill=mix(PANEL_BG, CYAN, a))
-        dr.ellipse([290, 548, 340, 610], outline=mix(PANEL_BG, CYAN, a), width=4)
+        _route_plate(im, "plate-mold-plastic.png", (108, 478, 592, 630), a)
         _cap_fit(im, (350, 656), "Injection-molded — almost free, a softer material", a)
     if t >= A[4]:
         a = ease((t - A[4]) / 0.7)
         _panel(im, dr, boxes[3], "The hybrid", a)
-        draw_lens(dr, 900, 565, 70, 26, 26, "convex", a)
-        pts = []
-        for i in range(21):
-            u = -1 + 2 * i / 20
-            pts.append((900 + 26 * math.sqrt(max(0.0, 1 - u * u)) - 7 * u ** 4,
-                        565 + u * 70))
-        dr.line(pts, fill=mix(PANEL_BG, (190, 150, 230), a), width=4)
+        _route_plate(im, "plate-hybrid.png", (688, 478, 1172, 630), a)
         _cap_fit(im, (930, 656), "A polymer skin in the aspheric curve, on spherical glass", a)
     if t >= A[5]:
         _paste_band(im, ease((t - A[5]) / 0.6))

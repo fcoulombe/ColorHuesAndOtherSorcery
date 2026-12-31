@@ -45,7 +45,7 @@ EN = [panels.split_sentences(t) for t in panels.DISPLAY]
 
 FR = [
     [
-        "L'épisode 49 a laissé un défaut sans alibi.",
+        "L'épisode 48 a laissé un défaut sans alibi.",
         "Une surface sphérique courbe trop fortement ses rayons du bord et trop faiblement ses rayons du centre, si bien que les rayons issus d'un point ne s'accordent jamais sur un seul foyer — l'aberration sphérique, intégrée à la forme.",
         'Et pourtant, pendant des siècles, presque toutes les surfaces de lentille jamais fabriquées étaient sphériques.',
         'La raison tient à la fabrication, pas à la préférence.',
@@ -58,9 +58,9 @@ FR = [
     [
         "Une lentille asphérique est une lentille dont au moins une surface n'est pas une partie de sphère.",
         "Sa courbure n'est pas constante : une valeur au centre, une autre au bord, variant en douceur — une courbe que le concepteur calcule, et non un cercle sur lequel le polisseur tombe par hasard.",
-        "Consacrez-la au défaut de l'épisode 49 : façonnez la surface pour que le bord courbe ses rayons un peu moins et le centre un peu plus, et les deux arrivent au même foyer — corrigée par la géométrie, à pleine ouverture, et non négociée par un comité.",
+        "Consacrez-la au défaut de l'épisode 48 : façonnez la surface pour que le bord courbe ses rayons un peu moins et le centre un peu plus, et les deux arrivent au même foyer — corrigée par la géométrie, à pleine ouverture, et non négociée par un comité.",
         'Un seul élément asphérique peut faire le travail de plusieurs éléments sphériques, si bien que les objectifs sont plus petits, plus légers et souvent plus lumineux.',
-        "Elle peut aussi être consacrée à d'autres erreurs de la liste de l'épisode 49, et le concepteur choisit où la correction s'applique — quelle aberration, quelle partie de l'image, quelle ouverture.",
+        "Elle peut aussi être consacrée à d'autres erreurs de la liste de l'épisode 48, et le concepteur choisit où la correction s'applique — quelle aberration, quelle partie de l'image, quelle ouverture.",
         'La sphère avait un seul nombre : son rayon.',
         "L'asphère a une formule, et la formule peut être ciblée.",
     ],
@@ -87,7 +87,7 @@ FR = [
 
 ES = [
     [
-        'El episodio 49 dejó un defecto sin coartada.',
+        'El episodio 48 dejó un defecto sin coartada.',
         'Una superficie esférica curva demasiado sus rayos del borde y demasiado poco sus rayos del centro, de modo que los rayos procedentes de un punto nunca se ponen de acuerdo en un solo foco: aberración esférica, integrada en la forma.',
         'Y, sin embargo, durante siglos, casi todas las superficies de lente jamás fabricadas fueron esféricas.',
         'La razón es la fabricación, no la preferencia.',
@@ -100,9 +100,9 @@ ES = [
     [
         'Una lente asférica es una lente con al menos una superficie que no forma parte de una esfera.',
         'Su curvatura no es constante: un valor en el centro, otro en el borde, variando suavemente — una curva que el diseñador calcula, no un círculo con el que el pulidor tropieza.',
-        'Dedícala al defecto del episodio 49: da forma a la superficie para que el borde curve sus rayos un poco menos y el centro un poco más, y ambos llegan al mismo foco: corregida por la geometría, a plena apertura, y no negociada por un comité.',
+        'Dedícala al defecto del episodio 48: da forma a la superficie para que el borde curve sus rayos un poco menos y el centro un poco más, y ambos llegan al mismo foco: corregida por la geometría, a plena apertura, y no negociada por un comité.',
         'Un solo elemento asférico puede hacer el trabajo de varios elementos esféricos, de modo que los objetivos resultan más pequeños, más ligeros y a menudo más luminosos.',
-        'También puede dedicarse a otros errores de la lista del episodio 49, y el diseñador elige dónde se aplica la corrección: qué aberración, qué parte del encuadre, qué apertura.',
+        'También puede dedicarse a otros errores de la lista del episodio 48, y el diseñador elige dónde se aplica la corrección: qué aberración, qué parte del encuadre, qué apertura.',
         'La esfera tenía un solo número: su radio.',
         'La asférica tiene una fórmula, y la fórmula puede orientarse.',
     ],
@@ -129,7 +129,7 @@ ES = [
 
 IT = [
     [
-        "L'episodio 49 ha lasciato un difetto senza alibi.",
+        "L'episodio 48 ha lasciato un difetto senza alibi.",
         'Una superficie sferica piega troppo i suoi raggi al bordo e troppo poco i suoi raggi al centro, così i raggi provenienti da un punto non concordano mai su un unico fuoco — aberrazione sferica, incorporata nella forma.',
         'Eppure, per secoli, quasi ogni superficie di lente mai realizzata era sferica.',
         'Il motivo è la produzione, non la preferenza.',
@@ -142,9 +142,9 @@ IT = [
     [
         'Una lente asferica è una lente con almeno una superficie che non è parte di una sfera.',
         'La sua curvatura non è costante: un valore al centro, un altro al bordo, variando in modo regolare — una curva che il progettista calcola, non un cerchio in cui il molatore inciampa.',
-        "Spendila per il difetto dell'episodio 49: modella la superficie in modo che il bordo pieghi i suoi raggi un po' meno e il centro un po' di più, ed entrambi arrivano allo stesso fuoco — corretta dalla geometria, a piena apertura, e non negoziata da un comitato.",
+        "Spendila per il difetto dell'episodio 48: modella la superficie in modo che il bordo pieghi i suoi raggi un po' meno e il centro un po' di più, ed entrambi arrivano allo stesso fuoco — corretta dalla geometria, a piena apertura, e non negoziata da un comitato.",
         'Un solo elemento asferico può svolgere il lavoro di diversi elementi sferici, così gli obiettivi risultano più piccoli, più leggeri e spesso più luminosi.',
-        "Può essere spesa anche contro altri errori dell'elenco dell'episodio 49, e il progettista sceglie dove applicare la correzione — quale aberrazione, quale parte dell'inquadratura, quale apertura.",
+        "Può essere spesa anche contro altri errori dell'elenco dell'episodio 48, e il progettista sceglie dove applicare la correzione — quale aberrazione, quale parte dell'inquadratura, quale apertura.",
         'La sfera aveva un solo numero: il suo raggio.',
         "L'asferica ha una formula, e la formula può essere mirata.",
     ],
@@ -171,7 +171,7 @@ IT = [
 
 PT_BR = [
     [
-        'O episódio 49 deixou um defeito sem álibi.',
+        'O episódio 48 deixou um defeito sem álibi.',
         'Uma superfície esférica curva demais os seus raios da borda e de menos os seus raios do centro, de modo que os raios vindos de um ponto nunca concordam em um único foco — aberração esférica, embutida na própria forma.',
         'E, no entanto, durante séculos, quase todas as superfícies de lente já feitas eram esféricas.',
         'O motivo é a fabricação, não a preferência.',
@@ -184,9 +184,9 @@ PT_BR = [
     [
         'Uma lente asférica é uma lente com pelo menos uma superfície que não faz parte de uma esfera.',
         'Sua curvatura não é constante: um valor no centro, outro na borda, variando suavemente — uma curva que o projetista calcula, não um círculo em que o lapidador tropeça.',
-        'Gaste-a no defeito do episódio 49: modele a superfície para que a borda curve seus raios um pouco menos e o centro um pouco mais, e ambos chegam ao mesmo foco — corrigida pela geometria, em abertura total, e não negociada por um comitê.',
+        'Gaste-a no defeito do episódio 48: modele a superfície para que a borda curve seus raios um pouco menos e o centro um pouco mais, e ambos chegam ao mesmo foco — corrigida pela geometria, em abertura total, e não negociada por um comitê.',
         'Um único elemento asférico pode fazer o trabalho de vários elementos esféricos, de modo que as objetivas ficam menores, mais leves e, muitas vezes, mais rápidas.',
-        'Ela também pode ser gasta contra outros erros da lista do episódio 49, e o projetista escolhe onde a correção vai atuar — qual aberração, qual parte do quadro, qual abertura.',
+        'Ela também pode ser gasta contra outros erros da lista do episódio 48, e o projetista escolhe onde a correção vai atuar — qual aberração, qual parte do quadro, qual abertura.',
         'A esfera tinha um único número: o seu raio.',
         'A asférica tem uma fórmula, e a fórmula pode ser direcionada.',
     ],
@@ -213,7 +213,7 @@ PT_BR = [
 
 PT_PT = [
     [
-        'O episódio 49 deixou um defeito sem álibi.',
+        'O episódio 48 deixou um defeito sem álibi.',
         'Uma superfície esférica curva demasiado os seus raios da borda e demasiado pouco os seus raios do centro, de modo que os raios vindos de um ponto nunca concordam num único foco — aberração esférica, incorporada na própria forma.',
         'E, no entanto, durante séculos, quase todas as superfícies de lente alguma vez feitas eram esféricas.',
         'O motivo é o fabrico, não a preferência.',
@@ -226,9 +226,9 @@ PT_PT = [
     [
         'Uma lente asférica é uma lente com pelo menos uma superfície que não faz parte de uma esfera.',
         'A sua curvatura não é constante: um valor no centro, outro na borda, variando suavemente — uma curva que o projetista calcula, em vez de um círculo em que o retificador tropeça.',
-        'Gasta-a no defeito do episódio 49: molda a superfície para que a borda curve os seus raios um pouco menos e o centro um pouco mais, e ambos chegam ao mesmo foco — corrigida pela geometria, em abertura total, e não negociada por um comité.',
+        'Gasta-a no defeito do episódio 48: molda a superfície para que a borda curve os seus raios um pouco menos e o centro um pouco mais, e ambos chegam ao mesmo foco — corrigida pela geometria, em abertura total, e não negociada por um comité.',
         'Um único elemento asférico pode fazer o trabalho de vários elementos esféricos, de modo que as objetivas ficam mais pequenas, mais leves e, muitas vezes, mais rápidas.',
-        'Ela também pode ser gasta contra outros erros da lista do episódio 49, e o projetista escolhe onde a correção vai atuar — qual aberração, qual parte do enquadramento, qual abertura.',
+        'Ela também pode ser gasta contra outros erros da lista do episódio 48, e o projetista escolhe onde a correção vai atuar — qual aberração, qual parte do enquadramento, qual abertura.',
         'A esfera tinha um único número para a descrever — o seu raio.',
         'A asférica tem uma fórmula, e a fórmula pode ser direcionada.',
     ],
@@ -255,7 +255,7 @@ PT_PT = [
 
 ZH = [
     [
-        '第 49 集留下了一个无可辩解的缺陷。',
+        '第 48 集留下了一个无可辩解的缺陷。',
         '球面会把边缘光线弯折得太强，把中心光线弯折得太弱，因此来自一点的光线永远无法在同一个焦点上达成一致——这就是球面像差，它内建于形状本身。',
         '然而，几个世纪以来，几乎每一个制造出来的透镜表面都是球面的。',
         '原因在于制造，而不是偏好。',
@@ -268,9 +268,9 @@ ZH = [
     [
         '非球面透镜是一种至少有一个表面不是球面一部分的透镜。',
         '它的曲率不是恒定的：中心是一个数值，边缘是另一个数值，一路平滑地变化下去——遵循的是设计者计算出来的曲线，而不是研磨者偶然碰到的圆。',
-        '把这份自由用在第 49 集的缺陷上：把表面塑造成让边缘的光线弯折得稍微少一点、中心的光线弯折得稍微多一点，两者就会到达同一个焦点——像差由几何来纠正，在全开光圈下完成，而不是由一个委员会协商消除。',
+        '把这份自由用在第 48 集的缺陷上：把表面塑造成让边缘的光线弯折得稍微少一点、中心的光线弯折得稍微多一点，两者就会到达同一个焦点——像差由几何来纠正，在全开光圈下完成，而不是由一个委员会协商消除。',
         '一个非球面元件可以完成几个球面元件的工作，因此镜头更小、更轻，而且往往更快。',
-        '它也可以用来对付第 49 集清单上的其他误差，设计者可以选择纠正落在哪里——哪一种像差、画面的哪一部分、哪一档光圈。',
+        '它也可以用来对付第 48 集清单上的其他误差，设计者可以选择纠正落在哪里——哪一种像差、画面的哪一部分、哪一档光圈。',
         '球面只有一个数字：它的半径。',
         '非球面有一条公式，而且这条公式可以被瞄准。',
     ],
@@ -297,7 +297,7 @@ ZH = [
 
 PA = [
     [
-        'ਐਪੀਸੋਡ 49 ਨੇ ਇੱਕ ਅਜਿਹਾ ਨੁਕਸ ਛੱਡਿਆ ਜਿਸਦਾ ਕੋਈ ਬਹਾਨਾ ਨਹੀਂ ਸੀ।',
+        'ਐਪੀਸੋਡ 48 ਨੇ ਇੱਕ ਅਜਿਹਾ ਨੁਕਸ ਛੱਡਿਆ ਜਿਸਦਾ ਕੋਈ ਬਹਾਨਾ ਨਹੀਂ ਸੀ।',
         "ਇੱਕ ਗੋਲਾਕਾਰ ਸਤਹ ਆਪਣੀਆਂ ਕਿਨਾਰੇ ਵਾਲੀਆਂ ਕਿਰਨਾਂ ਨੂੰ ਬਹੁਤ ਜ਼ਿਆਦਾ ਮੋੜਦੀ ਹੈ ਅਤੇ ਆਪਣੀਆਂ ਕੇਂਦਰ ਵਾਲੀਆਂ ਕਿਰਨਾਂ ਨੂੰ ਬਹੁਤ ਘੱਟ, ਇਸ ਲਈ ਇੱਕ ਬਿੰਦੂ ਤੋਂ ਆਉਣ ਵਾਲੀਆਂ ਕਿਰਨਾਂ ਕਦੇ ਵੀ ਇੱਕੋ ਫੋਕਸ 'ਤੇ ਸਹਿਮਤ ਨਹੀਂ ਹੁੰਦੀਆਂ — ਗੋਲਾਕਾਰ ਵਿਪਥਨ, ਜੋ ਖ਼ੁਦ ਸ਼ਕਲ ਵਿੱਚ ਹੀ ਬਣਿਆ ਹੋਇਆ ਹੈ।",
         'ਅਤੇ ਫਿਰ ਵੀ, ਸਦੀਆਂ ਤੱਕ, ਬਣਾਈ ਗਈ ਲਗਭਗ ਹਰ ਲੈਂਸ ਸਤਹ ਗੋਲਾਕਾਰ ਸੀ।',
         'ਕਾਰਨ ਨਿਰਮਾਣ ਹੈ, ਪਸੰਦ ਨਹੀਂ।',
@@ -310,9 +310,9 @@ PA = [
     [
         'ਇੱਕ ਅਸਫੈਰਿਕ ਲੈਂਸ ਉਹ ਲੈਂਸ ਹੈ ਜਿਸਦੀ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸਤਹ ਕਿਸੇ ਗੋਲੇ ਦਾ ਹਿੱਸਾ ਨਹੀਂ ਹੈ।',
         "ਇਸਦੀ ਵਕਰਤਾ ਸਥਿਰ ਨਹੀਂ ਹੈ: ਕੇਂਦਰ ਵਿੱਚ ਇੱਕ ਮੁੱਲ, ਕਿਨਾਰੇ 'ਤੇ ਇੱਕ ਹੋਰ, ਸੁਚਾਰੂ ਢੰਗ ਨਾਲ ਬਦਲਦੀ ਹੋਈ — ਇੱਕ ਅਜਿਹੀ ਵਕਰ ਜਿਸਦੀ ਗਣਨਾ ਡਿਜ਼ਾਈਨਰ ਕਰਦਾ ਹੈ, ਨਾ ਕਿ ਉਹ ਚੱਕਰ ਜਿਸ 'ਤੇ ਘਿਸਾਈ ਕਰਨ ਵਾਲਾ ਠੋਕਰ ਖਾਂਦਾ ਹੈ।",
-        "ਉਸਨੂੰ ਐਪੀਸੋਡ 49 ਦੇ ਨੁਕਸ 'ਤੇ ਖਰਚ ਕਰੋ: ਸਤਹ ਨੂੰ ਇਸ ਤਰ੍ਹਾਂ ਬਣਾਓ ਕਿ ਕਿਨਾਰਾ ਆਪਣੀਆਂ ਕਿਰਨਾਂ ਨੂੰ ਥੋੜ੍ਹਾ ਘੱਟ ਮੋੜੇ ਅਤੇ ਕੇਂਦਰ ਥੋੜ੍ਹਾ ਜ਼ਿਆਦਾ, ਅਤੇ ਦੋਵੇਂ ਇੱਕੋ ਫੋਕਸ 'ਤੇ ਪਹੁੰਚ ਜਾਂਦੇ ਹਨ — ਵਿਪਥਨ ਨੂੰ ਜਿਓਮੈਟਰੀ ਦੁਆਰਾ ਠੀਕ ਕੀਤਾ ਗਿਆ, ਪੂਰੇ ਅਪਰਚਰ 'ਤੇ, ਕਮੇਟੀ ਦੁਆਰਾ ਗੱਲਬਾਤ ਕਰਕੇ ਹਟਾਏ ਜਾਣ ਦੀ ਬਜਾਏ।",
+        "ਉਸਨੂੰ ਐਪੀਸੋਡ 48 ਦੇ ਨੁਕਸ 'ਤੇ ਖਰਚ ਕਰੋ: ਸਤਹ ਨੂੰ ਇਸ ਤਰ੍ਹਾਂ ਬਣਾਓ ਕਿ ਕਿਨਾਰਾ ਆਪਣੀਆਂ ਕਿਰਨਾਂ ਨੂੰ ਥੋੜ੍ਹਾ ਘੱਟ ਮੋੜੇ ਅਤੇ ਕੇਂਦਰ ਥੋੜ੍ਹਾ ਜ਼ਿਆਦਾ, ਅਤੇ ਦੋਵੇਂ ਇੱਕੋ ਫੋਕਸ 'ਤੇ ਪਹੁੰਚ ਜਾਂਦੇ ਹਨ — ਵਿਪਥਨ ਨੂੰ ਜਿਓਮੈਟਰੀ ਦੁਆਰਾ ਠੀਕ ਕੀਤਾ ਗਿਆ, ਪੂਰੇ ਅਪਰਚਰ 'ਤੇ, ਕਮੇਟੀ ਦੁਆਰਾ ਗੱਲਬਾਤ ਕਰਕੇ ਹਟਾਏ ਜਾਣ ਦੀ ਬਜਾਏ।",
         'ਇੱਕ ਅਸਫੈਰਿਕ ਤੱਤ ਕਈ ਗੋਲਾਕਾਰ ਤੱਤਾਂ ਦਾ ਕੰਮ ਕਰ ਸਕਦਾ ਹੈ, ਇਸ ਲਈ ਲੈਂਸ ਛੋਟੇ, ਹਲਕੇ ਅਤੇ ਅਕਸਰ ਤੇਜ਼ ਨਿਕਲਦੇ ਹਨ।',
-        'ਇਹ ਐਪੀਸੋਡ 49 ਦੀ ਸੂਚੀ ਦੇ ਹੋਰ ਨੁਕਸਾਂ ਦੇ ਵਿਰੁੱਧ ਵੀ ਖਰਚ ਕੀਤੀ ਜਾ ਸਕਦੀ ਹੈ, ਅਤੇ ਡਿਜ਼ਾਈਨਰ ਚੁਣਦਾ ਹੈ ਕਿ ਸੁਧਾਰ ਕਿੱਥੇ ਲਾਗੂ ਹੋਵੇ — ਕਿਹੜਾ ਵਿਪਥਨ, ਫਰੇਮ ਦਾ ਕਿਹੜਾ ਹਿੱਸਾ, ਕਿਹੜਾ ਅਪਰਚਰ।',
+        'ਇਹ ਐਪੀਸੋਡ 48 ਦੀ ਸੂਚੀ ਦੇ ਹੋਰ ਨੁਕਸਾਂ ਦੇ ਵਿਰੁੱਧ ਵੀ ਖਰਚ ਕੀਤੀ ਜਾ ਸਕਦੀ ਹੈ, ਅਤੇ ਡਿਜ਼ਾਈਨਰ ਚੁਣਦਾ ਹੈ ਕਿ ਸੁਧਾਰ ਕਿੱਥੇ ਲਾਗੂ ਹੋਵੇ — ਕਿਹੜਾ ਵਿਪਥਨ, ਫਰੇਮ ਦਾ ਕਿਹੜਾ ਹਿੱਸਾ, ਕਿਹੜਾ ਅਪਰਚਰ।',
         'ਗੋਲੇ ਕੋਲ ਇੱਕੋ ਨੰਬਰ ਸੀ: ਉਸਦਾ ਅਰਧ-ਵਿਆਸ।',
         'ਅਸਫੈਰਿਕ ਕੋਲ ਇੱਕ ਫਾਰਮੂਲਾ ਹੈ, ਅਤੇ ਫਾਰਮੂਲੇ ਨੂੰ ਨਿਸ਼ਾਨਾ ਬਣਾਇਆ ਜਾ ਸਕਦਾ ਹੈ।',
     ],
