@@ -1,0 +1,215 @@
+1
+00:00:00,000 --> 00:00:05,217
+Saturation ha ceduto una misura e ha tenuto il resto con lo sfondo.
+
+2
+00:00:05,217 --> 00:00:10,435
+Color ne cede due: la tinta del livello superiore e la sua saturazione, insieme —
+
+3
+00:00:10,435 --> 00:00:12,522
+tutto il suo carattere di colore.
+
+4
+00:00:12,522 --> 00:00:16,459
+Solo una cosa resta indietro: la luminosità dello sfondo,
+
+5
+00:00:16,459 --> 00:00:19,522
+la sua mappa di luminosità, misurata intera.
+
+6
+00:00:19,522 --> 00:00:23,686
+La specifica del W 3 C lo costruisce in una sola mossa:
+
+7
+00:00:23,686 --> 00:00:25,768
+prendi il colore superiore esattamente com'è,
+
+8
+00:00:25,768 --> 00:00:28,891
+e imposta la sua luminosità su quella dello sfondo.
+
+9
+00:00:28,891 --> 00:00:33,784
+Niente viene miscelato canale per canale — il risultato è il colore superiore,
+
+10
+00:00:33,784 --> 00:00:34,913
+riacceso dallo sfondo.
+
+11
+00:00:35,698 --> 00:00:41,097
+La luminosità qui è un ausiliario, non un canale: pesa l'intero colore —
+
+12
+00:00:41,097 --> 00:00:47,328
+il rosso conta trenta, il verde cinquantanove, e il blu undici, su ogni cento parti.
+
+13
+00:00:47,328 --> 00:00:52,365
+Impostare la luminosità fa scorrere l'intero colore su o giù della differenza,
+
+14
+00:00:52,365 --> 00:00:54,464
+poi lo ritaglia dentro l'intervallo,
+
+15
+00:00:54,464 --> 00:00:59,502
+tenendo la sua tinta e la sua saturazione stabili quanto l'intervallo consente.
+
+16
+00:00:59,502 --> 00:01:03,241
+Non esiste un singolo colore neutro per questo modo.
+
+17
+00:01:03,241 --> 00:01:07,147
+Un livello superiore non cambia nulla solo dove la sua tinta
+
+18
+00:01:07,147 --> 00:01:11,763
+e la sua saturazione corrispondono già a quelle dello sfondo, pixel per pixel.
+
+19
+00:01:11,763 --> 00:01:14,736
+Ma un caso speciale è perfettamente pulito:
+
+20
+00:01:14,736 --> 00:01:17,710
+dipingi il livello superiore di grigio piatto,
+
+21
+00:01:17,710 --> 00:01:22,807
+e il risultato è la luminosità stessa dello sfondo, disegnata in grigio.
+
+22
+00:01:22,807 --> 00:01:26,194
+L'immagine si svuota nella sua mappa di luminosità —
+
+23
+00:01:26,194 --> 00:01:28,828
+ogni traccia del suo colore originale sparita.
+
+24
+00:01:29,613 --> 00:01:33,548
+Ecco perché gli editor chiamano Color il modo colorizza.
+
+25
+00:01:33,548 --> 00:01:36,334
+Posa un colore su una fotografia monocroma,
+
+26
+00:01:36,334 --> 00:01:39,917
+e la luce e l'ombra della fotografia sopravvivono intatte,
+
+27
+00:01:39,917 --> 00:01:45,091
+mentre i suoi grigi prendono la tinta e la saturazione del livello superiore.
+
+28
+00:01:45,091 --> 00:01:49,796
+Un volto mantiene la sua modellazione, un cielo mantiene il suo gradiente —
+
+29
+00:01:49,796 --> 00:01:52,330
+solo il carattere di colore è nuovo.
+
+30
+00:01:52,330 --> 00:01:55,432
+Confronta Hue: Hue teneva la saturazione dello sfondo
+
+31
+00:01:55,432 --> 00:01:59,309
+e prendeva in prestito solo la tinta del livello superiore.
+
+32
+00:01:59,309 --> 00:02:01,374
+Color salta quel passo —
+
+33
+00:02:01,374 --> 00:02:06,743
+la saturazione del livello superiore attraversa con la sua tinta, a piena forza.
+
+34
+00:02:06,743 --> 00:02:10,384
+Quindi Color non scurisce né schiarisce nel senso semplice:
+
+35
+00:02:10,384 --> 00:02:14,429
+la struttura di luminosità del risultato è interamente dello sfondo,
+
+36
+00:02:14,429 --> 00:02:18,070
+per quanto chiaro o scuro fosse il livello superiore.
+
+37
+00:02:18,876 --> 00:02:22,333
+Niente di tutto questo può essere fatto un canale alla volta.
+
+38
+00:02:22,333 --> 00:02:27,550
+Luminosità e saturazione sono proprietà dell'intero colore — cambia un solo canale,
+
+39
+00:02:27,550 --> 00:02:32,333
+e hai cambiato tutte e tre le proprietà in una volta.
+
+40
+00:02:32,333 --> 00:02:34,681
+È questo che significa non separabile,
+
+41
+00:02:34,681 --> 00:02:39,376
+e Color è costruito con ausiliari di colore intero dall'inizio alla fine.
+
+42
+00:02:39,376 --> 00:02:44,769
+Photoshop, la lista di fusione del web, e P D F portano tutti il modo,
+
+43
+00:02:44,769 --> 00:02:48,724
+e Photoshop lo mantiene anche nella sua lista a trentadue bit.
+
+44
+00:02:48,724 --> 00:02:52,458
+Quei pesi di luminosità sono i classici pesi di luma,
+
+45
+00:02:52,458 --> 00:02:55,445
+definiti sui canali propri dello spazio di lavoro,
+
+46
+00:02:55,445 --> 00:03:01,046
+così la stessa coppia di colori può essere riaccesa in modo diverso in uno spazio
+
+47
+00:03:01,046 --> 00:03:01,419
+lineare.
+
+48
+00:03:01,419 --> 00:03:06,582
+E il passo di ritaglio è stato scritto per un mondo da zero a uno:
+
+49
+00:03:06,582 --> 00:03:09,336
+sui valori H D R si attiva costantemente,
+
+50
+00:03:09,336 --> 00:03:13,467
+riportando i colori fuori intervallo verso la luminosità a cui erano stati
+
+51
+00:03:13,467 --> 00:03:13,811
+impostati.
+
+52
+00:03:13,811 --> 00:03:17,484
+Un membro della famiglia fa ancora lo scambio al contrario —
+
+53
+00:03:17,484 --> 00:03:22,159
+lo sfondo che tiene il suo colore, e prende in prestito solo la luce.
+
+54
+00:03:22,159 --> 00:03:23,202
+Luminosity.

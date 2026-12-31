@@ -1,0 +1,231 @@
+1
+00:00:10,000 --> 00:00:12,500
+Saturation handed over one measurement
+
+2
+00:00:12,500 --> 00:00:15,217
+and kept the rest with the backdrop.
+
+3
+00:00:15,217 --> 00:00:19,174
+Color hands over two: the top layer's hue and its saturation,
+
+4
+00:00:19,174 --> 00:00:22,522
+together — its whole color character.
+
+5
+00:00:22,522 --> 00:00:26,739
+Only one thing stays behind: the backdrop's luminosity,
+
+6
+00:00:26,739 --> 00:00:29,522
+its brightness map, measured whole.
+
+7
+00:00:29,522 --> 00:00:33,457
+The W3C specification builds it in one move:
+
+8
+00:00:33,457 --> 00:00:35,913
+take the top color exactly as it is,
+
+9
+00:00:35,913 --> 00:00:38,891
+and set its luminosity to the backdrop's.
+
+10
+00:00:38,891 --> 00:00:41,065
+Nothing is blended channel by channel —
+
+11
+00:00:41,065 --> 00:00:44,913
+the result is the top's color, re-lit by the backdrop.
+
+12
+00:00:45,698 --> 00:00:49,241
+Luminosity here is a helper, not a channel:
+
+13
+00:00:49,241 --> 00:00:53,350
+it weighs the whole color — red counts thirty, green fifty-nine,
+
+14
+00:00:53,350 --> 00:00:57,328
+and blue eleven, out of every hundred parts.
+
+15
+00:00:57,328 --> 00:01:00,415
+Setting luminosity slides the whole color up
+
+16
+00:01:00,415 --> 00:01:05,002
+or down by the difference, then clips it back inside the range,
+
+17
+00:01:05,002 --> 00:01:09,502
+holding its hue and saturation as steady as the range allows.
+
+18
+00:01:09,502 --> 00:01:13,241
+There is no single neutral color for this mode.
+
+19
+00:01:13,241 --> 00:01:16,937
+A top layer changes nothing only where its own hue
+
+20
+00:01:16,937 --> 00:01:21,763
+and saturation already match the backdrop's, pixel by pixel.
+
+21
+00:01:21,763 --> 00:01:25,350
+But one special case is perfectly clean:
+
+22
+00:01:25,350 --> 00:01:28,068
+paint the top layer flat gray,
+
+23
+00:01:28,068 --> 00:01:32,807
+and the result is the backdrop's own luminosity, drawn as gray.
+
+24
+00:01:32,807 --> 00:01:35,763
+The picture drains to its own brightness map —
+
+25
+00:01:35,763 --> 00:01:38,828
+every trace of its original color gone.
+
+26
+00:01:39,613 --> 00:01:43,548
+That is why editors call color the colorize mode.
+
+27
+00:01:43,548 --> 00:01:46,070
+Lay a color over a monochrome photograph,
+
+28
+00:01:46,070 --> 00:01:50,004
+and the photograph's light and shadow survive untouched,
+
+29
+00:01:50,004 --> 00:01:55,091
+while its grays take on the top layer's hue and saturation.
+
+30
+00:01:55,091 --> 00:01:59,526
+A face keeps its modeling, a sky keeps its gradient —
+
+31
+00:01:59,526 --> 00:02:02,330
+only the color character is new.
+
+32
+00:02:02,330 --> 00:02:05,765
+Compare hue: hue kept the backdrop's saturation
+
+33
+00:02:05,765 --> 00:02:09,309
+and borrowed only the top layer's hue.
+
+34
+00:02:09,309 --> 00:02:10,830
+Color skips that step —
+
+35
+00:02:10,830 --> 00:02:14,656
+the top layer's saturation comes across with its hue,
+
+36
+00:02:14,656 --> 00:02:16,743
+at full strength.
+
+37
+00:02:16,743 --> 00:02:20,939
+So color neither darkens nor lightens in the simple sense:
+
+38
+00:02:20,939 --> 00:02:25,309
+the brightness structure of the result is entirely the backdrop's,
+
+39
+00:02:25,309 --> 00:02:28,070
+however bright or dark the top layer was.
+
+40
+00:02:28,876 --> 00:02:32,333
+None of this can be done one channel at a time.
+
+41
+00:02:32,333 --> 00:02:36,811
+Luminosity and saturation are properties of the whole color —
+
+42
+00:02:36,811 --> 00:02:38,441
+change one channel alone,
+
+43
+00:02:38,441 --> 00:02:42,333
+and you have changed all three properties at once.
+
+44
+00:02:42,333 --> 00:02:44,354
+That is what non-separable means,
+
+45
+00:02:44,354 --> 00:02:48,398
+and color is built from whole-color helpers from start to
+
+46
+00:02:48,398 --> 00:02:49,376
+finish.
+
+47
+00:02:49,376 --> 00:02:54,137
+Photoshop, the web's blend list, and PDF all carry the mode,
+
+48
+00:02:54,137 --> 00:02:58,724
+and Photoshop keeps it in its thirty-two-bit list as well.
+
+49
+00:02:58,724 --> 00:03:02,289
+Those luminosity weights are the classic luma weights,
+
+50
+00:03:02,289 --> 00:03:05,637
+defined on the working space's own channels,
+
+51
+00:03:05,637 --> 00:03:11,419
+so the same pair of colors can be re-lit differently in a linear space.
+
+52
+00:03:11,419 --> 00:03:15,702
+And the clipping step was written for a zero-to-one world:
+
+53
+00:03:15,702 --> 00:03:18,724
+on HDR values it engages constantly,
+
+54
+00:03:18,724 --> 00:03:22,550
+pulling out-of-range colors back toward the luminosity they were
+
+55
+00:03:22,550 --> 00:03:23,811
+set to.
+
+56
+00:03:23,811 --> 00:03:27,833
+One member of the family still runs the trade in reverse —
+
+57
+00:03:27,833 --> 00:03:32,159
+the backdrop keeping its color, and borrowing only light.
+
+58
+00:03:32,159 --> 00:03:33,202
+Luminosity.

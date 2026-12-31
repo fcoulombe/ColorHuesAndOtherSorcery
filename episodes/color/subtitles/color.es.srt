@@ -1,0 +1,211 @@
+1
+00:00:00,000 --> 00:00:05,217
+Saturation entregó una medición y mantuvo el resto con el fondo.
+
+2
+00:00:05,217 --> 00:00:10,600
+Color entrega dos: el tono de la capa superior y su saturación, juntos —
+
+3
+00:00:10,600 --> 00:00:12,522
+todo su carácter de color.
+
+4
+00:00:12,522 --> 00:00:18,647
+Solo una cosa se queda atrás: la luminosidad del fondo, su mapa de brillo,
+
+5
+00:00:18,647 --> 00:00:19,522
+medido entero.
+
+6
+00:00:19,522 --> 00:00:23,686
+La especificación del W 3 C lo construye en un solo movimiento:
+
+7
+00:00:23,686 --> 00:00:28,891
+toma el color superior exactamente como es, y ajusta su luminosidad a la del fondo.
+
+8
+00:00:28,891 --> 00:00:33,496
+Nada se mezcla canal por canal — el resultado es el color superior,
+
+9
+00:00:33,496 --> 00:00:34,913
+reiluminado por el fondo.
+
+10
+00:00:35,698 --> 00:00:40,950
+La luminosidad aquí es un auxiliar, no un canal: pesa el color entero —
+
+11
+00:00:40,950 --> 00:00:45,827
+el rojo cuenta treinta, el verde cincuenta y nueve, y el azul once,
+
+12
+00:00:45,827 --> 00:00:47,328
+de cada cien partes.
+
+13
+00:00:47,328 --> 00:00:50,458
+Ajustar la luminosidad desliza el color entero hacia arriba
+
+14
+00:00:50,458 --> 00:00:55,328
+o hacia abajo por la diferencia, luego lo recorta de vuelta dentro del rango,
+
+15
+00:00:55,328 --> 00:00:59,502
+manteniendo su tono y su saturación tan estables como el rango permite.
+
+16
+00:00:59,502 --> 00:01:03,241
+No hay un solo color neutro para este modo.
+
+17
+00:01:03,241 --> 00:01:07,502
+Una capa superior no cambia nada solo donde su propio tono
+
+18
+00:01:07,502 --> 00:01:11,763
+y saturación ya coinciden con los del fondo, píxel por píxel.
+
+19
+00:01:11,763 --> 00:01:17,710
+Pero un caso especial es perfectamente limpio: pinta la capa superior de gris plano,
+
+20
+00:01:17,710 --> 00:01:22,807
+y el resultado es la propia luminosidad del fondo, dibujada como gris.
+
+21
+00:01:22,807 --> 00:01:26,486
+La imagen se drena a su propio mapa de brillo —
+
+22
+00:01:26,486 --> 00:01:28,828
+todo rastro de su color original desaparecido.
+
+23
+00:01:29,613 --> 00:01:33,548
+Por eso los editores llaman a Color el modo colorear.
+
+24
+00:01:33,548 --> 00:01:36,155
+Pon un color sobre una fotografía monocroma,
+
+25
+00:01:36,155 --> 00:01:40,250
+y la luz y la sombra de la fotografía sobreviven intactas,
+
+26
+00:01:40,250 --> 00:01:45,091
+mientras sus grises toman el tono y la saturación de la capa superior.
+
+27
+00:01:45,091 --> 00:01:49,515
+Un rostro conserva su modelado, un cielo conserva su degradado —
+
+28
+00:01:49,515 --> 00:01:52,330
+solo el carácter de color es nuevo.
+
+29
+00:01:52,330 --> 00:01:55,432
+Compara Hue: Hue mantuvo la saturación del fondo
+
+30
+00:01:55,432 --> 00:01:59,309
+y tomó prestado solo el tono de la capa superior.
+
+31
+00:01:59,309 --> 00:02:05,569
+Color se salta ese paso — la saturación de la capa superior cruza con su tono,
+
+32
+00:02:05,569 --> 00:02:06,743
+a plena fuerza.
+
+33
+00:02:06,743 --> 00:02:10,896
+Así que Color ni oscurece ni aclara en el sentido simple:
+
+34
+00:02:10,896 --> 00:02:14,672
+la estructura de brillo del resultado es enteramente del fondo,
+
+35
+00:02:14,672 --> 00:02:18,070
+por brillante u oscura que fuera la capa superior.
+
+36
+00:02:18,876 --> 00:02:22,333
+Nada de esto puede hacerse un canal a la vez.
+
+37
+00:02:22,333 --> 00:02:26,916
+La luminosidad y la saturación son propiedades del color entero —
+
+38
+00:02:26,916 --> 00:02:32,333
+cambia un solo canal, y has cambiado las tres propiedades a la vez.
+
+39
+00:02:32,333 --> 00:02:34,798
+Eso es lo que significa no separable,
+
+40
+00:02:34,798 --> 00:02:39,376
+y Color está construido con auxiliares de color entero de principio a fin.
+
+41
+00:02:39,376 --> 00:02:44,384
+Photoshop, la lista de fusión de la web, y P D F llevan el modo,
+
+42
+00:02:44,384 --> 00:02:48,724
+y Photoshop lo mantiene también en su lista de treinta y dos bits.
+
+43
+00:02:48,724 --> 00:02:52,351
+Esos pesos de luminosidad son los pesos de luma clásicos,
+
+44
+00:02:52,351 --> 00:02:55,978
+definidos sobre los propios canales del espacio de trabajo, así
+
+45
+00:02:55,978 --> 00:03:01,056
+que el mismo par de colores puede reiluminarse de forma diferente en un espacio
+
+46
+00:03:01,056 --> 00:03:01,419
+lineal.
+
+47
+00:03:01,419 --> 00:03:05,985
+Y el paso de recorte fue escrito para un mundo de cero a uno:
+
+48
+00:03:05,985 --> 00:03:08,593
+sobre valores H D R se activa constantemente,
+
+49
+00:03:08,593 --> 00:03:12,833
+trayendo los colores fuera de rango de vuelta hacia la luminosidad a la
+
+50
+00:03:12,833 --> 00:03:13,811
+que fueron ajustados.
+
+51
+00:03:13,811 --> 00:03:18,167
+Un miembro de la familia aún hace el intercambio al revés —
+
+52
+00:03:18,167 --> 00:03:22,159
+el fondo conservando su color, y tomando prestada solo la luz.
+
+53
+00:03:22,159 --> 00:03:23,202
+Luminosity.

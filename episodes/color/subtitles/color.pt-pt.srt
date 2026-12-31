@@ -1,0 +1,215 @@
+1
+00:00:00,000 --> 00:00:05,217
+Saturation cedeu uma medida e manteve o resto com o fundo.
+
+2
+00:00:05,217 --> 00:00:10,435
+Color cede duas: a tonalidade da camada de cima e a sua saturação, juntas —
+
+3
+00:00:10,435 --> 00:00:12,522
+todo o seu carácter de cor.
+
+4
+00:00:12,522 --> 00:00:18,698
+Só uma coisa fica para trás: a luminosidade do fundo, o seu mapa de brilho,
+
+5
+00:00:18,698 --> 00:00:19,522
+medido inteiro.
+
+6
+00:00:19,522 --> 00:00:22,868
+A especificação do W 3 C constrói-o num só movimento:
+
+7
+00:00:22,868 --> 00:00:25,880
+tome-se a cor de cima exactamente como ela é,
+
+8
+00:00:25,880 --> 00:00:28,891
+e ajuste-se a sua luminosidade para a do fundo.
+
+9
+00:00:28,891 --> 00:00:33,850
+Nada é misturado canal a canal — o resultado é a cor de cima,
+
+10
+00:00:33,850 --> 00:00:34,913
+reiluminada pelo fundo.
+
+11
+00:00:35,698 --> 00:00:40,950
+A luminosidade aqui é um auxiliar, não um canal: pesa a cor inteira —
+
+12
+00:00:40,950 --> 00:00:45,827
+o vermelho conta trinta, o verde cinquenta e nove, e o azul onze,
+
+13
+00:00:45,827 --> 00:00:47,328
+em cada cem partes.
+
+14
+00:00:47,328 --> 00:00:50,618
+Ajustar a luminosidade faz deslizar a cor inteira para cima
+
+15
+00:00:50,618 --> 00:00:54,895
+ou para baixo pela diferença, depois recorta-a de volta para dentro da gama,
+
+16
+00:00:54,895 --> 00:00:59,502
+mantendo a sua tonalidade e a sua saturação tão estáveis quanto a gama permite.
+
+17
+00:00:59,502 --> 00:01:03,241
+Não há uma única cor neutra para este modo.
+
+18
+00:01:03,241 --> 00:01:07,889
+Uma camada de cima não muda nada apenas onde a sua tonalidade
+
+19
+00:01:07,889 --> 00:01:11,763
+e saturação já correspondem às do fundo, píxel a píxel.
+
+20
+00:01:11,763 --> 00:01:14,626
+Mas um caso especial é perfeitamente limpo:
+
+21
+00:01:14,626 --> 00:01:17,898
+pinte-se a camada de cima de cinzento plano,
+
+22
+00:01:17,898 --> 00:01:22,807
+e o resultado é a própria luminosidade do fundo, desenhada em cinzento.
+
+23
+00:01:22,807 --> 00:01:26,293
+A imagem esvazia-se para o seu próprio mapa de brilho —
+
+24
+00:01:26,293 --> 00:01:28,828
+todo o vestígio da sua cor original desaparecido.
+
+25
+00:01:29,613 --> 00:01:33,548
+É por isso que os editores chamam a Color o modo colorir.
+
+26
+00:01:33,548 --> 00:01:36,155
+Ponha-se uma cor sobre uma fotografia monocromática,
+
+27
+00:01:36,155 --> 00:01:39,878
+e a luz e a sombra da fotografia sobrevivem intactas,
+
+28
+00:01:39,878 --> 00:01:45,091
+enquanto os seus cinzentos assumem a tonalidade e a saturação da camada de cima.
+
+29
+00:01:45,091 --> 00:01:49,796
+Um rosto mantém a sua modelação, um céu mantém o seu gradiente —
+
+30
+00:01:49,796 --> 00:01:52,330
+só o carácter de cor é novo.
+
+31
+00:01:52,330 --> 00:01:53,105
+Compare-se Hue:
+
+32
+00:01:53,105 --> 00:01:59,309
+Hue manteve a saturação do fundo e foi buscar apenas a tonalidade da camada de cima.
+
+33
+00:01:59,309 --> 00:02:01,265
+Color salta esse passo —
+
+34
+00:02:01,265 --> 00:02:06,743
+a saturação da camada de cima atravessa com a sua tonalidade, em força total.
+
+35
+00:02:06,743 --> 00:02:10,141
+Portanto Color nem escurece nem aclara no sentido simples:
+
+36
+00:02:10,141 --> 00:02:13,917
+a estrutura de brilho do resultado é inteiramente do fundo,
+
+37
+00:02:13,917 --> 00:02:18,070
+por mais brilhante ou escura que fosse a camada de cima.
+
+38
+00:02:18,876 --> 00:02:22,333
+Nada disto pode ser feito um canal de cada vez.
+
+39
+00:02:22,333 --> 00:02:28,242
+Luminosidade e saturação são propriedades da cor inteira — mude-se um único canal,
+
+40
+00:02:28,242 --> 00:02:32,333
+e mudaram-se as três propriedades de uma só vez.
+
+41
+00:02:32,333 --> 00:02:34,557
+É isso que não separável significa,
+
+42
+00:02:34,557 --> 00:02:39,376
+e Color é construído com auxiliares de cor inteira do princípio ao fim.
+
+43
+00:02:39,376 --> 00:02:44,534
+O Photoshop, a lista de mistura da web, e P D F têm todos o modo,
+
+44
+00:02:44,534 --> 00:02:48,724
+e o Photoshop mantém-no também na sua lista de trinta e dois bits.
+
+45
+00:02:48,724 --> 00:02:52,458
+Esses pesos de luminosidade são os pesos clássicos de luma,
+
+46
+00:02:52,458 --> 00:02:55,445
+definidos nos canais próprios do espaço de trabalho,
+
+47
+00:02:55,445 --> 00:03:01,046
+por isso o mesmo par de cores pode ser reiluminado de forma diferente num espaço
+
+48
+00:03:01,046 --> 00:03:01,419
+linear.
+
+49
+00:03:01,419 --> 00:03:06,376
+E o passo de recorte foi escrito para um mundo de zero a um:
+
+50
+00:03:06,376 --> 00:03:08,854
+em valores H D R activa-se constantemente,
+
+51
+00:03:08,854 --> 00:03:13,811
+puxando cores fora da gama de volta para a luminosidade para que foram ajustadas.
+
+52
+00:03:13,811 --> 00:03:19,822
+Um membro da família ainda faz a troca ao contrário — o fundo a manter a sua cor,
+
+53
+00:03:19,822 --> 00:03:22,159
+e a ir buscar apenas a luz.
+
+54
+00:03:22,159 --> 00:03:23,202
+Luminosity.

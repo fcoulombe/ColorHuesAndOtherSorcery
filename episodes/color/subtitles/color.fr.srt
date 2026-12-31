@@ -1,0 +1,215 @@
+1
+00:00:00,000 --> 00:00:05,217
+Saturation cédait une mesure et gardait le reste avec l'arrière-plan.
+
+2
+00:00:05,217 --> 00:00:10,696
+Color en cède deux : la teinte du calque supérieur et sa saturation, ensemble —
+
+3
+00:00:10,696 --> 00:00:12,522
+tout son caractère de couleur.
+
+4
+00:00:12,522 --> 00:00:16,897
+Une seule chose reste derrière : la luminosité de l'arrière-plan,
+
+5
+00:00:16,897 --> 00:00:19,522
+sa carte de luminosité, mesurée entière.
+
+6
+00:00:19,522 --> 00:00:23,722
+La spécification du W 3 C le construit en un seul mouvement :
+
+7
+00:00:23,722 --> 00:00:26,306
+prenez la couleur supérieure exactement telle qu'elle est,
+
+8
+00:00:26,306 --> 00:00:28,891
+et réglez sa luminosité sur celle de l'arrière-plan.
+
+9
+00:00:28,891 --> 00:00:33,850
+Rien n'est mélangé canal par canal — le résultat est la couleur du dessus,
+
+10
+00:00:33,850 --> 00:00:34,913
+rééclairée par l'arrière-plan.
+
+11
+00:00:35,698 --> 00:00:41,513
+La luminosité ici est une aide, pas un canal : elle pèse la couleur entière —
+
+12
+00:00:41,513 --> 00:00:45,511
+le rouge compte trente, le vert cinquante-neuf, et le bleu onze,
+
+13
+00:00:45,511 --> 00:00:47,328
+sur chaque centaine de parts.
+
+14
+00:00:47,328 --> 00:00:50,947
+Régler la luminosité fait glisser la couleur entière vers le haut
+
+15
+00:00:50,947 --> 00:00:54,895
+ou le bas de la différence, puis la reclippe dans la gamme,
+
+16
+00:00:54,895 --> 00:00:59,502
+en gardant sa teinte et sa saturation aussi stables que la gamme le permet.
+
+17
+00:00:59,502 --> 00:01:03,241
+Il n'y a pas de couleur neutre unique pour ce mode.
+
+18
+00:01:03,241 --> 00:01:07,502
+Un calque supérieur ne change rien seulement là où sa propre teinte
+
+19
+00:01:07,502 --> 00:01:11,763
+et sa saturation correspondent déjà à celles de l'arrière-plan, pixel par pixel.
+
+20
+00:01:11,763 --> 00:01:15,035
+Mais un cas spécial est parfaitement propre :
+
+21
+00:01:15,035 --> 00:01:17,898
+peignez le calque supérieur en gris plat,
+
+22
+00:01:17,898 --> 00:01:22,807
+et le résultat est la propre luminosité de l'arrière-plan, dessinée en gris.
+
+23
+00:01:22,807 --> 00:01:26,349
+L'image se vide dans sa propre carte de luminosité —
+
+24
+00:01:26,349 --> 00:01:28,828
+toute trace de sa couleur d'origine disparue.
+
+25
+00:01:29,613 --> 00:01:33,548
+C'est pourquoi les éditeurs appellent Color le mode coloriser.
+
+26
+00:01:33,548 --> 00:01:36,241
+Posez une couleur sur une photographie monochrome,
+
+27
+00:01:36,241 --> 00:01:40,089
+et la lumière et l'ombre de la photographie survivent intactes,
+
+28
+00:01:40,089 --> 00:01:45,091
+tandis que ses gris prennent la teinte et la saturation du calque supérieur.
+
+29
+00:01:45,091 --> 00:01:49,515
+Un visage garde son modelé, un ciel garde son dégradé —
+
+30
+00:01:49,515 --> 00:01:52,330
+seul le caractère de couleur est nouveau.
+
+31
+00:01:52,330 --> 00:01:56,025
+Comparez Hue : Hue gardait la saturation de l'arrière-plan
+
+32
+00:01:56,025 --> 00:01:59,309
+et empruntait seulement la teinte du calque supérieur.
+
+33
+00:01:59,309 --> 00:02:05,431
+Color saute cette étape — la saturation du calque supérieur traverse avec sa teinte,
+
+34
+00:02:05,431 --> 00:02:06,743
+à pleine force.
+
+35
+00:02:06,743 --> 00:02:10,141
+Donc Color n'assombrit ni n'éclaircit au sens simple :
+
+36
+00:02:10,141 --> 00:02:14,294
+la structure de luminosité du résultat est entièrement celle de l'arrière-plan,
+
+37
+00:02:14,294 --> 00:02:18,070
+quelle que soit la clarté ou l'obscurité du calque supérieur.
+
+38
+00:02:18,876 --> 00:02:22,333
+Rien de tout cela ne peut se faire un canal à la fois.
+
+39
+00:02:22,333 --> 00:02:27,148
+La luminosité et la saturation sont des propriétés de la couleur entière —
+
+40
+00:02:27,148 --> 00:02:32,333
+changez un seul canal, et vous avez changé les trois propriétés à la fois.
+
+41
+00:02:32,333 --> 00:02:34,557
+C'est ce que signifie non séparable,
+
+42
+00:02:34,557 --> 00:02:39,376
+et Color est construit d'aides de couleur entière du début à la fin.
+
+43
+00:02:39,376 --> 00:02:44,985
+Photoshop, la liste de fusion du web, et P D F portent tous le mode,
+
+44
+00:02:44,985 --> 00:02:48,724
+et Photoshop le garde aussi dans sa liste trente-deux bits.
+
+45
+00:02:48,724 --> 00:02:52,571
+Ces poids de luminosité sont les poids de luminance classiques,
+
+46
+00:02:52,571 --> 00:02:56,033
+définis sur les propres canaux de l'espace de travail,
+
+47
+00:02:56,033 --> 00:03:01,034
+donc la même paire de couleurs peut être rééclairée différemment dans un espace
+
+48
+00:03:01,034 --> 00:03:01,419
+linéaire.
+
+49
+00:03:01,419 --> 00:03:06,443
+Et l'étape de clippage a été écrite pour un monde de zéro à un :
+
+50
+00:03:06,443 --> 00:03:09,457
+sur les valeurs H D R, elle s'engage constamment,
+
+51
+00:03:09,457 --> 00:03:13,811
+ramenant les couleurs hors gamme vers la luminosité qui leur a été réglée.
+
+52
+00:03:13,811 --> 00:03:18,581
+Un membre de la famille fait encore l'échange en sens inverse —
+
+53
+00:03:18,581 --> 00:03:22,159
+l'arrière-plan gardant sa couleur, et empruntant seulement la lumière.
+
+54
+00:03:22,159 --> 00:03:23,202
+Luminosity.
