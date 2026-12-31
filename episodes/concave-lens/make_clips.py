@@ -1667,8 +1667,12 @@ def beat3(t):
         # bar-pattern ray-traced render that stood here (the bars
         # were a pattern demo of the same moment). A gentle
         # push-in keeps the still alive; text overlays and gating
-        # are unchanged.
-        _set_panel(False)
+        # are unchanged. _set_panel(True) because the plate is a
+        # complete photographic frame: render() must NOT pass it
+        # through _cine(), whose luminance composite would blend
+        # it with the default scene plate (verified in the first
+        # icon-audit build — double-exposure in the dark areas).
+        _set_panel(True)
         im = _page_plate(t - A[7], A[8] - A[7])
         dr = ImageDraw.Draw(im)
         text_a(im, (110, 84), "Look through it — the page steps back", f_big,
