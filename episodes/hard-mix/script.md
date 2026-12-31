@@ -1,0 +1,15 @@
+# What is Hard Mix?
+
+Episode 145 of the series (Blend Modes atlas, Episodes 134–158; final order per build-tools/sections.json, 172-episode map). Authored Dec 30, 2026 under the owner's commission of the same day ("Keep producing what you haven't produced"). Atlas entry template: (1) the formula; (2) its neutral element; (3) darkens, lightens, or both; (4) separable or non-separable; (5) where editors expose it; (6) behaviour in linear and HDR data. Facts, hedges and withheld claims are anchored in source.md. Spoken forms are the script's own; panels.py carries the DISPLAY form for captions.
+
+## Beat 1 — Vivid Light, Posterized (clip: beat1.mp4)
+"Hard mix takes vivid light — the burn-and-dodge weld — and posterizes its answer: every channel comes out either black or white, nothing between. The rule is a threshold: wherever vivid light's result falls below fifty percent, hard mix returns black; wherever it reaches fifty percent or more, hard mix returns white. Nothing else survives the cut — no grays, no half tones, no gentle slopes, just the weld's verdict hardened into two values per channel."
+
+## Beat 2 — The Sum Decides (clip: beat2.mp4)
+"The threshold hides a simpler test, and the arithmetic is exact: a channel comes out white precisely when the backdrop and the top color sum to one or more. Add the two layers channel by channel and compare the sum to one: below one, black; at exactly one, it tips to white; above one, white. Because the test runs per channel, hard mix is separable — but each channel's answer is a coin already landed: zero or one, with no memory of how close the vote was."
+
+## Beat 3 — Eight Colors at Most (clip: beat3.mp4)
+"Three channels, two values each: a hard mix picture can hold at most eight colors — black, white, red, green, blue, cyan, magenta and yellow. It both darkens and lightens in the crudest possible way: a channel a hair below the line falls all the way to black, and a channel a hair above it jumps all the way to white. Gradients become hard-edged maps of the sum, photographs become stark two-tone posters per channel, and every trace of shading between the poles is discarded. Adobe files it at the fierce end of the contrast group, and the filing is honest: this is contrast with nothing left between its extremes."
+
+## Beat 4 — No Neutral Color (clip: beat4.mp4)
+"Hard mix has no neutral color: at fifty percent gray, vivid light would hand the backdrop back untouched, but hard mix thresholds whatever it is handed, so the backdrop still comes out black or white — itself only if it already was. Like dissolve, the honest answer to the neutral question is that there isn't one. Hard mix never made it into the web's specification, or the P D F blend list; it is a Photoshop native, carried into the editors that mirror Photoshop's shelf. Its threshold is one unit of the old range: in H D R data, backdrop values far past one nearly always clear the line and the picture collapses toward white — and Photoshop keeps hard mix out of its thirty-two-bit mode. Next, the atlas turns from thresholds to distances, and measures how far apart two colors lie. Difference."
