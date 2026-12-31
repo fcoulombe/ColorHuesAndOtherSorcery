@@ -1,0 +1,195 @@
+1
+00:00:00,000 --> 00:00:04,109
+Divide fait l'arithmétique la plus audacieuse de l'atlas :
+
+2
+00:00:04,109 --> 00:00:09,130
+il divise l'arrière-plan par la couleur supérieure elle-même, canal par canal.
+
+3
+00:00:09,130 --> 00:00:13,880
+La formule tient en une ligne : l'arrière-plan divisé par la couleur supérieure,
+
+4
+00:00:13,880 --> 00:00:18,630
+avec tout ce qui dépasse le haut de la gamme épinglé à un.
+
+5
+00:00:18,630 --> 00:00:24,414
+Gardez ce diviseur en tête, parce que Color Dodge — l'autre division de cet atlas —
+
+6
+00:00:24,414 --> 00:00:28,391
+divise par le complément de la couleur supérieure à la place.
+
+7
+00:00:28,391 --> 00:00:32,223
+Même famille, autre diviseur, et un tempérament très différent :
+
+8
+00:00:32,223 --> 00:00:35,288
+aucun complément n'est là pour adoucir le coup
+
+9
+00:00:35,288 --> 00:00:37,587
+quand la couleur supérieure devient petite.
+
+10
+00:00:37,587 --> 00:00:41,971
+Et une couleur supérieure d'exactement zéro est épinglée par décret :
+
+11
+00:00:41,971 --> 00:00:45,957
+divisez par zéro ici, et la réponse est le blanc.
+
+12
+00:00:46,698 --> 00:00:51,403
+Le blanc est la couleur neutre : divisez par un,
+
+13
+00:00:51,403 --> 00:00:53,285
+et l'arrière-plan traverse inchangé.
+
+14
+00:00:53,285 --> 00:00:58,078
+Un arrière-plan à vingt pour cent sous une couleur supérieure à cinquante pour cent
+
+15
+00:00:58,078 --> 00:01:02,872
+atterrit à quarante pour cent — sombre à l'entrée, plus clair à la sortie.
+
+16
+00:01:02,872 --> 00:01:07,491
+Tout diviseur sous un rend le quotient plus grand que l'arrière-plan,
+
+17
+00:01:07,491 --> 00:01:12,111
+donc Divide ne fait qu'éclaircir — il ne peut jamais assombrir.
+
+18
+00:01:12,111 --> 00:01:17,923
+Un diviseur d'un demi double l'arrière-plan, et un diviseur d'un quart le quadruple,
+
+19
+00:01:17,923 --> 00:01:22,394
+donc la plupart des arrière-plans atteignent l'épingle blanche bien avant
+
+20
+00:01:22,394 --> 00:01:25,524
+que la couleur supérieure devienne vraiment sombre.
+
+21
+00:01:25,524 --> 00:01:28,921
+Le mode passe la plupart de sa gamme serré au blanc,
+
+22
+00:01:28,921 --> 00:01:32,937
+et ne garde sa subtilité que là où la couleur supérieure reste lumineuse.
+
+23
+00:01:33,743 --> 00:01:37,593
+Le mode est séparable : chaque canal divise de son côté,
+
+24
+00:01:37,593 --> 00:01:42,142
+donc un calque supérieur coloré met les canaux à l'échelle par des facteurs
+
+25
+00:01:42,142 --> 00:01:44,591
+différents, et les teintes bougent en s'éclaircissant.
+
+26
+00:01:44,591 --> 00:01:47,793
+Sa plus belle heure est pratique, pas théâtrale :
+
+27
+00:01:47,793 --> 00:01:52,417
+la correction de champ plat divise une photographie par une copie floue d'elle-même,
+
+28
+00:01:52,417 --> 00:01:56,330
+ou par une image vierge éclairée par la même lumière inégale.
+
+29
+00:01:56,330 --> 00:01:58,984
+L'illumination se multiplie dans une scène,
+
+30
+00:01:58,984 --> 00:02:03,850
+donc la diviser en retour annule le vignettage et l'éclairage inégal,
+
+31
+00:02:03,850 --> 00:02:07,830
+et laisse le détail propre de la scène debout.
+
+32
+00:02:07,830 --> 00:02:09,747
+Divide est un natif de Photoshop,
+
+33
+00:02:09,747 --> 00:02:12,622
+porté par les éditeurs qui reflètent l'étagère de Photoshop,
+
+34
+00:02:12,622 --> 00:02:14,539
+tandis que la spécification du web
+
+35
+00:02:14,539 --> 00:02:19,330
+et la liste de fusion du P D F le laissent toutes deux de côté.
+
+36
+00:02:20,093 --> 00:02:25,529
+Dans les données H D R et linéaires, Divide est inhabituellement honnête :
+
+37
+00:02:25,529 --> 00:02:29,710
+un rapport de deux valeurs a un sens en soi,
+
+38
+00:02:29,710 --> 00:02:32,636
+sans constante de l'ancienne gamme soudée dedans.
+
+39
+00:02:32,636 --> 00:02:36,482
+Aucun autre mode de cette famille ne peut en dire autant —
+
+40
+00:02:36,482 --> 00:02:40,006
+sa réponse est un rapport pur, pas du tout une luminosité.
+
+41
+00:02:40,006 --> 00:02:44,575
+La division reste bien définie sur des valeurs linéaires à n'importe quelle échelle,
+
+42
+00:02:44,575 --> 00:02:49,496
+et c'est pourquoi la correction de champ plat se fait dans des pipelines linéaires,
+
+43
+00:02:49,496 --> 00:02:51,604
+avant qu'un encodage réduise les nombres.
+
+44
+00:02:51,604 --> 00:02:56,496
+Même ainsi, Photoshop n'offre pas Divide dans sa liste trente-deux bits,
+
+45
+00:02:56,496 --> 00:03:01,832
+donc dans l'éditeur le mode reste chez lui dans le monde codé.
+
+46
+00:03:01,832 --> 00:03:02,219
+Ensuite,
+
+47
+00:03:02,219 --> 00:03:06,080
+l'atlas laisse complètement derrière lui cette arithmétique canal par canal,
+
+48
+00:03:06,080 --> 00:03:09,941
+pour des modes qui jugent la couleur comme un tout.
+
+49
+00:03:09,941 --> 00:03:10,223
+Hue.

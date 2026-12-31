@@ -1,0 +1,211 @@
+1
+00:00:10,000 --> 00:00:13,696
+Divide does the boldest arithmetic in the atlas:
+
+2
+00:00:13,696 --> 00:00:19,130
+it divides the backdrop by the top color itself, channel by channel.
+
+3
+00:00:19,130 --> 00:00:21,457
+The formula fits in one line:
+
+4
+00:00:21,457 --> 00:00:23,935
+the backdrop divided by the top color,
+
+5
+00:00:23,935 --> 00:00:28,630
+with anything past the top of the range pinned to one.
+
+6
+00:00:28,630 --> 00:00:32,261
+Hold that divisor in mind, because color dodge —
+
+7
+00:00:32,261 --> 00:00:34,500
+this atlas's other division —
+
+8
+00:00:34,500 --> 00:00:38,391
+divides by the top color's complement instead.
+
+9
+00:00:38,391 --> 00:00:43,000
+Same family, different divisor, and a very different temper:
+
+10
+00:00:43,000 --> 00:00:45,717
+no complement stands by to soften the blow
+
+11
+00:00:45,717 --> 00:00:47,587
+when the top color runs small.
+
+12
+00:00:47,587 --> 00:00:52,783
+And a top color of exactly zero is pinned by decree:
+
+13
+00:00:52,783 --> 00:00:55,957
+divide by zero here, and the answer is white.
+
+14
+00:00:56,698 --> 00:00:59,676
+White is the neutral color: divide by one,
+
+15
+00:00:59,676 --> 00:01:03,285
+and the backdrop passes through unchanged.
+
+16
+00:01:03,285 --> 00:01:07,220
+A backdrop at twenty percent under a top color at fifty percent
+
+17
+00:01:07,220 --> 00:01:12,872
+lands at forty percent — dim going in, brighter coming out.
+
+18
+00:01:12,872 --> 00:01:16,655
+Every divisor below one makes the quotient bigger than the
+
+19
+00:01:16,655 --> 00:01:22,111
+backdrop, so divide only ever lightens — it can never darken.
+
+20
+00:01:22,111 --> 00:01:25,046
+A divisor of one half doubles the backdrop,
+
+21
+00:01:25,046 --> 00:01:29,220
+and a divisor of one quarter quadruples it,
+
+22
+00:01:29,220 --> 00:01:33,089
+so most backdrops reach the white pin long before the top
+
+23
+00:01:33,089 --> 00:01:35,524
+color gets truly dark.
+
+24
+00:01:35,524 --> 00:01:38,524
+The mode spends most of its range clipped at white,
+
+25
+00:01:38,524 --> 00:01:42,937
+and keeps its subtlety only where the top color stays bright.
+
+26
+00:01:43,743 --> 00:01:47,460
+The mode is separable: each channel divides on its own,
+
+27
+00:01:47,460 --> 00:01:51,352
+so a colored top layer scales the channels by different factors,
+
+28
+00:01:51,352 --> 00:01:54,591
+and hues shift as they brighten.
+
+29
+00:01:54,591 --> 00:01:57,939
+Its finest hour is practical, not theatrical:
+
+30
+00:01:57,939 --> 00:02:01,960
+flat-field correction divides a photograph by a blurred copy of
+
+31
+00:02:01,960 --> 00:02:06,330
+itself, or by a blank frame lit by the same uneven light.
+
+32
+00:02:06,330 --> 00:02:09,656
+Illumination multiplies into a scene,
+
+33
+00:02:09,656 --> 00:02:13,939
+so dividing it back out cancels vignetting and uneven lighting,
+
+34
+00:02:13,939 --> 00:02:17,830
+and leaves the scene's own detail standing.
+
+35
+00:02:17,830 --> 00:02:20,243
+Divide is a Photoshop native,
+
+36
+00:02:20,243 --> 00:02:23,895
+carried by the editors that mirror Photoshop's shelf,
+
+37
+00:02:23,895 --> 00:02:25,352
+while the web's specification
+
+38
+00:02:25,352 --> 00:02:29,330
+and the PDF blend list both leave it out.
+
+39
+00:02:30,093 --> 00:02:35,506
+In HDR and linear data, divide is unusually honest:
+
+40
+00:02:35,506 --> 00:02:38,636
+a ratio of two values is itself meaningful,
+
+41
+00:02:38,636 --> 00:02:42,636
+with no constant from the old range welded in.
+
+42
+00:02:42,636 --> 00:02:45,919
+No other mode in this family can say as much —
+
+43
+00:02:45,919 --> 00:02:50,006
+its answer is a pure ratio, not a brightness at all.
+
+44
+00:02:50,006 --> 00:02:54,528
+Division stays well defined on linear values at any scale,
+
+45
+00:02:54,528 --> 00:02:57,810
+which is why flat-fielding is done in linear pipelines,
+
+46
+00:02:57,810 --> 00:03:01,604
+before any encoding shrinks the numbers down.
+
+47
+00:03:01,604 --> 00:03:02,810
+Even so,
+
+48
+00:03:02,810 --> 00:03:06,767
+Photoshop does not offer divide in its thirty-two-bit list,
+
+49
+00:03:06,767 --> 00:03:10,658
+so inside the editor the mode stays home in the encoded
+
+50
+00:03:10,658 --> 00:03:11,832
+world.
+
+51
+00:03:11,832 --> 00:03:15,136
+Next, the atlas leaves this channel-by-channel arithmetic
+
+52
+00:03:15,136 --> 00:03:19,941
+behind altogether, for modes that judge the color as a whole.
+
+53
+00:03:19,941 --> 00:03:20,223
+Hue.

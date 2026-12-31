@@ -1,0 +1,179 @@
+1
+00:00:00,000 --> 00:00:03,844
+Divide faz a aritmética mais ousada do atlas:
+
+2
+00:00:03,844 --> 00:00:09,130
+divide o fundo pela própria cor de cima, canal a canal.
+
+3
+00:00:09,130 --> 00:00:13,880
+A fórmula cabe numa linha: o fundo dividido pela cor de cima,
+
+4
+00:00:13,880 --> 00:00:18,630
+com tudo o que passar do topo da gama preso em um.
+
+5
+00:00:18,630 --> 00:00:25,285
+Guarde-se esse divisor em mente, porque Color Dodge — a outra divisão deste atlas —
+
+6
+00:00:25,285 --> 00:00:28,391
+divide pelo complemento da cor de cima.
+
+7
+00:00:28,391 --> 00:00:32,282
+A mesma família, um divisor diferente, e um temperamento muito diferente:
+
+8
+00:00:32,282 --> 00:00:37,587
+nenhum complemento está ali para suavizar o golpe quando a cor de cima fica pequena.
+
+9
+00:00:37,587 --> 00:00:43,964
+E uma cor de cima de exactamente zero é fixada por decreto: divida-se por zero aqui,
+
+10
+00:00:43,964 --> 00:00:45,957
+e a resposta é branco.
+
+11
+00:00:46,698 --> 00:00:53,285
+O branco é a cor neutra: divida-se por um, e o fundo atravessa inalterado.
+
+12
+00:00:53,285 --> 00:00:59,106
+Um fundo a vinte por cento sob uma cor de cima a cinquenta por cento aterra nos
+
+13
+00:00:59,106 --> 00:01:02,872
+quarenta por cento — escuro à entrada, mais claro à saída.
+
+14
+00:01:02,872 --> 00:01:08,331
+Qualquer divisor abaixo de um torna o quociente maior do que o fundo,
+
+15
+00:01:08,331 --> 00:01:12,111
+pelo que Divide só clareia — nunca pode escurecer.
+
+16
+00:01:12,111 --> 00:01:18,028
+Um divisor de metade duplica o fundo, e um divisor de um quarto quadruplica-o, pelo
+
+17
+00:01:18,028 --> 00:01:24,735
+que a maioria dos fundos alcança o pino branco muito antes de a cor de cima ficar
+
+18
+00:01:24,735 --> 00:01:25,524
+verdadeiramente escura.
+
+19
+00:01:25,524 --> 00:01:28,945
+O modo passa a maior parte da sua gama cortado no branco,
+
+20
+00:01:28,945 --> 00:01:32,937
+e guarda a sua subtileza apenas onde a cor de cima se mantém luminosa.
+
+21
+00:01:33,743 --> 00:01:37,484
+O modo é separável: cada canal divide por si só,
+
+22
+00:01:37,484 --> 00:01:42,347
+pelo que uma camada de cima colorida escala os canais por factores diferentes,
+
+23
+00:01:42,347 --> 00:01:44,591
+e os tons deslocam-se ao clarear.
+
+24
+00:01:44,591 --> 00:01:47,354
+A sua melhor hora é prática, não teatral:
+
+25
+00:01:47,354 --> 00:01:52,187
+a correcção de campo plano divide uma fotografia por uma cópia desfocada de si
+
+26
+00:01:52,187 --> 00:01:56,330
+própria, ou por um fotograma em branco iluminado pela mesma luz irregular.
+
+27
+00:01:56,330 --> 00:01:58,542
+A iluminação multiplica-se numa cena,
+
+28
+00:01:58,542 --> 00:02:03,850
+pelo que dividi-la de volta anula a vinheta e a iluminação irregular,
+
+29
+00:02:03,850 --> 00:02:07,830
+e deixa o detalhe próprio da cena de pé.
+
+30
+00:02:07,830 --> 00:02:09,802
+Divide é um nativo do Photoshop,
+
+31
+00:02:09,802 --> 00:02:12,759
+trazido pelos editores que espelham a prateleira do Photoshop,
+
+32
+00:02:12,759 --> 00:02:19,330
+ao passo que a especificação da web e a lista de mistura do P D F o deixam de fora.
+
+33
+00:02:20,093 --> 00:02:24,851
+Em dados H D R e lineares, Divide é invulgarmente honesto:
+
+34
+00:02:24,851 --> 00:02:29,176
+uma razão de dois valores é significativa por si só,
+
+35
+00:02:29,176 --> 00:02:32,636
+sem nenhuma constante da gama antiga soldada dentro.
+
+36
+00:02:32,636 --> 00:02:38,252
+Nenhum outro modo desta família pode dizer tanto — a sua resposta é uma razão pura,
+
+37
+00:02:38,252 --> 00:02:40,006
+de modo nenhum um brilho.
+
+38
+00:02:40,006 --> 00:02:43,872
+A divisão mantém-se bem definida sobre valores lineares a qualquer escala,
+
+39
+00:02:43,872 --> 00:02:49,144
+e é por isso que a correcção de campo plano se faz em pipelines lineares,
+
+40
+00:02:49,144 --> 00:02:51,604
+antes de qualquer codificação encolher os números.
+
+41
+00:02:51,604 --> 00:02:57,084
+Mesmo assim, o Photoshop não oferece Divide na sua lista de trinta e dois bits,
+
+42
+00:02:57,084 --> 00:03:01,832
+pelo que dentro do editor o modo fica em casa no mundo codificado.
+
+43
+00:03:01,832 --> 00:03:06,624
+A seguir, o atlas deixa esta aritmética canal a canal completamente para trás,
+
+44
+00:03:06,624 --> 00:03:09,941
+por modos que julgam a cor como um todo.
+
+45
+00:03:09,941 --> 00:03:10,223
+Hue.

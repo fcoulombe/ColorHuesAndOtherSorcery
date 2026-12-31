@@ -1,0 +1,195 @@
+1
+00:00:00,000 --> 00:00:03,222
+Divide fa l'aritmetica più audace dell'atlante:
+
+2
+00:00:03,222 --> 00:00:09,130
+divide lo sfondo per il colore superiore stesso, canale per canale.
+
+3
+00:00:09,130 --> 00:00:14,276
+La formula sta in una riga: lo sfondo diviso per il colore superiore,
+
+4
+00:00:14,276 --> 00:00:18,630
+con tutto ciò che supera la cima dell'intervallo fissato a uno.
+
+5
+00:00:18,630 --> 00:00:22,450
+Tieni a mente quel divisore, perché Color Dodge —
+
+6
+00:00:22,450 --> 00:00:24,996
+l'altra divisione di questo atlante —
+
+7
+00:00:24,996 --> 00:00:28,391
+divide invece per il complemento del colore superiore.
+
+8
+00:00:28,391 --> 00:00:31,840
+Stessa famiglia, divisore diverso, e un temperamento molto diverso:
+
+9
+00:00:31,840 --> 00:00:34,905
+nessun complemento è lì ad attutire il colpo
+
+10
+00:00:34,905 --> 00:00:37,587
+quando il colore superiore si fa piccolo.
+
+11
+00:00:37,587 --> 00:00:42,191
+E un colore superiore di esattamente zero è fissato per decreto:
+
+12
+00:00:42,191 --> 00:00:45,957
+dividi per zero qui, e la risposta è bianco.
+
+13
+00:00:46,698 --> 00:00:53,285
+Il bianco è il colore neutro: dividi per uno, e lo sfondo passa invariato.
+
+14
+00:00:53,285 --> 00:00:58,256
+Uno sfondo al venti per cento sotto un colore superiore al cinquanta per cento
+
+15
+00:00:58,256 --> 00:01:02,872
+atterra al quaranta per cento — scuro in entrata, più chiaro in uscita.
+
+16
+00:01:02,872 --> 00:01:07,953
+Ogni divisore sotto uno rende il quoziente più grande dello sfondo,
+
+17
+00:01:07,953 --> 00:01:12,111
+quindi Divide schiarisce soltanto — non può mai scurire.
+
+18
+00:01:12,111 --> 00:01:15,177
+Un divisore di un mezzo raddoppia lo sfondo,
+
+19
+00:01:15,177 --> 00:01:18,242
+e un divisore di un quarto lo quadruplica,
+
+20
+00:01:18,242 --> 00:01:22,841
+quindi la maggior parte degli sfondi raggiunge il perno bianco molto prima
+
+21
+00:01:22,841 --> 00:01:25,524
+che il colore superiore diventi davvero scuro.
+
+22
+00:01:25,524 --> 00:01:29,230
+Il modo passa la maggior parte del suo intervallo serrato al bianco,
+
+23
+00:01:29,230 --> 00:01:32,937
+e conserva la sua sottigliezza solo dove il colore superiore resta luminoso.
+
+24
+00:01:33,743 --> 00:01:37,484
+Il modo è separabile: ogni canale divide per conto suo,
+
+25
+00:01:37,484 --> 00:01:41,599
+quindi un livello superiore colorato scala i canali per fattori diversi,
+
+26
+00:01:41,599 --> 00:01:44,591
+e le tinte si spostano mentre si schiariscono.
+
+27
+00:01:44,591 --> 00:01:47,699
+La sua ora più bella è pratica, non teatrale:
+
+28
+00:01:47,699 --> 00:01:52,533
+la correzione a campo piatto divide una fotografia per una copia sfocata di sé
+
+29
+00:01:52,533 --> 00:01:56,330
+stessa, o per un fotogramma vuoto illuminato dalla stessa luce irregolare.
+
+30
+00:01:56,330 --> 00:01:59,205
+L'illuminazione si moltiplica in una scena,
+
+31
+00:01:59,205 --> 00:02:03,518
+quindi dividerla via annulla la vignettatura e l'illuminazione irregolare,
+
+32
+00:02:03,518 --> 00:02:07,830
+e lascia in piedi il dettaglio proprio della scena.
+
+33
+00:02:07,830 --> 00:02:09,921
+Divide è un nativo di Photoshop,
+
+34
+00:02:09,921 --> 00:02:13,058
+portato dagli editor che rispecchiano lo scaffale di Photoshop,
+
+35
+00:02:13,058 --> 00:02:14,800
+mentre la specifica del web
+
+36
+00:02:14,800 --> 00:02:19,330
+e la lista di fusione del P D F lo lasciano entrambe fuori.
+
+37
+00:02:20,093 --> 00:02:24,851
+Nei dati H D R e lineari, Divide è insolitamente onesto:
+
+38
+00:02:24,851 --> 00:02:29,176
+un rapporto di due valori è significativo di per sé,
+
+39
+00:02:29,176 --> 00:02:32,636
+senza nessuna costante del vecchio intervallo saldata dentro.
+
+40
+00:02:32,636 --> 00:02:36,146
+Nessun altro modo di questa famiglia può dire altrettanto —
+
+41
+00:02:36,146 --> 00:02:40,006
+la sua risposta è un rapporto puro, per niente una luminosità.
+
+42
+00:02:40,006 --> 00:02:43,872
+La divisione resta ben definita su valori lineari a qualsiasi scala,
+
+43
+00:02:43,872 --> 00:02:49,144
+ed è per questo che la correzione a campo piatto si fa in pipeline lineari,
+
+44
+00:02:49,144 --> 00:02:51,604
+prima che qualsiasi codifica rimpicciolisca i numeri.
+
+45
+00:02:51,604 --> 00:02:56,941
+Anche così, Photoshop non offre Divide nella sua lista a trentadue bit,
+
+46
+00:02:56,941 --> 00:03:01,832
+quindi dentro l'editor il modo resta a casa nel mondo codificato.
+
+47
+00:03:01,832 --> 00:03:06,292
+Poi, l'atlante lascia completamente alle spalle questa aritmetica canale per canale,
+
+48
+00:03:06,292 --> 00:03:09,941
+per modi che giudicano il colore nel suo insieme.
+
+49
+00:03:09,941 --> 00:03:10,223
+Hue.
