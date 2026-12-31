@@ -54,7 +54,7 @@ def ass_time(t):
 # Beat-join tail room, 1-based beat -> seconds (mirrors build_umbrella.py's
 # TAIL_PAD; the audio chain appends this much silence AFTER the fitted
 # narration, so captions must be timed inside segment minus pad).
-TAIL_PAD = {1: 0.35, 2: 0.35, 3: 0.35}  # placeholder; measured post-record, see manifest.md
+TAIL_PAD = {1: 0.37, 2: 0.22, 3: 0.31}  # placeholder; measured post-record, see manifest.md
 
 _TIMINGS = None
 

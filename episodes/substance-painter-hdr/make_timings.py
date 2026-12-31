@@ -97,8 +97,11 @@ def _expand_number(p):
         # thousands as digits; the inherited table fell through to
         # _int_words here and crashed on ONES[40])
         return [ONES[n // 1000], "thousand"]
-    if p == "2100":  # Rec. 2100 is spoken "twenty-one hundred"
-        return ["twenty", "one", "hundred"]
+    if 2100 <= n <= 9999:  # codes spoken as two pairs: 2100 -> twenty
+        # one hundred, 2390 -> twenty three ninety (BT.2390)
+        hi, lo = divmod(n, 100)
+        w = _two_digit(hi)
+        return w + (_two_digit(lo) if lo else ["hundred"])
     if len(p) == 3:  # codes are read digit by digit: 709 -> seven oh nine
         return ["oh" if d == "0" else ONES[int(d)] for d in p]
     if len(p) == 4 and 1000 <= n <= 1999:  # years: 1996 -> nineteen ninety six

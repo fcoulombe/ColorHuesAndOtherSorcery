@@ -1,0 +1,219 @@
+1
+00:00:00,000 --> 00:00:03,148
+L'épisode précédent vous a laissé un espace de travail —
+
+2
+00:00:03,148 --> 00:00:05,981
+un foyer déclaré unique où se font les calculs,
+
+3
+00:00:05,981 --> 00:00:08,500
+choisi une fois et porteur de tout l'édifice.
+
+4
+00:00:08,500 --> 00:00:14,500
+Cet épisode demande quels nombres méritent d'y vivre et d'y être travaillés.
+
+5
+00:00:14,500 --> 00:00:17,540
+La réponse : des nombres référés à la scène,
+
+6
+00:00:17,540 --> 00:00:20,918
+des valeurs proportionnelles à la lumière de la scène elle-même,
+
+7
+00:00:20,918 --> 00:00:23,283
+et non à la luminosité d'un écran.
+
+8
+00:00:23,283 --> 00:00:28,450
+Une lampe faible, une fenêtre brillante et le soleil gardent leurs rapports réels,
+
+9
+00:00:28,450 --> 00:00:34,015
+si bien qu'une source mille fois plus brillante reçoit une valeur mille fois plus
+
+10
+00:00:34,015 --> 00:00:34,413
+grande.
+
+11
+00:00:34,413 --> 00:00:35,763
+Ces valeurs sont linéaires,
+
+12
+00:00:35,763 --> 00:00:40,488
+ce qui signifie que doubler la lumière de la scène double exactement le nombre
+
+13
+00:00:40,488 --> 00:00:41,500
+qui la décrit.
+
+14
+00:00:41,500 --> 00:00:44,085
+Et elles sont sans borne, sans plafond fixe,
+
+15
+00:00:44,085 --> 00:00:48,285
+si bien que les plus hautes lumières peuvent monter bien au-dessus de un,
+
+16
+00:00:48,285 --> 00:00:50,870
+tout en restant distinctes les unes des autres.
+
+17
+00:00:51,570 --> 00:00:57,418
+L'autre sorte de nombre ne décrit pas la scène, mais un écran particulier.
+
+18
+00:00:57,418 --> 00:01:00,576
+Les valeurs référées à l'affichage sont bornées,
+
+19
+00:01:00,576 --> 00:01:05,989
+comprimées dans l'intervalle de zéro à un qu'un seul appareil peut réellement
+
+20
+00:01:05,989 --> 00:01:06,440
+montrer.
+
+21
+00:01:06,440 --> 00:01:12,309
+Le spécimen quotidien est la photographie sRGB qui se trouve sur votre téléphone.
+
+22
+00:01:12,309 --> 00:01:16,136
+Son aspect est déjà figé, parce que le contraste, la luminosité
+
+23
+00:01:16,136 --> 00:01:21,353
+et un rendu choisi ont tous été décidés au moment de la création du fichier,
+
+24
+00:01:21,353 --> 00:01:24,831
+par quiconque ou quoi que ce soit qui l'a créé.
+
+25
+00:01:24,831 --> 00:01:28,713
+Tout ce qui dépasse le plafond n'a nulle part où aller,
+
+26
+00:01:28,713 --> 00:01:33,300
+si bien que les hautes lumières s'écrêtent et s'aplatissent en un blanc unique
+
+27
+00:01:33,300 --> 00:01:34,005
+et identique.
+
+28
+00:01:34,005 --> 00:01:37,494
+C'est une bonne façon de livrer une image terminée,
+
+29
+00:01:37,494 --> 00:01:40,983
+et un mauvais endroit pour continuer un travail inachevé.
+
+30
+00:01:41,686 --> 00:01:44,257
+Travaillez plutôt en référé à la scène,
+
+31
+00:01:44,257 --> 00:01:48,664
+et l'arithmétique se comporte comme la lumière elle-même dans le monde réel.
+
+32
+00:01:48,664 --> 00:01:54,338
+Allumez une deuxième lampe identique, et chaque valeur qu'elle touche double —
+
+33
+00:01:54,338 --> 00:01:56,229
+ni plus, ni moins.
+
+34
+00:01:56,229 --> 00:01:59,947
+L'exposition devient l'opération la plus propre du bâtiment :
+
+35
+00:01:59,947 --> 00:02:04,077
+une seule multiplication qui décale toute la scène d'un coup.
+
+36
+00:02:04,077 --> 00:02:06,251
+La composition garde sa marge, parce
+
+37
+00:02:06,251 --> 00:02:10,599
+que les calques peuvent s'additionner au-delà de un sans détruire les hautes
+
+38
+00:02:10,599 --> 00:02:11,686
+lumières qu'ils transportent.
+
+39
+00:02:11,686 --> 00:02:13,496
+L'étalonnage garde aussi cette marge,
+
+40
+00:02:13,496 --> 00:02:17,840
+puisqu'une valeur au-dessus de un est une information à dépenser plus tard,
+
+41
+00:02:17,840 --> 00:02:20,012
+et non une erreur à corriger.
+
+42
+00:02:20,012 --> 00:02:24,840
+Le rendu pour un écran particulier se fait alors une seule fois, tout à la fin,
+
+43
+00:02:24,840 --> 00:02:27,556
+à partir de nombres qui décrivent encore la scène.
+
+44
+00:02:28,260 --> 00:02:32,703
+Vous avez déjà rencontré des espaces référés à la scène dans cette série,
+
+45
+00:02:32,703 --> 00:02:34,412
+peut-être sans jamais les nommer.
+
+46
+00:02:34,412 --> 00:02:40,146
+ACEScg, l'espace de travail du cinéma, est référé à la scène, tout comme scRGB,
+
+47
+00:02:40,146 --> 00:02:44,651
+le format en virgule flottante conçu pour la grande plage dynamique.
+
+48
+00:02:44,651 --> 00:02:48,137
+Le codage d'archive derrière la famille, ACES2065-1,
+
+49
+00:02:48,137 --> 00:02:55,108
+a été conçu pour conserver la scène elle-même, et non un rendu de celle-ci.
+
+50
+00:02:55,108 --> 00:03:00,265
+Dans OCIO, les espaces de travail portent le rôle scene_linear,
+
+51
+00:03:00,265 --> 00:03:04,390
+la même idée sous une étiquette de configuration.
+
+52
+00:03:04,390 --> 00:03:09,432
+Chaque outil de cet appendice garde son travail en référé à la scène,
+
+53
+00:03:09,432 --> 00:03:14,086
+et c'est pourquoi un seul diagramme partagé peut honnêtement les décrire tous.
+
+54
+00:03:14,086 --> 00:03:18,214
+Ensuite, ce diagramme partagé reçoit un épisode à lui tout seul :
+
+55
+00:03:18,214 --> 00:03:19,934
+What is a Color Pipeline?

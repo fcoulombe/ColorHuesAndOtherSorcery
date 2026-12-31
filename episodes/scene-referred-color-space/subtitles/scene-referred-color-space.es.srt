@@ -1,0 +1,207 @@
+1
+00:00:00,000 --> 00:00:03,326
+El episodio anterior te dejó un espacio de trabajo:
+
+2
+00:00:03,326 --> 00:00:06,652
+un hogar declarado y único donde ocurre la matemática,
+
+3
+00:00:06,652 --> 00:00:08,500
+elegido una vez y estructural.
+
+4
+00:00:08,500 --> 00:00:14,500
+Este episodio pregunta qué clase de números merecen vivir y trabajarse allí.
+
+5
+00:00:14,500 --> 00:00:17,794
+La respuesta son los números referidos a la escena:
+
+6
+00:00:17,794 --> 00:00:23,283
+valores proporcionales a la luz de la escena misma, no al brillo de una pantalla.
+
+7
+00:00:23,283 --> 00:00:28,450
+Una lámpara tenue, una ventana brillante y el sol conservan sus proporciones reales,
+
+8
+00:00:28,450 --> 00:00:34,413
+de modo que una fuente mil veces más brillante gana un valor mil veces mayor.
+
+9
+00:00:34,413 --> 00:00:35,763
+Los valores son lineales,
+
+10
+00:00:35,763 --> 00:00:40,488
+lo que significa que duplicar la luz de la escena duplica exactamente el número
+
+11
+00:00:40,488 --> 00:00:41,500
+que la describe.
+
+12
+00:00:41,500 --> 00:00:43,929
+Y no tienen cota, sin techo fijo,
+
+13
+00:00:43,929 --> 00:00:48,788
+de modo que los brillos más intensos pueden subir muy por encima de uno
+
+14
+00:00:48,788 --> 00:00:50,870
+y seguir siendo distintos entre sí.
+
+15
+00:00:51,570 --> 00:00:57,418
+La otra clase de número no describe la escena, sino una pantalla en particular.
+
+16
+00:00:57,418 --> 00:01:00,426
+Los valores referidos a la pantalla están acotados,
+
+17
+00:01:00,426 --> 00:01:03,433
+comprimidos en el rango de cero a uno
+
+18
+00:01:03,433 --> 00:01:06,440
+que un solo dispositivo puede mostrar en realidad.
+
+19
+00:01:06,440 --> 00:01:12,309
+El espécimen cotidiano es la fotografía sRGB que está en tu teléfono.
+
+20
+00:01:12,309 --> 00:01:15,541
+Su aspecto ya viene cocido, porque el contraste,
+
+21
+00:01:15,541 --> 00:01:21,196
+el brillo y un renderizado elegido se decidieron todos cuando se creó el archivo,
+
+22
+00:01:21,196 --> 00:01:24,831
+por quienquiera o lo que sea que lo creó.
+
+23
+00:01:24,831 --> 00:01:28,501
+Todo lo que supere el techo no tiene adónde ir,
+
+24
+00:01:28,501 --> 00:01:34,005
+así que los brillos se recortan y se aplanan en un blanco único e idéntico.
+
+25
+00:01:34,005 --> 00:01:37,311
+Es una buena manera de entregar una imagen terminada,
+
+26
+00:01:37,311 --> 00:01:40,983
+y un mal lugar para seguir haciendo trabajo sin terminar.
+
+27
+00:01:41,686 --> 00:01:44,128
+Trabaja referido a la escena, en cambio,
+
+28
+00:01:44,128 --> 00:01:48,664
+y la aritmética se comporta como la luz misma en el mundo real.
+
+29
+00:01:48,664 --> 00:01:54,338
+Enciende una segunda lámpara idéntica, y cada valor que toca se duplica:
+
+30
+00:01:54,338 --> 00:01:56,229
+ni más ni menos.
+
+31
+00:01:56,229 --> 00:02:00,153
+La exposición se convierte en la operación más limpia del edificio:
+
+32
+00:02:00,153 --> 00:02:04,077
+una sola multiplicación que desplaza toda la escena a la vez.
+
+33
+00:02:04,077 --> 00:02:05,979
+La composición conserva su margen,
+
+34
+00:02:05,979 --> 00:02:10,925
+porque las capas pueden sumarse más allá de uno sin destruir los brillos
+
+35
+00:02:10,925 --> 00:02:11,686
+que transportan.
+
+36
+00:02:11,686 --> 00:02:14,248
+La corrección de color también conserva ese margen,
+
+37
+00:02:14,248 --> 00:02:18,411
+ya que un valor por encima de uno es información para gastar después,
+
+38
+00:02:18,411 --> 00:02:20,012
+no un error que corregir.
+
+39
+00:02:20,012 --> 00:02:23,948
+El renderizado para una pantalla en particular ocurre entonces una sola vez,
+
+40
+00:02:23,948 --> 00:02:27,556
+al final de todo, desde números que todavía describen la escena.
+
+41
+00:02:28,260 --> 00:02:32,771
+Ya has conocido espacios referidos a la escena en esta serie,
+
+42
+00:02:32,771 --> 00:02:34,412
+quizá sin nombrarlos nunca.
+
+43
+00:02:34,412 --> 00:02:40,319
+ACEScg, el espacio de trabajo del cine, está referido a la escena, y también scRGB,
+
+44
+00:02:40,319 --> 00:02:44,651
+el formato de punto flotante creado para el alto rango dinámico.
+
+45
+00:02:44,651 --> 00:02:49,133
+La codificación de archivo detrás de la familia, ACES2065-1,
+
+46
+00:02:49,133 --> 00:02:55,108
+fue diseñada para guardar la escena misma, no un renderizado de ella.
+
+47
+00:02:55,108 --> 00:03:00,265
+En OCIO, los espacios de trabajo llevan el rol scene_linear,
+
+48
+00:03:00,265 --> 00:03:04,390
+la misma idea con una etiqueta de configuración.
+
+49
+00:03:04,390 --> 00:03:09,044
+Cada herramienta de este apéndice mantiene su trabajo referido a la escena,
+
+50
+00:03:09,044 --> 00:03:14,086
+y por eso un solo diagrama compartido puede describirlas a todas con honestidad.
+
+51
+00:03:14,086 --> 00:03:17,845
+A continuación, ese diagrama compartido recibe un episodio propio:
+
+52
+00:03:17,845 --> 00:03:19,934
+What is a Color Pipeline?

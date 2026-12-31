@@ -1,0 +1,239 @@
+1
+00:00:00,000 --> 00:00:03,152
+The last episode left you with a working space —
+
+2
+00:00:03,152 --> 00:00:06,130
+one declared home where the math happens,
+
+3
+00:00:06,130 --> 00:00:08,500
+chosen once and load-bearing.
+
+4
+00:00:08,500 --> 00:00:12,391
+This episode asks what kind of numbers deserve to live
+
+5
+00:00:12,391 --> 00:00:14,500
+and be worked in there.
+
+6
+00:00:14,500 --> 00:00:17,043
+The answer is scene-referred numbers:
+
+7
+00:00:17,043 --> 00:00:20,674
+values proportional to the light in the scene itself,
+
+8
+00:00:20,674 --> 00:00:23,283
+not to brightness on any screen.
+
+9
+00:00:23,283 --> 00:00:28,674
+A dim lamp, a bright window and the sun keep their real ratios,
+
+10
+00:00:28,674 --> 00:00:32,717
+so a source a thousand times brighter earns a value a thousand
+
+11
+00:00:32,717 --> 00:00:34,413
+times larger.
+
+12
+00:00:34,413 --> 00:00:35,891
+The values are linear,
+
+13
+00:00:35,891 --> 00:00:39,783
+which means doubling the light in the scene exactly doubles the
+
+14
+00:00:39,783 --> 00:00:41,500
+number that describes it.
+
+15
+00:00:41,500 --> 00:00:44,913
+And they are unbounded, with no fixed ceiling,
+
+16
+00:00:44,913 --> 00:00:48,522
+so the brightest highlights are allowed to run far above one,
+
+17
+00:00:48,522 --> 00:00:50,870
+and stay distinct from one another.
+
+18
+00:00:51,570 --> 00:00:54,505
+The other kind of number describes not the scene,
+
+19
+00:00:54,505 --> 00:00:57,418
+but one particular screen.
+
+20
+00:00:57,418 --> 00:01:00,309
+Display-referred values are bounded,
+
+21
+00:01:00,309 --> 00:01:03,200
+squeezed into the range from zero to one
+
+22
+00:01:03,200 --> 00:01:06,440
+that a single device can actually show.
+
+23
+00:01:06,440 --> 00:01:11,157
+The everyday specimen is the sRGB photograph sitting on your
+
+24
+00:01:11,157 --> 00:01:12,309
+phone.
+
+25
+00:01:12,309 --> 00:01:16,113
+Its look is already baked in, because contrast,
+
+26
+00:01:16,113 --> 00:01:20,027
+brightness and a chosen rendering were all decided
+
+27
+00:01:20,027 --> 00:01:24,831
+when the file was made, by whoever or whatever made it.
+
+28
+00:01:24,831 --> 00:01:28,548
+Anything brighter than the ceiling has nowhere left to go,
+
+29
+00:01:28,548 --> 00:01:34,005
+so highlights clip and flatten into one identical white.
+
+30
+00:01:34,005 --> 00:01:36,896
+That is a fine way to deliver a finished picture,
+
+31
+00:01:36,896 --> 00:01:40,983
+and a poor place to keep doing unfinished work.
+
+32
+00:01:41,686 --> 00:01:43,425
+Work scene-referred instead,
+
+33
+00:01:43,425 --> 00:01:47,534
+and the arithmetic behaves the way light itself behaves in the
+
+34
+00:01:47,534 --> 00:01:48,664
+real world.
+
+35
+00:01:48,664 --> 00:01:50,816
+Switch on a second identical lamp,
+
+36
+00:01:50,816 --> 00:01:56,229
+and every value it touches doubles — no more and no less.
+
+37
+00:01:56,229 --> 00:01:59,751
+Exposure becomes the cleanest operation in the building:
+
+38
+00:01:59,751 --> 00:02:04,077
+one single multiply that shifts the whole scene at once.
+
+39
+00:02:04,077 --> 00:02:05,621
+Compositing keeps its headroom,
+
+40
+00:02:05,621 --> 00:02:09,903
+because layers can add together past one without destroying the
+
+41
+00:02:09,903 --> 00:02:11,686
+highlights they carry.
+
+42
+00:02:11,686 --> 00:02:13,425
+Grading keeps that headroom too,
+
+43
+00:02:13,425 --> 00:02:17,773
+since a value above one is information to spend later,
+
+44
+00:02:17,773 --> 00:02:20,012
+not an error to fix.
+
+45
+00:02:20,012 --> 00:02:23,251
+The rendering for any particular screen then happens once,
+
+46
+00:02:23,251 --> 00:02:27,556
+at the very end, from numbers that still describe the scene.
+
+47
+00:02:28,260 --> 00:02:31,325
+You have already met scene-referred spaces in this
+
+48
+00:02:31,325 --> 00:02:34,412
+series, perhaps without ever naming them.
+
+49
+00:02:34,412 --> 00:02:38,651
+ACEScg, the cinema working space, is scene-referred,
+
+50
+00:02:38,651 --> 00:02:40,803
+and so is scRGB,
+
+51
+00:02:40,803 --> 00:02:44,651
+the floating-point format built for high dynamic range.
+
+52
+00:02:44,651 --> 00:02:50,347
+The archive encoding behind the family, ACES2065-1,
+
+53
+00:02:50,347 --> 00:02:55,108
+was designed to hold the scene itself, not a rendering of it.
+
+54
+00:02:55,108 --> 00:02:59,977
+In OCIO, the working spaces carry the scene_linear role,
+
+55
+00:02:59,977 --> 00:03:04,390
+the very same idea wearing a configuration label.
+
+56
+00:03:04,390 --> 00:03:08,456
+Every tool in this appendix keeps its work scene-referred,
+
+57
+00:03:08,456 --> 00:03:12,369
+which is why a single shared diagram can honestly describe
+
+58
+00:03:12,369 --> 00:03:14,086
+every one of them.
+
+59
+00:03:14,086 --> 00:03:18,021
+Next, that shared diagram gets an episode of its own:
+
+60
+00:03:18,021 --> 00:03:19,934
+What is a Color Pipeline?

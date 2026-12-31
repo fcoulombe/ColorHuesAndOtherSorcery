@@ -1,0 +1,195 @@
+1
+00:00:00,000 --> 00:00:03,740
+O episódio anterior deixou você com um espaço de trabalho —
+
+2
+00:00:03,740 --> 00:00:08,500
+um lar declarado e único onde a matemática acontece, escolhido uma vez e estrutural.
+
+3
+00:00:08,500 --> 00:00:14,500
+Este episódio pergunta que tipo de números merecem viver e ser trabalhados ali.
+
+4
+00:00:14,500 --> 00:00:17,846
+A resposta são os números referenciados à cena:
+
+5
+00:00:17,846 --> 00:00:23,283
+valores proporcionais à luz da própria cena, não ao brilho de uma tela.
+
+6
+00:00:23,283 --> 00:00:28,450
+Uma lâmpada fraca, uma janela brilhante e o sol mantêm suas proporções reais,
+
+7
+00:00:28,450 --> 00:00:34,413
+de modo que uma fonte mil vezes mais brilhante ganha um valor mil vezes maior.
+
+8
+00:00:34,413 --> 00:00:35,830
+Os valores são lineares,
+
+9
+00:00:35,830 --> 00:00:41,500
+o que significa que dobrar a luz da cena dobra exatamente o número que a descreve.
+
+10
+00:00:41,500 --> 00:00:44,124
+E eles são ilimitados, sem teto fixo,
+
+11
+00:00:44,124 --> 00:00:48,996
+de modo que os brilhos mais intensos podem subir muito acima de um
+
+12
+00:00:48,996 --> 00:00:50,870
+e continuar distintos entre si.
+
+13
+00:00:51,570 --> 00:00:57,418
+O outro tipo de número não descreve a cena, mas uma tela em particular.
+
+14
+00:00:57,418 --> 00:01:00,426
+Os valores referenciados à exibição são limitados,
+
+15
+00:01:00,426 --> 00:01:03,433
+espremidos no intervalo de zero a um
+
+16
+00:01:03,433 --> 00:01:06,440
+que um único dispositivo consegue realmente mostrar.
+
+17
+00:01:06,440 --> 00:01:12,309
+O espécime cotidiano é a fotografia sRGB que está no seu celular.
+
+18
+00:01:12,309 --> 00:01:15,887
+A aparência dela já vem pronta, porque contraste,
+
+19
+00:01:15,887 --> 00:01:19,465
+brilho e uma renderização escolhida foram todos decididos
+
+20
+00:01:19,465 --> 00:01:24,831
+quando o arquivo foi criado, por quem quer que o tenha criado.
+
+21
+00:01:24,831 --> 00:01:29,219
+Tudo o que passa do teto não tem para onde ir,
+
+22
+00:01:29,219 --> 00:01:34,005
+então os brilhos cortam e achatam em um branco único e idêntico.
+
+23
+00:01:34,005 --> 00:01:37,494
+É um bom jeito de entregar uma imagem terminada,
+
+24
+00:01:37,494 --> 00:01:40,983
+e um mau lugar para continuar fazendo trabalho inacabado.
+
+25
+00:01:41,686 --> 00:01:44,257
+Trabalhe referenciado à cena, em vez disso,
+
+26
+00:01:44,257 --> 00:01:48,664
+e a aritmética se comporta como a própria luz no mundo real.
+
+27
+00:01:48,664 --> 00:01:55,339
+Acenda uma segunda lâmpada idêntica, e cada valor que ela toca dobra — nem mais,
+
+28
+00:01:55,339 --> 00:01:56,229
+nem menos.
+
+29
+00:01:56,229 --> 00:01:59,761
+A exposição vira a operação mais limpa do prédio:
+
+30
+00:01:59,761 --> 00:02:04,077
+uma única multiplicação que desloca a cena inteira de uma vez.
+
+31
+00:02:04,077 --> 00:02:05,979
+A composição mantém sua margem,
+
+32
+00:02:05,979 --> 00:02:11,686
+porque as camadas podem se somar além de um sem destruir os brilhos que carregam.
+
+33
+00:02:11,686 --> 00:02:13,858
+A gradação também mantém essa margem,
+
+34
+00:02:13,858 --> 00:02:18,202
+já que um valor acima de um é informação para gastar depois,
+
+35
+00:02:18,202 --> 00:02:20,012
+não um erro para corrigir.
+
+36
+00:02:20,012 --> 00:02:23,784
+A renderização para uma tela em particular acontece então uma única vez,
+
+37
+00:02:23,784 --> 00:02:27,556
+bem no final, a partir de números que ainda descrevem a cena.
+
+38
+00:02:28,260 --> 00:02:32,519
+Você já encontrou espaços referenciados à cena nesta série,
+
+39
+00:02:32,519 --> 00:02:34,412
+talvez sem nunca nomeá-los.
+
+40
+00:02:34,412 --> 00:02:40,480
+O ACEScg, o espaço de trabalho do cinema, é referenciado à cena, e o scRGB também,
+
+41
+00:02:40,480 --> 00:02:44,651
+o formato de ponto flutuante criado para a alta faixa dinâmica.
+
+42
+00:02:44,651 --> 00:02:49,631
+A codificação de arquivo por trás da família, o ACES2065-1,
+
+43
+00:02:49,631 --> 00:02:55,108
+foi projetada para guardar a própria cena, não uma renderização dela.
+
+44
+00:02:55,108 --> 00:03:00,265
+No OCIO, os espaços de trabalho carregam o papel scene_linear,
+
+45
+00:03:00,265 --> 00:03:04,390
+a mesma ideia com um rótulo de configuração.
+
+46
+00:03:04,390 --> 00:03:09,820
+Cada ferramenta deste apêndice mantém seu trabalho referenciado à cena, e é por isso
+
+47
+00:03:09,820 --> 00:03:14,086
+que um único diagrama compartilhado pode descrever todas elas com honestidade.
+
+48
+00:03:14,086 --> 00:03:17,985
+A seguir, esse diagrama compartilhado ganha um episódio só dele:
+
+49
+00:03:17,985 --> 00:03:19,934
+What is a Color Pipeline?

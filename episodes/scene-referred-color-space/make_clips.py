@@ -312,8 +312,13 @@ def _ladder(im, dr, vals, x0=150, y0=170, row_h=110, bar_x=430, bar_max=620,
         bw = 60 + bar_max * _log_frac(v)
         dr.rounded_rectangle((bar_x, y + 12, bar_x + bw, y + 52), 8,
                              fill=mix(BG, GOLD, alpha), outline=mix(BG, EDGE, alpha), width=2)
-        text_a(im, (bar_x + bw + 22, y + 32), f"Value {v:g}{suffix}",
-               _fit_font(True, 25, f"Value {v:g}{suffix}", 300), FG, alpha, anchor="lm")
+        lab = f"Value {v:g}{suffix}"
+        font = _fit_font(True, 25, lab, 300)
+        tw = dr.textlength(lab, font=font)
+        if bar_x + bw + 22 + tw <= 1255:
+            text_a(im, (bar_x + bw + 22, y + 32), lab, font, FG, alpha, anchor="lm")
+        else:  # long bar + long label: sit inside the bar, right-aligned
+            text_a(im, (bar_x + bw - 14, y + 32), lab, font, (18, 18, 22), alpha, anchor="rm")
 
 
 # ==================================================================
@@ -357,7 +362,7 @@ def beat1(t):
             dr.line((x, y - 14, x, y + 14), fill=FG, width=3)
             text_a(im, (x, y - 48), lab, FB(26), FG, 1.0, anchor="mm")
         dr.line((110, y - 90, 110, y + 90), fill=RED, width=4)
-        text_a(im, (110, y + 130), "Where Displays Stop", FB(22), RED, 1.0, anchor="mm")
+        text_a(im, (118, y + 130), "Where Displays Stop", FB(22), RED, 1.0, anchor="lm")
         _paste_band(im, 1.0)
         text_a(im, (W / 2, 596), "Unbounded — No Fixed Ceiling",
                FB(31), FG, 1.0, anchor="mm")

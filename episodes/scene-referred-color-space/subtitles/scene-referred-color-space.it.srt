@@ -1,0 +1,207 @@
+1
+00:00:00,000 --> 00:00:03,542
+L'episodio precedente vi ha lasciato uno spazio di lavoro —
+
+2
+00:00:03,542 --> 00:00:08,500
+una casa dichiarata e unica dove avviene la matematica, scelta una volta e portante.
+
+3
+00:00:08,500 --> 00:00:14,500
+Questo episodio chiede quali numeri meritino di viverci e di esservi lavorati.
+
+4
+00:00:14,500 --> 00:00:17,846
+La risposta sono i numeri riferiti alla scena:
+
+5
+00:00:17,846 --> 00:00:20,774
+valori proporzionali alla luce della scena stessa,
+
+6
+00:00:20,774 --> 00:00:23,283
+non alla luminosità di uno schermo.
+
+7
+00:00:23,283 --> 00:00:28,848
+Una lampada fioca, una finestra luminosa e il sole conservano i loro rapporti reali,
+
+8
+00:00:28,848 --> 00:00:34,015
+così una sorgente mille volte più luminosa guadagna un valore mille volte più
+
+9
+00:00:34,015 --> 00:00:34,413
+grande.
+
+10
+00:00:34,413 --> 00:00:35,830
+I valori sono lineari,
+
+11
+00:00:35,830 --> 00:00:40,437
+il che significa che raddoppiare la luce nella scena raddoppia esattamente il numero
+
+12
+00:00:40,437 --> 00:00:41,500
+che la descrive.
+
+13
+00:00:41,500 --> 00:00:44,233
+E sono illimitati, senza un tetto fisso,
+
+14
+00:00:44,233 --> 00:00:48,137
+così le luci più intense possono salire ben oltre uno
+
+15
+00:00:48,137 --> 00:00:50,870
+e restare distinte le une dalle altre.
+
+16
+00:00:51,570 --> 00:00:57,418
+L'altro tipo di numero non descrive la scena, ma uno schermo in particolare.
+
+17
+00:00:57,418 --> 00:01:03,283
+I valori riferiti al display sono limitati, compressi nell'intervallo da zero a uno
+
+18
+00:01:03,283 --> 00:01:06,440
+che un singolo dispositivo può davvero mostrare.
+
+19
+00:01:06,440 --> 00:01:12,309
+L'esemplare quotidiano è la fotografia sRGB che sta sul vostro telefono.
+
+20
+00:01:12,309 --> 00:01:15,541
+Il suo aspetto è già fissato, perché contrasto,
+
+21
+00:01:15,541 --> 00:01:19,176
+luminosità e un rendering scelto sono stati tutti decisi
+
+22
+00:01:19,176 --> 00:01:24,831
+quando il file è stato creato, da chiunque o qualunque cosa lo abbia creato.
+
+23
+00:01:24,831 --> 00:01:28,501
+Tutto ciò che supera il tetto non ha dove andare,
+
+24
+00:01:28,501 --> 00:01:34,005
+così le alte luci si tagliano e si appiattiscono in un bianco unico e identico.
+
+25
+00:01:34,005 --> 00:01:37,107
+È un buon modo per consegnare un'immagine finita,
+
+26
+00:01:37,107 --> 00:01:40,983
+e un brutto posto per continuare un lavoro non finito.
+
+27
+00:01:41,686 --> 00:01:43,867
+Lavorate riferiti alla scena, invece,
+
+28
+00:01:43,867 --> 00:01:48,664
+e l'aritmetica si comporta come la luce stessa nel mondo reale.
+
+29
+00:01:48,664 --> 00:01:55,283
+Accendete una seconda lampada identica, e ogni valore che tocca raddoppia — né più,
+
+30
+00:01:55,283 --> 00:01:56,229
+né meno.
+
+31
+00:01:56,229 --> 00:01:59,172
+L'esposizione diventa l'operazione più pulita dell'edificio:
+
+32
+00:01:59,172 --> 00:02:04,077
+una sola moltiplicazione che sposta l'intera scena in una volta.
+
+33
+00:02:04,077 --> 00:02:06,360
+Il compositing conserva il suo margine,
+
+34
+00:02:06,360 --> 00:02:10,925
+perché i livelli possono sommarsi oltre uno senza distruggere le alte luci
+
+35
+00:02:10,925 --> 00:02:11,686
+che trasportano.
+
+36
+00:02:11,686 --> 00:02:14,461
+Anche la correzione del colore conserva quel margine,
+
+37
+00:02:14,461 --> 00:02:18,278
+poiché un valore sopra uno è informazione da spendere più tardi,
+
+38
+00:02:18,278 --> 00:02:20,012
+non un errore da correggere.
+
+39
+00:02:20,012 --> 00:02:24,127
+Il rendering per uno schermo in particolare avviene allora una sola volta,
+
+40
+00:02:24,127 --> 00:02:27,556
+proprio alla fine, da numeri che descrivono ancora la scena.
+
+41
+00:02:28,260 --> 00:02:32,654
+Avete già incontrato spazi riferiti alla scena in questa serie,
+
+42
+00:02:32,654 --> 00:02:34,412
+forse senza mai nominarli.
+
+43
+00:02:34,412 --> 00:02:40,713
+ACEScg, lo spazio di lavoro del cinema, è riferito alla scena, e lo è anche scRGB,
+
+44
+00:02:40,713 --> 00:02:44,651
+il formato in virgola mobile creato per l'alta gamma dinamica.
+
+45
+00:02:44,651 --> 00:02:48,834
+La codifica di archivio dietro la famiglia, ACES2065-1,
+
+46
+00:02:48,834 --> 00:02:55,108
+è stata progettata per custodire la scena stessa, non un suo rendering.
+
+47
+00:02:55,108 --> 00:03:00,568
+In OCIO, gli spazi di lavoro portano il ruolo scene_linear,
+
+48
+00:03:00,568 --> 00:03:04,390
+la stessa idea con un'etichetta di configurazione.
+
+49
+00:03:04,390 --> 00:03:09,044
+Ogni strumento di questa appendice mantiene il suo lavoro riferito alla scena,
+
+50
+00:03:09,044 --> 00:03:14,086
+ed è per questo che un solo diagramma condiviso può descriverli tutti onestamente.
+
+51
+00:03:14,086 --> 00:03:17,845
+Poi, quel diagramma condiviso riceve un episodio tutto suo:
+
+52
+00:03:17,845 --> 00:03:19,934
+What is a Color Pipeline?
