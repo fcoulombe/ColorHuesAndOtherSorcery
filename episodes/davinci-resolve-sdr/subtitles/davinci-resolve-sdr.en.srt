@@ -1,0 +1,263 @@
+1
+00:00:00,000 --> 00:00:03,935
+The pipeline from the previous episode — identify the input,
+
+2
+00:00:03,935 --> 00:00:06,848
+work in one space, render for the output —
+
+3
+00:00:06,848 --> 00:00:10,804
+stops being a diagram and becomes a program.
+
+4
+00:00:10,804 --> 00:00:14,370
+DaVinci Resolve began life as a color grading system,
+
+5
+00:00:14,370 --> 00:00:18,152
+and grading is where color management stops being a
+
+6
+00:00:18,152 --> 00:00:19,413
+theory.
+
+7
+00:00:19,413 --> 00:00:22,804
+The unmanaged way is a quiet chaos:
+
+8
+00:00:22,804 --> 00:00:26,152
+every clip sits in its own camera's encoding,
+
+9
+00:00:26,152 --> 00:00:28,609
+the colorist grades what the monitor shows,
+
+10
+00:00:28,609 --> 00:00:33,130
+and a different screen turns the grade into a rumor.
+
+11
+00:00:33,130 --> 00:00:37,261
+Resolve's answer is to manage the whole project from a single
+
+12
+00:00:37,261 --> 00:00:38,870
+settings page.
+
+13
+00:00:38,870 --> 00:00:40,804
+Switch on Resolve Color Management,
+
+14
+00:00:40,804 --> 00:00:44,696
+and it takes over the three conversions every managed
+
+15
+00:00:44,696 --> 00:00:46,391
+pipeline needs.
+
+16
+00:00:46,391 --> 00:00:50,891
+The colorist meets them as three menus — input color space,
+
+17
+00:00:50,891 --> 00:00:54,609
+timeline color space, output color space —
+
+18
+00:00:54,609 --> 00:00:57,087
+and those three menus decide everything.
+
+19
+00:00:57,839 --> 00:01:01,774
+The middle menu matters most: the timeline color space,
+
+20
+00:01:01,774 --> 00:01:05,382
+the single working space the whole film is graded in,
+
+21
+00:01:05,382 --> 00:01:07,317
+whatever the cameras were.
+
+22
+00:01:07,317 --> 00:01:12,317
+Its default is Resolve's own space, introduced in 2020:
+
+23
+00:01:12,317 --> 00:01:17,187
+DaVinci Wide Gamut, held in its companion log-style encoding,
+
+24
+00:01:17,187 --> 00:01:19,165
+DaVinci Intermediate.
+
+25
+00:01:19,165 --> 00:01:22,882
+The gamut was built larger than what cameras can capture,
+
+26
+00:01:22,882 --> 00:01:27,187
+so footage from any source fits inside it without clipping.
+
+27
+00:01:27,187 --> 00:01:31,317
+The encoding spreads values the way grading tools like to feel
+
+28
+00:01:31,317 --> 00:01:31,904
+them,
+
+29
+00:01:31,904 --> 00:01:36,687
+keeping shadows and highlights workable across a wide range.
+
+30
+00:01:36,687 --> 00:01:40,839
+Every node, wheel, and curve works in that space,
+
+31
+00:01:40,839 --> 00:01:44,361
+so a timeline cut from five cameras behaves like one
+
+32
+00:01:44,361 --> 00:01:45,578
+camera.
+
+33
+00:01:45,578 --> 00:01:49,382
+And because the tools are color-space aware, a qualifier
+
+34
+00:01:49,382 --> 00:01:53,535
+or a window behaves the same way on every camera's footage.
+
+35
+00:01:54,236 --> 00:01:57,432
+What goes in is decided clip by clip.
+
+36
+00:01:57,432 --> 00:02:01,171
+Resolve reads the camera metadata where it can —
+
+37
+00:02:01,171 --> 00:02:06,540
+this clip is an ARRI log encoding, that one is a Sony one —
+
+38
+00:02:06,540 --> 00:02:10,823
+and the colorist corrects the tag by hand where it cannot.
+
+39
+00:02:10,823 --> 00:02:15,432
+Nothing is converted twice, and nothing is converted silently:
+
+40
+00:02:15,432 --> 00:02:19,497
+for every clip, the colorist can see the space it arrived in
+
+41
+00:02:19,497 --> 00:02:22,388
+and the space it is graded in.
+
+42
+00:02:22,388 --> 00:02:26,236
+Those two facts are the ones the unmanaged workflow never
+
+43
+00:02:26,236 --> 00:02:28,323
+wrote down anywhere.
+
+44
+00:02:28,323 --> 00:02:31,432
+What comes out is decided deliberately:
+
+45
+00:02:31,432 --> 00:02:34,062
+the output color space names the deliverable,
+
+46
+00:02:34,062 --> 00:02:40,171
+and for SDR work that deliverable is a Rec.709 screen.
+
+47
+00:02:40,171 --> 00:02:44,932
+Input, timeline, output: three declared answers,
+
+48
+00:02:44,932 --> 00:02:47,736
+checked in that order at every project setup.
+
+49
+00:02:48,435 --> 00:02:51,478
+Mastering, in this room, means choosing the screen —
+
+50
+00:02:51,478 --> 00:02:54,065
+and choosing it last.
+
+51
+00:02:54,065 --> 00:02:57,500
+The grade itself is never baked to a screen:
+
+52
+00:02:57,500 --> 00:03:00,674
+the colorist's decisions live in the timeline space,
+
+53
+00:03:00,674 --> 00:03:03,044
+above any deliverable.
+
+54
+00:03:03,044 --> 00:03:04,326
+Change the output menu,
+
+55
+00:03:04,326 --> 00:03:08,413
+and Resolve re-renders every decision for the new screen,
+
+56
+00:03:08,413 --> 00:03:12,218
+while the grade stays exactly as it was.
+
+57
+00:03:12,218 --> 00:03:15,892
+So one graded timeline can be rendered for television,
+
+58
+00:03:15,892 --> 00:03:18,174
+for the web, and for a phone,
+
+59
+00:03:18,174 --> 00:03:21,565
+each version rendered from the same decisions.
+
+60
+00:03:21,565 --> 00:03:24,022
+Resolve can also speak Aces instead,
+
+61
+00:03:24,022 --> 00:03:28,022
+or let the colorist build it as a sandwich of nodes —
+
+62
+00:03:28,022 --> 00:03:31,739
+input transform, grade, output transform.
+
+63
+00:03:31,739 --> 00:03:36,544
+Three ways to hold it, one architecture: identify the source,
+
+64
+00:03:36,544 --> 00:03:40,631
+work in one honest space, render at the end.
+
+65
+00:03:40,631 --> 00:03:44,131
+Next, the same room with a brighter screen:
+
+66
+00:03:44,131 --> 00:03:46,892
+What is HDR in DaVinci Resolve?

@@ -1,0 +1,227 @@
+1
+00:00:00,000 --> 00:00:02,348
+Se supone que el blanco es el techo.
+
+2
+00:00:02,348 --> 00:00:05,372
+En una textura ordinaria, uno es el techo:
+
+3
+00:00:05,372 --> 00:00:08,397
+no se puede escribir ningún valor más brillante,
+
+4
+00:00:08,397 --> 00:00:11,043
+porque los números simplemente se detienen ahí.
+
+5
+00:00:11,043 --> 00:00:15,174
+Pero algunas superficies no están hechas para detenerse en el blanco.
+
+6
+00:00:15,174 --> 00:00:19,211
+Un letrero emisivo, un filamento incandescente, una puerta de horno:
+
+7
+00:00:19,211 --> 00:00:22,441
+son fuentes de luz que llevan una textura,
+
+8
+00:00:22,441 --> 00:00:26,478
+y en la escena eclipsan todo lo que las rodea.
+
+9
+00:00:26,478 --> 00:00:31,522
+Una textura que no puede pasar de uno no puede describirlas con honestidad.
+
+10
+00:00:31,522 --> 00:00:35,131
+Substance Painter da a esos valores un lugar donde vivir:
+
+11
+00:00:35,131 --> 00:00:36,935
+el almacenamiento en coma flotante,
+
+12
+00:00:36,935 --> 00:00:42,348
+donde el techo se levanta y un valor puede ser dos, o cuatro, o dieciséis.
+
+13
+00:00:42,348 --> 00:00:46,133
+Y el pintor ya trabaja bajo una luz brillante:
+
+14
+00:00:46,133 --> 00:00:49,917
+Painter ilumina su ventana con mapas de entorno HDR,
+
+15
+00:00:49,917 --> 00:00:54,543
+cuyo espacio de color puede anularse cuando un mapa lo necesita.
+
+16
+00:00:55,243 --> 00:01:00,515
+Un valor más allá de uno solo significa algo si todos están de acuerdo en lo
+
+17
+00:01:00,515 --> 00:01:01,504
+que uno significa.
+
+18
+00:01:01,504 --> 00:01:04,112
+Ese acuerdo es el espacio de trabajo:
+
+19
+00:01:04,112 --> 00:01:08,957
+el espacio declarado donde los números de la textura viven mientras ocurre el
+
+20
+00:01:08,957 --> 00:01:09,330
+trabajo.
+
+21
+00:01:09,330 --> 00:01:14,083
+Los ajustes de Painter mantienen las puertas etiquetadas por separado para cada tipo
+
+22
+00:01:14,083 --> 00:01:17,374
+de imagen: los archivos de ocho bits, dieciséis bits
+
+23
+00:01:17,374 --> 00:01:21,762
+y coma flotante llevan cada uno sus propios espacios de color predeterminados,
+
+24
+00:01:21,762 --> 00:01:23,591
+para importar y para exportar.
+
+25
+00:01:23,591 --> 00:01:27,126
+Elige una de las configuraciones Aces que Painter incluye,
+
+26
+00:01:27,126 --> 00:01:31,839
+y el espacio de trabajo es ACEScg — referido a la escena,
+
+27
+00:01:31,839 --> 00:01:34,588
+en el sentido que este apéndice estableció:
+
+28
+00:01:34,588 --> 00:01:40,873
+los valores son proporcionales a la luz en la escena, no al brillo en una pantalla.
+
+29
+00:01:40,873 --> 00:01:45,091
+Así que un valor de cuatro en la textura no es un truco de visualización.
+
+30
+00:01:45,091 --> 00:01:50,178
+Los valores pintados son valores de escena, y cuatro significa cuatro veces la luz.
+
+31
+00:01:50,873 --> 00:01:53,665
+El almacenamiento es solo la mitad de la promesa;
+
+32
+00:01:53,665 --> 00:01:55,525
+los valores todavía tienen que salir.
+
+33
+00:01:55,525 --> 00:01:58,986
+Exporta la textura como un archivo ordinario de ocho bits
+
+34
+00:01:58,986 --> 00:02:05,214
+y el rango se recorta en la puerta: todo lo que pasa de uno se aplana a blanco,
+
+35
+00:02:05,214 --> 00:02:07,982
+y el brillo que el pintor almacenó desaparece.
+
+36
+00:02:07,982 --> 00:02:13,687
+Expórtala en coma flotante — EXR está entre los formatos que Painter ofrece —
+
+37
+00:02:13,687 --> 00:02:19,391
+y los valores lineales de escena viajan intactos, valores más allá de uno incluidos,
+
+38
+00:02:19,391 --> 00:02:22,243
+listos para el renderizador que los gastará.
+
+39
+00:02:22,243 --> 00:02:24,808
+El significado viaja con ellos, también.
+
+40
+00:02:24,808 --> 00:02:29,274
+Los ajustes de exportación de Painter llevan una palabra clave de espacio de color
+
+41
+00:02:29,274 --> 00:02:34,059
+que escribe el espacio de color de la exportación en el propio nombre del archivo,
+
+42
+00:02:34,059 --> 00:02:36,292
+de modo que el archivo llega etiquetado:
+
+43
+00:02:36,292 --> 00:02:39,482
+nada de adivinar aguas abajo lo que significan sus números.
+
+44
+00:02:40,187 --> 00:02:43,185
+Painter es la última herramienta de este apéndice,
+
+45
+00:02:43,185 --> 00:02:48,057
+y respondió las mismas tres preguntas que enfrentó cada herramienta antes que ella.
+
+46
+00:02:48,057 --> 00:02:50,796
+¿Qué entra, y en qué espacio?
+
+47
+00:02:50,796 --> 00:02:52,491
+¿Dónde ocurre el trabajo?
+
+48
+00:02:52,491 --> 00:02:55,252
+¿Qué sale, y en qué espacio?
+
+49
+00:02:55,252 --> 00:03:00,477
+Resolve las respondió en una página de ajustes, Blender en sus menús de vista,
+
+50
+00:03:00,477 --> 00:03:03,089
+Unreal y Unity dentro de sus motores,
+
+51
+00:03:03,089 --> 00:03:06,448
+y Painter en sus ajustes de proyecto y exportación.
+
+52
+00:03:06,448 --> 00:03:08,334
+Cinco interfaces, una arquitectura —
+
+53
+00:03:08,334 --> 00:03:12,483
+y una biblioteca que puede llevar las respuestas entre todas ellas,
+
+54
+00:03:12,483 --> 00:03:14,369
+de modo que una textura,
+
+55
+00:03:14,369 --> 00:03:18,895
+un renderizado y una corrección pueden cruzar de herramienta en herramienta sin
+
+56
+00:03:18,895 --> 00:03:21,535
+que el significado se desplace en tránsito.
+
+57
+00:03:21,535 --> 00:03:27,926
+Esa biblioteca es el tema del episodio final de la serie: ¿Qué es OpenColorIO?

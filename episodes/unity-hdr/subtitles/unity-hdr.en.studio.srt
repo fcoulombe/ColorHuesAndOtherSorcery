@@ -1,0 +1,247 @@
+1
+00:00:10,000 --> 00:00:12,761
+Long before any television could show it,
+
+2
+00:00:12,761 --> 00:00:16,043
+a Unity camera was already rendering it.
+
+3
+00:00:16,043 --> 00:00:18,739
+Turn on HDR on the camera —
+
+4
+00:00:18,739 --> 00:00:21,565
+a setting the engine has carried for years —
+
+5
+00:00:21,565 --> 00:00:25,522
+and the scene stops being stored in tidy numbers between zero
+
+6
+00:00:25,522 --> 00:00:26,804
+and one.
+
+7
+00:00:26,804 --> 00:00:30,717
+It lands in a floating-point buffer, where a sun,
+
+8
+00:00:30,717 --> 00:00:36,804
+a spark or a headlight can hold a value of four, or sixteen, or more.
+
+9
+00:00:36,804 --> 00:00:38,457
+Nothing is clipped at white,
+
+10
+00:00:38,457 --> 00:00:42,565
+because nothing has been asked to fit a screen yet.
+
+11
+00:00:42,565 --> 00:00:45,565
+That headroom is what bloom feeds on:
+
+12
+00:00:45,565 --> 00:00:49,848
+the glow around a bright light is computed from exactly the
+
+13
+00:00:49,848 --> 00:00:52,543
+values that spill past one.
+
+14
+00:00:52,543 --> 00:00:55,630
+Rendering bright was never the new part.
+
+15
+00:00:55,630 --> 00:00:59,196
+The new part is a screen that can finally take delivery.
+
+16
+00:00:59,899 --> 00:01:04,029
+So what has the tonemapper been doing with all that range?
+
+17
+00:01:04,029 --> 00:01:07,856
+Compressing it — politely, and by design.
+
+18
+00:01:07,856 --> 00:01:10,964
+A tonemapping curve takes the open-ended scene
+
+19
+00:01:10,964 --> 00:01:16,247
+and folds it down until its brightest value fits inside the one
+
+20
+00:01:16,247 --> 00:01:19,182
+an SDR screen can show.
+
+21
+00:01:19,182 --> 00:01:22,116
+Highlights roll off instead of clipping;
+
+22
+00:01:22,116 --> 00:01:27,356
+midtones keep their spacing; the picture survives, smaller.
+
+23
+00:01:27,356 --> 00:01:30,812
+That is why the curve is best understood as an exit:
+
+24
+00:01:30,812 --> 00:01:35,203
+it is the last translation between the scene as computed
+
+25
+00:01:35,203 --> 00:01:38,334
+and the screen as built.
+
+26
+00:01:38,334 --> 00:01:39,769
+Every Unity project
+
+27
+00:01:39,769 --> 00:01:43,986
+that ever shipped on an ordinary monitor left through it.
+
+28
+00:01:43,986 --> 00:01:48,008
+HDR output does not retire the tonemapper.
+
+29
+00:01:48,008 --> 00:01:51,638
+It gives the exit a second, much wider door.
+
+30
+00:01:52,342 --> 00:01:54,885
+The wide door is a player setting.
+
+31
+00:01:54,885 --> 00:01:57,451
+In the high definition render pipeline,
+
+32
+00:01:57,451 --> 00:02:01,103
+you tick Use Display in HDR Mode;
+
+33
+00:02:01,103 --> 00:02:04,103
+current versions split it into allowing HDR
+
+34
+00:02:04,103 --> 00:02:07,712
+and using the HDR display output,
+
+35
+00:02:07,712 --> 00:02:12,429
+and the universal render pipeline offers its own Allow HDR Display
+
+36
+00:02:12,429 --> 00:02:13,625
+Output.
+
+37
+00:02:13,625 --> 00:02:17,385
+One prerequisite stands guard over all of them:
+
+38
+00:02:17,385 --> 00:02:21,016
+the project must run in the linear color space —
+
+39
+00:02:21,016 --> 00:02:24,451
+gamma projects are simply not offered the door.
+
+40
+00:02:24,451 --> 00:02:25,907
+And once through it,
+
+41
+00:02:25,907 --> 00:02:28,885
+tonemapping stops thinking in fractions of one
+
+42
+00:02:28,885 --> 00:02:31,364
+and starts thinking in nits.
+
+43
+00:02:31,364 --> 00:02:34,646
+Three anchors set the scale: paper white,
+
+44
+00:02:34,646 --> 00:02:37,994
+the minimum brightness, and the maximum brightness —
+
+45
+00:02:37,994 --> 00:02:40,168
+read from the display when it reports them,
+
+46
+00:02:40,168 --> 00:02:42,690
+or set by hand when it does not.
+
+47
+00:02:43,391 --> 00:02:45,195
+That is the negotiation.
+
+48
+00:02:45,195 --> 00:02:48,087
+The engine offers two tonemapping modes for the
+
+49
+00:02:48,087 --> 00:02:50,326
+bright output: Neutral,
+
+50
+00:02:50,326 --> 00:02:55,065
+which reduces the range following the BT.2390 method by
+
+51
+00:02:55,065 --> 00:02:57,000
+default, and ACES,
+
+52
+00:02:57,000 --> 00:03:00,913
+with fixed presets aimed at displays peaking at one
+
+53
+00:03:00,913 --> 00:03:04,761
+thousand, two thousand or four thousand nits.
+
+54
+00:03:04,761 --> 00:03:08,956
+Whichever mode you choose, everyday brightness stays calm:
+
+55
+00:03:08,956 --> 00:03:13,239
+unlit materials and the user interface sit at paper white,
+
+56
+00:03:13,239 --> 00:03:17,304
+so menus never flare because the scene's sun can.
+
+57
+00:03:17,304 --> 00:03:21,652
+And a screen that cannot do any of this is not abandoned —
+
+58
+00:03:21,652 --> 00:03:26,217
+the same build falls back to the tonemapped SDR presentation it
+
+59
+00:03:26,217 --> 00:03:28,065
+has always made.
+
+60
+00:03:28,065 --> 00:03:32,326
+Next, the paint tool — where color is not rendered live at all,
+
+61
+00:03:32,326 --> 00:03:36,695
+but brushed onto a surface for someone else's renderer.
+
+62
+00:03:36,695 --> 00:03:39,413
+What is SDR in Substance Painter?

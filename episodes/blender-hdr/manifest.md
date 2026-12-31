@@ -70,3 +70,15 @@ Pending (after build).
   manual before recording if Blender's major version moves.
 - No platform HDR-support claims anywhere, per the prep
   sheet's withheld item.
+
+## Build result (Dec 30, 2026, appendix wave)
+- Mac build OK (build_all.py, clone working tree, ffmpeg-full).
+- Final master: 228.200 s (under the 5:00 hard gate), exactly 8
+  subtitle streams muxed.
+- Staging package: files/publishing/staging/color-in-software-section/
+  ep165-blender-hdr/ — master + thumbnail + description + all 16
+  subtitle files; the 8 studio files byte-verified against a
+  +10.000 s shift of the plain set (English matches the episode's
+  own en.studio.srt).
+- Frame audit: intro card (title + section hue), every beat at
+  +1.0/+3.4 s, outro — clean.

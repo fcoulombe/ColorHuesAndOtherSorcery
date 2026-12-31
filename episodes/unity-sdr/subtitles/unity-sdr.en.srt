@@ -1,0 +1,251 @@
+1
+00:00:00,000 --> 00:00:02,674
+Every Unity project carries one setting
+
+2
+00:00:02,674 --> 00:00:06,370
+that quietly decides whether its colors are right,
+
+3
+00:00:06,370 --> 00:00:09,804
+and it is not a slider in the lighting panel.
+
+4
+00:00:09,804 --> 00:00:13,065
+It lives in the Player settings, under Other Settings,
+
+5
+00:00:13,065 --> 00:00:17,870
+in the Rendering section, and it is called Color Space.
+
+6
+00:00:17,870 --> 00:00:22,674
+It offers exactly two choices: Linear, and Gamma.
+
+7
+00:00:22,674 --> 00:00:23,304
+Pick one,
+
+8
+00:00:23,304 --> 00:00:27,326
+and you have told the engine how to read every texture,
+
+9
+00:00:27,326 --> 00:00:28,848
+how to do its lighting math,
+
+10
+00:00:28,848 --> 00:00:31,870
+and how to blend every overlapping light
+
+11
+00:00:31,870 --> 00:00:34,804
+and transparent surface for the project.
+
+12
+00:00:34,804 --> 00:00:38,891
+It is project-wide, applies before a single frame is drawn,
+
+13
+00:00:38,891 --> 00:00:44,065
+and changing it reinterprets the same assets differently.
+
+14
+00:00:44,065 --> 00:00:48,000
+Few single switches in any tool carry this much consequence.
+
+15
+00:00:48,709 --> 00:00:52,470
+In Linear, the engine works the way light works.
+
+16
+00:00:52,470 --> 00:00:55,405
+Textures are painted and photographed in gamma space,
+
+17
+00:00:55,405 --> 00:00:59,166
+where the stored numbers are compressed for display.
+
+18
+00:00:59,166 --> 00:01:02,100
+On the way in, the graphics hardware decodes them,
+
+19
+00:01:02,100 --> 00:01:08,013
+through its sRGB sampler, back into values proportional to light.
+
+20
+00:01:08,013 --> 00:01:12,274
+Lighting, shading and blending then happen in that linear space,
+
+21
+00:01:12,274 --> 00:01:15,535
+where the arithmetic is honest: add two lights,
+
+22
+00:01:15,535 --> 00:01:17,774
+and the brightness adds.
+
+23
+00:01:17,774 --> 00:01:21,252
+Blending is linear too, so overlapping transparencies
+
+24
+00:01:21,252 --> 00:01:24,709
+and glows mix the way light mixes.
+
+25
+00:01:24,709 --> 00:01:27,818
+In Gamma, none of that decoding happens.
+
+26
+00:01:27,818 --> 00:01:30,709
+Values are used exactly as stored,
+
+27
+00:01:30,709 --> 00:01:35,057
+yet the shader math still treats them as if they were linear.
+
+28
+00:01:35,057 --> 00:01:39,166
+The same scene is lit and blended in a nonlinear space,
+
+29
+00:01:39,166 --> 00:01:42,492
+and it looks different — not simply broken,
+
+30
+00:01:42,492 --> 00:01:46,361
+but systematically different, especially where lights overlap.
+
+31
+00:01:47,059 --> 00:01:51,950
+Linear only works if the engine knows which textures to decode,
+
+32
+00:01:51,950 --> 00:01:54,733
+and that knowledge lives one texture at a time,
+
+33
+00:01:54,733 --> 00:01:57,233
+in the import settings.
+
+34
+00:01:57,233 --> 00:02:03,124
+Every texture carries a checkbox labeled sRGB, Color Texture.
+
+35
+00:02:03,124 --> 00:02:05,689
+Leave it checked, the default for color,
+
+36
+00:02:05,689 --> 00:02:09,342
+and the sampler decodes that texture on the way in.
+
+37
+00:02:09,342 --> 00:02:13,798
+Clear it, and the texture bypasses the sampler entirely:
+
+38
+00:02:13,798 --> 00:02:17,124
+its values pass through raw, untouched.
+
+39
+00:02:17,124 --> 00:02:21,929
+That bypass is not an exception; it is the whole point for data.
+
+40
+00:02:21,929 --> 00:02:25,298
+A normal map, a roughness map, a mask —
+
+41
+00:02:25,298 --> 00:02:27,081
+none of these are color.
+
+42
+00:02:27,081 --> 00:02:29,972
+Their numbers describe direction, or surface,
+
+43
+00:02:29,972 --> 00:02:34,233
+or coverage, and decoding them would corrupt them.
+
+44
+00:02:34,233 --> 00:02:37,059
+Color goes through the door and is converted.
+
+45
+00:02:37,059 --> 00:02:39,189
+Data walks around it.
+
+46
+00:02:39,189 --> 00:02:43,776
+One small checkbox, per texture, guards which is which.
+
+47
+00:02:44,473 --> 00:02:47,777
+Working in linear creates a problem at the far end,
+
+48
+00:02:47,777 --> 00:02:52,973
+because no ordinary screen shows linear values directly.
+
+49
+00:02:52,973 --> 00:02:56,364
+So Unity holds the rendered result in floating point,
+
+50
+00:02:56,364 --> 00:02:59,603
+where bright values can pass one without clipping,
+
+51
+00:02:59,603 --> 00:03:03,190
+and converts only once, at the very end,
+
+52
+00:03:03,190 --> 00:03:05,386
+back toward the display.
+
+53
+00:03:05,386 --> 00:03:06,625
+In the render pipelines,
+
+54
+00:03:06,625 --> 00:03:09,864
+that last conversion is shaped by tonemapping,
+
+55
+00:03:09,864 --> 00:03:13,582
+and the pipelines offer named options for it,
+
+56
+00:03:13,582 --> 00:03:16,038
+among them Neutral and ACES,
+
+57
+00:03:16,038 --> 00:03:20,538
+each rolling the wide range down into what an SDR screen can
+
+58
+00:03:20,538 --> 00:03:21,669
+show.
+
+59
+00:03:21,669 --> 00:03:24,516
+Decode on the way in, work in linear,
+
+60
+00:03:24,516 --> 00:03:26,799
+convert once on the way out:
+
+61
+00:03:26,799 --> 00:03:30,538
+that is the whole SDR bargain in Unity.
+
+62
+00:03:30,538 --> 00:03:34,864
+Next, what happens when the screen itself can show more:
+
+63
+00:03:34,864 --> 00:03:36,712
+What is HDR in Unity?

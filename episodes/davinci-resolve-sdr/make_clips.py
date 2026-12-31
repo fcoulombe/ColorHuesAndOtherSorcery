@@ -466,7 +466,7 @@ def beat3(t):
                FB(27), FG, 1.0, anchor="mm")
     elif t < a[5]:
         _io_table(im, dr)
-        label(im, 1110, 90, "The Deliverable: a Rec. 709 Screen", hdr_gate(t), 22, col=GOLD)
+        label(im, 640, 90, "The Deliverable: a Rec. 709 Screen", hdr_gate(t), 22, col=GOLD)
     else:
         rows = [("Input", "Declared"), ("Timeline", "Declared"), ("Output", "Declared")]
         for i, (name, verdict) in enumerate(rows):

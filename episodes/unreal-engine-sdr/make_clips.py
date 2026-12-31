@@ -237,6 +237,12 @@ def filmic(x):
     x = np.maximum(x, 0)
     return np.clip(x * (2.51 * x + 0.03) / (x * (2.43 * x + 0.59) + 0.14), 0, 1)
 
+
+def gamma(x, p):
+    """Plain power curve: the display conversion a color texture
+    carries (sRGB in, converted to linear for the renderer)."""
+    return np.clip(np.maximum(x, 0) ** p, 0, 1)
+
 def to_img(arr):
     return Image.fromarray((np.clip(arr, 0, 1) * 255).astype(np.uint8), "RGB").convert("RGBA")
 

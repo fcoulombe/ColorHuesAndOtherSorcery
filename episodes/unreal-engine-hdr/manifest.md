@@ -78,3 +78,15 @@ Pending (after build).
   panels.NARR sentence counts [5, 6, 6, 6]. panels.py's own
   sentence_windows() still returns the 7 DISPLAY fragments for
   beat 3 — worth checking when timings are made post-record.
+
+## Build result (Dec 30, 2026, appendix wave)
+- Mac build OK (build_all.py, clone working tree, ffmpeg-full).
+- Final master: 215.400 s (under the 5:00 hard gate), exactly 8
+  subtitle streams muxed.
+- Staging package: files/publishing/staging/color-in-software-section/
+  ep167-unreal-engine-hdr/ — master + thumbnail + description + all 16
+  subtitle files; the 8 studio files byte-verified against a
+  +10.000 s shift of the plain set (English matches the episode's
+  own en.studio.srt).
+- Frame audit: intro card (title + section hue), every beat at
+  +1.0/+3.4 s, outro — clean.

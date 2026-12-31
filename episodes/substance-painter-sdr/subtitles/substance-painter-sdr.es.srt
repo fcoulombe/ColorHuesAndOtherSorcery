@@ -1,0 +1,227 @@
+1
+00:00:00,000 --> 00:00:04,334
+Substance Painter es donde las superficies de un modelo reciben su color:
+
+2
+00:00:04,334 --> 00:00:08,307
+la pintura desgastada de una máquina, el óxido en sus bordes,
+
+3
+00:00:08,307 --> 00:00:11,196
+el rojo exacto de una carcasa de plástico.
+
+4
+00:00:11,196 --> 00:00:16,043
+El pintor elige ese color a ojo, en un monitor, mirando la ventana gráfica.
+
+5
+00:00:16,043 --> 00:00:19,870
+Pero la textura no se queda en Painter.
+
+6
+00:00:19,870 --> 00:00:22,628
+Se exporta, se carga en un renderizador,
+
+7
+00:00:22,628 --> 00:00:26,174
+y la iluminan luces que el pintor nunca vio.
+
+8
+00:00:26,174 --> 00:00:31,891
+Así que los números elegidos bajo una interpretación se gastan bajo otra.
+
+9
+00:00:31,891 --> 00:00:36,360
+Si los dos programas no se ponen de acuerdo sobre lo que significan los valores,
+
+10
+00:00:36,360 --> 00:00:39,935
+el rojo que se aprobó no es el rojo que se renderiza.
+
+11
+00:00:39,935 --> 00:00:43,558
+Ese desacuerdo — silencioso, e incorporado en cada entrega —
+
+12
+00:00:43,558 --> 00:00:47,543
+es el problema que la gestión del color existe para eliminar.
+
+13
+00:00:48,274 --> 00:00:53,013
+Durante la mayor parte de su vida, Painter hizo una única suposición fija,
+
+14
+00:00:53,013 --> 00:00:57,752
+y hoy se conserva como un motor llamado Legacy — todavía el predeterminado.
+
+15
+00:00:57,752 --> 00:01:01,335
+Con Legacy, la gestión del color está predefinida:
+
+16
+00:01:01,335 --> 00:01:08,052
+las texturas de color se leen como sRGB, y el trabajo ocurre en sRGB lineal,
+
+17
+00:01:08,052 --> 00:01:13,426
+con la corrección gamma aplicada por las propias reglas integradas del programa.
+
+18
+00:01:13,426 --> 00:01:15,904
+No hay ninguna configuración que leer,
+
+19
+00:01:15,904 --> 00:01:20,035
+ni ningún archivo que declare lo que significan los números;
+
+20
+00:01:20,035 --> 00:01:22,100
+la suposición viene simplemente incorporada.
+
+21
+00:01:22,100 --> 00:01:27,055
+Para un pintor que trabaja solo, terminando en el mismo tipo de pantalla,
+
+22
+00:01:27,055 --> 00:01:27,817
+eso bastaba.
+
+23
+00:01:27,817 --> 00:01:32,402
+Pero en el momento en que una textura viaja — a una canalización de cine,
+
+24
+00:01:32,402 --> 00:01:35,764
+a un motor de juego, al renderizador de otro estudio —
+
+25
+00:01:35,764 --> 00:01:37,904
+una suposición no puede viajar con ella.
+
+26
+00:01:37,904 --> 00:01:39,231
+Una declaración sí puede.
+
+27
+00:01:39,932 --> 00:01:43,279
+Eso cambió en noviembre de dos mil veintiuno,
+
+28
+00:01:43,279 --> 00:01:47,046
+cuando llegó Painter siete punto cuatro llevando OCIO —
+
+29
+00:01:47,046 --> 00:01:51,649
+la versión dos de la biblioteca de configuración abierta con la
+
+30
+00:01:51,649 --> 00:01:53,323
+que termina este apéndice.
+
+31
+00:01:53,323 --> 00:02:00,049
+Desde esa versión, un proyecto elige su motor de gestión del color: Legacy, OCIO,
+
+32
+00:02:00,049 --> 00:02:02,932
+o el ACE propio de Adobe.
+
+33
+00:02:02,932 --> 00:02:07,286
+Elige OCIO, y el proyecto trabaja desde una configuración:
+
+34
+00:02:07,286 --> 00:02:12,608
+Adobe incluye una llamada Substance, cuyo espacio de trabajo es lineal;
+
+35
+00:02:12,608 --> 00:02:19,381
+dos configuraciones ACES — uno punto cero punto tres, y uno punto dos —
+
+36
+00:02:19,381 --> 00:02:22,284
+cuyo espacio de trabajo es ACEScg;
+
+37
+00:02:22,284 --> 00:02:25,671
+o una configuración personalizada del propio estudio.
+
+38
+00:02:25,671 --> 00:02:29,671
+Y la configuración elegida se guarda dentro del proyecto,
+
+39
+00:02:29,671 --> 00:02:34,561
+en su archivo config.ocio — la declaración viaja con el trabajo,
+
+40
+00:02:34,561 --> 00:02:38,562
+que es exactamente lo que Legacy no podía hacer.
+
+41
+00:02:39,261 --> 00:02:43,218
+Los canales de Painter se ordenan de antemano en dos tipos.
+
+42
+00:02:43,218 --> 00:02:47,626
+Los canales de color — color base, difuso, color de recubrimiento,
+
+43
+00:02:47,626 --> 00:02:51,633
+color de dispersión, color transmisivo — tienen gestión del color:
+
+44
+00:02:51,633 --> 00:02:55,239
+las transformaciones se aplican, porque sus números son color.
+
+45
+00:02:55,239 --> 00:02:59,788
+El resto son datos: rugosidad, metalicidad, el mapa de normales,
+
+46
+00:02:59,788 --> 00:03:01,152
+la oclusión ambiental.
+
+47
+00:03:01,152 --> 00:03:03,732
+Ninguna transformación de color los toca nunca,
+
+48
+00:03:03,732 --> 00:03:08,522
+porque un valor de rugosidad no es un color esperando a ser reinterpretado.
+
+49
+00:03:08,522 --> 00:03:09,675
+La ventana gráfica, también,
+
+50
+00:03:09,675 --> 00:03:12,555
+muestra el trabajo a través de una transformación de visualización
+
+51
+00:03:12,555 --> 00:03:14,283
+que se puede cambiar por vista.
+
+52
+00:03:14,283 --> 00:03:15,424
+Y al exportar,
+
+53
+00:03:15,424 --> 00:03:20,746
+el espacio de color de cada textura se ajusta por profundidad de bits —
+
+54
+00:03:20,746 --> 00:03:25,688
+y la palabra clave $colorSpace puede estampar ese espacio directamente en el nombre
+
+55
+00:03:25,688 --> 00:03:29,870
+del archivo exportado, para que el archivo anuncie su propio significado.
+
+56
+00:03:29,870 --> 00:03:34,334
+A continuación, el mismo pintor con las luces subidas al máximo:
+
+57
+00:03:34,334 --> 00:03:37,174
+¿Qué es el HDR en Substance Painter?

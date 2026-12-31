@@ -1,0 +1,211 @@
+1
+00:00:00,000 --> 00:00:03,922
+Todos os projectos Unity trazem uma definição que decide discretamente
+
+2
+00:00:03,922 --> 00:00:09,804
+se as suas cores estão certas, e não é um cursor no painel de iluminação.
+
+3
+00:00:09,804 --> 00:00:15,719
+Encontra-se nas definições do Player, em Other Settings, na secção Rendering,
+
+4
+00:00:15,719 --> 00:00:17,870
+e chama-se Color Space.
+
+5
+00:00:17,870 --> 00:00:22,674
+Oferece exactamente duas escolhas: Linear e Gamma.
+
+6
+00:00:22,674 --> 00:00:26,587
+Escolha-se uma, e disse-se ao motor como ler cada textura,
+
+7
+00:00:26,587 --> 00:00:31,282
+como fazer os seus cálculos de iluminação e como misturar cada luz
+
+8
+00:00:31,282 --> 00:00:34,804
+e cada superfície transparente que se sobreponham no projecto.
+
+9
+00:00:34,804 --> 00:00:40,096
+Aplica-se a todo o projecto, antes de ser desenhado um único fotograma,
+
+10
+00:00:40,096 --> 00:00:44,065
+e alterá-la reinterpreta os mesmos recursos de outra forma.
+
+11
+00:00:44,065 --> 00:00:48,000
+Poucos interruptores únicos, em qualquer ferramenta, acarretam tanta consequência.
+
+12
+00:00:48,709 --> 00:00:52,470
+Em Linear, o motor funciona da forma como a luz funciona.
+
+13
+00:00:52,470 --> 00:00:56,015
+As texturas são pintadas e fotografadas no espaço gama,
+
+14
+00:00:56,015 --> 00:00:59,166
+onde os números armazenados estão comprimidos para exibição.
+
+15
+00:00:59,166 --> 00:01:04,572
+À entrada, o hardware gráfico descodifica-as, através do seu amostrador sRGB,
+
+16
+00:01:04,572 --> 00:01:08,013
+de volta a valores proporcionais à luz.
+
+17
+00:01:08,013 --> 00:01:12,893
+A iluminação, o sombreamento e a mistura fazem-se então nesse espaço linear,
+
+18
+00:01:12,893 --> 00:01:17,774
+onde a aritmética é honesta: somem-se duas luzes, e o brilho soma-se.
+
+19
+00:01:17,774 --> 00:01:19,350
+A mistura também é linear,
+
+20
+00:01:19,350 --> 00:01:24,078
+pelo que as transparências e os brilhos sobrepostos se misturam da forma como a luz
+
+21
+00:01:24,078 --> 00:01:24,709
+se mistura.
+
+22
+00:01:24,709 --> 00:01:27,818
+Em Gamma, nada dessa descodificação acontece.
+
+23
+00:01:27,818 --> 00:01:30,713
+Os valores são utilizados exactamente como estão armazenados,
+
+24
+00:01:30,713 --> 00:01:35,057
+mas os cálculos dos shaders continuam a tratá-los como se fossem lineares.
+
+25
+00:01:35,057 --> 00:01:41,337
+A mesma cena é iluminada e misturada num espaço não linear, e fica diferente —
+
+26
+00:01:41,337 --> 00:01:43,849
+não simplesmente avariada, mas sistematicamente diferente,
+
+27
+00:01:43,849 --> 00:01:46,361
+sobretudo onde as luzes se sobrepõem.
+
+28
+00:01:47,059 --> 00:01:52,146
+O Linear só funciona se o motor souber que texturas descodificar,
+
+29
+00:01:52,146 --> 00:01:57,233
+e esse conhecimento vive textura a textura, nas definições de importação.
+
+30
+00:01:57,233 --> 00:02:03,124
+Cada textura traz uma caixa de verificação rotulada sRGB, Color Texture.
+
+31
+00:02:03,124 --> 00:02:06,026
+Deixe-a assinalada, a predefinição para a cor,
+
+32
+00:02:06,026 --> 00:02:09,342
+e o amostrador descodifica essa textura à entrada.
+
+33
+00:02:09,342 --> 00:02:13,720
+Desmarque-a, e a textura contorna por completo o amostrador:
+
+34
+00:02:13,720 --> 00:02:17,124
+os seus valores passam em bruto, intocados.
+
+35
+00:02:17,124 --> 00:02:21,929
+Esse contorno não é uma excepção; é todo o sentido para os dados.
+
+36
+00:02:21,929 --> 00:02:27,081
+Um mapa de normais, um mapa de rugosidade, uma máscara — nenhum deles é cor.
+
+37
+00:02:27,081 --> 00:02:32,445
+Os seus números descrevem direcção, ou superfície, ou cobertura,
+
+38
+00:02:32,445 --> 00:02:34,233
+e descodificá-los corrompê-los-ia.
+
+39
+00:02:34,233 --> 00:02:37,059
+A cor passa pela porta e é convertida.
+
+40
+00:02:37,059 --> 00:02:39,189
+Os dados contornam-na.
+
+41
+00:02:39,189 --> 00:02:43,776
+Uma caixinha, por textura, guarda qual é qual.
+
+42
+00:02:44,473 --> 00:02:48,723
+Trabalhar em linear cria um problema na outra extremidade,
+
+43
+00:02:48,723 --> 00:02:52,973
+porque nenhum ecrã comum mostra directamente os valores lineares.
+
+44
+00:02:52,973 --> 00:02:56,989
+Por isso, o Unity guarda o resultado renderizado em vírgula flutuante,
+
+45
+00:02:56,989 --> 00:03:00,640
+onde os valores brilhantes podem passar de um sem cortarem,
+
+46
+00:03:00,640 --> 00:03:05,386
+e converte apenas uma vez, mesmo no fim, de volta para o ecrã.
+
+47
+00:03:05,386 --> 00:03:09,755
+Nas linhas de renderização, essa última conversão é moldada pelo tonemapping,
+
+48
+00:03:09,755 --> 00:03:15,315
+e as linhas oferecem opções com nome para ela, entre elas Neutral e ACES,
+
+49
+00:03:15,315 --> 00:03:21,669
+cada uma dobrando a gama ampla para baixo até ao que um ecrã SDR consegue mostrar.
+
+50
+00:03:21,669 --> 00:03:26,547
+Descodificar à entrada, trabalhar em linear, converter uma vez à saída:
+
+51
+00:03:26,547 --> 00:03:30,538
+é esse todo o acordo do SDR no Unity.
+
+52
+00:03:30,538 --> 00:03:34,311
+Segue-se o que acontece quando o próprio ecrã consegue mostrar mais:
+
+53
+00:03:34,311 --> 00:03:36,712
+O que é o HDR no Unity?

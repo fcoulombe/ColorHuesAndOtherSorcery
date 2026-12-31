@@ -1,0 +1,219 @@
+1
+00:00:00,000 --> 00:00:02,043
+En février deux mille dix-sept,
+
+2
+00:00:02,043 --> 00:00:08,174
+Unreal Engine 4.15 a placé une courbe filmique au cœur de chaque jeu Unreal —
+
+3
+00:00:08,174 --> 00:00:12,261
+et il a construit les sorties lumineuses en même temps.
+
+4
+00:00:12,261 --> 00:00:16,532
+Le chemin de l'image passait par le mappeur de tons filmique,
+
+5
+00:00:16,532 --> 00:00:21,580
+et les notes de version préparaient des routes au-delà de l'écran standard :
+
+6
+00:00:21,580 --> 00:00:26,239
+une présentation HDR à mille nits, et une autre à deux mille.
+
+7
+00:00:26,239 --> 00:00:31,088
+La courbe filmique faisait décroître les hautes lumières en douceur au lieu de les
+
+8
+00:00:31,088 --> 00:00:31,435
+écrêter,
+
+9
+00:00:31,435 --> 00:00:35,245
+et les routes lumineuses supposaient des écrans capables d'utiliser la marge
+
+10
+00:00:35,245 --> 00:00:36,630
+que la courbe préservait.
+
+11
+00:00:36,630 --> 00:00:40,630
+L'image SDR n'a jamais été la seule destination.
+
+12
+00:00:40,630 --> 00:00:43,141
+C'était une sortie parmi d'autres depuis une scène
+
+13
+00:00:43,141 --> 00:00:47,222
+qui contenait bien plus de lumière que tout écran standard pouvait en montrer,
+
+14
+00:00:47,222 --> 00:00:50,989
+et les autres sorties étaient dessinées sur le plan dès le départ,
+
+15
+00:00:50,989 --> 00:00:53,500
+en attendant des écrans capables de les recevoir.
+
+16
+00:00:54,196 --> 00:00:56,850
+Tenir cette promesse tient à des réglages,
+
+17
+00:00:56,850 --> 00:01:00,261
+et ces réglages sont honnêtes au sujet du matériel.
+
+18
+00:01:00,261 --> 00:01:04,718
+Un interrupteur de sortie HDR active la sortie lumineuse.
+
+19
+00:01:04,718 --> 00:01:09,425
+Un réglage de périphérique de sortie dit quel type de signal lumineux envoyer,
+
+20
+00:01:09,425 --> 00:01:14,131
+et un réglage de gamme de couleurs dit jusqu'où les couleurs peuvent aller.
+
+21
+00:01:14,131 --> 00:01:18,131
+Derrière eux se trouve ce qui garde la promesse réaliste :
+
+22
+00:01:18,131 --> 00:01:22,131
+les réglages utilisateur du jeu n'obéissent pas simplement à la demande.
+
+23
+00:01:22,131 --> 00:01:25,323
+Ils la ramènent à la correspondance la plus proche
+
+24
+00:01:25,323 --> 00:01:27,805
+que l'écran connecté prend réellement en charge.
+
+25
+00:01:27,805 --> 00:01:30,205
+Demandez plus que ce que l'écran peut faire,
+
+26
+00:01:30,205 --> 00:01:33,805
+et le moteur se contente de ce que l'écran peut honnêtement montrer,
+
+27
+00:01:33,805 --> 00:01:36,805
+au lieu d'envoyer un signal qu'il ne peut pas utiliser.
+
+28
+00:01:37,503 --> 00:01:41,813
+Le réglage de périphérique de sortie offre deux encodages pour ce signal lumineux,
+
+29
+00:01:41,813 --> 00:01:45,460
+et ils ne sont pas d'accord sur ce qu'un nombre signifie.
+
+30
+00:01:45,460 --> 00:01:52,505
+Le premier est ST 2084 : la courbe PQ, avec les primaires Rec. 2020 —
+
+31
+00:01:52,505 --> 00:01:53,915
+un encodage absolu,
+
+32
+00:01:53,915 --> 00:01:59,081
+où chaque valeur de code représente une quantité fixe de lumière,
+
+33
+00:01:59,081 --> 00:02:00,960
+visant un pic connu.
+
+34
+00:02:00,960 --> 00:02:07,291
+Le second est le scRGB que la série a rencontré au niveau de la chaîne d'échange :
+
+35
+00:02:07,291 --> 00:02:09,898
+virgule flottante linéaire, aucune courbe du tout,
+
+36
+00:02:09,898 --> 00:02:12,133
+des valeurs qui dépassent directement un,
+
+37
+00:02:12,133 --> 00:02:15,112
+l'arithmétique même de la scène portée jusqu'à l'écran.
+
+38
+00:02:15,112 --> 00:02:18,503
+L'un encode la lumière comme une adresse sur une échelle.
+
+39
+00:02:18,503 --> 00:02:21,503
+L'autre remet les nombres eux-mêmes.
+
+40
+00:02:21,503 --> 00:02:25,407
+Aucun des deux n'est une version plus large du signal standard :
+
+41
+00:02:25,407 --> 00:02:28,661
+ce sont deux réponses différentes à la même question —
+
+42
+00:02:28,661 --> 00:02:30,938
+comment les valeurs lumineuses doivent être écrites.
+
+43
+00:02:31,639 --> 00:02:34,605
+Un seul jeu livre donc une seule scène,
+
+44
+00:02:34,605 --> 00:02:38,313
+et l'écran de chaque joueur en reçoit sa propre présentation.
+
+45
+00:02:38,313 --> 00:02:41,780
+La scène elle-même reste linéaire et non écrêtée,
+
+46
+00:02:41,780 --> 00:02:44,813
+exactement comme le chemin filmique l'a laissée.
+
+47
+00:02:44,813 --> 00:02:46,096
+Sur un moniteur standard,
+
+48
+00:02:46,096 --> 00:02:49,943
+le mappeur de tons la présente à l'intérieur de la plage standard.
+
+49
+00:02:49,943 --> 00:02:53,116
+Sur un téléviseur HDR, la même scène s'ouvre :
+
+50
+00:02:53,116 --> 00:02:57,700
+les hautes lumières grimpent vers le pic que cet écran prend en charge,
+
+51
+00:02:57,700 --> 00:03:01,226
+pendant que l'image ordinaire reste là où elle doit être.
+
+52
+00:03:01,226 --> 00:03:05,974
+L'interface utilisateur reste au blanc de référence sur les écrans lumineux —
+
+53
+00:03:05,974 --> 00:03:11,118
+lisible, stable, non entraînée vers le haut par le spectacle qui l'entoure —
+
+54
+00:03:11,118 --> 00:03:15,074
+pendant que le monde au-delà est libre d'être véritablement lumineux.
+
+55
+00:03:15,074 --> 00:03:17,965
+Ensuite : qu'est-ce que le SDR dans Unity ?

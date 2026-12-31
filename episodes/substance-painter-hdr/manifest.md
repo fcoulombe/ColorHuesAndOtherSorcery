@@ -87,3 +87,15 @@ Pending (after build).
   level stated in source.md; nothing invented beyond the
   audited prep sheet. The beat-3 16-bit row is flagged in
   source.md as a derived presentation, as above.
+
+## Build result (Dec 30, 2026, appendix wave)
+- Mac build OK (build_all.py, clone working tree, ffmpeg-full).
+- Final master: 225.500 s (under the 5:00 hard gate), exactly 8
+  subtitle streams muxed.
+- Staging package: files/publishing/staging/color-in-software-section/
+  ep171-substance-painter-hdr/ — master + thumbnail + description + all 16
+  subtitle files; the 8 studio files byte-verified against a
+  +10.000 s shift of the plain set (English matches the episode's
+  own en.studio.srt).
+- Frame audit: intro card (title + section hue), every beat at
+  +1.0/+3.4 s, outro — clean.

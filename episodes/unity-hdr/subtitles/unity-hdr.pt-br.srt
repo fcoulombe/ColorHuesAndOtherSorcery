@@ -1,0 +1,191 @@
+1
+00:00:00,000 --> 00:00:02,820
+Muito antes de qualquer televisão conseguir mostrá-lo,
+
+2
+00:00:02,820 --> 00:00:06,043
+uma câmera do Unity já o estava renderizando.
+
+3
+00:00:06,043 --> 00:00:11,609
+Ligue o HDR na câmera — uma configuração que o motor carrega há anos —
+
+4
+00:00:11,609 --> 00:00:16,804
+e a cena para de ser guardada em números arrumadinhos entre zero e um.
+
+5
+00:00:16,804 --> 00:00:20,804
+Ela pousa num buffer de ponto flutuante, onde um sol,
+
+6
+00:00:20,804 --> 00:00:26,804
+uma faísca ou um farol pode guardar um valor de quatro, de dezesseis, ou mais.
+
+7
+00:00:26,804 --> 00:00:32,565
+Nada é cortado no branco, porque ainda não pediram a nada que coubesse numa tela.
+
+8
+00:00:32,565 --> 00:00:35,318
+É dessa folga que o bloom se alimenta:
+
+9
+00:00:35,318 --> 00:00:40,479
+o brilho ao redor de uma luz forte é calculado a partir exatamente dos valores
+
+10
+00:00:40,479 --> 00:00:42,543
+que transbordam para além do um.
+
+11
+00:00:42,543 --> 00:00:45,630
+Renderizar brilhante nunca foi a parte nova.
+
+12
+00:00:45,630 --> 00:00:49,196
+A parte nova é uma tela que finalmente pode receber a entrega.
+
+13
+00:00:49,899 --> 00:00:54,029
+Então, o que o tonemapper esteve fazendo com toda essa faixa?
+
+14
+00:00:54,029 --> 00:00:57,856
+Comprimindo-a — educadamente, e por projeto.
+
+15
+00:00:57,856 --> 00:01:01,480
+Uma curva de tonemapping pega a cena aberta
+
+16
+00:01:01,480 --> 00:01:06,463
+e a dobra até seu valor mais brilhante caber dentro daquele
+
+17
+00:01:06,463 --> 00:01:09,182
+que uma tela SDR consegue mostrar.
+
+18
+00:01:09,182 --> 00:01:15,539
+Os realces decaem suavemente em vez de cortar; os tons médios mantêm o espaçamento;
+
+19
+00:01:15,539 --> 00:01:17,356
+a imagem sobrevive, menor.
+
+20
+00:01:17,356 --> 00:01:22,061
+É por isso que a curva se entende melhor como uma saída:
+
+21
+00:01:22,061 --> 00:01:28,334
+é a última tradução entre a cena como é calculada e a tela como é construída.
+
+22
+00:01:28,334 --> 00:01:33,986
+Todo projeto Unity já lançado num monitor comum saiu por ela.
+
+23
+00:01:33,986 --> 00:01:38,008
+A saída HDR não aposenta o tonemapper.
+
+24
+00:01:38,008 --> 00:01:41,638
+Ela dá à saída uma segunda porta, muito mais larga.
+
+25
+00:01:42,342 --> 00:01:44,885
+A porta larga é uma configuração do player.
+
+26
+00:01:44,885 --> 00:01:50,987
+No pipeline de renderização de alta definição, você marca Use Display in HDR Mode;
+
+27
+00:01:50,987 --> 00:01:57,960
+as versões atuais dividem isso entre permitir o HDR e usar a saída de exibição HDR,
+
+28
+00:01:57,960 --> 00:02:03,625
+e o pipeline de renderização universal oferece seu próprio Allow HDR Display Output.
+
+29
+00:02:03,625 --> 00:02:07,105
+Um pré-requisito guarda a porta diante de todas elas:
+
+30
+00:02:07,105 --> 00:02:10,971
+o projeto precisa rodar no espaço de cor linear —
+
+31
+00:02:10,971 --> 00:02:14,451
+projetos gama simplesmente não recebem a oferta da porta.
+
+32
+00:02:14,451 --> 00:02:16,179
+E, uma vez através dela,
+
+33
+00:02:16,179 --> 00:02:21,364
+o tonemapping para de pensar em frações de um e começa a pensar em nits.
+
+34
+00:02:21,364 --> 00:02:27,027
+Três âncoras definem a escala: o branco papel, o brilho mínimo e o brilho máximo —
+
+35
+00:02:27,027 --> 00:02:32,690
+lidos da tela quando ela os anuncia, ou definidos à mão quando ela não o faz.
+
+36
+00:02:33,391 --> 00:02:35,195
+Essa é a negociação.
+
+37
+00:02:35,195 --> 00:02:41,216
+O motor oferece dois modos de tonemapping para a saída brilhante: Neutral,
+
+38
+00:02:41,216 --> 00:02:47,236
+que reduz a faixa seguindo por padrão o método BT.2390, e ACES,
+
+39
+00:02:47,236 --> 00:02:51,751
+com predefinições fixas voltadas a telas que atingem mil,
+
+40
+00:02:51,751 --> 00:02:54,761
+dois mil ou quatro mil nits.
+
+41
+00:02:54,761 --> 00:02:59,382
+Qualquer que seja o modo escolhido, o brilho do dia a dia fica calmo:
+
+42
+00:02:59,382 --> 00:03:03,343
+materiais sem iluminação e a interface do usuário ficam no branco papel,
+
+43
+00:03:03,343 --> 00:03:07,304
+então os menus nunca inflamam só porque o sol da cena pode.
+
+44
+00:03:07,304 --> 00:03:12,451
+E uma tela incapaz de tudo isso não é abandonada —
+
+45
+00:03:12,451 --> 00:03:18,065
+a mesma compilação recorre à apresentação SDR com tonemapping que sempre fez.
+
+46
+00:03:18,065 --> 00:03:23,179
+A seguir, a ferramenta de pintura — onde a cor nem sequer é renderizada ao vivo,
+
+47
+00:03:23,179 --> 00:03:26,695
+mas pincelada sobre uma superfície para o renderizador de outra pessoa.
+
+48
+00:03:26,695 --> 00:03:29,413
+O que é o SDR no Substance Painter?

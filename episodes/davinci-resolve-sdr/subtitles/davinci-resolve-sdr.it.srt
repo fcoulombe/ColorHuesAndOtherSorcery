@@ -1,0 +1,247 @@
+1
+00:00:00,000 --> 00:00:03,025
+La pipeline dell'episodio precedente — identificare l'ingresso,
+
+2
+00:00:03,025 --> 00:00:06,915
+lavorare in un solo spazio, renderizzare per l'uscita —
+
+3
+00:00:06,915 --> 00:00:10,804
+smette di essere un diagramma e diventa un programma.
+
+4
+00:00:10,804 --> 00:00:14,391
+DaVinci Resolve è nato come sistema di correzione del colore,
+
+5
+00:00:14,391 --> 00:00:19,413
+e la correzione è dove la gestione del colore smette di essere una teoria.
+
+6
+00:00:19,413 --> 00:00:22,641
+Il modo non gestito è un caos discreto:
+
+7
+00:00:22,641 --> 00:00:25,868
+ogni clip resta nella codifica della propria fotocamera,
+
+8
+00:00:25,868 --> 00:00:29,096
+il colorista corregge ciò che il monitor mostra,
+
+9
+00:00:29,096 --> 00:00:33,130
+e uno schermo diverso trasforma la correzione in una voce.
+
+10
+00:00:33,130 --> 00:00:38,460
+La risposta di Resolve è gestire l'intero progetto da una sola pagina di
+
+11
+00:00:38,460 --> 00:00:38,870
+impostazioni.
+
+12
+00:00:38,870 --> 00:00:40,541
+Attiva Resolve Color Management,
+
+13
+00:00:40,541 --> 00:00:46,391
+e si fa carico delle tre conversioni di cui ogni pipeline gestita ha bisogno.
+
+14
+00:00:46,391 --> 00:00:51,026
+Il colorista le incontra come tre menu — spazio di colore di ingresso,
+
+15
+00:00:51,026 --> 00:00:54,948
+spazio di colore della timeline, spazio di colore di uscita —
+
+16
+00:00:54,948 --> 00:00:57,087
+e quei tre menu decidono tutto.
+
+17
+00:00:57,839 --> 00:01:02,742
+Il menu centrale è quello che conta di più: lo spazio di colore della timeline,
+
+18
+00:01:02,742 --> 00:01:06,010
+l'unico spazio di lavoro in cui viene corretto l'intero film,
+
+19
+00:01:06,010 --> 00:01:07,317
+qualunque fossero le fotocamere.
+
+20
+00:01:07,317 --> 00:01:13,004
+Il suo predefinito è lo spazio proprio di Resolve, introdotto nel 2020:
+
+21
+00:01:13,004 --> 00:01:18,217
+DaVinci Wide Gamut, conservato nella sua codifica compagna di tipo log,
+
+22
+00:01:18,217 --> 00:01:19,165
+DaVinci Intermediate.
+
+23
+00:01:19,165 --> 00:01:23,657
+Il gamut è stato costruito più grande di ciò che le fotocamere possono catturare,
+
+24
+00:01:23,657 --> 00:01:27,187
+così il materiale da qualsiasi fonte vi sta dentro senza clipping.
+
+25
+00:01:27,187 --> 00:01:32,729
+La codifica distribuisce i valori nel modo in cui gli strumenti di correzione amano
+
+26
+00:01:32,729 --> 00:01:36,687
+sentirli, mantenendo ombre e alte luci lavorabili su un'ampia gamma.
+
+27
+00:01:36,687 --> 00:01:40,324
+Ogni nodo, ruota e curva lavora in quello spazio,
+
+28
+00:01:40,324 --> 00:01:43,962
+così una timeline tagliata da cinque fotocamere si comporta
+
+29
+00:01:43,962 --> 00:01:45,578
+come una sola fotocamera.
+
+30
+00:01:45,578 --> 00:01:49,225
+E poiché gli strumenti conoscono lo spazio di colore, un qualificatore
+
+31
+00:01:49,225 --> 00:01:53,535
+o una finestra si comporta allo stesso modo sul materiale di ogni fotocamera.
+
+32
+00:01:54,236 --> 00:01:57,432
+Ciò che entra si decide clip per clip.
+
+33
+00:01:57,432 --> 00:02:01,320
+Resolve legge i metadati della fotocamera quando può —
+
+34
+00:02:01,320 --> 00:02:06,503
+questa clip è una codifica log ARRI, quella è una Sony —
+
+35
+00:02:06,503 --> 00:02:10,823
+e il colorista corregge l'etichetta a mano quando non può.
+
+36
+00:02:10,823 --> 00:02:15,064
+Nulla viene convertito due volte, e nulla viene convertito in silenzio:
+
+37
+00:02:15,064 --> 00:02:16,220
+per ogni clip,
+
+38
+00:02:16,220 --> 00:02:22,388
+il colorista può vedere lo spazio in cui è arrivata e quello in cui viene corretta.
+
+39
+00:02:22,388 --> 00:02:24,134
+Quei due fatti sono quelli
+
+40
+00:02:24,134 --> 00:02:28,323
+che il flusso non gestito non ha mai scritto da nessuna parte.
+
+41
+00:02:28,323 --> 00:02:30,956
+Ciò che esce si decide deliberatamente:
+
+42
+00:02:30,956 --> 00:02:34,905
+lo spazio di colore di uscita nomina il consegnabile,
+
+43
+00:02:34,905 --> 00:02:40,171
+e per il lavoro SDR quel consegnabile è uno schermo Rec. 709.
+
+44
+00:02:40,171 --> 00:02:43,413
+Ingresso, timeline, uscita: tre risposte dichiarate,
+
+45
+00:02:43,413 --> 00:02:47,736
+controllate in quell'ordine a ogni configurazione di progetto.
+
+46
+00:02:48,435 --> 00:02:52,457
+Il mastering, in questa stanza, significa scegliere lo schermo —
+
+47
+00:02:52,457 --> 00:02:54,065
+e sceglierlo per ultimo.
+
+48
+00:02:54,065 --> 00:02:58,360
+La correzione in sé non viene mai fissata su uno schermo:
+
+49
+00:02:58,360 --> 00:03:01,873
+le decisioni del colorista vivono nello spazio della timeline,
+
+50
+00:03:01,873 --> 00:03:03,044
+sopra qualsiasi consegnabile.
+
+51
+00:03:03,044 --> 00:03:05,129
+Cambia il menu di uscita,
+
+52
+00:03:05,129 --> 00:03:09,716
+e Resolve renderizza di nuovo ogni decisione per il nuovo schermo,
+
+53
+00:03:09,716 --> 00:03:12,218
+mentre la correzione resta esattamente com'era.
+
+54
+00:03:12,218 --> 00:03:16,502
+Così una stessa timeline corretta può essere renderizzata per la televisione,
+
+55
+00:03:16,502 --> 00:03:21,565
+per il web e per un telefono, ogni versione renderizzata dalle stesse decisioni.
+
+56
+00:03:21,565 --> 00:03:23,600
+Resolve può anche parlare Aces,
+
+57
+00:03:23,600 --> 00:03:28,890
+oppure lasciare che il colorista lo costruisca come un sandwich di nodi —
+
+58
+00:03:28,890 --> 00:03:31,739
+trasformata di ingresso, correzione, trasformata di uscita.
+
+59
+00:03:31,739 --> 00:03:36,185
+Tre modi di tenerlo, un'unica architettura: identificare la fonte,
+
+60
+00:03:36,185 --> 00:03:40,631
+lavorare in un solo spazio onesto, renderizzare alla fine.
+
+61
+00:03:40,631 --> 00:03:44,388
+Poi, la stessa stanza con uno schermo più luminoso:
+
+62
+00:03:44,388 --> 00:03:46,892
+Che cos'è l'HDR in DaVinci Resolve?

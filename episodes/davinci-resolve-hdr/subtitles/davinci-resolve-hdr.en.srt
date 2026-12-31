@@ -1,0 +1,243 @@
+1
+00:00:00,000 --> 00:00:04,022
+The previous episode set up this room for an ordinary television:
+
+2
+00:00:04,022 --> 00:00:06,152
+Resolve Color Management switched on,
+
+3
+00:00:06,152 --> 00:00:10,609
+and three menus deciding what comes in, where the grade lives,
+
+4
+00:00:10,609 --> 00:00:13,543
+and which screen the work leaves for.
+
+5
+00:00:13,543 --> 00:00:17,957
+Nothing about that room changes now — only the screen does.
+
+6
+00:00:17,957 --> 00:00:22,587
+Set the color processing for HDR, and the same three menus —
+
+7
+00:00:22,587 --> 00:00:25,000
+input, timeline, output —
+
+8
+00:00:25,000 --> 00:00:28,891
+aim the same grade at a far brighter destination.
+
+9
+00:00:28,891 --> 00:00:32,500
+The timeline space stays the wide, roomy one,
+
+10
+00:00:32,500 --> 00:00:37,000
+built to hold more than any single screen can show.
+
+11
+00:00:37,000 --> 00:00:42,022
+What the output menu now offers is a different class of deliverable:
+
+12
+00:00:42,022 --> 00:00:45,304
+the mastering formats the manual supports for high
+
+13
+00:00:45,304 --> 00:00:51,457
+dynamic range — Dolby Vision, HDR10 built on ST 2084,
+
+14
+00:00:51,457 --> 00:00:52,674
+and HLG.
+
+15
+00:00:53,665 --> 00:00:57,643
+The Color page answers the brighter screen with a tool of its
+
+16
+00:00:57,643 --> 00:01:00,795
+own: a dedicated HDR palette,
+
+17
+00:01:00,795 --> 00:01:04,056
+sitting alongside the familiar wheels.
+
+18
+00:01:04,056 --> 00:01:07,187
+Its wheels are split into tonal zones —
+
+19
+00:01:07,187 --> 00:01:11,382
+separate controls for the dark end of the picture, the shadows,
+
+20
+00:01:11,382 --> 00:01:14,752
+the lighter tones, and the highlights at the top.
+
+21
+00:01:14,752 --> 00:01:18,687
+Each zone's wheel adjusts only its own band of brightness,
+
+22
+00:01:18,687 --> 00:01:22,774
+so the colorist can lift a highlight without disturbing the shadows
+
+23
+00:01:22,774 --> 00:01:24,969
+graded a moment before.
+
+24
+00:01:24,969 --> 00:01:29,208
+In ordinary grading one wheel reaches across the whole tonal
+
+25
+00:01:29,208 --> 00:01:29,578
+range,
+
+26
+00:01:29,578 --> 00:01:33,969
+and every move is a compromise with everything else.
+
+27
+00:01:33,969 --> 00:01:38,882
+Here the range is divided first, and graded piece by piece —
+
+28
+00:01:38,882 --> 00:01:41,839
+the tool admitting that in HDR, dark
+
+29
+00:01:41,839 --> 00:01:45,839
+and bright are almost separate pictures sharing one frame.
+
+30
+00:01:46,537 --> 00:01:49,059
+A brighter screen needs a brighter ruler,
+
+31
+00:01:49,059 --> 00:01:52,841
+and Resolve's HDR scopes provide one:
+
+32
+00:01:52,841 --> 00:01:56,711
+their scales read in nits, the unit of real light,
+
+33
+00:01:56,711 --> 00:02:00,689
+instead of the relative steps of an SDR scope.
+
+34
+00:02:00,689 --> 00:02:04,167
+The colorist watches the waveform climb a scale marked
+
+35
+00:02:04,167 --> 00:02:05,559
+in actual brightness,
+
+36
+00:02:05,559 --> 00:02:09,624
+and can see how much of the picture lives near the top.
+
+37
+00:02:09,624 --> 00:02:12,580
+Then the output settings draw the ceiling.
+
+38
+00:02:12,580 --> 00:02:17,646
+For an ST 2084 master, the manual offers fixed peaks —
+
+39
+00:02:17,646 --> 00:02:21,928
+three hundred, five hundred, eight hundred, one thousand,
+
+40
+00:02:21,928 --> 00:02:26,167
+two thousand, three thousand, or four thousand nits.
+
+41
+00:02:26,167 --> 00:02:28,820
+The chosen peak is not a suggestion:
+
+42
+00:02:28,820 --> 00:02:30,559
+it imposes a hard clip,
+
+43
+00:02:30,559 --> 00:02:34,711
+and signal above it is cut off flat at the ceiling.
+
+44
+00:02:34,711 --> 00:02:38,211
+Choose the peak the mastering screen can actually reach,
+
+45
+00:02:38,211 --> 00:02:41,320
+and the clip becomes a decision, not an accident.
+
+46
+00:02:42,025 --> 00:02:45,090
+The payoff is the one this room was built for:
+
+47
+00:02:45,090 --> 00:02:47,568
+the grade is made once, in the timeline,
+
+48
+00:02:47,568 --> 00:02:50,982
+and every master is derived from it.
+
+49
+00:02:50,982 --> 00:02:54,329
+The HDR master leaves at its chosen peak,
+
+50
+00:02:54,329 --> 00:02:57,482
+carrying the full range the timeline held.
+
+51
+00:02:57,482 --> 00:03:01,677
+A Dolby Vision version begins with an analysis of that grade,
+
+52
+00:03:01,677 --> 00:03:03,090
+then a trim —
+
+53
+00:03:03,090 --> 00:03:06,786
+a supervised adjustment of the same decisions for a different
+
+54
+00:03:06,786 --> 00:03:09,460
+screen, not a second grade.
+
+55
+00:03:09,460 --> 00:03:13,808
+And an SDR trim comes off the same timeline the same way,
+
+56
+00:03:13,808 --> 00:03:17,655
+for the ordinary television this room started with.
+
+57
+00:03:17,655 --> 00:03:21,090
+One set of decisions, several destinations,
+
+58
+00:03:21,090 --> 00:03:23,895
+none of them re-graded from scratch.
+
+59
+00:03:23,895 --> 00:03:28,221
+Next, the same questions asked of a very different tool —
+
+60
+00:03:28,221 --> 00:03:31,655
+the one that costs nothing at all: Blender,
+
+61
+00:03:31,655 --> 00:03:33,460
+starting with its ordinary screens.

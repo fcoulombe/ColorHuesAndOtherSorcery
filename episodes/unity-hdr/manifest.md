@@ -47,3 +47,15 @@ Build/package pending.
 - None for this episode. The stub.md in this folder carries the
   stale setup-pass numbering (Ep158) — superseded by this manifest,
   per the prep sheet's records note.
+
+## Build result (Dec 30, 2026, appendix wave)
+- Mac build OK (build_all.py, clone working tree, ffmpeg-full).
+- Final master: 226.833 s (under the 5:00 hard gate), exactly 8
+  subtitle streams muxed.
+- Staging package: files/publishing/staging/color-in-software-section/
+  ep169-unity-hdr/ — master + thumbnail + description + all 16
+  subtitle files; the 8 studio files byte-verified against a
+  +10.000 s shift of the plain set (English matches the episode's
+  own en.studio.srt).
+- Frame audit: intro card (title + section hue), every beat at
+  +1.0/+3.4 s, outro — clean.

@@ -431,13 +431,13 @@ def beat2(t):
                "in linear space the arithmetic is honest: twice the light is twice the value",
                FR(22), MUT, 1.0, anchor="mm")
     else:
-        paste(im, PANEL_GAMMA, (70, 140, 70 + PW2, 140 + PH2))
-        paste(im, PANEL_LINEAR, (680, 140, 680 + PW2, 140 + PH2))
+        paste(im, PANEL_GAMMA, (70, 96, 70 + PW2, 96 + PH2))
+        paste(im, PANEL_LINEAR, (680, 96, 680 + PW2, 96 + PH2))
         dr = ImageDraw.Draw(im)
-        outline_box(dr, (70, 140, 70 + PW2, 140 + PH2), edge=RED)
-        outline_box(dr, (680, 140, 680 + PW2, 140 + PH2), edge=GREEN)
-        label(im, 70 + PW2 // 2, 576, "Gamma — Values as Stored", 1.0)
-        label(im, 680 + PW2 // 2, 576, "Linear — Values as Light", 1.0)
+        outline_box(dr, (70, 96, 70 + PW2, 96 + PH2), edge=RED)
+        outline_box(dr, (680, 96, 680 + PW2, 96 + PH2), edge=GREEN)
+        label(im, 70 + PW2 // 2, 524, "Gamma — Values as Stored", 1.0)
+        label(im, 680 + PW2 // 2, 524, "Linear — Values as Light", 1.0)
         _paste_band(im, 1.0)
         text_a(im, (W / 2, 596), "Same scene. Different space. Different picture.",
                FB(30), FG, 1.0, anchor="mm")

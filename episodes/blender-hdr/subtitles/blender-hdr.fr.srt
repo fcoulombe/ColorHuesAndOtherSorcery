@@ -1,0 +1,207 @@
+1
+00:00:00,000 --> 00:00:05,208
+L'épisode précédent s'est penché sur les vues de Blender pour les écrans ordinaires
+
+2
+00:00:05,208 --> 00:00:11,217
+— AgX et Filmic, qui compriment une scène jusqu'à ce qu'un écran SDR peut montrer.
+
+3
+00:00:11,217 --> 00:00:17,891
+Voici ce que cette compression cachait : le rendu en dessous n'a jamais été du SDR.
+
+4
+00:00:17,891 --> 00:00:21,684
+Blender rend en virgule flottante linéaire par rapport à la scène,
+
+5
+00:00:21,684 --> 00:00:25,478
+où un n'est pas un plafond mais un point de référence.
+
+6
+00:00:25,478 --> 00:00:30,684
+Le blanc diffus se situe près de un, une lampe peut se situer à dix,
+
+7
+00:00:30,684 --> 00:00:35,543
+et un disque solaire peut atteindre mille — tout est stocké, tout est réel.
+
+8
+00:00:35,543 --> 00:00:41,824
+La vue SDR ne crée pas cette plage, et elle ne la détruit pas :
+
+9
+00:00:41,824 --> 00:00:45,174
+elle comprime les données pour vos yeux seulement.
+
+10
+00:00:45,174 --> 00:00:47,770
+Les données au-dessus de cette ligne sont toujours là,
+
+11
+00:00:47,770 --> 00:00:49,500
+exactement comme elles ont été rendues.
+
+12
+00:00:50,203 --> 00:00:54,877
+Cette marge est une marge de travail, et Blender la dépense partout.
+
+13
+00:00:54,877 --> 00:01:00,180
+Ajoutez deux rendus en virgule flottante, et les valeurs au-delà de un s'ajoutent :
+
+14
+00:01:00,180 --> 00:01:04,725
+une lampe à six plus une lampe à sept donne treize, proprement.
+
+15
+00:01:04,725 --> 00:01:07,901
+Écrêtez-les d'abord à un, et l'addition s'effondre —
+
+16
+00:01:07,901 --> 00:01:13,855
+les deux lampes deviennent le même blanc plat, et le détail entre elles a disparu.
+
+17
+00:01:13,855 --> 00:01:17,506
+La composition, l'éblouissement et l'exposition vivent de cette différence :
+
+18
+00:01:17,506 --> 00:01:22,252
+travaillez en flottant, et la scène peut encore être rééclairée ; travaillez écrêté,
+
+19
+00:01:22,252 --> 00:01:24,442
+et elle ne le peut plus.
+
+20
+00:01:24,442 --> 00:01:28,333
+Pour voir où se situe la plage, Blender propose la vue False Color :
+
+21
+00:01:28,333 --> 00:01:32,503
+une carte thermique de l'intensité de la scène, en bandes du noir et du bleu,
+
+22
+00:01:32,503 --> 00:01:36,116
+en passant par le vert et le jaune, jusqu'au rouge et au blanc.
+
+23
+00:01:36,116 --> 00:01:39,366
+Ce n'est pas un aspect à publier — c'est un instrument de mesure,
+
+24
+00:01:39,366 --> 00:01:42,616
+la façon documentée du manuel de lire la vraie luminosité de la scène.
+
+25
+00:01:43,319 --> 00:01:46,999
+Pendant des années, cette plage n'avait nulle part où aller :
+
+26
+00:01:46,999 --> 00:01:49,341
+chaque écran montrait encore la vue comprimée.
+
+27
+00:01:49,341 --> 00:01:54,026
+Le Blender actuel — Blender 5 — change la dernière étape :
+
+28
+00:01:54,026 --> 00:01:58,321
+son manuel répertorie désormais les dispositifs d'affichage HDR à côté des
+
+29
+00:01:58,321 --> 00:01:59,102
+dispositifs familiers.
+
+30
+00:01:59,102 --> 00:02:07,608
+À côté de sRGB et de Display P3 se trouvent Rec.2100 PQ et Rec.2100 HLG,
+
+31
+00:02:07,608 --> 00:02:12,145
+conçus pour les écrans à grande plage dynamique.
+
+32
+00:02:12,145 --> 00:02:12,916
+Choisissez-en un,
+
+33
+00:02:12,916 --> 00:02:17,928
+et la vue est calculée pour un écran capable de dépenser cette marge.
+
+34
+00:02:17,928 --> 00:02:23,679
+Les vues grandissent aussi : à côté d'AgX se trouvent des vues ACES —
+
+35
+00:02:23,679 --> 00:02:29,841
+ACES 1.3 et ACES 2.0 — pour le travail qui se termine dans ce système.
+
+36
+00:02:29,841 --> 00:02:32,803
+L'espace de travail s'élargit aussi :
+
+37
+00:02:32,803 --> 00:02:36,754
+Linear Rec.2020 et ACEScg figurent parmi ses options.
+
+38
+00:02:37,452 --> 00:02:41,349
+Quand le rendu quitte Blender, la plage peut partir avec lui —
+
+39
+00:02:41,349 --> 00:02:42,648
+dans le bon conteneur.
+
+40
+00:02:42,648 --> 00:02:44,515
+OpenEXR est ce conteneur :
+
+41
+00:02:44,515 --> 00:02:48,624
+Blender le stocke toujours en linéaire par rapport à la scène,
+
+42
+00:02:48,624 --> 00:02:53,480
+sans aucune vue intégrée, donc le fichier contient les nombres de la scène,
+
+43
+00:02:53,480 --> 00:02:54,974
+au-delà de un inclus.
+
+44
+00:02:54,974 --> 00:03:00,365
+Un PNG raconte l'histoire inverse : la vue appliquée à la sortie,
+
+45
+00:03:00,365 --> 00:03:04,409
+la plage comprimée, terminé pour un seul écran ordinaire.
+
+46
+00:03:04,409 --> 00:03:09,824
+Envoyez l'EXR plus loin, et la scène arrive intacte dans un outil d'étalonnage —
+
+47
+00:03:09,824 --> 00:03:14,079
+DaVinci Resolve, la destination de cet appendice pour ce travail —
+
+48
+00:03:14,079 --> 00:03:17,561
+prête pour une finition HDR sur un écran lumineux.
+
+49
+00:03:17,561 --> 00:03:20,582
+Ce sont les mêmes données linéaires par rapport à la scène,
+
+50
+00:03:20,582 --> 00:03:23,604
+transportées du moteur de rendu à l'étalonneur, sans jamais être comprimées.
+
+51
+00:03:23,604 --> 00:03:28,018
+Ensuite, un outil qui doit faire tout cela soixante fois par seconde :
+
+52
+00:03:28,018 --> 00:03:30,735
+Qu'est-ce que le SDR dans Unreal Engine ?

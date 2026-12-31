@@ -1,0 +1,239 @@
+1
+00:00:00,000 --> 00:00:03,565
+The previous episode looked at Blender's views for ordinary
+
+2
+00:00:03,565 --> 00:00:06,478
+screens — AgX and Filmic,
+
+3
+00:00:06,478 --> 00:00:11,217
+squeezing a scene down to what an SDR display can show.
+
+4
+00:00:11,217 --> 00:00:14,217
+Here is what that squeezing was hiding:
+
+5
+00:00:14,217 --> 00:00:17,891
+the render underneath was never SDR at all.
+
+6
+00:00:17,891 --> 00:00:21,109
+Blender renders in scene-linear floating point,
+
+7
+00:00:21,109 --> 00:00:25,478
+where one is not a ceiling but a reference point.
+
+8
+00:00:25,478 --> 00:00:29,478
+Diffuse white sits near one, a lamp can sit at ten,
+
+9
+00:00:29,478 --> 00:00:35,543
+and a sun disc can reach a thousand — all stored, all real.
+
+10
+00:00:35,543 --> 00:00:38,717
+The SDR view does not create that range,
+
+11
+00:00:38,717 --> 00:00:41,261
+and it does not destroy it:
+
+12
+00:00:41,261 --> 00:00:45,174
+it compresses the data for your eyes only.
+
+13
+00:00:45,174 --> 00:00:49,500
+The data above that line is still there, exactly as rendered.
+
+14
+00:00:50,203 --> 00:00:52,290
+That headroom is working room,
+
+15
+00:00:52,290 --> 00:00:54,877
+and Blender spends it everywhere.
+
+16
+00:00:54,877 --> 00:00:59,681
+Add two renders in floating point, and values past one add:
+
+17
+00:00:59,681 --> 00:01:04,725
+a lamp at six plus a lamp at seven makes thirteen, cleanly.
+
+18
+00:01:04,725 --> 00:01:08,573
+Clip them to one first, and the addition collapses —
+
+19
+00:01:08,573 --> 00:01:10,986
+both lamps become the same flat white,
+
+20
+00:01:10,986 --> 00:01:13,855
+and the detail between them is gone.
+
+21
+00:01:13,855 --> 00:01:18,399
+Compositing, glare, and exposure live on that difference:
+
+22
+00:01:18,399 --> 00:01:22,594
+work in float, and the scene can still be re-lit; work clipped,
+
+23
+00:01:22,594 --> 00:01:24,442
+and it cannot.
+
+24
+00:01:24,442 --> 00:01:26,116
+To see where the range sits,
+
+25
+00:01:26,116 --> 00:01:29,007
+Blender offers the False Color view:
+
+26
+00:01:29,007 --> 00:01:31,246
+a heat map of scene intensity,
+
+27
+00:01:31,246 --> 00:01:34,986
+banded from black and blue through green and yellow to red
+
+28
+00:01:34,986 --> 00:01:36,116
+and white.
+
+29
+00:01:36,116 --> 00:01:38,899
+Not a look to publish — a meter,
+
+30
+00:01:38,899 --> 00:01:42,616
+the manual's way of reading how bright the scene truly is.
+
+31
+00:01:43,319 --> 00:01:46,167
+For years that range had nowhere to go:
+
+32
+00:01:46,167 --> 00:01:49,341
+every screen still showed the compressed view.
+
+33
+00:01:49,341 --> 00:01:53,754
+Current Blender — Blender 5 — changes the last step:
+
+34
+00:01:53,754 --> 00:01:57,993
+its manual lists HDR display devices alongside the familiar
+
+35
+00:01:57,993 --> 00:01:59,102
+ones.
+
+36
+00:01:59,102 --> 00:02:08,558
+Next to sRGB and Display P3 sit Rec.2100 PQ and Rec.2100 HLG,
+
+37
+00:02:08,558 --> 00:02:12,145
+built for high dynamic range screens.
+
+38
+00:02:12,145 --> 00:02:12,819
+Choose one,
+
+39
+00:02:12,819 --> 00:02:16,167
+and the view is computed for a screen that can spend
+
+40
+00:02:16,167 --> 00:02:17,928
+that headroom.
+
+41
+00:02:17,928 --> 00:02:22,949
+The views grow too: alongside AgX sit ACES views —
+
+42
+00:02:22,949 --> 00:02:26,189
+ACES 1.3 and ACES 2.0 —
+
+43
+00:02:26,189 --> 00:02:29,841
+for work finishing inside that system.
+
+44
+00:02:29,841 --> 00:02:31,993
+The working space widens too:
+
+45
+00:02:31,993 --> 00:02:36,754
+Linear Rec.2020 and ACEScg are among its options.
+
+46
+00:02:37,452 --> 00:02:40,756
+When the render leaves Blender, the range can leave with it —
+
+47
+00:02:40,756 --> 00:02:42,648
+in the right container.
+
+48
+00:02:42,648 --> 00:02:45,691
+OpenEXR is that container:
+
+49
+00:02:45,691 --> 00:02:50,409
+Blender always stores it scene-linear, no view baked in,
+
+50
+00:02:50,409 --> 00:02:54,974
+so the file holds the scene's numbers, past one included.
+
+51
+00:02:54,974 --> 00:03:00,169
+A PNG tells the opposite story: the view applied on the way out,
+
+52
+00:03:00,169 --> 00:03:04,409
+the range compressed, finished for one ordinary screen.
+
+53
+00:03:04,409 --> 00:03:06,191
+Send the EXR onward,
+
+54
+00:03:06,191 --> 00:03:11,017
+and the scene arrives intact in a grading tool — DaVinci Resolve,
+
+55
+00:03:11,017 --> 00:03:13,843
+this appendix's destination for that work —
+
+56
+00:03:13,843 --> 00:03:17,561
+ready for an HDR finish on a bright screen.
+
+57
+00:03:17,561 --> 00:03:21,800
+The same scene-linear data, carried from renderer to grader,
+
+58
+00:03:21,800 --> 00:03:23,604
+never squeezed.
+
+59
+00:03:23,604 --> 00:03:28,148
+Next, a tool that does all of this sixty times a second:
+
+60
+00:03:28,148 --> 00:03:30,735
+What is SDR in Unreal Engine?

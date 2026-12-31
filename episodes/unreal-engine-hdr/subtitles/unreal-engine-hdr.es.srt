@@ -1,0 +1,211 @@
+1
+00:00:00,000 --> 00:00:02,452
+En febrero de dos mil diecisiete,
+
+2
+00:00:02,452 --> 00:00:08,991
+Unreal Engine 4.15 puso una curva fílmica en el corazón de cada juego de Unreal —
+
+3
+00:00:08,991 --> 00:00:12,261
+y construyó las salidas brillantes al mismo tiempo.
+
+4
+00:00:12,261 --> 00:00:16,532
+La ruta del fotograma pasaba por el mapeador de tonos fílmico,
+
+5
+00:00:16,532 --> 00:00:21,968
+y las notas de la versión preparaban rutas más allá de la pantalla estándar:
+
+6
+00:00:21,968 --> 00:00:26,239
+una presentación HDR a mil nits, y otra a dos mil.
+
+7
+00:00:26,239 --> 00:00:30,472
+La curva fílmica atenuaba los brillos suavemente en vez de recortarlos,
+
+8
+00:00:30,472 --> 00:00:34,706
+y las rutas brillantes suponían pantallas capaces de usar el margen
+
+9
+00:00:34,706 --> 00:00:36,630
+que la curva estaba preservando.
+
+10
+00:00:36,630 --> 00:00:40,630
+La imagen SDR nunca fue el único destino.
+
+11
+00:00:40,630 --> 00:00:45,278
+Era una salida desde una escena que contenía mucha más luz de la
+
+12
+00:00:45,278 --> 00:00:47,422
+que cualquier pantalla estándar podía mostrar,
+
+13
+00:00:47,422 --> 00:00:51,712
+y las demás salidas estaban dibujadas en el plano desde el principio,
+
+14
+00:00:51,712 --> 00:00:53,500
+esperando pantallas capaces de recibirlas.
+
+15
+00:00:54,196 --> 00:00:57,026
+Activar esa promesa es cuestión de ajustes,
+
+16
+00:00:57,026 --> 00:01:00,261
+y los ajustes son honestos sobre el hardware.
+
+17
+00:01:00,261 --> 00:01:04,718
+Un interruptor de salida HDR activa la salida brillante.
+
+18
+00:01:04,718 --> 00:01:09,250
+Un ajuste de dispositivo de salida dice qué tipo de señal brillante enviar,
+
+19
+00:01:09,250 --> 00:01:14,131
+y un ajuste de gama de colores dice hasta dónde pueden llegar los colores.
+
+20
+00:01:14,131 --> 00:01:18,131
+Detrás de ellos está la parte que mantiene la promesa realista:
+
+21
+00:01:18,131 --> 00:01:22,131
+los ajustes de usuario del juego no obedecen simplemente la solicitud.
+
+22
+00:01:22,131 --> 00:01:27,805
+La ajustan a la coincidencia más cercana que la pantalla conectada realmente admite.
+
+23
+00:01:27,805 --> 00:01:30,336
+Pide más de lo que la pantalla puede hacer,
+
+24
+00:01:30,336 --> 00:01:33,993
+y el motor se conforma con lo que la pantalla puede mostrar honestamente,
+
+25
+00:01:33,993 --> 00:01:36,805
+en vez de enviar una señal que no puede usar.
+
+26
+00:01:37,503 --> 00:01:41,482
+El ajuste de dispositivo de salida ofrece dos codificaciones para esa señal
+
+27
+00:01:41,482 --> 00:01:45,460
+brillante, y no están de acuerdo sobre lo que significa un número.
+
+28
+00:01:45,460 --> 00:01:51,757
+La primera es ST 2084: la curva PQ, con primarios Rec. 2020 —
+
+29
+00:01:51,757 --> 00:01:53,210
+una codificación absoluta,
+
+30
+00:01:53,210 --> 00:01:58,538
+donde cada valor de código representa una cantidad fija de luz,
+
+31
+00:01:58,538 --> 00:02:00,960
+dirigida a un pico conocido.
+
+32
+00:02:00,960 --> 00:02:06,315
+La segunda es el scRGB que la serie conoció en la cadena de intercambio:
+
+33
+00:02:06,315 --> 00:02:08,992
+coma flotante lineal, ninguna curva en absoluto,
+
+34
+00:02:08,992 --> 00:02:11,287
+valores que pasan directamente de uno,
+
+35
+00:02:11,287 --> 00:02:15,112
+la propia aritmética de la escena llevada hasta la pantalla.
+
+36
+00:02:15,112 --> 00:02:18,503
+Una codifica la luz como una dirección en una escala.
+
+37
+00:02:18,503 --> 00:02:21,503
+La otra entrega los números mismos.
+
+38
+00:02:21,503 --> 00:02:25,277
+Ninguna es una versión más amplia de la señal estándar:
+
+39
+00:02:25,277 --> 00:02:28,674
+son dos respuestas diferentes a la misma pregunta —
+
+40
+00:02:28,674 --> 00:02:30,938
+cómo deben escribirse los valores brillantes.
+
+41
+00:02:31,639 --> 00:02:34,309
+Así, un solo juego entrega una sola escena,
+
+42
+00:02:34,309 --> 00:02:38,313
+y la pantalla de cada jugador recibe su propia presentación de ella.
+
+43
+00:02:38,313 --> 00:02:41,780
+La escena misma permanece lineal y sin recortar,
+
+44
+00:02:41,780 --> 00:02:44,813
+exactamente como la dejó la ruta fílmica.
+
+45
+00:02:44,813 --> 00:02:49,943
+En un monitor estándar, el mapeador de tonos la presenta dentro del rango estándar.
+
+46
+00:02:49,943 --> 00:02:53,704
+En un televisor HDR, la misma escena se abre:
+
+47
+00:02:53,704 --> 00:02:57,883
+los brillos suben hacia el pico que esa pantalla admite,
+
+48
+00:02:57,883 --> 00:03:01,226
+mientras la imagen ordinaria permanece donde le corresponde.
+
+49
+00:03:01,226 --> 00:03:05,955
+La interfaz de usuario se mantiene en el blanco de referencia en las pantallas
+
+50
+00:03:05,955 --> 00:03:07,306
+brillantes — legible, estable,
+
+51
+00:03:07,306 --> 00:03:11,359
+sin ser arrastrada hacia arriba por el espectáculo que la rodea —
+
+52
+00:03:11,359 --> 00:03:15,074
+mientras el mundo más allá es libre de ser genuinamente brillante.
+
+53
+00:03:15,074 --> 00:03:17,965
+A continuación: ¿Qué es el SDR en Unity?

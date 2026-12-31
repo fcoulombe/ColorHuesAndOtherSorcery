@@ -1,0 +1,239 @@
+1
+00:00:00,000 --> 00:00:03,324
+Le pipeline de l'épisode précédent — identifier l'entrée,
+
+2
+00:00:03,324 --> 00:00:07,480
+travailler dans un seul espace, rendre pour la sortie —
+
+3
+00:00:07,480 --> 00:00:10,804
+cesse d'être un schéma et devient un programme.
+
+4
+00:00:10,804 --> 00:00:14,084
+DaVinci Resolve a commencé comme un système d'étalonnage,
+
+5
+00:00:14,084 --> 00:00:19,413
+et l'étalonnage est l'endroit où la gestion des couleurs cesse d'être une théorie.
+
+6
+00:00:19,413 --> 00:00:23,154
+La façon non gérée est un chaos discret :
+
+7
+00:00:23,154 --> 00:00:26,895
+chaque plan reste dans l'encodage de sa propre caméra,
+
+8
+00:00:26,895 --> 00:00:29,805
+l'étalonneur étalonne ce que le moniteur montre,
+
+9
+00:00:29,805 --> 00:00:33,130
+et un écran différent transforme l'étalonnage en rumeur.
+
+10
+00:00:33,130 --> 00:00:38,870
+La réponse de Resolve est de gérer tout le projet depuis une seule page de réglages.
+
+11
+00:00:38,870 --> 00:00:40,541
+Activez Resolve Color Management,
+
+12
+00:00:40,541 --> 00:00:46,391
+et il prend en charge les trois conversions dont tout pipeline géré a besoin.
+
+13
+00:00:46,391 --> 00:00:50,736
+L'étalonneur les rencontre sous forme de trois menus — espace de couleur d'entrée,
+
+14
+00:00:50,736 --> 00:00:54,747
+espace de couleur de la timeline, espace de couleur de sortie —
+
+15
+00:00:54,747 --> 00:00:57,087
+et ces trois menus décident de tout.
+
+16
+00:00:57,839 --> 00:01:02,120
+Le menu du milieu compte le plus : l'espace de couleur de la timeline,
+
+17
+00:01:02,120 --> 00:01:05,788
+le seul espace de travail dans lequel tout le film est étalonné,
+
+18
+00:01:05,788 --> 00:01:07,317
+quelles qu'aient été les caméras.
+
+19
+00:01:07,317 --> 00:01:13,241
+Son réglage par défaut est l'espace propre à Resolve, introduit en 2020 :
+
+20
+00:01:13,241 --> 00:01:18,254
+DaVinci Wide Gamut, conservé dans son encodage compagnon de type log,
+
+21
+00:01:18,254 --> 00:01:19,165
+DaVinci Intermediate.
+
+22
+00:01:19,165 --> 00:01:23,845
+Le gamut a été construit plus grand que ce que les caméras peuvent capturer,
+
+23
+00:01:23,845 --> 00:01:27,187
+donc les images de toute source y tiennent sans écrêtage.
+
+24
+00:01:27,187 --> 00:01:31,937
+L'encodage répartit les valeurs comme les outils d'étalonnage aiment les sentir,
+
+25
+00:01:31,937 --> 00:01:36,687
+en gardant ombres et hautes lumières exploitables sur une large plage.
+
+26
+00:01:36,687 --> 00:01:40,449
+Chaque nœud, chaque roue et chaque courbe travaille dans cet espace,
+
+27
+00:01:40,449 --> 00:01:44,210
+donc une timeline montée à partir de cinq caméras se comporte
+
+28
+00:01:44,210 --> 00:01:45,578
+comme une seule caméra.
+
+29
+00:01:45,578 --> 00:01:48,945
+Et parce que les outils connaissent l'espace de couleur, un qualifieur
+
+30
+00:01:48,945 --> 00:01:53,535
+ou une fenêtre se comporte de la même façon sur les images de chaque caméra.
+
+31
+00:01:54,236 --> 00:01:57,432
+Ce qui entre se décide plan par plan.
+
+32
+00:01:57,432 --> 00:02:01,896
+Resolve lit les métadonnées de la caméra quand il le peut —
+
+33
+00:02:01,896 --> 00:02:05,987
+ce plan est un encodage log ARRI, celui-là un Sony —
+
+34
+00:02:05,987 --> 00:02:10,823
+et l'étalonneur corrige l'étiquette à la main quand il ne le peut pas.
+
+35
+00:02:10,823 --> 00:02:16,419
+Rien n'est converti deux fois, et rien n'est converti en silence : pour chaque plan,
+
+36
+00:02:16,419 --> 00:02:19,777
+l'étalonneur peut voir l'espace dans lequel il est arrivé
+
+37
+00:02:19,777 --> 00:02:22,388
+et celui dans lequel il est étalonné.
+
+38
+00:02:22,388 --> 00:02:28,323
+Ces deux faits sont ceux que le flux non géré n'a jamais écrits nulle part.
+
+39
+00:02:28,323 --> 00:02:31,395
+Ce qui sort se décide délibérément :
+
+40
+00:02:31,395 --> 00:02:34,905
+l'espace de couleur de sortie nomme le livrable,
+
+41
+00:02:34,905 --> 00:02:40,171
+et pour le travail SDR ce livrable est un écran Rec. 709.
+
+42
+00:02:40,171 --> 00:02:43,481
+Entrée, timeline, sortie : trois réponses déclarées,
+
+43
+00:02:43,481 --> 00:02:47,736
+vérifiées dans cet ordre à chaque configuration de projet.
+
+44
+00:02:48,435 --> 00:02:54,065
+Le mastering, dans cette pièce, signifie choisir l'écran — et le choisir en dernier.
+
+45
+00:02:54,065 --> 00:02:57,579
+L'étalonnage lui-même n'est jamais figé sur un écran :
+
+46
+00:02:57,579 --> 00:03:01,483
+les décisions de l'étalonneur vivent dans l'espace de la timeline,
+
+47
+00:03:01,483 --> 00:03:03,044
+au-dessus de tout livrable.
+
+48
+00:03:03,044 --> 00:03:05,129
+Changez le menu de sortie,
+
+49
+00:03:05,129 --> 00:03:08,882
+et Resolve recalcule chaque décision pour le nouvel écran,
+
+50
+00:03:08,882 --> 00:03:12,218
+pendant que l'étalonnage reste exactement ce qu'il était.
+
+51
+00:03:12,218 --> 00:03:16,026
+Un même timeline étalonné peut donc être rendu pour la télévision,
+
+52
+00:03:16,026 --> 00:03:18,450
+pour le web et pour un téléphone,
+
+53
+00:03:18,450 --> 00:03:21,565
+chaque version étant rendue à partir des mêmes décisions.
+
+54
+00:03:21,565 --> 00:03:24,821
+Resolve peut aussi parler Aces à la place,
+
+55
+00:03:24,821 --> 00:03:29,297
+ou laisser l'étalonneur le construire comme un sandwich de nœuds —
+
+56
+00:03:29,297 --> 00:03:31,739
+transformée d'entrée, étalonnage, transformée de sortie.
+
+57
+00:03:31,739 --> 00:03:36,589
+Trois façons de le tenir, une seule architecture : identifier la source,
+
+58
+00:03:36,589 --> 00:03:40,631
+travailler dans un seul espace honnête, rendre à la fin.
+
+59
+00:03:40,631 --> 00:03:44,110
+Ensuite, la même pièce avec un écran plus lumineux :
+
+60
+00:03:44,110 --> 00:03:46,892
+Qu'est-ce que le HDR dans DaVinci Resolve ?

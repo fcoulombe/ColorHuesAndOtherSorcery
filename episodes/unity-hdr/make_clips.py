@@ -225,6 +225,16 @@ SCENE = _scene_gradient()
 def _reinhard(arr):
     return arr / (1.0 + arr)
 
+def paste(im, arr, box):
+    """Composite a float RGB array (values 0..1) into box."""
+    a = (np.clip(arr, 0, 1) * 255).astype(np.uint8)
+    if a.ndim == 3 and a.shape[2] == 3:
+        a = np.dstack([a, np.full(a.shape[:2], 255, np.uint8)])
+    sub = Image.fromarray(a, "RGBA").resize(
+        (box[2] - box[0], box[3] - box[1]), Image.LANCZOS)
+    im.alpha_composite(sub, (box[0], box[1]))
+
+
 def paste_float(im, arr, box):
     """Paste a float HDR array into box, Reinhard-displayed."""
     paste(im, _reinhard(arr), box)

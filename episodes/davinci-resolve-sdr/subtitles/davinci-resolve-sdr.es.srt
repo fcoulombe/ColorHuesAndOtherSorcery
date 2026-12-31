@@ -1,0 +1,247 @@
+1
+00:00:00,000 --> 00:00:03,241
+El pipeline del episodio anterior — identificar la entrada,
+
+2
+00:00:03,241 --> 00:00:06,843
+trabajar en un solo espacio, renderizar para la salida —
+
+3
+00:00:06,843 --> 00:00:10,804
+deja de ser un diagrama y se convierte en un programa.
+
+4
+00:00:10,804 --> 00:00:13,935
+DaVinci Resolve empezó como un sistema de etalonaje,
+
+5
+00:00:13,935 --> 00:00:19,413
+y el etalonaje es donde la gestión de color deja de ser una teoría.
+
+6
+00:00:19,413 --> 00:00:22,461
+La manera no gestionada es un caos discreto:
+
+7
+00:00:22,461 --> 00:00:26,271
+cada clip permanece en la codificación de su propia cámara,
+
+8
+00:00:26,271 --> 00:00:29,320
+el colorista etalona lo que el monitor muestra,
+
+9
+00:00:29,320 --> 00:00:33,130
+y una pantalla diferente convierte el etalonaje en un rumor.
+
+10
+00:00:33,130 --> 00:00:38,487
+La respuesta de Resolve es gestionar todo el proyecto desde una sola página de
+
+11
+00:00:38,487 --> 00:00:38,870
+ajustes.
+
+12
+00:00:38,870 --> 00:00:40,640
+Activa Resolve Color Management,
+
+13
+00:00:40,640 --> 00:00:46,391
+y se hace cargo de las tres conversiones que todo pipeline gestionado necesita.
+
+14
+00:00:46,391 --> 00:00:50,481
+El colorista las encuentra como tres menús — espacio de color de entrada,
+
+15
+00:00:50,481 --> 00:00:54,885
+espacio de color de la línea de tiempo, espacio de color de salida —
+
+16
+00:00:54,885 --> 00:00:57,087
+y esos tres menús lo deciden todo.
+
+17
+00:00:57,839 --> 00:01:02,578
+El menú del medio es el que más importa: el espacio de color de la línea de tiempo,
+
+18
+00:01:02,578 --> 00:01:06,001
+el único espacio de trabajo en el que se etalona toda la película,
+
+19
+00:01:06,001 --> 00:01:07,317
+sean cuales sean las cámaras.
+
+20
+00:01:07,317 --> 00:01:13,241
+Su valor por defecto es el espacio propio de Resolve, introducido en 2020:
+
+21
+00:01:13,241 --> 00:01:18,254
+DaVinci Wide Gamut, guardado en su codificación compañera de tipo log,
+
+22
+00:01:18,254 --> 00:01:19,165
+DaVinci Intermediate.
+
+23
+00:01:19,165 --> 00:01:23,510
+La gama se construyó más grande que lo que las cámaras pueden capturar,
+
+24
+00:01:23,510 --> 00:01:27,187
+así que el material de cualquier fuente cabe dentro sin recorte.
+
+25
+00:01:27,187 --> 00:01:29,166
+La codificación reparte los valores
+
+26
+00:01:29,166 --> 00:01:32,729
+como a las herramientas de etalonaje les gusta sentirlos,
+
+27
+00:01:32,729 --> 00:01:36,687
+manteniendo sombras y luces altas trabajables en un rango amplio.
+
+28
+00:01:36,687 --> 00:01:39,888
+Cada nodo, rueda y curva trabaja en ese espacio,
+
+29
+00:01:39,888 --> 00:01:44,156
+así que una línea de tiempo cortada desde cinco cámaras se comporta
+
+30
+00:01:44,156 --> 00:01:45,578
+como una sola cámara.
+
+31
+00:01:45,578 --> 00:01:48,692
+Y como las herramientas conocen el espacio de color,
+
+32
+00:01:48,692 --> 00:01:53,535
+un calificador o una ventana se comporta igual con el material de cada cámara.
+
+33
+00:01:54,236 --> 00:01:57,432
+Lo que entra se decide clip a clip.
+
+34
+00:01:57,432 --> 00:02:01,258
+Resolve lee los metadatos de la cámara cuando puede —
+
+35
+00:02:01,258 --> 00:02:06,614
+este clip es una codificación log de ARRI, aquel es una de Sony —
+
+36
+00:02:06,614 --> 00:02:10,823
+y el colorista corrige la etiqueta a mano cuando no puede.
+
+37
+00:02:10,823 --> 00:02:15,729
+Nada se convierte dos veces, y nada se convierte en silencio: para cada clip,
+
+38
+00:02:15,729 --> 00:02:20,986
+el colorista puede ver el espacio en el que llegó y el espacio en el
+
+39
+00:02:20,986 --> 00:02:22,388
+que se está etalonando.
+
+40
+00:02:22,388 --> 00:02:28,323
+Esos dos hechos son los que el flujo no gestionado nunca escribió en ninguna parte.
+
+41
+00:02:28,323 --> 00:02:30,956
+Lo que sale se decide deliberadamente:
+
+42
+00:02:30,956 --> 00:02:34,905
+el espacio de color de salida nombra el entregable,
+
+43
+00:02:34,905 --> 00:02:40,171
+y para el trabajo SDR ese entregable es una pantalla Rec. 709.
+
+44
+00:02:40,171 --> 00:02:43,731
+Entrada, línea de tiempo, salida: tres respuestas declaradas,
+
+45
+00:02:43,731 --> 00:02:47,736
+comprobadas en ese orden en cada configuración de proyecto.
+
+46
+00:02:48,435 --> 00:02:54,065
+La masterización, en esta sala, significa elegir la pantalla — y elegirla al final.
+
+47
+00:02:54,065 --> 00:02:57,272
+El etalonaje en sí nunca se fija a una pantalla:
+
+48
+00:02:57,272 --> 00:03:01,441
+las decisiones del colorista viven en el espacio de la línea de tiempo,
+
+49
+00:03:01,441 --> 00:03:03,044
+por encima de cualquier entregable.
+
+50
+00:03:03,044 --> 00:03:05,039
+Cambia el menú de salida,
+
+51
+00:03:05,039 --> 00:03:09,426
+y Resolve vuelve a renderizar cada decisión para la nueva pantalla,
+
+52
+00:03:09,426 --> 00:03:12,218
+mientras el etalonaje queda exactamente como estaba.
+
+53
+00:03:12,218 --> 00:03:16,331
+Así, una misma línea de tiempo etalonada puede renderizarse para televisión,
+
+54
+00:03:16,331 --> 00:03:18,948
+para la web y para un teléfono,
+
+55
+00:03:18,948 --> 00:03:21,565
+cada versión renderizada desde las mismas decisiones.
+
+56
+00:03:21,565 --> 00:03:24,472
+Resolve también puede hablar Aces en su lugar,
+
+57
+00:03:24,472 --> 00:03:29,196
+o dejar que el colorista lo construya como un sándwich de nodos —
+
+58
+00:03:29,196 --> 00:03:31,739
+transformada de entrada, etalonaje, transformada de salida.
+
+59
+00:03:31,739 --> 00:03:36,679
+Tres maneras de sostenerlo, una sola arquitectura: identificar la fuente,
+
+60
+00:03:36,679 --> 00:03:40,631
+trabajar en un espacio honesto, renderizar al final.
+
+61
+00:03:40,631 --> 00:03:44,314
+A continuación, la misma sala con una pantalla más brillante:
+
+62
+00:03:44,314 --> 00:03:46,892
+¿Qué es el HDR en DaVinci Resolve?

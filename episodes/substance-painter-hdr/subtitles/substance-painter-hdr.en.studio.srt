@@ -1,0 +1,251 @@
+1
+00:00:10,000 --> 00:00:12,348
+White is supposed to be the top.
+
+2
+00:00:12,348 --> 00:00:15,848
+In an ordinary texture, one is the ceiling:
+
+3
+00:00:15,848 --> 00:00:18,326
+no brighter value can be written down,
+
+4
+00:00:18,326 --> 00:00:21,043
+because the numbers simply stop there.
+
+5
+00:00:21,043 --> 00:00:25,174
+But some surfaces are not meant to stop at white.
+
+6
+00:00:25,174 --> 00:00:29,435
+An emissive sign, a glowing filament, a furnace door:
+
+7
+00:00:29,435 --> 00:00:32,370
+these are light sources wearing a texture,
+
+8
+00:00:32,370 --> 00:00:36,478
+and in the scene they outshine everything around them.
+
+9
+00:00:36,478 --> 00:00:41,522
+A texture that cannot pass one cannot describe them honestly.
+
+10
+00:00:41,522 --> 00:00:45,283
+Substance Painter gives those values somewhere to live:
+
+11
+00:00:45,283 --> 00:00:46,413
+floating-point storage,
+
+12
+00:00:46,413 --> 00:00:52,348
+where the ceiling lifts and a value can be two, or four, or sixteen.
+
+13
+00:00:52,348 --> 00:00:55,826
+And the painter already works under bright light:
+
+14
+00:00:55,826 --> 00:01:00,500
+Painter lights its viewport with HDR environment maps,
+
+15
+00:01:00,500 --> 00:01:04,543
+whose color space can be overridden when a map needs it.
+
+16
+00:01:05,243 --> 00:01:08,156
+A value past one only means something
+
+17
+00:01:08,156 --> 00:01:11,504
+if everyone agrees what one means.
+
+18
+00:01:11,504 --> 00:01:13,939
+That agreement is the working space:
+
+19
+00:01:13,939 --> 00:01:17,156
+the declared space where the texture's numbers live
+
+20
+00:01:17,156 --> 00:01:19,330
+while the work happens.
+
+21
+00:01:19,330 --> 00:01:23,656
+Painter's settings keep the doors labeled separately for each kind
+
+22
+00:01:23,656 --> 00:01:26,134
+of image: eight-bit, sixteen-bit
+
+23
+00:01:26,134 --> 00:01:30,221
+and floating-point files each carry their own default color
+
+24
+00:01:30,221 --> 00:01:33,591
+spaces, for import and for export.
+
+25
+00:01:33,591 --> 00:01:37,134
+Choose one of the Aces configurations Painter ships,
+
+26
+00:01:37,134 --> 00:01:41,786
+and the working space is ACEScg — scene-referred,
+
+27
+00:01:41,786 --> 00:01:45,004
+in the sense this appendix established:
+
+28
+00:01:45,004 --> 00:01:48,047
+the values are proportional to light in the scene,
+
+29
+00:01:48,047 --> 00:01:50,873
+not to brightness on a screen.
+
+30
+00:01:50,873 --> 00:01:55,091
+So a value of four in the texture is not a display trick.
+
+31
+00:01:55,091 --> 00:01:57,373
+Painted values are scene values,
+
+32
+00:01:57,373 --> 00:02:00,178
+and four means four times the light.
+
+33
+00:02:00,873 --> 00:02:05,525
+Storage is only half the promise; the values still have to leave.
+
+34
+00:02:05,525 --> 00:02:08,808
+Export the texture as an ordinary eight-bit file
+
+35
+00:02:08,808 --> 00:02:11,503
+and the range is clipped at the door:
+
+36
+00:02:11,503 --> 00:02:14,090
+everything past one is flattened to white,
+
+37
+00:02:14,090 --> 00:02:17,982
+and the brightness the painter stored is gone.
+
+38
+00:02:17,982 --> 00:02:20,069
+Export it in floating point —
+
+39
+00:02:20,069 --> 00:02:23,525
+EXR is among the formats Painter offers —
+
+40
+00:02:23,525 --> 00:02:27,134
+and the scene-linear values travel intact,
+
+41
+00:02:27,134 --> 00:02:29,416
+values past one included,
+
+42
+00:02:29,416 --> 00:02:32,243
+ready for the renderer that will spend them.
+
+43
+00:02:32,243 --> 00:02:34,808
+The meaning travels with them, too.
+
+44
+00:02:34,808 --> 00:02:38,808
+Painter's export settings carry a color space keyword
+
+45
+00:02:38,808 --> 00:02:43,677
+that writes the export's color space into the file name itself,
+
+46
+00:02:43,677 --> 00:02:45,960
+so the file arrives labeled:
+
+47
+00:02:45,960 --> 00:02:49,482
+no guessing downstream about what its numbers mean.
+
+48
+00:02:50,187 --> 00:02:52,970
+Painter is the last tool in this appendix,
+
+49
+00:02:52,970 --> 00:02:57,122
+and it answered the same three questions every tool before it
+
+50
+00:02:57,122 --> 00:02:58,057
+faced.
+
+51
+00:02:58,057 --> 00:03:00,796
+What comes in, and in what space?
+
+52
+00:03:00,796 --> 00:03:02,491
+Where does the work happen?
+
+53
+00:03:02,491 --> 00:03:05,252
+What goes out, and in what space?
+
+54
+00:03:05,252 --> 00:03:07,926
+Resolve answered them on a settings page,
+
+55
+00:03:07,926 --> 00:03:12,622
+Blender in its view menus, Unreal and Unity inside their engines,
+
+56
+00:03:12,622 --> 00:03:16,448
+and Painter in its project and export settings.
+
+57
+00:03:16,448 --> 00:03:19,209
+Five interfaces, one architecture —
+
+58
+00:03:19,209 --> 00:03:23,644
+and one library that can carry the answers between all of them,
+
+59
+00:03:23,644 --> 00:03:25,383
+so a texture, a render
+
+60
+00:03:25,383 --> 00:03:29,470
+and a grade can cross from tool to tool without the meaning
+
+61
+00:03:29,470 --> 00:03:31,535
+shifting in transit.
+
+62
+00:03:31,535 --> 00:03:35,817
+That library is the subject of the series' final episode:
+
+63
+00:03:35,817 --> 00:03:37,926
+What is OpenColorIO?

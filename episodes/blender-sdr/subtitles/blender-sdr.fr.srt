@@ -1,0 +1,255 @@
+1
+00:00:00,000 --> 00:00:04,120
+Blender est gratuit, open source, et — cela surprend —
+
+2
+00:00:04,120 --> 00:00:08,652
+géré en couleur par la machinerie propre de l'industrie du cinéma.
+
+3
+00:00:08,652 --> 00:00:12,011
+Sa gestion des couleurs repose sur OpenColorIO :
+
+4
+00:00:12,011 --> 00:00:16,630
+la bibliothèque qui clôt cet appendice est livrée en son sein.
+
+5
+00:00:16,630 --> 00:00:20,022
+Les images entrent par des espaces de couleur nommés.
+
+6
+00:00:20,022 --> 00:00:24,478
+Le rendu et la composition ont lieu dans un espace linéaire à la scène.
+
+7
+00:00:24,478 --> 00:00:29,713
+Ce que vous voyez sur le moniteur est une vue — un rendu de la scène,
+
+8
+00:00:29,713 --> 00:00:31,022
+non la scène elle-même.
+
+9
+00:00:31,022 --> 00:00:34,582
+L'espace de travail de Blender est le Rec. 709 linéaire :
+
+10
+00:00:34,582 --> 00:00:38,466
+les primaires de la télévision dont la courbe d'encodage a été retirée,
+
+11
+00:00:38,466 --> 00:00:42,674
+de sorte que la lumière se comporte comme la lumière dans le monde.
+
+12
+00:00:42,674 --> 00:00:46,000
+Doublez les photons, et les valeurs doublent.
+
+13
+00:00:46,000 --> 00:00:50,091
+C'est l'architecture par laquelle cet appendice s'est ouvert, sur un portable —
+
+14
+00:00:50,091 --> 00:00:54,522
+non un module externe, mais la façon dont le programme traite chaque rendu.
+
+15
+00:00:55,227 --> 00:00:58,814
+La discipline quotidienne est la discipline de studio.
+
+16
+00:00:58,814 --> 00:01:03,110
+Une texture de couleur arrive encodée pour l'affichage, en sRGB,
+
+17
+00:01:03,110 --> 00:01:09,555
+et Blender la convertit dans l'espace de travail avant qu'un seul rayon soit tracé ;
+
+18
+00:01:09,555 --> 00:01:13,423
+laissez-la non convertie et le rendu est mathématiquement faux.
+
+19
+00:01:13,423 --> 00:01:17,690
+Les données qui ne sont pas de la couleur — une carte de normales,
+
+20
+00:01:17,690 --> 00:01:20,739
+une carte de rugosité, un masque — sont marquées non-couleur,
+
+21
+00:01:20,739 --> 00:01:24,092
+de sorte qu'aucune transformée ne les touche : gérer la couleur,
+
+22
+00:01:24,092 --> 00:01:26,531
+c'est aussi savoir ce qui n'est pas couleur.
+
+23
+00:01:26,531 --> 00:01:31,036
+Le rendu est conservé en virgule flottante, linéaire à la scène,
+
+24
+00:01:31,036 --> 00:01:35,541
+et le fichier intermédiaire que le manuel recommande est OpenEXR :
+
+25
+00:01:35,541 --> 00:01:39,227
+il stocke la scène, sans rien rendre au passage.
+
+26
+00:01:39,227 --> 00:01:44,488
+Enregistrez un PNG pour le web, et la vue est appliquée à la sortie.
+
+27
+00:01:44,488 --> 00:01:49,270
+Gardez l'EXR, et la scène survit — prête à être composée,
+
+28
+00:01:49,270 --> 00:01:53,184
+étalonnée ou rendue pour des écrans pas encore inventés.
+
+29
+00:01:53,184 --> 00:01:55,314
+Le fichier survit à l'écran.
+
+30
+00:01:56,018 --> 00:02:00,806
+Pendant des années, la vue standard de Blender était une conversion simple —
+
+31
+00:02:00,806 --> 00:02:02,279
+et cela se voyait.
+
+32
+00:02:02,279 --> 00:02:05,968
+Un rendu linéaire à la scène contient plus de luminosité
+
+33
+00:02:05,968 --> 00:02:10,395
+que n'importe quel moniteur, et la conversion simple l'écrêtait à plat :
+
+34
+00:02:10,395 --> 00:02:14,083
+les ciels brillants devenaient blancs, les lampes explosaient en taches.
+
+35
+00:02:14,083 --> 00:02:14,965
+En 2017,
+
+36
+00:02:14,965 --> 00:02:21,577
+un contributeur nommé Troy Sobotka a donné à Blender une autre transformée de vue :
+
+37
+00:02:21,577 --> 00:02:22,018
+Filmic.
+
+38
+00:02:22,018 --> 00:02:25,964
+Filmic traite la scène comme le film traite la lumière :
+
+39
+00:02:25,964 --> 00:02:29,551
+les hautes lumières décroissent en douceur au lieu d'être amputées,
+
+40
+00:02:29,551 --> 00:02:32,062
+le contraste tient dans les tons moyens,
+
+41
+00:02:32,062 --> 00:02:36,366
+et les couleurs vives se désaturent comme les caméras les voient faire.
+
+42
+00:02:36,366 --> 00:02:38,730
+Elle est devenue la vue par défaut,
+
+43
+00:02:38,730 --> 00:02:41,431
+et les rendus Blender ressemblaient à des photographies.
+
+44
+00:02:41,431 --> 00:02:43,714
+Le moteur de rendu n'avait pas changé.
+
+45
+00:02:43,714 --> 00:02:45,344
+La vue, si.
+
+46
+00:02:45,344 --> 00:02:47,475
+Le rendu n'est pas l'image.
+
+47
+00:02:47,475 --> 00:02:49,627
+L'image est le rendu, rendu —
+
+48
+00:02:49,627 --> 00:02:53,214
+à travers une transformée que quelqu'un a choisie à dessein.
+
+49
+00:02:53,944 --> 00:02:59,499
+Filmic gardait un défaut célèbre : poussez une couleur assez fort — un néon — et,
+
+50
+00:02:59,499 --> 00:03:01,235
+en route vers le blanc,
+
+51
+00:03:01,235 --> 00:03:05,053
+elle errait à travers des teintes jamais présentes dans la scène.
+
+52
+00:03:05,053 --> 00:03:10,148
+En 2023, Blender 4 l'a remplacée par AgX, le successeur de Sobotka :
+
+53
+00:03:10,148 --> 00:03:12,891
+quelque seize diaphragmes et demi de plage,
+
+54
+00:03:12,891 --> 00:03:17,985
+et des couleurs surexposées qui se dirigent vers le blanc comme le film
+
+55
+00:03:17,985 --> 00:03:19,944
+et les caméras se comportent.
+
+56
+00:03:19,944 --> 00:03:21,475
+Filmic demeure, marquée obsolète,
+
+57
+00:03:21,475 --> 00:03:25,683
+de sorte que les anciens fichiers continuent de correspondre à eux-mêmes.
+
+58
+00:03:25,683 --> 00:03:30,133
+Une vue neutre du Khronos Group sert le travail produit :
+
+59
+00:03:30,133 --> 00:03:34,987
+un matériau rendu correspond à la couleur sRGB qu'on lui a fournie.
+
+60
+00:03:34,987 --> 00:03:39,169
+La configuration peut être échangée contre celle d'un studio —
+
+61
+00:03:39,169 --> 00:03:42,096
+la machinerie du finale de cet appendice.
+
+62
+00:03:42,096 --> 00:03:46,916
+Toute cette machinerie de vues existe parce que le rendu contient plus
+
+63
+00:03:46,916 --> 00:03:49,727
+que ce qu'un écran SDR peut montrer.
+
+64
+00:03:49,727 --> 00:03:52,770
+Ensuite : Qu'est-ce que le HDR dans Blender ?

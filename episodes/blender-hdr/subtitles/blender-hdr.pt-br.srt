@@ -1,0 +1,191 @@
+1
+00:00:00,000 --> 00:00:05,177
+O episódio anterior examinou as visualizações do Blender para telas comuns —
+
+2
+00:00:05,177 --> 00:00:11,217
+AgX e Filmic, comprimindo uma cena até o que uma tela SDR consegue mostrar.
+
+3
+00:00:11,217 --> 00:00:17,891
+Eis o que essa compressão escondia: a renderização por baixo nunca foi SDR.
+
+4
+00:00:17,891 --> 00:00:23,581
+O Blender renderiza em ponto flutuante linear à cena, onde um não é um teto,
+
+5
+00:00:23,581 --> 00:00:25,478
+mas um ponto de referência.
+
+6
+00:00:25,478 --> 00:00:30,511
+O branco difuso fica perto de um, uma lâmpada pode ficar em dez,
+
+7
+00:00:30,511 --> 00:00:35,543
+e um disco solar pode chegar a mil — tudo armazenado, tudo real.
+
+8
+00:00:35,543 --> 00:00:40,840
+A visualização SDR não cria essa faixa, e não a destrói:
+
+9
+00:00:40,840 --> 00:00:45,174
+ela comprime os dados só para os seus olhos.
+
+10
+00:00:45,174 --> 00:00:49,500
+Os dados acima dessa linha continuam lá, exatamente como foram renderizados.
+
+11
+00:00:50,203 --> 00:00:54,877
+Essa margem é espaço de trabalho, e o Blender a gasta em toda parte.
+
+12
+00:00:54,877 --> 00:01:00,180
+Some duas renderizações em ponto flutuante, e os valores além de um se somam:
+
+13
+00:01:00,180 --> 00:01:04,725
+uma lâmpada em seis mais uma lâmpada em sete dá treze, limpidamente.
+
+14
+00:01:04,725 --> 00:01:08,298
+Recorte-as primeiro para um, e a soma desaba —
+
+15
+00:01:08,298 --> 00:01:13,855
+as duas lâmpadas viram o mesmo branco chapado, e o detalhe entre elas some.
+
+16
+00:01:13,855 --> 00:01:18,918
+Composição, brilho intenso e exposição vivem dessa diferença: trabalhe em flutuante,
+
+17
+00:01:18,918 --> 00:01:24,442
+e a cena ainda pode ser reiluminada; trabalhe recortado, e não pode.
+
+18
+00:01:24,442 --> 00:01:28,428
+Para ver onde a faixa se encontra, o Blender oferece a visualização False Color:
+
+19
+00:01:28,428 --> 00:01:32,699
+um mapa de calor da intensidade da cena, em faixas do preto e do azul,
+
+20
+00:01:32,699 --> 00:01:36,116
+passando pelo verde e pelo amarelo, até o vermelho e o branco.
+
+21
+00:01:36,116 --> 00:01:38,942
+Não é um visual para publicar — é um medidor,
+
+22
+00:01:38,942 --> 00:01:42,616
+a maneira documentada no manual de ler quão brilhante a cena realmente é.
+
+23
+00:01:43,319 --> 00:01:46,706
+Por anos, essa faixa não tinha para onde ir:
+
+24
+00:01:46,706 --> 00:01:49,341
+toda tela ainda mostrava a visualização comprimida.
+
+25
+00:01:49,341 --> 00:01:54,009
+O Blender atual — Blender 5 — muda o último passo:
+
+26
+00:01:54,009 --> 00:01:59,102
+seu manual agora lista dispositivos de exibição HDR ao lado dos familiares.
+
+27
+00:01:59,102 --> 00:02:07,580
+Ao lado de sRGB e Display P3 estão Rec.2100 PQ e Rec.2100 HLG,
+
+28
+00:02:07,580 --> 00:02:12,145
+feitos para telas de alta faixa dinâmica.
+
+29
+00:02:12,145 --> 00:02:12,916
+Escolha um,
+
+30
+00:02:12,916 --> 00:02:17,928
+e a visualização é calculada para uma tela que consegue gastar essa margem.
+
+31
+00:02:17,928 --> 00:02:23,426
+As visualizações também crescem: ao lado do AgX ficam visualizações ACES —
+
+32
+00:02:23,426 --> 00:02:29,841
+ACES 1.3 e ACES 2.0 — para o trabalho que termina dentro desse sistema.
+
+33
+00:02:29,841 --> 00:02:32,865
+O espaço de trabalho também se amplia:
+
+34
+00:02:32,865 --> 00:02:36,754
+Linear Rec.2020 e ACEScg estão entre as suas opções.
+
+35
+00:02:37,452 --> 00:02:41,673
+Quando a renderização sai do Blender, a faixa pode sair com ela —
+
+36
+00:02:41,673 --> 00:02:42,648
+no contêiner certo.
+
+37
+00:02:42,648 --> 00:02:48,173
+O OpenEXR é esse contêiner: o Blender sempre o armazena linear à cena,
+
+38
+00:02:48,173 --> 00:02:53,274
+sem nenhuma visualização embutida, então o arquivo guarda os números da cena,
+
+39
+00:02:53,274 --> 00:02:54,974
+além de um incluído.
+
+40
+00:02:54,974 --> 00:03:00,163
+Um PNG conta a história oposta: a visualização aplicada na saída,
+
+41
+00:03:00,163 --> 00:03:04,409
+a faixa comprimida, terminado para uma única tela comum.
+
+42
+00:03:04,409 --> 00:03:10,387
+Envie o EXR adiante, e a cena chega intacta a uma ferramenta de gradação —
+
+43
+00:03:10,387 --> 00:03:14,372
+DaVinci Resolve, o destino deste apêndice para esse trabalho —
+
+44
+00:03:14,372 --> 00:03:17,561
+pronta para um acabamento HDR numa tela brilhante.
+
+45
+00:03:17,561 --> 00:03:22,093
+São os mesmos dados lineares à cena, levados do renderizador ao colorista,
+
+46
+00:03:22,093 --> 00:03:23,604
+sem nunca serem comprimidos.
+
+47
+00:03:23,604 --> 00:03:28,239
+A seguir, uma ferramenta que precisa fazer tudo isso sessenta vezes por segundo:
+
+48
+00:03:28,239 --> 00:03:30,735
+O que é SDR no Unreal Engine?

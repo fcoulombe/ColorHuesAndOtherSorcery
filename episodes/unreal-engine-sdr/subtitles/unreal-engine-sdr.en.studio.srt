@@ -1,0 +1,259 @@
+1
+00:00:10,000 --> 00:00:12,087
+In February twenty seventeen,
+
+2
+00:00:12,087 --> 00:00:16,630
+Unreal Engine four point one five changed how every Unreal game
+
+3
+00:00:16,630 --> 00:00:19,457
+would look, with a single default.
+
+4
+00:00:19,457 --> 00:00:21,500
+The engine's old tone mapper —
+
+5
+00:00:21,500 --> 00:00:24,261
+a plain curve from an earlier era —
+
+6
+00:00:24,261 --> 00:00:28,435
+was replaced by a filmic tone mapper matching Aces,
+
+7
+00:00:28,435 --> 00:00:31,065
+switched on for every project.
+
+8
+00:00:31,065 --> 00:00:34,152
+Epic's release notes describe the path the frame took:
+
+9
+00:00:34,152 --> 00:00:38,043
+through a look modification, a reference rendering,
+
+10
+00:00:38,043 --> 00:00:43,000
+and an output stage — the Aces pipeline, running in real time —
+
+11
+00:00:43,000 --> 00:00:46,522
+with routes prepared for HDR displays at a thousand
+
+12
+00:00:46,522 --> 00:00:48,870
+and two thousand nits.
+
+13
+00:00:48,870 --> 00:00:49,848
+Overnight,
+
+14
+00:00:49,848 --> 00:00:53,500
+real-time graphics adopted the film industry's rendering:
+
+15
+00:00:53,500 --> 00:00:56,391
+highlights roll off instead of clipping,
+
+16
+00:00:56,391 --> 00:00:59,696
+a picture looking shot rather than computed.
+
+17
+00:00:59,696 --> 00:01:02,717
+Projects could switch the old behavior back with a single
+
+18
+00:01:02,717 --> 00:01:06,065
+console setting, and almost nobody did.
+
+19
+00:01:06,765 --> 00:01:11,482
+Inside the engine, the rule is the one this appendix runs on:
+
+20
+00:01:11,482 --> 00:01:16,939
+the renderer works in linear HDR, and the tone mapper is a view,
+
+21
+00:01:16,939 --> 00:01:18,874
+not a destination.
+
+22
+00:01:18,874 --> 00:01:21,548
+An Unreal scene holds ranges —
+
+23
+00:01:21,548 --> 00:01:25,808
+a lamplit interior and a sunlit street in the same frame,
+
+24
+00:01:25,808 --> 00:01:29,026
+emissive surfaces far brighter than one —
+
+25
+00:01:29,026 --> 00:01:32,048
+and none of it is clipped by the renderer.
+
+26
+00:01:32,048 --> 00:01:36,330
+The filmic curve is applied at the end, as the frame is presented,
+
+27
+00:01:36,330 --> 00:01:41,048
+alongside the post-process grading controls: exposure,
+
+28
+00:01:41,048 --> 00:01:45,656
+white balance, lift and gain, all operating around the curve.
+
+29
+00:01:45,656 --> 00:01:50,026
+Open a stop, and twice the light reaches the curve.
+
+30
+00:01:50,026 --> 00:01:51,852
+Textures follow the discipline:
+
+31
+00:01:51,852 --> 00:01:54,939
+color textures are authored in sRGB
+
+32
+00:01:54,939 --> 00:01:58,069
+and converted into linear on the way in;
+
+33
+00:01:58,069 --> 00:02:02,243
+data textures are marked as data and left alone.
+
+34
+00:02:02,938 --> 00:02:07,438
+Unreal five made the meaning of its numbers a project setting:
+
+35
+00:02:07,438 --> 00:02:09,481
+the working color space.
+
+36
+00:02:09,481 --> 00:02:12,373
+The default is linear sRGB —
+
+37
+00:02:12,373 --> 00:02:15,981
+the Rec 709 primaries with no encoding —
+
+38
+00:02:15,981 --> 00:02:19,068
+which suits games finished inside the engine.
+
+39
+00:02:19,068 --> 00:02:20,047
+But a production
+
+40
+00:02:20,047 --> 00:02:23,916
+that shares assets with a film pipeline can set the working
+
+41
+00:02:23,916 --> 00:02:27,134
+space to ACEScg instead:
+
+42
+00:02:27,134 --> 00:02:31,612
+the wider space film renders are composited in, so textures,
+
+43
+00:02:31,612 --> 00:02:36,503
+lighting and rendering speak the same space as the studio's tools.
+
+44
+00:02:36,503 --> 00:02:40,829
+Where one shared configuration must carry that agreement,
+
+45
+00:02:40,829 --> 00:02:44,547
+the configuration idea waits at this appendix's end,
+
+46
+00:02:44,547 --> 00:02:47,003
+in OpenColorIO.
+
+47
+00:02:47,003 --> 00:02:52,416
+The setting is one dialog line, and it is load-bearing: materials,
+
+48
+00:02:52,416 --> 00:02:56,612
+lighting and the grade assume it — change it mid-project,
+
+49
+00:02:56,612 --> 00:02:58,525
+and each asset's meaning shifts,
+
+50
+00:02:58,525 --> 00:03:03,003
+so productions choose it before the first texture is painted,
+
+51
+00:03:03,003 --> 00:03:04,199
+and leave it alone.
+
+52
+00:03:04,901 --> 00:03:08,358
+This episode is the SDR half of the pair,
+
+53
+00:03:08,358 --> 00:03:13,010
+so it ends where the player sits: in front of an ordinary screen.
+
+54
+00:03:13,010 --> 00:03:16,618
+The post-process grade around the curve — exposure,
+
+55
+00:03:16,618 --> 00:03:18,336
+white balance, lift and gain —
+
+56
+00:03:18,336 --> 00:03:21,988
+is how a team tunes that presentation:
+
+57
+00:03:21,988 --> 00:03:26,205
+the same unclipped scene, a little darker for a dim room,
+
+58
+00:03:26,205 --> 00:03:30,249
+a little brighter for a bright one, tightened for broadcast.
+
+59
+00:03:30,249 --> 00:03:33,944
+Nothing in the scene changes when the presentation does.
+
+60
+00:03:33,944 --> 00:03:36,553
+The world stays linear and unclipped;
+
+61
+00:03:36,553 --> 00:03:39,814
+only its rendering for this screen is chosen —
+
+62
+00:03:39,814 --> 00:03:42,988
+and chosen again for the next.
+
+63
+00:03:42,988 --> 00:03:46,597
+That was the promise in the four point one five notes:
+
+64
+00:03:46,597 --> 00:03:50,684
+the filmic path came with exits for brighter displays.
+
+65
+00:03:50,684 --> 00:03:54,097
+Next: What is HDR in Unreal Engine?

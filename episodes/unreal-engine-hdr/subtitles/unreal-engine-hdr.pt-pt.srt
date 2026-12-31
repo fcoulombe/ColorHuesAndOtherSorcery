@@ -1,0 +1,207 @@
+1
+00:00:00,000 --> 00:00:02,960
+Em fevereiro de dois mil e dezassete,
+
+2
+00:00:02,960 --> 00:00:09,301
+o Unreal Engine 4.15 pôs uma curva fílmica no centro de cada jogo Unreal —
+
+3
+00:00:09,301 --> 00:00:12,261
+e construiu, em simultâneo, as saídas luminosas.
+
+4
+00:00:12,261 --> 00:00:16,497
+O percurso do fotograma passava pelo mapeador de tons fílmico,
+
+5
+00:00:16,497 --> 00:00:21,580
+e as notas da versão preparavam percursos para lá do ecrã padrão:
+
+6
+00:00:21,580 --> 00:00:26,239
+uma apresentação HDR a mil nits, e outra a dois mil.
+
+7
+00:00:26,239 --> 00:00:30,742
+A curva fílmica fazia os realces decaírem suavemente em vez de os cortar,
+
+8
+00:00:30,742 --> 00:00:34,552
+e os percursos luminosos pressupunham ecrãs capazes de aproveitar a margem
+
+9
+00:00:34,552 --> 00:00:36,630
+que a curva estava a preservar.
+
+10
+00:00:36,630 --> 00:00:40,630
+A imagem SDR nunca foi o destino único.
+
+11
+00:00:40,630 --> 00:00:45,250
+Era uma saída a partir de uma cena que continha muito mais luz do
+
+12
+00:00:45,250 --> 00:00:47,230
+que qualquer ecrã padrão conseguia mostrar,
+
+13
+00:00:47,230 --> 00:00:50,860
+e as restantes saídas estavam desenhadas no plano desde o início,
+
+14
+00:00:50,860 --> 00:00:53,500
+à espera de ecrãs capazes de as receber.
+
+15
+00:00:54,196 --> 00:00:57,229
+Ligar essa promessa é uma questão de definições,
+
+16
+00:00:57,229 --> 00:01:00,261
+e as definições são honestas quanto ao hardware.
+
+17
+00:01:00,261 --> 00:01:04,718
+Um interruptor de saída HDR liga a saída luminosa.
+
+18
+00:01:04,718 --> 00:01:06,990
+Uma definição de dispositivo de saída indica
+
+19
+00:01:06,990 --> 00:01:09,587
+que tipo de sinal luminoso deve ser enviado,
+
+20
+00:01:09,587 --> 00:01:14,131
+e uma definição de gama de cores indica até onde as cores podem ir.
+
+21
+00:01:14,131 --> 00:01:18,131
+Por trás delas está a parte que mantém a promessa realista:
+
+22
+00:01:18,131 --> 00:01:22,131
+as definições de utilizador do jogo não obedecem simplesmente ao pedido.
+
+23
+00:01:22,131 --> 00:01:27,805
+Limitam-no à correspondência mais próxima que o ecrã ligado suporta efectivamente.
+
+24
+00:01:27,805 --> 00:01:30,128
+Peça-se mais do que o ecrã consegue fazer,
+
+25
+00:01:30,128 --> 00:01:33,612
+e o motor contenta-se com aquilo que o ecrã consegue mostrar honestamente,
+
+26
+00:01:33,612 --> 00:01:36,805
+em vez de enviar um sinal que este não consegue utilizar.
+
+27
+00:01:37,503 --> 00:01:41,843
+A definição de dispositivo de saída oferece duas codificações para esse sinal
+
+28
+00:01:41,843 --> 00:01:45,460
+luminoso, e elas discordam quanto ao significado de um número.
+
+29
+00:01:45,460 --> 00:01:51,566
+A primeira é ST 2084: a curva PQ, com primárias Rec. 2020 —
+
+30
+00:01:51,566 --> 00:01:52,975
+uma codificação absoluta,
+
+31
+00:01:52,975 --> 00:01:58,612
+em que cada valor de código representa uma quantidade fixa de luz,
+
+32
+00:01:58,612 --> 00:02:00,960
+orientada para um pico conhecido.
+
+33
+00:02:00,960 --> 00:02:06,535
+A segunda é o scRGB que a série conheceu na cadeia de troca:
+
+34
+00:02:06,535 --> 00:02:11,252
+vírgula flutuante linear, curva nenhuma, valores que ultrapassam directamente o um,
+
+35
+00:02:11,252 --> 00:02:15,112
+a própria aritmética da cena transportada até ao ecrã.
+
+36
+00:02:15,112 --> 00:02:18,503
+Uma codifica a luz como um endereço sobre uma escala.
+
+37
+00:02:18,503 --> 00:02:21,503
+A outra entrega os números em si mesmos.
+
+38
+00:02:21,503 --> 00:02:25,277
+Nenhuma delas é uma versão mais ampla do sinal padrão:
+
+39
+00:02:25,277 --> 00:02:28,296
+são duas respostas distintas à mesma pergunta —
+
+40
+00:02:28,296 --> 00:02:30,938
+como devem ser escritos os valores luminosos.
+
+41
+00:02:31,639 --> 00:02:34,182
+Assim, um único jogo entrega uma única cena,
+
+42
+00:02:34,182 --> 00:02:38,313
+e o ecrã de cada jogador recebe a sua própria apresentação da mesma.
+
+43
+00:02:38,313 --> 00:02:41,969
+A cena em si mantém-se linear e sem cortes,
+
+44
+00:02:41,969 --> 00:02:44,813
+exactamente como o percurso fílmico a deixou.
+
+45
+00:02:44,813 --> 00:02:49,943
+Num monitor padrão, o mapeador de tons apresenta-a dentro da gama padrão.
+
+46
+00:02:49,943 --> 00:02:52,764
+Num televisor HDR, a mesma cena abre-se:
+
+47
+00:02:52,764 --> 00:02:57,196
+os realces sobem em direcção ao pico que esse ecrã suporta,
+
+48
+00:02:57,196 --> 00:03:01,226
+ao passo que a imagem corrente permanece onde deve permanecer.
+
+49
+00:03:01,226 --> 00:03:05,964
+A interface do utilizador mantém-se no branco de referência nos ecrãs luminosos —
+
+50
+00:03:05,964 --> 00:03:10,701
+legível, estável, sem ser arrastada para cima pelo espectáculo que a rodeia —
+
+51
+00:03:10,701 --> 00:03:15,074
+enquanto o mundo para lá dela é livre de ser genuinamente luminoso.
+
+52
+00:03:15,074 --> 00:03:17,965
+Segue-se: O que é o SDR no Unity?

@@ -1,0 +1,227 @@
+1
+00:00:00,000 --> 00:00:02,348
+Il bianco dovrebbe essere il tetto.
+
+2
+00:00:02,348 --> 00:00:05,510
+In una texture ordinaria, uno è il soffitto:
+
+3
+00:00:05,510 --> 00:00:08,276
+nessun valore più luminoso può essere scritto,
+
+4
+00:00:08,276 --> 00:00:11,043
+perché i numeri semplicemente si fermano lì.
+
+5
+00:00:11,043 --> 00:00:15,174
+Ma alcune superfici non sono fatte per fermarsi al bianco.
+
+6
+00:00:15,174 --> 00:00:19,361
+Un'insegna emissiva, un filamento incandescente, la porta di una fornace:
+
+7
+00:00:19,361 --> 00:00:22,710
+sono sorgenti di luce che indossano una texture,
+
+8
+00:00:22,710 --> 00:00:26,478
+e nella scena eclissano tutto ciò che le circonda.
+
+9
+00:00:26,478 --> 00:00:31,522
+Una texture che non può superare uno non può descriverle onestamente.
+
+10
+00:00:31,522 --> 00:00:35,255
+Substance Painter dà a quei valori un posto dove vivere:
+
+11
+00:00:35,255 --> 00:00:36,748
+l'archiviazione in virgola mobile,
+
+12
+00:00:36,748 --> 00:00:42,348
+dove il soffitto si solleva e un valore può essere due, o quattro, o sedici.
+
+13
+00:00:42,348 --> 00:00:45,888
+E il pittore lavora già sotto una luce intensa:
+
+14
+00:00:45,888 --> 00:00:49,429
+Painter illumina la sua finestra con mappe ambientali HDR,
+
+15
+00:00:49,429 --> 00:00:54,543
+il cui spazio colore può essere sostituito quando una mappa ne ha bisogno.
+
+16
+00:00:55,243 --> 00:00:59,834
+Un valore oltre uno significa qualcosa solo se tutti concordano su
+
+17
+00:00:59,834 --> 00:01:01,504
+che cosa significa uno.
+
+18
+00:01:01,504 --> 00:01:03,851
+Quell'accordo è lo spazio di lavoro:
+
+19
+00:01:03,851 --> 00:01:09,330
+lo spazio dichiarato in cui i numeri della texture vivono mentre il lavoro avviene.
+
+20
+00:01:09,330 --> 00:01:13,569
+Le impostazioni di Painter mantengono le porte etichettate separatamente per ogni
+
+21
+00:01:13,569 --> 00:01:16,653
+tipo di immagine: i file a otto bit,
+
+22
+00:01:16,653 --> 00:01:21,663
+sedici bit e in virgola mobile portano ciascuno i propri spazi colore predefiniti,
+
+23
+00:01:21,663 --> 00:01:23,591
+per l'importazione e per l'esportazione.
+
+24
+00:01:23,591 --> 00:01:27,047
+Scegli una delle configurazioni Aces che Painter fornisce,
+
+25
+00:01:27,047 --> 00:01:31,800
+e lo spazio di lavoro è ACEScg — riferito alla scena,
+
+26
+00:01:31,800 --> 00:01:34,824
+nel senso che questa appendice ha stabilito:
+
+27
+00:01:34,824 --> 00:01:38,280
+i valori sono proporzionali alla luce nella scena,
+
+28
+00:01:38,280 --> 00:01:40,873
+non alla luminosità su uno schermo.
+
+29
+00:01:40,873 --> 00:01:45,091
+Quindi un valore di quattro nella texture non è un trucco di visualizzazione.
+
+30
+00:01:45,091 --> 00:01:50,178
+I valori dipinti sono valori di scena, e quattro significa quattro volte la luce.
+
+31
+00:01:50,873 --> 00:01:55,525
+L'archiviazione è solo metà della promessa; i valori devono ancora uscire.
+
+32
+00:01:55,525 --> 00:01:59,085
+Esporta la texture come un ordinario file a otto bit
+
+33
+00:01:59,085 --> 00:02:01,220
+e l'intervallo viene tagliato alla porta:
+
+34
+00:02:01,220 --> 00:02:04,423
+tutto ciò che supera uno viene appiattito a bianco,
+
+35
+00:02:04,423 --> 00:02:07,982
+e la luminosità che il pittore aveva archiviato è sparita.
+
+36
+00:02:07,982 --> 00:02:14,033
+Esportala in virgola mobile — EXR è tra i formati che Painter offre —
+
+37
+00:02:14,033 --> 00:02:19,218
+e i valori lineari di scena viaggiano intatti, valori oltre uno inclusi,
+
+38
+00:02:19,218 --> 00:02:22,243
+pronti per il renderer che li spenderà.
+
+39
+00:02:22,243 --> 00:02:24,808
+Anche il significato viaggia con loro.
+
+40
+00:02:24,808 --> 00:02:29,211
+Le impostazioni di esportazione di Painter portano una parola chiave di spazio
+
+41
+00:02:29,211 --> 00:02:33,613
+colore che scrive lo spazio colore dell'esportazione nel nome stesso del file,
+
+42
+00:02:33,613 --> 00:02:35,447
+così il file arriva etichettato:
+
+43
+00:02:35,447 --> 00:02:39,482
+niente congetture a valle su che cosa significhino i suoi numeri.
+
+44
+00:02:40,187 --> 00:02:42,691
+Painter è l'ultimo strumento di questa appendice,
+
+45
+00:02:42,691 --> 00:02:48,057
+e ha risposto alle stesse tre domande che ogni strumento prima di lui ha affrontato.
+
+46
+00:02:48,057 --> 00:02:50,796
+Che cosa entra, e in quale spazio?
+
+47
+00:02:50,796 --> 00:02:52,491
+Dove avviene il lavoro?
+
+48
+00:02:52,491 --> 00:02:55,252
+Che cosa esce, e in quale spazio?
+
+49
+00:02:55,252 --> 00:02:58,502
+Resolve vi ha risposto su una pagina di impostazioni,
+
+50
+00:02:58,502 --> 00:03:03,198
+Blender nei suoi menu di vista, Unreal e Unity dentro i loro motori,
+
+51
+00:03:03,198 --> 00:03:06,448
+e Painter nelle sue impostazioni di progetto ed esportazione.
+
+52
+00:03:06,448 --> 00:03:08,079
+Cinque interfacce, un'architettura —
+
+53
+00:03:08,079 --> 00:03:13,788
+e una libreria che può trasportare le risposte tra tutte loro, così una texture,
+
+54
+00:03:13,788 --> 00:03:18,681
+un rendering e una correzione possono passare da strumento a strumento senza
+
+55
+00:03:18,681 --> 00:03:21,535
+che il significato si sposti in transito.
+
+56
+00:03:21,535 --> 00:03:26,183
+Quella libreria è l'argomento dell'episodio finale della serie:
+
+57
+00:03:26,183 --> 00:03:27,926
+Che cos'è OpenColorIO?

@@ -1,0 +1,243 @@
+1
+00:00:00,000 --> 00:00:01,751
+En février deux mille dix-sept,
+
+2
+00:00:01,751 --> 00:00:07,005
+Unreal Engine quatre point un cinq a changé l'apparence de tous les jeux Unreal à
+
+3
+00:00:07,005 --> 00:00:09,457
+venir, avec un seul réglage par défaut.
+
+4
+00:00:09,457 --> 00:00:14,874
+L'ancien mappeur de tons du moteur — une courbe simple d'une époque antérieure —
+
+5
+00:00:14,874 --> 00:00:19,517
+a été remplacé par un mappeur de tons filmique aligné sur Aces,
+
+6
+00:00:19,517 --> 00:00:21,065
+activé pour chaque projet.
+
+7
+00:00:21,065 --> 00:00:25,516
+Les notes de version d'Epic décrivent le trajet suivi par l'image :
+
+8
+00:00:25,516 --> 00:00:30,709
+une modification de l'aspect, un rendu de référence et une étape de sortie —
+
+9
+00:00:30,709 --> 00:00:33,677
+la chaîne Aces, fonctionnant en temps réel —
+
+10
+00:00:33,677 --> 00:00:38,870
+avec des routes préparées pour les écrans HDR à mille et deux mille nits.
+
+11
+00:00:38,870 --> 00:00:40,073
+Du jour au lendemain,
+
+12
+00:00:40,073 --> 00:00:43,982
+le graphisme temps réel a adopté le rendu de l'industrie du cinéma :
+
+13
+00:00:43,982 --> 00:00:47,290
+des hautes lumières qui s'atténuent en douceur au lieu d'être écrêtées,
+
+14
+00:00:47,290 --> 00:00:49,696
+une image qui semble filmée plutôt que calculée.
+
+15
+00:00:49,696 --> 00:00:53,588
+Les projets pouvaient réactiver l'ancien comportement avec un seul réglage de
+
+16
+00:00:53,588 --> 00:00:56,065
+console, et presque personne ne l'a fait.
+
+17
+00:00:56,765 --> 00:01:02,107
+À l'intérieur du moteur, la règle est celle sur laquelle repose tout cet appendice :
+
+18
+00:01:02,107 --> 00:01:07,805
+le moteur de rendu travaille en HDR linéaire, et le mappeur de tons est une vue,
+
+19
+00:01:07,805 --> 00:01:08,874
+pas une destination.
+
+20
+00:01:08,874 --> 00:01:11,325
+Une scène Unreal contient des plages réelles —
+
+21
+00:01:11,325 --> 00:01:15,614
+un intérieur éclairé à la lampe et une rue ensoleillée dans la même image,
+
+22
+00:01:15,614 --> 00:01:18,371
+des surfaces émissives bien plus brillantes que un —
+
+23
+00:01:18,371 --> 00:01:22,048
+et rien de tout cela n'est écrêté par le moteur de rendu.
+
+24
+00:01:22,048 --> 00:01:27,718
+La courbe filmique est appliquée à la fin, au moment de la présentation de l'image,
+
+25
+00:01:27,718 --> 00:01:31,120
+aux côtés des contrôles d'étalonnage du post-traitement : exposition,
+
+26
+00:01:31,120 --> 00:01:35,656
+balance des blancs, lift et gain, tous agissant autour de la courbe.
+
+27
+00:01:35,656 --> 00:01:40,026
+Ouvrez d'un stop, et deux fois plus de lumière atteint la courbe.
+
+28
+00:01:40,026 --> 00:01:42,316
+Les textures suivent la discipline :
+
+29
+00:01:42,316 --> 00:01:48,043
+les textures de couleur sont créées en sRGB et converties en linéaire à l'entrée ;
+
+30
+00:01:48,043 --> 00:01:52,243
+les textures de données sont marquées comme données et laissées intactes.
+
+31
+00:01:52,938 --> 00:01:57,846
+Unreal cinq a fait de la signification de ses nombres un réglage de projet :
+
+32
+00:01:57,846 --> 00:01:59,481
+l'espace de couleur de travail.
+
+33
+00:01:59,481 --> 00:02:02,677
+Le réglage par défaut est le sRGB linéaire —
+
+34
+00:02:02,677 --> 00:02:05,518
+les primaires Rec. 709 sans aucun encodage —
+
+35
+00:02:05,518 --> 00:02:09,068
+ce qui convient aux jeux terminés à l'intérieur du moteur.
+
+36
+00:02:09,068 --> 00:02:10,114
+Mais une production
+
+37
+00:02:10,114 --> 00:02:14,996
+qui partage ses ressources avec une chaîne de cinéma peut régler l'espace de travail
+
+38
+00:02:14,996 --> 00:02:17,088
+sur ACEScg à la place :
+
+39
+00:02:17,088 --> 00:02:20,924
+l'espace plus large dans lequel les rendus de film sont composés,
+
+40
+00:02:20,924 --> 00:02:22,319
+de sorte que textures,
+
+41
+00:02:22,319 --> 00:02:26,503
+éclairage et rendu parlent le même espace que les outils du studio.
+
+42
+00:02:26,503 --> 00:02:30,703
+Lorsqu'une configuration partagée unique doit porter cet accord,
+
+43
+00:02:30,703 --> 00:02:37,003
+l'idée de configuration attend à la fin de cet appendice, dans OpenColorIO.
+
+44
+00:02:37,003 --> 00:02:42,019
+Le réglage tient en une ligne de dialogue, et il est porteur : matériaux,
+
+45
+00:02:42,019 --> 00:02:45,960
+éclairage et étalonnage le supposent — changez-le en cours de projet,
+
+46
+00:02:45,960 --> 00:02:49,184
+et la signification de chaque ressource change avec lui,
+
+47
+00:02:49,184 --> 00:02:52,766
+alors les productions le choisissent avant la première texture peinte,
+
+48
+00:02:52,766 --> 00:02:54,199
+et n'y touchent plus.
+
+49
+00:02:54,901 --> 00:02:58,144
+Cet épisode est la moitié SDR de la paire ;
+
+50
+00:02:58,144 --> 00:03:03,010
+il se termine donc là où le joueur est assis : devant un écran ordinaire.
+
+51
+00:03:03,010 --> 00:03:06,052
+L'étalonnage de post-traitement qui entoure la courbe — exposition,
+
+52
+00:03:06,052 --> 00:03:08,418
+balance des blancs, lift et gain —
+
+53
+00:03:08,418 --> 00:03:13,488
+est la façon dont une équipe règle cette présentation : la même scène non écrêtée,
+
+54
+00:03:13,488 --> 00:03:18,897
+un peu plus sombre pour une pièce sombre, un peu plus claire pour une pièce claire,
+
+55
+00:03:18,897 --> 00:03:20,249
+resserrée pour la diffusion.
+
+56
+00:03:20,249 --> 00:03:23,944
+Rien dans la scène ne change quand la présentation change.
+
+57
+00:03:23,944 --> 00:03:30,350
+Le monde reste linéaire et non écrêté ; seul son rendu pour cet écran est choisi —
+
+58
+00:03:30,350 --> 00:03:32,988
+et choisi à nouveau pour le suivant.
+
+59
+00:03:32,988 --> 00:03:36,515
+C'était la promesse des notes de quatre point un cinq :
+
+60
+00:03:36,515 --> 00:03:40,684
+la voie filmique est arrivée avec des sorties pour des écrans plus brillants.
+
+61
+00:03:40,684 --> 00:03:44,097
+Ensuite : Qu'est-ce que le HDR dans Unreal Engine ?

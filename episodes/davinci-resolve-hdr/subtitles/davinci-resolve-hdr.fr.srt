@@ -1,0 +1,207 @@
+1
+00:00:00,000 --> 00:00:04,655
+L'épisode précédent a installé cette pièce pour un téléviseur ordinaire :
+
+2
+00:00:04,655 --> 00:00:09,311
+Resolve Color Management activé, et trois menus décidant ce qui entre,
+
+3
+00:00:09,311 --> 00:00:13,543
+où vit l'étalonnage, et vers quel écran le travail part.
+
+4
+00:00:13,543 --> 00:00:17,957
+Rien ne change dans cette pièce, à présent — seul l'écran change.
+
+5
+00:00:17,957 --> 00:00:23,814
+Réglez le traitement des couleurs pour le HDR, et les mêmes trois menus — entrée,
+
+6
+00:00:23,814 --> 00:00:24,986
+timeline, sortie —
+
+7
+00:00:24,986 --> 00:00:28,891
+visent le même étalonnage vers une destination bien plus lumineuse.
+
+8
+00:00:28,891 --> 00:00:32,540
+L'espace de la timeline reste le vaste, le spacieux,
+
+9
+00:00:32,540 --> 00:00:37,000
+construit pour contenir plus que ce qu'un seul écran peut montrer.
+
+10
+00:00:37,000 --> 00:00:42,878
+Ce que le menu de sortie offre désormais, c'est une autre classe de livrable :
+
+11
+00:00:42,878 --> 00:00:44,445
+les formats de mastering
+
+12
+00:00:44,445 --> 00:00:49,931
+que le manuel prend en charge pour la plage dynamique élevée — Dolby Vision,
+
+13
+00:00:49,931 --> 00:00:52,674
+HDR10 bâti sur ST 2084, et HLG.
+
+14
+00:00:53,665 --> 00:00:59,900
+La page Color répond à l'écran plus lumineux avec un outil bien à elle :
+
+15
+00:00:59,900 --> 00:01:04,056
+une palette HDR dédiée, installée à côté des roues familières.
+
+16
+00:01:04,056 --> 00:01:07,007
+Ses roues sont divisées en zones tonales —
+
+17
+00:01:07,007 --> 00:01:10,695
+des commandes distinctes pour l'extrémité sombre de l'image, les ombres,
+
+18
+00:01:10,695 --> 00:01:14,752
+les tons plus clairs, et les hautes lumières tout en haut.
+
+19
+00:01:14,752 --> 00:01:19,520
+La roue de chaque zone n'ajuste que sa propre bande de luminosité, si bien
+
+20
+00:01:19,520 --> 00:01:23,607
+que l'étalonneur peut relever une haute lumière sans déranger les ombres étalonnées
+
+21
+00:01:23,607 --> 00:01:24,969
+un instant plus tôt.
+
+22
+00:01:24,969 --> 00:01:29,684
+En étalonnage ordinaire, une roue s'étend sur toute la plage tonale,
+
+23
+00:01:29,684 --> 00:01:33,969
+et chaque geste est un compromis avec tout le reste.
+
+24
+00:01:33,969 --> 00:01:38,717
+Ici, la plage est d'abord divisée, puis étalonnée morceau par morceau —
+
+25
+00:01:38,717 --> 00:01:41,091
+l'outil admettant qu'en HDR, le sombre
+
+26
+00:01:41,091 --> 00:01:45,839
+et le lumineux sont presque des images distinctes partageant un même cadre.
+
+27
+00:01:46,537 --> 00:01:49,889
+Un écran plus lumineux exige une règle plus lumineuse,
+
+28
+00:01:49,889 --> 00:01:55,847
+et les scopes HDR de Resolve en fournissent une : leurs échelles se lisent en nits,
+
+29
+00:01:55,847 --> 00:02:00,689
+l'unité de la lumière réelle, au lieu des pas relatifs d'un scope SDR.
+
+30
+00:02:00,689 --> 00:02:05,156
+L'étalonneur regarde la forme d'onde gravir une échelle marquée en luminosité
+
+31
+00:02:05,156 --> 00:02:09,624
+réelle, et voit quelle part de l'image vit près du sommet.
+
+32
+00:02:09,624 --> 00:02:12,580
+Puis les réglages de sortie dessinent le plafond.
+
+33
+00:02:12,580 --> 00:02:20,632
+Pour un master ST 2084, le manuel propose des pics fixes — trois cents, cinq cents,
+
+34
+00:02:20,632 --> 00:02:26,167
+huit cents, mille, deux mille, trois mille, ou quatre mille nits.
+
+35
+00:02:26,167 --> 00:02:31,216
+Le pic choisi n'est pas une suggestion : il impose un écrêtage dur,
+
+36
+00:02:31,216 --> 00:02:34,711
+et le signal au-dessus est coupé net au plafond.
+
+37
+00:02:34,711 --> 00:02:38,383
+Choisissez le pic que l'écran de mastering peut réellement atteindre,
+
+38
+00:02:38,383 --> 00:02:41,320
+et l'écrêtage devient une décision, pas un accident.
+
+39
+00:02:42,025 --> 00:02:46,159
+Le gain est celui pour lequel cette pièce a été construite :
+
+40
+00:02:46,159 --> 00:02:50,982
+l'étalonnage se fait une fois, dans la timeline, et chaque master en est dérivé.
+
+41
+00:02:50,982 --> 00:02:54,232
+Le master HDR part à son pic choisi,
+
+42
+00:02:54,232 --> 00:02:57,482
+emportant toute la plage que la timeline contenait.
+
+43
+00:02:57,482 --> 00:03:02,025
+Une version Dolby Vision commence par une analyse de cet étalonnage,
+
+44
+00:03:02,025 --> 00:03:03,677
+puis un ajustement —
+
+45
+00:03:03,677 --> 00:03:07,808
+une retouche supervisée des mêmes décisions pour un autre écran,
+
+46
+00:03:07,808 --> 00:03:09,460
+pas un second étalonnage.
+
+47
+00:03:09,460 --> 00:03:14,092
+Et un ajustement SDR sort de la même timeline de la même façon,
+
+48
+00:03:14,092 --> 00:03:17,655
+pour le téléviseur ordinaire avec lequel cette pièce a commencé.
+
+49
+00:03:17,655 --> 00:03:21,626
+Un seul ensemble de décisions, plusieurs destinations,
+
+50
+00:03:21,626 --> 00:03:23,895
+aucune réétalonnée depuis zéro.
+
+51
+00:03:23,895 --> 00:03:27,942
+Ensuite, les mêmes questions posées à un outil très différent —
+
+52
+00:03:27,942 --> 00:03:33,460
+celui qui ne coûte rien du tout : Blender, en commençant par ses écrans ordinaires.
