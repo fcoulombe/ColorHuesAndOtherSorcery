@@ -145,3 +145,20 @@ master md5 62389339a4780c26db699bd0520fcd79; staging package
 refreshed. Build note: the section lock was found stale once
 (holder gone, no build running) and removed so the queue could
 proceed; builds remained serialized.
+
+ICON AUDIT (Dec 31, 2026 — doc-review/optics-icon-audit-2026-12-31.md):
+beat 3's through-the-lens passage (A[7] <= t < A[8], the "Look
+through a concave lens at this page" sentence) no longer renders
+the bar-pattern wall. It is now the photographic plate
+clips/plate-page.png: a generated cinematic photograph of a
+rimmed concave lens standing over a printed book page (no people,
+no readable text), with the through-glass print composited
+minified to 0.55x and upright (generated book plate + generated
+full-page print texture, ellipse-masked composite, glass sheen
+restored from the blurred original interior; recipe in the audit
+doc). The image model twice drew the glass as a magnifier
+(print enlarged) — the minification is composited, not generated,
+so the physics reads correctly. _page_plate() in make_clips.py
+serves the plate with a 1.00 -> 1.035 push-in; the passage's two
+text overlays, anchors, narration and all other beats are
+untouched.

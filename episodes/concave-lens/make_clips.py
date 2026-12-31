@@ -1073,9 +1073,12 @@ def _arrow_ov(im, cam, base, top, col, alpha=1.0, width=5):
 # on the dark panel (no plate under a construction; render()
 # bypasses the plate composite while _PANEL is set). True circular-
 # arc profiles at hero size, coarse strokes, stepped build-up,
-# clean exits. Beat 1's opening (t < A[2]) and beat 3's page-
-# through-the-lens passage (A[7] <= t < A[8]) are NOT constructions
-# and keep their cinematic 3D scenes below, unchanged. All text
+# clean exits. Beat 1's opening (t < A[2]) is NOT a construction
+# and keeps its cinematic plate scene below, unchanged. Beat 3's
+# page-through-the-lens passage (A[7] <= t < A[8]) was a rendered
+# bar-pattern scene until Dec 31, 2026, when the optics icon audit
+# replaced it with a photographic plate (clips/plate-page.png) —
+# see the beat-3 branch for the record. All text
 # wording, anchors and gating are the pre-redraw ones; the only
 # added words are the mandated introduction labels (the lens name
 # "Concave lens" from the script itself, and the "C" centre-of-
@@ -1629,20 +1632,44 @@ _B3_SP = _spec(620, "concave", R2D, TC2D, AP2D)
 _B3_OBJ_X = 210
 _B3_OBJ_TOP = (_B3_OBJ_X, AXIS_Y - 145)
 
+_PAGE_PLATE = None
+
+
+def _page_plate(tau, dur):
+    """The beat-3 through-lens photographic plate with a gentle
+    push-in (scale 1.00 -> 1.035, smoothstepped across the
+    passage). Loaded once and cached."""
+    global _PAGE_PLATE
+    if _PAGE_PLATE is None:
+        _PAGE_PLATE = Image.open(
+            os.path.join(CLIPS, "plate-page.png")).convert("RGB")
+    u = ease(clamp(tau / dur)) if dur > 0 else 1.0
+    s = 1.0 + 0.035 * u
+    w2, h2 = int(W * s) + 2, int(H * s) + 2
+    im = _PAGE_PLATE.resize((w2, h2), Image.LANCZOS)
+    x = (w2 - W) // 2
+    y = (h2 - H) // 2
+    return im.crop((x, y, x + W, y + H)).convert("RGBA")
+
 
 def beat3(t):
     A = anchors(3)
     f_big = F(FB, 32); f_lab = F(FB, 26); f_sm = F(FR, 21)
     if A[7] <= t < A[8]:
-        # the page through the lens: face-on, the bar-pattern page
-        # wall sits behind the glass and the renderer samples it
-        # along the REFRACTED view rays — inside the lens disc the
-        # bars genuinely shrink (grey bars only: no readable text).
-        # A through-lens scene, NOT a ray construction: it keeps
-        # its rendered view (2D standard exception, per task).
+        # the page through the lens: a CINEMATIC PHOTOGRAPHIC
+        # PLATE (Dec 31, 2026 — optics icon audit, owner: show the
+        # phenomenon on a photograph, not a pattern). The plate
+        # (clips/plate-page.png) is a generated photograph of a
+        # rimmed concave lens standing over a printed page; the
+        # print seen through the glass is composited minified to
+        # 0.55x, upright — the diverging lens's virtual view,
+        # "crisp, upright — and diminished". It replaces the
+        # bar-pattern ray-traced render that stood here (the bars
+        # were a pattern demo of the same moment). A gentle
+        # push-in keeps the still alive; text overlays and gating
+        # are unchanged.
         _set_panel(False)
-        cam = _Cam((-8.4, 0.0, 0.0), (0.0, 0.0, 0.0), 42.0)
-        im, info = _render_scene(cam, t, [], backwall=2.6)
+        im = _page_plate(t - A[7], A[8] - A[7])
         dr = ImageDraw.Draw(im)
         text_a(im, (110, 84), "Look through it — the page steps back", f_big,
                FG, ease((t - A[7]) / 0.6))
