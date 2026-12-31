@@ -1579,12 +1579,34 @@ DIAGRAMS = {2: diagram2, 3: diagram3, 4: diagram4, 5: diagram5,
             6: diagram6}
 
 
+_LUM_PLATE = {}
+
+
+def _lum_plate(w, h):
+    """plate-luminance.png cover-cropped to the frame, graded
+    dark so the header cards and overlay text stay legible."""
+    if (w, h) not in _LUM_PLATE:
+        src = Image.open(os.path.join(
+            CLIPS, "plate-luminance.png")).convert("RGB")
+        s = max(w / src.width, h / src.height)
+        nw, nh = int(round(src.width * s)), int(round(src.height * s))
+        im = src.resize((nw, nh), Image.LANCZOS)
+        x = (nw - w) // 2
+        y = (nh - h) // 2
+        im = im.crop((x, y, x + w, y + h))
+        arr = np.asarray(im).astype(np.float32) * 0.82
+        _LUM_PLATE[(w, h)] = Image.fromarray(
+            np.clip(arr, 0, 255).astype(np.uint8))
+    return _LUM_PLATE[(w, h)].copy()
+
+
 def frame_image(beat, t, portrait=False):
     """One finished frame. Beats 2-6: clean 2D diagram on the dark
     panel (+ preserved text overlay for landscape; portrait carries
-    the diagram's own labels only). Beats 1 and 7: 3D scene over the
-    cinematic plate, exactly as before; beat 7 additionally fades
-    to the clean panel at its final sentence (standard §4 exit)."""
+    the diagram's own labels only). Beats 1 and 7: the true
+    photographic plate (owner's call, Dec 31, 2026); beat 7
+    additionally fades to the clean panel at its final sentence
+    (standard §4 exit)."""
     if beat in PANEL_BEATS:
         w, h = (720, 1280) if portrait else (W, H)
         im = DIAGRAMS[beat](t, w, h, portrait=portrait)
@@ -1593,6 +1615,28 @@ def frame_image(beat, t, portrait=False):
         im = im.convert("RGBA")
         dr = ImageDraw.Draw(im, "RGBA")
         OVERLAYS[beat](im, dr, t, clip_dur(beat))
+        return im.convert("RGB")
+    if beat in (1, 7):
+        # TRUE PHOTOGRAPHIC PLATE (owner's call, Dec 31, 2026):
+        # the establishing and closing shots are a photograph — a
+        # real camera lens, aperture blades and coating colours in
+        # the glass — replacing the glossy rendered element
+        # composited over the aperture plate video. The narration
+        # names no visual, so it is untouched; beat 7 keeps its
+        # fade to the panel and its flat 2D overlay.
+        w, h = (720, 1280) if portrait else (W, H)
+        im = _lum_plate(w, h)
+        if beat == 7:
+            ex = _fade(t, WIN[7][5][0], 1.5)
+            if ex > 0:
+                im = Image.blend(im, _panel(w, h), ex)
+        if portrait:
+            return im
+        im = im.convert("RGBA")
+        ov = OVERLAYS.get(beat)
+        if ov is not None:
+            dr = ImageDraw.Draw(im, "RGBA")
+            ov(im, dr, t, clip_dur(beat))
         return im.convert("RGB")
     if portrait:
         rw, rh = 360, 640
