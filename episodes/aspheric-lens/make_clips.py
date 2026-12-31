@@ -1495,40 +1495,15 @@ def beat1(t):
         return im
     if t < A[7]:
         # two glass blanks rubbed together: the sphere is what
-        # survives — 2D side-profile diagram on the panel: two
-        # blanks in cross-section, their facing surfaces wearing
-        # into matching spherical arcs (gold), grit between them,
-        # sliding arrows showing the rub in every direction
+        # survives — CINEMATIC PLATE (icon audit, Dec 31, 2026):
+        # two glass blanks face to face on the spindle, milky grit
+        # slurry squeezed between their touching surfaces, in the
+        # slot the flat schematic occupied; headline and captions
+        # unchanged
         ga = ease((t - A[4]) / 0.6)
         if t > A[7] - 0.6:
             ga *= 1.0 - ease((t - (A[7] - 0.6)) / 0.6)
-        RARC = 647.5
-        def _surf_y(x, base):
-            dx = x - 640
-            return base + (math.sqrt(max(RARC * RARC - dx * dx, 0.0))
-                           - math.sqrt(RARC * RARC - 210 * 210))
-        top_edge = [(x, _surf_y(x, 330)) for x in range(430, 851, 10)]
-        bot_edge = [(x, 760 - _surf_y(x, 330)) for x in range(430, 851, 10)]
-        top_poly = [(430, 190), (850, 190)] + top_edge[::-1]
-        bot_poly = bot_edge + [(850, 570), (430, 570)]
-        dr.polygon(top_poly, fill=_pc(GLASS_BLUE, ga * 0.22))
-        dr.line(top_poly + [top_poly[0]], fill=_pc(GLASS_EDGE, ga), width=5)
-        dr.polygon(bot_poly, fill=_pc(GLASS_BLUE, ga * 0.22))
-        dr.line(bot_poly + [bot_poly[0]], fill=_pc(GLASS_EDGE, ga), width=5)
-        dr.line(top_edge, fill=_pc(GOLD, ga), width=7)
-        dr.line(bot_edge, fill=_pc(GOLD, ga), width=7)
-        rng = np.random.RandomState(7)
-        for i in range(42):
-            gx = 640 + float(rng.uniform(-150, 150))
-            lo = _surf_y(int(gx), 330) + 5
-            hi = 760 - _surf_y(int(gx), 330) - 5
-            gy = float(rng.uniform(lo, hi)) if hi > lo else 380.0
-            dr.ellipse([gx - 2.5, gy - 2.5, gx + 2.5, gy + 2.5],
-                       fill=_pc(GOLD if i % 3 else MUT, ga))
-        for (ay, sgn) in ((245, 1), (515, -1)):
-            dr.line([(500, ay), (780, ay)], fill=_pc(MUT, ga), width=4)
-            _ray_arrow(dr, 780 if sgn > 0 else 500, ay, 0.0 if sgn > 0 else math.pi, ga, col=MUT)
-            _ray_arrow(dr, 500 if sgn > 0 else 780, ay, math.pi if sgn > 0 else 0.0, ga, col=MUT)
+        _route_plate(im, "plate-grind-pair.png", (430, 190, 850, 570), ga)
         text_a(im, (110, 84), "A defect with no alibi", f_big, FG, hdr_gate(t))
         text_a(im, (W / 2, 144), "The reason is manufacturing, not preference",
                f_lab, FG, ease((t - A[3]) / 0.6), anchor="mm")
