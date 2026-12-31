@@ -1,0 +1,207 @@
+1
+00:00:00,000 --> 00:00:04,457
+Overlay preguntaba al fondo qué mitad de la soldadura usar.
+
+2
+00:00:04,457 --> 00:00:07,630
+Hard light pregunta en cambio a la capa superior.
+
+3
+00:00:07,630 --> 00:00:12,239
+Donde un canal superior está en cincuenta por ciento o por debajo,
+
+4
+00:00:12,239 --> 00:00:17,232
+el resultado es dos veces el fondo por el color superior: multiply, duplicado,
+
+5
+00:00:17,232 --> 00:00:20,304
+como lo calculaba la mitad inferior de overlay.
+
+6
+00:00:20,304 --> 00:00:24,513
+Donde el canal superior está por encima del cincuenta por ciento,
+
+7
+00:00:24,513 --> 00:00:30,252
+el resultado es uno menos dos veces el complemento del fondo por el complemento del
+
+8
+00:00:30,252 --> 00:00:31,783
+color superior: screen, duplicado.
+
+9
+00:00:31,783 --> 00:00:36,050
+El cincuenta por ciento de gris es otra vez el elemento neutro:
+
+10
+00:00:36,050 --> 00:00:41,383
+un color superior en gris medio devuelve el fondo intacto desde ambas mitades de la
+
+11
+00:00:41,383 --> 00:00:41,739
+soldadura.
+
+12
+00:00:42,393 --> 00:00:47,843
+Ese único cambio de quién decide produce la identidad más nítida de este atlas:
+
+13
+00:00:47,843 --> 00:00:49,790
+hard light con un fondo
+
+14
+00:00:49,790 --> 00:00:54,850
+y un color superior iguala a overlay con las mismas dos capas intercambiadas.
+
+15
+00:00:54,850 --> 00:00:57,697
+Lee la regla de overlay con las capas intercambiadas
+
+16
+00:00:57,697 --> 00:01:02,758
+y la prueba del fondo se vuelve una prueba de la capa superior, término a término,
+
+17
+00:01:02,758 --> 00:01:04,023
+sin que sobre nada.
+
+18
+00:01:04,023 --> 00:01:09,023
+Los dos episodios son por tanto una sola fórmula leída desde extremos opuestos:
+
+19
+00:01:09,023 --> 00:01:11,331
+overlay deja elegir a la fotografía,
+
+20
+00:01:11,331 --> 00:01:15,176
+y hard light deja elegir a la capa puesta encima.
+
+21
+00:01:15,176 --> 00:01:18,075
+Incluso el elemento neutro sobrevive al intercambio,
+
+22
+00:01:18,075 --> 00:01:23,871
+y por eso el cincuenta por ciento de gris calma ambos modos exactamente igual.
+
+23
+00:01:23,871 --> 00:01:28,089
+Y la identidad vale canal por canal, no solo para colores enteros.
+
+24
+00:01:28,830 --> 00:01:32,407
+Como elige la capa superior, hard light es más duro:
+
+25
+00:01:32,407 --> 00:01:37,414
+Adobe lo presenta como un foco áspero proyectado a través de la capa superior,
+
+26
+00:01:37,414 --> 00:01:39,917
+y la aritmética se gana la metáfora.
+
+27
+00:01:39,917 --> 00:01:43,954
+Un color superior oscuro multiplica el fondo hacia abajo con fuerza duplicada,
+
+28
+00:01:43,954 --> 00:01:48,663
+mientras un color superior claro lo pasa por screen hacia arriba con la misma
+
+29
+00:01:48,663 --> 00:01:52,026
+fuerza, y el gris medio solo lo deja en paz.
+
+30
+00:01:52,026 --> 00:01:55,626
+Los editores ponen esa fuerza a trabajar en la práctica:
+
+31
+00:01:55,626 --> 00:01:58,506
+una capa hard light gris que lleva textura
+
+32
+00:01:58,506 --> 00:02:04,265
+o grano estampa su patrón en la fotografía de debajo, oscuro y claro a la vez.
+
+33
+00:02:04,265 --> 00:02:09,498
+El mismo truco, alimentado con una copia borrosa o invertida de la propia imagen,
+
+34
+00:02:09,498 --> 00:02:11,741
+es un movimiento clásico de enfoque,
+
+35
+00:02:11,741 --> 00:02:15,852
+porque la soldadura exagera cada diferencia local que se le entrega.
+
+36
+00:02:16,615 --> 00:02:19,042
+Hard light es separable, como overlay:
+
+37
+00:02:19,042 --> 00:02:22,683
+una soldadura por canal sin ayuda del color entero,
+
+38
+00:02:22,683 --> 00:02:27,941
+lejos de los modos no separables visitados justo antes del conjunto de encuesta.
+
+39
+00:02:27,941 --> 00:02:34,728
+Está en la lista de fusión del PDF y en la especificación de la web junto a overlay,
+
+40
+00:02:34,728 --> 00:02:40,006
+y en los estantes de Photoshop, GIMP, Krita y los editores que los reflejan.
+
+41
+00:02:40,006 --> 00:02:45,584
+Photoshop aun así lo mantiene fuera del modo de treinta y dos bits:
+
+42
+00:02:45,584 --> 00:02:51,163
+la lista actual de treinta y dos bits nombra normal, dissolve, darken, multiply,
+
+43
+00:02:51,163 --> 00:02:55,025
+lighten, linear dodge, difference, hue, saturation, color y luminosity,
+
+44
+00:02:55,025 --> 00:02:58,028
+y hard light no está entre ellos.
+
+45
+00:02:58,028 --> 00:03:02,128
+Su historia HDR es la de overlay, desde el otro asiento:
+
+46
+00:03:02,128 --> 00:03:06,972
+la costura en cincuenta por ciento es una dirección en el rango antiguo,
+
+47
+00:03:06,972 --> 00:03:12,190
+así que las capas superiores HDR viven casi por completo por encima de ella
+
+48
+00:03:12,190 --> 00:03:16,289
+y la soldadura degenera hacia screen duplicado: las constantes no viajan.
+
+49
+00:03:16,289 --> 00:03:19,698
+Con hard light, el estante está completo: veinticinco modos,
+
+50
+00:03:19,698 --> 00:03:23,865
+desde el cara o cruz de dissolve hasta esta última soldadura,
+
+51
+00:03:23,865 --> 00:03:28,789
+cada uno una respuesta diferente a lo que dos capas deberían hacer juntas.
+
+52
+00:03:28,789 --> 00:03:29,789
+Working Color Space.

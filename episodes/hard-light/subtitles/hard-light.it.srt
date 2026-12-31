@@ -1,0 +1,215 @@
+1
+00:00:00,000 --> 00:00:04,457
+Overlay chiedeva allo sfondo quale metà della saldatura usare.
+
+2
+00:00:04,457 --> 00:00:07,630
+Hard light chiede invece allo strato superiore.
+
+3
+00:00:07,630 --> 00:00:11,855
+Dove un canale superiore è al cinquanta per cento o sotto,
+
+4
+00:00:11,855 --> 00:00:17,232
+il risultato è due volte lo sfondo per il colore superiore — multiply, raddoppiato,
+
+5
+00:00:17,232 --> 00:00:20,304
+come lo calcolava la metà inferiore di overlay.
+
+6
+00:00:20,304 --> 00:00:24,130
+Dove il canale superiore è sopra il cinquanta per cento,
+
+7
+00:00:24,130 --> 00:00:29,870
+il risultato è uno meno due volte il complemento dello sfondo per il complemento del
+
+8
+00:00:29,870 --> 00:00:31,783
+colore superiore — screen, raddoppiato.
+
+9
+00:00:31,783 --> 00:00:35,839
+Il cinquanta per cento di grigio è di nuovo l’elemento neutro:
+
+10
+00:00:35,839 --> 00:00:40,633
+un colore superiore al grigio medio restituisce lo sfondo intatto da entrambe le
+
+11
+00:00:40,633 --> 00:00:41,739
+metà della saldatura.
+
+12
+00:00:42,393 --> 00:00:47,792
+Quel solo cambiamento di chi decide produce l’identità più netta di questo atlante:
+
+13
+00:00:47,792 --> 00:00:49,868
+hard light con uno sfondo
+
+14
+00:00:49,868 --> 00:00:54,850
+e un colore superiore eguaglia overlay con gli stessi due strati scambiati.
+
+15
+00:00:54,850 --> 00:00:58,153
+Leggi la regola di overlay con gli strati scambiati
+
+16
+00:00:58,153 --> 00:01:03,290
+e il test dello sfondo diventa un test dello strato superiore, termine per termine,
+
+17
+00:01:03,290 --> 00:01:04,023
+senza resti.
+
+18
+00:01:04,023 --> 00:01:09,393
+I due episodi sono quindi una sola formula letta dalle estremità opposte —
+
+19
+00:01:09,393 --> 00:01:11,459
+overlay lascia scegliere alla fotografia,
+
+20
+00:01:11,459 --> 00:01:15,176
+e hard light lascia scegliere allo strato posato sopra.
+
+21
+00:01:15,176 --> 00:01:18,201
+Perfino l’elemento neutro sopravvive allo scambio, ed è
+
+22
+00:01:18,201 --> 00:01:23,115
+perché il cinquanta per cento di grigio calma entrambi i modi esattamente allo
+
+23
+00:01:23,115 --> 00:01:23,871
+stesso modo.
+
+24
+00:01:23,871 --> 00:01:28,089
+E l’identità vale canale per canale, non solo per i colori interi.
+
+25
+00:01:28,830 --> 00:01:33,978
+Poiché sceglie lo strato superiore, hard light è più duro: Adobe lo presenta
+
+26
+00:01:33,978 --> 00:01:37,542
+come un riflettore aspro proiettato attraverso lo strato superiore,
+
+27
+00:01:37,542 --> 00:01:39,917
+e l’aritmetica si merita la metafora.
+
+28
+00:01:39,917 --> 00:01:43,954
+Un colore superiore scuro moltiplica lo sfondo in giù con forza raddoppiata,
+
+29
+00:01:43,954 --> 00:01:48,663
+mentre un colore superiore chiaro lo passa per screen in su con altrettanta forza,
+
+30
+00:01:48,663 --> 00:01:52,026
+e il grigio medio da solo lo lascia in pace.
+
+31
+00:01:52,026 --> 00:01:55,185
+Gli editor mettono quella forza al lavoro pratico:
+
+32
+00:01:55,185 --> 00:01:58,738
+uno strato hard light grigio che porta una texture
+
+33
+00:01:58,738 --> 00:02:02,686
+o una grana stampa il suo motivo nella fotografia sottostante,
+
+34
+00:02:02,686 --> 00:02:04,265
+scuro e chiaro insieme.
+
+35
+00:02:04,265 --> 00:02:09,060
+Lo stesso trucco, nutrito con una copia sfocata o invertita dell’immagine stessa,
+
+36
+00:02:09,060 --> 00:02:11,457
+è una classica mossa di nitidezza,
+
+37
+00:02:11,457 --> 00:02:15,852
+perché la saldatura esagera ogni differenza locale che le viene data.
+
+38
+00:02:16,615 --> 00:02:19,229
+Hard light è separabile, come overlay:
+
+39
+00:02:19,229 --> 00:02:23,149
+una saldatura per canale senza aiuto dal colore intero,
+
+40
+00:02:23,149 --> 00:02:27,941
+lontano dai modi non separabili visitati appena prima dell’insieme di indagine.
+
+41
+00:02:27,941 --> 00:02:34,197
+È nell’elenco di fusione del PDF e nella specifica del web accanto a overlay,
+
+42
+00:02:34,197 --> 00:02:40,006
+e sugli scaffali di Photoshop, GIMP, Krita e degli editor che li rispecchiano.
+
+43
+00:02:40,006 --> 00:02:44,877
+Photoshop lo tiene comunque fuori dal modo a trentadue bit:
+
+44
+00:02:44,877 --> 00:02:50,235
+l’elenco attuale a trentadue bit nomina normal, dissolve, darken, multiply, lighten,
+
+45
+00:02:50,235 --> 00:02:54,619
+linear dodge, difference, hue, saturation, color e luminosity —
+
+46
+00:02:54,619 --> 00:02:58,028
+e hard light non è tra loro.
+
+47
+00:02:58,028 --> 00:03:02,086
+La sua storia HDR è quella di overlay, dall’altro sedile:
+
+48
+00:03:02,086 --> 00:03:06,956
+la cucitura al cinquanta per cento è un indirizzo nel vecchio intervallo,
+
+49
+00:03:06,956 --> 00:03:11,420
+quindi gli strati superiori HDR vivono quasi interamente sopra di essa
+
+50
+00:03:11,420 --> 00:03:16,289
+e la saldatura degenera verso screen raddoppiato — le costanti non viaggiano.
+
+51
+00:03:16,289 --> 00:03:20,039
+Con hard light, lo scaffale è completo: venticinque modi,
+
+52
+00:03:20,039 --> 00:03:23,789
+dal lancio di moneta di dissolve a quest’ultima saldatura,
+
+53
+00:03:23,789 --> 00:03:28,789
+ognuno una risposta diversa a ciò che due strati dovrebbero fare insieme.
+
+54
+00:03:28,789 --> 00:03:29,789
+Working Color Space.

@@ -1,0 +1,223 @@
+1
+00:00:00,000 --> 00:00:04,457
+Overlay demandait à l’arrière-plan quelle moitié de la soudure utiliser.
+
+2
+00:00:04,457 --> 00:00:07,630
+Hard light demande plutôt à la couche supérieure.
+
+3
+00:00:07,630 --> 00:00:12,623
+Là où un canal supérieur est à cinquante pour cent ou en dessous,
+
+4
+00:00:12,623 --> 00:00:17,232
+le résultat est deux fois l’arrière-plan fois la couleur supérieure — multiply,
+
+5
+00:00:17,232 --> 00:00:20,304
+doublé, comme la moitié inférieure d’overlay le calculait.
+
+6
+00:00:20,304 --> 00:00:24,250
+Là où le canal supérieur est au-dessus de cinquante pour cent,
+
+7
+00:00:24,250 --> 00:00:28,913
+le résultat est un moins deux fois le complément de l’arrière-plan fois le
+
+8
+00:00:28,913 --> 00:00:31,783
+complément de la couleur supérieure — screen, doublé.
+
+9
+00:00:31,783 --> 00:00:35,839
+Cinquante pour cent de gris est de nouveau l’élément neutre :
+
+10
+00:00:35,839 --> 00:00:40,264
+une couleur supérieure au gris moyen rend l’arrière-plan intact depuis les deux
+
+11
+00:00:40,264 --> 00:00:41,739
+moitiés de la soudure.
+
+12
+00:00:42,393 --> 00:00:48,019
+Ce seul changement de décideur produit l’identité la plus nette de cet atlas :
+
+13
+00:00:48,019 --> 00:00:50,028
+hard light avec un arrière-plan
+
+14
+00:00:50,028 --> 00:00:54,850
+et une couleur supérieure égale overlay avec les deux mêmes couches échangées.
+
+15
+00:00:54,850 --> 00:00:57,568
+Lisez la règle d’overlay avec les couches échangées
+
+16
+00:00:57,568 --> 00:01:01,645
+et le test de l’arrière-plan devient un test de la couche supérieure,
+
+17
+00:01:01,645 --> 00:01:04,023
+terme pour terme, sans rien de reste.
+
+18
+00:01:04,023 --> 00:01:09,792
+Les deux épisodes sont donc une seule formule lue par les deux bouts opposés —
+
+19
+00:01:09,792 --> 00:01:11,715
+overlay laisse la photographie choisir,
+
+20
+00:01:11,715 --> 00:01:15,176
+et hard light laisse choisir la couche posée dessus.
+
+21
+00:01:15,176 --> 00:01:17,445
+Même l’élément neutre survit à l’échange,
+
+22
+00:01:17,445 --> 00:01:23,115
+et c’est pourquoi cinquante pour cent de gris calme les deux modes exactement de la
+
+23
+00:01:23,115 --> 00:01:23,871
+même façon.
+
+24
+00:01:23,871 --> 00:01:28,089
+Et l’identité vaut canal par canal, pas seulement pour les couleurs entières.
+
+25
+00:01:28,830 --> 00:01:33,265
+Parce que la couche supérieure choisit, hard light est plus dur :
+
+26
+00:01:33,265 --> 00:01:38,070
+Adobe le présente comme un projecteur dur projeté à travers la couche supérieure,
+
+27
+00:01:38,070 --> 00:01:39,917
+et l’arithmétique mérite la métaphore.
+
+28
+00:01:39,917 --> 00:01:43,954
+Une couleur supérieure sombre multiplie l’arrière-plan vers le bas avec une force
+
+29
+00:01:43,954 --> 00:01:44,290
+doublée,
+
+30
+00:01:44,290 --> 00:01:48,999
+tandis qu’une couleur supérieure claire le passe par screen vers le haut tout aussi
+
+31
+00:01:48,999 --> 00:01:52,026
+fort, et le gris moyen seul le laisse tranquille.
+
+32
+00:01:52,026 --> 00:01:55,266
+Les éditeurs mettent cette force au travail pratique :
+
+33
+00:01:55,266 --> 00:01:58,146
+une couche hard light grise portant une texture
+
+34
+00:01:58,146 --> 00:02:02,106
+ou un grain imprime son motif dans la photographie en dessous,
+
+35
+00:02:02,106 --> 00:02:04,265
+sombre et claire à la fois.
+
+36
+00:02:04,265 --> 00:02:09,231
+Le même truc, nourri d’une copie floue ou inversée de l’image elle-même,
+
+37
+00:02:09,231 --> 00:02:11,300
+est un geste classique d’accentuation,
+
+38
+00:02:11,300 --> 00:02:15,852
+parce que la soudure exagère chaque différence locale qu’on lui donne.
+
+39
+00:02:16,615 --> 00:02:19,552
+Hard light est séparable, comme overlay :
+
+40
+00:02:19,552 --> 00:02:23,746
+une soudure par canal sans aide de la couleur entière,
+
+41
+00:02:23,746 --> 00:02:27,941
+loin des modes non séparables visités juste avant l’ensemble d’enquête.
+
+42
+00:02:27,941 --> 00:02:31,334
+Il figure dans la liste de fusion du PDF
+
+43
+00:02:31,334 --> 00:02:36,990
+et dans la spécification du web à côté d’overlay, et sur les étagères de Photoshop,
+
+44
+00:02:36,990 --> 00:02:40,006
+GIMP, Krita et des éditeurs qui les reflètent.
+
+45
+00:02:40,006 --> 00:02:45,223
+Photoshop le garde quand même hors du mode trente-deux bits :
+
+46
+00:02:45,223 --> 00:02:49,966
+la liste trente-deux bits actuelle nomme normal, dissolve, darken, multiply,
+
+47
+00:02:49,966 --> 00:02:54,708
+lighten, linear dodge, difference, hue, saturation, color et luminosity —
+
+48
+00:02:54,708 --> 00:02:58,028
+et hard light n’en fait pas partie.
+
+49
+00:02:58,028 --> 00:03:02,492
+Son histoire HDR est celle d’overlay, vue depuis l’autre siège :
+
+50
+00:03:02,492 --> 00:03:07,362
+la couture à cinquante pour cent est une adresse dans l’ancienne plage,
+
+51
+00:03:07,362 --> 00:03:11,014
+donc les couches supérieures HDR vivent presque entièrement au-dessus
+
+52
+00:03:11,014 --> 00:03:16,289
+et la soudure dégénère vers screen doublé — les constantes ne voyagent pas.
+
+53
+00:03:16,289 --> 00:03:19,918
+Avec hard light, l’étagère est complète : vingt-cinq modes,
+
+54
+00:03:19,918 --> 00:03:23,951
+du tirage au sort de dissolve à cette dernière soudure,
+
+55
+00:03:23,951 --> 00:03:28,789
+chacun une réponse différente à ce que deux couches devraient faire ensemble.
+
+56
+00:03:28,789 --> 00:03:29,789
+Working Color Space.

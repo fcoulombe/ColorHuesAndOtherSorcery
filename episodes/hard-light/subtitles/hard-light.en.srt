@@ -1,0 +1,259 @@
+1
+00:00:00,000 --> 00:00:04,457
+Overlay asked the backdrop which half of the weld to use.
+
+2
+00:00:04,457 --> 00:00:07,630
+Hard light asks the top layer instead.
+
+3
+00:00:07,630 --> 00:00:10,978
+Where a top channel sits at or below fifty percent,
+
+4
+00:00:10,978 --> 00:00:16,065
+the result is twice the backdrop times the top color — multiply,
+
+5
+00:00:16,065 --> 00:00:20,304
+doubled, as overlay's lower half computed it.
+
+6
+00:00:20,304 --> 00:00:23,174
+Where the top channel sits above fifty percent,
+
+7
+00:00:23,174 --> 00:00:27,891
+the result is one minus twice the backdrop's complement times
+
+8
+00:00:27,891 --> 00:00:31,783
+the top color's complement — screen, doubled.
+
+9
+00:00:31,783 --> 00:00:35,609
+Fifty percent gray is again the neutral element:
+
+10
+00:00:35,609 --> 00:00:39,957
+a top color at middle gray hands the backdrop back untouched
+
+11
+00:00:39,957 --> 00:00:41,739
+from both halves of the weld.
+
+12
+00:00:42,393 --> 00:00:43,806
+That single change of
+
+13
+00:00:43,806 --> 00:00:48,176
+who decides produces the neatest identity in this atlas:
+
+14
+00:00:48,176 --> 00:00:49,610
+hard light with a backdrop
+
+15
+00:00:49,610 --> 00:00:53,632
+and a top color equals overlay with the same two layers
+
+16
+00:00:53,632 --> 00:00:54,850
+swapped.
+
+17
+00:00:54,850 --> 00:00:57,697
+Read overlay's rule with the layers exchanged
+
+18
+00:00:57,697 --> 00:01:01,632
+and the backdrop test becomes a top-layer test, term for term,
+
+19
+00:01:01,632 --> 00:01:04,023
+with nothing left over.
+
+20
+00:01:04,023 --> 00:01:07,719
+The two episodes are therefore one formula read from opposite
+
+21
+00:01:07,719 --> 00:01:10,741
+ends — overlay lets the photograph choose,
+
+22
+00:01:10,741 --> 00:01:15,176
+and hard light lets the layer laid over it choose.
+
+23
+00:01:15,176 --> 00:01:17,980
+Even the neutral element survives the swap,
+
+24
+00:01:17,980 --> 00:01:22,567
+which is why fifty percent gray calms both modes in exactly the
+
+25
+00:01:22,567 --> 00:01:23,871
+same way.
+
+26
+00:01:23,871 --> 00:01:26,458
+And the identity holds channel by channel,
+
+27
+00:01:26,458 --> 00:01:28,089
+not just for whole colors.
+
+28
+00:01:28,830 --> 00:01:32,743
+Because the top layer chooses, hard light is harder:
+
+29
+00:01:32,743 --> 00:01:33,873
+Adobe frames it
+
+30
+00:01:33,873 --> 00:01:36,830
+as a harsh spotlight shone through the top layer,
+
+31
+00:01:36,830 --> 00:01:39,917
+and the arithmetic earns the metaphor.
+
+32
+00:01:39,917 --> 00:01:43,569
+A dark top color multiplies the backdrop down with doubled
+
+33
+00:01:43,569 --> 00:01:48,308
+strength, while a bright top color screens it up just as forcefully,
+
+34
+00:01:48,308 --> 00:01:52,026
+and middle gray alone leaves it alone.
+
+35
+00:01:52,026 --> 00:01:55,026
+Editors put that force to practical work:
+
+36
+00:01:55,026 --> 00:01:57,547
+a gray hard-light layer carrying texture
+
+37
+00:01:57,547 --> 00:02:01,917
+or grain stamps its pattern into the photograph below,
+
+38
+00:02:01,917 --> 00:02:04,265
+dark and bright at once.
+
+39
+00:02:04,265 --> 00:02:05,221
+The same trick,
+
+40
+00:02:05,221 --> 00:02:08,591
+fed a blurred or inverted copy of the picture itself,
+
+41
+00:02:08,591 --> 00:02:11,004
+is a classic sharpening move,
+
+42
+00:02:11,004 --> 00:02:15,504
+because the weld exaggerates every local difference it is
+
+43
+00:02:15,504 --> 00:02:15,852
+handed.
+
+44
+00:02:16,615 --> 00:02:19,093
+Hard light is separable, like overlay:
+
+45
+00:02:19,093 --> 00:02:22,658
+a per-channel weld with no whole-color helper,
+
+46
+00:02:22,658 --> 00:02:26,811
+far from the non-separable modes visited just before the
+
+47
+00:02:26,811 --> 00:02:27,941
+survey set.
+
+48
+00:02:27,941 --> 00:02:30,876
+It stands in the PDF blend list
+
+49
+00:02:30,876 --> 00:02:34,354
+and in the web's specification beside overlay,
+
+50
+00:02:34,354 --> 00:02:37,224
+and on the shelves of Photoshop, Gimp,
+
+51
+00:02:37,224 --> 00:02:40,006
+Krita and the editors that mirror them.
+
+52
+00:02:40,006 --> 00:02:43,572
+Photoshop still keeps it out of thirty-two-bit mode:
+
+53
+00:02:43,572 --> 00:02:48,224
+the current thirty-two-bit list names normal, dissolve, darken,
+
+54
+00:02:48,224 --> 00:02:53,354
+multiply, lighten, linear dodge, difference, hue, saturation,
+
+55
+00:02:53,354 --> 00:02:58,028
+color and luminosity — and hard light is not among them.
+
+56
+00:02:58,028 --> 00:03:02,311
+Its HDR story is overlay's, from the other seat:
+
+57
+00:03:02,311 --> 00:03:05,485
+the seam at fifty percent is an old-range address,
+
+58
+00:03:05,485 --> 00:03:10,267
+so HDR top layers live almost entirely above it
+
+59
+00:03:10,267 --> 00:03:14,115
+and the weld degenerates toward doubled screen —
+
+60
+00:03:14,115 --> 00:03:16,289
+the constants do not travel.
+
+61
+00:03:16,289 --> 00:03:20,311
+With hard light, the shelf is complete: twenty-five modes,
+
+62
+00:03:20,311 --> 00:03:24,115
+from dissolve's coin flip to this last weld,
+
+63
+00:03:24,115 --> 00:03:27,528
+each one a different answer to what two layers should make
+
+64
+00:03:27,528 --> 00:03:28,789
+together.
+
+65
+00:03:28,789 --> 00:03:29,789
+Working Color Space.

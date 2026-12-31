@@ -1,0 +1,203 @@
+1
+00:00:00,000 --> 00:00:04,457
+Overlay perguntava ao fundo qual metade da solda usar.
+
+2
+00:00:04,457 --> 00:00:07,630
+Hard light pergunta, em vez disso, à camada superior.
+
+3
+00:00:07,630 --> 00:00:11,987
+Onde um canal superior está em cinquenta por cento ou abaixo,
+
+4
+00:00:11,987 --> 00:00:17,532
+o resultado é duas vezes o fundo vezes a cor superior — multiply, dobrado,
+
+5
+00:00:17,532 --> 00:00:20,304
+como a metade inferior do overlay calculava.
+
+6
+00:00:20,304 --> 00:00:24,130
+Onde o canal superior está acima de cinquenta por cento,
+
+7
+00:00:24,130 --> 00:00:30,252
+o resultado é um menos duas vezes o complemento do fundo vezes o complemento da cor
+
+8
+00:00:30,252 --> 00:00:31,783
+superior — screen, dobrado.
+
+9
+00:00:31,783 --> 00:00:35,694
+Cinquenta por cento de cinza é de novo o elemento neutro:
+
+10
+00:00:35,694 --> 00:00:41,383
+uma cor superior em cinza médio devolve o fundo intacto a partir das duas metades da
+
+11
+00:00:41,383 --> 00:00:41,739
+solda.
+
+12
+00:00:42,393 --> 00:00:47,617
+Essa única mudança de quem decide produz a identidade mais nítida deste atlas:
+
+13
+00:00:47,617 --> 00:00:49,627
+hard light com um fundo
+
+14
+00:00:49,627 --> 00:00:54,850
+e uma cor superior iguala o overlay com as mesmas duas camadas trocadas.
+
+15
+00:00:54,850 --> 00:00:58,026
+Leia a regra do overlay com as camadas trocadas
+
+16
+00:00:58,026 --> 00:01:04,023
+e o teste do fundo vira um teste da camada superior, termo a termo, sem sobrar nada.
+
+17
+00:01:04,023 --> 00:01:08,856
+Os dois episódios são, portanto, uma só fórmula lida de extremos opostos —
+
+18
+00:01:08,856 --> 00:01:11,087
+o overlay deixa a fotografia escolher,
+
+19
+00:01:11,087 --> 00:01:15,176
+e o hard light deixa escolher a camada posta por cima.
+
+20
+00:01:15,176 --> 00:01:19,002
+Até o elemento neutro sobrevive à troca, e é por isso
+
+21
+00:01:19,002 --> 00:01:23,871
+que cinquenta por cento de cinza acalma os dois modos exatamente do mesmo jeito.
+
+22
+00:01:23,871 --> 00:01:28,089
+E a identidade vale canal por canal, não apenas para cores inteiras.
+
+23
+00:01:28,830 --> 00:01:33,122
+Como quem escolhe é a camada superior, hard light é mais duro:
+
+24
+00:01:33,122 --> 00:01:37,772
+a Adobe o apresenta como um holofote áspero projetado através da camada superior,
+
+25
+00:01:37,772 --> 00:01:39,917
+e a aritmética merece a metáfora.
+
+26
+00:01:39,917 --> 00:01:43,954
+Uma cor superior escura multiplica o fundo para baixo com força dobrada,
+
+27
+00:01:43,954 --> 00:01:48,999
+enquanto uma cor superior clara o passa por screen para cima com a mesma força,
+
+28
+00:01:48,999 --> 00:01:52,026
+e o cinza médio sozinho o deixa em paz.
+
+29
+00:01:52,026 --> 00:01:55,698
+Os editores põem essa força para trabalhar na prática:
+
+30
+00:01:55,698 --> 00:01:58,554
+uma camada hard light cinza carregando textura
+
+31
+00:01:58,554 --> 00:02:04,265
+ou grão carimba seu padrão na fotografia abaixo, escuro e claro ao mesmo tempo.
+
+32
+00:02:04,265 --> 00:02:09,286
+O mesmo truque, alimentado com uma cópia borrada ou invertida da própria imagem,
+
+33
+00:02:09,286 --> 00:02:11,604
+é um movimento clássico de nitidez,
+
+34
+00:02:11,604 --> 00:02:15,852
+porque a solda exagera cada diferença local que lhe é entregue.
+
+35
+00:02:16,615 --> 00:02:19,447
+Hard light é separável, como o overlay:
+
+36
+00:02:19,447 --> 00:02:23,087
+uma solda por canal sem ajuda da cor inteira,
+
+37
+00:02:23,087 --> 00:02:27,941
+longe dos modos não separáveis visitados logo antes do conjunto de levantamento.
+
+38
+00:02:27,941 --> 00:02:34,351
+Ele está na lista de mesclagem do PDF e na especificação da web ao lado do overlay,
+
+39
+00:02:34,351 --> 00:02:40,006
+e nas prateleiras do Photoshop, do GIMP, do Krita e dos editores que os espelham.
+
+40
+00:02:40,006 --> 00:02:45,613
+O Photoshop ainda assim o mantém fora do modo de trinta e dois bits:
+
+41
+00:02:45,613 --> 00:02:50,819
+a lista atual de trinta e dois bits nomeia normal, dissolve, darken, multiply,
+
+42
+00:02:50,819 --> 00:02:54,824
+lighten, linear dodge, difference, hue, saturation, color e luminosity —
+
+43
+00:02:54,824 --> 00:02:58,028
+e o hard light não está entre eles.
+
+44
+00:02:58,028 --> 00:03:02,086
+Sua história HDR é a do overlay, do outro assento:
+
+45
+00:03:02,086 --> 00:03:06,956
+a costura em cinquenta por cento é um endereço na faixa antiga,
+
+46
+00:03:06,956 --> 00:03:11,014
+então as camadas superiores HDR vivem quase inteiramente acima dela
+
+47
+00:03:11,014 --> 00:03:16,289
+e a solda degenera rumo ao screen dobrado — as constantes não viajam.
+
+48
+00:03:16,289 --> 00:03:20,701
+Com o hard light, a prateleira está completa: vinte e cinco modos,
+
+49
+00:03:20,701 --> 00:03:24,377
+do cara ou coroa do dissolve a esta última solda,
+
+50
+00:03:24,377 --> 00:03:28,789
+cada um uma resposta diferente ao que duas camadas deveriam fazer juntas.
+
+51
+00:03:28,789 --> 00:03:29,789
+Working Color Space.
