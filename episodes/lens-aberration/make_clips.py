@@ -1960,8 +1960,8 @@ def beat3(t):
         _panel(im, dr, boxes[3], "Distortion", a)
         u = 0.5 + 0.5 * math.sin((t - A[4]) * 0.5)
         mini = pd.distortion(-1.0 + 2.0 * u) \
-            .resize((480, 270), Image.BICUBIC).crop((0, 45, 480, 225))
-        _paste_alpha(im, mini, (690, 465), a)
+            .resize((480, 270), Image.BICUBIC).crop((0, 50, 480, 220))
+        _paste_alpha(im, mini, (690, 475), a)
         dr = ImageDraw.Draw(im)
         text_a(im, (930, 662), "Sharp \u2014 but lying about where things are",
                f_sm, FG, a, anchor="mm")
