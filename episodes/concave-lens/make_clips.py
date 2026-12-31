@@ -137,6 +137,17 @@ def _cine(im):
     return Image.fromarray(np.clip(b * (1.0 - m) + a * m, 0, 255).astype(np.uint8))
 
 
+def _plate_frame():
+    """The next graded cinematic plate frame as a finished image —
+    for a beat that IS the plate: a photographic hero shot used
+    full-frame (panel-flagged by the caller, so render() does not
+    key a scene over it a second time)."""
+    if (W, H) not in _PLATE_CACHE:
+        _PLATE_CACHE[(W, H)] = _PlateBG(_CINE_PLATE, W, H)
+    b = _PLATE_CACHE[(W, H)].next()
+    return Image.fromarray(np.clip(b, 0, 255).astype(np.uint8))
+
+
 def render(idx, fn):
     d = seg_dur(idx)
     n = int(math.ceil(d * FPS)) + 2
@@ -1073,8 +1084,10 @@ def _arrow_ov(im, cam, base, top, col, alpha=1.0, width=5):
 # on the dark panel (no plate under a construction; render()
 # bypasses the plate composite while _PANEL is set). True circular-
 # arc profiles at hero size, coarse strokes, stepped build-up,
-# clean exits. Beat 1's opening (t < A[2]) is NOT a construction
-# and keeps its cinematic plate scene below, unchanged. Beat 3's
+# clean exits. Beat 1's opening (t < A[2]) is NOT a construction:
+# it is the cinematic plate itself, full-frame (the rendered 3D
+# element once keyed over it was removed Dec 31, 2026 under the
+# owner's hybrid ruling — see the beat-1 branch). Beat 3's
 # page-through-the-lens passage (A[7] <= t < A[8]) was a rendered
 # bar-pattern scene until Dec 31, 2026, when the optics icon audit
 # replaced it with a photographic plate (clips/plate-page.png) —
@@ -1495,18 +1508,19 @@ def beat1(t):
     A = anchors(1)
     f_big = F(FB, 32); f_lab = F(FB, 26); f_sm = F(FR, 21)
     if t < A[2]:
-        # OPENING: a genuine 3D sequence — the camera settles from
-        # a three-quarter view onto the biconcave element while a
-        # parallel bundle enters and spreads wider than it arrived:
-        # light spreading apart through the glass, a focus that
-        # never forms. (Kept: not a ray construction.)
-        _set_panel(False)
-        cam = _cam_lerp(_B1_CAM_A, _B1_CAM_B, clamp(t / 16.0))
-        specs = _bundle([(-1.05, 0.20), (-0.65, -0.25), (-0.30, 0.12),
-                         (0.0, 0.0), (0.32, -0.15), (0.68, 0.25),
-                         (1.05, -0.20)],
-                        color=GOLD, alpha=0.95, width=4)
-        im, info = _render_scene(cam, t, specs)
+        # OPENING (Dec 31, 2026 — owner hybrid ruling: "Fix the 3
+        # true hybrids, leave the 2 mild ones"): the plate itself,
+        # full-frame. The eyeglasses photograph IS the hero shot
+        # of a real concave lens — minus lenses, thin in the
+        # middle and thick at the rim — and it now carries the
+        # opening alone; the glossy rendered biconcave element
+        # that used to be luminance-keyed over it (a fake-3D-over-
+        # photo hybrid) is gone. Shape and behavior are taught by
+        # the 2D construction that follows at A[2]. Panel-flagged:
+        # the photograph is used exactly as graded, never keyed
+        # over itself. Narration names no visual here — untouched.
+        _set_panel(True)
+        im = _plate_frame().convert("RGBA")
         dr = ImageDraw.Draw(im)
         _paste_top_band(im, ease(t / 0.8))
         text_a(im, (110, 84), "Thin in the middle, thick at the rim", f_big,

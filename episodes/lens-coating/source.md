@@ -75,3 +75,19 @@ clipped far above scene luminance — they match the chain a real
 uncoated lens shows against the sun and are sized to read at
 phone size. No sharpening is applied anywhere; the coated frame
 is the photograph itself.
+
+## Opening glare simulation (added Dec 31, 2026, owner hybrid ruling)
+
+Beat 1's opening is the episode's cinematic plate (clips/plate-bloom.mp4
+— a lens under a warm source) full-frame. Its uncoated state is the same
+photograph with a warm veiling lift, strongest over the front element,
+and a soft bloom halo added by `_opening_plate` in make_clips.py,
+crossfading to the untouched photograph as the coating "lands" (the
+opening's original coat_u sweep, 2.5 s -> 11.5 s). Disclosure: as with
+the with/without demonstration above, the wash is a simulation keyed to
+the episode's ~4%-per-surface figures, scaled to the plate's dark grade
+and sized to read at phone size; the coated state is the photograph
+itself, unmodified, and no sharpening is applied anywhere. The
+ray-traced hero element that previously floated over this plate was
+removed under the owner's Dec 31, 2026 hybrid ruling; beat 4's element
+train was rebuilt as a flat 2D construction in the same pass.

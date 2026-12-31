@@ -5,6 +5,10 @@ Episode 45 of the series (Optics and Lenses section). TRIMMED Dec 26, 2026 (owne
 
 
 HEADER FIX — Dec 31, 2026: the header episode number is corrected to the current sections.json order (was +1, a leftover of the pre-atlas order). No narration change.
+
+
+
+HYBRID FIX — Dec 31, 2026 (owner ruling: "Fix the 3 true hybrids, leave the 2 mild ones"): beat 1's opening is now the eyeglasses plate itself, full-frame — the glossy rendered biconcave element formerly luminance-keyed over the photograph is removed; the shape and behavior are taught by the 2D construction that follows, as before. Visuals only; narration, timings and subtitles unchanged.
 ## Beat 1 — Thin in the Middle (clip: beat1.mp4)
 "Dish the glass out instead: thin in the middle, thick at the rim — both faces hollowed, or one hollowed, one flat. This is a concave lens: where the convex gathers, the concave scatters. A parallel bundle leaves the glass spread wider than it arrived, diverging, as though un-focusing the world. Once again, two names for one thing: concave for the shape, diverging for the behavior. The two bends still happen, one at each surface, refraction steering as before; but the surfaces lean the other way now, so each bend throws its ray outward. A concave lens alone can never bring light to a point. It cannot focus a sunbeam, kindle paper, or throw a picture on a screen. What it makes instead is subtler — it begins with a point that does not exist."
 

@@ -83,6 +83,26 @@ anchors and gating preserved; the only text change is beat 2's
 film label, set on two lines so it clears the incident ray (same
 words), and in-plane repositioning of the Air / Glass labels to
 sit beside the layers they name.
+
+Dec 31, 2026 — HYBRID FIX (owner ruling: "Fix the 3 true
+hybrids, leave the 2 mild ones"): the fix pass's audit found two
+survivors of the register the owner banned — beat 1's opening
+hero (a glossy ray-traced element keyed over the lens
+photograph) and beat 4's 3D barrel (the same rendered-element
+row over the photograph). The opening is now the plate
+photograph itself, full-frame, with bare glass's veiling wash
+and bloom simulated over its front element and melting on the
+original coat_u sweep as the film lands (_opening_plate; the
+simulation is disclosed in source.md, the same idiom as beat
+1's with/without demonstration). Beat 4's train is now a clean
+flat 2D construction on the panel — seven true-profile elements
+in a flat barrel outline, the gold bundle threading them to the
+sensor, elements multiplying 3 -> 7 at the narration's turn —
+in beat 1's flare-construction language. scene_open and
+scene_barrel remain in the file as dead code; nothing calls
+them. Beat 3's sheen scene (a genuine phenomenon render, kept
+by the owner) and beat 2's element are untouched, as are
+narration, audio, subtitle text, timings and every overlay.
 """
 
 import json, math, os, subprocess
@@ -1113,6 +1133,11 @@ def _elem_pts(cx, cy, hh, ht, kind):
         if kind == "biconvex":
             pts_r.append((cx + ht * s + 1.5, y))
             pts_l.append((cx - ht * s - 1.5, y))
+        elif kind == "biconcave":
+            # thin in the middle (half-thickness 4), thick at the
+            # rim (ht): each face caves toward the other
+            pts_r.append((cx + ht - (ht - 4) * s + 1.5, y))
+            pts_l.append((cx - ht + (ht - 4) * s - 1.5, y))
         else:
             pts_r.append((cx + ht * s + 1.5, y))
             pts_l.append((cx + (ht - 11) * s - 9, y))
@@ -1198,6 +1223,45 @@ def _state_chip(im, label):
     text_a(im, (49, 54), label, f, FG, 1.0, anchor="lm")
 
 
+_OPEN_CACHE = {}
+
+
+def _opening_plate(coat_u):
+    """Beat 1 opening (Dec 31, 2026 — owner hybrid ruling): the
+    cinematic plate itself, full-frame — a genuine photograph of a
+    lens under a warm source. The uncoated state is that same
+    photograph with bare glass's veiling wash and bloom simulated
+    over the front element (the episode's own demonstration idiom,
+    gains from its ~4%-per-surface figures; disclosed in
+    source.md); as coat_u sweeps the wash dies and the photograph
+    stands clean — the film landing, shown on a photograph. The
+    glossy ray-traced hero element that used to be keyed over
+    this plate (fake-3D-over-photo) is gone; scene_open is no
+    longer called. The wash/bloom fields are static in frame
+    space and computed once; the plate's own slow push-in keeps
+    the element inside them."""
+    if "bg" not in _OPEN_CACHE:
+        _OPEN_CACHE["bg"] = _PlateBG(_CINE_PLATE, W, H)
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        # the plate is dark, so the wash is scaled to it: a gentle
+        # frame-wide veil plus a stronger milky lift over the
+        # element — veiling glare, not fog
+        d2 = ((xx - 575.0) ** 2 + (yy - 340.0) ** 2) / (0.42 * W) ** 2
+        lift = 0.04 + 0.13 * np.exp(-d2)
+        _OPEN_CACHE["lift"] = lift[..., None]
+        _OPEN_CACHE["wash"] = np.array([1.0, 0.96, 0.88], np.float32)
+        d2e = ((xx - 575.0) ** 2 + (yy - 340.0) ** 2) / 250.0 ** 2
+        _OPEN_CACHE["bloom"] = (np.exp(-d2e * 3.0)[..., None] * 0.10
+                                * np.array([1.0, 0.9, 0.7], np.float32))
+    b = _OPEN_CACHE["bg"].next() / 255.0
+    if coat_u >= 0.999:
+        return Image.fromarray((np.clip(b, 0, 1) * 255).astype(np.uint8))
+    lift = _OPEN_CACHE["lift"]
+    unc = b * (1 - lift) + lift * _OPEN_CACHE["wash"] + _OPEN_CACHE["bloom"]
+    out = unc * (1.0 - coat_u) + b * coat_u
+    return Image.fromarray((np.clip(out, 0, 1) * 255).astype(np.uint8))
+
+
 # ==================================================================
 # BEAT 1 — Four Percent, Multiplied
 # ==================================================================
@@ -1205,11 +1269,14 @@ def beat1(t):
     A = anchors(1)
     f_big = F(FB, 32); f_lab = F(FB, 26); f_sm = F(FR, 21)
     if t < A[2]:
-        # OPENING: bare element, glare high — the film lands across
-        # the opening (stack mix bare -> single) and the glare melts
+        # OPENING (Dec 31, 2026 — owner hybrid ruling): the plate
+        # photograph full-frame; bare glass's glare is simulated
+        # over its front element and melts as the film lands
+        # (coat_u, the opening's original sweep). Panel-flagged:
+        # the photograph is used exactly as graded, never keyed.
+        _PANEL_FLAG[0] = True
         coat_u = ease((t - 2.5) / 9.0)
-        im, _cam = scene_open(t, coat_u)
-        im = im.convert("RGBA")
+        im = _opening_plate(coat_u).convert("RGBA")
         dr = ImageDraw.Draw(im)
         _paste_top_band(im, ease(t / 0.8))
         text_a(im, (110, 84), "Every surface has been quietly taxing the light",
@@ -1522,20 +1589,41 @@ def beat4(t):
     A = anchors(4)
     f_big = F(FB, 32); f_lab = F(FB, 26); f_sm = F(FR, 21)
     if t < A[5]:
-        # elements multiply in a 3D barrel — surfaces spent freely
-        upto = 7 if t >= A[1] else 3
-        im, cam = scene_barrel(t, upto)
-        im = im.convert("RGBA")
+        # 2D CONSTRUCTION (Dec 31, 2026 — owner hybrid ruling):
+        # the element train on the clean dark panel — seven
+        # true-profile elements inside a flat barrel outline, the
+        # gold bundle threading them to the sensor; the elements
+        # multiply (3 -> 7 at A[1]) as the narration spends
+        # surfaces freely. The 3D barrel render that stood here
+        # (glossy rendered elements over the lens photograph) is
+        # gone — scene_barrel is no longer called; this is beat
+        # 1's flare-construction language carried to the train.
+        # The sensor bar stands unlabeled: the bottom zone belongs
+        # to the caption and chips below. All overlays unchanged.
+        _PANEL_FLAG[0] = True
+        im = panel_image()
         dr = ImageDraw.Draw(im)
         text_a(im, (110, 84), "What the saved light buys", f_big, FG, hdr_gate(t))
-        # barrel rails, projected from the 3D scene's frame
-        def rp(x, y, z):
-            p = cam.project((x, y, z), W, H)
-            return (p[0], p[1])
-        dr.line([rp(-3.62, 1.32, 1.02), rp(3.35, 1.32, 1.02)], fill=MUT, width=2)
-        dr.line([rp(-3.62, -1.32, 1.02), rp(3.35, -1.32, 1.02)], fill=MUT, width=2)
-        dr.line([rp(-3.62, 1.32, 1.02), rp(-3.62, -1.32, 1.02)], fill=MUT, width=2)
-        dr.line([rp(3.35, 1.32, 1.02), rp(3.35, -1.32, 1.02)], fill=MUT, width=2)
+        cy = 370
+        dr.rounded_rectangle([150, cy - 150, 1010, cy + 150], 18,
+                             outline=EDGE, width=3)
+        elems = [(245, "biconvex", 130, 26), (360, "biconcave", 130, 22),
+                 (475, "biconvex", 130, 24), (590, "biconvex", 130, 20),
+                 (705, "biconcave", 130, 22), (820, "biconvex", 130, 24),
+                 (925, "biconvex", 118, 18)]
+        upto = 7 if t >= A[1] else 3
+        for i, (cx, kind, hh, ht) in enumerate(elems[:upto]):
+            fa = 1.0 if i < 3 else ease((t - A[1]) / 0.6)
+            if fa <= 0.0:
+                continue
+            poly = _elem_pts(cx, cy, hh, ht, kind)
+            dr.polygon(poly, fill=mix(GROUND, GLASS_FILL, fa))
+            dr.line(poly + [poly[0]], fill=mix(GROUND, GLASS_EDGE, fa),
+                    width=3)
+        dr.rectangle([1055, cy - 150, 1067, cy + 150],
+                     fill=PANEL, outline=EDGE, width=3)
+        for yy in (cy - 80, cy, cy + 80):
+            _ray2d(im, [(60, yy), (950, yy), (1061, cy)], GOLD, 6)
         if A[1] <= t < A[3]:
             # caption is end-gated at A[3]: from A[3] the Eyeglasses /
             # Solar cells chip row (y 540..628) owns the bottom zone —

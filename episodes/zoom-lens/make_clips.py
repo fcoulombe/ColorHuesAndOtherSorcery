@@ -145,6 +145,17 @@ def _cine(im):
     return Image.fromarray(np.clip(b * (1.0 - m) + a * m, 0, 255).astype(np.uint8))
 
 
+def _plate_frame():
+    """The next graded cinematic plate frame as a finished image —
+    for a beat that IS the plate: a photographic hero shot used
+    full-frame (the caller sets _FRAME_PANEL, so render() does not
+    key a scene over it a second time)."""
+    if (W, H) not in _PLATE_CACHE:
+        _PLATE_CACHE[(W, H)] = _PlateBG(_CINE_PLATE, W, H)
+    b = _PLATE_CACHE[(W, H)].next()
+    return Image.fromarray(np.clip(b, 0, 255).astype(np.uint8))
+
+
 _FRAME_PANEL = [False]
 
 
@@ -1662,8 +1673,10 @@ def _opening_cam(t, A2):
 
 # ==================================================================
 # BEAT 1 — Focal Length, Unfixed
-# (text, chips, bands and timings unchanged from the 2D version;
-# only the scene graphics underneath are now genuine 3D)
+# (text, chips, bands and timings unchanged from the 2D version.
+# The opening is the photographic plate full-frame since the
+# Dec 31, 2026 hybrid fix; the drawn barrel from A[2] on is the
+# clean 2D construction, with the resulting-image inset.)
 # ==================================================================
 _ZVIEW = {"src": None, "cache": {}}
 
@@ -1724,12 +1737,21 @@ def beat1(t):
     dr = ImageDraw.Draw(im)
     f_big = F(FB, 32); f_lab = F(FB, 26); f_sm = F(FR, 21)
     if t < A[2]:
-        # OPENING (replaces the plate): a cutaway barrel in 3D,
-        # camera sweeping from the front to the side as the groups
-        # glide and the sensor image rushes from wide to tele.
-        u = ease(clamp((t - 0.8) / (A[2] - 2.4)))
-        im, _info = _render3d(_opening_cam(t, A[2]), t, u,
-                              rays_alpha=0.55)
+        # OPENING (Dec 31, 2026 — owner hybrid ruling: "Fix the 3
+        # true hybrids, leave the 2 mild ones"): the extending-zoom
+        # plate itself, full-frame — the Dec 21 design this episode
+        # was built on. The plate is a genuine photographic hero
+        # shot of a zoom barrel, and its own push-in travels with
+        # the narration; the 3D cutaway barrel that used to be
+        # luminance-keyed over it (rendered elements and rays
+        # inside a photograph — the banned hybrid) is gone. The
+        # diagram work — groups sliding on the axis, the focal
+        # readout, the resulting image — lives in the clean 2D
+        # construction that follows at A[2], untouched. Panel-
+        # flagged: the photograph is used exactly as graded, never
+        # keyed over itself. Narration names no visual — untouched.
+        _FRAME_PANEL[0] = True
+        im = _plate_frame().convert("RGBA")
         dr = ImageDraw.Draw(im)
         _paste_top_band(im, ease(t / 0.8))
         text_a(im, (110, 84), "The refusal of a fixed identity", f_big, FG,
