@@ -1,0 +1,167 @@
+1
+00:00:00,000 --> 00:00:04,957
+Lighten é o espelho de darken, e é exatamente tão simples.
+
+2
+00:00:04,957 --> 00:00:10,151
+Para cada pixel, em cada canal, ele guarda o maior dos dois números:
+
+3
+00:00:10,151 --> 00:00:13,348
+o do fundo ou o da camada superior.
+
+4
+00:00:13,348 --> 00:00:15,022
+Isso é o modo inteiro.
+
+5
+00:00:15,022 --> 00:00:18,261
+Nada é calculado em média, nada é escalado.
+
+6
+00:00:18,261 --> 00:00:23,623
+Se a camada superior é mais luminosa, ela aparece; onde o fundo é mais luminoso,
+
+7
+00:00:23,623 --> 00:00:24,696
+o fundo fica.
+
+8
+00:00:24,696 --> 00:00:28,962
+O resultado é uma imagem montada com o material mais luminoso disponível,
+
+9
+00:00:28,962 --> 00:00:30,739
+um canal de cada vez.
+
+10
+00:00:31,393 --> 00:00:36,415
+Três canais significam três veredictos separados, e eles não precisam concordar.
+
+11
+00:00:36,415 --> 00:00:41,570
+Coloque um vermelho quente — alto no vermelho, baixo no verde e no azul —
+
+12
+00:00:41,570 --> 00:00:43,632
+sobre um ciano frio, seu espelho.
+
+13
+00:00:43,632 --> 00:00:47,777
+Canal a canal, o máximo escolhe o valor alto de cada canal,
+
+14
+00:00:47,777 --> 00:00:52,958
+e o resultado é um cinza claro que não existe em nenhuma das duas camadas.
+
+15
+00:00:52,958 --> 00:00:56,677
+Lighten pode inventar uma cor, desde que seja mais luminosa:
+
+16
+00:00:56,677 --> 00:01:01,511
+o resultado nunca fica abaixo de nenhuma das duas entradas em canal algum,
+
+17
+00:01:01,511 --> 00:01:03,741
+então só pode clarear ou manter.
+
+18
+00:01:03,741 --> 00:01:07,589
+E ele tem uma cor neutra de verdade: o preto.
+
+19
+00:01:07,589 --> 00:01:13,480
+Uma camada superior preta perde todas as comparações, e o fundo passa intacto.
+
+20
+00:01:14,222 --> 00:01:17,156
+Um máximo é um segurança com uma única regra,
+
+21
+00:01:17,156 --> 00:01:19,765
+e os editores o põem em trabalho simples.
+
+22
+00:01:19,765 --> 00:01:23,359
+Pinte marcas luminosas numa camada preta sobre uma fotografia
+
+23
+00:01:23,359 --> 00:01:27,352
+e só pousam as partes mais luminosas que a fotografia:
+
+24
+00:01:27,352 --> 00:01:30,946
+um fundo preto na camada superior simplesmente nunca vence,
+
+25
+00:01:30,946 --> 00:01:32,544
+então campos de estrelas,
+
+26
+00:01:32,544 --> 00:01:38,135
+faíscas e vazamentos de luz caem sobre a imagem com a escuridão já eliminada.
+
+27
+00:01:38,135 --> 00:01:44,722
+Essa é a carreira cotidiana do lighten — o céu noturno composto sem máscara.
+
+28
+00:01:44,722 --> 00:01:49,344
+O Photoshop o arquiva como o próprio nome do seu grupo lighten,
+
+29
+00:01:49,344 --> 00:01:54,352
+e a web também o tem: mix-blend-mode, lighten, no CSS de cada navegador.
+
+30
+00:01:55,528 --> 00:02:00,142
+Lighten compartilha a rara virtude de darken: seu veredicto,
+
+31
+00:02:00,142 --> 00:02:01,680
+nenhuma codificação muda.
+
+32
+00:02:01,680 --> 00:02:08,267
+Um máximo só pergunta qual número é maior, e toda curva de transferência honesta —
+
+33
+00:02:08,267 --> 00:02:12,658
+gama, log, PQ — preserva a ordem de dois números.
+
+34
+00:02:12,658 --> 00:02:17,967
+Então o mesmo canal vence na luz linear e nos valores codificados:
+
+35
+00:02:17,967 --> 00:02:21,506
+o valor do vencedor difere, o veredicto não.
+
+36
+00:02:21,506 --> 00:02:28,132
+Em HDR o máximo não precisa de teto nem de corte — de dois valores, um é maior,
+
+37
+00:02:28,132 --> 00:02:29,604
+em qualquer faixa —
+
+38
+00:02:29,604 --> 00:02:34,758
+e o Photoshop oferece o lighten em seu modo de trinta e dois bits,
+
+39
+00:02:34,758 --> 00:02:37,702
+onde boa parte deste atlas não pode ir.
+
+40
+00:02:37,702 --> 00:02:42,423
+O episódio seguinte mantém o clareamento, mas troca o veredicto por aritmética:
+
+41
+00:02:42,423 --> 00:02:45,963
+uma divisão que pode bater uma imagem no branco.
+
+42
+00:02:45,963 --> 00:02:46,658
+Color dodge.

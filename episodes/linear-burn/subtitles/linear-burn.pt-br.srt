@@ -1,0 +1,159 @@
+1
+00:00:00,000 --> 00:00:04,022
+Linear Burn é Color Burn com a divisão removida.
+
+2
+00:00:04,022 --> 00:00:10,130
+Some as duas cores, canal por canal — depois subtraia um: toda a faixa, uma vez.
+
+3
+00:00:10,130 --> 00:00:12,413
+Essa subtração é a queimadura.
+
+4
+00:00:12,413 --> 00:00:16,956
+Uma camada superior branca adiciona uma faixa inteira e a retira de novo,
+
+5
+00:00:16,956 --> 00:00:21,848
+então o branco é a cor neutra deste modo, e o fundo passa intocado.
+
+6
+00:00:21,848 --> 00:00:25,435
+Qualquer coisa menor que o branco deixa a soma aquém,
+
+7
+00:00:25,435 --> 00:00:29,739
+e o fundo escurece exatamente nesse déficit — até atingir o piso.
+
+8
+00:00:30,480 --> 00:00:34,154
+O piso chega cedo, e chega com frequência.
+
+9
+00:00:34,154 --> 00:00:39,159
+Dois cinzas médios — um meio mais um meio, menos um — fazem zero: preto,
+
+10
+00:00:39,159 --> 00:00:42,828
+a partir de duas cores que não estavam nem perto dele.
+
+11
+00:00:42,828 --> 00:00:45,499
+Coloque Linear Burn ao lado de Multiply,
+
+12
+00:00:45,499 --> 00:00:49,314
+o escurecedor mais suave que espera mais adiante neste atlas,
+
+13
+00:00:49,314 --> 00:00:55,037
+e a subtração é mais escura todas as vezes: para quaisquer dois valores na faixa,
+
+14
+00:00:55,037 --> 00:00:58,089
+a soma menos um nunca excede o produto.
+
+15
+00:00:58,089 --> 00:01:01,523
+Os dois só concordam quando um lado é branco.
+
+16
+00:01:01,523 --> 00:01:04,284
+Em qualquer outro lugar, a subtração vence,
+
+17
+00:01:04,284 --> 00:01:09,806
+porque gasta o brilho do fundo a uma taxa fixa em vez de proporcional.
+
+18
+00:01:10,439 --> 00:01:13,192
+Ao contrário de Darken e Color Burn,
+
+19
+00:01:13,192 --> 00:01:19,091
+Linear Burn nunca entrou na especificação da web, nem na lista de mesclagem do PDF.
+
+20
+00:01:19,091 --> 00:01:21,004
+É um nativo do Photoshop,
+
+21
+00:01:21,004 --> 00:01:26,361
+arquivado no grupo de escurecimento ao lado de seus primos, e levado para Gimp,
+
+22
+00:01:26,361 --> 00:01:30,569
+Krita e os outros editores que espelham a prateleira do Photoshop.
+
+23
+00:01:30,569 --> 00:01:36,184
+Sua aritmética é a da família aditiva, executada ao contrário: Linear Dodge —
+
+24
+00:01:36,184 --> 00:01:40,503
+que esta série conheceu como Plus, na seção alfa —
+
+25
+00:01:40,503 --> 00:01:43,526
+soma as camadas e não subtrai nada.
+
+26
+00:01:43,526 --> 00:01:49,838
+Linear Burn é essa mesma soma com toda a faixa retirada; dito ao contrário,
+
+27
+00:01:49,838 --> 00:01:53,896
+é o fundo menos o complemento da cor superior.
+
+28
+00:01:54,789 --> 00:01:57,884
+Em dados lineares, a própria soma está em casa:
+
+29
+00:01:57,884 --> 00:02:02,354
+somar luz é a única coisa para a qual os valores lineares servem.
+
+30
+00:02:02,354 --> 00:02:05,441
+O que data o modo é a constante.
+
+31
+00:02:05,441 --> 00:02:09,550
+Subtrair um significa subtrair uma unidade de faixa.
+
+32
+00:02:09,550 --> 00:02:14,463
+Em um editor de oito bits, um é branco, e a queimadura é total.
+
+33
+00:02:14,463 --> 00:02:21,931
+Em uma cena H D R, um pixel pode conter cem, e subtrair um não chamusca quase nada —
+
+34
+00:02:21,931 --> 00:02:27,434
+a profundidade da queimadura fica pregada no antigo ponto branco enquanto a faixa da
+
+35
+00:02:27,434 --> 00:02:29,006
+cena cresce além dele.
+
+36
+00:02:29,006 --> 00:02:33,800
+O Photoshop mantém o modo fora de sua lista de trinta e dois bits,
+
+37
+00:02:33,800 --> 00:02:35,854
+e a fórmula explica o exílio.
+
+38
+00:02:35,854 --> 00:02:40,673
+A seguir, o atlas para de julgar os canais um de cada vez,
+
+39
+00:02:40,673 --> 00:02:43,267
+e coloca a cor inteira em julgamento.
+
+40
+00:02:43,267 --> 00:02:44,115
+Darker Color.

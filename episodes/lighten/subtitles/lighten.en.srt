@@ -1,0 +1,203 @@
+1
+00:00:00,000 --> 00:00:04,957
+Lighten is darken's mirror, and it is exactly as simple.
+
+2
+00:00:04,957 --> 00:00:07,717
+For each pixel, in each channel,
+
+3
+00:00:07,717 --> 00:00:11,391
+it keeps the larger of the two numbers: the backdrop's,
+
+4
+00:00:11,391 --> 00:00:13,348
+or the top layer's.
+
+5
+00:00:13,348 --> 00:00:15,022
+That is the whole mode.
+
+6
+00:00:15,022 --> 00:00:18,261
+Nothing is averaged, nothing is scaled.
+
+7
+00:00:18,261 --> 00:00:21,217
+If the top layer is brighter, it shows;
+
+8
+00:00:21,217 --> 00:00:24,696
+where the backdrop is brighter, the backdrop stays.
+
+9
+00:00:24,696 --> 00:00:28,587
+The result is a picture assembled from the brightest material on
+
+10
+00:00:28,587 --> 00:00:30,739
+offer, one channel at a time.
+
+11
+00:00:31,393 --> 00:00:34,219
+Three channels means three separate verdicts,
+
+12
+00:00:34,219 --> 00:00:36,415
+and they need not agree.
+
+13
+00:00:36,415 --> 00:00:40,654
+Lay a warm red — high in red, low in green and blue —
+
+14
+00:00:40,654 --> 00:00:43,632
+over a cool cyan, its mirror.
+
+15
+00:00:43,632 --> 00:00:44,871
+Channel by channel,
+
+16
+00:00:44,871 --> 00:00:48,045
+the maximum picks the high value from every channel,
+
+17
+00:00:48,045 --> 00:00:52,958
+and the result is a light gray that exists in neither layer.
+
+18
+00:00:52,958 --> 00:00:57,110
+Lighten can invent a color, as long as it is a brighter one:
+
+19
+00:00:57,110 --> 00:01:01,219
+the result never falls below either input in any channel,
+
+20
+00:01:01,219 --> 00:01:03,741
+so it can only lighten or hold.
+
+21
+00:01:03,741 --> 00:01:07,589
+And it has a true neutral color: black.
+
+22
+00:01:07,589 --> 00:01:10,458
+A black top layer loses every comparison,
+
+23
+00:01:10,458 --> 00:01:13,480
+and the backdrop passes through untouched.
+
+24
+00:01:14,222 --> 00:01:16,961
+A maximum is a bouncer with one rule,
+
+25
+00:01:16,961 --> 00:01:19,765
+and editors put it to plain work.
+
+26
+00:01:19,765 --> 00:01:22,874
+Paint bright marks on a black layer over a photograph
+
+27
+00:01:22,874 --> 00:01:27,179
+and only the parts brighter than the photograph land:
+
+28
+00:01:27,179 --> 00:01:30,918
+a black background in the top layer simply never wins,
+
+29
+00:01:30,918 --> 00:01:33,113
+so star fields, sparks
+
+30
+00:01:33,113 --> 00:01:36,352
+and light leaks drop onto the picture with their darkness
+
+31
+00:01:36,352 --> 00:01:38,135
+already gone.
+
+32
+00:01:38,135 --> 00:01:41,222
+That is lighten's everyday career —
+
+33
+00:01:41,222 --> 00:01:44,722
+the night sky composited without a mask.
+
+34
+00:01:44,722 --> 00:01:48,048
+Photoshop files it as the namesake of its lighten group,
+
+35
+00:01:48,048 --> 00:01:52,331
+and the web has it too: mix-blend-mode, lighten,
+
+36
+00:01:52,331 --> 00:01:54,352
+in every browser's CSS.
+
+37
+00:01:55,528 --> 00:01:58,571
+Lighten shares darken's rare virtue:
+
+38
+00:01:58,571 --> 00:02:01,680
+its verdict no encoding can change.
+
+39
+00:02:01,680 --> 00:02:04,702
+A maximum only asks which number is larger,
+
+40
+00:02:04,702 --> 00:02:09,898
+and every honest transfer curve — gamma, log, P Q —
+
+41
+00:02:09,898 --> 00:02:12,658
+preserves the order of two numbers.
+
+42
+00:02:12,658 --> 00:02:17,745
+So the same channel wins in linear light as in encoded values:
+
+43
+00:02:17,745 --> 00:02:21,506
+the winner's value differs, the verdict doesn't.
+
+44
+00:02:21,506 --> 00:02:26,158
+In H D R the maximum needs no ceiling and no clamp —
+
+45
+00:02:26,158 --> 00:02:29,550
+of two values, one is larger, at any range —
+
+46
+00:02:29,550 --> 00:02:33,963
+and Photoshop accordingly offers lighten in its thirty-two-bit
+
+47
+00:02:33,963 --> 00:02:37,702
+mode, where much of this atlas cannot go.
+
+48
+00:02:37,702 --> 00:02:39,463
+Next episode keeps the lightening
+
+49
+00:02:39,463 --> 00:02:42,615
+but trades the verdict for arithmetic:
+
+50
+00:02:42,615 --> 00:02:45,963
+a division that can slam a picture into white.
+
+51
+00:02:45,963 --> 00:02:46,658
+Color dodge.

@@ -1,0 +1,187 @@
+1
+00:00:00,000 --> 00:00:04,367
+Darken est la fonction la plus simple de cet atlas — plus simple que Dissolve,
+
+2
+00:00:04,367 --> 00:00:06,696
+parce qu'il n'y a aucune pièce à lancer.
+
+3
+00:00:06,696 --> 00:00:11,941
+Pour chaque pixel, dans chaque canal, elle conserve le plus petit des deux nombres :
+
+4
+00:00:11,941 --> 00:00:14,739
+celui de l'arrière-plan ou celui du calque supérieur.
+
+5
+00:00:14,739 --> 00:00:16,543
+C'est tout le mode.
+
+6
+00:00:16,543 --> 00:00:19,500
+Rien n'est moyenné, rien n'est mis à l'échelle.
+
+7
+00:00:19,500 --> 00:00:22,815
+Si le calque supérieur est plus sombre, il paraît;
+
+8
+00:00:22,815 --> 00:00:25,761
+là où l'arrière-plan est plus sombre, il reste.
+
+9
+00:00:25,761 --> 00:00:29,717
+Le résultat est une image assemblée à partir de la matière la plus sombre
+
+10
+00:00:29,717 --> 00:00:31,413
+disponible, un canal à la fois.
+
+11
+00:00:32,046 --> 00:00:36,720
+Trois canaux signifient trois verdicts séparés, et ils n'ont pas à s'accorder.
+
+12
+00:00:36,720 --> 00:00:43,505
+Posez un rouge chaud — fort en rouge, faible en vert et en bleu — sur un cyan froid,
+
+13
+00:00:43,505 --> 00:00:44,220
+son miroir.
+
+14
+00:00:44,220 --> 00:00:48,484
+Canal par canal, le minimum choisit la valeur basse de chaque canal,
+
+15
+00:00:48,484 --> 00:00:53,459
+et le résultat est un gris foncé qui n'existe dans aucun des deux calques.
+
+16
+00:00:53,459 --> 00:00:57,439
+Darken peut inventer une couleur, pourvu qu'elle soit plus sombre :
+
+17
+00:00:57,439 --> 00:01:01,781
+le résultat ne dépasse jamais aucune des deux entrées dans aucun canal,
+
+18
+00:01:01,781 --> 00:01:04,676
+donc il ne peut qu'assombrir ou rester égal.
+
+19
+00:01:04,676 --> 00:01:09,437
+Et il possède la première vraie couleur neutre de l'atlas : le blanc.
+
+20
+00:01:09,437 --> 00:01:13,147
+Un calque supérieur blanc perd toutes les comparaisons,
+
+21
+00:01:13,147 --> 00:01:15,003
+et l'arrière-plan traverse intact.
+
+22
+00:01:15,743 --> 00:01:18,765
+Un minimum est un videur avec une seule règle,
+
+23
+00:01:18,765 --> 00:01:21,786
+et les éditeurs le mettent à un travail simple.
+
+24
+00:01:21,786 --> 00:01:26,564
+Peignez un calque sombre sur une photographie et seules les parties plus sombres
+
+25
+00:01:26,564 --> 00:01:28,401
+que la photographie atterrissent :
+
+26
+00:01:28,401 --> 00:01:32,811
+un fond blanc dans le calque supérieur ne gagne tout simplement jamais,
+
+27
+00:01:32,811 --> 00:01:37,221
+donc le trait sombre tombe sur l'image avec son papier déjà disparu.
+
+28
+00:01:37,221 --> 00:01:41,032
+C'est la carrière quotidienne de Darken — signatures,
+
+29
+00:01:41,032 --> 00:01:43,890
+croquis et tampons composés sans masque;
+
+30
+00:01:43,890 --> 00:01:47,700
+des marques sombres pressées dans des ciels lumineux.
+
+31
+00:01:47,700 --> 00:01:51,741
+Photoshop le classe comme l'éponyme de son groupe d'assombrissement,
+
+32
+00:01:51,741 --> 00:01:58,026
+et le web l'a aussi : mix-blend-mode, darken, dans le CSS de chaque navigateur.
+
+33
+00:01:59,224 --> 00:02:03,993
+Darken est aussi le rare mode dont le verdict ne peut être changé par aucun
+
+34
+00:02:03,993 --> 00:02:04,311
+encodage.
+
+35
+00:02:04,311 --> 00:02:08,111
+Un minimum demande seulement quel nombre est le plus petit,
+
+36
+00:02:08,111 --> 00:02:12,672
+et chaque courbe de transfert honnête — gamma, log, P Q —
+
+37
+00:02:12,672 --> 00:02:14,572
+préserve l'ordre de deux nombres.
+
+38
+00:02:14,572 --> 00:02:19,787
+Donc le même canal gagne en lumière linéaire que dans les valeurs encodées :
+
+39
+00:02:19,787 --> 00:02:22,767
+la valeur du gagnant diffère, le verdict non.
+
+40
+00:02:22,767 --> 00:02:28,759
+En H D R, le minimum n'a besoin ni de plafond ni de serrage — de deux valeurs,
+
+41
+00:02:28,759 --> 00:02:31,422
+l'une est plus petite, à toute échelle —
+
+42
+00:02:31,422 --> 00:02:34,751
+et Photoshop offre donc Darken dans son mode trente-deux bits,
+
+43
+00:02:34,751 --> 00:02:38,746
+là où une grande partie de cet atlas ne peut pas aller.
+
+44
+00:02:38,746 --> 00:02:40,181
+L'épisode suivant garde l'assombrissement
+
+45
+00:02:40,181 --> 00:02:43,050
+mais échange le verdict contre de l'arithmétique :
+
+46
+00:02:43,050 --> 00:02:46,637
+une division qui peut claquer une image dans le noir.
+
+47
+00:02:46,637 --> 00:02:47,159
+Color Burn.

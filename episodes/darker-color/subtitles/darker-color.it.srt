@@ -1,0 +1,175 @@
+1
+00:00:00,000 --> 00:00:04,205
+Tre episodi fa, Darken giudicava un pixel un canale alla volta —
+
+2
+00:00:04,205 --> 00:00:08,761
+e poteva restituire un grigio che non esisteva in nessuno dei due livelli.
+
+3
+00:00:08,761 --> 00:00:13,239
+Darker Color è lo stesso istinto con la disciplina opposta.
+
+4
+00:00:13,239 --> 00:00:16,370
+Si rifiuta di giudicare i canali separatamente.
+
+5
+00:00:16,370 --> 00:00:20,180
+Ogni colore è pesato intero — un numero per lo sfondo,
+
+6
+00:00:20,180 --> 00:00:25,029
+uno per il livello superiore — e il colore più scuro vince del tutto,
+
+7
+00:00:25,029 --> 00:00:26,761
+i suoi tre canali insieme.
+
+8
+00:00:26,761 --> 00:00:30,984
+Il risultato non è mai una miscela, e mai un colore nuovo:
+
+9
+00:00:30,984 --> 00:00:34,152
+è uno dei due colori di partenza, mantenuto intatto.
+
+10
+00:00:35,176 --> 00:00:39,165
+La pesatura, nella definizione stessa di Photoshop, è un totale:
+
+11
+00:00:39,165 --> 00:00:43,154
+i tre valori di canale di ogni colore, sommati insieme.
+
+12
+00:00:43,154 --> 00:00:45,719
+Il totale più basso prende il pixel.
+
+13
+00:00:45,719 --> 00:00:50,917
+Un blu profondo — quasi niente nel rosso e nel verde, un diluvio nel blu —
+
+14
+00:00:50,917 --> 00:00:54,490
+può superare un grigio caldo il cui ogni canale è mediocre,
+
+15
+00:00:54,490 --> 00:00:57,089
+se la somma del grigio è più alta.
+
+16
+00:00:57,089 --> 00:01:00,846
+E poiché il vincitore mantiene tutti e tre i suoi canali,
+
+17
+00:01:00,846 --> 00:01:04,944
+può vincere pur essendo il colore più chiaro in uno di essi:
+
+18
+00:01:04,944 --> 00:01:10,067
+il blu che prende il pixel può portare più blu del grigio che ha sostituito.
+
+19
+00:01:10,067 --> 00:01:14,356
+Più scuro, per questo modo, è una proprietà dell'intero colore —
+
+20
+00:01:14,356 --> 00:01:16,306
+mai di un singolo canale.
+
+21
+00:01:16,917 --> 00:01:20,765
+Il colore neutro sopravvive al cambio di disciplina.
+
+22
+00:01:20,765 --> 00:01:26,342
+Il bianco, con il totale massimo di tre, perde contro ogni sfondo che copre,
+
+23
+00:01:26,342 --> 00:01:31,122
+quindi un livello superiore bianco non cambia niente — e il nero,
+
+24
+00:01:31,122 --> 00:01:34,308
+con un totale di zero, vince contro tutto.
+
+25
+00:01:34,308 --> 00:01:38,113
+A cosa serve il modo segue da quella disciplina.
+
+26
+00:01:38,113 --> 00:01:42,012
+Dove Darken compone il materiale scuro canale per canale
+
+27
+00:01:42,012 --> 00:01:46,777
+e può spostare la sua tinta, Darker Color trapianta colori interi:
+
+28
+00:01:46,777 --> 00:01:52,842
+la versione più scura di un soggetto, con le sue relazioni di colore intatte,
+
+29
+00:01:52,842 --> 00:01:55,874
+perché niente in essa è stato ricalcolato.
+
+30
+00:01:55,874 --> 00:02:01,482
+Photoshop lo archivia direttamente sotto Darken, come il fratello rigoroso.
+
+31
+00:02:01,482 --> 00:02:04,200
+La lista di fusione del web non lo contiene affatto.
+
+32
+00:02:04,789 --> 00:02:09,985
+Ecco il costo di giudicare gli interi: il verdetto dipende da dove ti trovi.
+
+33
+00:02:09,985 --> 00:02:12,387
+Un minimo sopravvive a qualsiasi codifica —
+
+34
+00:02:12,387 --> 00:02:17,876
+il canale più piccolo è più piccolo in gamma o in luce lineare allo stesso modo.
+
+35
+00:02:17,876 --> 00:02:19,724
+Un totale, no.
+
+36
+00:02:19,724 --> 00:02:23,907
+Codifica i due colori, e le loro somme possono scambiarsi di posto,
+
+37
+00:02:23,907 --> 00:02:28,788
+perché la curva di trasferimento allunga i canali luminosi di ogni colore per un
+
+38
+00:02:28,788 --> 00:02:29,485
+fattore diverso.
+
+39
+00:02:29,485 --> 00:02:34,832
+Quindi Darker Color può scegliere un vincitore nello spazio codificato di un editor,
+
+40
+00:02:34,832 --> 00:02:39,767
+e l'altro in una pipeline lineare, a partire dagli stessi due colori.
+
+41
+00:02:39,767 --> 00:02:46,254
+Non chiede margine, e non crea valori, quindi l'intervallo H D R non lo rompe;
+
+42
+00:02:46,254 --> 00:02:51,876
+lo spazio in cui è calcolato lo decide in silenzio al suo posto.
+
+43
+00:02:51,876 --> 00:02:56,744
+Poi, lo scaffale specchio: gli stessi verdetti corrono verso la luce,
+
+44
+00:02:56,744 --> 00:02:58,072
+cominciando con Lighten.

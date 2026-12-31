@@ -1,0 +1,159 @@
+1
+00:00:00,000 --> 00:00:05,304
+Vivid light no es un modo sino dos, soldados en el gris medio.
+
+2
+00:00:05,304 --> 00:00:10,100
+Bajo la soldadura, es color burn; sobre ella, color dodge —
+
+3
+00:00:10,100 --> 00:00:13,152
+y el color superior solo decide cuál.
+
+4
+00:00:13,152 --> 00:00:18,514
+Un color superior de exactamente cincuenta por ciento de gris es la costura,
+
+5
+00:00:18,514 --> 00:00:23,050
+y el color neutro del modo: burn contra un uno duplicado,
+
+6
+00:00:23,050 --> 00:00:27,587
+y dodge contra un cero duplicado, devuelven ambos el fondo intacto.
+
+7
+00:00:27,587 --> 00:00:32,663
+Todo lo que el atlas ha construido sobre burn y dodge — las divisiones,
+
+8
+00:00:32,663 --> 00:00:36,652
+las sujeciones, los acantilados — se hereda aquí, con fuerza doble.
+
+9
+00:00:37,393 --> 00:00:41,306
+La construcción duplica la distancia del color superior a la costura.
+
+10
+00:00:41,306 --> 00:00:45,448
+Un valor superior de un cuarto se entrega a color burn como un medio;
+
+11
+00:00:45,448 --> 00:00:49,589
+un valor superior de tres cuartos se entrega a color dodge como un medio.
+
+12
+00:00:49,589 --> 00:00:49,953
+Así
+
+13
+00:00:49,953 --> 00:00:55,774
+que la mitad baja del rango superior conduce a burn desde su blanco neutro hacia su
+
+14
+00:00:55,774 --> 00:00:56,502
+extremo negro,
+
+15
+00:00:56,502 --> 00:01:01,958
+y la mitad alta conduce a dodge desde su negro neutro hacia su extremo blanco.
+
+16
+00:01:01,958 --> 00:01:05,141
+En los extremos los padres alcanzan sus propios extremos:
+
+17
+00:01:05,141 --> 00:01:09,384
+un color superior cercano al negro quema casi todo hasta el suelo,
+
+18
+00:01:09,384 --> 00:01:13,981
+y un color superior cercano al blanco esquiva casi todo hasta el techo:
+
+19
+00:01:13,981 --> 00:01:19,284
+la fuerza completa de ambos modos padres, comprimida en la mitad del rango cada uno.
+
+20
+00:01:20,004 --> 00:01:23,850
+Adobe describe la soldadura en el lenguaje del contraste:
+
+21
+00:01:23,850 --> 00:01:29,832
+bajo el gris medio el modo aumenta el contraste, como un burn; sobre él,
+
+22
+00:01:29,832 --> 00:01:32,395
+el contraste disminuye, como un dodge.
+
+23
+00:01:32,395 --> 00:01:36,232
+Como cada canal cruza la costura por su cuenta,
+
+24
+00:01:36,232 --> 00:01:40,920
+un solo píxel coloreado puede quemar un canal mientras esquiva otro:
+
+25
+00:01:40,920 --> 00:01:44,330
+los tonos no solo se desplazan, pueden partirse.
+
+26
+00:01:44,330 --> 00:01:48,049
+El resultado es más feroz que cualquiera de los padres solo:
+
+27
+00:01:48,049 --> 00:01:51,767
+la saturación se dispara, sombras y luces altas se aplastan ambas,
+
+28
+00:01:51,767 --> 00:01:56,500
+y el detalle cerca de los extremos se divide hasta perderse desde las dos
+
+29
+00:01:56,500 --> 00:01:57,852
+direcciones a la vez.
+
+30
+00:01:58,659 --> 00:02:02,379
+Vivid light nunca entró en la especificación de la web,
+
+31
+00:02:02,379 --> 00:02:05,355
+ni en la lista de fusión del PDF.
+
+32
+00:02:05,355 --> 00:02:10,853
+Es un nativo de Photoshop, archivado en el grupo de contraste junto a overlay,
+
+33
+00:02:10,853 --> 00:02:12,817
+soft light y hard light,
+
+34
+00:02:12,817 --> 00:02:17,137
+y llevado a los editores que reflejan el estante de Photoshop.
+
+35
+00:02:17,137 --> 00:02:22,536
+Sus padres son criaturas de cero a uno, y la soldadura hereda su límite:
+
+36
+00:02:22,536 --> 00:02:27,550
+Photoshop no ofrece vivid light en su modo de treinta y dos bits.
+
+37
+00:02:27,550 --> 00:02:33,904
+Lo que la soldadura compra es una sola carrera de burn a dodge con un medio neutro:
+
+38
+00:02:33,904 --> 00:02:37,268
+el primer modo del atlas con clave de gris.
+
+39
+00:02:37,268 --> 00:02:41,224
+Su soldadura hermana gasta luminosidad en lugar de contraste.
+
+40
+00:02:41,224 --> 00:02:42,137
+Linear light.

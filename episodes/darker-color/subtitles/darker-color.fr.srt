@@ -1,0 +1,187 @@
+1
+00:00:00,000 --> 00:00:04,867
+Il y a trois épisodes, Darken jugeait un pixel un canal à la fois —
+
+2
+00:00:04,867 --> 00:00:08,761
+et pouvait rendre un gris qui n'existait dans aucun des deux calques.
+
+3
+00:00:08,761 --> 00:00:13,239
+Darker Color est le même instinct avec la discipline opposée.
+
+4
+00:00:13,239 --> 00:00:16,370
+Il refuse de juger les canaux séparément.
+
+5
+00:00:16,370 --> 00:00:20,081
+Chaque couleur est pesée entière — un nombre pour l'arrière-plan,
+
+6
+00:00:20,081 --> 00:00:25,277
+un pour le calque supérieur — et la couleur la plus sombre gagne carrément,
+
+7
+00:00:25,277 --> 00:00:26,761
+ses trois canaux ensemble.
+
+8
+00:00:26,761 --> 00:00:30,984
+Le résultat n'est jamais un mélange, et jamais une nouvelle couleur :
+
+9
+00:00:30,984 --> 00:00:34,152
+c'est l'une des deux couleurs de départ, gardée intacte.
+
+10
+00:00:35,176 --> 00:00:39,735
+La pesée, dans la propre définition de Photoshop, est un total :
+
+11
+00:00:39,735 --> 00:00:43,154
+les trois valeurs de canal de chaque couleur, additionnées.
+
+12
+00:00:43,154 --> 00:00:45,719
+Le total le plus bas prend le pixel.
+
+13
+00:00:45,719 --> 00:00:50,917
+Un bleu profond — presque rien en rouge et en vert, un déluge en bleu —
+
+14
+00:00:50,917 --> 00:00:54,490
+peut l'emporter sur un gris chaud dont chaque canal est moyen,
+
+15
+00:00:54,490 --> 00:00:57,089
+si la somme du gris est plus élevée.
+
+16
+00:00:57,089 --> 00:00:59,938
+Et parce que le gagnant garde ses trois canaux,
+
+17
+00:00:59,938 --> 00:01:04,686
+il peut gagner tout en étant la couleur la plus claire dans l'un d'eux :
+
+18
+00:01:04,686 --> 00:01:10,067
+le bleu qui prend le pixel peut porter plus de bleu que le gris qu'il a remplacé.
+
+19
+00:01:10,067 --> 00:01:14,838
+Plus sombre, pour ce mode, est une propriété de la couleur entière —
+
+20
+00:01:14,838 --> 00:01:16,306
+jamais d'un seul canal.
+
+21
+00:01:16,917 --> 00:01:20,765
+La couleur neutre survit au changement de discipline.
+
+22
+00:01:20,765 --> 00:01:23,952
+Le blanc, portant le total maximum de trois,
+
+23
+00:01:23,952 --> 00:01:26,342
+perd contre chaque arrière-plan qu'il couvre,
+
+24
+00:01:26,342 --> 00:01:33,113
+donc un calque supérieur blanc ne change rien — et le noir, avec un total de zéro,
+
+25
+00:01:33,113 --> 00:01:34,308
+gagne contre tout.
+
+26
+00:01:34,308 --> 00:01:38,113
+À quoi sert le mode découle de cette discipline.
+
+27
+00:01:38,113 --> 00:01:44,309
+Là où Darken compose le matériau sombre canal par canal et peut décaler sa teinte,
+
+28
+00:01:44,309 --> 00:01:47,200
+Darker Color transplante des couleurs entières :
+
+29
+00:01:47,200 --> 00:01:52,570
+la version la plus sombre d'un sujet, avec ses relations de couleur intactes,
+
+30
+00:01:52,570 --> 00:01:55,874
+parce que rien en elle n'a été recalculé.
+
+31
+00:01:55,874 --> 00:02:01,482
+Photoshop le classe directement sous Darken, comme le frère strict.
+
+32
+00:02:01,482 --> 00:02:04,200
+La liste de fusion du web ne le contient pas du tout.
+
+33
+00:02:04,789 --> 00:02:09,985
+Voici le coût de juger des ensembles : le verdict dépend d'où vous vous tenez.
+
+34
+00:02:09,985 --> 00:02:12,387
+Un minimum survit à tout encodage —
+
+35
+00:02:12,387 --> 00:02:16,161
+le canal le plus petit est le plus petit en gamma
+
+36
+00:02:16,161 --> 00:02:17,876
+ou en lumière linéaire pareillement.
+
+37
+00:02:17,876 --> 00:02:19,724
+Un total, non.
+
+38
+00:02:19,724 --> 00:02:23,907
+Encodez les deux couleurs, et leurs sommes peuvent échanger leurs places, parce
+
+39
+00:02:23,907 --> 00:02:29,137
+que la courbe de transfert étire les canaux clairs de chaque couleur par un facteur
+
+40
+00:02:29,137 --> 00:02:29,485
+différent.
+
+41
+00:02:29,485 --> 00:02:34,626
+Donc Darker Color peut choisir un gagnant dans l'espace encodé d'un éditeur,
+
+42
+00:02:34,626 --> 00:02:39,767
+et l'autre dans un pipeline linéaire, à partir des deux mêmes couleurs.
+
+43
+00:02:39,767 --> 00:02:43,551
+Il ne demande aucune marge, et ne crée aucune valeur,
+
+44
+00:02:43,551 --> 00:02:47,335
+donc la gamme H D R ne le brise pas;
+
+45
+00:02:47,335 --> 00:02:51,876
+l'espace dans lequel il est calculé le décide discrètement à la place.
+
+46
+00:02:51,876 --> 00:02:56,420
+Ensuite, l'étagère miroir : les mêmes verdicts courent vers la lumière,
+
+47
+00:02:56,420 --> 00:02:58,072
+en commençant par Lighten.

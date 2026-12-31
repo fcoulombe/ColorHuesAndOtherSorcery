@@ -1,0 +1,155 @@
+1
+00:00:00,000 --> 00:00:05,304
+Vivid light non è un metodo ma due, saldati al grigio medio.
+
+2
+00:00:05,304 --> 00:00:09,664
+Sotto la saldatura, è color burn; sopra, color dodge —
+
+3
+00:00:09,664 --> 00:00:13,152
+e il colore superiore da solo decide quale.
+
+4
+00:00:13,152 --> 00:00:18,766
+Un colore superiore di esattamente il cinquanta per cento di grigio è la cucitura,
+
+5
+00:00:18,766 --> 00:00:23,176
+e il colore neutro del metodo: burn contro un uno raddoppiato,
+
+6
+00:00:23,176 --> 00:00:27,587
+e dodge contro uno zero raddoppiato, restituiscono entrambi lo sfondo intatto.
+
+7
+00:00:27,587 --> 00:00:33,253
+Tutto ciò che l'atlante ha costruito su burn e dodge — le divisioni, i serraggi,
+
+8
+00:00:33,253 --> 00:00:36,652
+le scogliere — è ereditato qui, a forza doppia.
+
+9
+00:00:37,393 --> 00:00:41,306
+La costruzione raddoppia la distanza del colore superiore dalla cucitura.
+
+10
+00:00:41,306 --> 00:00:45,448
+Un valore superiore di un quarto viene dato a color burn come un mezzo;
+
+11
+00:00:45,448 --> 00:00:49,589
+un valore superiore di tre quarti viene dato a color dodge come un mezzo.
+
+12
+00:00:49,589 --> 00:00:54,228
+Quindi la metà bassa dell'intervallo superiore guida burn dal suo bianco neutro
+
+13
+00:00:54,228 --> 00:00:56,161
+verso la sua estremità nera,
+
+14
+00:00:56,161 --> 00:01:01,958
+e la metà alta guida dodge dal suo nero neutro verso la sua estremità bianca.
+
+15
+00:01:01,958 --> 00:01:04,972
+Agli estremi i genitori raggiungono i propri estremi:
+
+16
+00:01:04,972 --> 00:01:09,492
+un colore superiore vicino al nero brucia quasi tutto fino al pavimento,
+
+17
+00:01:09,492 --> 00:01:14,388
+e un colore superiore vicino al bianco schiva quasi tutto fino al soffitto:
+
+18
+00:01:14,388 --> 00:01:19,284
+la piena forza di entrambi i metodi genitori, compressa in metà intervallo ciascuno.
+
+19
+00:01:20,004 --> 00:01:23,676
+Adobe descrive la saldatura nel linguaggio del contrasto:
+
+20
+00:01:23,676 --> 00:01:29,642
+sotto il grigio medio il metodo aumenta il contrasto, come un burn; sopra,
+
+21
+00:01:29,642 --> 00:01:32,395
+il contrasto diminuisce, come un dodge.
+
+22
+00:01:32,395 --> 00:01:35,976
+Poiché ogni canale attraversa la cucitura per conto suo,
+
+23
+00:01:35,976 --> 00:01:41,148
+un singolo pixel colorato può bruciare un canale mentre ne schiva un altro:
+
+24
+00:01:41,148 --> 00:01:44,330
+le tinte non si spostano soltanto, possono spaccarsi.
+
+25
+00:01:44,330 --> 00:01:49,501
+Il risultato è più feroce di ciascun genitore da solo: la saturazione schizza,
+
+26
+00:01:49,501 --> 00:01:52,284
+ombre e alte luci si schiacciano entrambe,
+
+27
+00:01:52,284 --> 00:01:57,455
+e il dettaglio vicino agli estremi viene diviso via da entrambe le direzioni
+
+28
+00:01:57,455 --> 00:01:57,852
+insieme.
+
+29
+00:01:58,659 --> 00:02:02,844
+Vivid light non è mai entrato nella specifica del web,
+
+30
+00:02:02,844 --> 00:02:05,355
+né nell'elenco di fusione del PDF.
+
+31
+00:02:05,355 --> 00:02:10,825
+È un nativo di Photoshop, archiviato nel gruppo del contrasto accanto a overlay,
+
+32
+00:02:10,825 --> 00:02:12,929
+soft light e hard light,
+
+33
+00:02:12,929 --> 00:02:17,137
+e portato negli editor che rispecchiano lo scaffale di Photoshop.
+
+34
+00:02:17,137 --> 00:02:23,307
+I suoi genitori sono creature da zero a uno, e la saldatura eredita il loro limite:
+
+35
+00:02:23,307 --> 00:02:27,550
+Photoshop non offre vivid light nel suo modo a trentadue bit.
+
+36
+00:02:27,550 --> 00:02:34,158
+Ciò che la saldatura compra è una singola corsa da burn a dodge con un mezzo neutro:
+
+37
+00:02:34,158 --> 00:02:37,268
+il primo metodo dell'atlante con chiave di grigio.
+
+38
+00:02:37,268 --> 00:02:41,224
+La sua saldatura sorella spende luminosità invece di contrasto.
+
+39
+00:02:41,224 --> 00:02:42,137
+Linear light.

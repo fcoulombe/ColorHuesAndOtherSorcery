@@ -1,0 +1,187 @@
+1
+00:00:00,000 --> 00:00:03,052
+Il verbo della camera oscura è venuto prima:
+
+2
+00:00:03,052 --> 00:00:08,013
+bruciare una stampa era dare a una regione più luce attraverso l'ingranditore —
+
+3
+00:00:08,013 --> 00:00:11,065
+più esposizione, una macchia di carta più scura.
+
+4
+00:00:11,065 --> 00:00:15,022
+Color Burn mantiene il verbo e gli dà l'aritmetica.
+
+5
+00:00:15,022 --> 00:00:18,505
+Scurisce lo sfondo per riflettere il colore steso sopra,
+
+6
+00:00:18,505 --> 00:00:22,761
+e più quel colore superiore è scuro, più profonda la bruciatura.
+
+7
+00:00:22,761 --> 00:00:26,931
+Dove Dissolve sceglieva e Darken confrontava, Burn calcola —
+
+8
+00:00:26,931 --> 00:00:30,174
+e il suo calcolo ha un precipizio.
+
+9
+00:00:30,828 --> 00:00:35,285
+Ecco la formula, come la scrive la specifica del web.
+
+10
+00:00:35,285 --> 00:00:36,828
+Inverti lo sfondo.
+
+11
+00:00:36,828 --> 00:00:38,741
+Dividi per il colore superiore.
+
+12
+00:00:38,741 --> 00:00:40,544
+Inverti il risultato —
+
+13
+00:00:40,544 --> 00:00:45,502
+serrando a uno tutto ciò che trabocca prima di quell'ultimo passo.
+
+14
+00:00:45,502 --> 00:00:47,263
+La divisione è il motore.
+
+15
+00:00:47,263 --> 00:00:53,371
+Dividi per un valore superiore vicino a uno, e lo sfondo sopravvive quasi intatto.
+
+16
+00:00:53,371 --> 00:00:58,648
+Dividi per un mezzo, e lo sfondo invertito raddoppia — il che,
+
+17
+00:00:58,648 --> 00:01:03,045
+dopo l'inversione finale, spinge lo sfondo duramente verso il nero.
+
+18
+00:01:03,045 --> 00:01:08,206
+Dividi per un valore superiore vicino a zero, e il quoziente esplode;
+
+19
+00:01:08,206 --> 00:01:12,937
+il serraggio lo cattura, e il pixel atterra esattamente sul nero.
+
+20
+00:01:12,937 --> 00:01:17,502
+Un colore superiore nero divide per zero da sé —
+
+21
+00:01:17,502 --> 00:01:22,067
+la specifica fissa quell'estremo per decreto: pittura nera, risultato nero.
+
+22
+00:01:22,874 --> 00:01:25,383
+La stessa descrizione di Adobe dice
+
+23
+00:01:25,383 --> 00:01:29,566
+che Burn funziona aumentando il contrasto tra i due colori,
+
+24
+00:01:29,566 --> 00:01:31,657
+e la divisione mostra perché.
+
+25
+00:01:31,657 --> 00:01:33,580
+I canali si dividono indipendentemente,
+
+26
+00:01:33,580 --> 00:01:38,194
+quindi un livello superiore colorato brucia ogni canale per un fattore diverso:
+
+27
+00:01:38,194 --> 00:01:42,039
+le tinte si deformano mentre scuriscono, la saturazione si gonfia,
+
+28
+00:01:42,039 --> 00:01:46,269
+e le ombre si schiacciano su un pavimento di nero puro,
+
+29
+00:01:46,269 --> 00:01:48,961
+con i dettagli divisi fino a sparire.
+
+30
+00:01:48,961 --> 00:01:53,295
+È Color Dodge eseguito sui negativi — la stessa formula,
+
+31
+00:01:53,295 --> 00:01:59,362
+vista in uno specchio di livelli invertiti — e eredita il temperamento di Dodge:
+
+32
+00:01:59,362 --> 00:02:02,396
+teatrale, con perdite, e rapido a tagliare.
+
+33
+00:02:02,396 --> 00:02:05,444
+Gli editor lo usano per approfondire i cieli,
+
+34
+00:02:05,444 --> 00:02:09,635
+arricchire le ombre e fingere il peso di una pellicola sottoesposta.
+
+35
+00:02:10,267 --> 00:02:16,310
+Ogni passo di quella formula presume in silenzio che i numeri vivano tra zero e uno.
+
+36
+00:02:16,310 --> 00:02:20,229
+L'inversione — uno meno lo sfondo — è l'indizio:
+
+37
+00:02:20,229 --> 00:02:25,019
+nei dati HDR lineari uno sfondo può essere dieci, o mille;
+
+38
+00:02:25,019 --> 00:02:27,632
+la sua cosiddetta inversa diventa negativa,
+
+39
+00:02:27,632 --> 00:02:31,550
+e la divisione smette del tutto di significare bruciare.
+
+40
+00:02:31,550 --> 00:02:37,137
+Quindi il modo resta dove è nato, nel mondo codificato da zero a uno.
+
+41
+00:02:37,137 --> 00:02:41,650
+Photoshop non offre Color Burn nella sua modalità a trentadue bit,
+
+42
+00:02:41,650 --> 00:02:46,162
+e dove il web miscela in CSS, miscela valori codificati —
+
+43
+00:02:46,162 --> 00:02:49,854
+l'unico mondo in cui la formula è a casa.
+
+44
+00:02:49,854 --> 00:02:53,107
+Poi, un modo di scurimento che mantiene il rancore
+
+45
+00:02:53,107 --> 00:02:55,637
+ma sostituisce la divisione con una sottrazione,
+
+46
+00:02:55,637 --> 00:02:58,528
+e cambia esattamente il modo in cui fallisce.
+
+47
+00:02:58,528 --> 00:02:59,441
+Linear Burn.

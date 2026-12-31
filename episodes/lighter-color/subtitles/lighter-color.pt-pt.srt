@@ -1,0 +1,179 @@
+1
+00:00:00,000 --> 00:00:04,764
+Há três episódios, o lighten julgava um pixel um canal de cada vez —
+
+2
+00:00:04,764 --> 00:00:08,848
+e podia devolver um cinzento que não existia em nenhuma das camadas.
+
+3
+00:00:08,848 --> 00:00:13,152
+Lighter color é o mesmo instinto com a disciplina oposta.
+
+4
+00:00:13,152 --> 00:00:16,304
+Recusa-se a julgar os canais separadamente.
+
+5
+00:00:16,304 --> 00:00:22,157
+Cada cor é pesada inteira — um número para o fundo, um para a camada superior —
+
+6
+00:00:22,157 --> 00:00:26,978
+e a cor mais clara vence de imediato, com os seus três canais juntos.
+
+7
+00:00:26,978 --> 00:00:31,076
+O resultado nunca é uma mistura, e nunca uma cor nova:
+
+8
+00:00:31,076 --> 00:00:35,174
+é uma das duas cores com que se começou, mantida intacta.
+
+9
+00:00:36,220 --> 00:00:40,636
+A pesagem, na própria definição do Photoshop, é um total:
+
+10
+00:00:40,636 --> 00:00:44,611
+os três valores de canal de cada cor, somados.
+
+11
+00:00:44,611 --> 00:00:47,307
+O total mais alto fica com o pixel.
+
+12
+00:00:47,307 --> 00:00:49,915
+Um cinzento quente — cada canal intermédio —
+
+13
+00:00:49,915 --> 00:00:54,480
+pode pesar mais do que um azul profundo com uma inundação num só canal,
+
+14
+00:00:54,480 --> 00:00:56,763
+se a soma do cinzento for maior.
+
+15
+00:00:56,763 --> 00:01:00,195
+E como o vencedor mantém os seus três canais,
+
+16
+00:01:00,195 --> 00:01:03,627
+pode vencer sendo a cor mais escura num deles:
+
+17
+00:01:03,627 --> 00:01:09,348
+o cinzento que fica com o pixel pode transportar menos azul do que o azul
+
+18
+00:01:09,348 --> 00:01:10,111
+que substituiu.
+
+19
+00:01:10,111 --> 00:01:14,500
+Mais claro, para este modo, é uma propriedade da cor inteira —
+
+20
+00:01:14,500 --> 00:01:16,329
+nunca de qualquer canal sozinho.
+
+21
+00:01:17,004 --> 00:01:20,613
+A cor neutra sobrevive à mudança de disciplina.
+
+22
+00:01:20,613 --> 00:01:26,172
+O preto, com o total mínimo de zero, perde para cada fundo que cobre,
+
+23
+00:01:26,172 --> 00:01:33,319
+pelo que uma camada superior preta não muda nada — e o branco, com um total de três,
+
+24
+00:01:33,319 --> 00:01:34,113
+vence tudo.
+
+25
+00:01:34,113 --> 00:01:37,526
+Para que serve o modo decorre dessa disciplina.
+
+26
+00:01:37,526 --> 00:01:41,405
+Onde o lighten compõe material luminoso canal a canal
+
+27
+00:01:41,405 --> 00:01:46,577
+e pode deslocar a sua tonalidade, o lighter color transplanta cores inteiras:
+
+28
+00:01:46,577 --> 00:01:52,610
+a versão mais clara de um assunto, com as suas relações de cor intactas,
+
+29
+00:01:52,610 --> 00:01:54,765
+porque nada nele foi recalculado.
+
+30
+00:01:54,765 --> 00:02:00,069
+O Photoshop arquiva-o directamente sob o lighten, como o irmão rigoroso.
+
+31
+00:02:00,069 --> 00:02:03,308
+A lista de fusão da web não o traz de todo.
+
+32
+00:02:03,876 --> 00:02:09,354
+Aqui está o custo de julgar inteiros: o veredicto depende de onde se está.
+
+33
+00:02:09,354 --> 00:02:12,101
+Um máximo sobrevive a qualquer codificação —
+
+34
+00:02:12,101 --> 00:02:17,202
+o canal maior é maior em gama ou em luz linear, é igual.
+
+35
+00:02:17,202 --> 00:02:18,898
+Um total, não.
+
+36
+00:02:18,898 --> 00:02:23,109
+Codifiquem-se as duas cores, e as suas somas podem trocar de lugar,
+
+37
+00:02:23,109 --> 00:02:28,373
+porque a curva de transferência estica os canais luminosos de cada cor por um factor
+
+38
+00:02:28,373 --> 00:02:28,724
+diferente.
+
+39
+00:02:28,724 --> 00:02:33,898
+Por isso o lighter color pode escolher um vencedor no espaço codificado de um
+
+40
+00:02:33,898 --> 00:02:38,702
+editor, e o outro numa pipeline linear, a partir das mesmas duas cores.
+
+41
+00:02:38,702 --> 00:02:45,701
+Não pede margem, e não cria valores, pelo que a gama HDR não o quebra;
+
+42
+00:02:45,701 --> 00:02:50,833
+o espaço em que é calculado decide-o silenciosamente em seu lugar.
+
+43
+00:02:50,833 --> 00:02:55,963
+A seguir, o atlas encontra o primeiro dos modos com chave de cinzento —
+
+44
+00:02:55,963 --> 00:02:58,528
+dois modos anteriores soldados no cinzento médio.
+
+45
+00:02:58,528 --> 00:02:59,376
+Vivid light.

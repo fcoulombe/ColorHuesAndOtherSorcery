@@ -1,0 +1,187 @@
+1
+00:00:00,000 --> 00:00:03,004
+Il verbo della camera oscura è venuto prima:
+
+2
+00:00:03,004 --> 00:00:07,135
+schivare una stampa significava trattenere la luce dell'ingranditore lontano da una
+
+3
+00:00:07,135 --> 00:00:10,891
+regione — meno esposizione, una macchia di carta più chiara.
+
+4
+00:00:10,891 --> 00:00:14,565
+Color dodge conserva il verbo e gli dà un'aritmetica.
+
+5
+00:00:14,565 --> 00:00:17,854
+Schiarisce lo sfondo per riflettere il colore steso sopra,
+
+6
+00:00:17,854 --> 00:00:22,239
+e più quel colore superiore è luminoso, più profonda è la schivata.
+
+7
+00:00:22,239 --> 00:00:26,297
+Dove dissolve sceglieva e darken confrontava, dodge calcola —
+
+8
+00:00:26,297 --> 00:00:32,609
+e il suo calcolo ha una scogliera, lo specchio di quella di color burn.
+
+9
+00:00:33,393 --> 00:00:37,676
+Ecco la formula, come la scrive la specifica del web.
+
+10
+00:00:37,676 --> 00:00:41,580
+Dividi lo sfondo per uno meno il colore superiore —
+
+11
+00:00:41,580 --> 00:00:47,045
+il complemento del colore superiore — e serra a uno tutto ciò che trabocca.
+
+12
+00:00:47,045 --> 00:00:48,958
+La divisione è il motore.
+
+13
+00:00:48,958 --> 00:00:54,580
+Dividi per un complemento vicino a uno — un colore superiore vicino al nero —
+
+14
+00:00:54,580 --> 00:00:56,828
+e lo sfondo sopravvive quasi intatto.
+
+15
+00:00:56,828 --> 00:01:00,263
+Dividi per un mezzo, e lo sfondo raddoppia.
+
+16
+00:01:00,263 --> 00:01:05,426
+Dividi per un complemento vicino a zero, e il quoziente esplode;
+
+17
+00:01:05,426 --> 00:01:10,589
+il serraggio lo cattura, e il pixel atterra esattamente sul bianco.
+
+18
+00:01:10,589 --> 00:01:14,045
+La specifica fissa entrambi gli estremi per decreto.
+
+19
+00:01:14,045 --> 00:01:18,257
+Un colore superiore bianco divide per zero in sé: bianco,
+
+20
+00:01:18,257 --> 00:01:20,784
+su qualsiasi sfondo tranne il nero.
+
+21
+00:01:20,784 --> 00:01:27,031
+E uno sfondo nero viene controllato per primo, e resta nero per quanto lo si divida:
+
+22
+00:01:27,031 --> 00:01:29,763
+zero diviso per qualsiasi cosa è zero.
+
+23
+00:01:30,613 --> 00:01:33,128
+La stessa descrizione di Adobe dice
+
+24
+00:01:33,128 --> 00:01:37,321
+che dodge funziona diminuendo il contrasto tra i due colori,
+
+25
+00:01:37,321 --> 00:01:39,417
+e la divisione mostra perché.
+
+26
+00:01:39,417 --> 00:01:41,239
+I canali si dividono indipendentemente,
+
+27
+00:01:41,239 --> 00:01:45,611
+quindi un livello superiore colorato schiva ogni canale per un fattore diverso:
+
+28
+00:01:45,611 --> 00:01:49,619
+le tinte si inclinano mentre si schiariscono, la saturazione si drena,
+
+29
+00:01:49,619 --> 00:01:53,992
+e le alte luci si schiacciano su un soffitto di bianco puro,
+
+30
+00:01:53,992 --> 00:01:56,178
+con il loro dettaglio diviso via.
+
+31
+00:01:56,178 --> 00:02:00,224
+È color burn eseguito sui negativi — la stessa formula,
+
+32
+00:02:00,224 --> 00:02:05,890
+vista in uno specchio di livelli invertiti — ed eredita il temperamento di burn:
+
+33
+00:02:05,890 --> 00:02:08,722
+teatrale, con perdite, e svelto a serrare.
+
+34
+00:02:08,722 --> 00:02:11,746
+Gli editor vi ricorrono per sbiancare i cieli,
+
+35
+00:02:11,746 --> 00:02:15,526
+bruciare la luce e fingere il bagliore della pellicola sovraesposta.
+
+36
+00:02:16,180 --> 00:02:22,463
+Ogni passo di quella formula suppone in silenzio che i numeri vivano tra zero e uno.
+
+37
+00:02:22,463 --> 00:02:27,328
+Il complemento — uno meno il colore superiore — è l'indizio:
+
+38
+00:02:27,328 --> 00:02:32,634
+nei dati HDR lineari un colore superiore può essere dieci, o mille;
+
+39
+00:02:32,634 --> 00:02:35,288
+il suo cosiddetto complemento diventa negativo,
+
+40
+00:02:35,288 --> 00:02:39,267
+e la divisione smette del tutto di significare schivare.
+
+41
+00:02:39,267 --> 00:02:44,941
+Quindi il metodo resta dove è nato, nel mondo codificato da zero a uno.
+
+42
+00:02:44,941 --> 00:02:49,851
+Photoshop non offre color dodge nel suo modo a trentadue bit,
+
+43
+00:02:49,851 --> 00:02:54,315
+e dove il web fonde in CSS, fonde valori codificati:
+
+44
+00:02:54,315 --> 00:02:58,332
+l'unico mondo in cui la formula è a casa.
+
+45
+00:02:58,332 --> 00:03:02,983
+Poi, l'atlante smette di nuovo di giudicare i canali uno alla volta,
+
+46
+00:03:02,983 --> 00:03:07,245
+e pesa il colore intero — questa volta verso la luce.
+
+47
+00:03:07,245 --> 00:03:08,137
+Lighter color.

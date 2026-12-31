@@ -1,0 +1,151 @@
+1
+00:00:00,000 --> 00:00:05,304
+Vivid light não é um modo, mas dois, soldados no cinza médio.
+
+2
+00:00:05,304 --> 00:00:09,920
+Abaixo da solda, é color burn; acima, color dodge —
+
+3
+00:00:09,920 --> 00:00:13,152
+e a cor superior sozinha decide qual.
+
+4
+00:00:13,152 --> 00:00:18,514
+Uma cor superior de exatamente cinquenta por cento de cinza é a costura,
+
+5
+00:00:18,514 --> 00:00:23,050
+e a cor neutra do modo: burn contra um um duplicado,
+
+6
+00:00:23,050 --> 00:00:27,587
+e dodge contra um zero duplicado, ambos devolvem o fundo intacto.
+
+7
+00:00:27,587 --> 00:00:33,253
+Tudo o que o atlas construiu sobre burn e dodge — as divisões, as prensas,
+
+8
+00:00:33,253 --> 00:00:36,652
+os penhascos — é herdado aqui, com força dobrada.
+
+9
+00:00:37,393 --> 00:00:41,306
+A construção dobra a distância da cor superior à costura.
+
+10
+00:00:41,306 --> 00:00:45,448
+Um valor superior de um quarto é entregue ao color burn como um meio;
+
+11
+00:00:45,448 --> 00:00:49,589
+um valor superior de três quartos é entregue ao color dodge como um meio.
+
+12
+00:00:49,589 --> 00:00:55,587
+Então a metade inferior da faixa superior conduz o burn do seu branco neutro até sua
+
+13
+00:00:55,587 --> 00:00:56,336
+ponta preta,
+
+14
+00:00:56,336 --> 00:01:01,958
+e a metade superior conduz o dodge do seu preto neutro até sua ponta branca.
+
+15
+00:01:01,958 --> 00:01:04,846
+Nos extremos, os pais alcançam seus próprios extremos:
+
+16
+00:01:04,846 --> 00:01:09,178
+uma cor superior perto do preto queima quase tudo até o chão,
+
+17
+00:01:09,178 --> 00:01:14,231
+e uma cor superior perto do branco esquiva quase tudo até o teto —
+
+18
+00:01:14,231 --> 00:01:19,284
+a força total dos dois modos pais, comprimida em metade da faixa cada um.
+
+19
+00:01:20,004 --> 00:01:23,850
+A Adobe descreve a solda na linguagem do contraste:
+
+20
+00:01:23,850 --> 00:01:29,832
+abaixo do cinza médio o modo aumenta o contraste, como um burn; acima dele,
+
+21
+00:01:29,832 --> 00:01:32,395
+o contraste diminui, como um dodge.
+
+22
+00:01:32,395 --> 00:01:35,976
+Como cada canal cruza a costura por conta própria,
+
+23
+00:01:35,976 --> 00:01:40,750
+um único pixel colorido pode queimar um canal enquanto esquiva outro —
+
+24
+00:01:40,750 --> 00:01:44,330
+os tons não apenas se deslocam, podem se partir.
+
+25
+00:01:44,330 --> 00:01:49,589
+O resultado é mais feroz que qualquer um dos pais sozinho: a saturação dispara,
+
+26
+00:01:49,589 --> 00:01:51,843
+sombras e realces se esmagam ambos,
+
+27
+00:01:51,843 --> 00:01:57,477
+e o detalhe perto dos extremos é dividido para longe das duas direções ao mesmo
+
+28
+00:01:57,477 --> 00:01:57,852
+tempo.
+
+29
+00:01:58,659 --> 00:02:05,355
+Vivid light nunca entrou na especificação da web, nem na lista de mesclagem do PDF.
+
+30
+00:02:05,355 --> 00:02:11,043
+É um nativo do Photoshop, arquivado no grupo de contraste ao lado de overlay,
+
+31
+00:02:11,043 --> 00:02:13,074
+soft light e hard light,
+
+32
+00:02:13,074 --> 00:02:17,137
+e levado aos editores que espelham a prateleira do Photoshop.
+
+33
+00:02:17,137 --> 00:02:22,523
+Seus pais são criaturas de zero a um, e a solda herda o limite deles:
+
+34
+00:02:22,523 --> 00:02:27,550
+o Photoshop não oferece vivid light em seu modo de trinta e dois bits.
+
+35
+00:02:27,550 --> 00:02:34,028
+O que a solda compra é uma única corrida de burn a dodge com um meio neutro —
+
+36
+00:02:34,028 --> 00:02:37,268
+o primeiro modo do atlas com chave de cinza.
+
+37
+00:02:37,268 --> 00:02:41,224
+Sua solda irmã gasta brilho em vez de contraste.
+
+38
+00:02:41,224 --> 00:02:42,137
+Linear light.

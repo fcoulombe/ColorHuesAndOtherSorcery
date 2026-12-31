@@ -1,0 +1,159 @@
+1
+00:00:00,000 --> 00:00:05,304
+Vivid light n'est pas un mode mais deux, soudés au gris moyen.
+
+2
+00:00:05,304 --> 00:00:10,100
+Sous la soudure, c'est color burn ; au-dessus, color dodge —
+
+3
+00:00:10,100 --> 00:00:13,152
+et la couleur supérieure seule décide lequel.
+
+4
+00:00:13,152 --> 00:00:18,101
+Une couleur supérieure d'exactement cinquante pour cent de gris est la couture,
+
+5
+00:00:18,101 --> 00:00:23,050
+et la couleur neutre du mode : burn contre un un doublé,
+
+6
+00:00:23,050 --> 00:00:27,587
+et dodge contre un zéro doublé, rendent tous deux l'arrière-plan intact.
+
+7
+00:00:27,587 --> 00:00:33,253
+Tout ce que l'atlas a construit sur burn et dodge — les divisions, les serrages,
+
+8
+00:00:33,253 --> 00:00:36,652
+les falaises — est hérité ici, à force double.
+
+9
+00:00:37,393 --> 00:00:41,306
+La construction double la distance de la couleur supérieure à la couture.
+
+10
+00:00:41,306 --> 00:00:45,448
+Une valeur supérieure d'un quart est donnée à color burn comme un demi ;
+
+11
+00:00:45,448 --> 00:00:49,589
+une valeur supérieure de trois quarts est donnée à color dodge comme un demi.
+
+12
+00:00:49,589 --> 00:00:55,387
+Donc la moitié basse de la plage supérieure conduit burn de son blanc neutre vers
+
+13
+00:00:55,387 --> 00:00:56,547
+son bout noir,
+
+14
+00:00:56,547 --> 00:01:01,958
+et la moitié haute conduit dodge de son noir neutre vers son bout blanc.
+
+15
+00:01:01,958 --> 00:01:05,207
+Aux extrêmes, les parents atteignent leurs propres extrêmes :
+
+16
+00:01:05,207 --> 00:01:09,178
+une couleur supérieure proche du noir brûle presque tout jusqu'au plancher,
+
+17
+00:01:09,178 --> 00:01:13,870
+et une couleur supérieure proche du blanc esquive presque tout jusqu'au plafond —
+
+18
+00:01:13,870 --> 00:01:16,397
+la pleine force des deux modes parents,
+
+19
+00:01:16,397 --> 00:01:19,284
+compressée dans la moitié de la plage chacun.
+
+20
+00:01:20,004 --> 00:01:25,787
+Adobe décrit la soudure dans le langage du contraste : sous le gris moyen,
+
+21
+00:01:25,787 --> 00:01:31,156
+le mode augmente le contraste, comme un burn ; au-dessus, le contraste diminue,
+
+22
+00:01:31,156 --> 00:01:32,395
+comme un dodge.
+
+23
+00:01:32,395 --> 00:01:35,805
+Parce que chaque canal traverse la couture de son côté,
+
+24
+00:01:35,805 --> 00:01:40,579
+un seul pixel coloré peut brûler un canal tout en esquivant un autre —
+
+25
+00:01:40,579 --> 00:01:44,330
+les teintes ne se déplacent pas seulement, elles peuvent se fendre.
+
+26
+00:01:44,330 --> 00:01:48,956
+Le résultat est plus féroce que chaque parent seul : la saturation jaillit,
+
+27
+00:01:48,956 --> 00:01:52,159
+les ombres et les hautes lumières s'écrasent toutes deux,
+
+28
+00:01:52,159 --> 00:01:57,852
+et le détail près des extrêmes est divisé au loin des deux directions à la fois.
+
+29
+00:01:58,659 --> 00:02:02,379
+Vivid light n'est jamais entré dans la spécification du web,
+
+30
+00:02:02,379 --> 00:02:05,355
+ni dans la liste de fusion du PDF.
+
+31
+00:02:05,355 --> 00:02:11,043
+C'est un natif de Photoshop, classé dans le groupe de contraste à côté d'overlay,
+
+32
+00:02:11,043 --> 00:02:13,074
+soft light et hard light,
+
+33
+00:02:13,074 --> 00:02:17,137
+et transporté dans les éditeurs qui reflètent l'étagère de Photoshop.
+
+34
+00:02:17,137 --> 00:02:23,459
+Ses parents sont des créatures de zéro à un, et la soudure hérite de leur limite :
+
+35
+00:02:23,459 --> 00:02:27,550
+Photoshop ne propose pas vivid light dans son mode trente-deux bits.
+
+36
+00:02:27,550 --> 00:02:29,349
+Ce que la soudure achète,
+
+37
+00:02:29,349 --> 00:02:34,028
+c'est une seule course de burn à dodge avec un milieu neutre —
+
+38
+00:02:34,028 --> 00:02:37,268
+le premier mode de l'atlas à clé de gris.
+
+39
+00:02:37,268 --> 00:02:41,224
+Sa soudure sœur dépense la luminosité au lieu du contraste.
+
+40
+00:02:41,224 --> 00:02:42,137
+Linear light.

@@ -1,0 +1,187 @@
+1
+00:00:00,000 --> 00:00:02,671
+O verbo da câmara escura veio primeiro:
+
+2
+00:00:02,671 --> 00:00:08,013
+queimar uma prova era dar a uma região mais luz através do ampliador —
+
+3
+00:00:08,013 --> 00:00:11,065
+mais exposição, um pedaço de papel mais escuro.
+
+4
+00:00:11,065 --> 00:00:15,022
+Color Burn fica com o verbo e dá-lhe aritmética.
+
+5
+00:00:15,022 --> 00:00:18,247
+Escurece o fundo para reflectir a cor posta por cima,
+
+6
+00:00:18,247 --> 00:00:22,761
+e quanto mais escura for essa cor de cima, mais funda é a queimadura.
+
+7
+00:00:22,761 --> 00:00:26,931
+Onde Dissolve escolhia e Darken comparava, Burn calcula —
+
+8
+00:00:26,931 --> 00:00:30,174
+e o seu cálculo tem um precipício.
+
+9
+00:00:30,828 --> 00:00:35,285
+Aqui está a fórmula, tal como a especificação da web a escreve.
+
+10
+00:00:35,285 --> 00:00:36,828
+Inverta o fundo.
+
+11
+00:00:36,828 --> 00:00:38,741
+Divida pela cor de cima.
+
+12
+00:00:38,741 --> 00:00:40,544
+Inverta o resultado —
+
+13
+00:00:40,544 --> 00:00:45,502
+apertando em um tudo o que transbordar antes desse último passo.
+
+14
+00:00:45,502 --> 00:00:47,263
+A divisão é o motor.
+
+15
+00:00:47,263 --> 00:00:53,371
+Divida por um valor de cima próximo de um, e o fundo sobrevive quase intacto.
+
+16
+00:00:53,371 --> 00:00:59,680
+Divida por metade, e o fundo invertido duplica — o que, depois da inversão final,
+
+17
+00:00:59,680 --> 00:01:03,045
+empurra o fundo com força para o preto.
+
+18
+00:01:03,045 --> 00:01:08,636
+Divida por um valor de cima próximo de zero, e o quociente explode;
+
+19
+00:01:08,636 --> 00:01:12,937
+o aperto apanha-o, e o píxel aterra exactamente no preto.
+
+20
+00:01:12,937 --> 00:01:17,502
+Uma cor de cima preta divide por zero ela própria —
+
+21
+00:01:17,502 --> 00:01:22,067
+a especificação fixa essa ponta por decreto: tinta preta, resultado preto.
+
+22
+00:01:22,874 --> 00:01:25,269
+A própria descrição da Adobe diz
+
+23
+00:01:25,269 --> 00:01:29,661
+que Burn funciona ao aumentar o contraste entre as duas cores,
+
+24
+00:01:29,661 --> 00:01:31,657
+e a divisão mostra porquê.
+
+25
+00:01:31,657 --> 00:01:33,964
+Os canais dividem-se de forma independente,
+
+26
+00:01:33,964 --> 00:01:39,348
+por isso uma camada de cima colorida queima cada canal por um factor diferente:
+
+27
+00:01:39,348 --> 00:01:42,424
+os tons deformam-se ao escurecer, a saturação incha,
+
+28
+00:01:42,424 --> 00:01:46,269
+e as sombras esmagam-se contra um chão de preto puro,
+
+29
+00:01:46,269 --> 00:01:48,961
+com os seus detalhes divididos até desaparecerem.
+
+30
+00:01:48,961 --> 00:01:53,439
+É Color Dodge corrido nos negativos — a mesma fórmula,
+
+31
+00:01:53,439 --> 00:01:59,709
+vista num espelho de camadas invertidas — e herda o temperamento de Dodge: teatral,
+
+32
+00:01:59,709 --> 00:02:02,396
+com perdas, e rápido a cortar.
+
+33
+00:02:02,396 --> 00:02:05,613
+Os editores recorrem a ele para aprofundar céus,
+
+34
+00:02:05,613 --> 00:02:09,635
+enriquecer sombras e fingir o peso de um filme subexposto.
+
+35
+00:02:10,267 --> 00:02:13,467
+Cada passo dessa fórmula parte silenciosamente do princípio de
+
+36
+00:02:13,467 --> 00:02:16,310
+que os números vivem entre zero e um.
+
+37
+00:02:16,310 --> 00:02:22,489
+A inversão — um menos o fundo — é o sinal: em dados HDR lineares,
+
+38
+00:02:22,489 --> 00:02:27,843
+um fundo pode ser dez, ou mil; a sua suposta inversa torna-se negativa,
+
+39
+00:02:27,843 --> 00:02:31,550
+e a divisão deixa de significar queimar de todo.
+
+40
+00:02:31,550 --> 00:02:37,137
+Por isso o modo fica onde nasceu, no mundo codificado de zero a um.
+
+41
+00:02:37,137 --> 00:02:42,374
+O Photoshop não oferece Color Burn no seu modo de trinta e dois bits,
+
+42
+00:02:42,374 --> 00:02:46,488
+e onde a web mistura em CSS, mistura valores codificados —
+
+43
+00:02:46,488 --> 00:02:49,854
+o único mundo onde a fórmula está em casa.
+
+44
+00:02:49,854 --> 00:02:50,577
+A seguir,
+
+45
+00:02:50,577 --> 00:02:55,998
+um modo de escurecimento que mantém o rancor mas troca a divisão por uma subtracção,
+
+46
+00:02:55,998 --> 00:02:58,528
+e muda exactamente a maneira como falha.
+
+47
+00:02:58,528 --> 00:02:59,441
+Linear Burn.

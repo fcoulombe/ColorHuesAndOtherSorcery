@@ -1,0 +1,207 @@
+1
+00:00:10,000 --> 00:00:13,239
+Darken is the simplest function in this atlas —
+
+2
+00:00:13,239 --> 00:00:16,696
+simpler than dissolve, because there is no coin.
+
+3
+00:00:16,696 --> 00:00:19,457
+For each pixel, in each channel,
+
+4
+00:00:19,457 --> 00:00:23,022
+it keeps the smaller of the two numbers: the backdrop's,
+
+5
+00:00:23,022 --> 00:00:24,739
+or the top layer's.
+
+6
+00:00:24,739 --> 00:00:26,543
+That is the whole mode.
+
+7
+00:00:26,543 --> 00:00:29,500
+Nothing is averaged, nothing is scaled.
+
+8
+00:00:29,500 --> 00:00:32,370
+If the top layer is darker, it shows;
+
+9
+00:00:32,370 --> 00:00:35,761
+where the backdrop is darker, the backdrop stays.
+
+10
+00:00:35,761 --> 00:00:39,435
+The result is a picture assembled from the darkest material on
+
+11
+00:00:39,435 --> 00:00:41,413
+offer, one channel at a time.
+
+12
+00:00:42,046 --> 00:00:44,850
+Three channels means three separate verdicts,
+
+13
+00:00:44,850 --> 00:00:46,720
+and they need not agree.
+
+14
+00:00:46,720 --> 00:00:50,720
+Lay a warm red — high in red, low in green and blue —
+
+15
+00:00:50,720 --> 00:00:54,220
+over a cool cyan, its mirror.
+
+16
+00:00:54,220 --> 00:00:55,459
+Channel by channel,
+
+17
+00:00:55,459 --> 00:00:58,655
+the minimum picks the low value from every channel,
+
+18
+00:00:58,655 --> 00:01:03,459
+and the result is a dark gray that exists in neither layer.
+
+19
+00:01:03,459 --> 00:01:07,872
+Darken can invent a color, as long as it is a darker one:
+
+20
+00:01:07,872 --> 00:01:11,524
+the result never exceeds either input in any channel,
+
+21
+00:01:11,524 --> 00:01:14,676
+so it can only darken or hold.
+
+22
+00:01:14,676 --> 00:01:19,437
+And it has the atlas's first true neutral color: white.
+
+23
+00:01:19,437 --> 00:01:22,155
+A white top layer loses every comparison,
+
+24
+00:01:22,155 --> 00:01:25,003
+and the backdrop passes through untouched.
+
+25
+00:01:25,743 --> 00:01:28,591
+A minimum is a bouncer with one rule,
+
+26
+00:01:28,591 --> 00:01:31,786
+and editors put it to plain work.
+
+27
+00:01:31,786 --> 00:01:34,026
+Paint a dark layer over a photograph
+
+28
+00:01:34,026 --> 00:01:38,265
+and only the parts darker than the photograph land:
+
+29
+00:01:38,265 --> 00:01:42,178
+a white background in the top layer simply never wins,
+
+30
+00:01:42,178 --> 00:01:46,134
+so dark line work drops onto the picture with its paper already
+
+31
+00:01:46,134 --> 00:01:47,221
+gone.
+
+32
+00:01:47,221 --> 00:01:50,808
+That is darken's everyday career — signatures,
+
+33
+00:01:50,808 --> 00:01:54,439
+sketches and stamps composited without a mask;
+
+34
+00:01:54,439 --> 00:01:57,700
+dark marks pressed into bright skies.
+
+35
+00:01:57,700 --> 00:02:01,634
+Photoshop files it as the namesake of its darken group,
+
+36
+00:02:01,634 --> 00:02:05,895
+and the web has it too: mix-blend-mode, darken,
+
+37
+00:02:05,895 --> 00:02:08,026
+in every browser's CSS.
+
+38
+00:02:09,224 --> 00:02:13,311
+Darken is also the rare mode whose verdict no encoding can
+
+39
+00:02:13,311 --> 00:02:14,311
+change.
+
+40
+00:02:14,311 --> 00:02:17,181
+A minimum only asks which number is smaller,
+
+41
+00:02:17,181 --> 00:02:22,159
+and every honest transfer curve — gamma, log, P Q —
+
+42
+00:02:22,159 --> 00:02:24,572
+preserves the order of two numbers.
+
+43
+00:02:24,572 --> 00:02:29,398
+So the same channel wins in linear light as in encoded values:
+
+44
+00:02:29,398 --> 00:02:32,767
+the winner's value differs, the verdict doesn't.
+
+45
+00:02:32,767 --> 00:02:37,550
+In H D R the minimum needs no ceiling and no clamp —
+
+46
+00:02:37,550 --> 00:02:41,028
+of two values, one is smaller, at any range —
+
+47
+00:02:41,028 --> 00:02:45,289
+and Photoshop accordingly offers darken in its thirty-two-bit
+
+48
+00:02:45,289 --> 00:02:48,746
+mode, where much of this atlas cannot go.
+
+49
+00:02:48,746 --> 00:02:50,637
+Next episode keeps the darkening
+
+50
+00:02:50,637 --> 00:02:53,311
+but trades the verdict for arithmetic:
+
+51
+00:02:53,311 --> 00:02:56,637
+a division that can slam a picture into black.
+
+52
+00:02:56,637 --> 00:02:57,159
+Color burn.

@@ -1,0 +1,171 @@
+1
+00:00:00,000 --> 00:00:04,588
+Três episódios atrás, o lighten julgava um pixel um canal de cada vez —
+
+2
+00:00:04,588 --> 00:00:08,848
+e podia devolver um cinza que não existia em nenhuma das duas camadas.
+
+3
+00:00:08,848 --> 00:00:13,152
+Lighter color é o mesmo instinto com a disciplina oposta.
+
+4
+00:00:13,152 --> 00:00:16,304
+Ele se recusa a julgar os canais separadamente.
+
+5
+00:00:16,304 --> 00:00:22,157
+Cada cor é pesada inteira — um número para o fundo, um para a camada superior —
+
+6
+00:00:22,157 --> 00:00:26,978
+e a cor mais clara vence de uma vez, com seus três canais juntos.
+
+7
+00:00:26,978 --> 00:00:31,076
+O resultado nunca é uma mistura, e nunca uma cor nova:
+
+8
+00:00:31,076 --> 00:00:35,174
+é uma das duas cores com que você começou, mantida intacta.
+
+9
+00:00:36,220 --> 00:00:40,636
+A pesagem, na própria definição do Photoshop, é um total:
+
+10
+00:00:40,636 --> 00:00:44,611
+os três valores de canal de cada cor, somados.
+
+11
+00:00:44,611 --> 00:00:47,307
+O total mais alto fica com o pixel.
+
+12
+00:00:47,307 --> 00:00:50,241
+Um cinza quente — cada canal no meio —
+
+13
+00:00:50,241 --> 00:00:54,480
+pode pesar mais que um azul profundo com uma inundação num canal só,
+
+14
+00:00:54,480 --> 00:00:56,763
+se a soma do cinza for maior.
+
+15
+00:00:56,763 --> 00:00:59,814
+E como o vencedor mantém seus três canais,
+
+16
+00:00:59,814 --> 00:01:04,009
+ele pode vencer sendo a cor mais escura em um deles:
+
+17
+00:01:04,009 --> 00:01:10,111
+o cinza que fica com o pixel pode carregar menos azul que o azul que substituiu.
+
+18
+00:01:10,111 --> 00:01:14,500
+Mais claro, para este modo, é uma propriedade da cor inteira —
+
+19
+00:01:14,500 --> 00:01:16,329
+nunca de qualquer canal sozinho.
+
+20
+00:01:17,004 --> 00:01:20,613
+A cor neutra sobrevive à mudança de disciplina.
+
+21
+00:01:20,613 --> 00:01:26,341
+O preto, com o total mínimo de zero, perde para cada fundo que cobre,
+
+22
+00:01:26,341 --> 00:01:33,295
+então uma camada superior preta não muda nada — e o branco, com um total de três,
+
+23
+00:01:33,295 --> 00:01:34,113
+vence tudo.
+
+24
+00:01:34,113 --> 00:01:37,526
+Para que o modo serve decorre dessa disciplina.
+
+25
+00:01:37,526 --> 00:01:43,878
+Onde o lighten compõe material luminoso canal a canal e pode deslocar seu tom,
+
+26
+00:01:43,878 --> 00:01:49,775
+o lighter color transplanta cores inteiras: a versão mais clara de um assunto,
+
+27
+00:01:49,775 --> 00:01:54,765
+com suas relações de cor intactas, porque nada nele foi recalculado.
+
+28
+00:01:54,765 --> 00:02:00,069
+O Photoshop o arquiva diretamente sob o lighten, como o irmão rigoroso.
+
+29
+00:02:00,069 --> 00:02:03,308
+A lista de mesclagem da web não o traz de forma alguma.
+
+30
+00:02:03,876 --> 00:02:09,354
+Aqui está o custo de julgar inteiros: o veredicto depende de onde você está.
+
+31
+00:02:09,354 --> 00:02:12,101
+Um máximo sobrevive a qualquer codificação —
+
+32
+00:02:12,101 --> 00:02:17,202
+o canal maior é maior em gama ou em luz linear, tanto faz.
+
+33
+00:02:17,202 --> 00:02:18,898
+Um total, não.
+
+34
+00:02:18,898 --> 00:02:22,901
+Codifique as duas cores, e suas somas podem trocar de lugar,
+
+35
+00:02:22,901 --> 00:02:28,360
+porque a curva de transferência estica os canais luminosos de cada cor por um fator
+
+36
+00:02:28,360 --> 00:02:28,724
+diferente.
+
+37
+00:02:28,724 --> 00:02:34,097
+Então o lighter color pode escolher um vencedor no espaço codificado de um editor,
+
+38
+00:02:34,097 --> 00:02:38,702
+e o outro num pipeline linear, a partir das mesmas duas cores.
+
+39
+00:02:38,702 --> 00:02:45,442
+Ele não pede margem, e não cria valores, então a faixa HDR não o quebra;
+
+40
+00:02:45,442 --> 00:02:50,833
+o espaço em que é calculado o decide silenciosamente em seu lugar.
+
+41
+00:02:50,833 --> 00:02:55,963
+A seguir, o atlas encontra o primeiro dos modos com chave de cinza —
+
+42
+00:02:55,963 --> 00:02:58,528
+dois modos anteriores soldados no cinza médio.
+
+43
+00:02:58,528 --> 00:02:59,376
+Vivid light.

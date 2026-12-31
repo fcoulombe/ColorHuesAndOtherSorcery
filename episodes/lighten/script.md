@@ -1,0 +1,15 @@
+# What is Lighten?
+
+Episode 139 of the series (Blend Modes atlas, Episodes 134–158; final order per build-tools/sections.json, 172-episode map). Authored Dec 30, 2026 under the owner's commission of the same day ("Keep producing what you haven't produced"). Atlas entry template: (1) the formula; (2) its neutral element; (3) darkens, lightens, or both; (4) separable or non-separable; (5) where editors expose it; (6) behaviour in linear and HDR data. Facts, hedges and withheld claims are anchored in source.md. Spoken forms are the script's own; panels.py carries the DISPLAY form for captions.
+
+## Beat 1 — The Larger Number Wins (clip: beat1.mp4)
+"Lighten is darken's mirror, and it is exactly as simple. For each pixel, in each channel, it keeps the larger of the two numbers: the backdrop's, or the top layer's. That is the whole mode. Nothing is averaged, nothing is scaled. If the top layer is brighter, it shows; where the backdrop is brighter, the backdrop stays. The result is a picture assembled from the brightest material on offer, one channel at a time."
+
+## Beat 2 — A Maximum, Three Times Over (clip: beat2.mp4)
+"Three channels means three separate verdicts, and they need not agree. Lay a warm red — high in red, low in green and blue — over a cool cyan, its mirror. Channel by channel, the maximum picks the high value from every channel, and the result is a light gray that exists in neither layer. Lighten can invent a color, as long as it is a brighter one: the result never falls below either input in any channel, so it can only lighten or hold. And it has a true neutral color: black. A black top layer loses every comparison, and the backdrop passes through untouched."
+
+## Beat 3 — The Black That Never Wins (clip: beat3.mp4)
+"A maximum is a bouncer with one rule, and editors put it to plain work. Paint bright marks on a black layer over a photograph and only the parts brighter than the photograph land: a black background in the top layer simply never wins, so star fields, sparks and light leaks drop onto the picture with their darkness already gone. That is lighten's everyday career — the night sky composited without a mask. Photoshop files it as the namesake of its lighten group, and the web has it too: mix-blend-mode, lighten, in every browser's C S S."
+
+## Beat 4 — The Same Verdict in Any Encoding (clip: beat4.mp4)
+"Lighten shares darken's rare virtue: its verdict no encoding can change. A maximum only asks which number is larger, and every honest transfer curve — gamma, log, P Q — preserves the order of two numbers. So the same channel wins in linear light as in encoded values: the winner's value differs, the verdict doesn't. In H D R the maximum needs no ceiling and no clamp — of two values, one is larger, at any range — and Photoshop accordingly offers lighten in its thirty-two-bit mode, where much of this atlas cannot go. Next episode keeps the lightening but trades the verdict for arithmetic: a division that can slam a picture into white. Color dodge."

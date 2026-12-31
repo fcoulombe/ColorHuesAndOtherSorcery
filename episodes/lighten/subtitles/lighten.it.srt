@@ -1,0 +1,175 @@
+1
+00:00:00,000 --> 00:00:04,957
+Lighten è lo specchio di darken, ed è esattamente altrettanto semplice.
+
+2
+00:00:04,957 --> 00:00:09,992
+Per ogni pixel, in ogni canale, conserva il maggiore dei due numeri:
+
+3
+00:00:09,992 --> 00:00:13,348
+quello dello sfondo o quello del livello superiore.
+
+4
+00:00:13,348 --> 00:00:15,022
+Questo è tutto il metodo.
+
+5
+00:00:15,022 --> 00:00:18,261
+Niente viene mediato, niente viene scalato.
+
+6
+00:00:18,261 --> 00:00:23,623
+Se il livello superiore è più luminoso, si mostra; dove lo sfondo è più luminoso,
+
+7
+00:00:23,623 --> 00:00:24,696
+lo sfondo resta.
+
+8
+00:00:24,696 --> 00:00:29,128
+Il risultato è un'immagine assemblata con il materiale più luminoso disponibile,
+
+9
+00:00:29,128 --> 00:00:30,739
+un canale alla volta.
+
+10
+00:00:31,393 --> 00:00:36,415
+Tre canali significano tre verdetti separati, e non devono per forza concordare.
+
+11
+00:00:36,415 --> 00:00:41,336
+Stendi un rosso caldo — alto nel rosso, basso nel verde e nel blu —
+
+12
+00:00:41,336 --> 00:00:43,632
+sopra un ciano freddo, il suo specchio.
+
+13
+00:00:43,632 --> 00:00:47,777
+Canale per canale, il massimo sceglie il valore alto da ogni canale,
+
+14
+00:00:47,777 --> 00:00:52,958
+e il risultato è un grigio chiaro che non esiste in nessuno dei due livelli.
+
+15
+00:00:52,958 --> 00:00:56,305
+Lighten può inventare un colore, purché sia più luminoso:
+
+16
+00:00:56,305 --> 00:01:01,139
+il risultato non scende mai sotto nessuno dei due ingressi in nessun canale,
+
+17
+00:01:01,139 --> 00:01:03,741
+quindi può solo schiarire o restare uguale.
+
+18
+00:01:03,741 --> 00:01:07,589
+E ha un vero colore neutro: il nero.
+
+19
+00:01:07,589 --> 00:01:13,480
+Un livello superiore nero perde ogni confronto, e lo sfondo passa intatto.
+
+20
+00:01:14,222 --> 00:01:17,156
+Un massimo è un buttafuori con una sola regola,
+
+21
+00:01:17,156 --> 00:01:19,765
+e gli editor lo mettono a lavoro semplice.
+
+22
+00:01:19,765 --> 00:01:23,514
+Dipingi segni luminosi su un livello nero sopra una fotografia
+
+23
+00:01:23,514 --> 00:01:26,888
+e atterrano solo le parti più luminose della fotografia:
+
+24
+00:01:26,888 --> 00:01:30,637
+uno sfondo nero nel livello superiore semplicemente non vince mai,
+
+25
+00:01:30,637 --> 00:01:33,261
+così i campi di stelle, le scintille
+
+26
+00:01:33,261 --> 00:01:38,135
+e le perdite di luce cadono sull'immagine con la loro oscurità già andata.
+
+27
+00:01:38,135 --> 00:01:44,722
+È la carriera quotidiana di lighten: il cielo notturno composto senza maschera.
+
+28
+00:01:44,722 --> 00:01:49,135
+Photoshop lo archivia come il nome stesso del suo gruppo lighten,
+
+29
+00:01:49,135 --> 00:01:54,352
+e anche il web ce l'ha: mix-blend-mode, lighten, nel CSS di ogni browser.
+
+30
+00:01:55,528 --> 00:01:58,604
+Lighten condivide la rara virtù di darken:
+
+31
+00:01:58,604 --> 00:02:01,680
+nessuna codifica può cambiare il suo verdetto.
+
+32
+00:02:01,680 --> 00:02:05,632
+Un massimo chiede solo quale numero è più grande,
+
+33
+00:02:05,632 --> 00:02:10,463
+e ogni curva di trasferimento onesta — gamma, log, PQ —
+
+34
+00:02:10,463 --> 00:02:12,658
+preserva l'ordine di due numeri.
+
+35
+00:02:12,658 --> 00:02:17,967
+Quindi lo stesso canale vince in luce lineare come nei valori codificati:
+
+36
+00:02:17,967 --> 00:02:21,506
+il valore del vincitore differisce, il verdetto no.
+
+37
+00:02:21,506 --> 00:02:27,396
+In HDR il massimo non ha bisogno di soffitto né di serraggio — di due valori,
+
+38
+00:02:27,396 --> 00:02:30,340
+uno è più grande, a qualsiasi intervallo —
+
+39
+00:02:30,340 --> 00:02:34,389
+e Photoshop offre quindi lighten nel suo modo a trentadue bit,
+
+40
+00:02:34,389 --> 00:02:37,702
+dove gran parte di questo atlante non può andare.
+
+41
+00:02:37,702 --> 00:02:39,876
+L'episodio seguente mantiene lo schiarimento
+
+42
+00:02:39,876 --> 00:02:42,485
+ma scambia il verdetto con l'aritmetica:
+
+43
+00:02:42,485 --> 00:02:45,963
+una divisione che può sbattere un'immagine sul bianco.
+
+44
+00:02:45,963 --> 00:02:46,658
+Color dodge.

@@ -1,0 +1,147 @@
+1
+00:00:00,000 --> 00:00:05,169
+Linear light es el hermano de vivid light: la misma soldadura en el gris medio,
+
+2
+00:00:05,169 --> 00:00:09,304
+construida desde la familia aditiva en lugar de la familia de divisiones.
+
+3
+00:00:09,304 --> 00:00:13,471
+Bajo la costura, es linear burn; sobre ella, linear dodge:
+
+4
+00:00:13,471 --> 00:00:19,304
+los dos modos de antes en este atlas que suman y restan rangos enteros.
+
+5
+00:00:19,304 --> 00:00:24,640
+Un color superior de cincuenta por ciento de gris es otra vez el punto neutro,
+
+6
+00:00:24,640 --> 00:00:27,130
+donde ambas mitades devuelven el fondo intacto.
+
+7
+00:00:27,828 --> 00:00:33,937
+Escribe la soldadura y ocurre algo raro: las dos mitades son la misma línea.
+
+8
+00:00:33,937 --> 00:00:39,263
+Bajo la costura, el resultado es el fondo más dos veces el color superior,
+
+9
+00:00:39,263 --> 00:00:40,024
+menos uno.
+
+10
+00:00:40,024 --> 00:00:45,611
+Sobre la costura, es el fondo más dos veces el color superior, menos uno.
+
+11
+00:00:45,611 --> 00:00:48,769
+Linear light es un solo desplazamiento: el fondo,
+
+12
+00:00:48,769 --> 00:00:53,506
+subido o bajado según la distancia del color superior al gris medio,
+
+13
+00:00:53,506 --> 00:00:55,480
+y sujeto en los extremos.
+
+14
+00:00:55,480 --> 00:00:59,927
+Sin división, sin producto: de todos los modos del grupo de contraste,
+
+15
+00:00:59,927 --> 00:01:03,632
+este es el que una sola suma describe por completo.
+
+16
+00:01:04,526 --> 00:01:10,101
+Esa simplicidad tiene un precio, y el precio es el que enseñó linear burn:
+
+17
+00:01:10,101 --> 00:01:13,287
+el desplazamiento gasta luminosidad a una tasa fija.
+
+18
+00:01:13,287 --> 00:01:18,968
+Un color superior un cuarto bajo la costura arrastra cada canal hacia abajo media
+
+19
+00:01:18,968 --> 00:01:24,244
+gama, contenga lo que contenga el fondo: las sombras no se oscurecen, terminan,
+
+20
+00:01:24,244 --> 00:01:25,461
+media gama antes.
+
+21
+00:01:25,461 --> 00:01:29,048
+Un color superior sobre la costura levanta la misma cantidad fija,
+
+22
+00:01:29,048 --> 00:01:32,635
+y las luces altas recortan al blanco con la misma indiferencia.
+
+23
+00:01:32,635 --> 00:01:37,305
+La descripción de Adobe dice que la soldadura funciona por luminosidad más
+
+24
+00:01:37,305 --> 00:01:41,974
+que por contraste, y la aritmética está de acuerdo: nada se escala,
+
+25
+00:01:41,974 --> 00:01:44,309
+así que nada se preserva proporcionalmente.
+
+26
+00:01:44,920 --> 00:01:48,591
+Linear light nunca entró en la especificación de la web,
+
+27
+00:01:48,591 --> 00:01:51,529
+ni en la lista de fusión del PDF.
+
+28
+00:01:51,529 --> 00:01:57,398
+Es un nativo de Photoshop, archivado en el grupo de contraste, y llevado a GIMP,
+
+29
+00:01:57,398 --> 00:02:01,703
+Krita y los demás editores que reflejan el estante de Photoshop.
+
+30
+00:02:01,703 --> 00:02:04,222
+Y comparte el exilio de linear burn:
+
+31
+00:02:04,222 --> 00:02:09,619
+el menos uno en el corazón de la soldadura es una unidad del rango antiguo,
+
+32
+00:02:09,619 --> 00:02:12,138
+así que en datos HDR el desplazamiento
+
+33
+00:02:12,138 --> 00:02:16,097
+que antes cruzaba toda la imagen se vuelve un empujoncito —
+
+34
+00:02:16,097 --> 00:02:21,855
+y Photoshop mantiene por tanto linear light fuera de su modo de treinta y dos bits.
+
+35
+00:02:21,855 --> 00:02:25,908
+A continuación, la soldadura aprende a cambiar de padres por completo:
+
+36
+00:02:25,908 --> 00:02:29,224
+darken y lighten toman sus turnos en la costura.
+
+37
+00:02:29,224 --> 00:02:29,920
+Pin light.

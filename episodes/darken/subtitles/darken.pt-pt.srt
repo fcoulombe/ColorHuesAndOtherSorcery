@@ -1,0 +1,167 @@
+1
+00:00:00,000 --> 00:00:04,934
+Darken é a função mais simples deste atlas — mais simples do que Dissolve,
+
+2
+00:00:04,934 --> 00:00:06,696
+porque não há moeda nenhuma.
+
+3
+00:00:06,696 --> 00:00:11,449
+Para cada píxel, em cada canal, fica com o menor dos dois números:
+
+4
+00:00:11,449 --> 00:00:14,739
+o do fundo ou o da camada de cima.
+
+5
+00:00:14,739 --> 00:00:16,543
+É esse o modo inteiro.
+
+6
+00:00:16,543 --> 00:00:19,500
+Não se faz média de nada, não se escala nada.
+
+7
+00:00:19,500 --> 00:00:24,907
+Se a camada de cima for mais escura, é ela que se vê; onde o fundo for mais escuro,
+
+8
+00:00:24,907 --> 00:00:25,761
+o fundo permanece.
+
+9
+00:00:25,761 --> 00:00:29,926
+O resultado é uma imagem montada a partir do material mais escuro que houver,
+
+10
+00:00:29,926 --> 00:00:31,413
+um canal de cada vez.
+
+11
+00:00:32,046 --> 00:00:36,720
+Três canais significam três veredictos separados, e não têm de estar de acordo.
+
+12
+00:00:36,720 --> 00:00:41,833
+Ponha um vermelho quente — alto no vermelho, baixo no verde e no azul —
+
+13
+00:00:41,833 --> 00:00:44,220
+sobre um ciano frio, o seu espelho.
+
+14
+00:00:44,220 --> 00:00:48,326
+Canal a canal, o mínimo escolhe o valor baixo de cada canal,
+
+15
+00:00:48,326 --> 00:00:53,459
+e o resultado é um cinzento escuro que não existe em nenhuma das duas camadas.
+
+16
+00:00:53,459 --> 00:00:57,613
+Darken pode inventar uma cor, desde que seja mais escura:
+
+17
+00:00:57,613 --> 00:01:01,768
+o resultado nunca ultrapassa nenhuma das entradas em canal algum,
+
+18
+00:01:01,768 --> 00:01:04,676
+portanto só pode escurecer ou ficar igual.
+
+19
+00:01:04,676 --> 00:01:09,437
+E tem a primeira cor verdadeiramente neutra do atlas: o branco.
+
+20
+00:01:09,437 --> 00:01:15,003
+Uma camada de cima branca perde todas as comparações, e o fundo atravessa intacto.
+
+21
+00:01:15,743 --> 00:01:18,943
+Um mínimo é um porteiro com uma única regra,
+
+22
+00:01:18,943 --> 00:01:21,786
+e os editores põem-no a fazer trabalho simples.
+
+23
+00:01:21,786 --> 00:01:27,433
+Pinte uma camada escura sobre uma fotografia e só aterram as partes mais escuras do
+
+24
+00:01:27,433 --> 00:01:32,327
+que a fotografia: um fundo branco na camada de cima simplesmente nunca ganha,
+
+25
+00:01:32,327 --> 00:01:37,221
+e o traço escuro cai sobre a imagem já sem o seu papel.
+
+26
+00:01:37,221 --> 00:01:41,712
+É essa a carreira quotidiana de Darken — assinaturas,
+
+27
+00:01:41,712 --> 00:01:47,700
+esboços e carimbos compostos sem máscara; marcas escuras premidas em céus luminosos.
+
+28
+00:01:47,700 --> 00:01:52,433
+O Photoshop arquiva-o como o nome do seu grupo de escurecimento,
+
+29
+00:01:52,433 --> 00:01:58,026
+e a web também o tem: mix-blend-mode, darken, no CSS de qualquer navegador.
+
+30
+00:01:59,224 --> 00:02:04,311
+Darken é também o raro modo cujo veredito nenhuma codificação consegue mudar.
+
+31
+00:02:04,311 --> 00:02:07,976
+Um mínimo só pergunta qual dos números é mais pequeno,
+
+32
+00:02:07,976 --> 00:02:12,373
+e cada curva de transferência honesta — gama, log, P Q —
+
+33
+00:02:12,373 --> 00:02:14,572
+preserva a ordem de dois números.
+
+34
+00:02:14,572 --> 00:02:19,645
+Por isso, o mesmo canal ganha na luz linear e nos valores codificados:
+
+35
+00:02:19,645 --> 00:02:22,767
+o valor do vencedor difere, o veredito não.
+
+36
+00:02:22,767 --> 00:02:28,547
+Em H D R, o mínimo não precisa de tecto nem de aperto — de dois valores,
+
+37
+00:02:28,547 --> 00:02:31,266
+um é mais pequeno, em qualquer gama —
+
+38
+00:02:31,266 --> 00:02:36,026
+e o Photoshop oferece assim Darken no seu modo de trinta e dois bits,
+
+39
+00:02:36,026 --> 00:02:38,746
+onde grande parte deste atlas não pode ir.
+
+40
+00:02:38,746 --> 00:02:43,050
+O episódio seguinte mantém o escurecimento mas troca o veredito pela aritmética:
+
+41
+00:02:43,050 --> 00:02:46,637
+uma divisão que pode atirar uma imagem para o preto.
+
+42
+00:02:46,637 --> 00:02:47,159
+Color Burn.

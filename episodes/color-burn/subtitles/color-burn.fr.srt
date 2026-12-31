@@ -1,0 +1,195 @@
+1
+00:00:00,000 --> 00:00:04,556
+Le verbe de la chambre noire est venu en premier : brûler un tirage,
+
+2
+00:00:04,556 --> 00:00:08,461
+c'était donner à une région plus de lumière à travers l'agrandisseur —
+
+3
+00:00:08,461 --> 00:00:11,065
+plus d'exposition, une tache de papier plus sombre.
+
+4
+00:00:11,065 --> 00:00:15,022
+Color Burn garde le verbe et lui donne de l'arithmétique.
+
+5
+00:00:15,022 --> 00:00:18,339
+Il assombrit l'arrière-plan pour refléter la couleur posée dessus,
+
+6
+00:00:18,339 --> 00:00:22,761
+et plus cette couleur supérieure est sombre, plus la brûlure est profonde.
+
+7
+00:00:22,761 --> 00:00:27,394
+Là où Dissolve choisissait et Darken comparait, Burn calcule —
+
+8
+00:00:27,394 --> 00:00:30,174
+et son calcul contient une falaise.
+
+9
+00:00:30,828 --> 00:00:35,285
+Voici la formule, telle que la spécification du web l'écrit.
+
+10
+00:00:35,285 --> 00:00:36,828
+Inversez l'arrière-plan.
+
+11
+00:00:36,828 --> 00:00:38,741
+Divisez par la couleur supérieure.
+
+12
+00:00:38,741 --> 00:00:40,432
+Inversez le résultat —
+
+13
+00:00:40,432 --> 00:00:45,502
+en serrant tout ce qui déborde à un avant cette dernière étape.
+
+14
+00:00:45,502 --> 00:00:47,263
+La division est le moteur.
+
+15
+00:00:47,263 --> 00:00:51,022
+Divisez par une valeur supérieure proche de un,
+
+16
+00:00:51,022 --> 00:00:53,371
+et l'arrière-plan survit presque intact.
+
+17
+00:00:53,371 --> 00:00:58,692
+Divisez par un demi, et l'arrière-plan inversé double — ce qui,
+
+18
+00:00:58,692 --> 00:01:03,045
+après l'inversion finale, pousse l'arrière-plan durement vers le noir.
+
+19
+00:01:03,045 --> 00:01:08,206
+Divisez par une valeur supérieure proche de zéro, et le quotient explose;
+
+20
+00:01:08,206 --> 00:01:12,937
+le serrage l'attrape, et le pixel atterrit exactement sur le noir.
+
+21
+00:01:12,937 --> 00:01:16,850
+Une couleur supérieure noire divise par zéro elle-même —
+
+22
+00:01:16,850 --> 00:01:22,067
+la spécification épingle cette extrémité par décret : peinture noire, résultat noir.
+
+23
+00:01:22,874 --> 00:01:24,965
+La propre description d'Adobe dit
+
+24
+00:01:24,965 --> 00:01:29,566
+que Burn fonctionne en augmentant le contraste entre les deux couleurs,
+
+25
+00:01:29,566 --> 00:01:31,657
+et la division montre pourquoi.
+
+26
+00:01:31,657 --> 00:01:33,717
+Les canaux se divisent indépendamment,
+
+27
+00:01:33,717 --> 00:01:39,073
+donc un calque supérieur coloré brûle chaque canal par un facteur différent :
+
+28
+00:01:39,073 --> 00:01:42,781
+les teintes se déforment en s'assombrissant, la saturation enfle,
+
+29
+00:01:42,781 --> 00:01:46,901
+et les ombres s'écrasent sur un plancher de noir pur,
+
+30
+00:01:46,901 --> 00:01:48,961
+leurs détails divisés jusqu'à disparaître.
+
+31
+00:01:48,961 --> 00:01:53,308
+C'est Color Dodge exécuté sur les négatifs — la même formule,
+
+32
+00:01:53,308 --> 00:01:59,630
+vue dans un miroir de calques inversés — et il hérite du tempérament de Dodge :
+
+33
+00:01:59,630 --> 00:02:02,396
+théâtral, avec pertes, et prompt à écrêter.
+
+34
+00:02:02,396 --> 00:02:05,613
+Les éditeurs y recourent pour approfondir les ciels,
+
+35
+00:02:05,613 --> 00:02:09,635
+enrichir les ombres et simuler le poids d'un film sous-exposé.
+
+36
+00:02:10,267 --> 00:02:15,505
+Chaque étape de cette formule suppose discrètement que les nombres vivent entre zéro
+
+37
+00:02:15,505 --> 00:02:16,310
+et un.
+
+38
+00:02:16,310 --> 00:02:20,665
+L'inversion — un moins l'arrière-plan — est le signe :
+
+39
+00:02:20,665 --> 00:02:25,890
+dans les données HDR linéaires, un arrière-plan peut valoir dix, ou mille;
+
+40
+00:02:25,890 --> 00:02:28,067
+son prétendu inverse devient négatif,
+
+41
+00:02:28,067 --> 00:02:31,550
+et la division cesse complètement de signifier brûler.
+
+42
+00:02:31,550 --> 00:02:37,137
+Donc le mode reste là où il est né, dans le monde encodé de zéro à un.
+
+43
+00:02:37,137 --> 00:02:40,991
+Photoshop n'offre pas Color Burn dans son mode trente-deux bits,
+
+44
+00:02:40,991 --> 00:02:46,386
+et là où le web mélange en CSS, il mélange des valeurs encodées —
+
+45
+00:02:46,386 --> 00:02:49,854
+le seul monde où la formule est chez elle.
+
+46
+00:02:49,854 --> 00:02:53,159
+Ensuite, un mode d'assombrissement qui garde la rancune
+
+47
+00:02:53,159 --> 00:02:56,050
+mais remplace la division par une soustraction,
+
+48
+00:02:56,050 --> 00:02:58,528
+et change exactement sa façon d'échouer.
+
+49
+00:02:58,528 --> 00:02:59,441
+Linear Burn.

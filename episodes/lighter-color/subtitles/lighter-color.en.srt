@@ -1,0 +1,207 @@
+1
+00:00:00,000 --> 00:00:01,435
+Three episodes ago,
+
+2
+00:00:01,435 --> 00:00:04,652
+lighten judged a pixel one channel at a time —
+
+3
+00:00:04,652 --> 00:00:08,848
+and could return a gray that existed in neither layer.
+
+4
+00:00:08,848 --> 00:00:13,152
+Lighter color is the same instinct with the opposite discipline.
+
+5
+00:00:13,152 --> 00:00:16,304
+It refuses to judge channels separately.
+
+6
+00:00:16,304 --> 00:00:20,413
+Each color is weighed whole — one number for the backdrop,
+
+7
+00:00:20,413 --> 00:00:24,609
+one for the top layer — and the lighter color wins outright,
+
+8
+00:00:24,609 --> 00:00:26,978
+all three of its channels together.
+
+9
+00:00:26,978 --> 00:00:30,717
+The result is never a mixture, and never a new color:
+
+10
+00:00:30,717 --> 00:00:35,174
+it is one of the two colors you started with, kept intact.
+
+11
+00:00:36,220 --> 00:00:40,785
+The weighing, in Photoshop's own definition, is a total:
+
+12
+00:00:40,785 --> 00:00:44,611
+the three channel values of each color, added together.
+
+13
+00:00:44,611 --> 00:00:47,307
+The higher total takes the pixel.
+
+14
+00:00:47,307 --> 00:00:50,068
+A warm gray — every channel middling —
+
+15
+00:00:50,068 --> 00:00:54,220
+can outweigh a deep blue with a flood in one channel,
+
+16
+00:00:54,220 --> 00:00:56,763
+if the gray's sum is higher.
+
+17
+00:00:56,763 --> 00:01:00,394
+And because the winner keeps all three of its channels,
+
+18
+00:01:00,394 --> 00:01:04,981
+it can win while being the darker color in one of them: the gray
+
+19
+00:01:04,981 --> 00:01:08,611
+that takes the pixel may carry less blue than the blue it
+
+20
+00:01:08,611 --> 00:01:10,111
+replaced.
+
+21
+00:01:10,111 --> 00:01:14,024
+Lighter, for this mode, is a property of the whole color —
+
+22
+00:01:14,024 --> 00:01:16,329
+never of any single channel.
+
+23
+00:01:17,004 --> 00:01:20,613
+The neutral color survives the change of discipline.
+
+24
+00:01:20,613 --> 00:01:23,504
+Black, carrying the minimum total of zero,
+
+25
+00:01:23,504 --> 00:01:26,874
+loses to every backdrop it covers,
+
+26
+00:01:26,874 --> 00:01:30,308
+so a black top layer changes nothing — and white,
+
+27
+00:01:30,308 --> 00:01:34,113
+with a total of three, wins against everything.
+
+28
+00:01:34,113 --> 00:01:37,526
+What the mode is for follows from that discipline.
+
+29
+00:01:37,526 --> 00:01:41,482
+Where lighten composites bright material channel by channel
+
+30
+00:01:41,482 --> 00:01:46,678
+and can shift its hue, lighter color transplants whole colors:
+
+31
+00:01:46,678 --> 00:01:48,591
+the lightest version of a subject,
+
+32
+00:01:48,591 --> 00:01:51,330
+with its color relationships untouched,
+
+33
+00:01:51,330 --> 00:01:54,765
+because nothing in it was recomputed.
+
+34
+00:01:54,765 --> 00:02:00,069
+Photoshop files it directly under lighten, as the strict sibling.
+
+35
+00:02:00,069 --> 00:02:03,308
+The web's blend list does not carry it at all.
+
+36
+00:02:03,876 --> 00:02:06,485
+Here is the cost of judging wholes:
+
+37
+00:02:06,485 --> 00:02:09,354
+the verdict depends on where you stand.
+
+38
+00:02:09,354 --> 00:02:12,180
+A maximum survives any encoding —
+
+39
+00:02:12,180 --> 00:02:17,202
+the larger channel is larger in gamma or in linear light alike.
+
+40
+00:02:17,202 --> 00:02:18,898
+A total does not.
+
+41
+00:02:18,898 --> 00:02:22,441
+Encode the two colors, and their sums can trade places,
+
+42
+00:02:22,441 --> 00:02:26,333
+because the transfer curve stretches each color's bright
+
+43
+00:02:26,333 --> 00:02:28,724
+channels by a different factor.
+
+44
+00:02:28,724 --> 00:02:32,593
+So lighter color can pick one winner in an editor's encoded
+
+45
+00:02:32,593 --> 00:02:35,833
+space, and the other in a linear pipeline,
+
+46
+00:02:35,833 --> 00:02:38,702
+from the very same two colors.
+
+47
+00:02:38,702 --> 00:02:42,202
+It asks for no headroom, and creates no values,
+
+48
+00:02:42,202 --> 00:02:46,289
+so H D R range does not break it;
+
+49
+00:02:46,289 --> 00:02:50,833
+the space it is computed in quietly decides it instead.
+
+50
+00:02:50,833 --> 00:02:55,072
+Next, the atlas meets the first of the gray-keyed modes —
+
+51
+00:02:55,072 --> 00:02:58,528
+two earlier modes welded at middle gray.
+
+52
+00:02:58,528 --> 00:02:59,376
+Vivid light.

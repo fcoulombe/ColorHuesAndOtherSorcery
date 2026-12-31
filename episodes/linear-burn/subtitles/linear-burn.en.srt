@@ -1,0 +1,199 @@
+1
+00:00:00,000 --> 00:00:04,022
+Linear burn is color burn with the division taken out.
+
+2
+00:00:04,022 --> 00:00:08,022
+Add the two colors, channel by channel — then subtract one:
+
+3
+00:00:08,022 --> 00:00:10,130
+the whole range, once.
+
+4
+00:00:10,130 --> 00:00:12,413
+That subtraction is the burn.
+
+5
+00:00:12,413 --> 00:00:16,065
+A white top layer adds a full range and takes it away again,
+
+6
+00:00:16,065 --> 00:00:18,804
+so white is this mode's neutral color,
+
+7
+00:00:18,804 --> 00:00:21,848
+and the backdrop passes through.
+
+8
+00:00:21,848 --> 00:00:24,674
+Anything less than white leaves the sum short,
+
+9
+00:00:24,674 --> 00:00:28,326
+and the backdrop darkens by exactly the shortfall —
+
+10
+00:00:28,326 --> 00:00:29,739
+until it reaches the floor.
+
+11
+00:00:30,480 --> 00:00:34,154
+The floor arrives early, and it arrives often.
+
+12
+00:00:34,154 --> 00:00:38,806
+Two mid grays — a half plus a half, minus one — make zero:
+
+13
+00:00:38,806 --> 00:00:42,828
+black, from two colors that were nowhere near it.
+
+14
+00:00:42,828 --> 00:00:45,415
+Set linear burn beside multiply,
+
+15
+00:00:45,415 --> 00:00:48,915
+the gentler darkener waiting later in this atlas,
+
+16
+00:00:48,915 --> 00:00:52,263
+and the subtraction is darker every time:
+
+17
+00:00:52,263 --> 00:00:54,458
+for any two values in the range,
+
+18
+00:00:54,458 --> 00:00:58,089
+the sum minus one never exceeds the product.
+
+19
+00:00:58,089 --> 00:01:01,523
+The two agree only when one side is white.
+
+20
+00:01:01,523 --> 00:01:03,741
+Everywhere else the subtraction wins,
+
+21
+00:01:03,741 --> 00:01:07,328
+because it spends the backdrop's brightness at a fixed
+
+22
+00:01:07,328 --> 00:01:09,806
+rate instead of a proportional one.
+
+23
+00:01:10,439 --> 00:01:12,830
+Unlike darken and color burn,
+
+24
+00:01:12,830 --> 00:01:15,830
+linear burn never made it into the web's specification,
+
+25
+00:01:15,830 --> 00:01:19,091
+or the PDF blend list.
+
+26
+00:01:19,091 --> 00:01:20,743
+It is a Photoshop native,
+
+27
+00:01:20,743 --> 00:01:24,135
+filed in the darken group beside its cousins,
+
+28
+00:01:24,135 --> 00:01:26,374
+and carried into Gimp,
+
+29
+00:01:26,374 --> 00:01:30,569
+Krita and the other editors that mirror Photoshop's shelf.
+
+30
+00:01:30,569 --> 00:01:35,026
+Its arithmetic is the additive family's, run in reverse:
+
+31
+00:01:35,026 --> 00:01:38,113
+linear dodge — which this series met as plus,
+
+32
+00:01:38,113 --> 00:01:43,526
+back in the alpha section — adds the layers and subtracts nothing.
+
+33
+00:01:43,526 --> 00:01:44,591
+Linear burn is
+
+34
+00:01:44,591 --> 00:01:48,874
+that same sum with the whole range taken back out;
+
+35
+00:01:48,874 --> 00:01:50,526
+said the other way round,
+
+36
+00:01:50,526 --> 00:01:53,896
+it is the backdrop minus the top color's complement.
+
+37
+00:01:54,789 --> 00:01:58,463
+In linear data the addition itself is at home:
+
+38
+00:01:58,463 --> 00:02:02,354
+adding light is the one thing linear values are for.
+
+39
+00:02:02,354 --> 00:02:05,441
+What dates the mode is the constant.
+
+40
+00:02:05,441 --> 00:02:09,550
+Subtracting one means subtracting one unit of range.
+
+41
+00:02:09,550 --> 00:02:14,463
+In an eight-bit editor, one is white, and the burn is total.
+
+42
+00:02:14,463 --> 00:02:18,289
+In an HDR scene a pixel can hold a hundred,
+
+43
+00:02:18,289 --> 00:02:22,180
+and subtracting one singes almost nothing —
+
+44
+00:02:22,180 --> 00:02:25,615
+the burn depth stays nailed to the old white point
+
+45
+00:02:25,615 --> 00:02:29,006
+while the scene's range grows past it.
+
+46
+00:02:29,006 --> 00:02:32,680
+Photoshop keeps the mode out of its thirty-two-bit list,
+
+47
+00:02:32,680 --> 00:02:35,854
+and the formula explains the exile.
+
+48
+00:02:35,854 --> 00:02:40,072
+Next, the atlas stops judging channels one at a time,
+
+49
+00:02:40,072 --> 00:02:43,267
+and puts the whole color on trial.
+
+50
+00:02:43,267 --> 00:02:44,115
+Darker color.

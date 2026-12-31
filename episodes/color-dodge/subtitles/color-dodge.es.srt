@@ -1,0 +1,187 @@
+1
+00:00:00,000 --> 00:00:02,541
+El verbo del cuarto oscuro vino primero:
+
+2
+00:00:02,541 --> 00:00:07,987
+esquivar una copia era retener la luz de la ampliadora lejos de una región —
+
+3
+00:00:07,987 --> 00:00:10,891
+menos exposición, una mancha de papel más clara.
+
+4
+00:00:10,891 --> 00:00:14,565
+Color dodge conserva el verbo y le da aritmética.
+
+5
+00:00:14,565 --> 00:00:17,704
+Aclara el fondo para reflejar el color puesto encima,
+
+6
+00:00:17,704 --> 00:00:22,239
+y cuanto más luminoso es ese color superior, más profunda es la esquiva.
+
+7
+00:00:22,239 --> 00:00:26,683
+Donde dissolve elegía y darken comparaba, dodge calcula —
+
+8
+00:00:26,683 --> 00:00:32,609
+y su cálculo tiene un acantilado, el espejo del de color burn.
+
+9
+00:00:33,393 --> 00:00:37,676
+Aquí está la fórmula, tal como la escribe la especificación de la web.
+
+10
+00:00:37,676 --> 00:00:41,580
+Divide el fondo por uno menos el color superior —
+
+11
+00:00:41,580 --> 00:00:47,045
+el complemento del color superior — y sujeta a uno todo lo que desborde.
+
+12
+00:00:47,045 --> 00:00:48,958
+La división es el motor.
+
+13
+00:00:48,958 --> 00:00:54,580
+Divide por un complemento cercano a uno — un color superior cercano al negro —
+
+14
+00:00:54,580 --> 00:00:56,828
+y el fondo sobrevive casi intacto.
+
+15
+00:00:56,828 --> 00:01:00,263
+Divide por un medio, y el fondo se duplica.
+
+16
+00:01:00,263 --> 00:01:05,202
+Divide por un complemento cercano a cero, y el cociente explota;
+
+17
+00:01:05,202 --> 00:01:10,589
+la sujeción lo atrapa, y el píxel aterriza exactamente en el blanco.
+
+18
+00:01:10,589 --> 00:01:14,045
+La especificación fija ambos extremos por decreto.
+
+19
+00:01:14,045 --> 00:01:18,406
+Un color superior blanco divide por cero en sí mismo: blanco,
+
+20
+00:01:18,406 --> 00:01:20,784
+sobre cualquier fondo menos el negro.
+
+21
+00:01:20,784 --> 00:01:26,907
+Y un fondo negro se comprueba primero, y sigue negro por mucho que se divida:
+
+22
+00:01:26,907 --> 00:01:29,763
+cero dividido por cualquier cosa es cero.
+
+23
+00:01:30,613 --> 00:01:33,014
+La propia descripción de Adobe dice
+
+24
+00:01:33,014 --> 00:01:37,016
+que dodge funciona disminuyendo el contraste entre los dos colores,
+
+25
+00:01:37,016 --> 00:01:39,417
+y la división muestra por qué.
+
+26
+00:01:39,417 --> 00:01:41,239
+Los canales se dividen independientemente,
+
+27
+00:01:41,239 --> 00:01:45,976
+así que una capa superior coloreada esquiva cada canal por un factor distinto:
+
+28
+00:01:45,976 --> 00:01:49,619
+los tonos se sesgan al aclararse, la saturación se drena,
+
+29
+00:01:49,619 --> 00:01:53,992
+y las luces altas se aplastan contra un techo de blanco puro,
+
+30
+00:01:53,992 --> 00:01:56,178
+con su detalle dividido hasta perderse.
+
+31
+00:01:56,178 --> 00:02:00,490
+Es color burn ejecutado sobre los negativos — la misma fórmula,
+
+32
+00:02:00,490 --> 00:02:06,370
+vista en un espejo de capas invertidas — y hereda el temperamento de burn: teatral,
+
+33
+00:02:06,370 --> 00:02:08,722
+con pérdidas, y rápido para recortar.
+
+34
+00:02:08,722 --> 00:02:11,587
+Los editores recurren a él para blanquear cielos,
+
+35
+00:02:11,587 --> 00:02:15,526
+quemar la luz y fingir el resplandor de la película sobreexpuesta.
+
+36
+00:02:16,180 --> 00:02:22,463
+Cada paso de esa fórmula supone en silencio que los números viven entre cero y uno.
+
+37
+00:02:22,463 --> 00:02:27,634
+El complemento — uno menos el color superior — es la señal:
+
+38
+00:02:27,634 --> 00:02:32,804
+en datos HDR lineales un color superior puede ser diez, o mil;
+
+39
+00:02:32,804 --> 00:02:35,390
+su supuesto complemento se vuelve negativo,
+
+40
+00:02:35,390 --> 00:02:39,267
+y la división deja de significar esquivar por completo.
+
+41
+00:02:39,267 --> 00:02:44,941
+Así que el modo se queda donde nació, en el mundo codificado de cero a uno.
+
+42
+00:02:44,941 --> 00:02:50,382
+Photoshop no ofrece color dodge en su modo de treinta y dos bits,
+
+43
+00:02:50,382 --> 00:02:54,566
+y donde la web mezcla en CSS, mezcla valores codificados:
+
+44
+00:02:54,566 --> 00:02:58,332
+el único mundo donde la fórmula está en casa.
+
+45
+00:02:58,332 --> 00:03:03,475
+A continuación, el atlas deja otra vez de juzgar los canales de uno en uno,
+
+46
+00:03:03,475 --> 00:03:07,245
+y pesa el color entero — esta vez hacia la luz.
+
+47
+00:03:07,245 --> 00:03:08,137
+Lighter color.

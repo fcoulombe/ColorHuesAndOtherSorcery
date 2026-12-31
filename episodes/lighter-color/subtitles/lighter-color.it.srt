@@ -1,0 +1,175 @@
+1
+00:00:00,000 --> 00:00:04,247
+Tre episodi fa, lighten giudicava un pixel un canale alla volta —
+
+2
+00:00:04,247 --> 00:00:08,848
+e poteva restituire un grigio che non esisteva in nessuno dei due livelli.
+
+3
+00:00:08,848 --> 00:00:13,152
+Lighter color è lo stesso istinto con la disciplina opposta.
+
+4
+00:00:13,152 --> 00:00:16,304
+Si rifiuta di giudicare i canali separatamente.
+
+5
+00:00:16,304 --> 00:00:20,092
+Ogni colore viene pesato intero — un numero per lo sfondo,
+
+6
+00:00:20,092 --> 00:00:24,568
+uno per il livello superiore — e il colore più chiaro vince subito,
+
+7
+00:00:24,568 --> 00:00:26,978
+tutti e tre i suoi canali insieme.
+
+8
+00:00:26,978 --> 00:00:31,661
+Il risultato non è mai una miscela, e mai un colore nuovo:
+
+9
+00:00:31,661 --> 00:00:35,174
+è uno dei due colori di partenza, conservato intatto.
+
+10
+00:00:36,220 --> 00:00:40,415
+La pesata, nella stessa definizione di Photoshop, è un totale:
+
+11
+00:00:40,415 --> 00:00:44,611
+i tre valori di canale di ogni colore, sommati insieme.
+
+12
+00:00:44,611 --> 00:00:47,307
+Il totale più alto prende il pixel.
+
+13
+00:00:47,307 --> 00:00:49,915
+Un grigio caldo — ogni canale intermedio —
+
+14
+00:00:49,915 --> 00:00:54,154
+può pesare più di un blu profondo con un'inondazione in un solo canale,
+
+15
+00:00:54,154 --> 00:00:56,763
+se la somma del grigio è più alta.
+
+16
+00:00:56,763 --> 00:01:00,731
+E poiché il vincitore conserva tutti e tre i suoi canali,
+
+17
+00:01:00,731 --> 00:01:04,699
+può vincere essendo il colore più scuro in uno di essi:
+
+18
+00:01:04,699 --> 00:01:10,111
+il grigio che prende il pixel può portare meno blu del blu che ha sostituito.
+
+19
+00:01:10,111 --> 00:01:14,500
+Più chiaro, per questo metodo, è una proprietà del colore intero —
+
+20
+00:01:14,500 --> 00:01:16,329
+mai di nessun singolo canale.
+
+21
+00:01:17,004 --> 00:01:20,613
+Il colore neutro sopravvive al cambio di disciplina.
+
+22
+00:01:20,613 --> 00:01:26,172
+Il nero, con il totale minimo di zero, perde contro ogni sfondo che copre,
+
+23
+00:01:26,172 --> 00:01:30,937
+quindi un livello superiore nero non cambia nulla — e il bianco,
+
+24
+00:01:30,937 --> 00:01:34,113
+con un totale di tre, vince contro tutto.
+
+25
+00:01:34,113 --> 00:01:37,526
+A cosa serve il metodo discende da quella disciplina.
+
+26
+00:01:37,526 --> 00:01:43,273
+Dove lighten compone materiale luminoso canale per canale e può spostarne la tinta,
+
+27
+00:01:43,273 --> 00:01:48,577
+lighter color trapianta colori interi: la versione più chiara di un soggetto,
+
+28
+00:01:48,577 --> 00:01:54,765
+con le sue relazioni di colore intatte, perché niente in esso è stato ricalcolato.
+
+29
+00:01:54,765 --> 00:02:00,069
+Photoshop lo archivia direttamente sotto lighten, come il fratello severo.
+
+30
+00:02:00,069 --> 00:02:03,308
+L'elenco di fusione del web non lo porta affatto.
+
+31
+00:02:03,876 --> 00:02:09,354
+Ecco il costo di giudicare gli interi: il verdetto dipende da dove ti trovi.
+
+32
+00:02:09,354 --> 00:02:11,494
+Un massimo sopravvive a qualsiasi codifica:
+
+33
+00:02:11,494 --> 00:02:17,202
+il canale più grande è più grande in gamma o in luce lineare allo stesso modo.
+
+34
+00:02:17,202 --> 00:02:18,898
+Un totale, no.
+
+35
+00:02:18,898 --> 00:02:23,109
+Codifica i due colori, e le loro somme possono scambiarsi di posto,
+
+36
+00:02:23,109 --> 00:02:28,022
+perché la curva di trasferimento allunga i canali luminosi di ogni colore per un
+
+37
+00:02:28,022 --> 00:02:28,724
+fattore diverso.
+
+38
+00:02:28,724 --> 00:02:33,930
+Quindi lighter color può scegliere un vincitore nello spazio codificato di un
+
+39
+00:02:33,930 --> 00:02:38,702
+editor, e l'altro in una pipeline lineare, dagli stessi due colori.
+
+40
+00:02:38,702 --> 00:02:44,768
+Non chiede margine, e non crea valori, quindi l'intervallo HDR non lo rompe;
+
+41
+00:02:44,768 --> 00:02:50,833
+lo spazio in cui viene calcolato lo decide in silenzio al suo posto.
+
+42
+00:02:50,833 --> 00:02:55,536
+Poi, l'atlante incontra il primo dei metodi con chiave di grigio:
+
+43
+00:02:55,536 --> 00:02:58,528
+due metodi precedenti saldati al grigio medio.
+
+44
+00:02:58,528 --> 00:02:59,376
+Vivid light.

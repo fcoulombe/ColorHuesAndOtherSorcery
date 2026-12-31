@@ -1,0 +1,175 @@
+1
+00:00:00,000 --> 00:00:04,957
+Lighten est le miroir de darken, et il est exactement aussi simple.
+
+2
+00:00:04,957 --> 00:00:10,429
+Pour chaque pixel, dans chaque canal, il conserve le plus grand des deux nombres :
+
+3
+00:00:10,429 --> 00:00:13,348
+celui de l'arrière-plan ou celui du calque supérieur.
+
+4
+00:00:13,348 --> 00:00:15,022
+C'est tout le mode.
+
+5
+00:00:15,022 --> 00:00:18,261
+Rien n'est moyenné, rien n'est mis à l'échelle.
+
+6
+00:00:18,261 --> 00:00:21,836
+Si le calque supérieur est plus lumineux, il paraît ;
+
+7
+00:00:21,836 --> 00:00:24,696
+là où l'arrière-plan est plus lumineux, l'arrière-plan reste.
+
+8
+00:00:24,696 --> 00:00:28,926
+Le résultat est une image assemblée à partir de la matière la plus lumineuse
+
+9
+00:00:28,926 --> 00:00:30,739
+disponible, un canal à la fois.
+
+10
+00:00:31,393 --> 00:00:36,415
+Trois canaux signifient trois verdicts séparés, et ils n'ont pas à s'accorder.
+
+11
+00:00:36,415 --> 00:00:42,945
+Posez un rouge chaud — fort en rouge, faible en vert et en bleu — sur un cyan froid,
+
+12
+00:00:42,945 --> 00:00:43,632
+son miroir.
+
+13
+00:00:43,632 --> 00:00:47,937
+Canal par canal, le maximum choisit la valeur haute de chaque canal,
+
+14
+00:00:47,937 --> 00:00:52,958
+et le résultat est un gris clair qui n'existe dans aucun des deux calques.
+
+15
+00:00:52,958 --> 00:00:56,665
+Lighten peut inventer une couleur, pourvu qu'elle soit plus lumineuse :
+
+16
+00:00:56,665 --> 00:01:01,046
+le résultat ne descend jamais sous aucune des deux entrées, dans aucun canal,
+
+17
+00:01:01,046 --> 00:01:03,741
+donc il ne peut qu'éclaircir ou rester égal.
+
+18
+00:01:03,741 --> 00:01:07,589
+Et il a une vraie couleur neutre : le noir.
+
+19
+00:01:07,589 --> 00:01:13,480
+Un calque supérieur noir perd chaque comparaison, et l'arrière-plan traverse intact.
+
+20
+00:01:14,222 --> 00:01:16,993
+Un maximum est un videur avec une seule règle,
+
+21
+00:01:16,993 --> 00:01:19,765
+et les éditeurs le mettent à un travail simple.
+
+22
+00:01:19,765 --> 00:01:23,651
+Peignez des marques lumineuses sur un calque noir par-dessus une photographie
+
+23
+00:01:23,651 --> 00:01:27,537
+et seules les parties plus lumineuses que la photographie atterrissent :
+
+24
+00:01:27,537 --> 00:01:31,423
+un fond noir dans le calque supérieur ne gagne simplement jamais,
+
+25
+00:01:31,423 --> 00:01:33,542
+donc les champs d'étoiles, les étincelles
+
+26
+00:01:33,542 --> 00:01:38,135
+et les fuites de lumière tombent sur l'image avec leur obscurité déjà partie.
+
+27
+00:01:38,135 --> 00:01:44,722
+C'est la carrière quotidienne de lighten — le ciel nocturne composé sans masque.
+
+28
+00:01:44,722 --> 00:01:51,270
+Photoshop le classe comme le nom même de son groupe lighten, et le web l'a aussi :
+
+29
+00:01:51,270 --> 00:01:54,352
+mix-blend-mode, lighten, dans le CSS de chaque navigateur.
+
+30
+00:01:55,528 --> 00:01:58,809
+Lighten partage la vertu rare de darken :
+
+31
+00:01:58,809 --> 00:02:01,680
+aucun encodage ne peut changer son verdict.
+
+32
+00:02:01,680 --> 00:02:05,903
+Un maximum demande seulement quel nombre est le plus grand,
+
+33
+00:02:05,903 --> 00:02:10,547
+et chaque courbe de transfert honnête — gamma, log, PQ —
+
+34
+00:02:10,547 --> 00:02:12,658
+préserve l'ordre de deux nombres.
+
+35
+00:02:12,658 --> 00:02:17,967
+Donc le même canal gagne en lumière linéaire qu'en valeurs encodées :
+
+36
+00:02:17,967 --> 00:02:21,506
+la valeur du gagnant diffère, le verdict non.
+
+37
+00:02:21,506 --> 00:02:27,020
+En HDR, le maximum n'a besoin ni de plafond ni de serrage — de deux valeurs,
+
+38
+00:02:27,020 --> 00:02:30,121
+l'une est plus grande, à n'importe quelle plage —
+
+39
+00:02:30,121 --> 00:02:33,567
+et Photoshop propose donc lighten dans son mode trente-deux bits,
+
+40
+00:02:33,567 --> 00:02:37,702
+là où une grande partie de cet atlas ne peut pas aller.
+
+41
+00:02:37,702 --> 00:02:39,354
+L'épisode suivant garde l'éclaircissement
+
+42
+00:02:39,354 --> 00:02:42,246
+mais échange le verdict contre l'arithmétique :
+
+43
+00:02:42,246 --> 00:02:45,963
+une division qui peut claquer une image au blanc.
+
+44
+00:02:45,963 --> 00:02:46,658
+Color dodge.

@@ -1,0 +1,187 @@
+1
+00:00:00,000 --> 00:00:04,916
+Il y a trois épisodes, lighten jugeait un pixel un canal à la fois —
+
+2
+00:00:04,916 --> 00:00:08,848
+et pouvait rendre un gris qui n'existait dans aucun des deux calques.
+
+3
+00:00:08,848 --> 00:00:13,152
+Lighter color est le même instinct avec la discipline opposée.
+
+4
+00:00:13,152 --> 00:00:16,304
+Il refuse de juger les canaux séparément.
+
+5
+00:00:16,304 --> 00:00:20,116
+Chaque couleur est pesée entière — un nombre pour l'arrière-plan,
+
+6
+00:00:20,116 --> 00:00:25,453
+un pour le calque supérieur — et la couleur la plus claire gagne d'emblée,
+
+7
+00:00:25,453 --> 00:00:26,978
+ses trois canaux ensemble.
+
+8
+00:00:26,978 --> 00:00:31,661
+Le résultat n'est jamais un mélange, et jamais une couleur nouvelle :
+
+9
+00:00:31,661 --> 00:00:35,174
+c'est l'une des deux couleurs de départ, gardée intacte.
+
+10
+00:00:36,220 --> 00:00:41,014
+La pesée, dans la propre définition de Photoshop, est un total :
+
+11
+00:00:41,014 --> 00:00:44,611
+les trois valeurs de canal de chaque couleur, additionnées.
+
+12
+00:00:44,611 --> 00:00:47,307
+Le total le plus élevé prend le pixel.
+
+13
+00:00:47,307 --> 00:00:49,828
+Un gris chaud — chaque canal moyen —
+
+14
+00:00:49,828 --> 00:00:54,241
+peut peser plus lourd qu'un bleu profond avec un flot dans un seul canal,
+
+15
+00:00:54,241 --> 00:00:56,763
+si la somme du gris est plus élevée.
+
+16
+00:00:56,763 --> 00:00:59,693
+Et parce que le gagnant garde ses trois canaux,
+
+17
+00:00:59,693 --> 00:01:04,576
+il peut gagner tout en étant la couleur la plus sombre dans l'un d'eux :
+
+18
+00:01:04,576 --> 00:01:10,111
+le gris qui prend le pixel peut porter moins de bleu que le bleu qu'il a remplacé.
+
+19
+00:01:10,111 --> 00:01:14,866
+Plus clair, pour ce mode, est une propriété de la couleur entière —
+
+20
+00:01:14,866 --> 00:01:16,329
+jamais d'aucun canal seul.
+
+21
+00:01:17,004 --> 00:01:20,613
+La couleur neutre survit au changement de discipline.
+
+22
+00:01:20,613 --> 00:01:23,790
+Le noir, portant le total minimum de zéro,
+
+23
+00:01:23,790 --> 00:01:26,172
+perd contre chaque arrière-plan qu'il couvre,
+
+24
+00:01:26,172 --> 00:01:32,922
+donc un calque supérieur noir ne change rien — et le blanc, avec un total de trois,
+
+25
+00:01:32,922 --> 00:01:34,113
+gagne contre tout.
+
+26
+00:01:34,113 --> 00:01:37,526
+Ce à quoi le mode sert découle de cette discipline.
+
+27
+00:01:37,526 --> 00:01:41,631
+Là où lighten compose la matière lumineuse canal par canal
+
+28
+00:01:41,631 --> 00:01:46,556
+et peut déplacer sa teinte, lighter color transplante des couleurs entières :
+
+29
+00:01:46,556 --> 00:01:51,482
+la version la plus claire d'un sujet, ses relations de couleur intactes,
+
+30
+00:01:51,482 --> 00:01:54,765
+parce que rien en elle n'a été recalculé.
+
+31
+00:01:54,765 --> 00:02:00,069
+Photoshop le classe directement sous lighten, comme le frère strict.
+
+32
+00:02:00,069 --> 00:02:03,308
+La liste de fusion du web ne le porte pas du tout.
+
+33
+00:02:03,876 --> 00:02:09,354
+Voici le coût de juger des entiers : le verdict dépend d'où l'on se tient.
+
+34
+00:02:09,354 --> 00:02:11,851
+Un maximum survit à tout encodage —
+
+35
+00:02:11,851 --> 00:02:17,202
+le canal le plus grand est le plus grand en gamma comme en lumière linéaire.
+
+36
+00:02:17,202 --> 00:02:18,898
+Un total, non.
+
+37
+00:02:18,898 --> 00:02:23,109
+Encodez les deux couleurs, et leurs sommes peuvent échanger leurs places, parce
+
+38
+00:02:23,109 --> 00:02:28,022
+que la courbe de transfert étire les canaux lumineux de chaque couleur par un
+
+39
+00:02:28,022 --> 00:02:28,724
+facteur différent.
+
+40
+00:02:28,724 --> 00:02:33,713
+Donc lighter color peut choisir un gagnant dans l'espace encodé d'un éditeur,
+
+41
+00:02:33,713 --> 00:02:38,702
+et l'autre dans un pipeline linéaire, à partir des deux mêmes couleurs.
+
+42
+00:02:38,702 --> 00:02:42,615
+Il ne demande aucune marge, et ne crée aucune valeur,
+
+43
+00:02:42,615 --> 00:02:46,137
+donc la plage HDR ne le brise pas ;
+
+44
+00:02:46,137 --> 00:02:50,833
+l'espace dans lequel il est calculé le décide tranquillement à la place.
+
+45
+00:02:50,833 --> 00:02:55,693
+Ensuite, l'atlas rencontre le premier des modes à clé de gris —
+
+46
+00:02:55,693 --> 00:02:58,528
+deux modes antérieurs soudés au gris moyen.
+
+47
+00:02:58,528 --> 00:02:59,376
+Vivid light.

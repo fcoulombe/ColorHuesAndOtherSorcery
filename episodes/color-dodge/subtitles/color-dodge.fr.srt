@@ -1,0 +1,191 @@
+1
+00:00:00,000 --> 00:00:04,356
+Le verbe de chambre noire est venu d'abord : esquiver un tirage,
+
+2
+00:00:04,356 --> 00:00:08,713
+c'était retenir la lumière de l'agrandisseur loin d'une région — moins d'exposition,
+
+3
+00:00:08,713 --> 00:00:10,891
+une tache de papier plus claire.
+
+4
+00:00:10,891 --> 00:00:14,565
+Color dodge garde le verbe et lui donne une arithmétique.
+
+5
+00:00:14,565 --> 00:00:18,018
+Il éclaircit l'arrière-plan pour refléter la couleur posée dessus,
+
+6
+00:00:18,018 --> 00:00:22,239
+et plus cette couleur supérieure est lumineuse, plus l'esquive est profonde.
+
+7
+00:00:22,239 --> 00:00:26,748
+Là où dissolve choisissait et darken comparait, dodge calcule —
+
+8
+00:00:26,748 --> 00:00:32,609
+et son calcul a une falaise, le miroir de celle de color burn.
+
+9
+00:00:33,393 --> 00:00:37,676
+Voici la formule, telle que la spécification du web l'écrit.
+
+10
+00:00:37,676 --> 00:00:41,190
+Divisez l'arrière-plan par un moins la couleur supérieure —
+
+11
+00:00:41,190 --> 00:00:47,045
+le complément de la couleur supérieure — et serrez à un tout ce qui déborde.
+
+12
+00:00:47,045 --> 00:00:48,958
+La division est le moteur.
+
+13
+00:00:48,958 --> 00:00:54,861
+Divisez par un complément proche de un — une couleur supérieure proche du noir —
+
+14
+00:00:54,861 --> 00:00:56,828
+et l'arrière-plan survit presque intact.
+
+15
+00:00:56,828 --> 00:01:00,263
+Divisez par un demi, et l'arrière-plan double.
+
+16
+00:01:00,263 --> 00:01:05,651
+Divisez par un complément proche de zéro, et le quotient explose ;
+
+17
+00:01:05,651 --> 00:01:10,589
+le serrage l'attrape, et le pixel atterrit exactement sur le blanc.
+
+18
+00:01:10,589 --> 00:01:14,045
+La spécification épingle les deux bouts par décret.
+
+19
+00:01:14,045 --> 00:01:18,164
+Une couleur supérieure blanche divise par zéro elle-même : du blanc,
+
+20
+00:01:18,164 --> 00:01:20,784
+sur n'importe quel arrière-plan sauf le noir.
+
+21
+00:01:20,784 --> 00:01:27,031
+Et un arrière-plan noir est vérifié d'abord, et reste noir si fort qu'on le divise —
+
+22
+00:01:27,031 --> 00:01:29,763
+zéro divisé par n'importe quoi fait zéro.
+
+23
+00:01:30,613 --> 00:01:32,709
+La propre description d'Adobe dit
+
+24
+00:01:32,709 --> 00:01:37,321
+que dodge fonctionne en diminuant le contraste entre les deux couleurs,
+
+25
+00:01:37,321 --> 00:01:39,417
+et la division montre pourquoi.
+
+26
+00:01:39,417 --> 00:01:41,412
+Les canaux se divisent indépendamment,
+
+27
+00:01:41,412 --> 00:01:46,600
+donc un calque supérieur coloré esquive chaque canal par un facteur différent :
+
+28
+00:01:46,600 --> 00:01:49,793
+les teintes biaisent en s'éclaircissant, la saturation s'écoule,
+
+29
+00:01:49,793 --> 00:01:54,183
+et les hautes lumières s'écrasent sur un plafond de blanc pur,
+
+30
+00:01:54,183 --> 00:01:56,178
+leur détail divisé au loin.
+
+31
+00:01:56,178 --> 00:02:00,236
+C'est color burn exécuté sur les négatifs — la même formule,
+
+32
+00:02:00,236 --> 00:02:06,139
+vue dans un miroir de calques inversés — et il hérite du tempérament de burn :
+
+33
+00:02:06,139 --> 00:02:08,722
+théâtral, avec pertes, et prompt à serrer.
+
+34
+00:02:08,722 --> 00:02:13,125
+Les éditeurs y recourent pour blanchir les cieux, souffler la lumière,
+
+35
+00:02:13,125 --> 00:02:15,526
+et simuler l'éblouissement d'un film surexposé.
+
+36
+00:02:16,180 --> 00:02:19,113
+Chaque étape de cette formule suppose tranquillement
+
+37
+00:02:19,113 --> 00:02:22,463
+que les nombres vivent entre zéro et un.
+
+38
+00:02:22,463 --> 00:02:27,925
+Le complément — un moins la couleur supérieure — est le signe :
+
+39
+00:02:27,925 --> 00:02:33,806
+dans des données HDR linéaires, une couleur supérieure peut valoir dix, ou mille ;
+
+40
+00:02:33,806 --> 00:02:35,907
+son prétendu complément devient négatif,
+
+41
+00:02:35,907 --> 00:02:39,267
+et la division cesse complètement de signifier esquiver.
+
+42
+00:02:39,267 --> 00:02:44,941
+Donc le mode reste là où il est né, dans le monde encodé de zéro à un.
+
+43
+00:02:44,941 --> 00:02:49,274
+Photoshop ne propose pas color dodge dans son mode trente-deux bits,
+
+44
+00:02:49,274 --> 00:02:54,788
+et là où le web fusionne en CSS, il fusionne des valeurs encodées —
+
+45
+00:02:54,788 --> 00:02:58,332
+le seul monde où la formule est chez elle.
+
+46
+00:02:58,332 --> 00:03:02,983
+Ensuite, l'atlas cesse encore de juger les canaux un à la fois,
+
+47
+00:03:02,983 --> 00:03:07,245
+et pèse la couleur entière — cette fois vers la lumière.
+
+48
+00:03:07,245 --> 00:03:08,137
+Lighter color.

@@ -1,0 +1,171 @@
+1
+00:00:00,000 --> 00:00:04,424
+Tres episodios atrás, lighten juzgaba un píxel de un canal a la vez —
+
+2
+00:00:04,424 --> 00:00:08,848
+y podía devolver un gris que no existía en ninguna de las dos capas.
+
+3
+00:00:08,848 --> 00:00:13,152
+Lighter color es el mismo instinto con la disciplina opuesta.
+
+4
+00:00:13,152 --> 00:00:16,304
+Se niega a juzgar los canales por separado.
+
+5
+00:00:16,304 --> 00:00:22,561
+Cada color se pesa entero — un número para el fondo, uno para la capa superior —
+
+6
+00:00:22,561 --> 00:00:26,978
+y el color más claro gana directamente, con sus tres canales juntos.
+
+7
+00:00:26,978 --> 00:00:30,898
+El resultado nunca es una mezcla, y nunca un color nuevo:
+
+8
+00:00:30,898 --> 00:00:35,174
+es uno de los dos colores con los que empezaste, conservado intacto.
+
+9
+00:00:36,220 --> 00:00:40,835
+La pesada, en la propia definición de Photoshop, es un total:
+
+10
+00:00:40,835 --> 00:00:44,611
+los tres valores de canal de cada color, sumados.
+
+11
+00:00:44,611 --> 00:00:47,307
+El total más alto se lleva el píxel.
+
+12
+00:00:47,307 --> 00:00:50,008
+Un gris cálido — cada canal intermedio —
+
+13
+00:00:50,008 --> 00:00:54,399
+puede pesar más que un azul profundo con una inundación en un canal,
+
+14
+00:00:54,399 --> 00:00:56,763
+si la suma del gris es mayor.
+
+15
+00:00:56,763 --> 00:00:59,814
+Y como el ganador conserva sus tres canales,
+
+16
+00:00:59,814 --> 00:01:04,009
+puede ganar siendo el color más oscuro en uno de ellos:
+
+17
+00:01:04,009 --> 00:01:10,111
+el gris que se lleva el píxel puede llevar menos azul que el azul que reemplazó.
+
+18
+00:01:10,111 --> 00:01:14,500
+Más claro, para este modo, es una propiedad del color entero —
+
+19
+00:01:14,500 --> 00:01:16,329
+nunca de ningún canal solo.
+
+20
+00:01:17,004 --> 00:01:20,613
+El color neutro sobrevive al cambio de disciplina.
+
+21
+00:01:20,613 --> 00:01:26,013
+El negro, con el total mínimo de cero, pierde contra cada fondo que cubre,
+
+22
+00:01:26,013 --> 00:01:32,956
+así que una capa superior negra no cambia nada — y el blanco, con un total de tres,
+
+23
+00:01:32,956 --> 00:01:34,113
+gana contra todo.
+
+24
+00:01:34,113 --> 00:01:37,526
+Para qué sirve el modo se sigue de esa disciplina.
+
+25
+00:01:37,526 --> 00:01:43,583
+Donde lighten compone material luminoso canal a canal y puede desplazar su tono,
+
+26
+00:01:43,583 --> 00:01:49,174
+lighter color trasplanta colores enteros: la versión más clara de un sujeto,
+
+27
+00:01:49,174 --> 00:01:54,765
+con sus relaciones de color intactas, porque nada en él fue recalculado.
+
+28
+00:01:54,765 --> 00:02:00,069
+Photoshop lo archiva directamente bajo lighten, como el hermano estricto.
+
+29
+00:02:00,069 --> 00:02:03,308
+La lista de fusión de la web no lo lleva en absoluto.
+
+30
+00:02:03,876 --> 00:02:09,354
+Este es el costo de juzgar enteros: el veredicto depende de dónde estés.
+
+31
+00:02:09,354 --> 00:02:11,832
+Un máximo sobrevive a cualquier codificación:
+
+32
+00:02:11,832 --> 00:02:17,202
+el canal mayor es mayor en gamma o en luz lineal por igual.
+
+33
+00:02:17,202 --> 00:02:18,898
+Un total, no.
+
+34
+00:02:18,898 --> 00:02:22,677
+Codifica los dos colores, y sus sumas pueden intercambiar lugares,
+
+35
+00:02:22,677 --> 00:02:27,968
+porque la curva de transferencia estira los canales luminosos de cada color por un
+
+36
+00:02:27,968 --> 00:02:28,724
+factor distinto.
+
+37
+00:02:28,724 --> 00:02:34,267
+Así que lighter color puede elegir un ganador en el espacio codificado de un editor,
+
+38
+00:02:34,267 --> 00:02:38,702
+y el otro en un pipeline lineal, de los mismos dos colores.
+
+39
+00:02:38,702 --> 00:02:44,977
+No pide margen, y no crea valores, así que el rango HDR no lo rompe;
+
+40
+00:02:44,977 --> 00:02:50,833
+el espacio en el que se calcula lo decide en silencio en su lugar.
+
+41
+00:02:50,833 --> 00:02:55,730
+A continuación, el atlas conoce el primero de los modos con clave de gris:
+
+42
+00:02:55,730 --> 00:02:58,528
+dos modos anteriores soldados en el gris medio.
+
+43
+00:02:58,528 --> 00:02:59,376
+Vivid light.

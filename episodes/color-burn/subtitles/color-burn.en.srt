@@ -1,0 +1,203 @@
+1
+00:00:00,000 --> 00:00:02,391
+The darkroom verb came first:
+
+2
+00:00:02,391 --> 00:00:06,391
+to burn a print was to give one region more light through the
+
+3
+00:00:06,391 --> 00:00:11,065
+enlarger — more exposure, a darker patch of paper.
+
+4
+00:00:11,065 --> 00:00:15,022
+Color burn keeps the verb and gives it arithmetic.
+
+5
+00:00:15,022 --> 00:00:18,370
+It darkens the backdrop to reflect the color laid over it,
+
+6
+00:00:18,370 --> 00:00:22,761
+and the darker that top color, the deeper the burn.
+
+7
+00:00:22,761 --> 00:00:26,000
+Where dissolve chose and darken compared,
+
+8
+00:00:26,000 --> 00:00:30,174
+burn computes — and its computation has a cliff in it.
+
+9
+00:00:30,828 --> 00:00:35,285
+Here is the formula, as the web's specification writes it.
+
+10
+00:00:35,285 --> 00:00:36,828
+Invert the backdrop.
+
+11
+00:00:36,828 --> 00:00:38,741
+Divide by the top color.
+
+12
+00:00:38,741 --> 00:00:40,480
+Invert the result —
+
+13
+00:00:40,480 --> 00:00:45,502
+clamping anything that overflows to one before that last step.
+
+14
+00:00:45,502 --> 00:00:47,263
+Division is the engine.
+
+15
+00:00:47,263 --> 00:00:50,045
+Divide by a top value near one,
+
+16
+00:00:50,045 --> 00:00:53,371
+and the backdrop survives almost intact.
+
+17
+00:00:53,371 --> 00:00:57,437
+Divide by a half, and the inverted backdrop doubles — which,
+
+18
+00:00:57,437 --> 00:01:03,045
+after the final inversion, drives the backdrop hard toward black.
+
+19
+00:01:03,045 --> 00:01:08,045
+Divide by a top value near zero, and the quotient explodes;
+
+20
+00:01:08,045 --> 00:01:12,937
+the clamp catches it, and the pixel lands on black exactly.
+
+21
+00:01:12,937 --> 00:01:16,567
+A black top color divides by zero itself —
+
+22
+00:01:16,567 --> 00:01:22,067
+the specification pins that end by decree: black paint, black result.
+
+23
+00:01:22,874 --> 00:01:26,917
+Adobe's own description says burn works by increasing the
+
+24
+00:01:26,917 --> 00:01:31,657
+contrast between the two colors, and the division shows why.
+
+25
+00:01:31,657 --> 00:01:33,874
+The channels divide independently,
+
+26
+00:01:33,874 --> 00:01:38,722
+so a colored top layer burns each channel by a different factor:
+
+27
+00:01:38,722 --> 00:01:42,591
+hues skew as they darken, saturation swells,
+
+28
+00:01:42,591 --> 00:01:47,200
+and shadows crush to a floor of pure black with their detail
+
+29
+00:01:47,200 --> 00:01:48,961
+divided away.
+
+30
+00:01:48,961 --> 00:01:52,635
+It is color dodge run on the negatives — the same formula,
+
+31
+00:01:52,635 --> 00:01:56,526
+seen in a mirror of inverted layers —
+
+32
+00:01:56,526 --> 00:02:00,461
+and it inherits dodge's temperament: theatrical, lossy,
+
+33
+00:02:00,461 --> 00:02:02,396
+and quick to clip.
+
+34
+00:02:02,396 --> 00:02:06,178
+Editors reach for it to deepen skies, enrich shadows,
+
+35
+00:02:06,178 --> 00:02:09,635
+and fake the weight of underexposed film.
+
+36
+00:02:10,267 --> 00:02:11,071
+Every step of
+
+37
+00:02:11,071 --> 00:02:15,006
+that formula quietly assumes the numbers live between zero
+
+38
+00:02:15,006 --> 00:02:16,310
+and one.
+
+39
+00:02:16,310 --> 00:02:20,310
+The inversion — one minus the backdrop — is the tell:
+
+40
+00:02:20,310 --> 00:02:25,615
+in linear HDR data a backdrop can be ten, or a thousand;
+
+41
+00:02:25,615 --> 00:02:28,289
+its so-called inverse goes negative,
+
+42
+00:02:28,289 --> 00:02:31,550
+and the division stops meaning burn at all.
+
+43
+00:02:31,550 --> 00:02:33,810
+So the mode stays where it was born,
+
+44
+00:02:33,810 --> 00:02:37,137
+in the encoded zero-to-one world.
+
+45
+00:02:37,137 --> 00:02:41,050
+Photoshop does not offer color burn in its thirty-two-bit mode,
+
+46
+00:02:41,050 --> 00:02:46,332
+and where the web blends in CSS, it blends encoded values —
+
+47
+00:02:46,332 --> 00:02:49,854
+the only world where the formula is at home.
+
+48
+00:02:49,854 --> 00:02:52,724
+Next, a darkening mode that keeps the grudge
+
+49
+00:02:52,724 --> 00:02:55,354
+but drops the division for a subtraction,
+
+50
+00:02:55,354 --> 00:02:58,528
+and changes exactly how it fails.
+
+51
+00:02:58,528 --> 00:02:59,441
+Linear burn.

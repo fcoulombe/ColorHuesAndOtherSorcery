@@ -1,0 +1,171 @@
+1
+00:00:00,000 --> 00:00:05,174
+Linear light is vivid light's sibling: the same weld at middle gray,
+
+2
+00:00:05,174 --> 00:00:09,304
+built from the additive family instead of the division family.
+
+3
+00:00:09,304 --> 00:00:13,783
+Below the seam it is linear burn; above it, linear dodge —
+
+4
+00:00:13,783 --> 00:00:16,761
+the two modes from earlier in this atlas that add
+
+5
+00:00:16,761 --> 00:00:19,304
+and subtract whole ranges.
+
+6
+00:00:19,304 --> 00:00:23,783
+A top color of fifty percent gray is again the neutral point,
+
+7
+00:00:23,783 --> 00:00:27,130
+where both halves hand the backdrop back untouched.
+
+8
+00:00:27,828 --> 00:00:31,067
+Write the weld out and something rare happens:
+
+9
+00:00:31,067 --> 00:00:33,937
+the two halves are the same line.
+
+10
+00:00:33,937 --> 00:00:35,154
+Below the seam,
+
+11
+00:00:35,154 --> 00:00:40,024
+the result is the backdrop plus twice the top color, minus one.
+
+12
+00:00:40,024 --> 00:00:41,393
+Above the seam,
+
+13
+00:00:41,393 --> 00:00:45,611
+it is the backdrop plus twice the top color, minus one.
+
+14
+00:00:45,611 --> 00:00:49,458
+Linear light is a single shift: the backdrop, raised
+
+15
+00:00:49,458 --> 00:00:52,937
+or lowered by the top color's distance from middle gray,
+
+16
+00:00:52,937 --> 00:00:55,480
+and clamped at the ends.
+
+17
+00:00:55,480 --> 00:01:00,263
+No division, no product — of all the contrast-group modes,
+
+18
+00:01:00,263 --> 00:01:03,632
+this is the one a single addition describes completely.
+
+19
+00:01:04,526 --> 00:01:06,613
+That simplicity has a price,
+
+20
+00:01:06,613 --> 00:01:09,983
+and the price is the one linear burn taught:
+
+21
+00:01:09,983 --> 00:01:13,287
+the shift spends brightness at a fixed rate.
+
+22
+00:01:13,287 --> 00:01:17,309
+A top color a quarter below the seam drags every channel down
+
+23
+00:01:17,309 --> 00:01:20,917
+by half the range, whatever the backdrop held —
+
+24
+00:01:20,917 --> 00:01:25,461
+shadows do not darken, they end, half a range early.
+
+25
+00:01:25,461 --> 00:01:29,504
+A top color above the seam lifts by the same fixed amount,
+
+26
+00:01:29,504 --> 00:01:32,635
+and highlights clip at white with the same indifference.
+
+27
+00:01:32,635 --> 00:01:37,026
+Adobe's description says the weld works by brightness rather
+
+28
+00:01:37,026 --> 00:01:41,939
+than contrast, and the arithmetic agrees: nothing is scaled,
+
+29
+00:01:41,939 --> 00:01:44,309
+so nothing is preserved proportionally.
+
+30
+00:01:44,920 --> 00:01:48,485
+Linear light never made it into the web's specification,
+
+31
+00:01:48,485 --> 00:01:51,529
+or the PDF blend list.
+
+32
+00:01:51,529 --> 00:01:55,507
+It is a Photoshop native, filed in the contrast group,
+
+33
+00:01:55,507 --> 00:01:57,529
+and carried into Gimp,
+
+34
+00:01:57,529 --> 00:02:01,703
+Krita and the other editors that mirror Photoshop's shelf.
+
+35
+00:02:01,703 --> 00:02:04,507
+And it shares linear burn's exile:
+
+36
+00:02:04,507 --> 00:02:09,833
+the minus one at the heart of the weld is one unit of the old range,
+
+37
+00:02:09,833 --> 00:02:12,550
+so in HDR data the shift
+
+38
+00:02:12,550 --> 00:02:15,703
+that once crossed the whole picture becomes a nudge —
+
+39
+00:02:15,703 --> 00:02:19,877
+and Photoshop accordingly keeps linear light out of its
+
+40
+00:02:19,877 --> 00:02:21,855
+thirty-two-bit mode.
+
+41
+00:02:21,855 --> 00:02:25,724
+Next, the weld learns to switch parents entirely —
+
+42
+00:02:25,724 --> 00:02:29,224
+darken and lighten take their turns at the seam.
+
+43
+00:02:29,224 --> 00:02:29,920
+Pin light.

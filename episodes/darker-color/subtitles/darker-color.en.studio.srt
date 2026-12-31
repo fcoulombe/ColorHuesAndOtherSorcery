@@ -1,0 +1,203 @@
+1
+00:00:10,000 --> 00:00:11,348
+Three episodes ago,
+
+2
+00:00:11,348 --> 00:00:14,217
+darken judged a pixel one channel at a time —
+
+3
+00:00:14,217 --> 00:00:18,761
+and could return a gray that existed in neither layer.
+
+4
+00:00:18,761 --> 00:00:23,239
+Darker color is the same instinct with the opposite discipline.
+
+5
+00:00:23,239 --> 00:00:26,370
+It refuses to judge channels separately.
+
+6
+00:00:26,370 --> 00:00:30,239
+Each color is weighed whole — one number for the backdrop,
+
+7
+00:00:30,239 --> 00:00:34,435
+one for the top layer — and the darker color wins outright,
+
+8
+00:00:34,435 --> 00:00:36,761
+all three of its channels together.
+
+9
+00:00:36,761 --> 00:00:40,261
+The result is never a mixture, and never a new color:
+
+10
+00:00:40,261 --> 00:00:44,152
+it is one of the two colors you started with, kept intact.
+
+11
+00:00:45,176 --> 00:00:49,154
+The weighing, in Photoshop's own definition, is a total:
+
+12
+00:00:49,154 --> 00:00:53,154
+the three channel values of each color, added together.
+
+13
+00:00:53,154 --> 00:00:55,719
+The lower total takes the pixel.
+
+14
+00:00:55,719 --> 00:00:59,806
+A deep blue — almost nothing in red and green, a flood in blue —
+
+15
+00:00:59,806 --> 00:01:04,328
+can outweigh a warm gray whose every channel is middling,
+
+16
+00:01:04,328 --> 00:01:07,089
+if the gray's sum is higher.
+
+17
+00:01:07,089 --> 00:01:10,698
+And because the winner keeps all three of its channels,
+
+18
+00:01:10,698 --> 00:01:14,404
+it can win while being the brighter color in one of them:
+
+19
+00:01:14,404 --> 00:01:18,806
+the blue that takes the pixel may carry more blue than the gray it
+
+20
+00:01:18,806 --> 00:01:20,067
+replaced.
+
+21
+00:01:20,067 --> 00:01:24,198
+Darker, for this mode, is a property of the whole color —
+
+22
+00:01:24,198 --> 00:01:26,306
+never of any single channel.
+
+23
+00:01:26,917 --> 00:01:30,765
+The neutral color survives the change of discipline.
+
+24
+00:01:30,765 --> 00:01:33,895
+White, carrying the maximum total of three,
+
+25
+00:01:33,895 --> 00:01:36,417
+loses to every backdrop it covers,
+
+26
+00:01:36,417 --> 00:01:40,395
+so a white top layer changes nothing — and black,
+
+27
+00:01:40,395 --> 00:01:44,308
+with a total of zero, wins against everything.
+
+28
+00:01:44,308 --> 00:01:48,113
+What the mode is for follows from that discipline.
+
+29
+00:01:48,113 --> 00:01:52,156
+Where darken composites dark material channel by channel
+
+30
+00:01:52,156 --> 00:01:57,265
+and can shift its hue, darker color transplants whole colors:
+
+31
+00:01:57,265 --> 00:01:59,678
+the darkest version of a subject,
+
+32
+00:01:59,678 --> 00:02:02,613
+with its color relationships untouched,
+
+33
+00:02:02,613 --> 00:02:05,874
+because nothing in it was recomputed.
+
+34
+00:02:05,874 --> 00:02:11,482
+Photoshop files it directly under darken, as the strict sibling.
+
+35
+00:02:11,482 --> 00:02:14,200
+The web's blend list does not carry it at all.
+
+36
+00:02:14,789 --> 00:02:17,332
+Here is the cost of judging wholes:
+
+37
+00:02:17,332 --> 00:02:19,985
+the verdict depends on where you stand.
+
+38
+00:02:19,985 --> 00:02:22,854
+A minimum survives any encoding —
+
+39
+00:02:22,854 --> 00:02:27,876
+the smaller channel is smaller in gamma or in linear light alike.
+
+40
+00:02:27,876 --> 00:02:29,724
+A total does not.
+
+41
+00:02:29,724 --> 00:02:33,398
+Encode the two colors, and their sums can trade places,
+
+42
+00:02:33,398 --> 00:02:36,985
+because the transfer curve stretches each color's bright
+
+43
+00:02:36,985 --> 00:02:39,485
+channels by a different factor.
+
+44
+00:02:39,485 --> 00:02:43,572
+So darker color can pick one winner in an editor's encoded
+
+45
+00:02:43,572 --> 00:02:46,811
+space, and the other in a linear pipeline,
+
+46
+00:02:46,811 --> 00:02:49,767
+from the very same two colors.
+
+47
+00:02:49,767 --> 00:02:53,202
+It asks for no headroom, and creates no values,
+
+48
+00:02:53,202 --> 00:02:57,267
+so H D R range does not break it;
+
+49
+00:02:57,267 --> 00:03:01,876
+the space it is computed in quietly decides it instead.
+
+50
+00:03:01,876 --> 00:03:06,419
+Next, the mirror shelf: the same verdicts run toward the light,
+
+51
+00:03:06,419 --> 00:03:08,072
+beginning with lighten.

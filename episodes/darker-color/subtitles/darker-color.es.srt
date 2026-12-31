@@ -1,0 +1,167 @@
+1
+00:00:00,000 --> 00:00:04,218
+Hace tres episodios, Darken juzgaba un píxel un canal a la vez —
+
+2
+00:00:04,218 --> 00:00:08,761
+y podía devolver un gris que no existía en ninguna de las dos capas.
+
+3
+00:00:08,761 --> 00:00:13,239
+Darker Color es el mismo instinto con la disciplina opuesta.
+
+4
+00:00:13,239 --> 00:00:16,370
+Se niega a juzgar los canales por separado.
+
+5
+00:00:16,370 --> 00:00:22,461
+Cada color se pesa entero — un número para el fondo, uno para la capa superior —
+
+6
+00:00:22,461 --> 00:00:26,761
+y el color más oscuro gana por completo, sus tres canales juntos.
+
+7
+00:00:26,761 --> 00:00:30,296
+El resultado nunca es una mezcla, y nunca un color nuevo:
+
+8
+00:00:30,296 --> 00:00:34,152
+es uno de los dos colores con los que empezaste, mantenido intacto.
+
+9
+00:00:35,176 --> 00:00:39,564
+El pesaje, en la propia definición de Photoshop, es un total:
+
+10
+00:00:39,564 --> 00:00:43,154
+los tres valores de canal de cada color, sumados.
+
+11
+00:00:43,154 --> 00:00:45,719
+El total menor se queda con el píxel.
+
+12
+00:00:45,719 --> 00:00:50,887
+Un azul profundo — casi nada en rojo y verde, un diluvio en azul —
+
+13
+00:00:50,887 --> 00:00:54,677
+puede superar a un gris cálido cuyo cada canal es mediano,
+
+14
+00:00:54,677 --> 00:00:57,089
+si la suma del gris es mayor.
+
+15
+00:00:57,089 --> 00:01:00,143
+Y porque el ganador conserva sus tres canales,
+
+16
+00:01:00,143 --> 00:01:04,341
+puede ganar siendo el color más claro en uno de ellos:
+
+17
+00:01:04,341 --> 00:01:10,067
+el azul que toma el píxel puede llevar más azul que el gris que reemplazó.
+
+18
+00:01:10,067 --> 00:01:14,471
+Más oscuro, para este modo, es una propiedad del color entero —
+
+19
+00:01:14,471 --> 00:01:16,306
+nunca de un solo canal.
+
+20
+00:01:16,917 --> 00:01:20,765
+El color neutro sobrevive al cambio de disciplina.
+
+21
+00:01:20,765 --> 00:01:26,183
+El blanco, con el total máximo de tres, pierde contra cada fondo que cubre,
+
+22
+00:01:26,183 --> 00:01:33,148
+así que una capa superior blanca no cambia nada — y el negro, con un total de cero,
+
+23
+00:01:33,148 --> 00:01:34,308
+gana contra todo.
+
+24
+00:01:34,308 --> 00:01:38,113
+Para qué sirve el modo se sigue de esa disciplina.
+
+25
+00:01:38,113 --> 00:01:44,657
+Donde Darken compone el material oscuro canal por canal y puede desplazar su tono,
+
+26
+00:01:44,657 --> 00:01:50,266
+Darker Color trasplanta colores enteros: la versión más oscura de un sujeto,
+
+27
+00:01:50,266 --> 00:01:55,874
+con sus relaciones de color intactas, porque nada en ella fue recalculado.
+
+28
+00:01:55,874 --> 00:02:01,482
+Photoshop lo archiva directamente bajo Darken, como el hermano estricto.
+
+29
+00:02:01,482 --> 00:02:04,200
+La lista de fusión de la web no lo contiene en absoluto.
+
+30
+00:02:04,789 --> 00:02:09,985
+Aquí está el costo de juzgar conjuntos: el veredicto depende de dónde te pares.
+
+31
+00:02:09,985 --> 00:02:12,747
+Un mínimo sobrevive a cualquier codificación —
+
+32
+00:02:12,747 --> 00:02:17,876
+el canal menor es menor en gamma o en luz lineal por igual.
+
+33
+00:02:17,876 --> 00:02:19,724
+Un total, no.
+
+34
+00:02:19,724 --> 00:02:23,478
+Codifica los dos colores, y sus sumas pueden intercambiar lugares,
+
+35
+00:02:23,478 --> 00:02:28,734
+porque la curva de transferencia estira los canales brillantes de cada color por un
+
+36
+00:02:28,734 --> 00:02:29,485
+factor diferente.
+
+37
+00:02:29,485 --> 00:02:34,803
+Así que Darker Color puede elegir un ganador en el espacio codificado de un editor,
+
+38
+00:02:34,803 --> 00:02:39,767
+y el otro en un pipeline lineal, a partir de los dos mismos colores.
+
+39
+00:02:39,767 --> 00:02:46,629
+No pide margen, y no crea valores, así que el rango H D R no lo rompe;
+
+40
+00:02:46,629 --> 00:02:51,876
+el espacio en que se calcula lo decide en silencio en su lugar.
+
+41
+00:02:51,876 --> 00:02:56,833
+A continuación, el estante espejo: los mismos veredictos corren hacia la luz,
+
+42
+00:02:56,833 --> 00:02:58,072
+comenzando con Lighten.

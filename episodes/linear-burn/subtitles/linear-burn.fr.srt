@@ -1,0 +1,187 @@
+1
+00:00:00,000 --> 00:00:04,022
+Linear Burn est Color Burn avec la division retirée.
+
+2
+00:00:04,022 --> 00:00:09,411
+Ajoutez les deux couleurs, canal par canal — puis soustrayez un : toute la gamme,
+
+3
+00:00:09,411 --> 00:00:10,130
+une fois.
+
+4
+00:00:10,130 --> 00:00:12,413
+Cette soustraction est la brûlure.
+
+5
+00:00:12,413 --> 00:00:16,768
+Un calque supérieur blanc ajoute une gamme entière et la retire aussitôt,
+
+6
+00:00:16,768 --> 00:00:21,848
+donc le blanc est la couleur neutre de ce mode, et l'arrière-plan traverse intact.
+
+7
+00:00:21,848 --> 00:00:25,965
+Tout ce qui est moins que blanc laisse la somme en déficit,
+
+8
+00:00:25,965 --> 00:00:28,367
+et l'arrière-plan s'assombrit d'exactement ce déficit —
+
+9
+00:00:28,367 --> 00:00:29,739
+jusqu'à atteindre le plancher.
+
+10
+00:00:30,480 --> 00:00:34,154
+Le plancher arrive tôt, et il arrive souvent.
+
+11
+00:00:34,154 --> 00:00:39,421
+Deux gris moyens — un demi plus un demi, moins un — font zéro : du noir,
+
+12
+00:00:39,421 --> 00:00:42,828
+à partir de deux couleurs qui n'en étaient nulle part proches.
+
+13
+00:00:42,828 --> 00:00:45,313
+Placez Linear Burn à côté de Multiply,
+
+14
+00:00:45,313 --> 00:00:48,862
+l'assombrisseur plus doux qui attend plus loin dans cet atlas,
+
+15
+00:00:48,862 --> 00:00:52,411
+et la soustraction est plus sombre à chaque fois :
+
+16
+00:00:52,411 --> 00:00:54,895
+pour deux valeurs quelconques dans la gamme,
+
+17
+00:00:54,895 --> 00:00:58,089
+la somme moins un ne dépasse jamais le produit.
+
+18
+00:00:58,089 --> 00:01:01,523
+Les deux ne s'accordent que lorsqu'un côté est blanc.
+
+19
+00:01:01,523 --> 00:01:03,703
+Partout ailleurs, la soustraction gagne,
+
+20
+00:01:03,703 --> 00:01:08,935
+parce qu'elle dépense la luminosité de l'arrière-plan à un taux fixe plutôt
+
+21
+00:01:08,935 --> 00:01:09,806
+que proportionnel.
+
+22
+00:01:10,439 --> 00:01:12,602
+Contrairement à Darken et Color Burn,
+
+23
+00:01:12,602 --> 00:01:16,207
+Linear Burn n'est jamais entré dans la spécification du web,
+
+24
+00:01:16,207 --> 00:01:19,091
+ni dans la liste de fusion du PDF.
+
+25
+00:01:19,091 --> 00:01:21,070
+C'est un natif de Photoshop,
+
+26
+00:01:21,070 --> 00:01:25,028
+classé dans le groupe d'assombrissement à côté de ses cousins,
+
+27
+00:01:25,028 --> 00:01:26,611
+et transporté dans Gimp,
+
+28
+00:01:26,611 --> 00:01:30,569
+Krita et les autres éditeurs qui reflètent l'étagère de Photoshop.
+
+29
+00:01:30,569 --> 00:01:34,771
+Son arithmétique est celle de la famille additive, exécutée à l'envers :
+
+30
+00:01:34,771 --> 00:01:39,324
+Linear Dodge — que cette série a rencontré sous le nom de Plus,
+
+31
+00:01:39,324 --> 00:01:43,526
+dans la section alpha — additionne les calques et ne soustrait rien.
+
+32
+00:01:43,526 --> 00:01:50,007
+Linear Burn est cette même somme avec toute la gamme retirée; dit dans l'autre sens,
+
+33
+00:01:50,007 --> 00:01:53,896
+c'est l'arrière-plan moins le complément de la couleur supérieure.
+
+34
+00:01:54,789 --> 00:01:57,941
+Dans les données linéaires, l'addition elle-même est chez elle :
+
+35
+00:01:57,941 --> 00:02:02,354
+ajouter de la lumière est la seule chose à quoi servent les valeurs linéaires.
+
+36
+00:02:02,354 --> 00:02:05,441
+Ce qui date le mode, c'est la constante.
+
+37
+00:02:05,441 --> 00:02:09,550
+Soustraire un signifie soustraire une unité de gamme.
+
+38
+00:02:09,550 --> 00:02:14,463
+Dans un éditeur huit bits, un est le blanc, et la brûlure est totale.
+
+39
+00:02:14,463 --> 00:02:18,565
+Dans une scène H D R, un pixel peut contenir cent,
+
+40
+00:02:18,565 --> 00:02:21,548
+et soustraire un ne roussit presque rien —
+
+41
+00:02:21,548 --> 00:02:26,023
+la profondeur de la brûlure reste clouée à l'ancien point blanc pendant
+
+42
+00:02:26,023 --> 00:02:29,006
+que la gamme de la scène grandit au-delà.
+
+43
+00:02:29,006 --> 00:02:33,571
+Photoshop garde le mode hors de sa liste trente-deux bits,
+
+44
+00:02:33,571 --> 00:02:35,854
+et la formule explique l'exil.
+
+45
+00:02:35,854 --> 00:02:40,384
+Ensuite, l'atlas cesse de juger les canaux un à la fois,
+
+46
+00:02:40,384 --> 00:02:43,267
+et met la couleur entière en procès.
+
+47
+00:02:43,267 --> 00:02:44,115
+Darker Color.

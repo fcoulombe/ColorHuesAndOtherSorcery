@@ -1,0 +1,167 @@
+1
+00:00:00,000 --> 00:00:04,022
+Linear Burn es Color Burn con la división eliminada.
+
+2
+00:00:04,022 --> 00:00:10,130
+Suma los dos colores, canal por canal — luego resta uno: todo el rango, una vez.
+
+3
+00:00:10,130 --> 00:00:12,413
+Esa resta es la quemadura.
+
+4
+00:00:12,413 --> 00:00:16,642
+Una capa superior blanca añade un rango completo y lo retira de nuevo,
+
+5
+00:00:16,642 --> 00:00:21,848
+así que el blanco es el color neutro de este modo, y el fondo pasa intacto.
+
+6
+00:00:21,848 --> 00:00:25,136
+Cualquier cosa menor que el blanco deja la suma corta,
+
+7
+00:00:25,136 --> 00:00:29,739
+y el fondo se oscurece exactamente en ese déficit — hasta llegar al suelo.
+
+8
+00:00:30,480 --> 00:00:34,154
+El suelo llega temprano, y llega a menudo.
+
+9
+00:00:34,154 --> 00:00:38,973
+Dos grises medios — un medio más un medio, menos uno — hacen cero: negro,
+
+10
+00:00:38,973 --> 00:00:42,828
+a partir de dos colores que no estaban ni cerca de él.
+
+11
+00:00:42,828 --> 00:00:45,118
+Pon Linear Burn junto a Multiply,
+
+12
+00:00:45,118 --> 00:00:49,314
+el oscurecedor más suave que espera más adelante en este atlas,
+
+13
+00:00:49,314 --> 00:00:55,037
+y la resta es más oscura cada vez: para dos valores cualesquiera en el rango,
+
+14
+00:00:55,037 --> 00:00:58,089
+la suma menos uno nunca supera el producto.
+
+15
+00:00:58,089 --> 00:01:01,523
+Los dos solo coinciden cuando un lado es blanco.
+
+16
+00:01:01,523 --> 00:01:04,159
+En cualquier otro lugar gana la resta,
+
+17
+00:01:04,159 --> 00:01:09,806
+porque gasta el brillo del fondo a una tasa fija en lugar de una proporcional.
+
+18
+00:01:10,439 --> 00:01:12,862
+A diferencia de Darken y Color Burn,
+
+19
+00:01:12,862 --> 00:01:16,322
+Linear Burn nunca llegó a la especificación de la web,
+
+20
+00:01:16,322 --> 00:01:19,091
+ni a la lista de fusión del PDF.
+
+21
+00:01:19,091 --> 00:01:21,004
+Es un nativo de Photoshop,
+
+22
+00:01:21,004 --> 00:01:26,361
+archivado en el grupo de oscurecimiento junto a sus primos, y llevado a Gimp,
+
+23
+00:01:26,361 --> 00:01:30,569
+Krita y los demás editores que reflejan el estante de Photoshop.
+
+24
+00:01:30,569 --> 00:01:36,238
+Su aritmética es la de la familia aditiva, ejecutada al revés: Linear Dodge —
+
+25
+00:01:36,238 --> 00:01:40,692
+que esta serie conoció como Plus, en la sección alfa —
+
+26
+00:01:40,692 --> 00:01:43,526
+suma las capas y no resta nada.
+
+27
+00:01:43,526 --> 00:01:49,838
+Linear Burn es esa misma suma con todo el rango retirado; dicho al revés,
+
+28
+00:01:49,838 --> 00:01:53,896
+es el fondo menos el complemento del color superior.
+
+29
+00:01:54,789 --> 00:01:58,392
+En datos lineales, la suma en sí está en casa:
+
+30
+00:01:58,392 --> 00:02:02,354
+sumar luz es para lo único que sirven los valores lineales.
+
+31
+00:02:02,354 --> 00:02:05,441
+Lo que fecha el modo es la constante.
+
+32
+00:02:05,441 --> 00:02:09,550
+Restar uno significa restar una unidad de rango.
+
+33
+00:02:09,550 --> 00:02:14,463
+En un editor de ocho bits, uno es blanco, y la quemadura es total.
+
+34
+00:02:14,463 --> 00:02:18,365
+En una escena H D R un píxel puede contener cien,
+
+35
+00:02:18,365 --> 00:02:21,203
+y restar uno no chamusca casi nada —
+
+36
+00:02:21,203 --> 00:02:26,168
+la profundidad de la quemadura se queda clavada en el antiguo punto blanco mientras
+
+37
+00:02:26,168 --> 00:02:29,006
+el rango de la escena crece más allá.
+
+38
+00:02:29,006 --> 00:02:33,692
+Photoshop mantiene el modo fuera de su lista de treinta y dos bits,
+
+39
+00:02:33,692 --> 00:02:35,854
+y la fórmula explica el exilio.
+
+40
+00:02:35,854 --> 00:02:40,536
+A continuación, el atlas deja de juzgar los canales uno a uno,
+
+41
+00:02:40,536 --> 00:02:43,267
+y pone el color entero en juicio.
+
+42
+00:02:43,267 --> 00:02:44,115
+Darker Color.

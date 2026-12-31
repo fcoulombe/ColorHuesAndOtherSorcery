@@ -1,0 +1,211 @@
+1
+00:00:10,000 --> 00:00:12,565
+The darkroom verb came first:
+
+2
+00:00:12,565 --> 00:00:16,630
+to dodge a print was to hold the enlarger's light back from one
+
+3
+00:00:16,630 --> 00:00:20,891
+region — less exposure, a lighter patch of paper.
+
+4
+00:00:20,891 --> 00:00:24,565
+Color dodge keeps the verb and gives it arithmetic.
+
+5
+00:00:24,565 --> 00:00:28,739
+It brightens the backdrop to reflect the color laid over it,
+
+6
+00:00:28,739 --> 00:00:32,239
+and the brighter that top color, the deeper the dodge.
+
+7
+00:00:32,239 --> 00:00:36,261
+Where dissolve chose and darken compared,
+
+8
+00:00:36,261 --> 00:00:40,826
+dodge computes — and its computation has a cliff in it,
+
+9
+00:00:40,826 --> 00:00:42,609
+the mirror of color burn's.
+
+10
+00:00:43,393 --> 00:00:47,676
+Here is the formula, as the web's specification writes it.
+
+11
+00:00:47,676 --> 00:00:51,567
+Divide the backdrop by one minus the top color —
+
+12
+00:00:51,567 --> 00:00:53,436
+the top color's complement —
+
+13
+00:00:53,436 --> 00:00:57,045
+and clamp anything that overflows to one.
+
+14
+00:00:57,045 --> 00:00:58,958
+Division is the engine.
+
+15
+00:00:58,958 --> 00:01:02,958
+Divide by a complement near one — a top color near black —
+
+16
+00:01:02,958 --> 00:01:06,828
+and the backdrop survives almost intact.
+
+17
+00:01:06,828 --> 00:01:10,263
+Divide by a half, and the backdrop doubles.
+
+18
+00:01:10,263 --> 00:01:15,393
+Divide by a complement near zero, and the quotient explodes;
+
+19
+00:01:15,393 --> 00:01:20,589
+the clamp catches it, and the pixel lands on white exactly.
+
+20
+00:01:20,589 --> 00:01:24,045
+The specification pins both ends by decree.
+
+21
+00:01:24,045 --> 00:01:27,828
+A white top color divides by zero itself: white,
+
+22
+00:01:27,828 --> 00:01:30,784
+over any backdrop but black.
+
+23
+00:01:30,784 --> 00:01:32,915
+And a black backdrop is checked first,
+
+24
+00:01:32,915 --> 00:01:37,241
+and stays black however hard it is divided —
+
+25
+00:01:37,241 --> 00:01:39,763
+zero divided by anything is zero.
+
+26
+00:01:40,613 --> 00:01:44,722
+Adobe's own description says dodge works by decreasing the
+
+27
+00:01:44,722 --> 00:01:49,417
+contrast between the two colors, and the division shows why.
+
+28
+00:01:49,417 --> 00:01:51,722
+The channels divide independently,
+
+29
+00:01:51,722 --> 00:01:55,461
+so a colored top layer dodges each channel by a different
+
+30
+00:01:55,461 --> 00:02:00,113
+factor: hues skew as they brighten, saturation drains,
+
+31
+00:02:00,113 --> 00:02:04,396
+and highlights crush to a ceiling of pure white with their detail
+
+32
+00:02:04,396 --> 00:02:06,178
+divided away.
+
+33
+00:02:06,178 --> 00:02:09,700
+It is color burn run on the negatives — the same formula,
+
+34
+00:02:09,700 --> 00:02:12,004
+seen in a mirror of inverted layers —
+
+35
+00:02:12,004 --> 00:02:16,961
+and it inherits burn's temperament: theatrical, lossy,
+
+36
+00:02:16,961 --> 00:02:18,722
+and quick to clip.
+
+37
+00:02:18,722 --> 00:02:22,548
+Editors reach for it to bleach skies, blow out light,
+
+38
+00:02:22,548 --> 00:02:25,526
+and fake the glare of overexposed film.
+
+39
+00:02:26,180 --> 00:02:26,984
+Every step of
+
+40
+00:02:26,984 --> 00:02:31,180
+that formula quietly assumes the numbers live between zero
+
+41
+00:02:31,180 --> 00:02:32,463
+and one.
+
+42
+00:02:32,463 --> 00:02:37,093
+The complement — one minus the top color — is the tell:
+
+43
+00:02:37,093 --> 00:02:43,115
+in linear HDR data a top color can be ten, or a thousand;
+
+44
+00:02:43,115 --> 00:02:45,528
+its so-called complement goes negative,
+
+45
+00:02:45,528 --> 00:02:49,267
+and the division stops meaning dodge at all.
+
+46
+00:02:49,267 --> 00:02:51,593
+So the mode stays where it was born,
+
+47
+00:02:51,593 --> 00:02:54,941
+in the encoded zero-to-one world.
+
+48
+00:02:54,941 --> 00:02:59,028
+Photoshop does not offer color dodge in its thirty-two-bit mode,
+
+49
+00:02:59,028 --> 00:03:04,919
+and where the web blends in CSS, it blends encoded values —
+
+50
+00:03:04,919 --> 00:03:08,332
+the only world where the formula is at home.
+
+51
+00:03:08,332 --> 00:03:12,702
+Next, the atlas stops judging channels one at a time again,
+
+52
+00:03:12,702 --> 00:03:17,245
+and weighs the whole color — this time toward the light.
+
+53
+00:03:17,245 --> 00:03:18,137
+Lighter color.

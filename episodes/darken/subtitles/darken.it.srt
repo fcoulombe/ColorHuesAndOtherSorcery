@@ -1,0 +1,171 @@
+1
+00:00:00,000 --> 00:00:04,934
+Darken è la funzione più semplice di questo atlante — più semplice di Dissolve,
+
+2
+00:00:04,934 --> 00:00:06,696
+perché non c'è nessuna moneta.
+
+3
+00:00:06,696 --> 00:00:11,522
+Per ogni pixel, in ogni canale, conserva il minore dei due numeri:
+
+4
+00:00:11,522 --> 00:00:14,739
+quello dello sfondo o quello del livello superiore.
+
+5
+00:00:14,739 --> 00:00:16,543
+È tutto il modo.
+
+6
+00:00:16,543 --> 00:00:19,500
+Niente viene mediato, niente viene scalato.
+
+7
+00:00:19,500 --> 00:00:24,718
+Se il livello superiore è più scuro, si vede; dove lo sfondo è più scuro,
+
+8
+00:00:24,718 --> 00:00:25,761
+lo sfondo resta.
+
+9
+00:00:25,761 --> 00:00:29,906
+Il risultato è un'immagine assemblata con il materiale più scuro disponibile,
+
+10
+00:00:29,906 --> 00:00:31,413
+un canale alla volta.
+
+11
+00:00:32,046 --> 00:00:36,720
+Tre canali significano tre verdetti separati, e non devono per forza concordare.
+
+12
+00:00:36,720 --> 00:00:41,833
+Stendi un rosso caldo — alto nel rosso, basso nel verde e nel blu —
+
+13
+00:00:41,833 --> 00:00:44,220
+su un ciano freddo, il suo specchio.
+
+14
+00:00:44,220 --> 00:00:48,326
+Canale per canale, il minimo sceglie il valore basso di ogni canale,
+
+15
+00:00:48,326 --> 00:00:53,459
+e il risultato è un grigio scuro che non esiste in nessuno dei due livelli.
+
+16
+00:00:53,459 --> 00:00:56,782
+Darken può inventare un colore, purché più scuro:
+
+17
+00:00:56,782 --> 00:01:01,768
+il risultato non supera mai nessuno dei due input in nessun canale,
+
+18
+00:01:01,768 --> 00:01:04,676
+quindi può solo scurire o restare uguale.
+
+19
+00:01:04,676 --> 00:01:09,437
+E ha il primo vero colore neutro dell'atlante: il bianco.
+
+20
+00:01:09,437 --> 00:01:15,003
+Un livello superiore bianco perde ogni confronto, e lo sfondo passa intatto.
+
+21
+00:01:15,743 --> 00:01:18,606
+Un minimo è un buttafuori con una sola regola,
+
+22
+00:01:18,606 --> 00:01:21,786
+e gli editor lo mettono al lavoro su compiti semplici.
+
+23
+00:01:21,786 --> 00:01:24,630
+Dipingi un livello scuro su una fotografia
+
+24
+00:01:24,630 --> 00:01:28,285
+e atterrano solo le parti più scure della fotografia:
+
+25
+00:01:28,285 --> 00:01:32,347
+uno sfondo bianco nel livello superiore semplicemente non vince mai,
+
+26
+00:01:32,347 --> 00:01:37,221
+quindi il tratto scuro cade sull'immagine con la sua carta già sparita.
+
+27
+00:01:37,221 --> 00:01:41,413
+È la carriera quotidiana di Darken — firme,
+
+28
+00:01:41,413 --> 00:01:47,700
+schizzi e timbri composti senza maschera; segni scuri pressati in cieli luminosi.
+
+29
+00:01:47,700 --> 00:01:52,433
+Photoshop lo archivia come il nome del suo gruppo di scurimento,
+
+30
+00:01:52,433 --> 00:01:58,026
+e anche il web ce l'ha: mix-blend-mode, darken, nel CSS di ogni browser.
+
+31
+00:01:59,224 --> 00:02:04,311
+Darken è anche il raro modo il cui verdetto nessuna codifica può cambiare.
+
+32
+00:02:04,311 --> 00:02:07,863
+Un minimo chiede solo quale numero sia più piccolo,
+
+33
+00:02:07,863 --> 00:02:12,599
+e ogni curva di trasferimento onesta — gamma, log, P Q —
+
+34
+00:02:12,599 --> 00:02:14,572
+preserva l'ordine di due numeri.
+
+35
+00:02:14,572 --> 00:02:19,489
+Quindi lo stesso canale vince nella luce lineare come nei valori codificati:
+
+36
+00:02:19,489 --> 00:02:22,767
+il valore del vincitore cambia, il verdetto no.
+
+37
+00:02:22,767 --> 00:02:29,020
+In H D R il minimo non ha bisogno di soffitto né di serraggio — di due valori,
+
+38
+00:02:29,020 --> 00:02:31,799
+uno è più piccolo, a qualsiasi intervallo —
+
+39
+00:02:31,799 --> 00:02:35,620
+e Photoshop offre quindi Darken nella sua modalità a trentadue bit,
+
+40
+00:02:35,620 --> 00:02:38,746
+dove gran parte di questo atlante non può andare.
+
+41
+00:02:38,746 --> 00:02:43,481
+Il prossimo episodio mantiene lo scurimento ma scambia il verdetto con l'aritmetica:
+
+42
+00:02:43,481 --> 00:02:46,637
+una divisione che può sbattere un'immagine nel nero.
+
+43
+00:02:46,637 --> 00:02:47,159
+Color Burn.

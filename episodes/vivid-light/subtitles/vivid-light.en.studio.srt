@@ -1,0 +1,175 @@
+1
+00:00:10,000 --> 00:00:15,304
+Vivid light is not one mode but two, welded at middle gray.
+
+2
+00:00:15,304 --> 00:00:19,348
+Below the weld, it is color burn; above it, color dodge —
+
+3
+00:00:19,348 --> 00:00:23,152
+and the top color alone decides which.
+
+4
+00:00:23,152 --> 00:00:27,087
+A top color of exactly fifty percent gray is the seam,
+
+5
+00:00:27,087 --> 00:00:31,391
+and the mode's neutral color: burn against a doubled one,
+
+6
+00:00:31,391 --> 00:00:34,304
+and dodge against a doubled zero,
+
+7
+00:00:34,304 --> 00:00:37,587
+both hand the backdrop back untouched.
+
+8
+00:00:37,587 --> 00:00:40,696
+Everything the atlas has built about burn and dodge —
+
+9
+00:00:40,696 --> 00:00:45,109
+the divisions, the clamps, the cliffs — is inherited here,
+
+10
+00:00:45,109 --> 00:00:46,652
+at double strength.
+
+11
+00:00:47,393 --> 00:00:51,306
+The construction doubles the top color's distance from the seam.
+
+12
+00:00:51,306 --> 00:00:55,480
+A top value of a quarter is fed to color burn as a half;
+
+13
+00:00:55,480 --> 00:00:59,589
+a top value of three quarters is fed to color dodge as a half.
+
+14
+00:00:59,589 --> 00:01:04,002
+So the lower half of the top range drives burn from its neutral white
+
+15
+00:01:04,002 --> 00:01:06,284
+down toward its black end,
+
+16
+00:01:06,284 --> 00:01:10,306
+and the upper half drives dodge from its neutral black up toward
+
+17
+00:01:10,306 --> 00:01:11,958
+its white end.
+
+18
+00:01:11,958 --> 00:01:15,697
+At the extremes the parents reach their own extremes:
+
+19
+00:01:15,697 --> 00:01:19,741
+a top color near black burns almost everything to the floor,
+
+20
+00:01:19,741 --> 00:01:23,154
+and a top color near white dodges almost everything to the
+
+21
+00:01:23,154 --> 00:01:26,502
+ceiling — the full force of both parent modes,
+
+22
+00:01:26,502 --> 00:01:29,284
+compressed into half the range each.
+
+23
+00:01:30,004 --> 00:01:33,982
+Adobe describes the weld in the language of contrast:
+
+24
+00:01:33,982 --> 00:01:38,634
+below middle gray the mode increases contrast, like a burn;
+
+25
+00:01:38,634 --> 00:01:42,395
+above it, contrast decreases, like a dodge.
+
+26
+00:01:42,395 --> 00:01:45,852
+Because each channel crosses the seam on its own,
+
+27
+00:01:45,852 --> 00:01:48,852
+a single colored pixel can burn one channel
+
+28
+00:01:48,852 --> 00:01:54,330
+while dodging another — hues do not merely shift, they can split.
+
+29
+00:01:54,330 --> 00:01:59,852
+The result is fiercer than either parent alone: saturation surges,
+
+30
+00:01:59,852 --> 00:02:02,254
+shadows and highlights both crush,
+
+31
+00:02:02,254 --> 00:02:06,613
+and detail near the extremes is divided away from both
+
+32
+00:02:06,613 --> 00:02:07,852
+directions at once.
+
+33
+00:02:08,659 --> 00:02:12,094
+Vivid light never made it into the web's specification,
+
+34
+00:02:12,094 --> 00:02:15,355
+or the PDF blend list.
+
+35
+00:02:15,355 --> 00:02:17,398
+It is a Photoshop native,
+
+36
+00:02:17,398 --> 00:02:22,768
+filed in the contrast group beside overlay, soft light and hard light,
+
+37
+00:02:22,768 --> 00:02:27,137
+and carried into the editors that mirror Photoshop's shelf.
+
+38
+00:02:27,137 --> 00:02:29,442
+Its parents are zero-to-one creatures,
+
+39
+00:02:29,442 --> 00:02:32,920
+and the weld inherits their limit:
+
+40
+00:02:32,920 --> 00:02:37,550
+Photoshop does not offer vivid light in its thirty-two-bit mode.
+
+41
+00:02:37,550 --> 00:02:42,485
+What the weld buys is a single run from burn to dodge with a
+
+42
+00:02:42,485 --> 00:02:47,268
+neutral middle — the atlas's first mode keyed to gray.
+
+43
+00:02:47,268 --> 00:02:51,224
+Its sibling weld spends brightness instead of contrast.
+
+44
+00:02:51,224 --> 00:02:52,137
+Linear light.

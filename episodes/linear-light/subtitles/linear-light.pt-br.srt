@@ -1,0 +1,135 @@
+1
+00:00:00,000 --> 00:00:05,010
+Linear light é o irmão do vivid light: a mesma solda no cinza médio,
+
+2
+00:00:05,010 --> 00:00:09,304
+construída a partir da família aditiva em vez da família das divisões.
+
+3
+00:00:09,304 --> 00:00:13,652
+Abaixo da costura, é linear burn; acima, linear dodge —
+
+4
+00:00:13,652 --> 00:00:19,304
+os dois modos de antes neste atlas que somam e subtraem faixas inteiras.
+
+5
+00:00:19,304 --> 00:00:24,408
+Uma cor superior de cinquenta por cento de cinza é de novo o ponto neutro,
+
+6
+00:00:24,408 --> 00:00:27,130
+onde as duas metades devolvem o fundo intacto.
+
+7
+00:00:27,828 --> 00:00:33,937
+Escreva a solda e algo raro acontece: as duas metades são a mesma reta.
+
+8
+00:00:33,937 --> 00:00:40,024
+Abaixo da costura, o resultado é o fundo mais duas vezes a cor superior, menos um.
+
+9
+00:00:40,024 --> 00:00:45,611
+Acima da costura, é o fundo mais duas vezes a cor superior, menos um.
+
+10
+00:00:45,611 --> 00:00:49,044
+Linear light é um único deslocamento: o fundo,
+
+11
+00:00:49,044 --> 00:00:53,764
+levantado ou baixado pela distância da cor superior ao cinza médio,
+
+12
+00:00:53,764 --> 00:00:55,480
+e preso nas pontas.
+
+13
+00:00:55,480 --> 00:01:00,088
+Sem divisão, sem produto — de todos os modos do grupo de contraste,
+
+14
+00:01:00,088 --> 00:01:03,632
+este é o que uma única adição descreve por completo.
+
+15
+00:01:04,526 --> 00:01:10,240
+Essa simplicidade tem um preço, e o preço é o que o linear burn ensinou:
+
+16
+00:01:10,240 --> 00:01:13,287
+o deslocamento gasta brilho a uma taxa fixa.
+
+17
+00:01:13,287 --> 00:01:18,785
+Uma cor superior um quarto abaixo da costura arrasta cada canal para baixo meia
+
+18
+00:01:18,785 --> 00:01:24,283
+faixa, contenha o fundo o que contiver — as sombras não escurecem, elas terminam,
+
+19
+00:01:24,283 --> 00:01:25,461
+meia faixa antes.
+
+20
+00:01:25,461 --> 00:01:29,219
+Uma cor superior acima da costura levanta a mesma quantidade fixa,
+
+21
+00:01:29,219 --> 00:01:32,635
+e os realces cortam no branco com a mesma indiferença.
+
+22
+00:01:32,635 --> 00:01:39,121
+A descrição da Adobe diz que a solda funciona por brilho em vez de contraste,
+
+23
+00:01:39,121 --> 00:01:44,309
+e a aritmética concorda: nada é escalado, então nada é preservado proporcionalmente.
+
+24
+00:01:44,920 --> 00:01:51,529
+Linear light nunca entrou na especificação da web, nem na lista de mesclagem do PDF.
+
+25
+00:01:51,529 --> 00:01:57,007
+É um nativo do Photoshop, arquivado no grupo de contraste, e levado ao GIMP,
+
+26
+00:01:57,007 --> 00:02:01,703
+ao Krita e aos outros editores que espelham a prateleira do Photoshop.
+
+27
+00:02:01,703 --> 00:02:04,744
+E ele compartilha o exílio do linear burn:
+
+28
+00:02:04,744 --> 00:02:09,687
+o menos um no coração da solda é uma unidade da faixa antiga,
+
+29
+00:02:09,687 --> 00:02:11,969
+então em dados HDR o deslocamento
+
+30
+00:02:11,969 --> 00:02:15,771
+que antes cruzava a imagem inteira vira um empurrãozinho —
+
+31
+00:02:15,771 --> 00:02:21,855
+e o Photoshop mantém o linear light fora de seu modo de trinta e dois bits.
+
+32
+00:02:21,855 --> 00:02:26,509
+A seguir, a solda aprende a trocar de pais por completo —
+
+33
+00:02:26,509 --> 00:02:29,224
+darken e lighten se revezam na costura.
+
+34
+00:02:29,224 --> 00:02:29,920
+Pin light.

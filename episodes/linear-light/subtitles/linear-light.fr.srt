@@ -1,0 +1,163 @@
+1
+00:00:00,000 --> 00:00:04,812
+Linear light est le frère de vivid light : la même soudure au gris moyen,
+
+2
+00:00:04,812 --> 00:00:09,304
+construite à partir de la famille additive au lieu de la famille des divisions.
+
+3
+00:00:09,304 --> 00:00:14,489
+Sous la couture, c'est linear burn ; au-dessus, linear dodge — les deux modes,
+
+4
+00:00:14,489 --> 00:00:16,711
+rencontrés plus tôt dans cet atlas,
+
+5
+00:00:16,711 --> 00:00:19,304
+qui additionnent et soustraient des plages entières.
+
+6
+00:00:19,304 --> 00:00:24,284
+Une couleur supérieure de cinquante pour cent de gris est de nouveau le point
+
+7
+00:00:24,284 --> 00:00:27,130
+neutre, où les deux moitiés rendent l'arrière-plan intact.
+
+8
+00:00:27,828 --> 00:00:31,422
+Écrivez la soudure et quelque chose de rare arrive :
+
+9
+00:00:31,422 --> 00:00:33,937
+les deux moitiés sont la même droite.
+
+10
+00:00:33,937 --> 00:00:35,155
+Sous la couture,
+
+11
+00:00:35,155 --> 00:00:40,024
+le résultat est l'arrière-plan plus deux fois la couleur supérieure, moins un.
+
+12
+00:00:40,024 --> 00:00:44,813
+Au-dessus de la couture, c'est l'arrière-plan plus deux fois la couleur supérieure,
+
+13
+00:00:44,813 --> 00:00:45,611
+moins un.
+
+14
+00:00:45,611 --> 00:00:48,769
+Linear light est un seul décalage : l'arrière-plan,
+
+15
+00:00:48,769 --> 00:00:53,901
+relevé ou abaissé selon la distance de la couleur supérieure au gris moyen,
+
+16
+00:00:53,901 --> 00:00:55,480
+et serré aux bouts.
+
+17
+00:00:55,480 --> 00:01:00,779
+Aucune division, aucun produit — de tous les modes du groupe de contraste,
+
+18
+00:01:00,779 --> 00:01:03,632
+c'est celui qu'une seule addition décrit entièrement.
+
+19
+00:01:04,526 --> 00:01:10,133
+Cette simplicité a un prix, et le prix est celui que linear burn a enseigné :
+
+20
+00:01:10,133 --> 00:01:13,287
+le décalage dépense la luminosité à un taux fixe.
+
+21
+00:01:13,287 --> 00:01:18,613
+Une couleur supérieure un quart sous la couture traîne chaque canal vers le bas
+
+22
+00:01:18,613 --> 00:01:21,276
+d'une demi-plage, quoi que l'arrière-plan contienne —
+
+23
+00:01:21,276 --> 00:01:25,461
+les ombres ne s'assombrissent pas, elles finissent, une demi-plage trop tôt.
+
+24
+00:01:25,461 --> 00:01:29,204
+Une couleur supérieure au-dessus de la couture soulève du même montant fixe,
+
+25
+00:01:29,204 --> 00:01:32,635
+et les hautes lumières serrent au blanc avec la même indifférence.
+
+26
+00:01:32,635 --> 00:01:37,154
+La description d'Adobe dit que la soudure fonctionne par la luminosité plutôt
+
+27
+00:01:37,154 --> 00:01:42,426
+que par le contraste, et l'arithmétique est d'accord : rien n'est mis à l'échelle,
+
+28
+00:01:42,426 --> 00:01:44,309
+donc rien n'est préservé proportionnellement.
+
+29
+00:01:44,920 --> 00:01:48,591
+Linear light n'est jamais entré dans la spécification du web,
+
+30
+00:01:48,591 --> 00:01:51,529
+ni dans la liste de fusion du PDF.
+
+31
+00:01:51,529 --> 00:01:56,005
+C'est un natif de Photoshop, classé dans le groupe de contraste,
+
+32
+00:01:56,005 --> 00:01:57,633
+et transporté dans GIMP,
+
+33
+00:01:57,633 --> 00:02:01,703
+Krita et les autres éditeurs qui reflètent l'étagère de Photoshop.
+
+34
+00:02:01,703 --> 00:02:04,864
+Et il partage l'exil de linear burn :
+
+35
+00:02:04,864 --> 00:02:10,396
+le moins un au cœur de la soudure est une unité de l'ancienne plage,
+
+36
+00:02:10,396 --> 00:02:13,162
+donc dans les données HDR le décalage
+
+37
+00:02:13,162 --> 00:02:17,113
+qui traversait autrefois toute l'image devient un petit coup —
+
+38
+00:02:17,113 --> 00:02:21,855
+et Photoshop garde donc linear light hors de son mode trente-deux bits.
+
+39
+00:02:21,855 --> 00:02:25,733
+Ensuite, la soudure apprend à changer entièrement de parents —
+
+40
+00:02:25,733 --> 00:02:29,224
+darken et lighten prennent leurs tours à la couture.
+
+41
+00:02:29,224 --> 00:02:29,920
+Pin light.

@@ -44,7 +44,7 @@ def ease(u): u = clamp(u); return u * u * (3 - 2 * u)
 def ease_out(u): u = clamp(u); return 1 - (1 - u) ** 3
 def mix(c1, c2, u):
     return tuple(int(round(a + (b - a) * u)) for a, b in zip(c1, c2))
-FPS = 6
+FPS = 30
 ATEMPO = 0.92
 
 # The build overlays the beat's header pill over the clip's first
