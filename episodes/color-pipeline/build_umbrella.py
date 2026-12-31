@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Rebuild Episode 134 — What is Dissolve? — from the assets in this folder.
+"""Rebuild — What is a Color Pipeline? — from the assets in this folder.
 
 Outputs (out/):
-  dissolve-episode-landscape.mp4 / -portrait-native.mp4
+  color-pipeline-episode-landscape.mp4 / -portrait-native.mp4
   (the with-intro / with-intro-outro cuts are join_umbrella.py's)
 
 Method (mirror of intro/build.py + ep6 header pattern): per beat, loop
@@ -412,7 +412,7 @@ def assemble_plain(parts, dst):
 with open(os.path.join(OUT, "concat.txt"), "w") as f:
     for beat in range(1, NBEATS + 1):
         f.write(f"file '{SEG}/seg{beat}.mp4'\n")
-land = os.path.join(OUT, "dissolve-episode-landscape.mp4")
+land = os.path.join(OUT, "color-pipeline-episode-landscape.mp4")
 assemble_plain([os.path.join(SEG, f"seg{b}.mp4")
                 for b in range(1, NBEATS + 1)], land)
 print("landscape done", dur(land))
@@ -462,7 +462,7 @@ print("portrait segments done")
 with open(os.path.join(OUT, "pconcat.txt"), "w") as f:
     for beat in range(1, NBEATS + 1):
         f.write(f"file '{PSEG}/pseg{beat}.mp4'\n")
-port = os.path.join(OUT, "dissolve-episode-portrait-native.mp4")
+port = os.path.join(OUT, "color-pipeline-episode-portrait-native.mp4")
 assemble_plain([os.path.join(PSEG, f"pseg{b}.mp4")
                 for b in range(1, NBEATS + 1)], port)
 print("portrait done", dur(port))
@@ -471,7 +471,7 @@ print("portrait done", dur(port))
 # ---------- episode title card (2.5s, silent, stereo 48k) ----------
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance  # noqa: E402
 EP_LABEL = ""  # no episode number on cards — title only (owner ruling, Dec 26, 2026)
-EP_TITLE = "What is Dissolve?"
+EP_TITLE = "What is a Color Pipeline?"
 COVER = os.path.join(HERE, "..", "..", "cover-page-image.png")
 FB_T = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 FR_T = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"

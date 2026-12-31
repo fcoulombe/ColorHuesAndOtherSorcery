@@ -1,4 +1,4 @@
-"""Build the What is Dissolve? episode (Ep134) end to end.
+"""Build the What is a Color Pipeline? episode end to end.
 
 Chain: make_clips.py (animated diagrams + plates) -> build_umbrella.py
 (segments, plains, intro/outro) -> make_subtitles.py (8-language
