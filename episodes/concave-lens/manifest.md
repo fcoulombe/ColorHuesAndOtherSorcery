@@ -162,3 +162,12 @@ so the physics reads correctly. _page_plate() in make_clips.py
 serves the plate with a 1.00 -> 1.035 push-in; the passage's two
 text overlays, anchors, narration and all other beats are
 untouched.
+Build note from the same pass: the passage takes the panel path
+(_set_panel(True)) so render() does not run the plate through
+_cine()'s luminance composite, which blends any dark photographic
+frame with the default scene plate (first audit build showed a
+double exposure; fixed in commit 8d2958e and re-rendered). Built
+in the VM tree (Mac clone contended by other crews' in-flight
+changes): landscape 290.900 s, md5 1e59bf05593965fbd9d319256622b3f2;
+portrait 290.933 s, md5 418c51f75d885ca30b619829f4952a4a; staging
+package refreshed, 16 subtitle files verified.
