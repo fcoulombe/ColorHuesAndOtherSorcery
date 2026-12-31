@@ -1,0 +1,211 @@
+1
+00:00:00,000 --> 00:00:03,699
+Hue déplaçait l'identité entière d'une couleur d'un coup ;
+
+2
+00:00:03,699 --> 00:00:08,630
+Saturation est le frère prudent, et il ne déplace qu'une seule chose.
+
+3
+00:00:08,630 --> 00:00:12,528
+L'arrière-plan garde sa propre teinte et sa propre luminosité,
+
+4
+00:00:12,528 --> 00:00:14,261
+exactement comme elles étaient.
+
+5
+00:00:14,261 --> 00:00:18,535
+Ce qui change, c'est la quantité de couleur qu'il porte :
+
+6
+00:00:18,535 --> 00:00:23,587
+sa saturation est redéfinie, pixel par pixel, à la saturation du calque supérieur.
+
+7
+00:00:23,587 --> 00:00:27,835
+Une photographie terne sous une affiche vive en ressort vive ;
+
+8
+00:00:27,835 --> 00:00:31,696
+la même photographie sous un voile gris en ressort drainée.
+
+9
+00:00:31,696 --> 00:00:35,516
+Rien d'autre n'est négocié — les formes de l'image,
+
+10
+00:00:35,516 --> 00:00:40,609
+son ombrage et ses teintes survivent ; seule leur intensité est réassignée.
+
+11
+00:00:41,220 --> 00:00:47,133
+La machinerie est celle que Hue a introduite : les mêmes aides du W 3 C,
+
+12
+00:00:47,133 --> 00:00:48,981
+exécutées dans la direction opposée.
+
+13
+00:00:48,981 --> 00:00:52,283
+La saturation, dans la spécification, est l'écart d'une couleur —
+
+14
+00:00:52,283 --> 00:00:55,916
+son canal le plus fort moins son canal le plus faible.
+
+15
+00:00:55,916 --> 00:00:59,221
+Définir la saturation reconstruit la couleur de l'arrière-plan pour
+
+16
+00:00:59,221 --> 00:01:02,160
+que son écart égale l'écart du calque supérieur,
+
+17
+00:01:02,160 --> 00:01:06,568
+en étirant ou en comprimant ses canaux tout en gardant leurs proportions.
+
+18
+00:01:06,568 --> 00:01:10,641
+Définir la luminosité restaure ensuite la luminosité propre de l'arrière-plan,
+
+19
+00:01:10,641 --> 00:01:15,937
+pour que la couleur reconstruite se tienne à exactement la clarté de départ.
+
+20
+00:01:15,937 --> 00:01:17,917
+Assemblé, Saturation est ceci :
+
+21
+00:01:17,917 --> 00:01:22,275
+définir la saturation de l'arrière-plan à la saturation du calque supérieur,
+
+22
+00:01:22,275 --> 00:01:26,633
+puis définir la luminosité du résultat à celle propre de l'arrière-plan.
+
+23
+00:01:27,352 --> 00:01:32,954
+Il n'y a pas de couleur neutre ici non plus — la neutralité est une relation,
+
+24
+00:01:32,954 --> 00:01:34,004
+pas une peinture.
+
+25
+00:01:34,004 --> 00:01:36,736
+Un calque supérieur ne change rien seulement
+
+26
+00:01:36,736 --> 00:01:41,418
+lorsque sa saturation égale déjà celle de l'arrière-plan, pixel pour pixel ;
+
+27
+00:01:41,418 --> 00:01:46,491
+un calque supérieur portant la carte de saturation propre de l'image est l'identité,
+
+28
+00:01:46,491 --> 00:01:49,222
+et rien de plus simple ne l'est.
+
+29
+00:01:49,222 --> 00:01:54,167
+Les extrêmes sont les démonstrations signatures : un calque supérieur gris,
+
+30
+00:01:54,167 --> 00:01:55,966
+sa saturation à zéro,
+
+31
+00:01:55,966 --> 00:02:00,461
+draine l'arrière-plan en niveaux de gris à sa propre luminosité.
+
+32
+00:02:00,461 --> 00:02:03,310
+Un dessus entièrement saturé fait l'inverse,
+
+33
+00:02:03,310 --> 00:02:07,583
+poussant chaque couleur de l'arrière-plan à pleine saturation pendant
+
+34
+00:02:07,583 --> 00:02:09,482
+que sa luminosité tient.
+
+35
+00:02:09,482 --> 00:02:14,563
+Un avertissement honnête : lorsque cette poussée force un canal hors de la plage,
+
+36
+00:02:14,563 --> 00:02:19,280
+l'étape d'écrêtage de la spécification plie légèrement la teinte pour le ramener —
+
+37
+00:02:19,280 --> 00:02:23,635
+la pleine saturation s'achète avec de petits décalages de teinte aux bords.
+
+38
+00:02:24,398 --> 00:02:28,059
+Photoshop classe Saturation à côté de Hue dans le groupe des composantes,
+
+39
+00:02:28,059 --> 00:02:33,855
+et le web et P D F le contiennent à partir de la même spécification du W 3 C.
+
+40
+00:02:33,855 --> 00:02:37,972
+Photoshop le propose aussi en mode trente-deux bits —
+
+41
+00:02:37,972 --> 00:02:43,920
+Saturation figure sur la même liste trente-deux bits que Hue, Color et Luminosity.
+
+42
+00:02:43,920 --> 00:02:46,773
+Sa mesure de saturation est un écart pur,
+
+43
+00:02:46,773 --> 00:02:49,984
+le canal le plus fort moins le plus faible,
+
+44
+00:02:49,984 --> 00:02:53,551
+pris sur les valeurs que l'espace de travail fournit —
+
+45
+00:02:53,551 --> 00:02:58,544
+donc un calque peut compter comme plus saturé dans un éditeur encodé en gamma
+
+46
+00:02:58,544 --> 00:03:01,398
+que le même calque mesuré en lumière linéaire.
+
+47
+00:03:01,398 --> 00:03:06,279
+Dans les données H D R, cet écart peut dépasser un entièrement,
+
+48
+00:03:06,279 --> 00:03:08,312
+et l'étape d'écrêtage travaille constamment,
+
+49
+00:03:08,312 --> 00:03:13,600
+ramenant les canaux dépassés tout en tenant la luminosité là où l'arrière-plan l'a
+
+50
+00:03:13,600 --> 00:03:14,007
+mise.
+
+51
+00:03:14,007 --> 00:03:16,941
+Une composante déplacée, tout le reste défendu —
+
+52
+00:03:16,941 --> 00:03:19,876
+cette retenue est tout le caractère du mode.
+
+53
+00:03:19,876 --> 00:03:20,659
+Color.

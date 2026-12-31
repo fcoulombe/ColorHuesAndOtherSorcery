@@ -1,0 +1,207 @@
+1
+00:00:00,000 --> 00:00:04,707
+Hue movia a identidade inteira de uma cor de uma só vez;
+
+2
+00:00:04,707 --> 00:00:08,630
+Saturation é o irmão cuidadoso, e move apenas uma coisa.
+
+3
+00:00:08,630 --> 00:00:13,205
+O fundo fica com a sua própria tonalidade e a sua própria luminosidade,
+
+4
+00:00:13,205 --> 00:00:14,261
+exactamente como estavam.
+
+5
+00:00:14,261 --> 00:00:20,749
+O que muda é quanta cor ele traz: a sua saturação é redefinida, píxel a píxel,
+
+6
+00:00:20,749 --> 00:00:23,587
+para a saturação da camada de cima.
+
+7
+00:00:23,587 --> 00:00:27,642
+Uma fotografia baça debaixo de um cartaz vivo sai viva;
+
+8
+00:00:27,642 --> 00:00:31,696
+a mesma fotografia debaixo de um véu cinzento sai drenada.
+
+9
+00:00:31,696 --> 00:00:35,184
+Nada mais é negociado — as formas da imagem,
+
+10
+00:00:35,184 --> 00:00:38,284
+o seu sombreado e as suas tonalidades sobrevivem;
+
+11
+00:00:38,284 --> 00:00:40,609
+só a sua intensidade é reatribuída.
+
+12
+00:00:41,220 --> 00:00:47,256
+A maquinaria é a que Hue introduziu: os mesmos ajudantes do W 3 C,
+
+13
+00:00:47,256 --> 00:00:48,981
+executados na direcção oposta.
+
+14
+00:00:48,981 --> 00:00:52,448
+A saturação, na especificação, é o desvio de uma cor —
+
+15
+00:00:52,448 --> 00:00:55,916
+o seu canal mais forte menos o seu canal mais fraco.
+
+16
+00:00:55,916 --> 00:00:59,362
+Definir a saturação reconstrói a cor do fundo de modo a
+
+17
+00:00:59,362 --> 00:01:02,808
+que o seu desvio iguale o desvio da camada de cima,
+
+18
+00:01:02,808 --> 00:01:06,568
+a esticar ou a apertar os seus canais mantendo as suas proporções.
+
+19
+00:01:06,568 --> 00:01:10,471
+Definir a luminosidade repõe depois a luminosidade própria do fundo,
+
+20
+00:01:10,471 --> 00:01:15,937
+de modo a que a cor reconstruída fique exactamente no brilho com que começou.
+
+21
+00:01:15,937 --> 00:01:17,465
+Montado, Saturation é isto:
+
+22
+00:01:17,465 --> 00:01:22,049
+definir a saturação do fundo para a saturação da camada de cima,
+
+23
+00:01:22,049 --> 00:01:26,633
+e depois definir a luminosidade do resultado para a própria do fundo.
+
+24
+00:01:27,352 --> 00:01:34,004
+Também não há aqui uma cor neutra — a neutralidade é uma relação, não uma tinta.
+
+25
+00:01:34,004 --> 00:01:36,771
+Uma camada de cima não muda nada só
+
+26
+00:01:36,771 --> 00:01:41,613
+quando a sua saturação já bate certo com a do fundo, píxel a píxel;
+
+27
+00:01:41,613 --> 00:01:47,147
+uma camada de cima que traga o mapa de saturação próprio da imagem é a identidade,
+
+28
+00:01:47,147 --> 00:01:49,222
+e nada mais simples o é.
+
+29
+00:01:49,222 --> 00:01:53,573
+Os extremos são as demonstrações de assinatura: uma camada de cima cinzenta,
+
+30
+00:01:53,573 --> 00:01:55,748
+com a sua saturação a zero,
+
+31
+00:01:55,748 --> 00:02:00,461
+drena o fundo para uma escala de cinzentos lisa na sua própria luminosidade.
+
+32
+00:02:00,461 --> 00:02:03,207
+Um topo totalmente saturado faz o inverso,
+
+33
+00:02:03,207 --> 00:02:08,698
+a empurrar cada cor do fundo para a saturação plena enquanto a sua luminosidade
+
+34
+00:02:08,698 --> 00:02:09,482
+se mantém.
+
+35
+00:02:09,482 --> 00:02:14,082
+Um aviso honesto: quando esse empurrão força um canal para fora da gama,
+
+36
+00:02:14,082 --> 00:02:19,035
+o passo de corte da especificação dobra ligeiramente a tonalidade para o trazer de
+
+37
+00:02:19,035 --> 00:02:23,635
+volta — a saturação plena compra-se com pequenos desvios de tonalidade nas bordas.
+
+38
+00:02:24,398 --> 00:02:28,311
+O Photoshop arquiva Saturation ao lado de Hue no grupo de componentes,
+
+39
+00:02:28,311 --> 00:02:33,855
+e a web e P D F contêm-no a partir da mesma especificação do W 3 C.
+
+40
+00:02:33,855 --> 00:02:38,528
+O Photoshop também o oferece no modo de trinta e dois bits —
+
+41
+00:02:38,528 --> 00:02:43,920
+Saturation está na mesma lista de trinta e dois bits que Hue, Color e Luminosity.
+
+42
+00:02:43,920 --> 00:02:49,746
+A sua medida de saturação é um desvio puro, o canal mais forte menos o mais fraco,
+
+43
+00:02:49,746 --> 00:02:53,516
+tomado sobre os valores que o espaço de trabalho fornecer —
+
+44
+00:02:53,516 --> 00:02:58,656
+por isso uma camada pode contar como mais saturada num editor codificado em gama do
+
+45
+00:02:58,656 --> 00:03:01,398
+que a mesma camada medida em luz linear.
+
+46
+00:03:01,398 --> 00:03:05,721
+Nos dados H D R esse desvio pode ultrapassar um por completo,
+
+47
+00:03:05,721 --> 00:03:08,243
+e o passo de corte trabalha constantemente,
+
+48
+00:03:08,243 --> 00:03:13,647
+a puxar os canais excedidos de volta enquanto mantém a luminosidade onde o fundo a
+
+49
+00:03:13,647 --> 00:03:14,007
+pôs.
+
+50
+00:03:14,007 --> 00:03:16,941
+Um componente movido, tudo o resto defendido —
+
+51
+00:03:16,941 --> 00:03:19,876
+essa contenção é todo o carácter do modo.
+
+52
+00:03:19,876 --> 00:03:20,659
+Color.

@@ -1,0 +1,215 @@
+1
+00:00:00,000 --> 00:00:04,315
+Hue muoveva l'intera identità di un colore in una volta;
+
+2
+00:00:04,315 --> 00:00:08,630
+Saturation è il fratello attento, e muove una sola cosa.
+
+3
+00:00:08,630 --> 00:00:14,261
+Lo sfondo conserva la sua tinta e la sua luminosità, esattamente com'erano.
+
+4
+00:00:14,261 --> 00:00:19,857
+Ciò che cambia è quanto colore porta: la sua saturazione viene reimpostata,
+
+5
+00:00:19,857 --> 00:00:23,587
+pixel per pixel, alla saturazione del livello superiore.
+
+6
+00:00:23,587 --> 00:00:27,642
+Una fotografia spenta sotto un poster vivido ne esce vivida;
+
+7
+00:00:27,642 --> 00:00:31,696
+la stessa fotografia sotto un velo grigio ne esce prosciugata.
+
+8
+00:00:31,696 --> 00:00:34,667
+Nient'altro viene negoziato — le forme dell'immagine,
+
+9
+00:00:34,667 --> 00:00:38,062
+la sua ombreggiatura e le sue tinte sopravvivono;
+
+10
+00:00:38,062 --> 00:00:40,609
+solo la loro intensità viene riassegnata.
+
+11
+00:00:41,220 --> 00:00:47,256
+La macchina è quella introdotta da Hue: gli stessi aiutanti del W 3 C,
+
+12
+00:00:47,256 --> 00:00:48,981
+eseguiti nella direzione opposta.
+
+13
+00:00:48,981 --> 00:00:52,448
+La saturazione, nella specifica, è lo scarto di un colore —
+
+14
+00:00:52,448 --> 00:00:55,916
+il suo canale più forte meno il suo canale più debole.
+
+15
+00:00:55,916 --> 00:00:59,589
+Impostare la saturazione ricostruisce il colore dello sfondo in modo
+
+16
+00:00:59,589 --> 00:01:03,262
+che il suo scarto eguagli lo scarto del livello superiore,
+
+17
+00:01:03,262 --> 00:01:06,568
+allungando o stringendo i suoi canali mantenendone le proporzioni.
+
+18
+00:01:06,568 --> 00:01:11,252
+Impostare la luminosità ripristina poi la luminosità propria dello sfondo, in modo
+
+19
+00:01:11,252 --> 00:01:15,937
+che il colore ricostruito sieda esattamente alla luminosità da cui è partito.
+
+20
+00:01:15,937 --> 00:01:17,648
+Assemblato, Saturation è questo:
+
+21
+00:01:17,648 --> 00:01:21,926
+impostare la saturazione dello sfondo alla saturazione del livello superiore,
+
+22
+00:01:21,926 --> 00:01:26,633
+poi impostare la luminosità del risultato a quella propria dello sfondo.
+
+23
+00:01:27,352 --> 00:01:32,757
+Non c'è un colore neutro nemmeno qui — la neutralità è una relazione,
+
+24
+00:01:32,757 --> 00:01:34,004
+non una vernice.
+
+25
+00:01:34,004 --> 00:01:36,736
+Un livello superiore non cambia nulla solo
+
+26
+00:01:36,736 --> 00:01:41,418
+quando la sua saturazione eguaglia già quella dello sfondo, pixel per pixel;
+
+27
+00:01:41,418 --> 00:01:42,589
+un livello superiore
+
+28
+00:01:42,589 --> 00:01:46,491
+che porta la mappa di saturazione propria dell'immagine è l'identità,
+
+29
+00:01:46,491 --> 00:01:49,222
+e niente di più semplice lo è.
+
+30
+00:01:49,222 --> 00:01:53,236
+Gli estremi sono le dimostrazioni firma: un livello superiore grigio,
+
+31
+00:01:53,236 --> 00:01:55,644
+con la sua saturazione a zero,
+
+32
+00:01:55,644 --> 00:02:00,461
+prosciuga lo sfondo in scala di grigi piatta alla sua stessa luminosità.
+
+33
+00:02:00,461 --> 00:02:03,619
+Un livello superiore completamente saturo fa l'inverso,
+
+34
+00:02:03,619 --> 00:02:09,031
+spingendo ogni colore dello sfondo a piena saturazione mentre la sua luminosità
+
+35
+00:02:09,031 --> 00:02:09,482
+tiene.
+
+36
+00:02:09,482 --> 00:02:13,690
+Un avvertimento onesto: quando quella spinta forza un canale fuori dall'intervallo,
+
+37
+00:02:13,690 --> 00:02:18,280
+il passaggio di ritaglio della specifica piega leggermente la tinta per riportarlo
+
+38
+00:02:18,280 --> 00:02:23,635
+indietro — la piena saturazione si compra con piccoli spostamenti di tinta ai bordi.
+
+39
+00:02:24,398 --> 00:02:28,035
+Photoshop archivia Saturation accanto a Hue nel gruppo dei componenti,
+
+40
+00:02:28,035 --> 00:02:33,855
+e il web e P D F lo contengono dalla stessa specifica del W 3 C.
+
+41
+00:02:33,855 --> 00:02:38,231
+Photoshop lo offre anche in modalità a trentadue bit —
+
+42
+00:02:38,231 --> 00:02:43,920
+Saturation sta nella stessa lista a trentadue bit di Hue, Color e Luminosity.
+
+43
+00:02:43,920 --> 00:02:47,130
+La sua misura di saturazione è uno scarto puro,
+
+44
+00:02:47,130 --> 00:02:49,984
+il canale più forte meno il più debole,
+
+45
+00:02:49,984 --> 00:02:53,551
+preso sui valori che lo spazio di lavoro fornisce —
+
+46
+00:02:53,551 --> 00:02:58,544
+quindi un livello può contare come più saturo in un editor codificato in gamma
+
+47
+00:02:58,544 --> 00:03:01,398
+che lo stesso livello misurato in luce lineare.
+
+48
+00:03:01,398 --> 00:03:05,983
+Nei dati H D R quello scarto può superare uno del tutto,
+
+49
+00:03:05,983 --> 00:03:08,658
+e il passaggio di ritaglio lavora costantemente,
+
+50
+00:03:08,658 --> 00:03:13,243
+riportando indietro i canali eccedenti mentre tiene la luminosità dove lo sfondo
+
+51
+00:03:13,243 --> 00:03:14,007
+l'ha messa.
+
+52
+00:03:14,007 --> 00:03:16,941
+Un componente mosso, tutto il resto difeso —
+
+53
+00:03:16,941 --> 00:03:19,876
+quella misura è tutto il carattere del modo.
+
+54
+00:03:19,876 --> 00:03:20,659
+Color.

@@ -1,0 +1,231 @@
+1
+00:00:10,000 --> 00:00:13,674
+Hue moved a color's whole identity at once;
+
+2
+00:00:13,674 --> 00:00:18,630
+saturation is the careful sibling, and it moves only one thing.
+
+3
+00:00:18,630 --> 00:00:21,804
+The backdrop keeps its own hue and its own luminosity,
+
+4
+00:00:21,804 --> 00:00:24,261
+exactly as they were.
+
+5
+00:00:24,261 --> 00:00:29,130
+What changes is how much color it carries: its saturation is re-set,
+
+6
+00:00:29,130 --> 00:00:33,587
+pixel by pixel, to the saturation of the top layer.
+
+7
+00:00:33,587 --> 00:00:37,587
+A muted photograph under a vivid poster comes out vivid;
+
+8
+00:00:37,587 --> 00:00:41,696
+the same photograph under a gray veil comes out drained.
+
+9
+00:00:41,696 --> 00:00:45,348
+Nothing else is negotiated — the picture's shapes,
+
+10
+00:00:45,348 --> 00:00:50,609
+its shading and its hues survive; only their intensity is reassigned.
+
+11
+00:00:51,220 --> 00:00:54,394
+The machinery is the one hue introduced:
+
+12
+00:00:54,394 --> 00:00:58,981
+the same W3C helpers, run in the opposite direction.
+
+13
+00:00:58,981 --> 00:01:02,742
+Saturation, in the spec, is a color's spread —
+
+14
+00:01:02,742 --> 00:01:05,916
+its strongest channel minus its weakest.
+
+15
+00:01:05,916 --> 00:01:08,720
+Set saturation rebuilds the backdrop color
+
+16
+00:01:08,720 --> 00:01:12,068
+so its spread equals the top layer's spread,
+
+17
+00:01:12,068 --> 00:01:14,198
+stretching or squeezing its channels
+
+18
+00:01:14,198 --> 00:01:16,568
+while keeping their proportions.
+
+19
+00:01:16,568 --> 00:01:20,742
+Set luminosity then restores the backdrop's own luminosity,
+
+20
+00:01:20,742 --> 00:01:25,937
+so the rebuilt color sits at exactly the brightness it started with.
+
+21
+00:01:25,937 --> 00:01:28,524
+Assembled, saturation is this:
+
+22
+00:01:28,524 --> 00:01:32,807
+set the backdrop's saturation to the top layer's saturation,
+
+23
+00:01:32,807 --> 00:01:36,633
+then set the result's luminosity to the backdrop's own.
+
+24
+00:01:37,352 --> 00:01:40,439
+There is no neutral color here either —
+
+25
+00:01:40,439 --> 00:01:44,004
+neutrality is a relationship, not a paint.
+
+26
+00:01:44,004 --> 00:01:46,504
+A top layer changes nothing only
+
+27
+00:01:46,504 --> 00:01:49,830
+when its saturation already matches the backdrop's,
+
+28
+00:01:49,830 --> 00:01:51,787
+pixel for pixel;
+
+29
+00:01:51,787 --> 00:01:55,613
+a top layer carrying the picture's own saturation map is the
+
+30
+00:01:55,613 --> 00:01:59,222
+identity, and nothing simpler is.
+
+31
+00:01:59,222 --> 00:02:03,613
+The extremes are the signature demos: a gray top layer,
+
+32
+00:02:03,613 --> 00:02:05,395
+its saturation zero,
+
+33
+00:02:05,395 --> 00:02:10,461
+drains the backdrop to plain grayscale at its own luminosity.
+
+34
+00:02:10,461 --> 00:02:13,417
+A fully saturated top does the reverse,
+
+35
+00:02:13,417 --> 00:02:16,787
+pushing every backdrop color to full saturation
+
+36
+00:02:16,787 --> 00:02:19,482
+while its luminosity holds.
+
+37
+00:02:19,482 --> 00:02:21,461
+One honest caveat:
+
+38
+00:02:21,461 --> 00:02:24,874
+when that push forces a channel out of range,
+
+39
+00:02:24,874 --> 00:02:29,743
+the spec's clipping step bends the hue slightly to bring it back —
+
+40
+00:02:29,743 --> 00:02:33,635
+full saturation is bought with small hue shifts at the edges.
+
+41
+00:02:34,398 --> 00:02:38,485
+Photoshop files saturation beside hue in the component group,
+
+42
+00:02:38,485 --> 00:02:43,855
+and the web and PDF carry it from the same W3C spec.
+
+43
+00:02:43,855 --> 00:02:47,681
+Photoshop offers it in thirty-two-bit mode as well —
+
+44
+00:02:47,681 --> 00:02:51,855
+saturation stands on the same thirty-two-bit list as hue,
+
+45
+00:02:51,855 --> 00:02:53,920
+color and luminosity.
+
+46
+00:02:53,920 --> 00:02:56,941
+Its saturation measure is a pure spread,
+
+47
+00:02:56,941 --> 00:02:59,289
+strongest channel minus weakest,
+
+48
+00:02:59,289 --> 00:03:02,507
+taken on whatever values the working space provides —
+
+49
+00:03:02,507 --> 00:03:04,485
+so a layer can count
+
+50
+00:03:04,485 --> 00:03:08,572
+as more saturated in a gamma-encoded editor than the
+
+51
+00:03:08,572 --> 00:03:11,398
+same layer measured in linear light.
+
+52
+00:03:11,398 --> 00:03:15,289
+In HDR data that spread can exceed one entirely,
+
+53
+00:03:15,289 --> 00:03:18,376
+and the clipping step works constantly,
+
+54
+00:03:18,376 --> 00:03:20,202
+pulling overshot channels back
+
+55
+00:03:20,202 --> 00:03:24,007
+while holding luminosity where the backdrop put it.
+
+56
+00:03:24,007 --> 00:03:27,398
+One component moved, everything else defended —
+
+57
+00:03:27,398 --> 00:03:29,876
+that restraint is the mode's whole character.
+
+58
+00:03:29,876 --> 00:03:30,659
+Color.
