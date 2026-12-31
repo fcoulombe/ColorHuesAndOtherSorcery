@@ -441,7 +441,8 @@ def beat3(t):
     else:
         doubled = np.where(T < 0.5, 2.0 * T, 2.0 * T - 1.0)
         res = pin()
-        picked = (np.abs(res - doubled) < 1e-6) & (np.abs(doubled - B) > 1e-6)
+        picked = ((np.abs(res - doubled) < 1e-6)
+                  & (np.abs(doubled - B) > 1e-6)).any(axis=2)
         disp = B * 0.45
         disp[picked] = (1.0, 0.78, 0.30)
         full_plate(im, disp)
