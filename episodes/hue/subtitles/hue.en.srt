@@ -1,0 +1,255 @@
+1
+00:00:00,000 --> 00:00:04,565
+Divide still worked channel by channel — a ratio taken in red,
+
+2
+00:00:04,565 --> 00:00:08,304
+in green, in blue, each minding its own business.
+
+3
+00:00:08,304 --> 00:00:10,652
+Hue ends that arrangement.
+
+4
+00:00:10,652 --> 00:00:11,674
+From here on,
+
+5
+00:00:11,674 --> 00:00:15,478
+the modes on this shelf read the whole color at once,
+
+6
+00:00:15,478 --> 00:00:20,478
+because the things they move — hue, saturation, luminosity —
+
+7
+00:00:20,478 --> 00:00:23,130
+are properties of a color as a whole,
+
+8
+00:00:23,130 --> 00:00:25,739
+never of one channel alone.
+
+9
+00:00:25,739 --> 00:00:29,913
+Hue takes its hue and its saturation from the top layer,
+
+10
+00:00:29,913 --> 00:00:32,609
+and its luminosity from the backdrop.
+
+11
+00:00:32,609 --> 00:00:36,239
+The picture keeps its own pattern of light and dark,
+
+12
+00:00:36,239 --> 00:00:39,065
+and wears the top layer's color character instead.
+
+13
+00:00:39,872 --> 00:00:43,589
+The W3C spec builds the mode from two helpers,
+
+14
+00:00:43,589 --> 00:00:46,089
+and the helpers do the surgery.
+
+15
+00:00:46,089 --> 00:00:49,894
+Luminosity is a weighted sum of the three channels —
+
+16
+00:00:49,894 --> 00:00:52,437
+the old Rec.601 weights —
+
+17
+00:00:52,437 --> 00:00:55,959
+and saturation is the spread between a color's strongest
+
+18
+00:00:55,959 --> 00:00:58,111
+and weakest channels.
+
+19
+00:00:58,111 --> 00:01:00,372
+Set saturation rebuilds a color
+
+20
+00:01:00,372 --> 00:01:04,220
+so its spread becomes whatever value it is handed,
+
+21
+00:01:04,220 --> 00:01:06,394
+stretching or squeezing its channels
+
+22
+00:01:06,394 --> 00:01:08,807
+while keeping their proportions.
+
+23
+00:01:08,807 --> 00:01:13,155
+Set luminosity then shifts the rebuilt color until its weighted
+
+24
+00:01:13,155 --> 00:01:17,676
+sum matches the target, and a clipping step pulls any channel
+
+25
+00:01:17,676 --> 00:01:20,720
+that escaped the range back inside.
+
+26
+00:01:20,720 --> 00:01:23,872
+Assembled, hue is exactly that:
+
+27
+00:01:23,872 --> 00:01:27,742
+set the top color's saturation to the backdrop's saturation,
+
+28
+00:01:27,742 --> 00:01:31,937
+then set the result's luminosity to the backdrop's luminosity.
+
+29
+00:01:32,570 --> 00:01:37,092
+Ask this mode for a neutral color, and it answers honestly:
+
+30
+00:01:37,092 --> 00:01:40,505
+there is none — no single color, anyway.
+
+31
+00:01:40,505 --> 00:01:44,157
+A gray top layer has no saturation to give,
+
+32
+00:01:44,157 --> 00:01:48,396
+so hue lays the backdrop's luminosity down as plain gray,
+
+33
+00:01:48,396 --> 00:01:52,722
+and every trace of the picture's own color is gone.
+
+34
+00:01:52,722 --> 00:01:54,787
+Run it over a gray backdrop instead,
+
+35
+00:01:54,787 --> 00:01:58,461
+and hue does nothing at all: the top color,
+
+36
+00:01:58,461 --> 00:02:00,505
+handed a saturation of zero,
+
+37
+00:02:00,505 --> 00:02:04,092
+collapses to gray at the backdrop's luminosity,
+
+38
+00:02:04,092 --> 00:02:07,766
+and the backdrop shows through unchanged.
+
+39
+00:02:07,766 --> 00:02:12,113
+So hue neither darkens nor lightens in any simple sense —
+
+40
+00:02:12,113 --> 00:02:14,396
+the luminosity never moves;
+
+41
+00:02:14,396 --> 00:02:17,548
+only the color character is transplanted.
+
+42
+00:02:17,548 --> 00:02:21,635
+That is its everyday work: recoloring a shaded object,
+
+43
+00:02:21,635 --> 00:02:25,592
+or shifting a photograph's palette, while every shadow
+
+44
+00:02:25,592 --> 00:02:28,918
+and highlight stays exactly where the backdrop put it.
+
+45
+00:02:29,615 --> 00:02:32,789
+Photoshop files hue with the other component modes,
+
+46
+00:02:32,789 --> 00:02:34,985
+and the web carries it too —
+
+47
+00:02:34,985 --> 00:02:38,615
+hue is written into the W3C blending spec,
+
+48
+00:02:38,615 --> 00:02:41,854
+and into the PDF blend set.
+
+49
+00:02:41,854 --> 00:02:45,637
+Photoshop also offers hue in its thirty-two-bit mode,
+
+50
+00:02:45,637 --> 00:02:50,985
+on the same short list as saturation, color and luminosity.
+
+51
+00:02:50,985 --> 00:02:53,485
+The luminosity weights never change —
+
+52
+00:02:53,485 --> 00:02:56,289
+they are the Rec.601 luma weights,
+
+53
+00:02:56,289 --> 00:03:00,441
+applied to whatever channels the working space hands over —
+
+54
+00:03:00,441 --> 00:03:03,311
+but the sums they produce do,
+
+55
+00:03:03,311 --> 00:03:07,354
+so the same two layers can take a different luminosity in a
+
+56
+00:03:07,354 --> 00:03:11,376
+gamma-encoded editor than in a linear pipeline.
+
+57
+00:03:11,376 --> 00:03:15,441
+In HDR data the clipping step earns its keep:
+
+58
+00:03:15,441 --> 00:03:19,745
+channels pushed above one are exactly what its upper pin was
+
+59
+00:03:19,745 --> 00:03:20,854
+written for,
+
+60
+00:03:20,854 --> 00:03:24,593
+so overshot colors are pulled back toward the backdrop's
+
+61
+00:03:24,593 --> 00:03:27,354
+luminosity instead of escaping.
+
+62
+00:03:27,354 --> 00:03:31,245
+Two helpers, three channels decided together, every pixel —
+
+63
+00:03:31,245 --> 00:03:34,789
+that is the non-separable bargain.
+
+64
+00:03:34,789 --> 00:03:35,267
+Saturation.

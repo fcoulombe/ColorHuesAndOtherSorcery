@@ -1,0 +1,215 @@
+1
+00:00:00,000 --> 00:00:05,536
+Divide lavorava ancora canale per canale — un rapporto preso nel rosso, nel verde,
+
+2
+00:00:05,536 --> 00:00:08,304
+nel blu, ciascuno intento ai propri affari.
+
+3
+00:00:08,304 --> 00:00:10,652
+Hue pone fine a quell'accordo.
+
+4
+00:00:10,652 --> 00:00:16,768
+Da qui in avanti, i modi su questo scaffale leggono l'intero colore in una volta,
+
+5
+00:00:16,768 --> 00:00:20,438
+perché ciò che muovono — tinta, saturazione, luminosità —
+
+6
+00:00:20,438 --> 00:00:25,739
+sono proprietà di un colore nel suo insieme, mai di un solo canale.
+
+7
+00:00:25,739 --> 00:00:30,319
+Hue prende la sua tinta e la sua saturazione dal livello superiore,
+
+8
+00:00:30,319 --> 00:00:32,609
+e la sua luminosità dallo sfondo.
+
+9
+00:00:32,609 --> 00:00:35,837
+L'immagine conserva il suo motivo di luce e buio,
+
+10
+00:00:35,837 --> 00:00:39,065
+e indossa invece il carattere cromatico del livello superiore.
+
+11
+00:00:39,872 --> 00:00:44,224
+La specifica del W 3 C costruisce il modo a partire da due aiutanti,
+
+12
+00:00:44,224 --> 00:00:46,089
+e gli aiutanti fanno la chirurgia.
+
+13
+00:00:46,089 --> 00:00:49,428
+La luminosità è una somma ponderata dei tre canali —
+
+14
+00:00:49,428 --> 00:00:52,100
+i vecchi pesi Rec. sei zero uno —
+
+15
+00:00:52,100 --> 00:00:55,773
+e la saturazione è lo scarto tra il canale più forte
+
+16
+00:00:55,773 --> 00:00:58,111
+e quello più debole di un colore.
+
+17
+00:00:58,111 --> 00:01:01,167
+Impostare la saturazione ricostruisce un colore in modo
+
+18
+00:01:01,167 --> 00:01:05,369
+che il suo scarto diventi il valore che gli viene consegnato,
+
+19
+00:01:05,369 --> 00:01:08,807
+allungando o stringendo i suoi canali mantenendone le proporzioni.
+
+20
+00:01:08,807 --> 00:01:14,101
+Impostare la luminosità sposta poi il colore ricostruito finché la sua somma
+
+21
+00:01:14,101 --> 00:01:15,866
+ponderata non eguaglia l'obiettivo,
+
+22
+00:01:15,866 --> 00:01:20,720
+e un passaggio di ritaglio riporta dentro qualsiasi canale sfuggito all'intervallo.
+
+23
+00:01:20,720 --> 00:01:22,963
+Assemblato, Hue è esattamente questo:
+
+24
+00:01:22,963 --> 00:01:27,450
+impostare la saturazione del colore superiore alla saturazione dello sfondo,
+
+25
+00:01:27,450 --> 00:01:31,937
+poi impostare la luminosità del risultato alla luminosità dello sfondo.
+
+26
+00:01:32,570 --> 00:01:38,237
+Chiedi a questo modo un colore neutro, e risponde onestamente: non ce n'è nessuno —
+
+27
+00:01:38,237 --> 00:01:40,505
+nessun singolo colore, in ogni caso.
+
+28
+00:01:40,505 --> 00:01:44,431
+Un livello superiore grigio non ha saturazione da dare,
+
+29
+00:01:44,431 --> 00:01:48,795
+quindi Hue depone la luminosità dello sfondo come grigio piatto,
+
+30
+00:01:48,795 --> 00:01:52,722
+e ogni traccia del colore proprio dell'immagine è sparita.
+
+31
+00:01:52,722 --> 00:01:58,648
+Passalo invece su uno sfondo grigio, e Hue non fa nulla del tutto:
+
+32
+00:01:58,648 --> 00:02:02,295
+il colore superiore, ricevendo una saturazione di zero,
+
+33
+00:02:02,295 --> 00:02:07,766
+collassa in grigio alla luminosità dello sfondo, e lo sfondo traspare immutato.
+
+34
+00:02:07,766 --> 00:02:12,444
+Quindi Hue non scurisce né schiarisce in alcun senso semplice —
+
+35
+00:02:12,444 --> 00:02:17,548
+la luminosità non si muove mai; solo il carattere cromatico viene trapiantato.
+
+36
+00:02:17,548 --> 00:02:21,338
+È il suo lavoro quotidiano: ricolorare un oggetto in ombra,
+
+37
+00:02:21,338 --> 00:02:23,991
+o spostare la tavolozza di una fotografia,
+
+38
+00:02:23,991 --> 00:02:28,918
+mentre ogni ombra e ogni luce resta esattamente dove lo sfondo l'ha messa.
+
+39
+00:02:29,615 --> 00:02:35,375
+Photoshop archivia Hue con gli altri modi a componenti, e anche il web lo contiene —
+
+40
+00:02:35,375 --> 00:02:41,854
+Hue è scritto nella specifica di fusione del W 3 C, e nell'insieme di fusione P D F.
+
+41
+00:02:41,854 --> 00:02:46,660
+Photoshop offre Hue anche nella sua modalità a trentadue bit,
+
+42
+00:02:46,660 --> 00:02:50,985
+nella stessa breve lista di Saturation, Color e Luminosity.
+
+43
+00:02:50,985 --> 00:02:57,405
+I pesi di luminosità non cambiano mai — sono i pesi di luminanza Rec. sei zero uno,
+
+44
+00:02:57,405 --> 00:03:03,446
+applicati ai canali che lo spazio di lavoro consegna — ma le somme che producono sì,
+
+45
+00:03:03,446 --> 00:03:08,355
+quindi gli stessi due livelli possono prendere una luminosità diversa in un editor
+
+46
+00:03:08,355 --> 00:03:11,376
+codificato in gamma che in una pipeline lineare.
+
+47
+00:03:11,376 --> 00:03:16,347
+Nei dati H D R il passaggio di ritaglio si guadagna il suo posto:
+
+48
+00:03:16,347 --> 00:03:22,028
+i canali spinti sopra uno sono esattamente ciò per cui è stato scritto il suo limite
+
+49
+00:03:22,028 --> 00:03:22,383
+superiore,
+
+50
+00:03:22,383 --> 00:03:26,644
+quindi i colori eccedenti vengono riportati verso la luminosità dello sfondo invece
+
+51
+00:03:26,644 --> 00:03:27,354
+di sfuggire.
+
+52
+00:03:27,354 --> 00:03:31,815
+Due aiutanti, tre canali decisi insieme, ogni pixel —
+
+53
+00:03:31,815 --> 00:03:34,789
+è questo il patto non separabile.
+
+54
+00:03:34,789 --> 00:03:35,267
+Saturation.

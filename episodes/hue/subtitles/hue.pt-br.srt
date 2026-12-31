@@ -1,0 +1,215 @@
+1
+00:00:00,000 --> 00:00:05,284
+Divide ainda trabalhava canal por canal — uma razão tomada no vermelho, no verde,
+
+2
+00:00:05,284 --> 00:00:08,304
+no azul, cada um cuidando da própria vida.
+
+3
+00:00:08,304 --> 00:00:10,652
+Hue encerra esse arranjo.
+
+4
+00:00:10,652 --> 00:00:16,361
+Daqui em diante, os modos desta prateleira leem a cor inteira de uma vez,
+
+5
+00:00:16,361 --> 00:00:20,438
+porque o que eles movem — tom, saturação, luminosidade —
+
+6
+00:00:20,438 --> 00:00:25,739
+são propriedades de uma cor como um todo, nunca de um único canal.
+
+7
+00:00:25,739 --> 00:00:32,609
+Hue pega seu tom e sua saturação da camada superior, e sua luminosidade do fundo.
+
+8
+00:00:32,609 --> 00:00:35,544
+A imagem mantém seu próprio padrão de luz e sombra,
+
+9
+00:00:35,544 --> 00:00:39,065
+e veste em seu lugar o caráter de cor da camada superior.
+
+10
+00:00:39,872 --> 00:00:44,224
+A especificação do W 3 C constrói o modo a partir de dois ajudantes,
+
+11
+00:00:44,224 --> 00:00:46,089
+e os ajudantes fazem a cirurgia.
+
+12
+00:00:46,089 --> 00:00:49,428
+A luminosidade é uma soma ponderada dos três canais —
+
+13
+00:00:49,428 --> 00:00:52,100
+os antigos pesos Rec. seis zero um —
+
+14
+00:00:52,100 --> 00:00:58,111
+e a saturação é a diferença entre o canal mais forte e o mais fraco de uma cor.
+
+15
+00:00:58,111 --> 00:01:03,657
+Definir a saturação reconstrói uma cor para que sua diferença se torne o valor
+
+16
+00:01:03,657 --> 00:01:05,241
+que lhe é entregue,
+
+17
+00:01:05,241 --> 00:01:08,807
+esticando ou apertando seus canais enquanto mantém suas proporções.
+
+18
+00:01:08,807 --> 00:01:12,056
+Definir a luminosidade então desloca a cor reconstruída até
+
+19
+00:01:12,056 --> 00:01:14,944
+que sua soma ponderada combine com o alvo,
+
+20
+00:01:14,944 --> 00:01:20,720
+e uma etapa de corte traz de volta para dentro qualquer canal que escapou da faixa.
+
+21
+00:01:20,720 --> 00:01:22,723
+Montado, Hue é exatamente isso:
+
+22
+00:01:22,723 --> 00:01:27,129
+definir a saturação da cor superior para a saturação do fundo,
+
+23
+00:01:27,129 --> 00:01:31,937
+e depois definir a luminosidade do resultado para a luminosidade do fundo.
+
+24
+00:01:32,570 --> 00:01:38,615
+Peça a este modo uma cor neutra, e ele responde com honestidade: não há nenhuma —
+
+25
+00:01:38,615 --> 00:01:40,505
+nenhuma cor única, pelo menos.
+
+26
+00:01:40,505 --> 00:01:44,431
+Uma camada superior cinza não tem saturação para dar,
+
+27
+00:01:44,431 --> 00:01:48,795
+então Hue deposita a luminosidade do fundo como cinza puro,
+
+28
+00:01:48,795 --> 00:01:52,722
+e todo vestígio da cor própria da imagem some.
+
+29
+00:01:52,722 --> 00:01:59,801
+Passe-o, em vez disso, sobre um fundo cinza, e Hue não faz nada: a cor superior,
+
+30
+00:01:59,801 --> 00:02:05,553
+ao receber uma saturação de zero, colapsa para cinza na luminosidade do fundo,
+
+31
+00:02:05,553 --> 00:02:07,766
+e o fundo aparece inalterado.
+
+32
+00:02:07,766 --> 00:02:12,444
+Então Hue nem escurece nem clareia em nenhum sentido simples —
+
+33
+00:02:12,444 --> 00:02:17,548
+a luminosidade nunca se move; apenas o caráter de cor é transplantado.
+
+34
+00:02:17,548 --> 00:02:21,076
+Esse é seu trabalho cotidiano: recolorir um objeto sombreado,
+
+35
+00:02:21,076 --> 00:02:23,821
+ou deslocar a paleta de uma fotografia,
+
+36
+00:02:23,821 --> 00:02:28,918
+enquanto cada sombra e cada realce permanece exatamente onde o fundo o colocou.
+
+37
+00:02:29,615 --> 00:02:33,015
+O Photoshop arquiva Hue com os outros modos de componentes,
+
+38
+00:02:33,015 --> 00:02:39,134
+e a web também o contém — Hue está escrito na especificação de mesclagem do W 3 C,
+
+39
+00:02:39,134 --> 00:02:41,854
+e no conjunto de mesclagem P D F.
+
+40
+00:02:41,854 --> 00:02:47,250
+O Photoshop também oferece Hue em seu modo de trinta e dois bits,
+
+41
+00:02:47,250 --> 00:02:50,985
+na mesma lista curta que Saturation, Color e Luminosity.
+
+42
+00:02:50,985 --> 00:02:56,917
+Os pesos de luminosidade nunca mudam — são os pesos de luminância Rec. seis zero um,
+
+43
+00:02:56,917 --> 00:03:00,625
+aplicados aos canais que o espaço de trabalho entregar —
+
+44
+00:03:00,625 --> 00:03:03,220
+mas as somas que eles produzem mudam,
+
+45
+00:03:03,220 --> 00:03:08,040
+então as duas mesmas camadas podem assumir uma luminosidade diferente em um editor
+
+46
+00:03:08,040 --> 00:03:11,376
+codificado em gama do que em um pipeline linear.
+
+47
+00:03:11,376 --> 00:03:15,637
+Nos dados H D R a etapa de corte ganha seu sustento:
+
+48
+00:03:15,637 --> 00:03:18,833
+canais empurrados acima de um são exatamente aquilo para
+
+49
+00:03:18,833 --> 00:03:20,963
+que seu limite superior foi escrito,
+
+50
+00:03:20,963 --> 00:03:26,289
+então as cores excedidas são puxadas de volta em direção à luminosidade do fundo em
+
+51
+00:03:26,289 --> 00:03:27,354
+vez de escapar.
+
+52
+00:03:27,354 --> 00:03:31,815
+Dois ajudantes, três canais decididos juntos, cada pixel —
+
+53
+00:03:31,815 --> 00:03:34,789
+esse é o acordo não separável.
+
+54
+00:03:34,789 --> 00:03:35,267
+Saturation.
