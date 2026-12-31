@@ -1,0 +1,187 @@
+1
+00:00:00,000 --> 00:00:03,296
+Exclusion ammorbidiva Difference con un termine di prodotto;
+
+2
+00:00:03,296 --> 00:00:08,239
+Subtract toglie l'ammorbidimento e fa esattamente ciò che dice il suo nome.
+
+3
+00:00:08,239 --> 00:00:13,457
+Prendi lo sfondo, canale per canale, e sottrai da esso il colore superiore.
+
+4
+00:00:13,457 --> 00:00:17,001
+Tutto ciò che cadrebbe sotto zero si ferma a zero:
+
+5
+00:00:17,001 --> 00:00:21,609
+il risultato è lo sfondo meno il colore superiore, con pavimento al nero.
+
+6
+00:00:21,609 --> 00:00:24,662
+È tutta la formula — nessuna divisione,
+
+7
+00:00:24,662 --> 00:00:28,152
+nessun complemento e nessuna saldatura a metà strada.
+
+8
+00:00:28,152 --> 00:00:32,370
+Dove Exclusion teneva una parte di entrambi i livelli nella risposta,
+
+9
+00:00:32,370 --> 00:00:36,587
+Subtract tiene solo ciò che il colore superiore non può cancellare.
+
+10
+00:00:36,587 --> 00:00:40,478
+È l'aritmetica del togliere luce, e nient'altro.
+
+11
+00:00:41,307 --> 00:00:47,282
+Il nero è qui il colore neutro: un livello superiore nero non sottrae niente,
+
+12
+00:00:47,282 --> 00:00:49,416
+e lo sfondo passa intatto.
+
+13
+00:00:49,416 --> 00:00:51,644
+Il bianco è l'estremo opposto:
+
+14
+00:00:51,644 --> 00:00:56,546
+un livello superiore bianco sottrae un intero intervallo da ogni canale,
+
+15
+00:00:56,546 --> 00:00:59,220
+e il risultato è nero ovunque.
+
+16
+00:00:59,220 --> 00:01:04,393
+Uno sfondo al sessanta per cento sotto un colore superiore al venticinque per cento
+
+17
+00:01:04,393 --> 00:01:09,198
+atterra al trentacinque per cento — lo scarto tra i due colori, conservato.
+
+18
+00:01:09,198 --> 00:01:13,057
+Tra il nero e il bianco il modo scurisce soltanto,
+
+19
+00:01:13,057 --> 00:01:16,916
+perché sottrarre non può mai aggiungere luce a un canale.
+
+20
+00:01:16,916 --> 00:01:21,130
+Il pavimento a zero mangia tutto ciò che la sottrazione oltrepassa,
+
+21
+00:01:21,130 --> 00:01:23,812
+così le ombre profonde si schiacciano insieme
+
+22
+00:01:23,812 --> 00:01:26,111
+e il loro dettaglio semplicemente sparisce.
+
+23
+00:01:26,961 --> 00:01:30,831
+Il modo è separabile: ogni canale viene sottratto per conto suo,
+
+24
+00:01:30,831 --> 00:01:35,404
+quindi un livello superiore colorato tira i canali verso il basso di quantità
+
+25
+00:01:35,404 --> 00:01:38,570
+diverse, e le tinte si spostano mentre si scuriscono.
+
+26
+00:01:38,570 --> 00:01:44,881
+Subtract è un nativo di Photoshop, ed è anche uno dei metodi di fusione del P D F —
+
+27
+00:01:44,881 --> 00:01:49,200
+un passaporto che il suo stretto cugino Linear Burn non ha mai ottenuto.
+
+28
+00:01:49,200 --> 00:01:54,804
+La specifica del P D F scrive la stessa aritmetica per la strada lunga:
+
+29
+00:01:54,804 --> 00:02:00,809
+uno meno il minore tra uno e il complemento dello sfondo più il colore superiore.
+
+30
+00:02:00,809 --> 00:02:01,846
+Svolgi quell'espressione
+
+31
+00:02:01,846 --> 00:02:09,104
+e atterra esattamente sullo sfondo meno il colore superiore, con pavimento a zero —
+
+32
+00:02:09,104 --> 00:02:11,178
+due grafie, una sottrazione.
+
+33
+00:02:11,178 --> 00:02:15,352
+Anche gli editor che rispecchiano lo scaffale di Photoshop portano il modo,
+
+34
+00:02:15,352 --> 00:02:18,135
+mentre la specifica del web lo lascia fuori.
+
+35
+00:02:18,833 --> 00:02:23,434
+Nei dati lineari, la sottrazione semplice non deve scusarsi:
+
+36
+00:02:23,434 --> 00:02:27,014
+sottrarre luce da luce è aritmetica nativa,
+
+37
+00:02:27,014 --> 00:02:31,616
+senza nessuna costante del vecchio intervallo saldata nella formula.
+
+38
+00:02:31,616 --> 00:02:34,775
+Il pavimento a zero è l'unica violenza,
+
+39
+00:02:34,775 --> 00:02:39,290
+e le pipeline H D R spesso saltano anche quello.
+
+40
+00:02:39,290 --> 00:02:44,397
+La sottrazione senza pavimento è esattamente il modo in cui vengono calcolati i
+
+41
+00:02:44,397 --> 00:02:45,575
+matte di differenza,
+
+42
+00:02:45,575 --> 00:02:50,290
+dove una risposta negativa porta ancora informazione invece di essere buttata via.
+
+43
+00:02:50,290 --> 00:02:56,181
+Nonostante tutto, Photoshop non offre Subtract nella sua lista a trentadue bit,
+
+44
+00:02:56,181 --> 00:03:02,072
+quindi nell'editor il modo resta nel mondo codificato in cui è cresciuto.
+
+45
+00:03:02,072 --> 00:03:06,191
+Ciò che sopravvive è lo scurente più semplice dell'atlante:
+
+46
+00:03:06,191 --> 00:03:10,311
+togli il colore superiore, e tieni ciò che resta.
+
+47
+00:03:10,311 --> 00:03:10,876
+Divide.

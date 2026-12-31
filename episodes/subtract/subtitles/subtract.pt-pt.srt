@@ -1,0 +1,183 @@
+1
+00:00:00,000 --> 00:00:03,139
+Exclusion suavizava Difference com um termo de produto;
+
+2
+00:00:03,139 --> 00:00:08,239
+Subtract tira a suavização e faz exactamente aquilo que o seu nome diz.
+
+3
+00:00:08,239 --> 00:00:13,457
+Pegue-se no fundo, canal a canal, e subtraia-se-lhe a cor de cima.
+
+4
+00:00:13,457 --> 00:00:16,854
+Tudo o que cairia abaixo de zero pára em zero:
+
+5
+00:00:16,854 --> 00:00:21,609
+o resultado é o fundo menos a cor de cima, com chão no preto.
+
+6
+00:00:21,609 --> 00:00:28,152
+É a fórmula inteira — sem divisão, sem complemento e sem soldadura a meio caminho.
+
+7
+00:00:28,152 --> 00:00:31,986
+Onde Exclusion guardava uma parte das duas camadas na resposta,
+
+8
+00:00:31,986 --> 00:00:36,587
+Subtract guarda apenas aquilo que a cor de cima não consegue anular.
+
+9
+00:00:36,587 --> 00:00:40,478
+É a aritmética de tirar luz, e mais nada.
+
+10
+00:00:41,307 --> 00:00:47,388
+O preto é aqui a cor neutra: uma camada de cima preta não subtrai nada,
+
+11
+00:00:47,388 --> 00:00:49,416
+e o fundo atravessa intacto.
+
+12
+00:00:49,416 --> 00:00:51,594
+O branco é o extremo oposto:
+
+13
+00:00:51,594 --> 00:00:55,952
+uma camada de cima branca subtrai uma gama inteira de cada canal,
+
+14
+00:00:55,952 --> 00:00:59,220
+e o resultado é preto em todo o lado.
+
+15
+00:00:59,220 --> 00:01:03,273
+Um fundo a sessenta por cento sob uma cor de cima a vinte
+
+16
+00:01:03,273 --> 00:01:07,015
+e cinco por cento aterra nos trinta e cinco por cento —
+
+17
+00:01:07,015 --> 00:01:09,198
+o intervalo entre as duas cores, conservado.
+
+18
+00:01:09,198 --> 00:01:13,260
+Entre o preto e o branco, o modo só escurece,
+
+19
+00:01:13,260 --> 00:01:16,916
+porque subtrair nunca pode juntar luz a um canal.
+
+20
+00:01:16,916 --> 00:01:20,662
+O chão em zero come tudo o que a subtracção ultrapassa,
+
+21
+00:01:20,662 --> 00:01:25,429
+pelo que as sombras profundas se esmagam juntas e o seu detalhe desaparece pura
+
+22
+00:01:25,429 --> 00:01:26,111
+e simplesmente.
+
+23
+00:01:26,961 --> 00:01:31,314
+O modo é separável: cada canal é subtraído por si só, pelo
+
+24
+00:01:31,314 --> 00:01:36,393
+que uma camada de cima colorida puxa os canais para baixo em quantidades diferentes,
+
+25
+00:01:36,393 --> 00:01:38,570
+e os tons deslocam-se ao escurecer.
+
+26
+00:01:38,570 --> 00:01:45,302
+Subtract é um nativo do Photoshop, e é também um dos modos de mistura do P D F —
+
+27
+00:01:45,302 --> 00:01:49,200
+um passaporte que o seu primo próximo Linear Burn nunca obteve.
+
+28
+00:01:49,200 --> 00:01:54,230
+A especificação do P D F escreve a mesma aritmética pelo caminho longo:
+
+29
+00:01:54,230 --> 00:02:00,809
+um menos o menor de entre um e o complemento do fundo mais a cor de cima.
+
+30
+00:02:00,809 --> 00:02:07,120
+Desenvolva-se essa expressão e ela aterra exactamente no fundo menos a cor de cima,
+
+31
+00:02:07,120 --> 00:02:11,178
+com chão em zero — duas grafias, uma subtracção.
+
+32
+00:02:11,178 --> 00:02:14,808
+Os editores que espelham a prateleira do Photoshop também trazem o modo,
+
+33
+00:02:14,808 --> 00:02:18,135
+ao passo que a especificação da web o deixa de fora.
+
+34
+00:02:18,833 --> 00:02:24,040
+Em dados lineares, a subtracção simples não tem de pedir desculpa:
+
+35
+00:02:24,040 --> 00:02:27,355
+subtrair luz de luz é aritmética nativa,
+
+36
+00:02:27,355 --> 00:02:31,616
+sem nenhuma constante da gama antiga soldada na fórmula.
+
+37
+00:02:31,616 --> 00:02:34,847
+O chão em zero é a única violência,
+
+38
+00:02:34,847 --> 00:02:39,290
+e os pipelines H D R saltam muitas vezes até esse.
+
+39
+00:02:39,290 --> 00:02:42,432
+A subtracção sem chão é exactamente a forma
+
+40
+00:02:42,432 --> 00:02:45,182
+como os mattes de diferença são calculados,
+
+41
+00:02:45,182 --> 00:02:50,290
+onde uma resposta negativa ainda transporta informação em vez de ser deitada fora.
+
+42
+00:02:50,290 --> 00:02:57,022
+Apesar de tudo, o Photoshop não oferece Subtract na sua lista de trinta e dois bits,
+
+43
+00:02:57,022 --> 00:03:02,072
+pelo que no editor o modo fica no mundo codificado onde cresceu.
+
+44
+00:03:02,072 --> 00:03:05,995
+Aquilo que sobrevive é o escurecedor mais simples do atlas:
+
+45
+00:03:05,995 --> 00:03:10,311
+tire-se a cor de cima e fique-se com o que resta.
+
+46
+00:03:10,311 --> 00:03:10,876
+Divide.

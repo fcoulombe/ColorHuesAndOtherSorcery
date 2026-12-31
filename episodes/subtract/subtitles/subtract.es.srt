@@ -1,0 +1,187 @@
+1
+00:00:00,000 --> 00:00:03,296
+Exclusion suavizaba Difference con un término de producto;
+
+2
+00:00:03,296 --> 00:00:08,239
+Subtract quita el suavizado y hace exactamente lo que dice su nombre.
+
+3
+00:00:08,239 --> 00:00:13,457
+Toma el fondo, canal por canal, y réstale el color superior.
+
+4
+00:00:13,457 --> 00:00:16,854
+Todo lo que caería bajo cero se detiene en cero:
+
+5
+00:00:16,854 --> 00:00:21,609
+el resultado es el fondo menos el color superior, con suelo en el negro.
+
+6
+00:00:21,609 --> 00:00:24,688
+Esa es toda la fórmula — sin división,
+
+7
+00:00:24,688 --> 00:00:28,152
+sin complemento y sin soldadura en el punto medio.
+
+8
+00:00:28,152 --> 00:00:32,370
+Donde Exclusion guardaba una parte de ambas capas en la respuesta,
+
+9
+00:00:32,370 --> 00:00:36,587
+Subtract guarda solo lo que el color superior no puede cancelar.
+
+10
+00:00:36,587 --> 00:00:40,478
+Es la aritmética de quitar luz, y nada más.
+
+11
+00:00:41,307 --> 00:00:47,282
+El negro es aquí el color neutro: una capa superior negra no resta nada,
+
+12
+00:00:47,282 --> 00:00:49,416
+y el fondo pasa intacto.
+
+13
+00:00:49,416 --> 00:00:51,768
+El blanco es el extremo opuesto:
+
+14
+00:00:51,768 --> 00:00:56,082
+una capa superior blanca resta un rango completo de cada canal,
+
+15
+00:00:56,082 --> 00:00:59,220
+y el resultado es negro en todas partes.
+
+16
+00:00:59,220 --> 00:01:04,036
+Un fondo al sesenta por ciento bajo un color superior al veinticinco por ciento
+
+17
+00:01:04,036 --> 00:01:08,853
+aterriza al treinta y cinco por ciento — la brecha entre los dos colores,
+
+18
+00:01:08,853 --> 00:01:09,198
+conservada.
+
+19
+00:01:09,198 --> 00:01:13,260
+Entre el negro y el blanco el modo solo oscurece,
+
+20
+00:01:13,260 --> 00:01:16,916
+porque restar nunca puede añadir luz a un canal.
+
+21
+00:01:16,916 --> 00:01:21,329
+El suelo en cero se come todo lo que la resta sobrepasa,
+
+22
+00:01:21,329 --> 00:01:24,272
+así que las sombras profundas se aplastan juntas
+
+23
+00:01:24,272 --> 00:01:26,111
+y su detalle simplemente desaparece.
+
+24
+00:01:26,961 --> 00:01:31,182
+El modo es separable: cada canal se resta por su cuenta, así
+
+25
+00:01:31,182 --> 00:01:35,756
+que una capa superior coloreada tira de los canales hacia abajo en cantidades
+
+26
+00:01:35,756 --> 00:01:38,570
+distintas, y los tonos se desplazan al oscurecerse.
+
+27
+00:01:38,570 --> 00:01:40,696
+Subtract es un nativo de Photoshop,
+
+28
+00:01:40,696 --> 00:01:45,657
+y también es uno de los modos de fusión del P D F —
+
+29
+00:01:45,657 --> 00:01:49,200
+un pasaporte que su primo cercano Linear Burn nunca obtuvo.
+
+30
+00:01:49,200 --> 00:01:54,804
+La especificación del P D F escribe la misma aritmética por el camino largo:
+
+31
+00:01:54,804 --> 00:02:00,809
+uno menos el menor de uno y el complemento del fondo más el color superior.
+
+32
+00:02:00,809 --> 00:02:06,936
+Desarrolla esa expresión y aterriza exactamente en el fondo menos el color superior,
+
+33
+00:02:06,936 --> 00:02:11,178
+con suelo en cero — dos escrituras, una resta.
+
+34
+00:02:11,178 --> 00:02:14,973
+Los editores que reflejan el estante de Photoshop también llevan el modo,
+
+35
+00:02:14,973 --> 00:02:18,135
+mientras que la especificación de la web lo deja fuera.
+
+36
+00:02:18,833 --> 00:02:23,257
+En datos lineales, la resta simple no necesita disculpas:
+
+37
+00:02:23,257 --> 00:02:26,699
+restar luz de luz es aritmética nativa,
+
+38
+00:02:26,699 --> 00:02:31,616
+sin ninguna constante del rango antiguo soldada en la fórmula.
+
+39
+00:02:31,616 --> 00:02:34,685
+El suelo en cero es la única violencia,
+
+40
+00:02:34,685 --> 00:02:39,290
+y los flujos H D R a menudo se saltan incluso ese.
+
+41
+00:02:39,290 --> 00:02:45,248
+La resta sin suelo es exactamente cómo se calculan los mates de diferencia,
+
+42
+00:02:45,248 --> 00:02:50,290
+donde una respuesta negativa todavía lleva información en lugar de descartarse.
+
+43
+00:02:50,290 --> 00:02:56,371
+A pesar de todo, Photoshop no ofrece Subtract en su lista de treinta y dos bits,
+
+44
+00:02:56,371 --> 00:03:02,072
+así que en el editor el modo se queda en el mundo codificado donde creció.
+
+45
+00:03:02,072 --> 00:03:06,191
+Lo que sobrevive es el oscurecedor más simple del atlas:
+
+46
+00:03:06,191 --> 00:03:10,311
+quita el color superior y quédate con lo que queda.
+
+47
+00:03:10,311 --> 00:03:10,876
+Divide.

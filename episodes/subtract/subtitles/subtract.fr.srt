@@ -1,0 +1,195 @@
+1
+00:00:00,000 --> 00:00:03,469
+Exclusion adoucissait Difference avec un terme produit ;
+
+2
+00:00:03,469 --> 00:00:08,239
+Subtract retire l'adoucissement et fait exactement ce que son nom annonce.
+
+3
+00:00:08,239 --> 00:00:13,457
+Prenez l'arrière-plan, canal par canal, et soustrayez-en la couleur supérieure.
+
+4
+00:00:13,457 --> 00:00:17,339
+Tout ce qui tomberait sous zéro s'arrête à zéro :
+
+5
+00:00:17,339 --> 00:00:21,609
+le résultat est l'arrière-plan moins la couleur supérieure, planché au noir.
+
+6
+00:00:21,609 --> 00:00:25,535
+C'est toute la formule — aucune division, aucun complément,
+
+7
+00:00:25,535 --> 00:00:28,152
+et aucune soudure au point médian.
+
+8
+00:00:28,152 --> 00:00:32,201
+Là où Exclusion gardait une part des deux calques dans la réponse,
+
+9
+00:00:32,201 --> 00:00:36,587
+Subtract ne garde que ce que la couleur supérieure ne peut pas annuler.
+
+10
+00:00:36,587 --> 00:00:40,478
+C'est l'arithmétique du retrait de lumière, et rien d'autre.
+
+11
+00:00:41,307 --> 00:00:47,708
+Le noir est ici la couleur neutre : un calque supérieur noir ne soustrait rien,
+
+12
+00:00:47,708 --> 00:00:49,416
+et l'arrière-plan traverse intact.
+
+13
+00:00:49,416 --> 00:00:51,973
+Le blanc est l'extrême opposé :
+
+14
+00:00:51,973 --> 00:00:56,662
+un calque supérieur blanc soustrait une gamme entière de chaque canal,
+
+15
+00:00:56,662 --> 00:00:59,220
+et le résultat est noir partout.
+
+16
+00:00:59,220 --> 00:01:04,209
+Un arrière-plan à soixante pour cent sous une couleur supérieure à vingt-cinq pour
+
+17
+00:01:04,209 --> 00:01:09,198
+cent atterrit à trente-cinq pour cent — l'écart entre les deux couleurs, conservé.
+
+18
+00:01:09,198 --> 00:01:12,889
+Entre le noir et le blanc, le mode ne fait qu'assombrir,
+
+19
+00:01:12,889 --> 00:01:16,916
+parce que soustraire ne peut jamais ajouter de lumière à un canal.
+
+20
+00:01:16,916 --> 00:01:21,313
+Le plancher à zéro mange tout ce que la soustraction dépasse,
+
+21
+00:01:21,313 --> 00:01:23,712
+donc les ombres profondes s'écrasent ensemble
+
+22
+00:01:23,712 --> 00:01:26,111
+et leur détail disparaît tout simplement.
+
+23
+00:01:26,961 --> 00:01:31,314
+Le mode est séparable : chaque canal est soustrait de son côté,
+
+24
+00:01:31,314 --> 00:01:36,393
+donc un calque supérieur coloré tire les canaux vers le bas de montants différents,
+
+25
+00:01:36,393 --> 00:01:38,570
+et les teintes bougent en s'assombrissant.
+
+26
+00:01:38,570 --> 00:01:40,696
+Subtract est un natif de Photoshop,
+
+27
+00:01:40,696 --> 00:01:45,302
+et c'est aussi l'un des modes de fusion du P D F —
+
+28
+00:01:45,302 --> 00:01:49,200
+un passeport que son proche cousin Linear Burn n'a jamais obtenu.
+
+29
+00:01:49,200 --> 00:01:54,817
+La spécification du P D F écrit la même arithmétique par le long chemin :
+
+30
+00:01:54,817 --> 00:01:57,439
+un moins le plus petit de un
+
+31
+00:01:57,439 --> 00:02:00,809
+et du complément de l'arrière-plan plus la couleur supérieure.
+
+32
+00:02:00,809 --> 00:02:02,290
+Développez cette expression
+
+33
+00:02:02,290 --> 00:02:07,228
+et elle atterrit exactement sur l'arrière-plan moins la couleur supérieure,
+
+34
+00:02:07,228 --> 00:02:11,178
+planché à zéro — deux écritures, une soustraction.
+
+35
+00:02:11,178 --> 00:02:14,822
+Les éditeurs qui reflètent l'étagère de Photoshop portent aussi le mode,
+
+36
+00:02:14,822 --> 00:02:18,135
+tandis que la spécification du web le laisse de côté.
+
+37
+00:02:18,833 --> 00:02:23,626
+Dans les données linéaires, la soustraction simple n'a pas à s'excuser :
+
+38
+00:02:23,626 --> 00:02:28,020
+soustraire de la lumière de la lumière est une arithmétique native,
+
+39
+00:02:28,020 --> 00:02:31,616
+sans constante de l'ancienne gamme soudée dans la formule.
+
+40
+00:02:31,616 --> 00:02:35,026
+Le plancher à zéro est la seule violence,
+
+41
+00:02:35,026 --> 00:02:39,290
+et les pipelines H D R sautent souvent même celui-là.
+
+42
+00:02:39,290 --> 00:02:44,397
+La soustraction sans plancher est exactement la façon dont les mattes de différence
+
+43
+00:02:44,397 --> 00:02:45,182
+sont calculés,
+
+44
+00:02:45,182 --> 00:02:50,290
+là où une réponse négative porte encore de l'information au lieu d'être jetée.
+
+45
+00:02:50,290 --> 00:02:55,474
+Malgré tout, Photoshop n'offre pas Subtract dans sa liste trente-deux bits,
+
+46
+00:02:55,474 --> 00:03:02,072
+donc dans l'éditeur le mode reste dans le monde codé où il a grandi.
+
+47
+00:03:02,072 --> 00:03:06,603
+Ce qui survit est l'assombrisseur le plus simple de l'atlas :
+
+48
+00:03:06,603 --> 00:03:10,311
+retirez la couleur supérieure, et gardez ce qui reste.
+
+49
+00:03:10,311 --> 00:03:10,876
+Divide.

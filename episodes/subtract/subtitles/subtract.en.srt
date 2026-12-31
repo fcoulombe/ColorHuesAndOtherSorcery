@@ -1,0 +1,207 @@
+1
+00:00:00,000 --> 00:00:03,630
+Exclusion softened difference with a product term;
+
+2
+00:00:03,630 --> 00:00:08,239
+subtract drops the softening and does exactly what its name says.
+
+3
+00:00:08,239 --> 00:00:10,326
+Take the backdrop, channel by channel,
+
+4
+00:00:10,326 --> 00:00:13,457
+and subtract the top color from it.
+
+5
+00:00:13,457 --> 00:00:16,761
+Whatever would fall below zero stops at zero:
+
+6
+00:00:16,761 --> 00:00:21,609
+the result is the backdrop minus the top color, floored at black.
+
+7
+00:00:21,609 --> 00:00:25,109
+That is the whole formula — no division, no complement,
+
+8
+00:00:25,109 --> 00:00:28,152
+and no weld at the halfway point.
+
+9
+00:00:28,152 --> 00:00:31,783
+Where exclusion kept a share of both layers in the answer,
+
+10
+00:00:31,783 --> 00:00:36,587
+subtract keeps only what the top color cannot cancel.
+
+11
+00:00:36,587 --> 00:00:40,478
+It is the arithmetic of taking light away, and nothing else.
+
+12
+00:00:41,307 --> 00:00:45,872
+Black is the neutral color here: a black top layer subtracts nothing,
+
+13
+00:00:45,872 --> 00:00:49,416
+and the backdrop passes through untouched.
+
+14
+00:00:49,416 --> 00:00:51,959
+White is the opposite extreme:
+
+15
+00:00:51,959 --> 00:00:55,872
+a white top layer subtracts a full range from every channel,
+
+16
+00:00:55,872 --> 00:00:59,220
+and the result is black everywhere.
+
+17
+00:00:59,220 --> 00:01:03,720
+A backdrop at sixty percent under a top color at twenty-five
+
+18
+00:01:03,720 --> 00:01:05,720
+percent lands at thirty-five percent —
+
+19
+00:01:05,720 --> 00:01:09,198
+the gap between the two colors, kept.
+
+20
+00:01:09,198 --> 00:01:12,850
+Between black and white the mode only ever darkens,
+
+21
+00:01:12,850 --> 00:01:16,916
+because subtracting can never add light to a channel.
+
+22
+00:01:16,916 --> 00:01:21,437
+The floor at zero eats everything the subtraction overshoots,
+
+23
+00:01:21,437 --> 00:01:26,111
+so deep shadows crush together and their detail is simply gone.
+
+24
+00:01:26,961 --> 00:01:31,222
+The mode is separable: each channel is subtracted on its own,
+
+25
+00:01:31,222 --> 00:01:34,918
+so a colored top layer pulls the channels down by different
+
+26
+00:01:34,918 --> 00:01:38,570
+amounts, and hues shift as they darken.
+
+27
+00:01:38,570 --> 00:01:41,157
+Subtract is a Photoshop native,
+
+28
+00:01:41,157 --> 00:01:44,744
+and it is also one of the PDF blend modes —
+
+29
+00:01:44,744 --> 00:01:49,200
+a passport its close cousin linear burn never got.
+
+30
+00:01:49,200 --> 00:01:53,613
+The PDF specification writes the same arithmetic the long way
+
+31
+00:01:53,613 --> 00:01:56,635
+round: one minus the smaller of one
+
+32
+00:01:56,635 --> 00:02:00,809
+and the complement of the backdrop plus the top color.
+
+33
+00:02:00,809 --> 00:02:02,135
+Work that expression through
+
+34
+00:02:02,135 --> 00:02:06,787
+and it lands exactly on the backdrop minus the top color,
+
+35
+00:02:06,787 --> 00:02:11,178
+floored at zero — two spellings, one subtraction.
+
+36
+00:02:11,178 --> 00:02:15,222
+Editors that mirror Photoshop's shelf carry the mode too,
+
+37
+00:02:15,222 --> 00:02:18,135
+while the web's specification leaves it out.
+
+38
+00:02:18,833 --> 00:02:23,268
+In linear data, plain subtraction needs no apology:
+
+39
+00:02:23,268 --> 00:02:26,572
+subtracting light from light is native arithmetic,
+
+40
+00:02:26,572 --> 00:02:31,616
+with no constant from the old range welded into the formula.
+
+41
+00:02:31,616 --> 00:02:34,768
+The floor at zero is the only violence,
+
+42
+00:02:34,768 --> 00:02:39,290
+and HDR pipelines often skip even that.
+
+43
+00:02:39,290 --> 00:02:43,290
+The un-floored subtraction is exactly how difference mattes
+
+44
+00:02:43,290 --> 00:02:44,376
+are computed,
+
+45
+00:02:44,376 --> 00:02:48,616
+where a negative answer still carries information instead of
+
+46
+00:02:48,616 --> 00:02:50,290
+being thrown away.
+
+47
+00:02:50,290 --> 00:02:51,637
+For all that,
+
+48
+00:02:51,637 --> 00:02:56,703
+Photoshop does not offer subtract in its thirty-two-bit list,
+
+49
+00:02:56,703 --> 00:03:02,072
+so in the editor the mode stays in the encoded world it grew up in.
+
+50
+00:03:02,072 --> 00:03:06,094
+What survives is the simplest darkener in the atlas:
+
+51
+00:03:06,094 --> 00:03:10,311
+take away the top color, and keep whatever is left.
+
+52
+00:03:10,311 --> 00:03:10,876
+Divide.
