@@ -445,7 +445,7 @@ def beat3(t):
         cols = [(235, 70, 60), (80, 205, 90), (80, 130, 245)]
         for i in range(3):
             x = 150 + i * 340
-            text_a(im, (x + 140, 84), "RGB"[i], FB(26), cols[i], 1.0, anchor="mm")
+            text_a(im, (x + 140, 84), "RGB"[i], FB(26), cols[i], hdr_gate(t), anchor="mm")
             dr.rounded_rectangle((x, 120, x + 280, 260), 10,
                                  fill=tuple(int(v * 255) for v in (cb[i],) * 3), outline=EDGE, width=2)
             dr.rounded_rectangle((x, 300, x + 280, 440), 10,
