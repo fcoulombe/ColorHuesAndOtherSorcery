@@ -1,0 +1,211 @@
+1
+00:00:00,000 --> 00:00:02,901
+Screen est Multiply vu dans un miroir,
+
+2
+00:00:02,901 --> 00:00:06,217
+et il arrive avec la même arithmétique simple.
+
+3
+00:00:06,217 --> 00:00:10,721
+Pour chaque pixel, dans chaque canal, additionnez les deux nombres,
+
+4
+00:00:10,721 --> 00:00:12,522
+puis soustrayez leur produit.
+
+5
+00:00:12,522 --> 00:00:19,274
+Écrit dans l'autre sens, c'est un moins le produit de un moins chaque calque :
+
+6
+00:00:19,274 --> 00:00:23,326
+inversez les deux calques, multipliez, et inversez le résultat.
+
+7
+00:00:23,326 --> 00:00:26,788
+Cette seconde forme est ce qui le trahit, parce
+
+8
+00:00:26,788 --> 00:00:31,405
+que combiner deux couleurs par Screen donne exactement le Multiply inversé des
+
+9
+00:00:31,405 --> 00:00:32,174
+couleurs inversées.
+
+10
+00:00:32,174 --> 00:00:36,225
+La moitié combinée à la moitié donne trois quarts, en rouge,
+
+11
+00:00:36,225 --> 00:00:38,435
+en vert et en bleu pareillement.
+
+12
+00:00:38,435 --> 00:00:44,237
+Comme Multiply, le mode est séparable : chaque canal est traité entièrement seul,
+
+13
+00:00:44,237 --> 00:00:46,022
+aveugle aux deux autres.
+
+14
+00:00:46,741 --> 00:00:48,939
+Le noir est l'élément neutre de Screen,
+
+15
+00:00:48,939 --> 00:00:52,393
+et la forme en miroir vous dit pourquoi d'un coup d'œil.
+
+16
+00:00:52,393 --> 00:00:54,727
+Combinez n'importe quel nombre avec zéro
+
+17
+00:00:54,727 --> 00:00:58,617
+et la somme moins le produit rend le nombre lui-même,
+
+18
+00:00:58,617 --> 00:01:03,284
+donc un calque supérieur noir laisse l'arrière-plan exactement comme il l'a trouvé.
+
+19
+00:01:03,284 --> 00:01:08,890
+Le blanc est le pôle opposé : combinez avec un et le résultat est un,
+
+20
+00:01:08,890 --> 00:01:11,132
+quoi que l'arrière-plan en dessous contienne.
+
+21
+00:01:11,132 --> 00:01:14,502
+Entre ces pôles, le mode ne peut qu'éclaircir, parce
+
+22
+00:01:14,502 --> 00:01:20,867
+que dans le monde de zéro à un le résultat ne tombe jamais sous aucune des deux
+
+23
+00:01:20,867 --> 00:01:21,241
+entrées.
+
+24
+00:01:21,241 --> 00:01:26,029
+Un arrière-plan à quarante pour cent sous un calque supérieur à cinquante pour cent
+
+25
+00:01:26,029 --> 00:01:30,132
+atterrit à soixante-dix pour cent — plus lumineux que ses deux parents.
+
+26
+00:01:30,132 --> 00:01:33,129
+Rien dans la formule ne peut retirer de la lumière;
+
+27
+00:01:33,129 --> 00:01:37,024
+elle ne peut que garder la luminosité qu'on lui donne, ou y ajouter.
+
+28
+00:01:37,657 --> 00:01:40,004
+L'image physique est la projection :
+
+29
+00:01:40,004 --> 00:01:43,917
+deux projecteurs visant un seul écran apportent chacun la lumière
+
+30
+00:01:43,917 --> 00:01:49,787
+qui manque à l'autre, et le mur devant eux reçoit les deux à la fois.
+
+31
+00:01:49,787 --> 00:01:53,879
+Les photographes ont rencontré la même arithmétique dans la chambre noire,
+
+32
+00:01:53,879 --> 00:01:54,995
+en double exposition,
+
+33
+00:01:54,995 --> 00:01:59,831
+où deux vues partagent un même morceau de film et leurs lumières s'additionnent.
+
+34
+00:01:59,831 --> 00:02:03,819
+C'est la carrière que les éditeurs donnent au mode — halos,
+
+35
+00:02:03,819 --> 00:02:08,532
+reflets et composites lumineux censés ajouter de la lumière à une image plutôt
+
+36
+00:02:08,532 --> 00:02:11,070
+que remplacer ce qui s'y trouve déjà.
+
+37
+00:02:11,070 --> 00:02:15,788
+Photoshop le classe dans son groupe d'éclaircissement, et le web l'a aussi :
+
+38
+00:02:15,788 --> 00:02:19,418
+mix-blend-mode, screen, dans le C S S de chaque navigateur.
+
+39
+00:02:20,572 --> 00:02:25,763
+Le miroir de Screen, pourtant, a été poli pour le monde de zéro à un,
+
+40
+00:02:25,763 --> 00:02:29,224
+et c'est le H D R qui révèle la couture.
+
+41
+00:02:29,224 --> 00:02:33,576
+Le un dans un-moins est une constante de l'ancien intervalle :
+
+42
+00:02:33,576 --> 00:02:39,511
+donnez à la forme inversée une valeur au-delà de un et ce terme devient négatif,
+
+43
+00:02:39,511 --> 00:02:43,072
+et la formule cesse tranquillement de signifier la projection.
+
+44
+00:02:43,072 --> 00:02:47,608
+La forme en produit calcule encore — additionnez les deux valeurs,
+
+45
+00:02:47,608 --> 00:02:49,257
+soustrayez leur produit —
+
+46
+00:02:49,257 --> 00:02:53,381
+mais au-delà de un elle peut assombrir aussi facilement qu'éclaircir,
+
+47
+00:02:53,381 --> 00:02:56,268
+donc l'ancienne garantie a tout simplement disparu.
+
+48
+00:02:56,268 --> 00:03:01,974
+La liste trente-deux bits de Photoshop raconte la même histoire du côté de l'éditeur
+
+49
+00:03:01,974 --> 00:03:04,012
+: Screen n'y figure pas,
+
+50
+00:03:04,012 --> 00:03:07,681
+l'exception notable parmi les modes classiques de cet atlas.
+
+51
+00:03:07,681 --> 00:03:12,977
+L'épisode suivant soude enfin la paire : Multiply sous le gris moyen,
+
+52
+00:03:12,977 --> 00:03:17,833
+Screen au-dessus, et le contraste lui-même devient un mode de fusion.
+
+53
+00:03:17,833 --> 00:03:18,246
+Overlay.

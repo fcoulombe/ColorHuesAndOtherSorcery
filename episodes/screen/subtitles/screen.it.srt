@@ -1,0 +1,199 @@
+1
+00:00:00,000 --> 00:00:06,217
+Screen è Multiply visto in uno specchio, e arriva con la stessa aritmetica semplice.
+
+2
+00:00:06,217 --> 00:00:12,522
+Per ogni pixel, in ogni canale, somma i due numeri e poi sottrai il loro prodotto.
+
+3
+00:00:12,522 --> 00:00:18,906
+Scritto al contrario, è uno meno il prodotto di uno meno ciascun livello:
+
+4
+00:00:18,906 --> 00:00:23,326
+inverti entrambi i livelli, moltiplica e inverti il risultato.
+
+5
+00:00:23,326 --> 00:00:25,980
+Quella seconda forma è l'indizio rivelatore,
+
+6
+00:00:25,980 --> 00:00:31,289
+perché combinare due colori con Screen dà esattamente il Multiply invertito dei
+
+7
+00:00:31,289 --> 00:00:32,174
+colori invertiti.
+
+8
+00:00:32,174 --> 00:00:35,489
+Metà combinata con metà dà tre quarti, nel rosso,
+
+9
+00:00:35,489 --> 00:00:38,435
+nel verde e nel blu allo stesso modo.
+
+10
+00:00:38,435 --> 00:00:44,237
+Come Multiply, il modo è separabile: ogni canale viene trattato interamente da solo,
+
+11
+00:00:44,237 --> 00:00:46,022
+cieco agli altri due.
+
+12
+00:00:46,741 --> 00:00:48,939
+Il nero è l'elemento neutro di Screen,
+
+13
+00:00:48,939 --> 00:00:52,393
+e la forma a specchio ti dice perché a colpo d'occhio.
+
+14
+00:00:52,393 --> 00:00:54,338
+Combina qualsiasi numero con zero
+
+15
+00:00:54,338 --> 00:00:58,228
+e la somma meno il prodotto restituisce il numero stesso,
+
+16
+00:00:58,228 --> 00:01:03,284
+quindi un livello superiore nero lascia lo sfondo esattamente come lo ha trovato.
+
+17
+00:01:03,284 --> 00:01:08,778
+Il bianco è il polo opposto: combina con uno e il risultato è uno,
+
+18
+00:01:08,778 --> 00:01:11,132
+qualunque cosa contenesse lo sfondo sotto.
+
+19
+00:01:11,132 --> 00:01:14,367
+Tra quei poli il modo può solo schiarire,
+
+20
+00:01:14,367 --> 00:01:20,837
+perché nel mondo da zero a uno il risultato non scende mai sotto nessuno dei due
+
+21
+00:01:20,837 --> 00:01:21,241
+ingressi.
+
+22
+00:01:21,241 --> 00:01:25,851
+Uno sfondo al quaranta per cento sotto un livello superiore al cinquanta per cento
+
+23
+00:01:25,851 --> 00:01:30,132
+atterra al settanta per cento — più luminoso di entrambi i suoi genitori.
+
+24
+00:01:30,132 --> 00:01:32,565
+Niente nella formula può togliere luce;
+
+25
+00:01:32,565 --> 00:01:37,024
+può solo tenere la luminosità che le viene data, o aggiungervi.
+
+26
+00:01:37,657 --> 00:01:39,678
+L'immagine fisica è la proiezione:
+
+27
+00:01:39,678 --> 00:01:44,530
+due proiettori puntati su un unico schermo contribuiscono ciascuno con la luce
+
+28
+00:01:44,530 --> 00:01:49,787
+che manca all'altro, e il muro davanti a loro le riceve entrambe insieme.
+
+29
+00:01:49,787 --> 00:01:53,374
+I fotografi hanno incontrato la stessa aritmetica in camera oscura,
+
+30
+00:01:53,374 --> 00:01:54,450
+nella doppia esposizione,
+
+31
+00:01:54,450 --> 00:01:57,678
+dove due fotogrammi condividono un unico pezzo di pellicola
+
+32
+00:01:57,678 --> 00:01:59,831
+e le loro luci si sommano.
+
+33
+00:01:59,831 --> 00:02:05,851
+È la carriera che gli editor danno al modo — bagliori, riflessi e compositi luminosi
+
+34
+00:02:05,851 --> 00:02:11,070
+che devono aggiungere luce a un'immagine invece di sostituire ciò che c'è già.
+
+35
+00:02:11,070 --> 00:02:16,635
+Photoshop lo archivia nel suo gruppo di schiarimento, e anche il web ce l'ha:
+
+36
+00:02:16,635 --> 00:02:19,418
+mix-blend-mode, screen, nel CSS di ogni browser.
+
+37
+00:02:20,572 --> 00:02:25,047
+Lo specchio di Screen, però, è stato lucidato per il mondo da zero a uno,
+
+38
+00:02:25,047 --> 00:02:29,224
+ed è l'H D R il punto in cui la cucitura comincia a vedersi.
+
+39
+00:02:29,224 --> 00:02:33,244
+L'uno in uno-meno è una costante del vecchio intervallo:
+
+40
+00:02:33,244 --> 00:02:39,051
+dai alla forma invertita un valore oltre uno e quel termine diventa negativo,
+
+41
+00:02:39,051 --> 00:02:43,072
+e la formula smette in silenzio di significare proiezione.
+
+42
+00:02:43,072 --> 00:02:49,104
+La forma in prodotto calcola ancora — somma i due valori, sottrai il loro prodotto —
+
+43
+00:02:49,104 --> 00:02:53,629
+ma oltre uno può scurire con la stessa facilità con cui schiarisce,
+
+44
+00:02:53,629 --> 00:02:56,268
+quindi la vecchia garanzia è semplicemente sparita.
+
+45
+00:02:56,268 --> 00:03:01,746
+L'elenco a trentadue bit di Photoshop racconta la stessa storia dal lato
+
+46
+00:03:01,746 --> 00:03:03,572
+dell'editor: Screen non c'è,
+
+47
+00:03:03,572 --> 00:03:07,681
+l'eccezione notevole tra i modi classici di questo atlante.
+
+48
+00:03:07,681 --> 00:03:12,757
+L'episodio seguente salda finalmente la coppia: Multiply sotto il grigio medio,
+
+49
+00:03:12,757 --> 00:03:17,833
+Screen sopra, e il contrasto stesso diventa un modo di fusione.
+
+50
+00:03:17,833 --> 00:03:18,246
+Overlay.

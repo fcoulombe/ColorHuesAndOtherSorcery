@@ -1,0 +1,239 @@
+1
+00:00:10,000 --> 00:00:12,457
+Screen is multiply seen in a mirror,
+
+2
+00:00:12,457 --> 00:00:16,217
+and it arrives carrying the same plain arithmetic.
+
+3
+00:00:16,217 --> 00:00:20,087
+For each pixel, in each channel, add the two numbers together,
+
+4
+00:00:20,087 --> 00:00:22,522
+then subtract their product.
+
+5
+00:00:22,522 --> 00:00:23,630
+Written the other way,
+
+6
+00:00:23,630 --> 00:00:28,435
+it is one minus the product of one minus each layer:
+
+7
+00:00:28,435 --> 00:00:33,326
+invert both layers, multiply, and invert the result back.
+
+8
+00:00:33,326 --> 00:00:35,000
+That second form is the giveaway,
+
+9
+00:00:35,000 --> 00:00:39,522
+because screening two colors gives exactly the inverted
+
+10
+00:00:39,522 --> 00:00:42,174
+multiply of the inverted colors.
+
+11
+00:00:42,174 --> 00:00:45,348
+Half screened with half gives three quarters, in red,
+
+12
+00:00:45,348 --> 00:00:48,435
+in green and in blue alike.
+
+13
+00:00:48,435 --> 00:00:51,478
+Like multiply, the mode is separable:
+
+14
+00:00:51,478 --> 00:00:56,022
+each channel is screened entirely on its own, blind to the other two.
+
+15
+00:00:56,741 --> 00:00:59,241
+Black is screen's neutral element,
+
+16
+00:00:59,241 --> 00:01:02,393
+and the mirror form tells you why at a glance.
+
+17
+00:01:02,393 --> 00:01:04,632
+Screen any number with zero
+
+18
+00:01:04,632 --> 00:01:08,719
+and the sum minus the product returns the number itself,
+
+19
+00:01:08,719 --> 00:01:13,284
+so a black top layer leaves the backdrop exactly as it found it.
+
+20
+00:01:13,284 --> 00:01:15,393
+White is the opposite pole:
+
+21
+00:01:15,393 --> 00:01:18,393
+screen with one and the result is one,
+
+22
+00:01:18,393 --> 00:01:21,132
+whatever the backdrop underneath it held.
+
+23
+00:01:21,132 --> 00:01:24,632
+Between those poles the mode can only lighten,
+
+24
+00:01:24,632 --> 00:01:29,589
+because in the zero-to-one world the result never falls below either
+
+25
+00:01:29,589 --> 00:01:31,241
+of the two inputs.
+
+26
+00:01:31,241 --> 00:01:35,241
+A backdrop at forty percent under a top layer at fifty percent
+
+27
+00:01:35,241 --> 00:01:40,132
+lands at seventy percent — brighter than both of its parents.
+
+28
+00:01:40,132 --> 00:01:43,371
+Nothing in the formula can take light away;
+
+29
+00:01:43,371 --> 00:01:47,024
+it can only keep the brightness it is given, or add to it.
+
+30
+00:01:47,657 --> 00:01:50,396
+The physical picture is projection:
+
+31
+00:01:50,396 --> 00:01:54,527
+two projectors aimed at a single screen each contribute the light
+
+32
+00:01:54,527 --> 00:01:55,809
+the other one lacks,
+
+33
+00:01:55,809 --> 00:01:59,787
+and the wall in front of them receives both at once.
+
+34
+00:01:59,787 --> 00:02:02,787
+Photographers met the same arithmetic in the darkroom,
+
+35
+00:02:02,787 --> 00:02:07,179
+in double exposure, where two frames share one piece of film
+
+36
+00:02:07,179 --> 00:02:09,831
+and their lights add together.
+
+37
+00:02:09,831 --> 00:02:13,396
+That is the career editors give the mode — glows,
+
+38
+00:02:13,396 --> 00:02:15,048
+flares and bright composites
+
+39
+00:02:15,048 --> 00:02:19,114
+that are supposed to add light to a picture rather than replace
+
+40
+00:02:19,114 --> 00:02:21,070
+what is already there.
+
+41
+00:02:21,070 --> 00:02:25,700
+Photoshop files it in its lighten group, and the web has it too:
+
+42
+00:02:25,700 --> 00:02:29,418
+mix-blend-mode, screen, in every browser's CSS.
+
+43
+00:02:30,572 --> 00:02:32,029
+Screen's mirror, though,
+
+44
+00:02:32,029 --> 00:02:34,942
+was ground for the zero-to-one world,
+
+45
+00:02:34,942 --> 00:02:39,224
+and H D R is where the seam begins to show.
+
+46
+00:02:39,224 --> 00:02:43,572
+The one in one-minus is an old-range constant:
+
+47
+00:02:43,572 --> 00:02:46,942
+feed the inverted form a value past one and
+
+48
+00:02:46,942 --> 00:02:48,615
+that term turns negative,
+
+49
+00:02:48,615 --> 00:02:53,072
+and the formula quietly stops meaning projection.
+
+50
+00:02:53,072 --> 00:02:56,637
+The product form still computes — add the two values,
+
+51
+00:02:56,637 --> 00:02:57,615
+subtract their product —
+
+52
+00:02:57,615 --> 00:03:02,224
+but past one it can darken as readily as it lightens,
+
+53
+00:03:02,224 --> 00:03:06,268
+so the old guarantee is simply gone.
+
+54
+00:03:06,268 --> 00:03:10,072
+Photoshop's thirty-two-bit list tells the same story from the
+
+55
+00:03:10,072 --> 00:03:13,268
+editor's side: screen is not on it,
+
+56
+00:03:13,268 --> 00:03:17,681
+the notable exception among the classic modes of this atlas.
+
+57
+00:03:17,681 --> 00:03:21,072
+Next episode welds the pair together at last:
+
+58
+00:03:21,072 --> 00:03:24,029
+multiply below middle gray, screen above it,
+
+59
+00:03:24,029 --> 00:03:27,833
+and contrast itself becomes a blend mode.
+
+60
+00:03:27,833 --> 00:03:28,246
+Overlay.
