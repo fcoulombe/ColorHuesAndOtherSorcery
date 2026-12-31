@@ -1,4 +1,4 @@
-# Source anchors — What is Angle of View? (Ep48)
+# Source anchors — What is Field of View? (Ep48)
 
 SPLIT NOTE (Dec 26, 2026): this episode is beats 3–4 of the
 original "What is Focal Length?", inherited whole — the anchors

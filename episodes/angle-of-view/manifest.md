@@ -1,4 +1,28 @@
-# What is Angle of View? — build manifest
+# What is Field of View? — build manifest
+
+## RETITLE + REFRAME — Dec 31, 2026 (owner ruling, Color chat, Dec 31, 2026, 08:50 EST)
+Retitled from "What is Angle of View?" to "What is Field of View?"
+(slug angle-of-view and position Ep47 unchanged). Unlike the
+Dec 26, 2026 title-only retitles, the narration is REFRAMED: the
+quantity is taught as FIELD OF VIEW throughout, with ONE bridging
+line in beat 1 — "In a lens datasheet, that same angle carries
+another name: the angle of view, quoted diagonal, horizontal, and
+vertical." Beat 1 sentence 2 now names the field of view at first
+definition; beat 2's three "angle (of view)" references became
+"field of view". All claims and numbers unchanged (Dec 31, 2026
+Optics fact check: Ep47 flawless, 12/12). 421 narration words
+(was 394). Both beats RE-RECORDED whole (Rueful Umbrella),
+timings re-derived, subtitles regenerated in all 8 tracks
+(translation tables in make_subtitles.py updated sentence-for-
+sentence; pt-BR/pt-PT kept distinct). On-screen updates: beat-1
+header/TITLES → "Focal Length Plus Format Makes the Field of
+View" (HEADERS in build_umbrella.py kept == panels.TITLES);
+make_clips.py diagram line → "Focal length + frame = field of
+view" (both orientations); the territory chips' anchor moved
+A[8] → A[9] for the inserted bridging sentence. Cards deleted
+and regenerated with the new title at the SAME v2 hue (position
+unchanged). sections.json title updated + RETITLE PASS note
+appended.
 
 ## SPLIT-OFF — Dec 26, 2026 (owner-approved recommended mix; Ep48)
 Created from episodes/focal-length/ beats 3–4, inherited whole:

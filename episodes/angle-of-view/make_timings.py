@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ASR-anchored caption timings for the What is Angle of View? episode
+"""ASR-anchored caption timings for the What is Field of View? episode
 
 Why this exists (Nov 30, 2026): the burned portrait captions and the
 SRTs were timed by word share — every cue got a slice of its beat

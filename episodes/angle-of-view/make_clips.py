@@ -1,4 +1,4 @@
-"""Render the two beat clips for What is Angle of View? (Ep48).
+"""Render the two beat clips for What is Field of View? (Ep48).
 
 Split off from What is Focal Length? on Dec 26, 2026 (beats
 3-4 of the parent, inherited whole). Beat 1 opens with the
@@ -1211,7 +1211,7 @@ def _opening(t, A):
                    fill=GOLD + (int(240 * fa),))
         im.alpha_composite(ov)
     _paste_top_band(im, fa)
-    text_a(im, (110, 84), "Focal length + frame = angle of view",
+    text_a(im, (110, 84), "Focal length + frame = field of view",
            F(FB, 32), FG, hdr_gate(t))
     if t >= A[1]:
         ab = ease((t - A[1]) / 0.6)
@@ -1248,7 +1248,7 @@ def beat1(t):
     # label state it. Steps follow the narration anchors.
     im = panel_im()
     dr = ImageDraw.Draw(im)
-    text_a(im, (110, 84), "Focal length + frame = angle of view", f_big, FG,
+    text_a(im, (110, 84), "Focal length + frame = field of view", f_big, FG,
            hdr_gate(t))
     LX, AY, SH = 340, 350, 70
     # (sentence idx, distance px, mm label, in-plane degree label)
@@ -1300,19 +1300,21 @@ def beat1(t):
         lx_ = LX + 200 * math.cos(math.radians(half_deg))
         ly_ = AY - 200 * math.sin(math.radians(half_deg)) - 34
         text_a(im, (lx_, ly_), deg_lab, F(FB, 24), GOLD, a_in, anchor="mm")
-    # M5: the y=640 caption owns its baseline only until the A[8]
+    # M5: the y=640 caption owns its baseline only until the A[9]
     # chip row arrives -- the chips (y 560-648) then own the bottom
-    # zone alone, so the two layers never share a window.
+    # zone alone, so the two layers never share a window. (A[9] since
+    # the Dec 31, 2026 retitle inserted the datasheet bridging
+    # sentence at index 8; the territories sentence is index 9.)
     if A[7] <= t < A[8]:
         text_a(im, (W / 2, 640), "Same camera, same sensor \u2014 the lens alone decides",
                f_lab, FG, ease((t - A[7]) / 0.6), anchor="mm")
-    if t >= A[8]:
+    if t >= A[9]:
         _chip(im, dr, (90, 560, 430, 648), "Wide-angle",
-              "35 mm and shorter", ease((t - A[8]) / 0.6), title_col=FG)
+              "35 mm and shorter", ease((t - A[9]) / 0.6), title_col=FG)
         _chip(im, dr, (470, 560, 810, 648), "Normal",
-              "Around 50 mm", ease((t - A[8] - 0.25) / 0.6), title_col=FG)
+              "Around 50 mm", ease((t - A[9] - 0.25) / 0.6), title_col=FG)
         _chip(im, dr, (850, 560, 1190, 648), "Telephoto",
-              "85 mm and beyond", ease((t - A[8] - 0.5) / 0.6), title_col=FG)
+              "85 mm and beyond", ease((t - A[9] - 0.5) / 0.6), title_col=FG)
     return im
 
 

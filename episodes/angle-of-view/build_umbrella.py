@@ -279,7 +279,7 @@ def loop_fc(clip, target, slowed=1.0, out="v"):
 from PIL import Image as _Image, ImageDraw as _ImageDraw, ImageFont as _ImageFont  # noqa: E402
 
 HEADERS = [
-    'Focal Length Plus Format Makes the Angle',
+    'Focal Length Plus Format Makes the Field of View',
     'Same Lens, Different Character',
 ]
 HDR_DIR = os.path.join(HERE, "headers")
@@ -473,7 +473,7 @@ print("portrait done", dur(port))
 # ---------- episode title card (2.5s, silent, stereo 48k) ----------
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance  # noqa: E402
 EP_LABEL = ""  # no episode number on cards — title only (owner ruling, Dec 26, 2026)
-EP_TITLE = "What is Angle of View?"
+EP_TITLE = "What is Field of View?"
 COVER = os.path.join(HERE, "..", "..", "cover-page-image.png")
 FB_T = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 FR_T = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
