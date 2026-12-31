@@ -1,0 +1,231 @@
+1
+00:00:00,000 --> 00:00:02,723
+Screen éclaircissait tout ce qu’il touchait ;
+
+2
+00:00:02,723 --> 00:00:08,170
+overlay prend screen pour l’un de ses deux parents et le soude à multiply,
+
+3
+00:00:08,170 --> 00:00:11,283
+le parent assombrissant du début de cet atlas.
+
+4
+00:00:11,283 --> 00:00:13,942
+La soudure est indexée sur l’arrière-plan :
+
+5
+00:00:13,942 --> 00:00:19,259
+là où un canal de l’arrière-plan est à cinquante pour cent ou en dessous,
+
+6
+00:00:19,259 --> 00:00:23,816
+le résultat est deux fois l’arrière-plan fois la couleur supérieure — multiply,
+
+7
+00:00:23,816 --> 00:00:24,196
+doublé.
+
+8
+00:00:24,196 --> 00:00:27,561
+Là où l’arrière-plan est au-dessus de cinquante pour cent,
+
+9
+00:00:27,561 --> 00:00:32,422
+le résultat est un moins deux fois le complément de l’arrière-plan fois le
+
+10
+00:00:32,422 --> 00:00:35,413
+complément de la couleur supérieure — screen, doublé.
+
+11
+00:00:35,413 --> 00:00:40,140
+Une couleur supérieure de cinquante pour cent de gris est l’élément neutre :
+
+12
+00:00:40,140 --> 00:00:43,413
+les deux moitiés rendent l’arrière-plan intact à cette valeur.
+
+13
+00:00:44,089 --> 00:00:48,764
+Le doublement est ce qui fait se rejoindre la soudure au milieu :
+
+14
+00:00:48,764 --> 00:00:52,359
+multiply seul traînerait un arrière-plan gris moyen vers le bas
+
+15
+00:00:52,359 --> 00:00:54,157
+et screen seul le soulèverait,
+
+16
+00:00:54,157 --> 00:00:57,393
+mais les formes doublées s’accordent exactement à la couture.
+
+17
+00:00:57,393 --> 00:00:59,469
+Mettez l’arrière-plan à cinquante pour cent
+
+18
+00:00:59,469 --> 00:01:04,313
+et la moitié inférieure donne deux fois un demi fois la couleur supérieure —
+
+19
+00:01:04,313 --> 00:01:06,042
+la couleur supérieure elle-même ;
+
+20
+00:01:06,042 --> 00:01:09,502
+la moitié supérieure atteint la même valeur par l’autre côté.
+
+21
+00:01:09,502 --> 00:01:13,556
+Mettez plutôt la couleur supérieure à cinquante pour cent de gris,
+
+22
+00:01:13,556 --> 00:01:17,979
+et la moitié inférieure donne deux fois l’arrière-plan fois un demi —
+
+23
+00:01:17,979 --> 00:01:19,085
+l’arrière-plan lui-même ;
+
+24
+00:01:19,085 --> 00:01:23,876
+la moitié supérieure donne un moins deux fois le complément de l’arrière-plan fois
+
+25
+00:01:23,876 --> 00:01:25,719
+un demi — l’arrière-plan aussi.
+
+26
+00:01:25,719 --> 00:01:28,078
+La couture appartient donc à l’arrière-plan
+
+27
+00:01:28,078 --> 00:01:33,583
+et la valeur invisible à la couche supérieure — deux cinquante pour cent différents,
+
+28
+00:01:33,583 --> 00:01:34,763
+deux rôles différents.
+
+29
+00:01:35,570 --> 00:01:37,094
+Parce que l’arrière-plan choisit,
+
+30
+00:01:37,094 --> 00:01:40,524
+overlay assombrit et éclaircit dans la même image :
+
+31
+00:01:40,524 --> 00:01:44,335
+les régions sombres de l’arrière-plan sont multipliées vers le noir,
+
+32
+00:01:44,335 --> 00:01:48,527
+tandis que les régions claires passent par screen vers le blanc.
+
+33
+00:01:48,527 --> 00:01:53,030
+Le contraste monte donc autour du gris moyen propre à l’arrière-plan :
+
+34
+00:01:53,030 --> 00:01:54,156
+les ombres s’approfondissent
+
+35
+00:01:54,156 --> 00:01:57,158
+et les hautes lumières s’éclaircissent en s’en éloignant,
+
+36
+00:01:57,158 --> 00:02:01,287
+tandis que le milieu lui-même reste ancré sous un dessus neutre.
+
+37
+00:02:01,287 --> 00:02:05,247
+C’est pourquoi les éditeurs choisissent overlay comme mode de contraste :
+
+38
+00:02:05,247 --> 00:02:07,768
+une seule couche peut approfondir les ombres
+
+39
+00:02:07,768 --> 00:02:12,809
+et soulever les hautes lumières de la photographie en dessous, en un seul passage.
+
+40
+00:02:12,809 --> 00:02:15,775
+Et parce que le test se répète par canal,
+
+41
+00:02:15,775 --> 00:02:20,060
+un canal d’une couleur saturée peut être multiplié pendant qu’un autre passe par
+
+42
+00:02:20,060 --> 00:02:23,027
+screen, donc les teintes bougent autant que les tons.
+
+43
+00:02:23,920 --> 00:02:27,877
+Overlay est séparable : chaque canal est soudé seul,
+
+44
+00:02:27,877 --> 00:02:31,395
+sans aide empruntée à la couleur entière —
+
+45
+00:02:31,395 --> 00:02:36,672
+contrairement à la famille non séparable de hue, saturation, color et luminosity,
+
+46
+00:02:36,672 --> 00:02:39,311
+achevée juste avant les modes d’enquête.
+
+47
+00:02:39,311 --> 00:02:43,162
+Les éditeurs l’exposent presque partout où le web le fait :
+
+48
+00:02:43,162 --> 00:02:48,414
+il figure dans la liste de fusion du PDF et dans la spécification du web,
+
+49
+00:02:48,414 --> 00:02:52,616
+et sur l’étagère de contraste de Photoshop, GIMP, Krita et leurs semblables.
+
+50
+00:02:52,616 --> 00:02:57,275
+Photoshop garde néanmoins overlay hors de son mode trente-deux bits :
+
+51
+00:02:57,275 --> 00:03:01,512
+sa liste trente-deux bits actuelle va de normal et dissolve,
+
+52
+00:03:01,512 --> 00:03:06,171
+par multiply et lighten, jusqu’à difference et aux modes par composantes,
+
+53
+00:03:06,171 --> 00:03:08,290
+et overlay n’y figure pas.
+
+54
+00:03:08,290 --> 00:03:14,343
+La raison HDR est la couture : une moitié est une adresse dans l’ancienne plage,
+
+55
+00:03:14,343 --> 00:03:19,186
+donc là où presque chaque canal de l’arrière-plan vit au-dessus d’un demi,
+
+56
+00:03:19,186 --> 00:03:24,029
+la soudure dégénère vers screen doublé — les constantes ne voyagent pas.
+
+57
+00:03:24,029 --> 00:03:29,050
+Ensuite, la même soudure adoucit ses bords et apprend un toucher plus doux.
+
+58
+00:03:29,050 --> 00:03:29,572
+Soft Light.

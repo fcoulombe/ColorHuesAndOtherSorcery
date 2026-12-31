@@ -1,0 +1,247 @@
+1
+00:00:10,000 --> 00:00:12,652
+Screen lightened everything it touched;
+
+2
+00:00:12,652 --> 00:00:15,478
+overlay takes screen for one of its two parents
+
+3
+00:00:15,478 --> 00:00:17,761
+and welds it to multiply,
+
+4
+00:00:17,761 --> 00:00:21,283
+the darkening parent from the start of this atlas.
+
+5
+00:00:21,283 --> 00:00:23,957
+The weld is keyed to the backdrop:
+
+6
+00:00:23,957 --> 00:00:27,783
+where a backdrop channel sits at or below fifty percent,
+
+7
+00:00:27,783 --> 00:00:32,804
+the result is twice the backdrop times the top color — multiply,
+
+8
+00:00:32,804 --> 00:00:34,196
+doubled.
+
+9
+00:00:34,196 --> 00:00:36,826
+Where the backdrop sits above fifty percent,
+
+10
+00:00:36,826 --> 00:00:41,391
+the result is one minus twice the backdrop's complement times
+
+11
+00:00:41,391 --> 00:00:45,413
+the top color's complement — screen, doubled.
+
+12
+00:00:45,413 --> 00:00:49,696
+A top color of fifty percent gray is the neutral element:
+
+13
+00:00:49,696 --> 00:00:53,413
+both halves return the backdrop untouched at that value.
+
+14
+00:00:54,089 --> 00:00:57,459
+Doubling is what makes the weld meet in the middle:
+
+15
+00:00:57,459 --> 00:01:00,980
+plain multiply would drag a mid-gray backdrop down
+
+16
+00:01:00,980 --> 00:01:03,415
+and plain screen would lift it,
+
+17
+00:01:03,415 --> 00:01:07,393
+but the doubled forms agree exactly at the seam.
+
+18
+00:01:07,393 --> 00:01:09,154
+Set the backdrop to fifty percent
+
+19
+00:01:09,154 --> 00:01:13,915
+and the lower half gives twice one half times the top color —
+
+20
+00:01:13,915 --> 00:01:15,741
+the top color itself;
+
+21
+00:01:15,741 --> 00:01:19,502
+the upper half reaches the same value from the other side.
+
+22
+00:01:19,502 --> 00:01:22,459
+Set the top color to fifty percent gray instead,
+
+23
+00:01:22,459 --> 00:01:27,067
+and the lower half gives twice the backdrop times one half —
+
+24
+00:01:27,067 --> 00:01:28,698
+the backdrop itself;
+
+25
+00:01:28,698 --> 00:01:32,154
+the upper half gives one minus twice the backdrop's
+
+26
+00:01:32,154 --> 00:01:35,719
+complement times one half — also the backdrop.
+
+27
+00:01:35,719 --> 00:01:37,937
+So the seam belongs to the backdrop
+
+28
+00:01:37,937 --> 00:01:41,306
+and the invisible value to the top layer —
+
+29
+00:01:41,306 --> 00:01:44,763
+two different fifty percents, two different jobs.
+
+30
+00:01:45,570 --> 00:01:47,353
+Because the backdrop chooses,
+
+31
+00:01:47,353 --> 00:01:51,135
+overlay darkens and lightens in the same picture:
+
+32
+00:01:51,135 --> 00:01:54,135
+dark backdrop regions are multiplied toward black,
+
+33
+00:01:54,135 --> 00:01:58,527
+while bright backdrop regions are screened toward white.
+
+34
+00:01:58,527 --> 00:02:03,244
+Contrast therefore rises around the backdrop's own middle gray:
+
+35
+00:02:03,244 --> 00:02:06,374
+shadows deepen and highlights brighten away from it,
+
+36
+00:02:06,374 --> 00:02:11,287
+while the middle itself stays anchored under a neutral top.
+
+37
+00:02:11,287 --> 00:02:15,092
+That is why editors reach for overlay as the contrast mode:
+
+38
+00:02:15,092 --> 00:02:17,527
+one layer can deepen the shadows
+
+39
+00:02:17,527 --> 00:02:21,527
+and lift the highlights of the photograph beneath it in a single
+
+40
+00:02:21,527 --> 00:02:22,809
+pass.
+
+41
+00:02:22,809 --> 00:02:25,440
+And because the test repeats per channel,
+
+42
+00:02:25,440 --> 00:02:28,331
+one channel of a saturated color can be multiplied
+
+43
+00:02:28,331 --> 00:02:33,027
+while another is screened, so hues shift as well as tones.
+
+44
+00:02:33,920 --> 00:02:37,681
+Overlay is separable: each channel is welded on its own,
+
+45
+00:02:37,681 --> 00:02:40,811
+with no helper borrowed from the whole color —
+
+46
+00:02:40,811 --> 00:02:44,855
+unlike the non-separable family of hue, saturation,
+
+47
+00:02:44,855 --> 00:02:49,311
+color and luminosity finished just before the survey modes.
+
+48
+00:02:49,311 --> 00:02:53,029
+Editors expose it almost everywhere the web does:
+
+49
+00:02:53,029 --> 00:02:57,485
+it sits in the PDF blend list and in the web's specification,
+
+50
+00:02:57,485 --> 00:03:00,790
+and on the contrast shelf of Photoshop, Gimp,
+
+51
+00:03:00,790 --> 00:03:02,616
+Krita and their kin.
+
+52
+00:03:02,616 --> 00:03:06,724
+Photoshop nevertheless keeps overlay out of its thirty-two-bit
+
+53
+00:03:06,724 --> 00:03:10,529
+mode: its current thirty-two-bit list runs from normal
+
+54
+00:03:10,529 --> 00:03:14,007
+and dissolve through multiply and lighten to difference
+
+55
+00:03:14,007 --> 00:03:18,290
+and the component modes, and overlay is not on it.
+
+56
+00:03:18,290 --> 00:03:21,203
+The HDR reason is the seam:
+
+57
+00:03:21,203 --> 00:03:23,790
+one half is an address in the old range,
+
+58
+00:03:23,790 --> 00:03:28,398
+so where almost every backdrop channel lives above one half,
+
+59
+00:03:28,398 --> 00:03:31,833
+the weld degenerates toward doubled screen —
+
+60
+00:03:31,833 --> 00:03:34,029
+the constants do not travel.
+
+61
+00:03:34,029 --> 00:03:39,050
+Next, the same weld softens its edges and learns a gentler touch.
+
+62
+00:03:39,050 --> 00:03:39,572
+Soft Light.

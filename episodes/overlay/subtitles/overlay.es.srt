@@ -1,0 +1,203 @@
+1
+00:00:00,000 --> 00:00:02,418
+Screen aclaraba todo lo que tocaba;
+
+2
+00:00:02,418 --> 00:00:08,059
+overlay toma screen como uno de sus dos padres y lo suelda a multiply,
+
+3
+00:00:08,059 --> 00:00:11,283
+el padre oscurecedor del comienzo de este atlas.
+
+4
+00:00:11,283 --> 00:00:14,022
+La soldadura está indexada por el fondo:
+
+5
+00:00:14,022 --> 00:00:19,109
+donde un canal del fondo está en cincuenta por ciento o por debajo,
+
+6
+00:00:19,109 --> 00:00:24,196
+el resultado es dos veces el fondo por el color superior: multiply, duplicado.
+
+7
+00:00:24,196 --> 00:00:28,064
+Donde el fondo está por encima del cincuenta por ciento,
+
+8
+00:00:28,064 --> 00:00:33,866
+el resultado es uno menos dos veces el complemento del fondo por el complemento del
+
+9
+00:00:33,866 --> 00:00:35,413
+color superior: screen, duplicado.
+
+10
+00:00:35,413 --> 00:00:40,140
+Un color superior de cincuenta por ciento de gris es el elemento neutro:
+
+11
+00:00:40,140 --> 00:00:43,413
+ambas mitades devuelven el fondo intacto en ese valor.
+
+12
+00:00:44,089 --> 00:00:49,123
+La duplicación es lo que hace que la soldadura se encuentre en el medio:
+
+13
+00:00:49,123 --> 00:00:52,359
+multiply solo arrastraría un fondo gris medio hacia abajo
+
+14
+00:00:52,359 --> 00:00:54,157
+y screen solo lo levantaría,
+
+15
+00:00:54,157 --> 00:00:57,393
+pero las formas duplicadas coinciden exactamente en la costura.
+
+16
+00:00:57,393 --> 00:00:59,815
+Pon el fondo en cincuenta por ciento
+
+17
+00:00:59,815 --> 00:01:04,313
+y la mitad inferior da dos veces un medio por el color superior:
+
+18
+00:01:04,313 --> 00:01:09,502
+el propio color superior; la mitad superior llega al mismo valor desde el otro lado.
+
+19
+00:01:09,502 --> 00:01:13,827
+Pon en cambio el color superior en cincuenta por ciento de gris,
+
+20
+00:01:13,827 --> 00:01:19,232
+y la mitad inferior da dos veces el fondo por un medio: el propio fondo;
+
+21
+00:01:19,232 --> 00:01:24,638
+la mitad superior da uno menos dos veces el complemento del fondo por un medio:
+
+22
+00:01:24,638 --> 00:01:25,719
+también el fondo.
+
+23
+00:01:25,719 --> 00:01:31,474
+Así, la costura pertenece al fondo y el valor invisible a la capa superior:
+
+24
+00:01:31,474 --> 00:01:34,763
+dos cincuenta por ciento diferentes, dos trabajos diferentes.
+
+25
+00:01:35,570 --> 00:01:40,428
+Como elige el fondo, overlay oscurece y aclara en la misma imagen:
+
+26
+00:01:40,428 --> 00:01:44,478
+las regiones oscuras del fondo se multiplican hacia el negro,
+
+27
+00:01:44,478 --> 00:01:48,527
+mientras las regiones claras pasan por screen hacia el blanco.
+
+28
+00:01:48,527 --> 00:01:52,901
+El contraste sube por tanto alrededor del gris medio propio del fondo:
+
+29
+00:01:52,901 --> 00:01:57,641
+las sombras se profundizan y las luces se aclaran al alejarse de él,
+
+30
+00:01:57,641 --> 00:02:01,287
+mientras el propio medio queda anclado bajo una capa neutra.
+
+31
+00:02:01,287 --> 00:02:05,476
+Por eso los editores recurren a overlay como el modo de contraste:
+
+32
+00:02:05,476 --> 00:02:10,365
+una sola capa puede profundizar las sombras y levantar las luces de la fotografía
+
+33
+00:02:10,365 --> 00:02:12,809
+que hay debajo, en una sola pasada.
+
+34
+00:02:12,809 --> 00:02:15,445
+Y como la prueba se repite por canal,
+
+35
+00:02:15,445 --> 00:02:19,730
+un canal de un color saturado puede multiplicarse mientras otro pasa por screen,
+
+36
+00:02:19,730 --> 00:02:23,027
+así que los matices se mueven tanto como los tonos.
+
+37
+00:02:23,920 --> 00:02:30,076
+Overlay es separable: cada canal se suelda solo, sin ayuda tomada del color entero,
+
+38
+00:02:30,076 --> 00:02:35,793
+a diferencia de la familia no separable de hue, saturation, color y luminosity,
+
+39
+00:02:35,793 --> 00:02:39,311
+terminada justo antes de los modos de encuesta.
+
+40
+00:02:39,311 --> 00:02:43,529
+Los editores lo exponen casi en todas partes donde lo hace la web:
+
+41
+00:02:43,529 --> 00:02:48,397
+está en la lista de fusión del PDF y en la especificación de la web,
+
+42
+00:02:48,397 --> 00:02:52,616
+y en el estante de contraste de Photoshop, GIMP, Krita y sus parientes.
+
+43
+00:02:52,616 --> 00:02:57,492
+Photoshop, sin embargo, mantiene overlay fuera de su modo de treinta y dos bits:
+
+44
+00:02:57,492 --> 00:03:02,020
+su lista actual de treinta y dos bits va de normal y dissolve,
+
+45
+00:03:02,020 --> 00:03:06,200
+pasando por multiply y lighten, hasta difference y los modos por componentes,
+
+46
+00:03:06,200 --> 00:03:08,290
+y overlay no está en ella.
+
+47
+00:03:08,290 --> 00:03:14,343
+La razón HDR es la costura: una mitad es una dirección en el rango antiguo,
+
+48
+00:03:14,343 --> 00:03:19,993
+así que donde casi cada canal del fondo vive por encima de un medio,
+
+49
+00:03:19,993 --> 00:03:24,029
+la soldadura degenera hacia screen duplicado: las constantes no viajan.
+
+50
+00:03:24,029 --> 00:03:29,050
+A continuación, la misma soldadura suaviza sus bordes y aprende un toque más gentil.
+
+51
+00:03:29,050 --> 00:03:29,572
+Soft Light.

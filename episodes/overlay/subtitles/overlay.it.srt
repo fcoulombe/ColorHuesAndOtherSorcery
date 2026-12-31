@@ -1,0 +1,215 @@
+1
+00:00:00,000 --> 00:00:02,507
+Screen schiariva tutto ciò che toccava;
+
+2
+00:00:02,507 --> 00:00:08,358
+overlay prende screen come uno dei suoi due genitori e lo salda a multiply,
+
+3
+00:00:08,358 --> 00:00:11,283
+il genitore oscurante dell’inizio di questo atlante.
+
+4
+00:00:11,283 --> 00:00:13,704
+La saldatura è indicizzata sullo sfondo:
+
+5
+00:00:13,704 --> 00:00:18,547
+dove un canale dello sfondo è al cinquanta per cento o sotto,
+
+6
+00:00:18,547 --> 00:00:24,196
+il risultato è due volte lo sfondo per il colore superiore — multiply, raddoppiato.
+
+7
+00:00:24,196 --> 00:00:27,677
+Dove lo sfondo è sopra il cinquanta per cento,
+
+8
+00:00:27,677 --> 00:00:33,479
+il risultato è uno meno due volte il complemento dello sfondo per il complemento del
+
+9
+00:00:33,479 --> 00:00:35,413
+colore superiore — screen, raddoppiato.
+
+10
+00:00:35,413 --> 00:00:39,777
+Un colore superiore di cinquanta per cento di grigio è l’elemento neutro:
+
+11
+00:00:39,777 --> 00:00:43,413
+entrambe le metà restituiscono lo sfondo intatto a quel valore.
+
+12
+00:00:44,089 --> 00:00:48,270
+Il raddoppio è ciò che fa incontrare la saldatura nel mezzo:
+
+13
+00:00:48,270 --> 00:00:52,072
+multiply da solo trascinerebbe uno sfondo grigio medio in giù
+
+14
+00:00:52,072 --> 00:00:54,352
+e screen da solo lo solleverebbe,
+
+15
+00:00:54,352 --> 00:00:57,393
+ma le forme raddoppiate concordano esattamente alla cucitura.
+
+16
+00:00:57,393 --> 00:00:59,886
+Imposta lo sfondo al cinquanta per cento
+
+17
+00:00:59,886 --> 00:01:04,872
+e la metà inferiore dà due volte un mezzo per il colore superiore —
+
+18
+00:01:04,872 --> 00:01:06,297
+il colore superiore stesso;
+
+19
+00:01:06,297 --> 00:01:09,502
+la metà superiore raggiunge lo stesso valore dall’altro lato.
+
+20
+00:01:09,502 --> 00:01:13,380
+Imposta invece il colore superiore al cinquanta per cento di grigio,
+
+21
+00:01:13,380 --> 00:01:19,021
+e la metà inferiore dà due volte lo sfondo per un mezzo — lo sfondo stesso;
+
+22
+00:01:19,021 --> 00:01:24,662
+la metà superiore dà uno meno due volte il complemento dello sfondo per un mezzo —
+
+23
+00:01:24,662 --> 00:01:25,719
+anche lo sfondo.
+
+24
+00:01:25,719 --> 00:01:28,186
+La cucitura appartiene quindi allo sfondo
+
+25
+00:01:28,186 --> 00:01:33,530
+e il valore invisibile allo strato superiore — due cinquanta per cento diversi,
+
+26
+00:01:33,530 --> 00:01:34,763
+due lavori diversi.
+
+27
+00:01:35,570 --> 00:01:40,167
+Poiché sceglie lo sfondo, overlay scurisce e schiarisce nella stessa immagine:
+
+28
+00:01:40,167 --> 00:01:44,347
+le regioni scure dello sfondo vengono moltiplicate verso il nero,
+
+29
+00:01:44,347 --> 00:01:48,527
+mentre le regioni chiare passano per screen verso il bianco.
+
+30
+00:01:48,527 --> 00:01:52,655
+Il contrasto sale quindi intorno al grigio medio proprio dello sfondo:
+
+31
+00:01:52,655 --> 00:01:57,534
+le ombre si approfondiscono e le alte luci si schiariscono allontanandosi da esso,
+
+32
+00:01:57,534 --> 00:02:01,287
+mentre il mezzo stesso resta ancorato sotto un sopra neutro.
+
+33
+00:02:01,287 --> 00:02:05,260
+Ecco perché gli editor scelgono overlay come modo del contrasto:
+
+34
+00:02:05,260 --> 00:02:08,041
+un solo strato può approfondire le ombre
+
+35
+00:02:08,041 --> 00:02:12,809
+e sollevare le alte luci della fotografia sottostante, in un solo passaggio.
+
+36
+00:02:12,809 --> 00:02:15,445
+E poiché il test si ripete per canale,
+
+37
+00:02:15,445 --> 00:02:20,060
+un canale di un colore saturo può essere moltiplicato mentre un altro passa per
+
+38
+00:02:20,060 --> 00:02:23,027
+screen, così le tinte si muovono quanto i toni.
+
+39
+00:02:23,920 --> 00:02:27,877
+Overlay è separabile: ogni canale è saldato da solo,
+
+40
+00:02:27,877 --> 00:02:30,955
+senza aiuto preso dal colore intero —
+
+41
+00:02:30,955 --> 00:02:36,232
+a differenza della famiglia non separabile di hue, saturation, color e luminosity,
+
+42
+00:02:36,232 --> 00:02:39,311
+conclusa appena prima dei modi di indagine.
+
+43
+00:02:39,311 --> 00:02:43,224
+Gli editor lo espongono quasi ovunque lo faccia il web:
+
+44
+00:02:43,224 --> 00:02:47,528
+è nell’elenco di fusione del PDF e nella specifica del web,
+
+45
+00:02:47,528 --> 00:02:52,616
+e sullo scaffale del contrasto di Photoshop, GIMP, Krita e dei loro simili.
+
+46
+00:02:52,616 --> 00:02:56,926
+Photoshop tiene comunque overlay fuori dal suo modo a trentadue bit:
+
+47
+00:02:56,926 --> 00:03:01,628
+il suo elenco attuale a trentadue bit va da normal e dissolve,
+
+48
+00:03:01,628 --> 00:03:06,722
+passando per multiply e lighten, fino a difference e ai modi per componenti,
+
+49
+00:03:06,722 --> 00:03:08,290
+e overlay non c’è.
+
+50
+00:03:08,290 --> 00:03:14,410
+La ragione HDR è la cucitura: una metà è un indirizzo nel vecchio intervallo,
+
+51
+00:03:14,410 --> 00:03:19,219
+quindi dove quasi ogni canale dello sfondo vive sopra un mezzo,
+
+52
+00:03:19,219 --> 00:03:24,029
+la saldatura degenera verso screen raddoppiato — le costanti non viaggiano.
+
+53
+00:03:24,029 --> 00:03:29,050
+Poi, la stessa saldatura ammorbidisce i suoi bordi e impara un tocco più gentile.
+
+54
+00:03:29,050 --> 00:03:29,572
+Soft Light.
