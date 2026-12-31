@@ -1,0 +1,235 @@
+1
+00:00:00,000 --> 00:00:03,696
+Difference measured the gap between two layers with a hard
+
+2
+00:00:03,696 --> 00:00:07,413
+edge: subtract, and throw away the sign.
+
+3
+00:00:07,413 --> 00:00:12,435
+Exclusion measures a cousin of that gap, with the edge bent soft.
+
+4
+00:00:12,435 --> 00:00:17,283
+For each pixel, in each channel, it adds the two numbers together,
+
+5
+00:00:17,283 --> 00:00:20,283
+then subtracts twice their product.
+
+6
+00:00:20,283 --> 00:00:23,957
+That product term is the mode's whole personality:
+
+7
+00:00:23,957 --> 00:00:25,935
+the larger both numbers are,
+
+8
+00:00:25,935 --> 00:00:28,978
+the harder it pulls the sum back down.
+
+9
+00:00:28,978 --> 00:00:33,152
+The result still reads as a comparison — but a gentler one,
+
+10
+00:00:33,152 --> 00:00:37,413
+with smooth ground where difference kept a cliff of sign.
+
+11
+00:00:38,089 --> 00:00:42,176
+Its neutral color is black, exactly as with difference:
+
+12
+00:00:42,176 --> 00:00:45,524
+a black top adds nothing, multiplies to nothing,
+
+13
+00:00:45,524 --> 00:00:48,763
+and the backdrop passes through untouched.
+
+14
+00:00:48,763 --> 00:00:51,676
+White still inverts, by the same road:
+
+15
+00:00:51,676 --> 00:00:54,698
+the sum becomes one plus the backdrop,
+
+16
+00:00:54,698 --> 00:00:57,132
+the product term removes twice the backdrop,
+
+17
+00:00:57,132 --> 00:01:00,024
+and one minus the backdrop remains —
+
+18
+00:01:00,024 --> 00:01:02,132
+the negative of the picture.
+
+19
+00:01:02,132 --> 00:01:06,415
+But the signature of this mode lives in the middle of the range.
+
+20
+00:01:06,415 --> 00:01:09,980
+Lay a fifty percent gray top over anything at all,
+
+21
+00:01:09,980 --> 00:01:14,285
+and the result is fifty percent gray — not approximately,
+
+22
+00:01:14,285 --> 00:01:17,719
+but exactly, whatever the backdrop was.
+
+23
+00:01:17,719 --> 00:01:21,806
+The backdrop cancels out of its own equation: add a half,
+
+24
+00:01:21,806 --> 00:01:24,980
+subtract the whole backdrop once through the product,
+
+25
+00:01:24,980 --> 00:01:26,915
+and a half is all that survives.
+
+26
+00:01:27,874 --> 00:01:30,874
+Here is where the two cousins part company.
+
+27
+00:01:30,874 --> 00:01:35,504
+Difference two identical layers and the answer is black;
+
+28
+00:01:35,504 --> 00:01:37,613
+exclude a layer against itself
+
+29
+00:01:37,613 --> 00:01:41,678
+and the answer is twice the backdrop times one minus the
+
+30
+00:01:41,678 --> 00:01:44,657
+backdrop — a curve, not a void.
+
+31
+00:01:44,657 --> 00:01:46,787
+Identical black still gives black,
+
+32
+00:01:46,787 --> 00:01:49,504
+and identical white still gives black —
+
+33
+00:01:49,504 --> 00:01:53,917
+but identical mid gray gives mid gray straight back,
+
+34
+00:01:53,917 --> 00:01:56,374
+as if nothing had happened at all.
+
+35
+00:01:56,374 --> 00:02:01,070
+So exclusion cannot perform difference's forensic trick:
+
+36
+00:02:01,070 --> 00:02:03,178
+sameness does not read as black,
+
+37
+00:02:03,178 --> 00:02:07,461
+only as the layer folded softly against itself.
+
+38
+00:02:07,461 --> 00:02:11,896
+It darkens some pairs and lightens others, like its cousin —
+
+39
+00:02:11,896 --> 00:02:13,722
+a comparison, not a push —
+
+40
+00:02:13,722 --> 00:02:17,200
+but every response is bent toward the middle,
+
+41
+00:02:17,200 --> 00:02:21,939
+which is why editors reach for it when difference feels too harsh.
+
+42
+00:02:22,833 --> 00:02:24,724
+Exclusion is separable:
+
+43
+00:02:24,724 --> 00:02:28,268
+the sum and the product are computed channel by channel,
+
+44
+00:02:28,268 --> 00:02:31,072
+with no talk between channels.
+
+45
+00:02:31,072 --> 00:02:33,355
+Editors expose it beside its cousin —
+
+46
+00:02:33,355 --> 00:02:38,876
+in Photoshop's layer list, and as exclusion in CSS.
+
+47
+00:02:38,876 --> 00:02:43,529
+But it does not follow difference onto the thirty-two-bit shelf:
+
+48
+00:02:43,529 --> 00:02:46,398
+Photoshop's current thirty-two-bit list leaves
+
+49
+00:02:46,398 --> 00:02:48,355
+exclusion out.
+
+50
+00:02:48,355 --> 00:02:52,985
+The HDR story shows why this formula belongs to the old range:
+
+51
+00:02:52,985 --> 00:02:57,311
+its constants are sized for numbers between zero and one,
+
+52
+00:02:57,311 --> 00:03:02,659
+and in linear data far past one the product term grows with the
+
+53
+00:03:02,659 --> 00:03:06,398
+square of the values and overwhelms the sum.
+
+54
+00:03:06,398 --> 00:03:11,029
+The result can dive below zero and out of range altogether —
+
+55
+00:03:11,029 --> 00:03:13,463
+the gentle inverter stops being gentle,
+
+56
+00:03:13,463 --> 00:03:16,333
+and stops being an inverter.
+
+57
+00:03:16,333 --> 00:03:19,246
+Next, the atlas stops comparing the layers
+
+58
+00:03:19,246 --> 00:03:23,246
+and starts removing one from the other outright.
+
+59
+00:03:23,246 --> 00:03:24,050
+Subtract.

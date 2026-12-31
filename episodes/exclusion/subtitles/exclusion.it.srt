@@ -1,0 +1,199 @@
+1
+00:00:00,000 --> 00:00:05,233
+Difference misurava il divario tra due livelli con un bordo duro: sottrarre,
+
+2
+00:00:05,233 --> 00:00:07,413
+e buttare via il segno.
+
+3
+00:00:07,413 --> 00:00:12,435
+Exclusion misura un cugino di quel divario, con il bordo piegato morbido.
+
+4
+00:00:12,435 --> 00:00:17,051
+Per ogni pixel, in ogni canale, somma i due numeri,
+
+5
+00:00:17,051 --> 00:00:20,283
+poi sottrae due volte il loro prodotto.
+
+6
+00:00:20,283 --> 00:00:23,906
+Quel termine di prodotto è tutta la personalità del modo:
+
+7
+00:00:23,906 --> 00:00:28,978
+più grandi sono entrambi i numeri, più forte tira la somma verso il basso.
+
+8
+00:00:28,978 --> 00:00:33,579
+Il risultato si legge sempre come un confronto — ma più gentile,
+
+9
+00:00:33,579 --> 00:00:37,413
+con terreno liscio dove Difference teneva una scogliera di segno.
+
+10
+00:00:38,089 --> 00:00:42,537
+Il suo colore neutro è il nero, esattamente come Difference:
+
+11
+00:00:42,537 --> 00:00:48,763
+un sopra nero non aggiunge niente, moltiplica per niente, e lo sfondo passa intatto.
+
+12
+00:00:48,763 --> 00:00:54,661
+Il bianco inverte ancora, per la stessa strada: la somma diventa uno più lo sfondo,
+
+13
+00:00:54,661 --> 00:01:00,953
+il termine di prodotto toglie due volte lo sfondo, e resta uno meno lo sfondo —
+
+14
+00:01:00,953 --> 00:01:02,132
+il negativo dell'immagine.
+
+15
+00:01:02,132 --> 00:01:06,415
+Ma la firma di questo modo vive nel mezzo dell'intervallo.
+
+16
+00:01:06,415 --> 00:01:10,703
+Stendi un sopra grigio al cinquanta per cento su qualsiasi cosa,
+
+17
+00:01:10,703 --> 00:01:15,380
+e il risultato è grigio al cinquanta per cento — non approssimativamente,
+
+18
+00:01:15,380 --> 00:01:17,719
+ma esattamente, qualunque fosse lo sfondo.
+
+19
+00:01:17,719 --> 00:01:21,466
+Lo sfondo si cancella nella sua stessa equazione: aggiungi un mezzo,
+
+20
+00:01:21,466 --> 00:01:24,190
+sottrai l'intero sfondo una volta attraverso il prodotto,
+
+21
+00:01:24,190 --> 00:01:26,915
+e un mezzo è tutto ciò che sopravvive.
+
+22
+00:01:27,874 --> 00:01:30,874
+È qui che i due cugini si separano.
+
+23
+00:01:30,874 --> 00:01:35,344
+Applica Difference a due livelli identici e la risposta è il nero;
+
+24
+00:01:35,344 --> 00:01:37,579
+escludi un livello contro se stesso
+
+25
+00:01:37,579 --> 00:01:43,539
+e la risposta è due volte lo sfondo per uno meno lo sfondo — una curva,
+
+26
+00:01:43,539 --> 00:01:44,657
+non un vuoto.
+
+27
+00:01:44,657 --> 00:01:50,515
+Il nero identico dà ancora il nero, e il bianco identico dà ancora il nero —
+
+28
+00:01:50,515 --> 00:01:54,177
+ma il grigio medio identico restituisce il grigio medio direttamente,
+
+29
+00:01:54,177 --> 00:01:56,374
+come se non fosse successo niente.
+
+30
+00:01:56,374 --> 00:02:00,809
+Quindi Exclusion non può fare il trucco forense di Difference:
+
+31
+00:02:00,809 --> 00:02:03,470
+l'identità non si legge come nero,
+
+32
+00:02:03,470 --> 00:02:07,461
+solo come il livello piegato morbidamente contro se stesso.
+
+33
+00:02:07,461 --> 00:02:12,528
+Scurisce alcune coppie e ne schiarisce altre, come la sua cugina — un confronto,
+
+34
+00:02:12,528 --> 00:02:16,872
+non una spinta — ma ogni risposta è piegata verso il mezzo,
+
+35
+00:02:16,872 --> 00:02:21,939
+ed è per questo che gli editor vi ricorrono quando Difference sembra troppo dura.
+
+36
+00:02:22,833 --> 00:02:29,133
+Exclusion è separabile: la somma e il prodotto sono calcolati canale per canale,
+
+37
+00:02:29,133 --> 00:02:31,072
+senza dialogo tra canali.
+
+38
+00:02:31,072 --> 00:02:34,416
+Gli editor lo espongono accanto alla sua cugina —
+
+39
+00:02:34,416 --> 00:02:38,876
+nell'elenco dei livelli di Photoshop, e come exclusion in C S S.
+
+40
+00:02:38,876 --> 00:02:43,366
+Ma non segue Difference sullo scaffale dei trentadue bit:
+
+41
+00:02:43,366 --> 00:02:48,355
+l'attuale lista dei trentadue bit di Photoshop lascia fuori Exclusion.
+
+42
+00:02:48,355 --> 00:02:53,567
+La storia H D R mostra perché questa formula appartiene al vecchio intervallo:
+
+43
+00:02:53,567 --> 00:02:57,978
+le sue costanti sono dimensionate per numeri tra zero e uno,
+
+44
+00:02:57,978 --> 00:03:04,393
+e nei dati lineari ben oltre uno il termine di prodotto cresce con il quadrato dei
+
+45
+00:03:04,393 --> 00:03:06,398
+valori e schiaccia la somma.
+
+46
+00:03:06,398 --> 00:03:10,951
+Il risultato può tuffarsi sotto zero e interamente fuori intervallo —
+
+47
+00:03:10,951 --> 00:03:16,333
+il gentile invertitore smette di essere gentile, e smette di essere un invertitore.
+
+48
+00:03:16,333 --> 00:03:19,789
+Poi, l'atlante smette di confrontare i livelli
+
+49
+00:03:19,789 --> 00:03:23,246
+e inizia a toglierne uno dall'altro direttamente.
+
+50
+00:03:23,246 --> 00:03:24,050
+Subtract.

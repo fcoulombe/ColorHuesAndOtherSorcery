@@ -1,0 +1,203 @@
+1
+00:00:00,000 --> 00:00:05,560
+Difference medía la brecha entre dos capas con un borde duro: restar,
+
+2
+00:00:05,560 --> 00:00:07,413
+y desechar el signo.
+
+3
+00:00:07,413 --> 00:00:12,435
+Exclusion mide una prima de esa brecha, con el borde doblado suavemente.
+
+4
+00:00:12,435 --> 00:00:17,051
+Para cada píxel, en cada canal, suma los dos números,
+
+5
+00:00:17,051 --> 00:00:20,283
+y luego resta dos veces su producto.
+
+6
+00:00:20,283 --> 00:00:24,063
+Ese término de producto es toda la personalidad del modo:
+
+7
+00:00:24,063 --> 00:00:28,978
+cuanto mayores son ambos números, más fuerte tira de la suma hacia abajo.
+
+8
+00:00:28,978 --> 00:00:33,579
+El resultado sigue leyéndose como una comparación — pero una más suave,
+
+9
+00:00:33,579 --> 00:00:37,413
+con terreno liso donde Difference guardaba un precipicio de signo.
+
+10
+00:00:38,089 --> 00:00:42,092
+Su color neutro es el negro, exactamente como Difference:
+
+11
+00:00:42,092 --> 00:00:48,763
+una capa superior negra no suma nada, multiplica por nada, y el fondo pasa intacto.
+
+12
+00:00:48,763 --> 00:00:51,578
+El blanco sigue invirtiendo, por el mismo camino:
+
+13
+00:00:51,578 --> 00:00:54,744
+la suma se convierte en uno más el fondo,
+
+14
+00:00:54,744 --> 00:01:00,373
+el término de producto quita dos veces el fondo, y queda uno menos el fondo —
+
+15
+00:01:00,373 --> 00:01:02,132
+el negativo de la imagen.
+
+16
+00:01:02,132 --> 00:01:06,415
+Pero la firma de este modo vive en el medio del rango.
+
+17
+00:01:06,415 --> 00:01:10,654
+Coloca una capa superior gris al cincuenta por ciento sobre cualquier cosa,
+
+18
+00:01:10,654 --> 00:01:14,893
+y el resultado es gris al cincuenta por ciento — no aproximadamente,
+
+19
+00:01:14,893 --> 00:01:17,719
+sino exactamente, fuera lo que fuera el fondo.
+
+20
+00:01:17,719 --> 00:01:21,207
+El fondo se cancela en su propia ecuación: suma un medio,
+
+21
+00:01:21,207 --> 00:01:24,378
+resta el fondo entero una vez a través del producto,
+
+22
+00:01:24,378 --> 00:01:26,915
+y un medio es todo lo que sobrevive.
+
+23
+00:01:27,874 --> 00:01:30,874
+Aquí es donde las dos primas se separan.
+
+24
+00:01:30,874 --> 00:01:35,085
+Aplica Difference a dos capas idénticas y la respuesta es negro;
+
+25
+00:01:35,085 --> 00:01:37,383
+excluye una capa contra sí misma
+
+26
+00:01:37,383 --> 00:01:43,508
+y la respuesta es dos veces el fondo por uno menos el fondo — una curva,
+
+27
+00:01:43,508 --> 00:01:44,657
+no un vacío.
+
+28
+00:01:44,657 --> 00:01:50,125
+El negro idéntico sigue dando negro, y el blanco idéntico sigue dando negro —
+
+29
+00:01:50,125 --> 00:01:54,031
+pero el gris medio idéntico devuelve el gris medio directamente,
+
+30
+00:01:54,031 --> 00:01:56,374
+como si no hubiera pasado nada.
+
+31
+00:01:56,374 --> 00:02:00,891
+Así que Exclusion no puede hacer el truco forense de Difference:
+
+32
+00:02:00,891 --> 00:02:03,765
+la igualdad no se lee como negro,
+
+33
+00:02:03,765 --> 00:02:07,461
+solo como la capa doblada suavemente contra sí misma.
+
+34
+00:02:07,461 --> 00:02:12,033
+Oscurece algunos pares y aclara otros, como su prima — una comparación,
+
+35
+00:02:12,033 --> 00:02:16,605
+no un empuje — pero cada respuesta está doblada hacia el medio,
+
+36
+00:02:16,605 --> 00:02:21,939
+y por eso los editores recurren a ella cuando Difference se siente demasiado dura.
+
+37
+00:02:22,833 --> 00:02:29,133
+Exclusion es separable: la suma y el producto se calculan canal por canal,
+
+38
+00:02:29,133 --> 00:02:31,072
+sin conversación entre canales.
+
+39
+00:02:31,072 --> 00:02:36,500
+Los editores lo exponen junto a su prima — en la lista de capas de Photoshop,
+
+40
+00:02:36,500 --> 00:02:38,876
+y como exclusion en C S S.
+
+41
+00:02:38,876 --> 00:02:43,440
+Pero no sigue a Difference al estante de los treinta y dos bits:
+
+42
+00:02:43,440 --> 00:02:48,355
+la lista actual de treinta y dos bits de Photoshop deja fuera a Exclusion.
+
+43
+00:02:48,355 --> 00:02:53,617
+La historia H D R muestra por qué esta fórmula pertenece al rango antiguo:
+
+44
+00:02:53,617 --> 00:02:57,376
+sus constantes están dimensionadas para números entre cero y uno,
+
+45
+00:02:57,376 --> 00:03:03,390
+y en datos lineales mucho más allá de uno el término de producto crece con el
+
+46
+00:03:03,390 --> 00:03:06,398
+cuadrado de los valores y aplasta la suma.
+
+47
+00:03:06,398 --> 00:03:11,365
+El resultado puede hundirse bajo cero y salir del rango por completo —
+
+48
+00:03:11,365 --> 00:03:16,333
+el inversor suave deja de ser suave, y deja de ser un inversor.
+
+49
+00:03:16,333 --> 00:03:17,101
+A continuación,
+
+50
+00:03:17,101 --> 00:03:23,246
+el atlas deja de comparar las capas y empieza a quitar una de la otra directamente.
+
+51
+00:03:23,246 --> 00:03:24,050
+Subtract.

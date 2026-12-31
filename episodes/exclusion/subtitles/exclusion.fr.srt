@@ -1,0 +1,211 @@
+1
+00:00:00,000 --> 00:00:05,560
+Difference mesurait l'écart entre deux calques avec un bord dur : soustraire,
+
+2
+00:00:05,560 --> 00:00:07,413
+et jeter le signe.
+
+3
+00:00:07,413 --> 00:00:12,435
+Exclusion mesure un cousin de cet écart, avec le bord plié en douceur.
+
+4
+00:00:12,435 --> 00:00:17,513
+Pour chaque pixel, dans chaque canal, elle additionne les deux nombres,
+
+5
+00:00:17,513 --> 00:00:20,283
+puis soustrait deux fois leur produit.
+
+6
+00:00:20,283 --> 00:00:24,109
+Ce terme de produit est toute la personnalité du mode :
+
+7
+00:00:24,109 --> 00:00:28,978
+plus les deux nombres sont grands, plus il tire la somme vers le bas.
+
+8
+00:00:28,978 --> 00:00:33,520
+Le résultat se lit toujours comme une comparaison — mais une comparaison plus douce,
+
+9
+00:00:33,520 --> 00:00:37,413
+avec un terrain lisse là où difference gardait une falaise de signe.
+
+10
+00:00:38,089 --> 00:00:42,941
+Sa couleur neutre est le noir, exactement comme difference :
+
+11
+00:00:42,941 --> 00:00:48,763
+un dessus noir n'ajoute rien, ne multiplie rien, et l'arrière-plan traverse intact.
+
+12
+00:00:48,763 --> 00:00:52,409
+Le blanc inverse toujours, par la même route :
+
+13
+00:00:52,409 --> 00:00:54,840
+la somme devient un plus l'arrière-plan,
+
+14
+00:00:54,840 --> 00:00:58,081
+le terme de produit retire deux fois l'arrière-plan,
+
+15
+00:00:58,081 --> 00:01:02,132
+et un moins l'arrière-plan reste — le négatif de l'image.
+
+16
+00:01:02,132 --> 00:01:06,415
+Mais la signature de ce mode vit au milieu de la plage.
+
+17
+00:01:06,415 --> 00:01:10,560
+Posez un dessus gris à cinquante pour cent sur n'importe quoi,
+
+18
+00:01:10,560 --> 00:01:15,458
+et le résultat est un gris à cinquante pour cent — pas approximativement,
+
+19
+00:01:15,458 --> 00:01:17,719
+mais exactement, quel qu'ait été l'arrière-plan.
+
+20
+00:01:17,719 --> 00:01:21,256
+L'arrière-plan s'annule dans sa propre équation : ajoutez un demi,
+
+21
+00:01:21,256 --> 00:01:24,086
+soustrayez l'arrière-plan entier une fois par le produit,
+
+22
+00:01:24,086 --> 00:01:26,915
+et un demi est tout ce qui survit.
+
+23
+00:01:27,874 --> 00:01:30,874
+C'est ici que les deux cousins se séparent.
+
+24
+00:01:30,874 --> 00:01:35,181
+Différencez deux calques identiques et la réponse est le noir;
+
+25
+00:01:35,181 --> 00:01:37,335
+excluez un calque contre lui-même
+
+26
+00:01:37,335 --> 00:01:42,503
+et la réponse est deux fois l'arrière-plan fois un moins l'arrière-plan —
+
+27
+00:01:42,503 --> 00:01:44,657
+une courbe, pas un vide.
+
+28
+00:01:44,657 --> 00:01:47,069
+Le noir identique donne toujours le noir,
+
+29
+00:01:47,069 --> 00:01:50,171
+et le blanc identique donne toujours le noir —
+
+30
+00:01:50,171 --> 00:01:53,617
+mais le gris moyen identique rend le gris moyen directement,
+
+31
+00:01:53,617 --> 00:01:56,374
+comme si rien ne s'était passé du tout.
+
+32
+00:01:56,374 --> 00:02:01,125
+Donc exclusion ne peut pas accomplir le tour médico-légal de difference :
+
+33
+00:02:01,125 --> 00:02:04,293
+l'identité ne se lit pas comme du noir,
+
+34
+00:02:04,293 --> 00:02:07,461
+seulement comme le calque plié doucement contre lui-même.
+
+35
+00:02:07,461 --> 00:02:12,033
+Elle assombrit certaines paires et en éclaircit d'autres, comme sa cousine —
+
+36
+00:02:12,033 --> 00:02:17,367
+une comparaison, pas une poussée — mais chaque réponse est pliée vers le milieu,
+
+37
+00:02:17,367 --> 00:02:21,939
+et c'est pourquoi les éditeurs y recourent quand difference semble trop dure.
+
+38
+00:02:22,833 --> 00:02:28,903
+Exclusion est séparable : la somme et le produit sont calculés canal par canal,
+
+39
+00:02:28,903 --> 00:02:31,072
+sans aucun dialogue entre canaux.
+
+40
+00:02:31,072 --> 00:02:34,125
+Les éditeurs l'exposent à côté de sa cousine —
+
+41
+00:02:34,125 --> 00:02:38,876
+dans la liste des calques de Photoshop, et comme exclusion en C S S.
+
+42
+00:02:38,876 --> 00:02:43,821
+Mais elle ne suit pas difference sur l'étagère des trente-deux bits :
+
+43
+00:02:43,821 --> 00:02:48,355
+la liste actuelle des trente-deux bits de Photoshop laisse exclusion dehors.
+
+44
+00:02:48,355 --> 00:02:53,345
+L'histoire H D R montre pourquoi cette formule appartient à l'ancienne plage :
+
+45
+00:02:53,345 --> 00:02:57,568
+ses constantes sont taillées pour des nombres entre zéro et un,
+
+46
+00:02:57,568 --> 00:03:01,023
+et dans les données linéaires bien au-delà de un,
+
+47
+00:03:01,023 --> 00:03:06,398
+le terme de produit croît avec le carré des valeurs et écrase la somme.
+
+48
+00:03:06,398 --> 00:03:11,779
+Le résultat peut plonger sous zéro et entièrement hors de la plage —
+
+49
+00:03:11,779 --> 00:03:16,333
+le doux inverseur cesse d'être doux, et cesse d'être un inverseur.
+
+50
+00:03:16,333 --> 00:03:16,717
+Ensuite,
+
+51
+00:03:16,717 --> 00:03:22,093
+l'atlas cesse de comparer les calques et commence à en retirer un de l'autre,
+
+52
+00:03:22,093 --> 00:03:23,246
+purement et simplement.
+
+53
+00:03:23,246 --> 00:03:24,050
+Subtract.

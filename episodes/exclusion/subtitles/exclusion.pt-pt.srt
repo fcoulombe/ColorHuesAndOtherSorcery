@@ -1,0 +1,199 @@
+1
+00:00:00,000 --> 00:00:05,233
+Difference media o fosso entre duas camadas com uma borda dura: subtrair,
+
+2
+00:00:05,233 --> 00:00:07,413
+e deitar fora o sinal.
+
+3
+00:00:07,413 --> 00:00:12,435
+Exclusion mede um primo desse fosso, com a borda dobrada ao de leve.
+
+4
+00:00:12,435 --> 00:00:15,051
+Para cada píxel, em cada canal,
+
+5
+00:00:15,051 --> 00:00:20,283
+soma os dois números e depois subtrai duas vezes o produto deles.
+
+6
+00:00:20,283 --> 00:00:23,906
+Esse termo de produto é toda a personalidade do modo:
+
+7
+00:00:23,906 --> 00:00:28,978
+quanto maiores forem os dois números, com mais força puxa a soma para baixo.
+
+8
+00:00:28,978 --> 00:00:33,579
+O resultado continua a ler-se como uma comparação — mas mais suave,
+
+9
+00:00:33,579 --> 00:00:37,413
+com terreno liso onde Difference guardava um precipício de sinal.
+
+10
+00:00:38,089 --> 00:00:42,195
+A sua cor neutra é o preto, exactamente como Difference:
+
+11
+00:00:42,195 --> 00:00:46,710
+uma camada de cima preta não soma nada, multiplica por nada,
+
+12
+00:00:46,710 --> 00:00:48,763
+e o fundo atravessa intacto.
+
+13
+00:00:48,763 --> 00:00:54,493
+O branco continua a inverter, pelo mesmo caminho: a soma torna-se um mais o fundo,
+
+14
+00:00:54,493 --> 00:01:00,604
+o termo de produto retira duas vezes o fundo, e fica um menos o fundo —
+
+15
+00:01:00,604 --> 00:01:02,132
+o negativo da imagem.
+
+16
+00:01:02,132 --> 00:01:06,415
+Mas a assinatura deste modo vive no meio da gama.
+
+17
+00:01:06,415 --> 00:01:11,439
+Ponha uma camada de cima cinzenta a cinquenta por cento sobre o que quer que seja,
+
+18
+00:01:11,439 --> 00:01:15,207
+e o resultado é cinzento a cinquenta por cento — não aproximadamente,
+
+19
+00:01:15,207 --> 00:01:17,719
+mas exactamente, fosse o fundo o que fosse.
+
+20
+00:01:17,719 --> 00:01:21,030
+O fundo cancela-se na sua própria equação: some metade,
+
+21
+00:01:21,030 --> 00:01:24,340
+subtraia o fundo inteiro uma vez através do produto,
+
+22
+00:01:24,340 --> 00:01:26,915
+e metade é tudo o que sobrevive.
+
+23
+00:01:27,874 --> 00:01:30,874
+É aqui que os dois primos se separam.
+
+24
+00:01:30,874 --> 00:01:35,085
+Aplique Difference a duas camadas idênticas e a resposta é preto;
+
+25
+00:01:35,085 --> 00:01:37,383
+exclua uma camada contra si própria
+
+26
+00:01:37,383 --> 00:01:44,657
+e a resposta é duas vezes o fundo vezes um menos o fundo — uma curva, não um vazio.
+
+27
+00:01:44,657 --> 00:01:50,732
+Preto idêntico continua a dar preto, e branco idêntico continua a dar preto —
+
+28
+00:01:50,732 --> 00:01:54,204
+mas cinzento médio idêntico devolve cinzento médio directamente,
+
+29
+00:01:54,204 --> 00:01:56,374
+como se nada tivesse acontecido.
+
+30
+00:01:56,374 --> 00:02:00,891
+Por isso Exclusion não consegue fazer o truque médico-legal de Difference:
+
+31
+00:02:00,891 --> 00:02:03,765
+a igualdade não se lê como preto,
+
+32
+00:02:03,765 --> 00:02:07,461
+apenas como a camada dobrada suavemente contra si própria.
+
+33
+00:02:07,461 --> 00:02:12,051
+Escurece uns pares e clareia outros, como a sua prima — uma comparação,
+
+34
+00:02:12,051 --> 00:02:16,642
+não um empurrão — mas cada resposta é dobrada em direcção ao meio,
+
+35
+00:02:16,642 --> 00:02:21,939
+e é por isso que os editores recorrem a ele quando Difference parece demasiado dura.
+
+36
+00:02:22,833 --> 00:02:29,133
+Exclusion é separável: a soma e o produto são calculados canal a canal,
+
+37
+00:02:29,133 --> 00:02:31,072
+sem conversa entre canais.
+
+38
+00:02:31,072 --> 00:02:36,393
+Os editores expõem-no ao lado da sua prima — na lista de camadas do Photoshop,
+
+39
+00:02:36,393 --> 00:02:38,876
+e como exclusion em C S S.
+
+40
+00:02:38,876 --> 00:02:43,251
+Mas não segue Difference para a prateleira dos trinta e dois bits:
+
+41
+00:02:43,251 --> 00:02:48,355
+a lista actual de trinta e dois bits do Photoshop deixa Exclusion de fora.
+
+42
+00:02:48,355 --> 00:02:53,878
+A história H D R mostra por que razão esta fórmula pertence à gama antiga:
+
+43
+00:02:53,878 --> 00:02:57,928
+as suas constantes são dimensionadas para números entre zero e um,
+
+44
+00:02:57,928 --> 00:03:04,556
+e em dados lineares muito para lá de um o termo de produto cresce com o quadrado dos
+
+45
+00:03:04,556 --> 00:03:06,398
+valores e esmaga a soma.
+
+46
+00:03:06,398 --> 00:03:11,549
+O resultado pode mergulhar abaixo de zero e sair da gama por completo —
+
+47
+00:03:11,549 --> 00:03:16,333
+o inversor suave deixa de ser suave, e deixa de ser um inversor.
+
+48
+00:03:16,333 --> 00:03:17,146
+A seguir,
+
+49
+00:03:17,146 --> 00:03:23,246
+o atlas deixa de comparar as camadas e começa a retirar uma da outra directamente.
+
+50
+00:03:23,246 --> 00:03:24,050
+Subtract.
