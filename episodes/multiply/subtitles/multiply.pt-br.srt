@@ -1,0 +1,175 @@
+1
+00:00:00,000 --> 00:00:01,655
+Os modos por componente acabaram,
+
+2
+00:00:01,655 --> 00:00:05,957
+e o atlas se fecha com os dois modos mais antigos de todos.
+
+3
+00:00:05,957 --> 00:00:10,565
+Multiply é o primeiro deles, e sua regra não poderia ser mais simples.
+
+4
+00:00:10,565 --> 00:00:12,889
+Para cada pixel, em cada canal,
+
+5
+00:00:12,889 --> 00:00:16,761
+multiplique o número do fundo pelo número da camada superior.
+
+6
+00:00:16,761 --> 00:00:23,174
+Esse produto é o resultado — sem soma, sem comparação, sem veredito de tipo algum.
+
+7
+00:00:23,174 --> 00:00:27,913
+Metade vezes metade dá um quarto, no vermelho, no verde e no azul igualmente.
+
+8
+00:00:27,913 --> 00:00:31,097
+A especificação o chama de separável,
+
+9
+00:00:31,097 --> 00:00:36,935
+porque cada canal é multiplicado inteiramente sozinho, cego aos outros dois.
+
+10
+00:00:37,654 --> 00:00:43,784
+O branco é o elemento neutro do Multiply, e a razão está na própria aritmética.
+
+11
+00:00:43,784 --> 00:00:47,400
+Multiplique qualquer número por um e o número sobrevive,
+
+12
+00:00:47,400 --> 00:00:51,820
+então uma camada superior branca — um em cada canal —
+
+13
+00:00:51,820 --> 00:00:54,632
+deixa o fundo exatamente como o encontrou.
+
+14
+00:00:54,632 --> 00:01:00,233
+O preto é o polo oposto: multiplique por zero e cada canal desaba para zero,
+
+15
+00:01:00,233 --> 00:01:03,219
+seja o que for que o fundo contivesse.
+
+16
+00:01:03,219 --> 00:01:06,750
+Entre esses polos, o modo só pode escurecer,
+
+17
+00:01:06,750 --> 00:01:13,371
+porque um produto de dois números entre zero e um nunca ultrapassa nenhum dos dois.
+
+18
+00:01:13,371 --> 00:01:18,990
+Um fundo a oitenta por cento sob uma camada superior a cinquenta por cento pousa em
+
+19
+00:01:18,990 --> 00:01:22,502
+quarenta por cento — mais escuro que seus dois pais.
+
+20
+00:01:22,502 --> 00:01:28,150
+Nada na fórmula pode inventar brilho; ela só pode manter a luz que recebe,
+
+21
+00:01:28,150 --> 00:01:29,763
+ou tirar parte dela.
+
+22
+00:01:30,396 --> 00:01:35,533
+A imagem física é a de transparências empilhadas: coloque um filtro sobre outro,
+
+23
+00:01:35,533 --> 00:01:41,461
+e a luz que sobrevive é o produto do que cada filtro deixa passar sozinho.
+
+24
+00:01:41,461 --> 00:01:47,057
+É por isso que Multiply é o modo da sombra e da impressão — sombras,
+
+25
+00:01:47,057 --> 00:01:51,160
+tinta e toner fazem seu trabalho retendo uma fração da luz
+
+26
+00:01:51,160 --> 00:01:53,026
+e deixando o resto passar.
+
+27
+00:01:53,026 --> 00:01:57,520
+É também como a luz encontra a superfície em três dimensões,
+
+28
+00:01:57,520 --> 00:02:02,831
+onde uma luz colorida e uma parede colorida se multiplicam canal a canal,
+
+29
+00:02:02,831 --> 00:02:04,874
+exatamente como estas duas camadas.
+
+30
+00:02:04,874 --> 00:02:09,639
+Os editores o expõem em toda parte: no grupo de escurecimento do Photoshop,
+
+31
+00:02:09,639 --> 00:02:15,505
+na web em C S S como mix-blend-mode, multiply, e também em documentos P D F.
+
+32
+00:02:16,267 --> 00:02:22,767
+Multiply é também a única fórmula deste atlas que o H D R nunca pediu para mudar.
+
+33
+00:02:22,767 --> 00:02:27,101
+A multiplicação não precisa de teto nem de caso especial:
+
+34
+00:02:27,101 --> 00:02:33,169
+multiplique dois valores além de um e o produto é simplesmente um valor maior,
+
+35
+00:02:33,169 --> 00:02:36,202
+luz mais brilhante descrita exatamente como está.
+
+36
+00:02:36,202 --> 00:02:40,014
+Num pipeline linear, isso não é truque, mas a aritmética nativa,
+
+37
+00:02:40,014 --> 00:02:45,557
+a forma como as cores de luz e as cores de superfície já se combinam antes
+
+38
+00:02:45,557 --> 00:02:47,289
+que qualquer codificação as toque.
+
+39
+00:02:47,289 --> 00:02:52,346
+O Photoshop, portanto, oferece o Multiply em seu modo de trinta e dois bits,
+
+40
+00:02:52,346 --> 00:02:56,680
+na curta lista que sobrevive lá ao lado de Darken e Lighten.
+
+41
+00:02:56,680 --> 00:03:01,502
+O próximo episódio é o espelho do Multiply: inverta as duas camadas,
+
+42
+00:03:01,502 --> 00:03:04,315
+multiplique os inversos, inverta o resultado —
+
+43
+00:03:04,315 --> 00:03:09,137
+e o modo que só escurece vira um modo que só clareia.
+
+44
+00:03:09,137 --> 00:03:09,658
+Screen.

@@ -1,0 +1,187 @@
+1
+00:00:00,000 --> 00:00:01,986
+I modi per componente sono finiti,
+
+2
+00:00:01,986 --> 00:00:05,957
+e l'atlante si chiude con i due modi più antichi di tutti.
+
+3
+00:00:05,957 --> 00:00:10,565
+Multiply è il primo dei due, e la sua regola non potrebbe essere più semplice.
+
+4
+00:00:10,565 --> 00:00:12,752
+Per ogni pixel, in ogni canale,
+
+5
+00:00:12,752 --> 00:00:16,761
+moltiplica il numero dello sfondo per il numero del livello superiore.
+
+6
+00:00:16,761 --> 00:00:21,036
+Quel prodotto è il risultato — nessuna addizione, nessun confronto,
+
+7
+00:00:21,036 --> 00:00:23,174
+nessun verdetto di alcun tipo.
+
+8
+00:00:23,174 --> 00:00:27,913
+Metà per metà dà un quarto, nel rosso, nel verde e nel blu allo stesso modo.
+
+9
+00:00:27,913 --> 00:00:30,567
+La specifica lo chiama separabile,
+
+10
+00:00:30,567 --> 00:00:36,935
+perché ogni canale viene moltiplicato interamente da solo, cieco agli altri due.
+
+11
+00:00:37,654 --> 00:00:43,784
+Il bianco è l'elemento neutro di Multiply, e la ragione sta nell'aritmetica stessa.
+
+12
+00:00:43,784 --> 00:00:47,271
+Moltiplica qualsiasi numero per uno e il numero sopravvive,
+
+13
+00:00:47,271 --> 00:00:51,533
+quindi un livello superiore bianco — uno in ogni canale —
+
+14
+00:00:51,533 --> 00:00:54,632
+lascia lo sfondo esattamente come lo ha trovato.
+
+15
+00:00:54,632 --> 00:01:01,073
+Il nero è il polo opposto: moltiplica per zero e ogni canale crolla a zero,
+
+16
+00:01:01,073 --> 00:01:03,219
+qualunque cosa contenesse lo sfondo.
+
+17
+00:01:03,219 --> 00:01:06,603
+Tra quei poli il modo può solo scurire,
+
+18
+00:01:06,603 --> 00:01:13,371
+perché un prodotto di due numeri tra zero e uno non supera mai nessuno dei due.
+
+19
+00:01:13,371 --> 00:01:17,937
+Uno sfondo all'ottanta per cento sotto un livello superiore al cinquanta per cento
+
+20
+00:01:17,937 --> 00:01:22,502
+atterra al quaranta per cento — più scuro di entrambi i suoi genitori.
+
+21
+00:01:22,502 --> 00:01:24,795
+Niente nella formula può inventare luminosità;
+
+22
+00:01:24,795 --> 00:01:29,763
+può solo tenere la luce che le viene data, o toglierne una parte.
+
+23
+00:01:30,396 --> 00:01:34,743
+L'immagine fisica è quella di trasparenze impilate: appoggia un filtro sull'altro,
+
+24
+00:01:34,743 --> 00:01:38,694
+e la luce che sopravvive è il prodotto di ciò
+
+25
+00:01:38,694 --> 00:01:41,461
+che ogni filtro lascia passare da solo.
+
+26
+00:01:41,461 --> 00:01:46,246
+Ecco perché Multiply è il modo dell'ombra e della stampa — ombre,
+
+27
+00:01:46,246 --> 00:01:51,032
+inchiostro e toner fanno il loro lavoro tenendo una frazione della luce
+
+28
+00:01:51,032 --> 00:01:53,026
+e lasciando passare il resto.
+
+29
+00:01:53,026 --> 00:01:58,209
+È anche il modo in cui la luce incontra la superficie in tre dimensioni,
+
+30
+00:01:58,209 --> 00:02:03,022
+dove una luce colorata e un muro colorato si moltiplicano canale per canale,
+
+31
+00:02:03,022 --> 00:02:04,874
+esattamente come questi due livelli.
+
+32
+00:02:04,874 --> 00:02:09,205
+Gli editor lo espongono ovunque: nel gruppo di scurimento di Photoshop,
+
+33
+00:02:09,205 --> 00:02:15,505
+sul web in C S S come mix-blend-mode, multiply, e anche nei documenti P D F.
+
+34
+00:02:16,267 --> 00:02:19,156
+Multiply è anche l'unica formula di questo atlante
+
+35
+00:02:19,156 --> 00:02:22,767
+che l'H D R non ha mai chiesto di cambiare.
+
+36
+00:02:22,767 --> 00:02:27,535
+La moltiplicazione non ha bisogno di soffitto né di casi speciali:
+
+37
+00:02:27,535 --> 00:02:33,602
+moltiplica due valori oltre uno e il prodotto è semplicemente un valore più grande,
+
+38
+00:02:33,602 --> 00:02:36,202
+luce più intensa descritta esattamente com'è.
+
+39
+00:02:36,202 --> 00:02:39,898
+In una pipeline lineare non è un trucco ma l'aritmetica nativa,
+
+40
+00:02:39,898 --> 00:02:42,586
+il modo in cui i colori della luce
+
+41
+00:02:42,586 --> 00:02:47,289
+e i colori della superficie si combinano già prima che qualsiasi codifica li tocchi.
+
+42
+00:02:47,289 --> 00:02:51,761
+Photoshop offre quindi Multiply nella sua modalità a trentadue bit,
+
+43
+00:02:51,761 --> 00:02:56,680
+nella breve lista che vi sopravvive accanto a Darken e Lighten.
+
+44
+00:02:56,680 --> 00:03:00,962
+L'episodio seguente è lo specchio di Multiply: inverti entrambi i livelli,
+
+45
+00:03:00,962 --> 00:03:03,687
+moltiplica gli inversi, inverti il risultato —
+
+46
+00:03:03,687 --> 00:03:09,137
+e il modo che può solo scurire diventa un modo che può solo schiarire.
+
+47
+00:03:09,137 --> 00:03:09,658
+Screen.

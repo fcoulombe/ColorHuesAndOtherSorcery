@@ -1,0 +1,235 @@
+1
+00:00:10,000 --> 00:00:11,652
+The component modes are done,
+
+2
+00:00:11,652 --> 00:00:15,957
+and the atlas closes with the two oldest modes of all.
+
+3
+00:00:15,957 --> 00:00:20,565
+Multiply is the first of them, and its rule could not be plainer.
+
+4
+00:00:20,565 --> 00:00:23,000
+For each pixel, in each channel,
+
+5
+00:00:23,000 --> 00:00:26,761
+multiply the backdrop's number by the top layer's number.
+
+6
+00:00:26,761 --> 00:00:31,087
+That product is the result — no addition, no comparison,
+
+7
+00:00:31,087 --> 00:00:33,174
+no verdict of any kind.
+
+8
+00:00:33,174 --> 00:00:37,913
+Half times half gives a quarter, in red, in green and in blue alike.
+
+9
+00:00:37,913 --> 00:00:41,630
+The specification calls the mode separable,
+
+10
+00:00:41,630 --> 00:00:45,478
+because each channel is multiplied entirely on its own,
+
+11
+00:00:45,478 --> 00:00:46,935
+blind to the other two.
+
+12
+00:00:47,654 --> 00:00:50,328
+White is multiply's neutral element,
+
+13
+00:00:50,328 --> 00:00:53,784
+and the reason sits in the arithmetic itself.
+
+14
+00:00:53,784 --> 00:00:57,632
+Multiply any number by one and the number survives,
+
+15
+00:00:57,632 --> 00:01:01,502
+so a white top layer — one in every channel —
+
+16
+00:01:01,502 --> 00:01:04,632
+leaves the backdrop exactly as it found it.
+
+17
+00:01:04,632 --> 00:01:06,828
+Black is the opposite pole:
+
+18
+00:01:06,828 --> 00:01:10,893
+multiply by zero and every channel collapses to zero,
+
+19
+00:01:10,893 --> 00:01:13,219
+whatever the backdrop held.
+
+20
+00:01:13,219 --> 00:01:16,502
+Between those poles the mode can only darken,
+
+21
+00:01:16,502 --> 00:01:19,654
+because a product of two numbers between zero
+
+22
+00:01:19,654 --> 00:01:23,371
+and one never exceeds either of them.
+
+23
+00:01:23,371 --> 00:01:27,437
+A backdrop at eighty percent under a top layer at fifty percent
+
+24
+00:01:27,437 --> 00:01:32,502
+lands at forty percent — darker than both of its parents.
+
+25
+00:01:32,502 --> 00:01:35,567
+Nothing in the formula can invent brightness;
+
+26
+00:01:35,567 --> 00:01:39,763
+it can only keep the light it is given, or take some of it away.
+
+27
+00:01:40,396 --> 00:01:43,657
+The physical picture is stacked transparencies:
+
+28
+00:01:43,657 --> 00:01:46,418
+lay one filter over another, and the light
+
+29
+00:01:46,418 --> 00:01:50,287
+that survives is the product of what each filter lets through on
+
+30
+00:01:50,287 --> 00:01:51,461
+its own.
+
+31
+00:01:51,461 --> 00:01:55,744
+That is why multiply is the shadow-and-print mode —
+
+32
+00:01:55,744 --> 00:01:56,505
+shadows,
+
+33
+00:01:56,505 --> 00:02:00,939
+ink and toner all do their work by keeping a fraction of the light
+
+34
+00:02:00,939 --> 00:02:03,026
+and passing the rest.
+
+35
+00:02:03,026 --> 00:02:06,853
+It is also how light meets surface in three dimensions,
+
+36
+00:02:06,853 --> 00:02:08,179
+where a colored light
+
+37
+00:02:08,179 --> 00:02:11,722
+and a colored wall multiply channel by channel,
+
+38
+00:02:11,722 --> 00:02:14,874
+exactly as these two layers do.
+
+39
+00:02:14,874 --> 00:02:19,179
+Editors expose it everywhere: in Photoshop's darken group,
+
+40
+00:02:19,179 --> 00:02:23,483
+on the web in CSS as mix-blend-mode, multiply,
+
+41
+00:02:23,483 --> 00:02:25,505
+and in PDF documents alike.
+
+42
+00:02:26,267 --> 00:02:29,441
+Multiply is also the one formula in this atlas
+
+43
+00:02:29,441 --> 00:02:32,767
+that H D R never asked to change.
+
+44
+00:02:32,767 --> 00:02:36,745
+Multiplication needs no ceiling and no special case:
+
+45
+00:02:36,745 --> 00:02:38,919
+multiply two values past one
+
+46
+00:02:38,919 --> 00:02:42,419
+and the product is simply a larger value,
+
+47
+00:02:42,419 --> 00:02:46,202
+brighter light described exactly as it stands.
+
+48
+00:02:46,202 --> 00:02:51,158
+In a linear pipeline that is not a trick but the native arithmetic,
+
+49
+00:02:51,158 --> 00:02:52,289
+the way light colors
+
+50
+00:02:52,289 --> 00:02:55,810
+and surface colors already combine before any encoding
+
+51
+00:02:55,810 --> 00:02:57,289
+touches them.
+
+52
+00:02:57,289 --> 00:03:01,028
+Photoshop accordingly offers multiply in its thirty-two-bit
+
+53
+00:03:01,028 --> 00:03:05,289
+mode, on the short list that survives there alongside darken
+
+54
+00:03:05,289 --> 00:03:06,680
+and lighten.
+
+55
+00:03:06,680 --> 00:03:10,941
+Next episode is multiply's mirror: invert both layers,
+
+56
+00:03:10,941 --> 00:03:13,593
+multiply the inverses, invert the result —
+
+57
+00:03:13,593 --> 00:03:17,289
+and the mode that only darkens becomes a mode
+
+58
+00:03:17,289 --> 00:03:19,137
+that only lightens.
+
+59
+00:03:19,137 --> 00:03:19,658
+Screen.
