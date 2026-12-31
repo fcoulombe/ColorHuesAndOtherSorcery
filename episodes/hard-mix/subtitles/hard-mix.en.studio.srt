@@ -1,0 +1,191 @@
+1
+00:00:10,000 --> 00:00:14,457
+Hard mix takes vivid light — the burn-and-dodge weld —
+
+2
+00:00:14,457 --> 00:00:16,565
+and posterizes its answer:
+
+3
+00:00:16,565 --> 00:00:21,391
+every channel comes out either black or white, nothing between.
+
+4
+00:00:21,391 --> 00:00:23,326
+The rule is a threshold:
+
+5
+00:00:23,326 --> 00:00:27,370
+wherever vivid light's result falls below fifty percent,
+
+6
+00:00:27,370 --> 00:00:32,848
+hard mix returns black; wherever it reaches fifty percent or more,
+
+7
+00:00:32,848 --> 00:00:34,848
+hard mix returns white.
+
+8
+00:00:34,848 --> 00:00:39,239
+Nothing else survives the cut — no grays, no half tones,
+
+9
+00:00:39,239 --> 00:00:40,348
+no gentle slopes,
+
+10
+00:00:40,348 --> 00:00:45,283
+just the weld's verdict hardened into two values per channel.
+
+11
+00:00:45,959 --> 00:00:50,763
+The threshold hides a simpler test, and the arithmetic is exact:
+
+12
+00:00:50,763 --> 00:00:53,959
+a channel comes out white precisely when the backdrop
+
+13
+00:00:53,959 --> 00:00:57,568
+and the top color sum to one or more.
+
+14
+00:00:57,568 --> 00:00:59,785
+Add the two layers channel by channel
+
+15
+00:00:59,785 --> 00:01:05,350
+and compare the sum to one: below one, black; at exactly one,
+
+16
+00:01:05,350 --> 00:01:08,698
+it tips to white; above one, white.
+
+17
+00:01:08,698 --> 00:01:12,763
+Because the test runs per channel, hard mix is separable —
+
+18
+00:01:12,763 --> 00:01:18,133
+but each channel's answer is a coin already landed: zero or one,
+
+19
+00:01:18,133 --> 00:01:21,024
+with no memory of how close the vote was.
+
+20
+00:01:21,787 --> 00:01:24,157
+Three channels, two values each:
+
+21
+00:01:24,157 --> 00:01:29,004
+a hard mix picture can hold at most eight colors — black, white,
+
+22
+00:01:29,004 --> 00:01:33,765
+red, green, blue, cyan, magenta and yellow.
+
+23
+00:01:33,765 --> 00:01:38,613
+It both darkens and lightens in the crudest possible way:
+
+24
+00:01:38,613 --> 00:01:42,396
+a channel a hair below the line falls all the way to black,
+
+25
+00:01:42,396 --> 00:01:46,635
+and a channel a hair above it jumps all the way to white.
+
+26
+00:01:46,635 --> 00:01:49,635
+Gradients become hard-edged maps of the sum,
+
+27
+00:01:49,635 --> 00:01:54,483
+photographs become stark two-tone posters per channel,
+
+28
+00:01:54,483 --> 00:01:59,070
+and every trace of shading between the poles is discarded.
+
+29
+00:01:59,070 --> 00:02:02,972
+Adobe files it at the fierce end of the contrast group,
+
+30
+00:02:02,972 --> 00:02:05,287
+and the filing is honest:
+
+31
+00:02:05,287 --> 00:02:08,983
+this is contrast with nothing left between its extremes.
+
+32
+00:02:09,833 --> 00:02:14,268
+Hard mix has no neutral color: at fifty percent gray,
+
+33
+00:02:14,268 --> 00:02:17,963
+vivid light would hand the backdrop back untouched,
+
+34
+00:02:17,963 --> 00:02:21,398
+but hard mix thresholds whatever it is handed,
+
+35
+00:02:21,398 --> 00:02:24,376
+so the backdrop still comes out black or white —
+
+36
+00:02:24,376 --> 00:02:27,290
+itself only if it already was.
+
+37
+00:02:27,290 --> 00:02:28,550
+Like dissolve,
+
+38
+00:02:28,550 --> 00:02:32,963
+the honest answer to the neutral question is that there isn't one.
+
+39
+00:02:32,963 --> 00:02:36,420
+Hard mix never made it into the web's specification,
+
+40
+00:02:36,420 --> 00:02:40,594
+or the PDF blend list; it is a Photoshop native,
+
+41
+00:02:40,594 --> 00:02:44,920
+carried into the editors that mirror Photoshop's shelf.
+
+42
+00:02:44,920 --> 00:02:50,290
+Its threshold is one unit of the old range: in HDR data,
+
+43
+00:02:50,290 --> 00:02:54,572
+backdrop values far past one nearly always clear the line
+
+44
+00:02:54,572 --> 00:02:57,811
+and the picture collapses toward white —
+
+45
+00:02:57,811 --> 00:03:02,246
+and Photoshop keeps hard mix out of its thirty-two-bit mode.
+
+46
+00:03:02,246 --> 00:03:05,746
+Next, the atlas turns from thresholds to distances,
+
+47
+00:03:05,746 --> 00:03:09,442
+and measures how far apart two colors lie.
+
+48
+00:03:09,442 --> 00:03:09,898
+Difference.

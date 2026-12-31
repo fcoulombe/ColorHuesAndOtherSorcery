@@ -1,0 +1,171 @@
+1
+00:00:00,000 --> 00:00:04,556
+Hard mix prende vivid light — la saldatura burn-e-dodge —
+
+2
+00:00:04,556 --> 00:00:11,391
+e posterizza la sua risposta: ogni canale esce o nero o bianco, niente in mezzo.
+
+3
+00:00:11,391 --> 00:00:13,430
+La regola è una soglia:
+
+4
+00:00:13,430 --> 00:00:18,323
+dove il risultato di vivid light cade sotto il cinquanta per cento,
+
+5
+00:00:18,323 --> 00:00:23,217
+hard mix restituisce nero; dove raggiunge il cinquanta per cento o più,
+
+6
+00:00:23,217 --> 00:00:24,848
+hard mix restituisce bianco.
+
+7
+00:00:24,848 --> 00:00:28,643
+Nient'altro sopravvive al taglio: nessun grigio, nessun mezzotono,
+
+8
+00:00:28,643 --> 00:00:30,066
+nessuna pendenza dolce,
+
+9
+00:00:30,066 --> 00:00:35,283
+solo il verdetto della saldatura indurito in due valori per canale.
+
+10
+00:00:35,959 --> 00:00:40,519
+La soglia nasconde un test più semplice, e l'aritmetica è esatta:
+
+11
+00:00:40,519 --> 00:00:43,836
+un canale esce bianco precisamente quando lo sfondo
+
+12
+00:00:43,836 --> 00:00:47,568
+e il colore superiore sommano a uno o più.
+
+13
+00:00:47,568 --> 00:00:54,417
+Somma i due strati canale per canale e confronta la somma con uno: sotto uno, nero;
+
+14
+00:00:54,417 --> 00:00:58,698
+a esattamente uno, si ribalta al bianco; sopra uno, bianco.
+
+15
+00:00:58,698 --> 00:01:03,048
+Poiché il test corre canale per canale, hard mix è separabile —
+
+16
+00:01:03,048 --> 00:01:08,123
+ma la risposta di ogni canale è una moneta già caduta: zero o uno,
+
+17
+00:01:08,123 --> 00:01:11,024
+senza memoria di quanto il voto fosse vicino.
+
+18
+00:01:11,787 --> 00:01:14,282
+Tre canali, due valori ciascuno:
+
+19
+00:01:14,282 --> 00:01:20,770
+un'immagine hard mix può contenere al massimo otto colori — nero, bianco, rosso,
+
+20
+00:01:20,770 --> 00:01:23,765
+verde, blu, ciano, magenta e giallo.
+
+21
+00:01:23,765 --> 00:01:27,626
+Scurisce e schiarisce insieme nel modo più rozzo possibile:
+
+22
+00:01:27,626 --> 00:01:32,345
+un canale un pelo sotto la linea cade fino al nero,
+
+23
+00:01:32,345 --> 00:01:36,635
+e un canale un pelo sopra salta fino al bianco.
+
+24
+00:01:36,635 --> 00:01:40,494
+Le sfumature diventano mappe dai bordi duri della somma,
+
+25
+00:01:40,494 --> 00:01:44,782
+le fotografie diventano manifesti austeri a due toni per canale,
+
+26
+00:01:44,782 --> 00:01:49,070
+e ogni traccia di ombreggiatura tra i poli viene scartata.
+
+27
+00:01:49,070 --> 00:01:53,125
+Adobe lo archivia all'estremità feroce del gruppo del contrasto,
+
+28
+00:01:53,125 --> 00:01:58,983
+e l'archiviazione è onesta: è contrasto con niente rimasto tra i suoi estremi.
+
+29
+00:01:59,833 --> 00:02:04,990
+Hard mix non ha alcun colore neutro: al cinquanta per cento di grigio,
+
+30
+00:02:04,990 --> 00:02:07,371
+vivid light restituirebbe lo sfondo intatto,
+
+31
+00:02:07,371 --> 00:02:10,942
+ma hard mix soglia qualunque cosa gli venga data,
+
+32
+00:02:10,942 --> 00:02:17,290
+quindi lo sfondo esce comunque nero o bianco — se stesso solo se lo era già.
+
+33
+00:02:17,290 --> 00:02:22,963
+Come dissolve, la risposta onesta alla domanda sul neutro è che non ce n'è uno.
+
+34
+00:02:22,963 --> 00:02:26,948
+Hard mix non è mai entrato nella specifica del web,
+
+35
+00:02:26,948 --> 00:02:31,333
+né nell'elenco di fusione del PDF; è un nativo di Photoshop,
+
+36
+00:02:31,333 --> 00:02:34,920
+portato negli editor che rispecchiano lo scaffale di Photoshop.
+
+37
+00:02:34,920 --> 00:02:39,457
+La sua soglia è un'unità del vecchio intervallo: nei dati HDR,
+
+38
+00:02:39,457 --> 00:02:44,408
+i valori di sfondo ben oltre uno superano quasi sempre la linea
+
+39
+00:02:44,408 --> 00:02:47,295
+e l'immagine collassa verso il bianco —
+
+40
+00:02:47,295 --> 00:02:52,246
+e Photoshop tiene hard mix fuori dal suo modo a trentadue bit.
+
+41
+00:02:52,246 --> 00:02:55,844
+Poi, l'atlante passa dalle soglie alle distanze,
+
+42
+00:02:55,844 --> 00:02:59,442
+e misura quanto due colori siano lontani.
+
+43
+00:02:59,442 --> 00:02:59,898
+Difference.

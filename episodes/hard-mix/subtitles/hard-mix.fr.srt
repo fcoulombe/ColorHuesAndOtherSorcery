@@ -1,0 +1,175 @@
+1
+00:00:00,000 --> 00:00:06,572
+Hard mix prend vivid light — la soudure burn-et-dodge — et postérise sa réponse :
+
+2
+00:00:06,572 --> 00:00:11,391
+chaque canal sort soit noir, soit blanc, rien entre les deux.
+
+3
+00:00:11,391 --> 00:00:13,516
+La règle est un seuil :
+
+4
+00:00:13,516 --> 00:00:17,765
+partout où le résultat de vivid light tombe sous cinquante pour cent,
+
+5
+00:00:17,765 --> 00:00:23,077
+hard mix rend du noir ; partout où il atteint cinquante pour cent ou plus,
+
+6
+00:00:23,077 --> 00:00:24,848
+hard mix rend du blanc.
+
+7
+00:00:24,848 --> 00:00:30,645
+Rien d'autre ne survit à la coupe — aucun gris, aucun demi-ton, aucune pente douce,
+
+8
+00:00:30,645 --> 00:00:35,283
+juste le verdict de la soudure durci en deux valeurs par canal.
+
+9
+00:00:35,959 --> 00:00:41,118
+Le seuil cache un test plus simple, et l'arithmétique est exacte :
+
+10
+00:00:41,118 --> 00:00:44,128
+un canal sort blanc précisément quand l'arrière-plan
+
+11
+00:00:44,128 --> 00:00:47,568
+et la couleur supérieure totalisent un ou plus.
+
+12
+00:00:47,568 --> 00:00:53,708
+Additionnez les deux couches canal par canal et comparez la somme à un : sous un,
+
+13
+00:00:53,708 --> 00:00:58,698
+noir ; à exactement un, elle bascule au blanc ; au-dessus d'un, blanc.
+
+14
+00:00:58,698 --> 00:01:03,362
+Parce que le test se fait canal par canal, hard mix est séparable —
+
+15
+00:01:03,362 --> 00:01:08,359
+mais la réponse de chaque canal est une pièce déjà tombée : zéro ou un,
+
+16
+00:01:08,359 --> 00:01:11,024
+sans mémoire de combien le vote était serré.
+
+17
+00:01:11,787 --> 00:01:14,551
+Trois canaux, deux valeurs chacun :
+
+18
+00:01:14,551 --> 00:01:21,461
+une image hard mix peut contenir au plus huit couleurs — noir, blanc, rouge, vert,
+
+19
+00:01:21,461 --> 00:01:23,765
+bleu, cyan, magenta et jaune.
+
+20
+00:01:23,765 --> 00:01:29,443
+Il assombrit et éclaire à la fois de la façon la plus grossière possible :
+
+21
+00:01:29,443 --> 00:01:33,228
+un canal un cheveu sous la ligne tombe jusqu'au noir,
+
+22
+00:01:33,228 --> 00:01:36,635
+et un canal un cheveu au-dessus saute jusqu'au blanc.
+
+23
+00:01:36,635 --> 00:01:41,352
+Les dégradés deviennent des cartes aux bords durs de la somme,
+
+24
+00:01:41,352 --> 00:01:45,211
+les photographies deviennent des affiches binaires austères par canal,
+
+25
+00:01:45,211 --> 00:01:49,070
+et toute trace d'ombrage entre les pôles est jetée.
+
+26
+00:01:49,070 --> 00:01:52,883
+Adobe le classe au bout féroce du groupe de contraste,
+
+27
+00:01:52,883 --> 00:01:55,170
+et le classement est honnête :
+
+28
+00:01:55,170 --> 00:01:58,983
+c'est du contraste avec rien qui reste entre ses extrêmes.
+
+29
+00:01:59,833 --> 00:02:05,368
+Hard mix n'a aucune couleur neutre : à cinquante pour cent de gris,
+
+30
+00:02:05,368 --> 00:02:07,497
+vivid light rendrait l'arrière-plan intact,
+
+31
+00:02:07,497 --> 00:02:11,329
+mais hard mix seuille tout ce qu'on lui donne,
+
+32
+00:02:11,329 --> 00:02:15,161
+donc l'arrière-plan sort quand même noir ou blanc —
+
+33
+00:02:15,161 --> 00:02:17,290
+lui-même seulement s'il l'était déjà.
+
+34
+00:02:17,290 --> 00:02:22,963
+Comme dissolve, la réponse honnête à la question du neutre est qu'il n'y en a pas.
+
+35
+00:02:22,963 --> 00:02:26,586
+Hard mix n'est jamais entré dans la spécification du web,
+
+36
+00:02:26,586 --> 00:02:31,659
+ni dans la liste de fusion du PDF ; c'est un natif de Photoshop,
+
+37
+00:02:31,659 --> 00:02:34,920
+transporté dans les éditeurs qui reflètent l'étagère de Photoshop.
+
+38
+00:02:34,920 --> 00:02:40,282
+Son seuil est une unité de l'ancienne plage : dans les données HDR,
+
+39
+00:02:40,282 --> 00:02:44,820
+les valeurs d'arrière-plan loin au-delà d'un franchissent presque toujours la ligne
+
+40
+00:02:44,820 --> 00:02:47,708
+et l'image s'effondre vers le blanc —
+
+41
+00:02:47,708 --> 00:02:52,246
+et Photoshop garde hard mix hors de son mode trente-deux bits.
+
+42
+00:02:52,246 --> 00:02:55,844
+Ensuite, l'atlas passe des seuils aux distances,
+
+43
+00:02:55,844 --> 00:02:59,442
+et mesure combien deux couleurs sont éloignées.
+
+44
+00:02:59,442 --> 00:02:59,898
+Difference.

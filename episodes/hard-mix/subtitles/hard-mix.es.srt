@@ -1,0 +1,167 @@
+1
+00:00:00,000 --> 00:00:07,172
+Hard mix toma vivid light — la soldadura de burn y dodge — y posteriza su respuesta:
+
+2
+00:00:07,172 --> 00:00:11,391
+cada canal sale o negro o blanco, nada en medio.
+
+3
+00:00:11,391 --> 00:00:13,561
+La regla es un umbral:
+
+4
+00:00:13,561 --> 00:00:18,337
+donde el resultado de vivid light cae bajo cincuenta por ciento,
+
+5
+00:00:18,337 --> 00:00:23,112
+hard mix devuelve negro; donde alcanza cincuenta por ciento o más,
+
+6
+00:00:23,112 --> 00:00:24,848
+hard mix devuelve blanco.
+
+7
+00:00:24,848 --> 00:00:30,274
+Nada más sobrevive al corte: sin grises, sin medios tonos, sin pendientes suaves,
+
+8
+00:00:30,274 --> 00:00:35,283
+solo el veredicto de la soldadura endurecido en dos valores por canal.
+
+9
+00:00:35,959 --> 00:00:40,934
+El umbral esconde una prueba más simple, y la aritmética es exacta:
+
+10
+00:00:40,934 --> 00:00:46,738
+un canal sale blanco precisamente cuando el fondo y el color superior suman uno
+
+11
+00:00:46,738 --> 00:00:47,568
+o más.
+
+12
+00:00:47,568 --> 00:00:54,417
+Suma las dos capas canal por canal y compara la suma con uno: bajo uno, negro;
+
+13
+00:00:54,417 --> 00:00:58,698
+en exactamente uno, se inclina al blanco; sobre uno, blanco.
+
+14
+00:00:58,698 --> 00:01:02,924
+Como la prueba corre canal por canal, hard mix es separable —
+
+15
+00:01:02,924 --> 00:01:07,854
+pero la respuesta de cada canal es una moneda ya caída: cero o uno,
+
+16
+00:01:07,854 --> 00:01:11,024
+sin memoria de lo ajustado que fue el voto.
+
+17
+00:01:11,787 --> 00:01:14,551
+Tres canales, dos valores cada uno:
+
+18
+00:01:14,551 --> 00:01:21,001
+una imagen hard mix puede contener como máximo ocho colores — negro, blanco, rojo,
+
+19
+00:01:21,001 --> 00:01:23,765
+verde, azul, cian, magenta y amarillo.
+
+20
+00:01:23,765 --> 00:01:27,626
+Oscurece y aclara a la vez de la manera más cruda posible:
+
+21
+00:01:27,626 --> 00:01:32,130
+un canal un pelo bajo la línea cae todo el camino hasta el negro,
+
+22
+00:01:32,130 --> 00:01:36,635
+y un canal un pelo sobre ella salta todo el camino hasta el blanco.
+
+23
+00:01:36,635 --> 00:01:40,909
+Los degradados se vuelven mapas de bordes duros de la suma,
+
+24
+00:01:40,909 --> 00:01:45,184
+las fotografías se vuelven pósteres austeros de dos tonos por canal,
+
+25
+00:01:45,184 --> 00:01:49,070
+y todo rastro de sombreado entre los polos se descarta.
+
+26
+00:01:49,070 --> 00:01:53,432
+Adobe lo archiva en el extremo feroz del grupo de contraste,
+
+27
+00:01:53,432 --> 00:01:58,983
+y el archivo es honesto: es contraste sin nada que quede entre sus extremos.
+
+28
+00:01:59,833 --> 00:02:04,387
+Hard mix no tiene color neutro: con cincuenta por ciento de gris,
+
+29
+00:02:04,387 --> 00:02:06,664
+vivid light devolvería el fondo intacto,
+
+30
+00:02:06,664 --> 00:02:10,079
+pero hard mix umbraliza lo que sea que reciba,
+
+31
+00:02:10,079 --> 00:02:17,290
+así que el fondo sale de todos modos negro o blanco — sí mismo solo si ya lo era.
+
+32
+00:02:17,290 --> 00:02:22,963
+Como dissolve, la respuesta honesta a la pregunta del neutro es que no hay ninguno.
+
+33
+00:02:22,963 --> 00:02:26,586
+Hard mix nunca entró en la especificación de la web,
+
+34
+00:02:26,586 --> 00:02:31,296
+ni en la lista de fusión del PDF; es un nativo de Photoshop,
+
+35
+00:02:31,296 --> 00:02:34,920
+llevado a los editores que reflejan el estante de Photoshop.
+
+36
+00:02:34,920 --> 00:02:39,063
+Su umbral es una unidad del rango antiguo: en datos HDR,
+
+37
+00:02:39,063 --> 00:02:43,959
+los valores de fondo muy pasados de uno casi siempre superan la línea
+
+38
+00:02:43,959 --> 00:02:46,972
+y la imagen colapsa hacia el blanco —
+
+39
+00:02:46,972 --> 00:02:52,246
+y Photoshop mantiene hard mix fuera de su modo de treinta y dos bits.
+
+40
+00:02:52,246 --> 00:02:56,412
+A continuación, el atlas pasa de los umbrales a las distancias,
+
+41
+00:02:56,412 --> 00:02:59,442
+y mide qué tan lejos están dos colores.
+
+42
+00:02:59,442 --> 00:02:59,898
+Difference.
