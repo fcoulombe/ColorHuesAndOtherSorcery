@@ -1,0 +1,187 @@
+1
+00:00:00,000 --> 00:00:05,543
+O primeiro atlas desta série desmontou a cor em espaços e modelos.
+
+2
+00:00:05,543 --> 00:00:09,709
+Este desmonta o outro mistério do quotidiano: os modos de fusão —
+
+3
+00:00:09,709 --> 00:00:11,792
+a lista presente em cada editor,
+
+4
+00:00:11,792 --> 00:00:16,652
+que decide como uma camada superior se mistura com o que está por baixo.
+
+5
+00:00:16,652 --> 00:00:22,674
+Vinte e cinco deles recebem um episódio cada um, e a lista abre com o refractário.
+
+6
+00:00:22,674 --> 00:00:27,519
+Cada modo que se segue é uma pequena função: dois números à entrada,
+
+7
+00:00:27,519 --> 00:00:30,500
+um número à saída, calculada pixel a pixel.
+
+8
+00:00:30,500 --> 00:00:32,761
+O Dissolve não calcula nada.
+
+9
+00:00:32,761 --> 00:00:35,891
+Onde os outros modos fundem, o dissolve distribui:
+
+10
+00:00:35,891 --> 00:00:42,152
+cada pixel do resultado é tomado inteiro de uma das camadas, e o acaso decide qual.
+
+11
+00:00:42,872 --> 00:00:49,524
+O mecanismo cabe numa frase: para cada pixel, o editor lança uma moeda viciada.
+
+12
+00:00:49,524 --> 00:00:53,266
+Cara — com probabilidade ponderada pela opacidade da camada superior —
+
+13
+00:00:53,266 --> 00:00:56,329
+o pixel mostra a cor da camada superior, intacta.
+
+14
+00:00:56,329 --> 00:00:59,655
+Coroa, mostra o fundo, intacto.
+
+15
+00:00:59,655 --> 00:01:01,665
+Nunca é calculada média alguma;
+
+16
+00:01:01,665 --> 00:01:05,285
+não existe mistura parcial em parte nenhuma da imagem.
+
+17
+00:01:05,285 --> 00:01:09,369
+Com a opacidade no máximo, a moeda cai sempre em cara,
+
+18
+00:01:09,369 --> 00:01:14,568
+e o dissolve é indistinguível do modo normal: a camada superior limita-se a cobrir.
+
+19
+00:01:14,568 --> 00:01:18,414
+Baixe-se a opacidade e a coroa começa a ganhar — mas,
+
+20
+00:01:18,414 --> 00:01:22,609
+em vez de se desvanecer por igual, abrem-se furos na camada superior,
+
+21
+00:01:22,609 --> 00:01:27,155
+dispersos ao acaso, cada um deles um pixel de fundo puro a transparecer.
+
+22
+00:01:27,961 --> 00:01:33,091
+Assim, onde uma fusão normal suavizaria, o dissolve crepita.
+
+23
+00:01:33,091 --> 00:01:38,148
+Uma aresta esbatida — o alfa a deslizar suavemente de cheio para vazio —
+
+24
+00:01:38,148 --> 00:01:42,843
+torna-se uma pulverização de pixels dispersos, mais densa onde a camada é forte,
+
+25
+00:01:42,843 --> 00:01:47,178
+mais rala onde se desvanece, como uma lata de spray a acabar.
+
+26
+00:01:47,178 --> 00:01:50,874
+Um pincel suave com opacidade baixa pinta estática.
+
+27
+00:01:50,874 --> 00:01:53,852
+Uma sombra projetada dissolve-se em areia.
+
+28
+00:01:53,852 --> 00:01:58,267
+Os editores guardam-no exactamente por esse grão: campos de estrelas,
+
+29
+00:01:58,267 --> 00:02:00,916
+transições em ruído, passagens pontilhadas —
+
+30
+00:02:00,916 --> 00:02:05,331
+onde quer que a textura do acaso seja o objectivo.
+
+31
+00:02:05,331 --> 00:02:11,623
+É o truque da porta de rede do episódio vinte e oito, com o padrão baralhado: ali,
+
+32
+00:02:11,623 --> 00:02:14,214
+um padrão fixo de buracos fingia transparência;
+
+33
+00:02:14,214 --> 00:02:19,026
+aqui os buracos são distribuídos pelo acaso, e a opacidade fixa as probabilidades.
+
+34
+00:02:19,876 --> 00:02:25,129
+O modelo que este atlas aplica a cada modo pede uma cor neutra —
+
+35
+00:02:25,129 --> 00:02:28,506
+o valor da camada superior que não altera nada.
+
+36
+00:02:28,506 --> 00:02:30,637
+O Dissolve não tem nenhuma.
+
+37
+00:02:30,637 --> 00:02:36,333
+O seu neutro não é cor alguma: é ausência, uma opacidade de zero.
+
+38
+00:02:36,333 --> 00:02:38,941
+Também não escurece nem clareia.
+
+39
+00:02:38,941 --> 00:02:43,637
+Selecciona — e, como apenas selecciona, não cria nada:
+
+40
+00:02:43,637 --> 00:02:48,854
+cada valor do resultado já existia numa das duas camadas.
+
+41
+00:02:48,854 --> 00:02:55,985
+Vive no Photoshop, no GIMP e no Krita, mas não na lista de fusão da web, nem no PDF.
+
+42
+00:02:55,985 --> 00:03:00,261
+Em dados lineares e HDR, a moeda lança-se da mesma maneira —
+
+43
+00:03:00,261 --> 00:03:05,605
+o Photoshop até oferece o dissolve no seu modo de trinta e dois bits —
+
+44
+00:03:05,605 --> 00:03:10,593
+porque uma escolha entre dois valores não precisa de margem nem receia gama alguma.
+
+45
+00:03:10,593 --> 00:03:14,971
+Segue-se o temperamento oposto: um modo sem acaso algum,
+
+46
+00:03:14,971 --> 00:03:18,376
+que guarda simplesmente o número mais escuro.
+
+47
+00:03:18,376 --> 00:03:18,898
+Darken.

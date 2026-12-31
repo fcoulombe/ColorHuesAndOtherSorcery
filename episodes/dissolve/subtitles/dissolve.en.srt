@@ -1,0 +1,227 @@
+1
+00:00:00,000 --> 00:00:04,087
+The first atlas in this series took color apart into spaces
+
+2
+00:00:04,087 --> 00:00:05,543
+and models.
+
+3
+00:00:05,543 --> 00:00:08,935
+This one takes apart the other everyday mystery:
+
+4
+00:00:08,935 --> 00:00:11,891
+the blend modes — the list in every editor
+
+5
+00:00:11,891 --> 00:00:16,652
+that decides how a top layer mixes with what sits beneath it.
+
+6
+00:00:16,652 --> 00:00:18,891
+Twenty-five of them get an episode each,
+
+7
+00:00:18,891 --> 00:00:22,674
+and the list opens with the refusenik.
+
+8
+00:00:22,674 --> 00:00:26,804
+Every mode to come is a small function: two numbers in,
+
+9
+00:00:26,804 --> 00:00:30,500
+one number out, computed pixel by pixel.
+
+10
+00:00:30,500 --> 00:00:32,761
+Dissolve computes nothing.
+
+11
+00:00:32,761 --> 00:00:36,065
+Where the other modes blend, dissolve deals:
+
+12
+00:00:36,065 --> 00:00:39,522
+each pixel of the result is taken whole from one layer
+
+13
+00:00:39,522 --> 00:00:42,152
+or the other, and chance decides which.
+
+14
+00:00:42,872 --> 00:00:46,807
+The mechanism fits in one sentence: for every pixel,
+
+15
+00:00:46,807 --> 00:00:49,524
+the editor flips a weighted coin.
+
+16
+00:00:49,524 --> 00:00:52,850
+Heads — weighted by the top layer's opacity —
+
+17
+00:00:52,850 --> 00:00:56,329
+the pixel shows the top layer's color, untouched.
+
+18
+00:00:56,329 --> 00:00:59,655
+Tails, it shows the backdrop, untouched.
+
+19
+00:00:59,655 --> 00:01:01,763
+No average is ever taken;
+
+20
+00:01:01,763 --> 00:01:05,285
+no partial mix exists anywhere in the picture.
+
+21
+00:01:05,285 --> 00:01:08,242
+At full opacity the coin always lands heads,
+
+22
+00:01:08,242 --> 00:01:12,285
+and dissolve is indistinguishable from the normal mode:
+
+23
+00:01:12,285 --> 00:01:14,568
+the top layer simply covers.
+
+24
+00:01:14,568 --> 00:01:17,720
+Lower the opacity and tails start winning —
+
+25
+00:01:17,720 --> 00:01:22,459
+but instead of the top layer fading evenly, holes open in it,
+
+26
+00:01:22,459 --> 00:01:23,894
+scattered at random,
+
+27
+00:01:23,894 --> 00:01:27,155
+each one a pixel of pure backdrop showing through.
+
+28
+00:01:27,961 --> 00:01:33,091
+So anywhere a normal blend would soften, dissolve crackles.
+
+29
+00:01:33,091 --> 00:01:37,570
+A feathered edge — alpha sliding gently from full to empty —
+
+30
+00:01:37,570 --> 00:01:42,852
+becomes a spray of stray pixels, denser where the layer is strong,
+
+31
+00:01:42,852 --> 00:01:47,178
+thinner where it fades, like spray paint running out.
+
+32
+00:01:47,178 --> 00:01:50,874
+A soft brush at low opacity paints static.
+
+33
+00:01:50,874 --> 00:01:53,852
+A drop shadow dissolves into sand.
+
+34
+00:01:53,852 --> 00:01:59,504
+Editors keep it for exactly that grain: star fields, noise fades,
+
+35
+00:01:59,504 --> 00:02:01,439
+stippled transitions —
+
+36
+00:02:01,439 --> 00:02:05,331
+anywhere the texture of randomness is the point.
+
+37
+00:02:05,331 --> 00:02:09,026
+It is the screen-door trick from Episode Twenty-Eight with the
+
+38
+00:02:09,026 --> 00:02:11,048
+pattern shuffled: there,
+
+39
+00:02:11,048 --> 00:02:14,765
+a fixed pattern of holes faked transparency;
+
+40
+00:02:14,765 --> 00:02:16,787
+here the holes are dealt by chance,
+
+41
+00:02:16,787 --> 00:02:19,026
+and opacity sets the odds.
+
+42
+00:02:19,876 --> 00:02:24,441
+The template this atlas applies to every mode asks for a neutral
+
+43
+00:02:24,441 --> 00:02:28,506
+color — the top-layer value that changes nothing.
+
+44
+00:02:28,506 --> 00:02:30,637
+Dissolve hasn't got one.
+
+45
+00:02:30,637 --> 00:02:36,333
+Its neutral is not a color at all: it is absence, an opacity of zero.
+
+46
+00:02:36,333 --> 00:02:38,941
+Nor does it darken or lighten.
+
+47
+00:02:38,941 --> 00:02:43,985
+It selects — and because it only ever selects, it creates nothing:
+
+48
+00:02:43,985 --> 00:02:48,854
+every value in the result already existed in one of the two layers.
+
+49
+00:02:48,854 --> 00:02:51,550
+It lives in Photoshop, GIMP and Krita,
+
+50
+00:02:51,550 --> 00:02:55,985
+but not in the web's blend list, nor in PDF.
+
+51
+00:02:55,985 --> 00:03:00,659
+In linear and HDR data the coin flips the same way —
+
+52
+00:03:00,659 --> 00:03:04,093
+Photoshop even offers dissolve in its thirty-two-bit mode —
+
+53
+00:03:04,093 --> 00:03:08,093
+because a choice between two values needs no headroom
+
+54
+00:03:08,093 --> 00:03:10,593
+and fears no range.
+
+55
+00:03:10,593 --> 00:03:15,463
+Next, the opposite temperament: a mode with no chance in it at all,
+
+56
+00:03:15,463 --> 00:03:18,376
+which simply keeps the darker number.
+
+57
+00:03:18,376 --> 00:03:18,898
+Darken.

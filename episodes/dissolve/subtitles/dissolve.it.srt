@@ -1,0 +1,203 @@
+1
+00:00:00,000 --> 00:00:05,543
+Il primo atlante di questa serie ha smontato il colore in spazi e modelli.
+
+2
+00:00:05,543 --> 00:00:09,657
+Questo smonta l'altro mistero quotidiano: i metodi di fusione —
+
+3
+00:00:09,657 --> 00:00:15,418
+l'elenco in ogni editor che decide come un livello superiore si mescola con ciò
+
+4
+00:00:15,418 --> 00:00:16,652
+che sta sotto.
+
+5
+00:00:16,652 --> 00:00:19,663
+Venticinque di loro ricevono un episodio ciascuno,
+
+6
+00:00:19,663 --> 00:00:22,674
+e l'elenco si apre con il renitente.
+
+7
+00:00:22,674 --> 00:00:27,370
+Ogni metodo a venire è una piccola funzione: due numeri in entrata,
+
+8
+00:00:27,370 --> 00:00:30,500
+un numero in uscita, calcolata pixel per pixel.
+
+9
+00:00:30,500 --> 00:00:32,761
+Dissolve non calcola nulla.
+
+10
+00:00:32,761 --> 00:00:35,500
+Dove gli altri metodi fondono, dissolve distribuisce:
+
+11
+00:00:35,500 --> 00:00:40,196
+ogni pixel del risultato è preso intero da uno dei due livelli,
+
+12
+00:00:40,196 --> 00:00:42,152
+e il caso decide quale.
+
+13
+00:00:42,872 --> 00:00:49,524
+Il meccanismo sta in una frase: per ogni pixel, l'editor lancia una moneta truccata.
+
+14
+00:00:49,524 --> 00:00:53,105
+Testa — con probabilità pesata dall'opacità del livello superiore —
+
+15
+00:00:53,105 --> 00:00:56,329
+il pixel mostra il colore del livello superiore, intatto.
+
+16
+00:00:56,329 --> 00:00:59,655
+Croce, mostra lo sfondo, intatto.
+
+17
+00:00:59,655 --> 00:01:02,068
+Non viene mai calcolata nessuna media;
+
+18
+00:01:02,068 --> 00:01:05,285
+nessuna fusione parziale esiste in nessun punto dell'immagine.
+
+19
+00:01:05,285 --> 00:01:09,263
+A piena opacità la moneta cade sempre su testa,
+
+20
+00:01:09,263 --> 00:01:12,358
+e dissolve è indistinguibile dal metodo normale:
+
+21
+00:01:12,358 --> 00:01:14,568
+il livello superiore semplicemente copre.
+
+22
+00:01:14,568 --> 00:01:17,714
+Abbassa l'opacità e croce comincia a vincere —
+
+23
+00:01:17,714 --> 00:01:22,828
+ma invece di svanire in modo uniforme, nel livello superiore si aprono buchi,
+
+24
+00:01:22,828 --> 00:01:27,155
+sparsi a caso, ognuno un pixel di sfondo puro che traspare.
+
+25
+00:01:27,961 --> 00:01:33,091
+Così, ovunque una fusione normale ammorbidirebbe, dissolve crepita.
+
+26
+00:01:33,091 --> 00:01:38,178
+Un bordo sfumato — l'alfa che scivola dolcemente da pieno a vuoto —
+
+27
+00:01:38,178 --> 00:01:43,265
+diventa uno spruzzo di pixel sparsi, più denso dove il livello è forte,
+
+28
+00:01:43,265 --> 00:01:47,178
+più rado dove svanisce, come una bomboletta che si esaurisce.
+
+29
+00:01:47,178 --> 00:01:50,874
+Un pennello morbido a bassa opacità dipinge statica.
+
+30
+00:01:50,874 --> 00:01:53,852
+Un'ombra esterna si dissolve in sabbia.
+
+31
+00:01:53,852 --> 00:01:58,903
+Gli editor lo conservano proprio per quella grana: campi di stelle,
+
+32
+00:01:58,903 --> 00:02:01,658
+dissolvenze in rumore, transizioni punteggiate —
+
+33
+00:02:01,658 --> 00:02:05,331
+ovunque la texture del caso sia lo scopo.
+
+34
+00:02:05,331 --> 00:02:10,567
+È il trucco della porta a zanzariera dell'episodio ventotto con il motivo mescolato:
+
+35
+00:02:10,567 --> 00:02:14,192
+lì, un motivo fisso di buchi fingeva la trasparenza;
+
+36
+00:02:14,192 --> 00:02:19,026
+qui i buchi sono distribuiti dal caso, e l'opacità fissa le probabilità.
+
+37
+00:02:19,876 --> 00:02:25,129
+Il modello che questo atlante applica a ogni metodo chiede un colore neutro —
+
+38
+00:02:25,129 --> 00:02:28,506
+il valore del livello superiore che non cambia nulla.
+
+39
+00:02:28,506 --> 00:02:30,637
+Dissolve non ne ha uno.
+
+40
+00:02:30,637 --> 00:02:36,333
+Il suo neutro non è affatto un colore: è assenza, un'opacità di zero.
+
+41
+00:02:36,333 --> 00:02:38,941
+E non scurisce né schiarisce.
+
+42
+00:02:38,941 --> 00:02:43,898
+Seleziona — e poiché si limita a selezionare, non crea nulla:
+
+43
+00:02:43,898 --> 00:02:48,854
+ogni valore del risultato esisteva già in uno dei due livelli.
+
+44
+00:02:48,854 --> 00:02:55,985
+Vive in Photoshop, GIMP e Krita, ma non nell'elenco di fusione del web, né in PDF.
+
+45
+00:02:55,985 --> 00:03:00,733
+Nei dati lineari e HDR la moneta si lancia allo stesso modo —
+
+46
+00:03:00,733 --> 00:03:04,750
+Photoshop offre persino dissolve nel suo modo a trentadue bit —
+
+47
+00:03:04,750 --> 00:03:08,767
+perché una scelta tra due valori non ha bisogno di margine
+
+48
+00:03:08,767 --> 00:03:10,593
+e non teme nessun intervallo.
+
+49
+00:03:10,593 --> 00:03:14,971
+Poi, il temperamento opposto: un metodo senza alcun caso,
+
+50
+00:03:14,971 --> 00:03:18,376
+che conserva semplicemente il numero più scuro.
+
+51
+00:03:18,376 --> 00:03:18,898
+Darken.

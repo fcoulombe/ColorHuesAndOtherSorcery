@@ -1,0 +1,195 @@
+1
+00:00:00,000 --> 00:00:05,543
+El primer atlas de esta serie desarmó el color en espacios y modelos.
+
+2
+00:00:05,543 --> 00:00:09,757
+Este desarma el otro misterio cotidiano: los modos de fusión —
+
+3
+00:00:09,757 --> 00:00:15,503
+la lista en cada editor que decide cómo una capa superior se mezcla con lo
+
+4
+00:00:15,503 --> 00:00:16,652
+que hay debajo.
+
+5
+00:00:16,652 --> 00:00:19,663
+Veinticinco de ellos reciben un episodio cada uno,
+
+6
+00:00:19,663 --> 00:00:22,674
+y la lista se abre con el rebelde.
+
+7
+00:00:22,674 --> 00:00:28,761
+Cada modo por venir es una función pequeña: dos números entran, un número sale,
+
+8
+00:00:28,761 --> 00:00:30,500
+calculada píxel a píxel.
+
+9
+00:00:30,500 --> 00:00:32,761
+Dissolve no calcula nada.
+
+10
+00:00:32,761 --> 00:00:35,289
+Donde los demás modos mezclan, dissolve reparte:
+
+11
+00:00:35,289 --> 00:00:40,346
+cada píxel del resultado se toma entero de una capa o de la otra,
+
+12
+00:00:40,346 --> 00:00:42,152
+y el azar decide cuál.
+
+13
+00:00:42,872 --> 00:00:49,524
+El mecanismo cabe en una frase: por cada píxel, el editor lanza una moneda cargada.
+
+14
+00:00:49,524 --> 00:00:53,370
+Cara — con probabilidad ponderada por la opacidad de la capa superior —
+
+15
+00:00:53,370 --> 00:00:56,329
+el píxel muestra el color de la capa superior, intacto.
+
+16
+00:00:56,329 --> 00:00:59,655
+Cruz, muestra el fondo, intacto.
+
+17
+00:00:59,655 --> 00:01:01,414
+Nunca se calcula ningún promedio;
+
+18
+00:01:01,414 --> 00:01:05,285
+no existe ninguna mezcla parcial en ninguna parte de la imagen.
+
+19
+00:01:05,285 --> 00:01:09,263
+A opacidad plena la moneda siempre cae en cara,
+
+20
+00:01:09,263 --> 00:01:14,568
+y dissolve es indistinguible del modo normal: la capa superior simplemente cubre.
+
+21
+00:01:14,568 --> 00:01:18,064
+Baja la opacidad y la cruz empieza a ganar —
+
+22
+00:01:18,064 --> 00:01:22,609
+pero en vez de desvanecerse uniformemente, en la capa superior se abren agujeros,
+
+23
+00:01:22,609 --> 00:01:27,155
+dispersos al azar, cada uno un píxel de fondo puro que se asoma.
+
+24
+00:01:27,961 --> 00:01:33,091
+Así, donde una fusión normal suavizaría, dissolve crepita.
+
+25
+00:01:33,091 --> 00:01:37,787
+Un borde difuminado — el alfa deslizándose suavemente de lleno a vacío —
+
+26
+00:01:37,787 --> 00:01:43,205
+se convierte en una rociada de píxeles sueltos, más densa donde la capa es fuerte,
+
+27
+00:01:43,205 --> 00:01:47,178
+más rala donde se desvanece, como un aerosol que se agota.
+
+28
+00:01:47,178 --> 00:01:50,874
+Un pincel suave a baja opacidad pinta estática.
+
+29
+00:01:50,874 --> 00:01:53,852
+Una sombra paralela se disuelve en arena.
+
+30
+00:01:53,852 --> 00:01:58,528
+Los editores lo conservan exactamente por ese grano: campos de estrellas,
+
+31
+00:01:58,528 --> 00:02:01,079
+fundidos de ruido, transiciones punteadas —
+
+32
+00:02:01,079 --> 00:02:05,331
+donde sea que la textura del azar sea el objetivo.
+
+33
+00:02:05,331 --> 00:02:10,809
+Es el truco de la puerta mosquitera del episodio veintiocho con el patrón barajado:
+
+34
+00:02:10,809 --> 00:02:13,939
+allí, un patrón fijo de agujeros fingía transparencia;
+
+35
+00:02:13,939 --> 00:02:19,026
+aquí los agujeros los reparte el azar, y la opacidad fija las probabilidades.
+
+36
+00:02:19,876 --> 00:02:24,910
+La plantilla que este atlas aplica a cada modo pide un color neutro —
+
+37
+00:02:24,910 --> 00:02:28,506
+el valor de la capa superior que no cambia nada.
+
+38
+00:02:28,506 --> 00:02:30,637
+Dissolve no tiene ninguno.
+
+39
+00:02:30,637 --> 00:02:36,333
+Su neutro no es un color en absoluto: es ausencia, una opacidad de cero.
+
+40
+00:02:36,333 --> 00:02:38,941
+Tampoco oscurece ni aclara.
+
+41
+00:02:38,941 --> 00:02:43,190
+Selecciona — y como solo selecciona, no crea nada:
+
+42
+00:02:43,190 --> 00:02:48,854
+cada valor del resultado ya existía en una de las dos capas.
+
+43
+00:02:48,854 --> 00:02:55,985
+Vive en Photoshop, GIMP y Krita, pero no en la lista de fusión de la web, ni en PDF.
+
+44
+00:02:55,985 --> 00:03:00,214
+En datos lineales y HDR la moneda se lanza igual —
+
+45
+00:03:00,214 --> 00:03:05,211
+Photoshop incluso ofrece dissolve en su modo de treinta y dos bits —
+
+46
+00:03:05,211 --> 00:03:10,593
+porque una elección entre dos valores no necesita margen ni teme a ningún rango.
+
+47
+00:03:10,593 --> 00:03:15,349
+A continuación, el temperamento opuesto: un modo sin nada de azar,
+
+48
+00:03:15,349 --> 00:03:18,376
+que simplemente conserva el número más oscuro.
+
+49
+00:03:18,376 --> 00:03:18,898
+Darken.

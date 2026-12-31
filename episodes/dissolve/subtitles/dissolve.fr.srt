@@ -1,0 +1,211 @@
+1
+00:00:00,000 --> 00:00:05,543
+Le premier atlas de cette série a démonté la couleur en espaces et en modèles.
+
+2
+00:00:05,543 --> 00:00:09,362
+Celui-ci démonte l'autre mystère quotidien : les modes de fusion —
+
+3
+00:00:09,362 --> 00:00:11,445
+la liste présente dans chaque éditeur,
+
+4
+00:00:11,445 --> 00:00:16,652
+qui décide comment un calque supérieur se mélange à ce qui se trouve en dessous.
+
+5
+00:00:16,652 --> 00:00:19,663
+Vingt-cinq d'entre eux reçoivent un épisode chacun,
+
+6
+00:00:19,663 --> 00:00:22,674
+et la liste s'ouvre sur le réfractaire.
+
+7
+00:00:22,674 --> 00:00:27,519
+Chaque mode à venir est une petite fonction : deux nombres en entrée,
+
+8
+00:00:27,519 --> 00:00:30,500
+un nombre en sortie, calculée pixel par pixel.
+
+9
+00:00:30,500 --> 00:00:32,761
+Dissolve ne calcule rien.
+
+10
+00:00:32,761 --> 00:00:35,891
+Là où les autres modes mélangent, dissolve distribue :
+
+11
+00:00:35,891 --> 00:00:40,413
+chaque pixel du résultat est pris entier dans l'un ou l'autre des calques,
+
+12
+00:00:40,413 --> 00:00:42,152
+et le hasard décide lequel.
+
+13
+00:00:42,872 --> 00:00:47,306
+Le mécanisme tient en une phrase : pour chaque pixel,
+
+14
+00:00:47,306 --> 00:00:49,524
+l'éditeur lance une pièce truquée.
+
+15
+00:00:49,524 --> 00:00:53,412
+Face — avec une probabilité pondérée par l'opacité du calque supérieur —
+
+16
+00:00:53,412 --> 00:00:56,329
+le pixel affiche la couleur du calque supérieur, intacte.
+
+17
+00:00:56,329 --> 00:00:59,655
+Pile, il affiche l'arrière-plan, intact.
+
+18
+00:00:59,655 --> 00:01:02,068
+Aucune moyenne n'est jamais calculée ;
+
+19
+00:01:02,068 --> 00:01:05,285
+aucun mélange partiel n'existe nulle part dans l'image.
+
+20
+00:01:05,285 --> 00:01:08,766
+À pleine opacité, la pièce tombe toujours sur face,
+
+21
+00:01:08,766 --> 00:01:12,634
+et dissolve ne se distingue pas du mode normal :
+
+22
+00:01:12,634 --> 00:01:14,568
+le calque supérieur recouvre simplement.
+
+23
+00:01:14,568 --> 00:01:17,816
+Baissez l'opacité et pile commence à gagner —
+
+24
+00:01:17,816 --> 00:01:23,094
+mais au lieu de s'estomper uniformément, le calque supérieur se perce de trous,
+
+25
+00:01:23,094 --> 00:01:27,155
+dispersés au hasard, chacun un pixel d'arrière-plan pur qui transparaît.
+
+26
+00:01:27,961 --> 00:01:33,091
+Alors, partout où un mélange normal adoucirait, dissolve crépite.
+
+27
+00:01:33,091 --> 00:01:37,669
+Un bord en fondu — l'alpha glissant doucement de plein à vide —
+
+28
+00:01:37,669 --> 00:01:42,600
+devient une gerbe de pixels épars, plus dense là où le calque est fort,
+
+29
+00:01:42,600 --> 00:01:47,178
+plus clairsemée là où il s'estompe, comme une bombe de peinture qui s'épuise.
+
+30
+00:01:47,178 --> 00:01:50,874
+Un pinceau doux à faible opacité peint de la neige statique.
+
+31
+00:01:50,874 --> 00:01:53,852
+Une ombre portée se dissout en sable.
+
+32
+00:01:53,852 --> 00:01:58,528
+Les éditeurs le gardent précisément pour ce grain : champs d'étoiles,
+
+33
+00:01:58,528 --> 00:02:01,505
+fondus en bruit, transitions en pointillé —
+
+34
+00:02:01,505 --> 00:02:05,331
+partout où la texture du hasard est le but.
+
+35
+00:02:05,331 --> 00:02:08,935
+C'est le truc de la porte moustiquaire de l'épisode vingt-huit,
+
+36
+00:02:08,935 --> 00:02:14,341
+avec le motif mélangé : là, un motif fixe de trous simulait la transparence ;
+
+37
+00:02:14,341 --> 00:02:19,026
+ici les trous sont distribués par le hasard, et l'opacité fixe les chances.
+
+38
+00:02:19,876 --> 00:02:25,129
+Le gabarit que cet atlas applique à chaque mode demande une couleur neutre —
+
+39
+00:02:25,129 --> 00:02:28,506
+la valeur du calque supérieur qui ne change rien.
+
+40
+00:02:28,506 --> 00:02:30,637
+Dissolve n'en a pas.
+
+41
+00:02:30,637 --> 00:02:36,333
+Son neutre n'est pas une couleur du tout : c'est une absence, une opacité de zéro.
+
+42
+00:02:36,333 --> 00:02:38,941
+Il n'assombrit pas non plus qu'il n'éclaircit.
+
+43
+00:02:38,941 --> 00:02:44,660
+Il sélectionne — et parce qu'il ne fait que sélectionner, il ne crée rien :
+
+44
+00:02:44,660 --> 00:02:48,854
+chaque valeur du résultat existait déjà dans l'un des deux calques.
+
+45
+00:02:48,854 --> 00:02:54,859
+Il vit dans Photoshop, GIMP et Krita, mais pas dans la liste de fusion du web,
+
+46
+00:02:54,859 --> 00:02:55,985
+ni dans PDF.
+
+47
+00:02:55,985 --> 00:03:01,229
+En données linéaires et HDR, la pièce se lance de la même façon —
+
+48
+00:03:01,229 --> 00:03:04,975
+Photoshop propose même dissolve dans son mode trente-deux bits —
+
+49
+00:03:04,975 --> 00:03:08,720
+parce qu'un choix entre deux valeurs n'a besoin d'aucune marge
+
+50
+00:03:08,720 --> 00:03:10,593
+et ne craint aucune plage.
+
+51
+00:03:10,593 --> 00:03:14,917
+Ensuite, le tempérament opposé : un mode sans aucun hasard,
+
+52
+00:03:14,917 --> 00:03:18,376
+qui garde simplement le nombre le plus sombre.
+
+53
+00:03:18,376 --> 00:03:18,898
+Darken.

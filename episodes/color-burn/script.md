@@ -1,0 +1,15 @@
+# What is Color Burn?
+
+Episode 136 of the series (Blend Modes atlas, Episodes 134–158; final order per build-tools/sections.json, 172-episode map). Authored Dec 30, 2026 under the owner's commission of the same day ("Keep producing what you haven't produced"). Atlas entry template: (1) the formula; (2) its neutral element; (3) darkens, lightens, or both; (4) separable or non-separable; (5) where editors expose it; (6) behaviour in linear and HDR data. Facts, hedges and withheld claims are anchored in source.md. Spoken forms are the script's own; panels.py carries the DISPLAY form for captions.
+
+## Beat 1 — Burning, From the Darkroom (clip: beat1.mp4)
+"The darkroom verb came first: to burn a print was to give one region more light through the enlarger — more exposure, a darker patch of paper. Color burn keeps the verb and gives it arithmetic. It darkens the backdrop to reflect the color laid over it, and the darker that top color, the deeper the burn. Where dissolve chose and darken compared, burn computes — and its computation has a cliff in it."
+
+## Beat 2 — Invert, Divide, Invert (clip: beat2.mp4)
+"Here is the formula, as the web's specification writes it. Invert the backdrop. Divide by the top color. Invert the result — clamping anything that overflows to one before that last step. Division is the engine. Divide by a top value near one, and the backdrop survives almost intact. Divide by a half, and the inverted backdrop doubles — which, after the final inversion, drives the backdrop hard toward black. Divide by a top value near zero, and the quotient explodes; the clamp catches it, and the pixel lands on black exactly. A black top color divides by zero itself — the specification pins that end by decree: black paint, black result."
+
+## Beat 3 — Contrast With a Grudge (clip: beat3.mp4)
+"Adobe's own description says burn works by increasing the contrast between the two colors, and the division shows why. The channels divide independently, so a colored top layer burns each channel by a different factor: hues skew as they darken, saturation swells, and shadows crush to a floor of pure black with their detail divided away. It is color dodge run on the negatives — the same formula, seen in a mirror of inverted layers — and it inherits dodge's temperament: theatrical, lossy, and quick to clip. Editors reach for it to deepen skies, enrich shadows, and fake the weight of underexposed film."
+
+## Beat 4 — Built for Zero to One (clip: beat4.mp4)
+"Every step of that formula quietly assumes the numbers live between zero and one. The inversion — one minus the backdrop — is the tell: in linear H D R data a backdrop can be ten, or a thousand; its so-called inverse goes negative, and the division stops meaning burn at all. So the mode stays where it was born, in the encoded zero-to-one world. Photoshop does not offer color burn in its thirty-two-bit mode, and where the web blends in C S S, it blends encoded values — the only world where the formula is at home. Next, a darkening mode that keeps the grudge but drops the division for a subtraction, and changes exactly how it fails. Linear burn."

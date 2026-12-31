@@ -1,0 +1,15 @@
+# What is Darken?
+
+Episode 135 of the series (Blend Modes atlas, Episodes 134–158; final order per build-tools/sections.json, 172-episode map). Authored Dec 30, 2026 under the owner's commission of the same day ("Keep producing what you haven't produced"). Atlas entry template: (1) the formula; (2) its neutral element; (3) darkens, lightens, or both; (4) separable or non-separable; (5) where editors expose it; (6) behaviour in linear and HDR data. Facts, hedges and withheld claims are anchored in source.md. Spoken forms are the script's own; panels.py carries the DISPLAY form for captions.
+
+## Beat 1 — The Smaller Number Wins (clip: beat1.mp4)
+"Darken is the simplest function in this atlas — simpler than dissolve, because there is no coin. For each pixel, in each channel, it keeps the smaller of the two numbers: the backdrop's, or the top layer's. That is the whole mode. Nothing is averaged, nothing is scaled. If the top layer is darker, it shows; where the backdrop is darker, the backdrop stays. The result is a picture assembled from the darkest material on offer, one channel at a time."
+
+## Beat 2 — A Minimum, Three Times Over (clip: beat2.mp4)
+"Three channels means three separate verdicts, and they need not agree. Lay a warm red — high in red, low in green and blue — over a cool cyan, its mirror. Channel by channel, the minimum picks the low value from every channel, and the result is a dark gray that exists in neither layer. Darken can invent a color, as long as it is a darker one: the result never exceeds either input in any channel, so it can only darken or hold. And it has the atlas's first true neutral color: white. A white top layer loses every comparison, and the backdrop passes through untouched."
+
+## Beat 3 — The Background That Loses (clip: beat3.mp4)
+"A minimum is a bouncer with one rule, and editors put it to plain work. Paint a dark layer over a photograph and only the parts darker than the photograph land: a white background in the top layer simply never wins, so dark line work drops onto the picture with its paper already gone. That is darken's everyday career — signatures, sketches and stamps composited without a mask; dark marks pressed into bright skies. Photoshop files it as the namesake of its darken group, and the web has it too: mix-blend-mode, darken, in every browser's C S S."
+
+## Beat 4 — A Verdict No Encoding Can Change (clip: beat4.mp4)
+"Darken is also the rare mode whose verdict no encoding can change. A minimum only asks which number is smaller, and every honest transfer curve — gamma, log, P Q — preserves the order of two numbers. So the same channel wins in linear light as in encoded values: the winner's value differs, the verdict doesn't. In H D R the minimum needs no ceiling and no clamp — of two values, one is smaller, at any range — and Photoshop accordingly offers darken in its thirty-two-bit mode, where much of this atlas cannot go. Next episode keeps the darkening but trades the verdict for arithmetic: a division that can slam a picture into black. Color burn."
