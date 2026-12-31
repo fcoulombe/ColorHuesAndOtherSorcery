@@ -565,34 +565,58 @@ def scene2(t, rw, rh, portrait=False):
     return hdr, cam
 
 
+_CANDLE_PHOTO = None
+# flame-tip and wax-base positions inside plate-candle.png,
+# measured from the plate itself (fractions of width / height)
+_CANDLE_FLAME_XY = (0.4895, 0.1267)
+_CANDLE_BASE_Y = 0.889
+
+
+def _candle_hdr(rw, rh, flame_pt, base_pt):
+    """The candle photograph as an HDR buffer aligned to the
+    scene: flame tip on flame_pt, wax base on base_pt's row.
+    Values are inverse-tonemapped so finish() returns the
+    photograph; its black background stays ~0 and keys out to the
+    episode's cinematic plate in _cine, like the old scene."""
+    global _CANDLE_PHOTO
+    if _CANDLE_PHOTO is None:
+        _CANDLE_PHOTO = Image.open(
+            os.path.join(CLIPS, "plate-candle.png")).convert("RGB")
+    src = _CANDLE_PHOTO
+    fx, fy = flame_pt
+    _bx, by = base_pt
+    scale = (by - fy) / ((_CANDLE_BASE_Y - _CANDLE_FLAME_XY[1])
+                         * src.height)
+    nw = max(2, int(round(src.width * scale)))
+    nh = max(2, int(round(src.height * scale)))
+    ox = int(round(fx - _CANDLE_FLAME_XY[0] * nw))
+    oy = int(round(fy - _CANDLE_FLAME_XY[1] * nh))
+    small = src.resize((nw, nh), Image.LANCZOS)
+    v = np.asarray(small, dtype=np.float32) / 255.0 * 0.97
+    phdr = -np.log(1.0 - np.clip(v, 0.0, 0.999)) / 1.15
+    out = np.zeros((rh, rw, 3), dtype=np.float32)
+    x0, y0 = max(0, ox), max(0, oy)
+    x1, y1 = min(rw, ox + nw), min(rh, oy + nh)
+    if x1 > x0 and y1 > y0:
+        out[y0:y1, x0:x1] = phdr[y0 - oy:y1 - oy, x0 - ox:x1 - ox]
+    return out
+
+
 def scene3(t, rw, rh, portrait=False):
-    """Beat 3 — candela: a real 3D candle (cylinder body, glowing
-    flame volume) radiating per solid angle; pulses travel outward
-    along the fan of rays."""
+    """Beat 3 — candela: a photographic candle plate (icon audit,
+    Dec 31, 2026 — replaces the stamp-rendered pictogram candle)
+    radiating per solid angle; the ray fan, the solid-angle wedge
+    and the travelling pulses are unchanged and still originate
+    at the flame."""
     base = Cam((0.2, 0.7, 8.6), (-0.6, -0.3, 0.0), 46.0)
     cam = _cam_for(base, portrait, (-0.6, -0.3, 0.0))
     hdr = bg_gradient(rw, rh, top=(0.010, 0.010, 0.016), bot=(0.003, 0.003, 0.006))
     cx, cz = -3.4, 0.0
-    top_y, bot_y, rad = -0.55, -2.3, 0.30
-    # body: projected silhouette stamps (wax cylinder in perspective)
-    for gy in np.linspace(bot_y, top_y, 26):
-        shade = 0.34 + 0.14 * (gy - bot_y) / (top_y - bot_y)
-        for gx in np.linspace(-rad, rad, 7):
-            p = cam.project((cx + gx, gy, cz), rw, rh)
-            if p:
-                stamp(hdr, p[0], p[1], 9, (1.0, 0.93, 0.84), shade)
-    # table pool of light
-    p = cam.project((cx, bot_y - 0.05, cz), rw, rh)
-    if p:
-        stamp(hdr, p[0], p[1], 34, (1.0, 0.80, 0.45), 0.20)
-    # flame: flickering teardrop of glow
-    fl = 1.0 + 0.10 * math.sin(t * 7.0) + 0.05 * math.sin(t * 13.7)
-    fp = cam.project((cx, top_y + 0.28 * fl, cz), rw, rh)
-    if fp:
-        stamp(hdr, fp[0], fp[1] + 8, 15, (1.0, 0.62, 0.18), 0.85)
-        stamp(hdr, fp[0], fp[1], 10, (1.0, 0.78, 0.30), 1.15)
-        stamp(hdr, fp[0], fp[1] - 3, 5, (1.0, 0.94, 0.72), 1.5)
-        stamp(hdr, fp[0], fp[1], 30, (1.0, 0.72, 0.30), 0.28)
+    top_y, bot_y = -0.55, -2.3
+    fp = cam.project((cx, top_y + 0.28, cz), rw, rh)
+    bp = cam.project((cx, bot_y, cz), rw, rh)
+    if fp and bp:
+        hdr = np.maximum(hdr, _candle_hdr(rw, rh, fp, bp))
     # rays per solid angle: a fan in the XY plane + two off-plane rays
     org = (cx, top_y + 0.28, cz)
     for i, ang in enumerate(np.linspace(-0.95, 1.05, 7)):
@@ -1306,6 +1330,38 @@ def diagram2(t, w, h, portrait=False):
     return im.convert("RGB")
 
 
+_CANDLE_IMG = None
+
+
+def _candle_photo(w, h, tip_x, tip_y, base_y):
+    """plate-candle.png placed in a full-frame RGBA layer: flame
+    tip on (tip_x, tip_y), wax base on base_y, edges feathered so
+    the plate's black background melts into the panel. Flame-tip
+    and base fractions measured from the plate itself."""
+    global _CANDLE_IMG
+    if _CANDLE_IMG is None:
+        _CANDLE_IMG = Image.open(
+            os.path.join(CLIPS, "plate-candle.png")).convert("RGB")
+    src = _CANDLE_IMG
+    scale = (base_y - tip_y) / ((0.889 - 0.1267) * src.height)
+    nw = max(2, int(round(src.width * scale)))
+    nh = max(2, int(round(src.height * scale)))
+    ox = int(round(tip_x - 0.4895 * nw))
+    oy = int(round(tip_y - 0.1267 * nh))
+    small = src.resize((nw, nh), Image.LANCZOS).convert("RGBA")
+    fxr = max(8, int(nw * 0.10))
+    fyr = max(8, int(nh * 0.10))
+    xs = np.clip(np.minimum(np.arange(nw), nw - 1 - np.arange(nw))
+                 / fxr, 0, 1)
+    ys = np.clip(np.minimum(np.arange(nh), nh - 1 - np.arange(nh))
+                 / fyr, 0, 1)
+    grad = np.minimum(ys[:, None], xs[None, :])
+    small.putalpha(Image.fromarray((grad * 255).astype(np.uint8)))
+    out = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    out.paste(small, (ox, oy), small)
+    return out
+
+
 # ---- Beat 3: candela — candle, ray fan, solid-angle wedge ----
 def diagram3(t, w, h, portrait=False):
     im = _panel(w, h).convert("RGBA")
@@ -1318,21 +1374,14 @@ def diagram3(t, w, h, portrait=False):
         bx0, bx1, by0, by1 = 198, 262, 432, 562
         ray_len = 330
     a_c = _fade(t, 0.0)
-    fl = 2.0 * math.sin(t * 7.0) + 1.0 * math.sin(t * 13.7)
-    lay = _lay(w, h)
-    dr = ImageDraw.Draw(lay)
-    # flame: teardrop (two stacked ellipses), flickering
-    dr.ellipse([fx - 13, fy - 26 + fl, fx + 13, fy + 16 + fl],
-               fill=(255, 170, 40) + (255,))
-    dr.ellipse([fx - 7, fy - 14 + fl, fx + 7, fy + 10 + fl],
-               fill=(255, 224, 130) + (255,))
-    # wick + wax body
-    dr.line([(fx, fy + 14), (fx, by0)], fill=(60, 50, 40) + (255,), width=4)
-    dr.rounded_rectangle([bx0, by0, bx1, by1], 8,
-                         fill=(232, 225, 205) + (255,),
-                         outline=(150, 145, 130) + (255,), width=3)
-    dr.ellipse([bx0, by0 - 7, bx1, by0 + 7], fill=(245, 240, 225) + (255,))
-    _paste(im, lay, a_c)
+    # photographic candle (icon audit, Dec 31, 2026): the plate's
+    # flame tip lands on the fan origin and its base on the old
+    # pictogram's base line, edges feathered into the panel; the
+    # solid-angle fan, wedge arc and pulses below are unchanged
+    if a_c > 0.001:
+        ph = _candle_photo(w, h, fx, fy - 20, by1)
+        ph.putalpha(ph.split()[3].point(lambda v: int(v * a_c)))
+        im.paste(ph, (0, 0), ph)
     a_ray = _fade(t, WIN[3][2][0])
     if a_ray > 0.001:
         angs = [-30, -20, -10, 0, 10, 20, 30]
