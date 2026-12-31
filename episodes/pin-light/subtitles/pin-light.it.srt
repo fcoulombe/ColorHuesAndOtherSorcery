@@ -1,0 +1,191 @@
+1
+00:00:00,000 --> 00:00:04,465
+Pin light è la saldatura che impara a cambiare genitori del tutto:
+
+2
+00:00:04,465 --> 00:00:07,814
+sotto il grigio medio, è darken; sopra, lighten —
+
+3
+00:00:07,814 --> 00:00:12,652
+i due metodi che conservano semplicemente il valore più piccolo o più grande.
+
+4
+00:00:12,652 --> 00:00:17,333
+La costruzione raddoppia prima il colore superiore, come le saldature precedenti:
+
+5
+00:00:17,333 --> 00:00:22,866
+sotto la cucitura, darken riceve due volte il colore superiore; sopra la cucitura,
+
+6
+00:00:22,866 --> 00:00:26,696
+lighten riceve due volte il colore superiore, meno uno.
+
+7
+00:00:26,696 --> 00:00:31,870
+Un colore superiore di esattamente il cinquanta per cento di grigio è il punto
+
+8
+00:00:31,870 --> 00:00:34,087
+neutro, dove darken contro un uno
+
+9
+00:00:34,087 --> 00:00:37,783
+e lighten contro uno zero restituiscono entrambi lo sfondo intatto.
+
+10
+00:00:38,567 --> 00:00:41,875
+Scrivetela canale per canale e i genitori si mostrano chiaramente:
+
+11
+00:00:41,875 --> 00:00:42,867
+sotto la cucitura,
+
+12
+00:00:42,867 --> 00:00:47,828
+il risultato è il più piccolo tra lo sfondo e due volte il colore superiore.
+
+13
+00:00:47,828 --> 00:00:48,891
+Sopra la cucitura,
+
+14
+00:00:48,891 --> 00:00:54,207
+il risultato è il più grande tra lo sfondo e due volte il colore superiore,
+
+15
+00:00:54,207 --> 00:00:54,915
+meno uno.
+
+16
+00:00:54,915 --> 00:00:58,955
+Agli estremi, la saldatura raggiunge esattamente gli estremi dei genitori:
+
+17
+00:00:58,955 --> 00:01:02,994
+un colore superiore nero scurisce ogni canale fino al nero,
+
+18
+00:01:02,994 --> 00:01:07,437
+e un colore superiore bianco schiarisce ogni canale fino al bianco.
+
+19
+00:01:07,437 --> 00:01:11,950
+E poiché ogni canale è giudicato per conto suo, pin light è separabile:
+
+20
+00:01:11,950 --> 00:01:15,421
+un canale può scurirsi mentre il suo vicino si schiarisce,
+
+21
+00:01:15,421 --> 00:01:17,850
+e le tinte possono spaccarsi alla cucitura.
+
+22
+00:01:18,570 --> 00:01:23,910
+Quella semplicità ha un carattere proprio: pin light scurisce e schiarisce insieme,
+
+23
+00:01:23,910 --> 00:01:25,690
+ma non mescola mai:
+
+24
+00:01:25,690 --> 00:01:31,921
+ogni canale esce o come lo sfondo stesso o come il colore superiore raddoppiato,
+
+25
+00:01:31,921 --> 00:01:34,592
+secondo ciò che il genitore seleziona.
+
+26
+00:01:34,592 --> 00:01:36,943
+Sotto la cucitura, niente può schiarirsi:
+
+27
+00:01:36,943 --> 00:01:39,687
+darken conserva solo il valore più piccolo,
+
+28
+00:01:39,687 --> 00:01:42,431
+quindi le ombre si approfondiscono o restano,
+
+29
+00:01:42,431 --> 00:01:47,527
+e le alte luci sopravvivono solo dove lo sfondo era già più scuro.
+
+30
+00:01:47,527 --> 00:01:52,755
+Sopra la cucitura, niente può scurirsi: lighten conserva solo il valore più grande,
+
+31
+00:01:52,755 --> 00:01:55,570
+quindi le alte luci salgono o restano,
+
+32
+00:01:55,570 --> 00:02:00,396
+e le ombre sopravvivono solo dove lo sfondo era già più chiaro.
+
+33
+00:02:00,396 --> 00:02:04,564
+L'immagine risultante conserva bordi duri dove la scelta si ribalta:
+
+34
+00:02:04,564 --> 00:02:09,983
+i toni saltano tra i due candidati invece di sfumare dolcemente tra loro.
+
+35
+00:02:10,615 --> 00:02:14,515
+Pin light non è mai entrato nella specifica del web,
+
+36
+00:02:14,515 --> 00:02:16,854
+né nell'elenco di fusione del PDF.
+
+37
+00:02:16,854 --> 00:02:22,325
+È un nativo di Photoshop, archiviato nel gruppo del contrasto con vivid light,
+
+38
+00:02:22,325 --> 00:02:24,429
+linear light e hard mix,
+
+39
+00:02:24,429 --> 00:02:28,637
+e portato negli editor che rispecchiano lo scaffale di Photoshop.
+
+40
+00:02:28,637 --> 00:02:33,382
+La sua cucitura e il suo raddoppio sono unità del vecchio intervallo,
+
+41
+00:02:33,382 --> 00:02:38,523
+come le sue saldature sorelle: i candidati raddoppiati si fermano ancora a uno,
+
+42
+00:02:38,523 --> 00:02:44,454
+quindi nei dati HDR lighten non può mai sollevare uno sfondo già ben oltre il
+
+43
+00:02:44,454 --> 00:02:48,013
+bianco, e darken può solo schiacciarlo verso il basso:
+
+44
+00:02:48,013 --> 00:02:51,572
+la scelta equilibrata che la saldatura promette è sparita.
+
+45
+00:02:51,572 --> 00:02:56,550
+Photoshop tiene quindi pin light fuori dal suo modo a trentadue bit.
+
+46
+00:02:56,550 --> 00:03:00,866
+Poi, l'atlante porta l'idea della saldatura alla sua estremità più dura,
+
+47
+00:03:00,866 --> 00:03:04,789
+dove ogni canale è forzato al nero o al bianco.
+
+48
+00:03:04,789 --> 00:03:05,485
+Hard mix.

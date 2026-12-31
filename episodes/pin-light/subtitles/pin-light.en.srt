@@ -1,0 +1,223 @@
+1
+00:00:00,000 --> 00:00:04,457
+Pin light is the weld that learns to swap parents entirely:
+
+2
+00:00:04,457 --> 00:00:08,152
+below middle gray it is darken, above it, lighten —
+
+3
+00:00:08,152 --> 00:00:12,652
+the two modes that simply keep the smaller or the larger value.
+
+4
+00:00:12,652 --> 00:00:15,609
+The construction doubles the top color first,
+
+5
+00:00:15,609 --> 00:00:19,196
+the way the earlier welds did: below the seam,
+
+6
+00:00:19,196 --> 00:00:23,000
+darken is fed twice the top color; above the seam,
+
+7
+00:00:23,000 --> 00:00:26,696
+lighten is fed twice the top color, minus one.
+
+8
+00:00:26,696 --> 00:00:31,000
+A top color of exactly fifty percent gray is the neutral point,
+
+9
+00:00:31,000 --> 00:00:33,022
+where darken against one
+
+10
+00:00:33,022 --> 00:00:36,804
+and lighten against zero both hand the backdrop back
+
+11
+00:00:36,804 --> 00:00:37,783
+untouched.
+
+12
+00:00:38,567 --> 00:00:42,067
+Write it per channel and the parents show plainly:
+
+13
+00:00:42,067 --> 00:00:45,371
+below the seam the result is the smaller of the backdrop
+
+14
+00:00:45,371 --> 00:00:47,828
+and twice the top color.
+
+15
+00:00:47,828 --> 00:00:51,241
+Above the seam the result is the larger of the backdrop
+
+16
+00:00:51,241 --> 00:00:54,915
+and twice the top color, minus one.
+
+17
+00:00:54,915 --> 00:00:58,545
+At the extremes the weld reaches the parents' own extremes
+
+18
+00:00:58,545 --> 00:01:03,024
+exactly: a black top color darkens every channel to black,
+
+19
+00:01:03,024 --> 00:01:07,437
+and a white top color lightens every channel to white.
+
+20
+00:01:07,437 --> 00:01:09,980
+And because each channel is judged on its own,
+
+21
+00:01:09,980 --> 00:01:12,524
+pin light is separable —
+
+22
+00:01:12,524 --> 00:01:15,393
+one channel can darken while its neighbour lightens,
+
+23
+00:01:15,393 --> 00:01:17,850
+and hues can split at the seam.
+
+24
+00:01:18,570 --> 00:01:21,722
+That simplicity has a character of its own:
+
+25
+00:01:21,722 --> 00:01:26,722
+pin light both darkens and lightens, but it never blends —
+
+26
+00:01:26,722 --> 00:01:29,722
+every channel comes out as either the backdrop itself
+
+27
+00:01:29,722 --> 00:01:34,592
+or the doubled top color, whichever the parent selects.
+
+28
+00:01:34,592 --> 00:01:37,679
+Below the seam, nothing can brighten:
+
+29
+00:01:37,679 --> 00:01:40,200
+darken only keeps the smaller value,
+
+30
+00:01:40,200 --> 00:01:42,440
+so shadows deepen or stay,
+
+31
+00:01:42,440 --> 00:01:46,266
+and highlights survive only where the backdrop was already
+
+32
+00:01:46,266 --> 00:01:47,527
+darker.
+
+33
+00:01:47,527 --> 00:01:49,961
+Above the seam, nothing can darken:
+
+34
+00:01:49,961 --> 00:01:55,331
+lighten only keeps the larger value, so highlights lift or stay,
+
+35
+00:01:55,331 --> 00:01:59,070
+and shadows survive only where the backdrop was already
+
+36
+00:01:59,070 --> 00:02:00,396
+brighter.
+
+37
+00:02:00,396 --> 00:02:00,874
+The picture
+
+38
+00:02:00,874 --> 00:02:04,983
+that results keeps hard edges where the choice flips:
+
+39
+00:02:04,983 --> 00:02:08,483
+tones jump between the two candidates instead of shading
+
+40
+00:02:08,483 --> 00:02:09,983
+smoothly between them.
+
+41
+00:02:10,615 --> 00:02:14,224
+Pin light never made it into the web's specification,
+
+42
+00:02:14,224 --> 00:02:16,854
+or the PDF blend list.
+
+43
+00:02:16,854 --> 00:02:18,832
+It is a Photoshop native,
+
+44
+00:02:18,832 --> 00:02:22,332
+filed in the contrast group with vivid light,
+
+45
+00:02:22,332 --> 00:02:24,311
+linear light and hard mix,
+
+46
+00:02:24,311 --> 00:02:28,637
+and carried into the editors that mirror Photoshop's shelf.
+
+47
+00:02:28,637 --> 00:02:32,724
+Its seam and its doubling are units of the old range,
+
+48
+00:02:32,724 --> 00:02:37,702
+like its sibling welds: the doubled candidates still stop at one,
+
+49
+00:02:37,702 --> 00:02:43,941
+so in HDR data lighten can never lift a backdrop already far past
+
+50
+00:02:43,941 --> 00:02:47,854
+white, and darken can only crush it down —
+
+51
+00:02:47,854 --> 00:02:51,572
+the balanced choice the weld promises is gone.
+
+52
+00:02:51,572 --> 00:02:55,441
+Photoshop accordingly keeps pin light out of its thirty-two-bit
+
+53
+00:02:55,441 --> 00:02:56,550
+mode.
+
+54
+00:02:56,550 --> 00:03:00,985
+Next, the atlas takes the weld idea to its hardest end,
+
+55
+00:03:00,985 --> 00:03:04,789
+where every channel is forced to black or white.
+
+56
+00:03:04,789 --> 00:03:05,485
+Hard Mix.

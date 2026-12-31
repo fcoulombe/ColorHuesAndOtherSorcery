@@ -1,0 +1,191 @@
+1
+00:00:00,000 --> 00:00:04,328
+Pin light est la soudure qui apprend à changer entièrement de parents :
+
+2
+00:00:04,328 --> 00:00:07,658
+sous le gris moyen, c'est darken ; au-dessus, lighten —
+
+3
+00:00:07,658 --> 00:00:12,652
+les deux modes qui gardent simplement la valeur la plus petite ou la plus grande.
+
+4
+00:00:12,652 --> 00:00:15,383
+La construction double d'abord la couleur supérieure,
+
+5
+00:00:15,383 --> 00:00:18,504
+comme les soudures précédentes : sous la couture,
+
+6
+00:00:18,504 --> 00:00:23,185
+darken reçoit deux fois la couleur supérieure ; au-dessus de la couture,
+
+7
+00:00:23,185 --> 00:00:26,696
+lighten reçoit deux fois la couleur supérieure, moins un.
+
+8
+00:00:26,696 --> 00:00:32,239
+Une couleur supérieure d'exactement cinquante pour cent de gris est le point neutre,
+
+9
+00:00:32,239 --> 00:00:37,783
+où darken contre un et lighten contre zéro rendent tous deux l'arrière-plan intact.
+
+10
+00:00:38,567 --> 00:00:42,867
+Écrivez-la canal par canal et les parents apparaissent clairement : sous la couture,
+
+11
+00:00:42,867 --> 00:00:45,513
+le résultat est le plus petit de l'arrière-plan
+
+12
+00:00:45,513 --> 00:00:47,828
+et de deux fois la couleur supérieure.
+
+13
+00:00:47,828 --> 00:00:51,878
+Au-dessus de la couture, le résultat est le plus grand de l'arrière-plan
+
+14
+00:00:51,878 --> 00:00:54,915
+et de deux fois la couleur supérieure, moins un.
+
+15
+00:00:54,915 --> 00:00:59,507
+Aux extrêmes, la soudure atteint exactement les extrêmes des parents :
+
+16
+00:00:59,507 --> 00:01:03,263
+une couleur supérieure noire assombrit chaque canal jusqu'au noir,
+
+17
+00:01:03,263 --> 00:01:07,437
+et une couleur supérieure blanche éclaire chaque canal jusqu'au blanc.
+
+18
+00:01:07,437 --> 00:01:12,171
+Et parce que chaque canal est jugé de son côté, pin light est séparable —
+
+19
+00:01:12,171 --> 00:01:15,010
+un canal peut s'assombrir pendant que son voisin s'éclaircit,
+
+20
+00:01:15,010 --> 00:01:17,850
+et les teintes peuvent se fendre à la couture.
+
+21
+00:01:18,570 --> 00:01:24,732
+Cette simplicité a un caractère propre : pin light assombrit et éclaire à la fois,
+
+22
+00:01:24,732 --> 00:01:29,662
+mais ne mélange jamais — chaque canal sort soit comme l'arrière-plan lui-même,
+
+23
+00:01:29,662 --> 00:01:34,592
+soit comme la couleur supérieure doublée, selon ce que le parent choisit.
+
+24
+00:01:34,592 --> 00:01:37,635
+Sous la couture, rien ne peut s'éclaircir :
+
+25
+00:01:37,635 --> 00:01:40,298
+darken garde seulement la plus petite valeur,
+
+26
+00:01:40,298 --> 00:01:42,581
+donc les ombres s'approfondissent ou restent,
+
+27
+00:01:42,581 --> 00:01:47,146
+et les hautes lumières survivent seulement là où l'arrière-plan était déjà plus
+
+28
+00:01:47,146 --> 00:01:47,527
+sombre.
+
+29
+00:01:47,527 --> 00:01:50,836
+Au-dessus de la couture, rien ne peut s'assombrir :
+
+30
+00:01:50,836 --> 00:01:53,410
+lighten garde seulement la plus grande valeur,
+
+31
+00:01:53,410 --> 00:01:55,983
+donc les hautes lumières montent ou restent,
+
+32
+00:01:55,983 --> 00:02:00,396
+et les ombres survivent seulement là où l'arrière-plan était déjà plus clair.
+
+33
+00:02:00,396 --> 00:02:05,367
+L'image qui en résulte garde des bords durs là où le choix bascule :
+
+34
+00:02:05,367 --> 00:02:09,983
+les tons sautent entre les deux candidats au lieu d'ombrager doucement entre eux.
+
+35
+00:02:10,615 --> 00:02:14,081
+Pin light n'est jamais entré dans la spécification du web,
+
+36
+00:02:14,081 --> 00:02:16,854
+ni dans la liste de fusion du PDF.
+
+37
+00:02:16,854 --> 00:02:22,543
+C'est un natif de Photoshop, classé dans le groupe de contraste avec vivid light,
+
+38
+00:02:22,543 --> 00:02:24,574
+linear light et hard mix,
+
+39
+00:02:24,574 --> 00:02:28,637
+et transporté dans les éditeurs qui reflètent l'étagère de Photoshop.
+
+40
+00:02:28,637 --> 00:02:32,913
+Sa couture et son doublement sont des unités de l'ancienne plage,
+
+41
+00:02:32,913 --> 00:02:37,578
+comme ses soudures sœurs : les candidats doublés s'arrêtent toujours à un,
+
+42
+00:02:37,578 --> 00:02:43,020
+donc dans les données HDR lighten ne peut jamais soulever un arrière-plan déjà loin
+
+43
+00:02:43,020 --> 00:02:48,074
+au-delà du blanc, et darken ne peut que l'écraser vers le bas —
+
+44
+00:02:48,074 --> 00:02:51,572
+le choix équilibré que la soudure promet a disparu.
+
+45
+00:02:51,572 --> 00:02:56,550
+Photoshop garde donc pin light hors de son mode trente-deux bits.
+
+46
+00:02:56,550 --> 00:03:01,207
+Ensuite, l'atlas mène l'idée de la soudure à son bout le plus dur,
+
+47
+00:03:01,207 --> 00:03:04,789
+où chaque canal est forcé au noir ou au blanc.
+
+48
+00:03:04,789 --> 00:03:05,485
+Hard mix.

@@ -1,0 +1,171 @@
+1
+00:00:00,000 --> 00:00:04,838
+Pin light é a solda que aprende a trocar de pais por completo:
+
+2
+00:00:04,838 --> 00:00:08,187
+abaixo do cinzento médio, é darken; acima, lighten —
+
+3
+00:00:08,187 --> 00:00:12,652
+os dois modos que simplesmente mantêm o valor menor ou o maior.
+
+4
+00:00:12,652 --> 00:00:17,609
+A construção dobra a cor superior primeiro, como as soldas anteriores fizeram:
+
+5
+00:00:17,609 --> 00:00:22,978
+abaixo da costura, darken recebe duas vezes a cor superior; acima da costura,
+
+6
+00:00:22,978 --> 00:00:26,696
+lighten recebe duas vezes a cor superior, menos um.
+
+7
+00:00:26,696 --> 00:00:32,048
+Uma cor superior de exactamente cinquenta por cento de cinzento é o ponto neutro,
+
+8
+00:00:32,048 --> 00:00:37,783
+onde darken contra um um e lighten contra um zero devolvem ambos o fundo intacto.
+
+9
+00:00:38,567 --> 00:00:43,026
+Escreva-se canal por canal e os pais aparecem com clareza: abaixo da costura,
+
+10
+00:00:43,026 --> 00:00:47,828
+o resultado é o menor entre o fundo e duas vezes a cor superior.
+
+11
+00:00:47,828 --> 00:00:54,169
+Acima da costura, o resultado é o maior entre o fundo e duas vezes a cor superior,
+
+12
+00:00:54,169 --> 00:00:54,915
+menos um.
+
+13
+00:00:54,915 --> 00:00:58,955
+Nos extremos, a solda atinge exactamente os extremos dos pais:
+
+14
+00:00:58,955 --> 00:01:02,994
+uma cor superior preta escurece cada canal até ao preto,
+
+15
+00:01:02,994 --> 00:01:07,437
+e uma cor superior branca clareia cada canal até ao branco.
+
+16
+00:01:07,437 --> 00:01:12,140
+E como cada canal é julgado por si só, pin light é separável —
+
+17
+00:01:12,140 --> 00:01:15,499
+um canal pode escurecer enquanto o vizinho está a clarear,
+
+18
+00:01:15,499 --> 00:01:17,850
+e os tons podem partir-se na costura.
+
+19
+00:01:18,570 --> 00:01:21,316
+Essa simplicidade tem um carácter próprio:
+
+20
+00:01:21,316 --> 00:01:26,352
+pin light escurece e clareia ao mesmo tempo, mas nunca mistura:
+
+21
+00:01:26,352 --> 00:01:32,760
+cada canal sai ou como o próprio fundo ou como a cor superior dobrada,
+
+22
+00:01:32,760 --> 00:01:34,592
+consoante o pai selecciona.
+
+23
+00:01:34,592 --> 00:01:39,846
+Abaixo da costura, nada pode clarear — darken mantém apenas o valor menor,
+
+24
+00:01:39,846 --> 00:01:42,676
+pelo que as sombras aprofundam ou ficam,
+
+25
+00:01:42,676 --> 00:01:47,527
+e os realces sobrevivem apenas onde o fundo já era mais escuro.
+
+26
+00:01:47,527 --> 00:01:52,755
+Acima da costura, nada pode escurecer — lighten mantém apenas o valor maior,
+
+27
+00:01:52,755 --> 00:01:55,570
+pelo que os realces sobem ou ficam,
+
+28
+00:01:55,570 --> 00:02:00,396
+e as sombras sobrevivem apenas onde o fundo já era mais claro.
+
+29
+00:02:00,396 --> 00:02:04,614
+A imagem resultante mantém bordos duros onde a escolha se inverte:
+
+30
+00:02:04,614 --> 00:02:09,983
+os tons saltam entre os dois candidatos em vez de sombrearem suavemente entre eles.
+
+31
+00:02:10,615 --> 00:02:16,854
+Pin light nunca entrou na especificação da web, nem na lista de fusão do PDF.
+
+32
+00:02:16,854 --> 00:02:22,325
+É um nativo do Photoshop, arquivado no grupo de contraste com vivid light,
+
+33
+00:02:22,325 --> 00:02:24,429
+linear light e hard mix,
+
+34
+00:02:24,429 --> 00:02:28,637
+e levado aos editores que espelham a prateleira do Photoshop.
+
+35
+00:02:28,637 --> 00:02:33,224
+A sua costura e a sua duplicação são unidades da gama antiga,
+
+36
+00:02:33,224 --> 00:02:38,576
+como as suas soldas irmãs: os candidatos dobrados continuam a parar em um, pelo
+
+37
+00:02:38,576 --> 00:02:44,692
+que em dados HDR o lighten nunca pode levantar um fundo já muito além do branco,
+
+38
+00:02:44,692 --> 00:02:48,514
+e o darken só o pode esmagar para baixo —
+
+39
+00:02:48,514 --> 00:02:51,572
+a escolha equilibrada que a solda promete desapareceu.
+
+40
+00:02:51,572 --> 00:02:56,550
+O Photoshop mantém, por isso, o pin light fora do seu modo de trinta e dois bits.
+
+41
+00:02:56,550 --> 00:03:01,356
+A seguir, o atlas leva a ideia da solda ao seu extremo mais duro,
+
+42
+00:03:01,356 --> 00:03:04,789
+onde cada canal é forçado ao preto ou ao branco.
+
+43
+00:03:04,789 --> 00:03:05,485
+Hard mix.
