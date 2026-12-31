@@ -26,12 +26,30 @@ count is presentational, not canonical — the owner's flag).
 All on-screen text, chips, bands, gating and timings are
 unchanged from the 2D version — visuals only.
 
+PHOTO REWORK (owner direction, Dec 31, 2026): "you show patterns
+but it'd be real useful if you could show the aberrations on a
+photograph or an image." The traced test scenes (grid of lights,
+spoked-wheel chart, line grids) are replaced by ONE photograph —
+clips/plate-photo.jpg, a dusk street plate — carried through
+beats 1-3, with each aberration applied to it as an honest
+image-space simulation (see photo_demos.py): spherical PSF on
+the full frame in beat 1, longitudinal + lateral chromatic in
+beat 2, coma / astigmatism / field curvature / distortion in
+beat 3's panels. The 2D constructions stay where they explain
+the mechanism (the ray fans, the doublet). Narration, timings,
+chips and bands are untouched — no line named a pattern visual
+(the backlit branch and the spoked wheel are both IN the
+photograph). The traced-scene generators below are retired in
+place; photo_demos.py is the live path.
+
 PIL + numpy + stdlib only (the Mac build must run this).
 """
 
 import json, math, os, subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+
+import photo_demos as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CLIPS = os.path.join(HERE, "clips"); FRAMES = os.path.join(HERE, "frames_anim")
@@ -146,11 +164,12 @@ def render(idx, fn):
         os.remove(os.path.join(fd, old))
     for k in range(n):
         # 2D CONSTRUCTION STANDARD (Dec 28, 2026): constructions sit
-        # on the clean dark panel -- no plate composite. Only the
-        # beat-1 OPENING (non-construction, cinematic) keeps _cine.
+        # on the clean dark panel -- no plate composite. Since the
+        # Dec 31, 2026 photo rework the beat-1 opening IS the
+        # photograph itself, so the old _cine plate composite is
+        # gone too: every beat renders exactly what its function
+        # draws.
         fr = fn(k / FPS)
-        if idx == 1 and (k / FPS) < anchors(1)[2]:
-            fr = _cine(fr)
         fr.save(os.path.join(fd, f"{k:04d}.png"))
         if k % 300 == 0:
             print(f"  beat{idx} frame {k}/{n}", flush=True)
@@ -1599,6 +1618,43 @@ _B1_OPEN_B = ((1.057, 0.132, 3.40), (1.057, 0.132, 0.0), 50.0)
 _SENSOR_X1 = 1.80     # circle-of-least-confusion plane (traced)
 
 
+def _beat1_photo(t, A):
+    """Beat 1's back half on the photograph (photo rework,
+    Dec 31, 2026): the spherical PSF blooms as S6 names the disc,
+    the chip names the aberration at S7, the disc settles to its
+    smallest at the circle of least confusion (S8), then shrinks
+    away as the aperture stops down (S9) — the streetlights end
+    the beat nearly sharp, which is the sentence's own claim."""
+    f_big = F(FB, 32); f_sm = F(FR, 21)
+    if t < A[6]:
+        s = 0.45 + 0.55 * ease((t - A[5]) / (A[6] - A[5]))
+    elif t < A[7]:
+        s = 1.0
+    elif t < A[8]:
+        s = 1.0 - 0.55 * ease((t - A[7]) / 2.5)
+    else:
+        s = 0.45 - 0.42 * ease((t - A[8]) / 3.0)
+    im = pd.spherical(s).convert("RGBA")
+    dr = ImageDraw.Draw(im)
+    _paste_top_band(im, ease((t - A[5]) / 0.6))
+    text_a(im, (110, 84), "The polite fiction of a perfect focus", f_big, FG,
+           ease((t - A[5]) / 0.6))
+    _paste_band(im, ease((t - A[5]) / 0.6))
+    _band_fit(im, 610, "A soft disc with a bright heart",
+              ease((t - A[5]) / 0.6))
+    if t >= A[6]:
+        _chip(im, dr, (830, 110, 1180, 198), "Spherical aberration",
+              "The rim bends too hard", ease((t - A[6]) / 0.6))
+        dr = ImageDraw.Draw(im)
+    if t >= A[7]:
+        text_a(im, (640, 152), "Smallest \u2014 but not a point", f_sm, CYAN,
+               ease((t - A[7]) / 0.6), anchor="mm")
+    if t >= A[8]:
+        text_a(im, (640, 556), "Stopping down refuses the rim rays",
+               f_sm, FG, ease((t - A[8]) / 0.6), anchor="mm")
+    return im
+
+
 def beat1(t):
     A = anchors(1)
     im = Image.new("RGBA", (W, H), BG + (255,))
@@ -1606,28 +1662,20 @@ def beat1(t):
     f_big = F(FB, 32); f_lab = F(FB, 26); f_sm = F(FR, 21)
     cx, cy = 400, 390
     if t < A[2]:
-        # OPENING: a beautiful lens imaging a grid of lights — the
-        # centre holds, the edges smear and fringe on the sensor.
-        u_q = round(clamp(t / (A[2] * 0.92)) * 24) / 24
-        cam = _cam_lerp(_B1_OPEN_A, _B1_OPEN_B, u_q)
-        specs = _bundle([(-0.9, 0.2), (-0.45, -0.25), (0.0, 0.0),
-                         (0.45, 0.25), (0.9, -0.2)],
-                        color=GOLD, alpha=0.55, width=3)
-        im, info = _render_scene(cam, t, specs, focal_glow=0.7,
-                                 cache_key=("b1open", u_q))
-        dr = ImageDraw.Draw(im)
+        # OPENING (photo rework, Dec 31, 2026): the photograph
+        # itself, sharp — the polite fiction — with the first
+        # hint of the spherical miss creeping in as S2 lands on
+        # "It cannot".
+        s = 0.0
         if t >= A[1]:
-            a = ease((t - A[1]) / 0.7)
-            ins = _opening_sensor().resize((400, 400), Image.BICUBIC) \
-                .convert("RGBA")
-            ins.putalpha(ins.split()[3].point(lambda v: int(v * a)))
-            im.alpha_composite(ins, (812, 158))
-            dr = ImageDraw.Draw(im)
-            dr.rounded_rectangle([812, 158, 1212, 558], 10,
-                                 outline=mix(BG, EDGE, a), width=2)
+            s = 0.45 * ease((t - A[1]) / (A[2] - A[1]))
+        im = pd.spherical(s).convert("RGBA")
+        dr = ImageDraw.Draw(im)
         text_a(im, (110, 84), "The polite fiction of a perfect focus", f_big, FG,
                hdr_gate(t))
         return im
+    if t >= A[5]:
+        return _beat1_photo(t, A)
     # MAIN (2D standard): spherical-aberration fan on the clean
     # panel -- biconvex lens in true profile, parent sphere of the
     # front surface dashed in at the introduction, marginal rays
@@ -1730,16 +1778,31 @@ def beat2(t):
     dr = ImageDraw.Draw(im)
     f_big = F(FB, 32); f_lab = F(FB, 26); f_sm = F(FR, 21)
     if t < A[2]:
-        im.paste(_branches_sensor().resize((W, H), Image.BICUBIC)
-                 .convert("RGBA"), (0, 0))
+        # OPENING (photo rework, Dec 31, 2026): the photograph
+        # again — clean through S1, then the longitudinal
+        # chromatic miss fades in on S2 (red and blue copies
+        # defocused around the green focus), with a native-scale
+        # inset of the backlit branches at the top of the frame
+        # where the fringe is easiest to see.
+        s = 0.0 if t < A[1] else ease((t - A[1]) / 1.2)
+        im = pd.loca(s).convert("RGBA")
         dr = ImageDraw.Draw(im)
         _paste_top_band(im, ease(t / 0.8))
         text_a(im, (110, 84), "The lens bends its colors unequally", f_big,
                FG, hdr_gate(t))
         if t >= A[1]:
-            _paste_band(im, ease((t - A[1]) / 0.6))
+            a = ease((t - A[1]) / 0.6)
+            ins = pd.loca(1.0).crop((385, 10, 795, 200)) \
+                .resize((400, 185), Image.BICUBIC).convert("RGBA")
+            if a < 0.999:
+                ins.putalpha(ins.split()[3].point(lambda v: int(v * a)))
+            im.alpha_composite(ins, (848, 96))
+            dr = ImageDraw.Draw(im)
+            dr.rounded_rectangle([848, 96, 1248, 281], 8,
+                                 outline=mix(BG, EDGE, a), width=2)
+            _paste_band(im, a)
             _band_fit(im, 610, "Dispersion — the prism's fan, inside every lens",
-                      ease((t - A[1]) / 0.6))
+                      a)
         return im
     if t < A[5]:
         # 2D standard: per-color fans through the same biconvex
@@ -1774,22 +1837,36 @@ def beat2(t):
                   "Longitudinal chromatic aberration",
                   "Color error along the axis", ease((t - A[4]) / 0.6))
         return im
-    # lateral: the frame's corner, copies sliding apart
-    text_a(im, (110, 84), "The sideways twin — size differs by color", f_big,
-           FG, ease((t - A[5]) / 0.6))
-    im.paste(_lateral_sensor().convert("RGBA"), (220, 170))
+    # lateral (photo rework, Dec 31, 2026): the photograph in
+    # the frame, its colour copies sliding apart as S6-S7 speak;
+    # two insets at native scale \u2014 the centre, where the copies
+    # agree, and a corner, where they have slid into fringes.
+    s = ease((t - A[5]) / 1.4)
+    frame = pd.latca(s).crop((0, 55, 1280, 680)) \
+        .resize((840, 410), Image.BICUBIC)
+    im.paste(frame.convert("RGBA"), (220, 170))
     dr = ImageDraw.Draw(im)
     dr.rounded_rectangle([220, 170, 1060, 580], 8, outline=MUT, width=3)
-    text_a(im, (240, 545), "The frame", f_sm, MUT, 1.0)
-    ex, ey = 830, 260
-    text_a(im, (ex + 40, ey + 180), "One edge, three copies — fringes at the corners",
-           f_sm, FG, ease((t - A[6]) / 0.6), anchor="mm")
-    dr.ellipse([620, 330, 640, 350], fill=(240, 240, 235))
-    text_a(im, (630, 380), "Center: the copies agree", f_sm, MUT, 1.0,
-           anchor="mm")
+    text_a(im, (110, 84), "The sideways twin \u2014 size differs by color", f_big,
+           FG, ease((t - A[5]) / 0.6))
+    ci = pd.latca(s).crop((565, 430, 715, 530)) \
+        .resize((225, 150), Image.BICUBIC).convert("RGBA")
+    im.alpha_composite(ci, (240, 415))
+    ki = pd.latca(s).crop((1010, 330, 1160, 430)) \
+        .resize((225, 150), Image.BICUBIC).convert("RGBA")
+    im.alpha_composite(ki, (835, 415))
+    dr = ImageDraw.Draw(im)
+    dr.rounded_rectangle([240, 415, 465, 565], 6, outline=EDGE, width=2)
+    dr.rounded_rectangle([835, 415, 1060, 565], 6, outline=EDGE, width=2)
     if t >= A[6]:
+        a6 = ease((t - A[6]) / 0.6)
+        text_a(im, (352, 398), "Center: the copies agree", f_sm, MUT, a6,
+               anchor="mm")
+        text_a(im, (947, 398), "Fringes at the corners", f_sm, FG, a6,
+               anchor="mm")
         _chip(im, dr, (120, 200, 540, 288), "Lateral chromatic aberration",
-              "Color error across the frame", ease((t - A[6]) / 0.6))
+              "Color error across the frame", a6)
+        dr = ImageDraw.Draw(im)
     if t >= A[8]:
         _paste_band(im, ease((t - A[8]) / 0.6))
         _band_fit(im, 610, "Stopping down can bury the longitudinal kind in the depth of focus",
@@ -1841,80 +1918,59 @@ def beat3(t):
            hdr_gate(t))
     boxes = [(90, 150, 610, 400), (670, 150, 1190, 400),
              (90, 430, 610, 680), (670, 430, 1190, 680)]
-    # --- Coma (S1) ---
+    # --- Coma (S2) \u2014 the photograph's off-axis lamps fan into
+    # comets (photo rework, Dec 31, 2026) ---
     if t >= A[1]:
         a = ease((t - A[1]) / 0.7)
         _panel(im, dr, boxes[0], "Coma", a)
-        _paste_add(im, _coma_sensor(), (110, 200), a)
+        s = ease((t - A[1]) / 1.6)
+        _paste_alpha(im, pd.coma(s).crop((620, 300, 1100, 450)),
+                     (110, 200), a)
         dr = ImageDraw.Draw(im)
         text_a(im, (350, 372), "A comet, not a disc", f_sm, FG, a,
                anchor="mm")
-    # --- Astigmatism (S2) ---
+    # --- Astigmatism (S3) \u2014 the bicycle's spoked wheel, its two
+    # line foci trading places ---
     if t >= A[2]:
         a = ease((t - A[2]) / 0.7)
         _panel(im, dr, boxes[1], "Astigmatism", a)
-        py_, pz_ = _astig_planes()
         u = 0.5 + 0.5 * math.sin((t - A[2]) * 0.55)
-        wheel = Image.blend(_astig_sensor(py_), _astig_sensor(pz_), u)
-        _paste_add(im, wheel, (735, 200), a)
+        _paste_alpha(im, pd.astigmatism(u), (685, 192), a)
         dr = ImageDraw.Draw(im)
-        text_a(im, (1010, 250), "Spokes sharp…", f_sm, FG, a, anchor="mm")
-        text_a(im, (1010, 320), "…or the rim — never both", f_sm, FG, a,
-               anchor="mm")
-    # --- Field curvature (S3) ---
+        text_a(im, (930, 380),
+               "One way sharp \u2014 or the other \u2014 never both",
+               F(FR, 19), FG, a, anchor="mm")
+    # --- Field curvature (S4) \u2014 a band of the photograph, its
+    # ring of focus sweeping from the centre out to the corners ---
     if t >= A[3]:
         a = ease((t - A[3]) / 0.7)
         _panel(im, dr, boxes[2], "Field curvature", a)
-        # 2D schematic: the traced best-focus depths make a curved
-        # focal surface (CYAN); the sensor is one flat bar; at the
-        # flat sensor the off-axis fans land as bold spread patches
-        # that grow with field height.
-        _frows, _s0 = _field_data()
-        sx_line = 470.0
-        yc3 = 555.0
-        curve_pts = []
-        for fy, flat, best_x in reversed(_frows):
-            curve_pts.append((sx_line - (_s0 - best_x) * 220, yc3 - fy * 36))
-        for fy, flat, best_x in _frows[1:]:
-            curve_pts.append((sx_line - (_s0 - best_x) * 220, yc3 + fy * 36))
-        for fy, flat, best_x in _frows:
-            if flat:
-                ys = sorted(hp[1] for hp in flat)
-                spread = max(4.0, (ys[int(0.85 * len(ys))]
-                                   - ys[int(0.15 * len(ys))]) * 26)
-                for py in (yc3 - fy * 36, yc3 + fy * 36):
-                    dr.ellipse([sx_line - 6, py - spread / 2, sx_line + 6,
-                                py + spread / 2], fill=mix(BG, GOLD, a))
+        u = 0.5 + 0.5 * math.sin((t - A[3]) * 0.45 - math.pi / 2)
+        band = pd.field_curvature(-1.0 + 2.0 * u) \
+            .crop((160, 320, 1120, 660)).resize((480, 170),
+                                                Image.BICUBIC)
+        _paste_alpha(im, band, (110, 475), a)
         dr = ImageDraw.Draw(im)
-        if len(curve_pts) >= 2:
-            dr.line(curve_pts, fill=mix(BG, CYAN, a), width=4)
-        dr.rectangle([sx_line - 4, 462, sx_line + 4, 648],
-                     fill=mix(BG, EDGE, a))
-        text_a(im, (230, 505), "The sharp image is curved", f_sm, CYAN, a,
-               anchor="mm")
-        text_a(im, (455, 662), "The sensor is flat", f_sm, MUT, a,
-               anchor="rm")
-    # --- Distortion (S4) ---
+        text_a(im, (350, 662), "Focus the center and the corners swim",
+               f_sm, FG, a, anchor="mm")
+    # --- Distortion (S5) \u2014 the whole photograph as a miniature,
+    # its straight lines bowing barrel to pincushion, still sharp ---
     if t >= A[4]:
         a = ease((t - A[4]) / 0.7)
         _panel(im, dr, boxes[3], "Distortion", a)
-        barrel, pin = _distortion_maps()
         u = 0.5 + 0.5 * math.sin((t - A[4]) * 0.5)
-        for ln_b, ln_p in zip(barrel, pin):
-            pts = []
-            for pb, pp in zip(ln_b, ln_p):
-                if pb is None or pp is None:
-                    continue
-                hy = pb[0] + (pp[0] - pb[0]) * u
-                hz = pb[1] + (pp[1] - pb[1]) * u
-                pts.append((930 + hz * 52, 582 - hy * 19.5))
-            if len(pts) >= 2:
-                dr.line(pts, fill=mix(BG, FG, a), width=2)
-        text_a(im, (930, 662), "Sharp — but lying about where things are",
+        mini = pd.distortion(-1.0 + 2.0 * u) \
+            .resize((480, 270), Image.BICUBIC).crop((0, 45, 480, 225))
+        _paste_alpha(im, mini, (690, 465), a)
+        dr = ImageDraw.Draw(im)
+        text_a(im, (930, 662), "Sharp \u2014 but lying about where things are",
                f_sm, FG, a, anchor="mm")
     if t >= A[5]:
-        text_a(im, (930, 500), "Barrel bows out — pincushion bows in", f_sm,
-               MUT, ease((t - A[5]) / 0.6), anchor="mm")
+        a5 = ease((t - A[5]) / 0.6)
+        if t >= A[6]:
+            a5 *= 1.0 - ease((t - A[6]) / 0.6)
+        text_a(im, (930, 500), "Barrel bows out \u2014 pincushion bows in",
+               f_sm, MUT, a5, anchor="mm")
     if t >= A[8]:
         _paste_band(im, ease((t - A[8]) / 0.6))
         _band_fit(im, 610, "These are diseases of the edges", ease((t - A[8]) / 0.6))
@@ -1949,7 +2005,7 @@ def beat4(t):
         items = [
             (A[2], "Stop down", "Relief from the geometric misses — at the price of light"),
             (A[3], "Split the bending", "Several weaker elements — each surface errs less"),
-            (A[4], "Combine to cancel", "Errors set against each other — the answer Episode 46 was promised"),
+            (A[4], "Combine to cancel", "Errors set against each other — the answer Episode 45 was promised"),
         ]
         y = 190
         for t0, head, sub in items:

@@ -58,3 +58,30 @@ PRODUCTION RULES from the draft's flags:
 - Withheld, do not add: Seidel / third-order theory by
   name, spherochromatism, the Abbe number, named designs
   (Cooke triplet, double-Gauss), vignetting.
+
+---
+PHOTO REWORK (Dec 31, 2026, owner's review note: "you show
+patterns but it'd be real useful if you could show the
+aberrations on a photograph or an image"): every aberration is
+now demonstrated on ONE generated photograph (a dusk street of
+globe lamps, straight facades, backlit branches and a spoked
+bicycle wheel — clips/plate-photo.jpg, AI-generated, LFS),
+carried through the whole episode: spherical blooms on it in
+beat 1, longitudinal chromatic defocus + a branch inset in
+beat 2's opening, lateral chromatic radial channel rescale in
+beat 2's close, and beat 3's four panels show coma, the wheel
+under astigmatism, a field-curvature focus sweep and a
+barrel/pincushion miniature of the same frame. Simulations:
+photo_demos.py (numpy + PIL) — channel-separation/defocus
+models for the chromatic pair, spatially varying blur true to
+each PSF's shape (spherical mixture disc, radial comet fans,
+tangential/sagittal line-foci split on the wheel crop,
+radially graded focus blend), pure radial remap for
+distortion. SHAPES are the true behaviours; AMPLITUDES are
+demonstrative — the lateral-CA split (~10 px at the corners),
+the coma fan length and the spherical disc are amplified past
+a good lens's, toward a poor lens wide open, so each effect
+reads at a glance and at phone size. The 2D constructions
+(spherical fan, per-color fans, doublet) stay where they
+explain mechanism. Narration unchanged — no line named a
+pattern visual that the photograph does not also contain.

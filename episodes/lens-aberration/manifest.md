@@ -110,3 +110,13 @@ audio-umbrella/*.mp3, clips/*.mp4.
 
 ---
 ATLAS RENUMBER (Dec 22, 2026): this episode's final number is Episode 84 (Optics and Lenses, Episodes 80–87, in the 125-episode final order). Card verifications in this file cite the pre-atlas card; cards were regenerated at the final numbers by the Dec 21, 2026 final card run on the Mac, and the VM card copies were not pushed.
+
+---
+PHOTO REWORK (Dec 31, 2026): demonstrations moved onto one
+photograph (clips/plate-photo.jpg + photo_demos.py; see
+source.md). Beats 1–3 visuals reworked in make_clips.py; beat
+4 untouched except its on-screen negotiation list now matches
+the Dec 31 citation fix ("Episode 45", was 46 — the fix pass
+had updated script.md/panels.py/make_subtitles.py and the
+beat-4 take but not the list text inside make_clips.py).
+Narration: no changes in this pass. Finals ride the Mac build.
