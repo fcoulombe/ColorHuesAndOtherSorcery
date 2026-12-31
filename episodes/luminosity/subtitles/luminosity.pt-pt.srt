@@ -1,0 +1,207 @@
+1
+00:00:00,000 --> 00:00:05,696
+Color vestia a luz do fundo com a tonalidade e a saturação da camada de cima.
+
+2
+00:00:05,696 --> 00:00:08,870
+Luminosity é o seu espelho exacto.
+
+3
+00:00:08,870 --> 00:00:13,568
+Desta vez o fundo mantém tudo o que o torna ele próprio —
+
+4
+00:00:13,568 --> 00:00:17,543
+a sua tonalidade e a sua saturação ficam exactamente onde estavam.
+
+5
+00:00:17,543 --> 00:00:23,043
+Apenas a sua luminosidade é substituída, tomada inteira da camada de cima.
+
+6
+00:00:23,043 --> 00:00:26,739
+A especificação do W 3 C constrói-o num só movimento:
+
+7
+00:00:26,739 --> 00:00:30,065
+tome-se a cor do fundo exactamente como ela é,
+
+8
+00:00:30,065 --> 00:00:34,130
+e ajuste-se a sua luminosidade para a da camada de cima.
+
+9
+00:00:34,959 --> 00:00:39,697
+Os mesmos auxiliares fazem o trabalho: a luminosidade pesa a cor inteira —
+
+10
+00:00:39,697 --> 00:00:44,436
+o vermelho conta trinta, o verde cinquenta e nove, e o azul onze,
+
+11
+00:00:44,436 --> 00:00:45,894
+em cada cem partes.
+
+12
+00:00:45,894 --> 00:00:49,588
+Ajustar a luminosidade faz deslizar a cor do fundo para cima
+
+13
+00:00:49,588 --> 00:00:52,611
+ou para baixo pela diferença entre as duas medidas.
+
+14
+00:00:52,611 --> 00:00:57,024
+Depois o passo de recorte traz o resultado de volta para dentro da gama,
+
+15
+00:00:57,024 --> 00:01:01,437
+mantendo a sua tonalidade e a sua saturação tão estáveis quanto a gama permite.
+
+16
+00:01:01,437 --> 00:01:05,068
+Não há, outra vez, uma única cor neutra.
+
+17
+00:01:05,068 --> 00:01:11,502
+Uma camada de cima não muda nada apenas onde a sua luminosidade já iguala a do
+
+18
+00:01:11,502 --> 00:01:13,111
+fundo, píxel a píxel.
+
+19
+00:01:13,111 --> 00:01:15,222
+E o caso especial limpo prova-o:
+
+20
+00:01:15,222 --> 00:01:21,205
+uma camada de cima que é o próprio mapa de luminosidade do fundo — o seu brilho,
+
+21
+00:01:21,205 --> 00:01:24,372
+desenhado em cinzento — deixa a imagem completamente inalterada.
+
+22
+00:01:25,352 --> 00:01:29,700
+Para que serve o modo é a troca que deixa a cor em paz.
+
+23
+00:01:29,700 --> 00:01:33,433
+Ponha-se a estrutura de brilho de uma imagem sobre outra,
+
+24
+00:01:33,433 --> 00:01:37,540
+e as sombras da segunda aprofundam-se e as suas luzes levantam-se,
+
+25
+00:01:37,540 --> 00:01:40,526
+enquanto cada tonalidade fica na sua própria família.
+
+26
+00:01:40,526 --> 00:01:43,983
+O brilho é inteiramente da camada de cima;
+
+27
+00:01:43,983 --> 00:01:47,439
+o carácter de cor é inteiramente do fundo.
+
+28
+00:01:47,439 --> 00:01:49,893
+É por isso que os editores vão buscá-lo
+
+29
+00:01:49,893 --> 00:01:52,346
+quando um movimento não deve deslocar a tonalidade:
+
+30
+00:01:52,346 --> 00:01:56,640
+uma camada de nitidez ou de tonalidade pode emprestar o seu padrão de luz
+
+31
+00:01:56,640 --> 00:01:58,787
+e sombra sem emprestar as suas cores.
+
+32
+00:01:58,787 --> 00:02:05,695
+Como Color, nem escurece nem aclara no sentido simples — transplanta um componente,
+
+33
+00:02:05,695 --> 00:02:08,352
+e guarda os outros dois.
+
+34
+00:02:08,352 --> 00:02:13,739
+Onde a camada de cima é mais brilhante, o resultado aclara; onde é mais escura,
+
+35
+00:02:13,739 --> 00:02:17,330
+o resultado escurece — o mapa decide, píxel a píxel.
+
+36
+00:02:18,007 --> 00:02:23,717
+Não pode ser feito um canal de cada vez, pela mesma razão que o seu espelho:
+
+37
+00:02:23,717 --> 00:02:26,572
+a luminosidade é uma propriedade da cor inteira.
+
+38
+00:02:26,572 --> 00:02:30,787
+Luminosity fecha a família de quatro: Hue, Saturation,
+
+39
+00:02:30,787 --> 00:02:36,584
+Color e Luminosity esculpem uma cor em tonalidade, saturação e luminosidade,
+
+40
+00:02:36,584 --> 00:02:39,746
+e passam as peças entre camadas.
+
+41
+00:02:39,746 --> 00:02:44,831
+O Photoshop, a lista de mistura da web, e P D F têm todos o modo,
+
+42
+00:02:44,831 --> 00:02:48,964
+e o Photoshop mantém-no também na sua lista de trinta e dois bits.
+
+43
+00:02:48,964 --> 00:02:51,827
+Esses pesos são os pesos clássicos de luma,
+
+44
+00:02:51,827 --> 00:02:54,691
+definidos nos canais próprios do espaço de trabalho,
+
+45
+00:02:54,691 --> 00:02:57,913
+por isso o transplante é calculado sobre qualquer codificação
+
+46
+00:02:57,913 --> 00:02:59,703
+que a conduta lhe entregue.
+
+47
+00:02:59,703 --> 00:03:05,112
+E o passo de recorte ainda supõe um mundo de zero a um:
+
+48
+00:03:05,112 --> 00:03:08,024
+em valores H D R activa-se constantemente,
+
+49
+00:03:08,024 --> 00:03:13,018
+puxando cores reiluminadas de volta para a luminosidade para que foram ajustadas.
+
+50
+00:03:13,018 --> 00:03:18,187
+Com a família completa, o atlas volta à prateleira dos clássicos —
+
+51
+00:03:18,187 --> 00:03:21,203
+aos dois modos mais antigos de todos.
+
+52
+00:03:21,203 --> 00:03:21,550
+Multiply.

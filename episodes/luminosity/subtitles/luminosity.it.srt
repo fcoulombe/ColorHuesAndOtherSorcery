@@ -1,0 +1,199 @@
+1
+00:00:00,000 --> 00:00:03,418
+Color vestiva la luce dello sfondo con la tinta
+
+2
+00:00:03,418 --> 00:00:05,696
+e la saturazione del livello superiore.
+
+3
+00:00:05,696 --> 00:00:08,870
+Luminosity è il suo specchio esatto.
+
+4
+00:00:08,870 --> 00:00:13,568
+Questa volta lo sfondo tiene tutto ciò che lo rende sé stesso —
+
+5
+00:00:13,568 --> 00:00:17,543
+la sua tinta e la sua saturazione restano esattamente dove erano.
+
+6
+00:00:17,543 --> 00:00:23,043
+Solo la sua luminosità viene sostituita, presa intera dal livello superiore.
+
+7
+00:00:23,043 --> 00:00:27,631
+La specifica del W 3 C lo costruisce in una sola mossa:
+
+8
+00:00:27,631 --> 00:00:30,307
+prendi il colore dello sfondo esattamente com'è,
+
+9
+00:00:30,307 --> 00:00:34,130
+e imposta la sua luminosità su quella del livello superiore.
+
+10
+00:00:34,959 --> 00:00:39,819
+Gli stessi ausiliari fanno il lavoro: la luminosità pesa l'intero colore —
+
+11
+00:00:39,819 --> 00:00:45,894
+il rosso conta trenta, il verde cinquantanove, e il blu undici, su ogni cento parti.
+
+12
+00:00:45,894 --> 00:00:49,625
+Impostare la luminosità fa scorrere il colore dello sfondo su
+
+13
+00:00:49,625 --> 00:00:52,611
+o giù della differenza tra le due misure.
+
+14
+00:00:52,611 --> 00:00:56,623
+Poi il passo di ritaglio riporta il risultato dentro l'intervallo,
+
+15
+00:00:56,623 --> 00:01:01,437
+tenendo la sua tinta e la sua saturazione stabili quanto l'intervallo consente.
+
+16
+00:01:01,437 --> 00:01:05,068
+Non esiste, di nuovo, un singolo colore neutro.
+
+17
+00:01:05,068 --> 00:01:10,571
+Un livello superiore non cambia nulla solo dove la sua luminosità eguaglia già
+
+18
+00:01:10,571 --> 00:01:13,111
+quella dello sfondo, pixel per pixel.
+
+19
+00:01:13,111 --> 00:01:15,654
+E il caso speciale pulito lo prova:
+
+20
+00:01:15,654 --> 00:01:20,376
+un livello superiore che è la mappa di luminosità stessa dello sfondo —
+
+21
+00:01:20,376 --> 00:01:24,372
+la sua luminosità, disegnata in grigio — lascia l'immagine completamente invariata.
+
+22
+00:01:25,352 --> 00:01:29,700
+A cosa serve il modo è lo scambio che lascia il colore in pace.
+
+23
+00:01:29,700 --> 00:01:33,060
+Posa la struttura di luminosità di un'immagine su un'altra,
+
+24
+00:01:33,060 --> 00:01:37,913
+e le ombre della seconda si approfondiscono e le sue luci si sollevano,
+
+25
+00:01:37,913 --> 00:01:40,526
+mentre ogni tinta resta nella sua famiglia.
+
+26
+00:01:40,526 --> 00:01:43,752
+La luminosità è interamente del livello superiore;
+
+27
+00:01:43,752 --> 00:01:47,439
+il carattere di colore è interamente dello sfondo.
+
+28
+00:01:47,439 --> 00:01:51,978
+Ecco perché gli editor lo raggiungono quando una mossa non deve spostare la tinta:
+
+29
+00:01:51,978 --> 00:01:56,518
+un livello di nitidezza o di tonalità può prestare il suo motivo di luce
+
+30
+00:01:56,518 --> 00:01:58,787
+e ombra senza prestare i suoi colori.
+
+31
+00:01:58,787 --> 00:02:05,695
+Come Color, non scurisce né schiarisce nel senso semplice — trapianta un componente,
+
+32
+00:02:05,695 --> 00:02:08,352
+e custodisce gli altri due.
+
+33
+00:02:08,352 --> 00:02:12,151
+Dove il livello superiore è più chiaro, il risultato si schiarisce;
+
+34
+00:02:12,151 --> 00:02:17,330
+dove è più scuro, il risultato si scurisce — la mappa decide, pixel per pixel.
+
+35
+00:02:18,007 --> 00:02:23,846
+Non può essere fatto un canale alla volta, per la stessa ragione del suo specchio:
+
+36
+00:02:23,846 --> 00:02:26,572
+la luminosità è una proprietà dell'intero colore.
+
+37
+00:02:26,572 --> 00:02:30,475
+Luminosity chiude la famiglia di quattro: Hue, Saturation,
+
+38
+00:02:30,475 --> 00:02:35,842
+Color e Luminosity ritagliano un colore in tinta, saturazione e luminosità,
+
+39
+00:02:35,842 --> 00:02:39,746
+e si passano i pezzi tra i livelli.
+
+40
+00:02:39,746 --> 00:02:45,064
+Photoshop, la lista di fusione del web, e P D F portano tutti il modo,
+
+41
+00:02:45,064 --> 00:02:48,964
+e Photoshop lo mantiene anche nella sua lista a trentadue bit.
+
+42
+00:02:48,964 --> 00:02:52,032
+Quei pesi sono i classici pesi di luma,
+
+43
+00:02:52,032 --> 00:02:55,100
+definiti sui canali propri dello spazio di lavoro,
+
+44
+00:02:55,100 --> 00:02:59,703
+così il trapianto è calcolato su qualunque codifica il pipeline gli consegni.
+
+45
+00:02:59,703 --> 00:03:04,948
+E il passo di ritaglio suppone ancora un mondo da zero a uno:
+
+46
+00:03:04,948 --> 00:03:08,176
+sui valori H D R si attiva costantemente,
+
+47
+00:03:08,176 --> 00:03:13,018
+riportando i colori riaccesi verso la luminosità a cui erano stati impostati.
+
+48
+00:03:13,018 --> 00:03:18,019
+Con la famiglia completa, l'atlante torna allo scaffale dei classici —
+
+49
+00:03:18,019 --> 00:03:21,203
+ai due modi più antichi di tutti.
+
+50
+00:03:21,203 --> 00:03:21,550
+Multiply.

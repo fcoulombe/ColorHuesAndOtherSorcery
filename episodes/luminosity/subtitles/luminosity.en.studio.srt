@@ -1,0 +1,223 @@
+1
+00:00:10,000 --> 00:00:13,891
+Color dressed the backdrop's light in the top layer's hue
+
+2
+00:00:13,891 --> 00:00:15,696
+and saturation.
+
+3
+00:00:15,696 --> 00:00:18,870
+Luminosity is its exact mirror.
+
+4
+00:00:18,870 --> 00:00:22,978
+This time the backdrop keeps everything that makes it itself —
+
+5
+00:00:22,978 --> 00:00:27,543
+its hue and its saturation stay exactly where they were.
+
+6
+00:00:27,543 --> 00:00:33,043
+Only its luminosity is replaced, taken whole from the top layer.
+
+7
+00:00:33,043 --> 00:00:37,022
+The W3C specification builds it in one move:
+
+8
+00:00:37,022 --> 00:00:40,565
+take the backdrop color exactly as it is,
+
+9
+00:00:40,565 --> 00:00:44,130
+and set its luminosity to the top layer's.
+
+10
+00:00:44,959 --> 00:00:46,916
+The same helpers do the work:
+
+11
+00:00:46,916 --> 00:00:50,916
+luminosity weighs the whole color — red counts thirty,
+
+12
+00:00:50,916 --> 00:00:55,894
+green fifty-nine, and blue eleven, out of every hundred parts.
+
+13
+00:00:55,894 --> 00:00:59,176
+Setting luminosity slides the backdrop color up
+
+14
+00:00:59,176 --> 00:01:02,611
+or down by the difference between the two measurements.
+
+15
+00:01:02,611 --> 00:01:06,698
+Then the clipping step pulls the result back inside the range,
+
+16
+00:01:06,698 --> 00:01:11,437
+holding its hue and saturation as steady as the range allows.
+
+17
+00:01:11,437 --> 00:01:15,068
+There is, again, no single neutral color.
+
+18
+00:01:15,068 --> 00:01:19,524
+A top layer changes nothing only where its luminosity already
+
+19
+00:01:19,524 --> 00:01:23,111
+equals the backdrop's, pixel by pixel.
+
+20
+00:01:23,111 --> 00:01:25,720
+And the clean special case proves it:
+
+21
+00:01:25,720 --> 00:01:29,589
+a top layer that is the backdrop's own luminosity map —
+
+22
+00:01:29,589 --> 00:01:31,894
+its brightness, drawn as gray —
+
+23
+00:01:31,894 --> 00:01:34,372
+leaves the picture completely unchanged.
+
+24
+00:01:35,352 --> 00:01:39,700
+What the mode is for is the swap that leaves color alone.
+
+25
+00:01:39,700 --> 00:01:42,395
+Lay one picture's brightness structure over another,
+
+26
+00:01:42,395 --> 00:01:45,156
+and the second picture's shadows deepen
+
+27
+00:01:45,156 --> 00:01:50,526
+and its highlights lift, while every hue stays in its own family.
+
+28
+00:01:50,526 --> 00:01:54,004
+The brightness is entirely the top layer's;
+
+29
+00:01:54,004 --> 00:01:57,439
+the color character is entirely the backdrop's.
+
+30
+00:01:57,439 --> 00:02:02,113
+That is why editors reach for it when a move must not shift hue:
+
+31
+00:02:02,113 --> 00:02:05,374
+a sharpening or toning layer can lend its light
+
+32
+00:02:05,374 --> 00:02:08,787
+and dark pattern without lending its colors.
+
+33
+00:02:08,787 --> 00:02:13,569
+Like color, it neither darkens nor lightens in the simple sense —
+
+34
+00:02:13,569 --> 00:02:18,352
+it transplants one component, and guards the other two.
+
+35
+00:02:18,352 --> 00:02:21,700
+Where the top layer is brighter, the result brightens;
+
+36
+00:02:21,700 --> 00:02:26,309
+where it is darker, the result darkens — the map decides,
+
+37
+00:02:26,309 --> 00:02:27,330
+pixel by pixel.
+
+38
+00:02:28,007 --> 00:02:30,507
+It cannot be done one channel at a time,
+
+39
+00:02:30,507 --> 00:02:33,268
+for the same reason as its mirror:
+
+40
+00:02:33,268 --> 00:02:36,572
+luminosity is a property of the whole color.
+
+41
+00:02:36,572 --> 00:02:41,420
+Luminosity closes the family of four: hue, saturation, color,
+
+42
+00:02:41,420 --> 00:02:46,507
+and luminosity carve a color into hue, saturation, and luminosity,
+
+43
+00:02:46,507 --> 00:02:49,746
+and hand the pieces between layers.
+
+44
+00:02:49,746 --> 00:02:54,355
+Photoshop, the web's blend list, and PDF all carry it,
+
+45
+00:02:54,355 --> 00:02:58,964
+and Photoshop keeps it in its thirty-two-bit list as well.
+
+46
+00:02:58,964 --> 00:03:01,637
+Those weights are the classic luma weights,
+
+47
+00:03:01,637 --> 00:03:04,768
+defined on the working space's own channels,
+
+48
+00:03:04,768 --> 00:03:09,007
+so the transplant is computed on whatever encoding the pipeline
+
+49
+00:03:09,007 --> 00:03:09,703
+hands it.
+
+50
+00:03:09,703 --> 00:03:14,724
+And the clipping step still assumes a zero-to-one world:
+
+51
+00:03:14,724 --> 00:03:18,050
+on HDR values it engages constantly,
+
+52
+00:03:18,050 --> 00:03:23,018
+pulling re-lit colors back toward the luminosity they were set to.
+
+53
+00:03:23,018 --> 00:03:25,116
+With the family complete,
+
+54
+00:03:25,116 --> 00:03:28,268
+the atlas turns back to the classics shelf —
+
+55
+00:03:28,268 --> 00:03:31,203
+to the two oldest modes of all.
+
+56
+00:03:31,203 --> 00:03:31,550
+Multiply.
