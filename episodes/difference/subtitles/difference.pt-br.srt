@@ -1,0 +1,187 @@
+1
+00:00:00,000 --> 00:00:03,732
+Hard Mix posterizou cada canal para preto ou branco —
+
+2
+00:00:03,732 --> 00:00:08,957
+no máximo oito cores na imagem inteira, por mais ricas que fossem as camadas.
+
+3
+00:00:08,957 --> 00:00:12,457
+Difference faz o trabalho oposto: ele mede.
+
+4
+00:00:12,457 --> 00:00:18,635
+Para cada pixel, em cada canal, ele subtrai o número de uma camada do da outra,
+
+5
+00:00:18,635 --> 00:00:20,565
+e joga fora o sinal.
+
+6
+00:00:20,565 --> 00:00:26,905
+O que sobrevive é a distância entre os dois números — o quão longe eles estavam,
+
+7
+00:00:26,905 --> 00:00:29,283
+sem memória de qual era maior.
+
+8
+00:00:29,283 --> 00:00:36,174
+Isso é o modo inteiro: uma diferença absoluta, calculada três vezes, uma por canal.
+
+9
+00:00:36,785 --> 00:00:38,872
+Sua cor neutra é o preto.
+
+10
+00:00:38,872 --> 00:00:43,344
+Coloque preto sobre qualquer fundo e a subtração devolve o fundo direto:
+
+11
+00:00:43,344 --> 00:00:47,443
+a distância de qualquer número até zero é o próprio número,
+
+12
+00:00:47,443 --> 00:00:51,915
+então o preto é a cor que deixa a imagem em paz.
+
+13
+00:00:51,915 --> 00:00:57,876
+Coloque branco por cima, em vez disso, e cada canal vira de ponta a ponta:
+
+14
+00:00:57,876 --> 00:01:02,646
+a distância de qualquer número até um é um menos esse número,
+
+15
+00:01:02,646 --> 00:01:07,415
+então o resultado é uma inversão completa, o negativo fotográfico do fundo.
+
+16
+00:01:07,415 --> 00:01:11,622
+E coloque uma cópia exata da imagem sobre si mesma,
+
+17
+00:01:11,622 --> 00:01:14,568
+e cada canal se subtrai até zero.
+
+18
+00:01:14,568 --> 00:01:19,167
+Camadas idênticas dão preto — pixel por pixel, canal por canal,
+
+19
+00:01:19,167 --> 00:01:21,676
+um campo plano de preto puro.
+
+20
+00:01:22,396 --> 00:01:27,483
+A maioria dos modos deste atlas empurra num sentido só — mais escuro, ou mais claro.
+
+21
+00:01:27,483 --> 00:01:30,623
+Difference empurra nos dois sentidos ao mesmo tempo,
+
+22
+00:01:30,623 --> 00:01:35,726
+porque mede distância e não brilho: um topo escuro sobre um fundo claro
+
+23
+00:01:35,726 --> 00:01:41,222
+e um topo claro sobre um fundo escuro podem devolver exatamente o mesmo resultado.
+
+24
+00:01:41,222 --> 00:01:45,918
+Essa simetria faz dele um péssimo misturador e um detector soberbo.
+
+25
+00:01:45,918 --> 00:01:49,586
+Aplique Difference em duas fotografias que deveriam ser idênticas,
+
+26
+00:01:49,586 --> 00:01:53,255
+e tudo o que mudou acende contra o preto,
+
+27
+00:01:53,255 --> 00:01:57,331
+enquanto tudo o que não mudou fica preto e desaparece.
+
+28
+00:01:57,331 --> 00:02:03,042
+Desloque uma camada por um único pixel e as bordas florescem em franjas coloridas —
+
+29
+00:02:03,042 --> 00:02:07,611
+o desalinhamento tornado visível, e é por isso que verificações de alinhamento
+
+30
+00:02:07,611 --> 00:02:10,657
+e comparações forenses recorrem primeiro a este modo.
+
+31
+00:02:11,528 --> 00:02:15,905
+Difference é separável: cada canal é subtraído inteiramente sozinho,
+
+32
+00:02:15,905 --> 00:02:21,254
+sem conversa entre canais, então as três distâncias podem montar cores
+
+33
+00:02:21,254 --> 00:02:24,658
+que nenhuma das duas camadas jamais teve.
+
+34
+00:02:24,658 --> 00:02:28,823
+Os editores o expõem em todo lugar aonde o atlas chega —
+
+35
+00:02:28,823 --> 00:02:34,376
+na lista de camadas do Photoshop, e como difference em C S S, em cada navegador.
+
+36
+00:02:34,376 --> 00:02:39,937
+Em dados lineares e H D R, a fórmula não precisa de resgate:
+
+37
+00:02:39,937 --> 00:02:43,360
+é uma subtração simples, nativa da luz linear,
+
+38
+00:02:43,360 --> 00:02:46,354
+e nada na matemática grampeia a resposta.
+
+39
+00:02:46,354 --> 00:02:50,267
+Dois valores H D R bem distantes devolvem uma distância
+
+40
+00:02:50,267 --> 00:02:54,963
+que pode ela mesma passar de um — maior que o branco,
+
+41
+00:02:54,963 --> 00:02:57,311
+reportada honestamente em vez de cortada.
+
+42
+00:02:57,311 --> 00:03:01,954
+O Photoshop, portanto, oferece difference em seu modo de trinta e dois bits,
+
+43
+00:03:01,954 --> 00:03:04,811
+na curta lista de modos que sobrevivem lá.
+
+44
+00:03:04,811 --> 00:03:09,084
+A seguir, sua prima mais suave mantém a mesma forma de família,
+
+45
+00:03:09,084 --> 00:03:11,577
+mas dobra a resposta com um produto,
+
+46
+00:03:11,577 --> 00:03:15,137
+de modo que camadas idênticas não pousam mais no preto.
+
+47
+00:03:15,137 --> 00:03:15,898
+Exclusion.

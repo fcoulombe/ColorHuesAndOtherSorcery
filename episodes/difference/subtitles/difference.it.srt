@@ -1,0 +1,195 @@
+1
+00:00:00,000 --> 00:00:04,105
+Hard Mix ha posterizzato ogni canale in bianco o nero —
+
+2
+00:00:04,105 --> 00:00:08,957
+al massimo otto colori in tutta l'immagine, per quanto ricchi fossero i livelli.
+
+3
+00:00:08,957 --> 00:00:12,457
+Difference fa il lavoro opposto: misura.
+
+4
+00:00:12,457 --> 00:00:14,889
+Per ogni pixel, in ogni canale,
+
+5
+00:00:14,889 --> 00:00:20,565
+sottrae il numero di un livello da quello dell'altro, e butta via il segno.
+
+6
+00:00:20,565 --> 00:00:26,113
+Ciò che sopravvive è la distanza tra i due numeri — quanto erano lontani,
+
+7
+00:00:26,113 --> 00:00:29,283
+senza memoria di quale fosse il più grande.
+
+8
+00:00:29,283 --> 00:00:36,174
+È tutto il modo: una differenza assoluta, calcolata tre volte, una per canale.
+
+9
+00:00:36,785 --> 00:00:38,872
+Il suo colore neutro è il nero.
+
+10
+00:00:38,872 --> 00:00:43,454
+Stendi il nero su qualsiasi sfondo e la sottrazione restituisce lo sfondo tale
+
+11
+00:00:43,454 --> 00:00:48,037
+e quale: la distanza di qualsiasi numero da zero è il numero stesso,
+
+12
+00:00:48,037 --> 00:00:51,915
+quindi il nero è il colore che lascia l'immagine in pace.
+
+13
+00:00:51,915 --> 00:00:57,780
+Stendi invece il bianco sopra, e ogni canale si capovolge da cima a fondo:
+
+14
+00:00:57,780 --> 00:01:02,807
+la distanza di qualsiasi numero da uno è uno meno quel numero,
+
+15
+00:01:02,807 --> 00:01:07,415
+quindi il risultato è un'inversione completa, il negativo fotografico dello sfondo.
+
+16
+00:01:07,415 --> 00:01:10,803
+E stendi una copia esatta dell'immagine su se stessa,
+
+17
+00:01:10,803 --> 00:01:14,568
+e ogni canale si sottrae da sé fino a zero.
+
+18
+00:01:14,568 --> 00:01:19,306
+Livelli identici danno il nero — pixel per pixel, canale per canale,
+
+19
+00:01:19,306 --> 00:01:21,676
+un campo piatto di nero puro.
+
+20
+00:01:22,396 --> 00:01:26,635
+La maggior parte dei modi di questo atlante spinge in una direzione — più scuro,
+
+21
+00:01:26,635 --> 00:01:27,483
+o più chiaro.
+
+22
+00:01:27,483 --> 00:01:30,154
+Difference spinge in entrambe le direzioni insieme,
+
+23
+00:01:30,154 --> 00:01:35,879
+perché misura la distanza e non la luminosità: un sopra scuro su uno sfondo chiaro
+
+24
+00:01:35,879 --> 00:01:40,840
+e un sopra chiaro su uno sfondo scuro possono restituire esattamente lo stesso
+
+25
+00:01:40,840 --> 00:01:41,222
+risultato.
+
+26
+00:01:41,222 --> 00:01:45,918
+Quella simmetria ne fa un cattivo miscelatore e un superbo rilevatore.
+
+27
+00:01:45,918 --> 00:01:49,231
+Applica Difference a due fotografie che dovrebbero essere identiche,
+
+28
+00:01:49,231 --> 00:01:53,281
+e tutto ciò che è cambiato si accende contro il nero,
+
+29
+00:01:53,281 --> 00:01:57,331
+mentre tutto ciò che non è cambiato resta nero e scompare.
+
+30
+00:01:57,331 --> 00:02:02,591
+Sposta un livello di un solo pixel e i bordi fioriscono in frange colorate —
+
+31
+00:02:02,591 --> 00:02:07,150
+il disallineamento reso visibile, ed è per questo che i controlli di allineamento
+
+32
+00:02:07,150 --> 00:02:10,657
+e i confronti forensi ricorrono per primi a questo modo.
+
+33
+00:02:11,528 --> 00:02:16,056
+Difference è separabile: ogni canale è sottratto interamente da solo,
+
+34
+00:02:16,056 --> 00:02:21,036
+senza dialogo tra canali, quindi le tre distanze possono assemblare colori
+
+35
+00:02:21,036 --> 00:02:24,658
+che nessuno dei due livelli ha mai posseduto.
+
+36
+00:02:24,658 --> 00:02:28,038
+Gli editor lo espongono ovunque arrivi l'atlante —
+
+37
+00:02:28,038 --> 00:02:34,376
+nell'elenco dei livelli di Photoshop, e come difference in C S S, in ogni browser.
+
+38
+00:02:34,376 --> 00:02:40,159
+Nei dati lineari e H D R la formula non ha bisogno di soccorso:
+
+39
+00:02:40,159 --> 00:02:43,463
+è una sottrazione semplice, nativa della luce lineare,
+
+40
+00:02:43,463 --> 00:02:46,354
+e niente nella matematica serra la risposta.
+
+41
+00:02:46,354 --> 00:02:50,267
+Due valori H D R molto distanti restituiscono una distanza
+
+42
+00:02:50,267 --> 00:02:54,572
+che può essa stessa superare uno — più grande del bianco,
+
+43
+00:02:54,572 --> 00:02:57,311
+riportata onestamente invece di essere tagliata via.
+
+44
+00:02:57,311 --> 00:03:01,478
+Photoshop offre quindi difference nella sua modalità a trentadue bit,
+
+45
+00:03:01,478 --> 00:03:04,811
+nella breve lista dei modi che vi sopravvivono.
+
+46
+00:03:04,811 --> 00:03:09,237
+Poi, la sua cugina più morbida mantiene la stessa forma di famiglia
+
+47
+00:03:09,237 --> 00:03:11,818
+ma piega la risposta con un prodotto,
+
+48
+00:03:11,818 --> 00:03:15,137
+così che livelli identici non atterrano più sul nero.
+
+49
+00:03:15,137 --> 00:03:15,898
+Exclusion.
