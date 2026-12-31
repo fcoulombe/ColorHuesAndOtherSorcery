@@ -1,0 +1,259 @@
+1
+00:00:10,000 --> 00:00:14,000
+A single shot in a modern production rarely stays in one
+
+2
+00:00:14,000 --> 00:00:15,087
+program.
+
+3
+00:00:15,087 --> 00:00:19,261
+It is filmed or rendered in one tool, painted in another,
+
+4
+00:00:19,261 --> 00:00:24,891
+graded in a third, composited in a fourth, and delivered from a fifth.
+
+5
+00:00:24,891 --> 00:00:28,587
+Each program holds the same pixels as numbers,
+
+6
+00:00:28,587 --> 00:00:32,652
+and each can quietly hold a different idea of what those
+
+7
+00:00:32,652 --> 00:00:34,065
+numbers mean.
+
+8
+00:00:34,065 --> 00:00:38,152
+Open the shot in the next tool with no shared agreement,
+
+9
+00:00:38,152 --> 00:00:42,304
+and the colors drift — not because anyone changed them,
+
+10
+00:00:42,304 --> 00:00:45,261
+but because nobody said what they were.
+
+11
+00:00:45,261 --> 00:00:49,891
+That drift is the quiet problem this whole appendix is about,
+
+12
+00:00:49,891 --> 00:00:52,457
+in every tool it visits.
+
+13
+00:00:52,457 --> 00:00:55,457
+The fix begins with a decision made once,
+
+14
+00:00:55,457 --> 00:00:57,739
+before any work starts:
+
+15
+00:00:57,739 --> 00:01:01,500
+one declared space where all the color work will happen.
+
+16
+00:01:02,200 --> 00:01:05,852
+That space is called the working color space.
+
+17
+00:01:05,852 --> 00:01:09,004
+It is the one space where the math happens —
+
+18
+00:01:09,004 --> 00:01:11,570
+where lights are added, images are blended,
+
+19
+00:01:11,570 --> 00:01:16,743
+and grades are applied — whatever each asset arrived as.
+
+20
+00:01:16,743 --> 00:01:18,700
+A working space is linear,
+
+21
+00:01:18,700 --> 00:01:21,026
+so doubling the light doubles the numbers,
+
+22
+00:01:21,026 --> 00:01:24,157
+and the arithmetic stays honest.
+
+23
+00:01:24,157 --> 00:01:27,287
+It is wide, built to hold the colors cameras
+
+24
+00:01:27,287 --> 00:01:30,917
+and renderers can produce without squeezing them into a
+
+25
+00:01:30,917 --> 00:01:32,765
+smaller screen's box.
+
+26
+00:01:32,765 --> 00:01:35,852
+And it is chosen once for the whole production,
+
+27
+00:01:35,852 --> 00:01:39,852
+because every later decision stands on it.
+
+28
+00:01:39,852 --> 00:01:40,765
+Change it midway,
+
+29
+00:01:40,765 --> 00:01:45,026
+and every result built on the old choice has to be understood
+
+30
+00:01:45,026 --> 00:01:46,526
+again.
+
+31
+00:01:46,526 --> 00:01:50,048
+The Aces framework is the best-known worked example of
+
+32
+00:01:50,048 --> 00:01:51,287
+this design:
+
+33
+00:01:51,287 --> 00:01:54,004
+a production declares its working space up front,
+
+34
+00:01:54,004 --> 00:01:57,048
+and everything else follows from that declaration.
+
+35
+00:01:57,778 --> 00:01:58,669
+Nothing enters
+
+36
+00:01:58,669 --> 00:02:02,691
+that space unchanged unless it already lives there.
+
+37
+00:02:02,691 --> 00:02:04,626
+Every camera file, texture,
+
+38
+00:02:04,626 --> 00:02:09,343
+and rendered image arrives at the door carrying its own space,
+
+39
+00:02:09,343 --> 00:02:13,756
+and an input transform converts it into the working space.
+
+40
+00:02:13,756 --> 00:02:16,930
+That conversion is declared, not guessed:
+
+41
+00:02:16,930 --> 00:02:18,952
+the file's meaning is named,
+
+42
+00:02:18,952 --> 00:02:21,908
+and the transform follows from the name.
+
+43
+00:02:21,908 --> 00:02:25,148
+But not everything in a production is color.
+
+44
+00:02:25,148 --> 00:02:27,843
+Masks, normal maps, roughness values,
+
+45
+00:02:27,843 --> 00:02:32,865
+and other data describe surfaces and control, not light —
+
+46
+00:02:32,865 --> 00:02:35,430
+so they pass through the door unconverted,
+
+47
+00:02:35,430 --> 00:02:37,821
+exactly as they were written.
+
+48
+00:02:37,821 --> 00:02:40,539
+Convert the color, spare the data:
+
+49
+00:02:40,539 --> 00:02:44,778
+that one rule keeps both sides honest and the work repeatable.
+
+50
+00:02:45,475 --> 00:02:49,562
+Inside the working space, nobody renders for a screen.
+
+51
+00:02:49,562 --> 00:02:53,084
+The work stays in the working space until the very end,
+
+52
+00:02:53,084 --> 00:02:56,432
+and only then is it transformed — once —
+
+53
+00:02:56,432 --> 00:02:58,627
+for the display it will actually meet,
+
+54
+00:02:58,627 --> 00:03:02,845
+in a display transform built for that screen alone.
+
+55
+00:03:02,845 --> 00:03:04,518
+A television, a phone,
+
+56
+00:03:04,518 --> 00:03:08,475
+and a projector each ask for a different rendering of the same
+
+57
+00:03:08,475 --> 00:03:13,279
+finished numbers, and each gets its own, from the same source.
+
+58
+00:03:13,279 --> 00:03:16,714
+That is the architecture this appendix will now walk through:
+
+59
+00:03:16,714 --> 00:03:22,649
+first the concepts, then five tools — DaVinci Resolve, Blender,
+
+60
+00:03:22,649 --> 00:03:25,627
+Unreal Engine, Unity, and Substance Painter —
+
+61
+00:03:25,627 --> 00:03:30,692
+in SDR and HDR pairs, and finally the machinery
+
+62
+00:03:30,692 --> 00:03:33,866
+that carries these answers between tools,
+
+63
+00:03:33,866 --> 00:03:37,866
+where OpenColorIO waits as the last stop.
+
+64
+00:03:37,866 --> 00:03:41,084
+Next, the kind of space worth working in:
+
+65
+00:03:41,084 --> 00:03:43,605
+What is a Scene-Referred Color Space?

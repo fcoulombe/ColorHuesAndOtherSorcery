@@ -1,0 +1,227 @@
+1
+00:00:00,000 --> 00:00:05,087
+Un seul plan, dans une production moderne, reste rarement dans un seul programme.
+
+2
+00:00:05,087 --> 00:00:09,793
+Il est filmé ou rendu dans un outil, peint dans un autre,
+
+3
+00:00:09,793 --> 00:00:14,891
+étalonné dans un troisième, composé dans un quatrième et livré depuis un cinquième.
+
+4
+00:00:14,891 --> 00:00:18,713
+Chaque programme conserve les mêmes pixels sous forme de nombres,
+
+5
+00:00:18,713 --> 00:00:22,536
+et chacun peut discrètement avoir une idée différente de ce
+
+6
+00:00:22,536 --> 00:00:24,065
+que ces nombres signifient.
+
+7
+00:00:24,065 --> 00:00:29,290
+Ouvrez le plan dans l'outil suivant sans accord partagé, et les couleurs dérivent —
+
+8
+00:00:29,290 --> 00:00:31,902
+non parce que quelqu'un les a changées,
+
+9
+00:00:31,902 --> 00:00:35,261
+mais parce que personne n'a dit ce qu'elles étaient.
+
+10
+00:00:35,261 --> 00:00:40,208
+Cette dérive est le problème discret dont parle tout cet appendice,
+
+11
+00:00:40,208 --> 00:00:42,457
+dans chaque outil qu'il visite.
+
+12
+00:00:42,457 --> 00:00:47,159
+La solution commence par une décision prise une fois, avant tout travail :
+
+13
+00:00:47,159 --> 00:00:51,500
+un espace déclaré où tout le travail de la couleur aura lieu.
+
+14
+00:00:52,200 --> 00:00:55,852
+Cet espace s'appelle l'espace de couleur de travail.
+
+15
+00:00:55,852 --> 00:01:00,336
+C'est le seul espace où les mathématiques ont lieu — où les lumières s'ajoutent,
+
+16
+00:01:00,336 --> 00:01:03,860
+où les images se mélangent et où les étalonnages s'appliquent —
+
+17
+00:01:03,860 --> 00:01:06,743
+quelle que soit la forme d'arrivée de chaque élément.
+
+18
+00:01:06,743 --> 00:01:12,412
+Un espace de travail est linéaire, donc doubler la lumière double les nombres,
+
+19
+00:01:12,412 --> 00:01:14,157
+et l'arithmétique reste honnête.
+
+20
+00:01:14,157 --> 00:01:17,467
+Il est large, construit pour contenir les couleurs que caméras
+
+21
+00:01:17,467 --> 00:01:22,102
+et moteurs de rendu peuvent produire sans les comprimer dans la boîte d'un écran
+
+22
+00:01:22,102 --> 00:01:22,765
+plus petit.
+
+23
+00:01:22,765 --> 00:01:26,702
+Et il est choisi une fois pour toute la production,
+
+24
+00:01:26,702 --> 00:01:29,852
+parce que chaque décision ultérieure repose sur lui.
+
+25
+00:01:29,852 --> 00:01:31,815
+Changez-le en cours de route,
+
+26
+00:01:31,815 --> 00:01:36,526
+et chaque résultat construit sur l'ancien choix doit être compris à nouveau.
+
+27
+00:01:36,526 --> 00:01:40,938
+Le cadre Aces est l'exemple pratique le plus connu de cette conception :
+
+28
+00:01:40,938 --> 00:01:44,332
+une production déclare son espace de travail dès le départ,
+
+29
+00:01:44,332 --> 00:01:47,048
+et tout le reste découle de cette déclaration.
+
+30
+00:01:47,778 --> 00:01:52,691
+Rien n'entre dans cet espace inchangé, sauf ce qui y vit déjà.
+
+31
+00:01:52,691 --> 00:01:54,393
+Chaque fichier de caméra,
+
+32
+00:01:54,393 --> 00:01:59,500
+texture et image rendue arrive à la porte avec son propre espace,
+
+33
+00:01:59,500 --> 00:02:03,756
+et une transformée d'entrée le convertit dans l'espace de travail.
+
+34
+00:02:03,756 --> 00:02:09,334
+Cette conversion est déclarée, non devinée : la signification du fichier est nommée,
+
+35
+00:02:09,334 --> 00:02:11,908
+et la transformée découle du nom.
+
+36
+00:02:11,908 --> 00:02:15,148
+Mais tout, dans une production, n'est pas couleur.
+
+37
+00:02:15,148 --> 00:02:17,203
+Les masques, les cartes de normales,
+
+38
+00:02:17,203 --> 00:02:21,998
+les valeurs de rugosité et les autres données décrivent les surfaces et le contrôle,
+
+39
+00:02:21,998 --> 00:02:25,766
+non la lumière — ils franchissent donc la porte sans conversion,
+
+40
+00:02:25,766 --> 00:02:27,821
+exactement comme ils ont été écrits.
+
+41
+00:02:27,821 --> 00:02:30,384
+Convertissez la couleur, épargnez les données :
+
+42
+00:02:30,384 --> 00:02:34,778
+cette seule règle garde les deux côtés honnêtes et le travail reproductible.
+
+43
+00:02:35,475 --> 00:02:39,562
+Dans l'espace de travail, personne ne rend pour un écran.
+
+44
+00:02:39,562 --> 00:02:43,621
+Le travail reste dans l'espace de travail jusqu'à la toute fin,
+
+45
+00:02:43,621 --> 00:02:47,680
+et ce n'est qu'alors qu'il est transformé — une fois —
+
+46
+00:02:47,680 --> 00:02:49,524
+pour l'affichage qu'il rencontrera réellement,
+
+47
+00:02:49,524 --> 00:02:52,845
+dans une transformée d'affichage construite pour cet écran seul.
+
+48
+00:02:52,845 --> 00:02:54,515
+Un téléviseur, un téléphone
+
+49
+00:02:54,515 --> 00:02:59,523
+et un projecteur demandent chacun un rendu différent des mêmes nombres finis,
+
+50
+00:02:59,523 --> 00:03:03,279
+et chacun reçoit le sien, depuis la même source.
+
+51
+00:03:03,279 --> 00:03:07,889
+C'est l'architecture que cet appendice va maintenant parcourir :
+
+52
+00:03:07,889 --> 00:03:14,036
+d'abord les concepts, puis cinq outils — DaVinci Resolve, Blender, Unreal Engine,
+
+53
+00:03:14,036 --> 00:03:19,158
+Unity et Substance Painter — en paires SDR et HDR,
+
+54
+00:03:19,158 --> 00:03:24,793
+et enfin la machinerie qui transporte ces réponses entre les outils,
+
+55
+00:03:24,793 --> 00:03:27,866
+où OpenColorIO attend comme dernière étape.
+
+56
+00:03:27,866 --> 00:03:30,872
+Ensuite, le type d'espace qui vaut la peine d'y travailler :
+
+57
+00:03:30,872 --> 00:03:33,605
+Qu'est-ce qu'un espace de couleur référencé à la scène ?
