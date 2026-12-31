@@ -1,0 +1,243 @@
+1
+00:00:00,000 --> 00:00:05,272
+Overlay soldava multiply a screen e deixava o fundo ficar com a chave;
+
+2
+00:00:05,272 --> 00:00:11,761
+soft light mantém a forma dessa solda e suaviza-a — o toque mais suave deste atlas.
+
+3
+00:00:11,761 --> 00:00:14,438
+Onde a cor superior está abaixo de cinquenta por cento,
+
+4
+00:00:14,438 --> 00:00:16,846
+o resultado pende mais escuro do que o fundo,
+
+5
+00:00:16,846 --> 00:00:20,326
+e onde está acima de cinquenta por cento, o resultado pende mais claro.
+
+6
+00:00:20,326 --> 00:00:25,101
+Uma cor superior de cinquenta por cento de cinzento é o elemento neutro,
+
+7
+00:00:25,101 --> 00:00:29,141
+que devolve o fundo intacto, exactamente como fazia com o overlay.
+
+8
+00:00:29,141 --> 00:00:33,182
+Aquilo que soft light não tem é uma fórmula única:
+
+9
+00:00:33,182 --> 00:00:36,415
+pergunte-se a três autoridades o que ele calcula
+
+10
+00:00:36,415 --> 00:00:38,435
+e obtêm-se três respostas diferentes.
+
+11
+00:00:38,435 --> 00:00:43,616
+Uma especificação publica uma resposta, um rival mais simples circula ao lado dela,
+
+12
+00:00:43,616 --> 00:00:48,000
+e o editor mais famoso de todos nunca publicou a sua.
+
+13
+00:00:48,654 --> 00:00:53,479
+A resposta da especificação vive no documento de composição do W3C,
+
+14
+00:00:53,479 --> 00:00:58,741
+herdada da norma PDF, e esta solda é indexada à cor superior.
+
+15
+00:00:58,741 --> 00:01:01,229
+Em cinquenta por cento ou abaixo,
+
+16
+00:01:01,229 --> 00:01:07,033
+o resultado é dado pelo fundo menos um menos duas vezes a cor superior,
+
+17
+00:01:07,033 --> 00:01:10,350
+vezes o fundo, vezes um menos o fundo.
+
+18
+00:01:10,350 --> 00:01:12,255
+Acima de cinquenta por cento,
+
+19
+00:01:12,255 --> 00:01:17,586
+o resultado é dado pelo fundo mais duas vezes a cor superior menos um,
+
+20
+00:01:17,586 --> 00:01:20,252
+vezes um valor auxiliar menos o fundo.
+
+21
+00:01:20,252 --> 00:01:26,691
+Esse auxiliar é uma curva apenas do fundo: abaixo de um quarto, é uma cúbica —
+
+22
+00:01:26,691 --> 00:01:32,728
+dezasseis vezes o fundo menos doze, vezes o fundo mais quatro, vezes o fundo —
+
+23
+00:01:32,728 --> 00:01:37,154
+e acima de um quarto, é a raiz quadrada do fundo.
+
+24
+00:01:37,154 --> 00:01:41,617
+As duas peças encontram-se exactamente num quarto, onde ambas devolvem um meio,
+
+25
+00:01:41,617 --> 00:01:47,567
+e com uma cor superior de zero a resposta inteira colapsa para o fundo ao quadrado.
+
+26
+00:01:48,483 --> 00:01:53,785
+O rival é a fórmula de Pegtop, baptizada com o nome do sítio que a publicou:
+
+27
+00:01:53,785 --> 00:01:57,761
+um menos duas vezes a cor superior, vezes o fundo ao quadrado,
+
+28
+00:01:57,761 --> 00:02:00,744
+mais duas vezes a cor superior vezes o fundo.
+
+29
+00:02:00,744 --> 00:02:04,323
+É uma curva única e suave, sem costura e sem auxiliar,
+
+30
+00:02:04,323 --> 00:02:07,902
+e é a forma que o GIMP utiliza por omissão e
+
+31
+00:02:07,902 --> 00:02:10,505
+que a maioria das bibliotecas de shaders copia.
+
+32
+00:02:10,505 --> 00:02:15,281
+As duas respostas publicadas concordam nas âncoras: com uma cor superior de zero,
+
+33
+00:02:15,281 --> 00:02:20,058
+ambas dão o fundo ao quadrado, e com cinquenta por cento de cinzento,
+
+34
+00:02:20,058 --> 00:02:21,896
+ambas devolvem o fundo intacto.
+
+35
+00:02:21,896 --> 00:02:25,261
+Acima da costura, separam-se: com uma cor superior branca,
+
+36
+00:02:25,261 --> 00:02:28,252
+a especificação aterra na sua curva auxiliar —
+
+37
+00:02:28,252 --> 00:02:32,365
+a raiz quadrada do fundo na maior parte da gama —
+
+38
+00:02:32,365 --> 00:02:37,226
+enquanto o Pegtop aterra em um menos o complemento do fundo ao quadrado,
+
+39
+00:02:37,226 --> 00:02:38,722
+mais brilhante nos realces.
+
+40
+00:02:38,722 --> 00:02:41,157
+Nas próprias imagens de demonstração deste episódio,
+
+41
+00:02:41,157 --> 00:02:47,070
+as duas formas nunca diferem em mais de onze por cento da escala e distam, em média,
+
+42
+00:02:47,070 --> 00:02:51,940
+menos de um por cento — uma diferença pequena, e visível nos tons claros.
+
+43
+00:02:52,789 --> 00:02:57,835
+O Photoshop, o programa que tornou este modo famoso, nunca publicou a sua fórmula,
+
+44
+00:02:57,835 --> 00:02:59,998
+e uma engenharia reversa cuidadosa constata
+
+45
+00:02:59,998 --> 00:03:03,963
+que ela não corresponde exactamente a nenhuma das duas respostas publicadas.
+
+46
+00:03:03,963 --> 00:03:07,311
+Os ajustes mais próximos são variantes em estilo gama,
+
+47
+00:03:07,311 --> 00:03:11,030
+e as medições relatam uma descontinuidade de declive na costura,
+
+48
+00:03:11,030 --> 00:03:14,006
+onde a cor superior cruza cinquenta por cento.
+
+49
+00:03:14,006 --> 00:03:16,919
+Soft light é separável, cada canal calculado sozinho,
+
+50
+00:03:16,919 --> 00:03:21,289
+e o Photoshop mantém-no fora do trabalho de trinta e dois bits:
+
+51
+00:03:21,289 --> 00:03:26,023
+a sua lista de trinta e dois bits vai de normal e dissolve,
+
+52
+00:03:26,023 --> 00:03:29,300
+passando por multiply e lighten, até difference, hue, saturation,
+
+53
+00:03:29,300 --> 00:03:32,941
+color e luminosity, e o soft light não consta dela.
+
+54
+00:03:32,941 --> 00:03:33,952
+Para o HDR,
+
+55
+00:03:33,952 --> 00:03:38,669
+as duas formas publicadas são soldadas a partir de peças da gama antiga —
+
+56
+00:03:38,669 --> 00:03:42,376
+uma raiz quadrada, uma cúbica, um termo ao quadrado — e,
+
+57
+00:03:42,376 --> 00:03:45,072
+embora a aritmética ainda calcule além de um,
+
+58
+00:03:45,072 --> 00:03:49,115
+a solda suave que descrevem foi projectada dentro de zero a um.
+
+59
+00:03:49,115 --> 00:03:53,263
+Assim, o mesmo ficheiro pode surgir ligeiramente diferente num navegador,
+
+60
+00:03:53,263 --> 00:03:59,485
+no GIMP e no Photoshop: soft light é uma semelhança de família, não uma função.
+
+61
+00:03:59,485 --> 00:04:00,072
+Hard Light.

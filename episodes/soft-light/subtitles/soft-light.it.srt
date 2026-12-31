@@ -1,0 +1,255 @@
+1
+00:00:00,000 --> 00:00:04,778
+Overlay saldava multiply a screen e lasciava che lo sfondo tenesse la chiave;
+
+2
+00:00:04,778 --> 00:00:09,188
+soft light conserva la forma di quella saldatura e la ammorbidisce —
+
+3
+00:00:09,188 --> 00:00:11,761
+il tocco più gentile di questo atlante.
+
+4
+00:00:11,761 --> 00:00:14,616
+Dove il colore superiore è sotto il cinquanta per cento,
+
+5
+00:00:14,616 --> 00:00:18,898
+il risultato pende più scuro dello sfondo, e dove è sopra il cinquanta per cento,
+
+6
+00:00:18,898 --> 00:00:20,326
+il risultato pende più chiaro.
+
+7
+00:00:20,326 --> 00:00:25,134
+Un colore superiore di cinquanta per cento di grigio è l’elemento neutro,
+
+8
+00:00:25,134 --> 00:00:29,141
+che restituisce lo sfondo intatto, esattamente come faceva per overlay.
+
+9
+00:00:29,141 --> 00:00:33,366
+Ciò che soft light non ha è una formula unica:
+
+10
+00:00:33,366 --> 00:00:38,435
+chiedi a tre autorità che cosa calcola e ottieni tre risposte diverse.
+
+11
+00:00:38,435 --> 00:00:43,409
+Una specifica pubblica una risposta, un rivale più semplice circola accanto a essa,
+
+12
+00:00:43,409 --> 00:00:48,000
+e l’editor più famoso di tutti non ha mai pubblicato la sua.
+
+13
+00:00:48,654 --> 00:00:53,479
+La risposta della specifica vive nel documento di composizione del W3C,
+
+14
+00:00:53,479 --> 00:00:58,741
+ereditata dallo standard PDF, e questa saldatura è indicizzata sul colore superiore.
+
+15
+00:00:58,741 --> 00:01:01,321
+Al cinquanta per cento o sotto,
+
+16
+00:01:01,321 --> 00:01:08,201
+il risultato è lo sfondo meno uno meno due volte il colore superiore, per lo sfondo,
+
+17
+00:01:08,201 --> 00:01:10,350
+per uno meno lo sfondo.
+
+18
+00:01:10,350 --> 00:01:12,331
+Sopra il cinquanta per cento,
+
+19
+00:01:12,331 --> 00:01:17,480
+il risultato è lo sfondo più due volte il colore superiore meno uno,
+
+20
+00:01:17,480 --> 00:01:20,252
+per un valore ausiliario meno lo sfondo.
+
+21
+00:01:20,252 --> 00:01:26,320
+Quell’ausiliario è una curva del solo sfondo: sotto un quarto è una cubica —
+
+22
+00:01:26,320 --> 00:01:32,821
+sedici volte lo sfondo meno dodici, per lo sfondo più quattro, per lo sfondo —
+
+23
+00:01:32,821 --> 00:01:37,154
+e sopra un quarto è la radice quadrata dello sfondo.
+
+24
+00:01:37,154 --> 00:01:40,501
+I due pezzi si incontrano esattamente a un quarto,
+
+25
+00:01:40,501 --> 00:01:42,361
+dove entrambi restituiscono un mezzo,
+
+26
+00:01:42,361 --> 00:01:47,195
+e con un colore superiore di zero l’intera risposta collassa sullo sfondo al
+
+27
+00:01:47,195 --> 00:01:47,567
+quadrato.
+
+28
+00:01:48,483 --> 00:01:53,387
+Il rivale è la formula di Pegtop, chiamata così dal sito che l’ha pubblicata:
+
+29
+00:01:53,387 --> 00:01:57,591
+uno meno due volte il colore superiore, per lo sfondo al quadrato,
+
+30
+00:01:57,591 --> 00:02:00,744
+più due volte il colore superiore per lo sfondo.
+
+31
+00:02:00,744 --> 00:02:04,207
+È una curva unica e liscia, senza cucitura e senza ausiliario,
+
+32
+00:02:04,207 --> 00:02:07,671
+ed è la forma che GIMP usa per impostazione predefinita e
+
+33
+00:02:07,671 --> 00:02:10,505
+che la maggior parte delle librerie di shader copia.
+
+34
+00:02:10,505 --> 00:02:13,077
+Le due risposte pubblicate concordano agli ancoraggi:
+
+35
+00:02:13,077 --> 00:02:17,486
+con un colore superiore di zero entrambe danno lo sfondo al quadrato,
+
+36
+00:02:17,486 --> 00:02:21,896
+e con cinquanta per cento di grigio entrambe restituiscono lo sfondo intatto.
+
+37
+00:02:21,896 --> 00:02:25,635
+Sopra la cucitura si separano: con un colore superiore bianco,
+
+38
+00:02:25,635 --> 00:02:28,626
+la specifica atterra sulla sua curva ausiliaria —
+
+39
+00:02:28,626 --> 00:02:32,365
+la radice quadrata dello sfondo sulla maggior parte dell’intervallo —
+
+40
+00:02:32,365 --> 00:02:36,852
+mentre Pegtop atterra su uno meno il complemento dello sfondo al quadrato,
+
+41
+00:02:36,852 --> 00:02:38,722
+più chiaro nelle alte luci.
+
+42
+00:02:38,722 --> 00:02:41,239
+Sulle immagini di dimostrazione di questo stesso episodio,
+
+43
+00:02:41,239 --> 00:02:45,645
+le due forme non differiscono mai di più di undici per cento della scala
+
+44
+00:02:45,645 --> 00:02:49,737
+e distano in media meno di un per cento — un piccolo divario,
+
+45
+00:02:49,737 --> 00:02:51,940
+e un divario visibile nei toni chiari.
+
+46
+00:02:52,789 --> 00:02:56,033
+Photoshop, il programma che ha reso famoso questo modo,
+
+47
+00:02:56,033 --> 00:03:00,359
+non ha mai pubblicato la sua formula, e un’attenta ingegneria inversa trova
+
+48
+00:03:00,359 --> 00:03:03,963
+che non corrisponde esattamente a nessuna delle due risposte pubblicate.
+
+49
+00:03:03,963 --> 00:03:07,191
+Gli adattamenti più vicini sono varianti in stile gamma,
+
+50
+00:03:07,191 --> 00:03:10,778
+e le misurazioni riportano una discontinuità di pendenza alla cucitura,
+
+51
+00:03:10,778 --> 00:03:14,006
+dove il colore superiore attraversa il cinquanta per cento.
+
+52
+00:03:14,006 --> 00:03:17,556
+Soft light è separabile, ogni canale calcolato da solo,
+
+53
+00:03:17,556 --> 00:03:21,501
+e Photoshop lo tiene fuori dal lavoro a trentadue bit:
+
+54
+00:03:21,501 --> 00:03:25,841
+il suo elenco a trentadue bit va da normal e dissolve,
+
+55
+00:03:25,841 --> 00:03:29,785
+passando per multiply e lighten, fino a difference, hue, saturation,
+
+56
+00:03:29,785 --> 00:03:32,941
+color e luminosity, e soft light non c’è.
+
+57
+00:03:32,941 --> 00:03:33,676
+Per l’HDR,
+
+58
+00:03:33,676 --> 00:03:38,087
+entrambe le forme pubblicate sono saldate da pezzi del vecchio intervallo —
+
+59
+00:03:38,087 --> 00:03:41,763
+una radice quadrata, una cubica, un termine al quadrato —
+
+60
+00:03:41,763 --> 00:03:44,336
+e sebbene l’aritmetica calcoli ancora oltre uno,
+
+61
+00:03:44,336 --> 00:03:49,115
+la saldatura gentile che descrivono è stata progettata dentro da zero a uno.
+
+62
+00:03:49,115 --> 00:03:53,502
+Lo stesso file può quindi apparire leggermente diverso in un browser,
+
+63
+00:03:53,502 --> 00:03:59,485
+in GIMP e in Photoshop: soft light è una somiglianza di famiglia, non una funzione.
+
+64
+00:03:59,485 --> 00:04:00,072
+Hard Light.

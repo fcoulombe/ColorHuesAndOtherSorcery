@@ -1,0 +1,267 @@
+1
+00:00:00,000 --> 00:00:04,553
+Overlay soudait multiply à screen et laissait l’arrière-plan tenir la clé ;
+
+2
+00:00:04,553 --> 00:00:08,726
+soft light garde la forme de cette soudure et l’adoucit —
+
+3
+00:00:08,726 --> 00:00:11,761
+le toucher le plus doux de cet atlas.
+
+4
+00:00:11,761 --> 00:00:14,438
+Là où la couleur supérieure est sous cinquante pour cent,
+
+5
+00:00:14,438 --> 00:00:16,311
+le résultat penche plus sombre que l’arrière-plan,
+
+6
+00:00:16,311 --> 00:00:20,326
+et là où elle est au-dessus de cinquante pour cent, le résultat penche plus clair.
+
+7
+00:00:20,326 --> 00:00:25,615
+Une couleur supérieure de cinquante pour cent de gris est l’élément neutre,
+
+8
+00:00:25,615 --> 00:00:29,141
+qui rend l’arrière-plan intact, exactement comme pour overlay.
+
+9
+00:00:29,141 --> 00:00:33,401
+Ce que soft light n’a pas, c’est une formule unique :
+
+10
+00:00:33,401 --> 00:00:36,112
+demandez à trois autorités ce qu’il calcule
+
+11
+00:00:36,112 --> 00:00:38,435
+et vous obtenez trois réponses différentes.
+
+12
+00:00:38,435 --> 00:00:40,348
+Une spécification publie une réponse,
+
+13
+00:00:40,348 --> 00:00:43,409
+un concurrent plus simple circule à côté d’elle,
+
+14
+00:00:43,409 --> 00:00:48,000
+et l’éditeur le plus célèbre de tous n’a jamais publié la sienne.
+
+15
+00:00:48,654 --> 00:00:53,511
+La réponse de la spécification vit dans le document de composition du W3C,
+
+16
+00:00:53,511 --> 00:00:58,741
+héritée de la norme PDF, et cette soudure est indexée sur la couleur supérieure.
+
+17
+00:00:58,741 --> 00:01:01,992
+À cinquante pour cent ou en dessous,
+
+18
+00:01:01,992 --> 00:01:07,564
+le résultat est l’arrière-plan moins un moins deux fois la couleur supérieure,
+
+19
+00:01:07,564 --> 00:01:10,350
+fois l’arrière-plan, fois un moins l’arrière-plan.
+
+20
+00:01:10,350 --> 00:01:12,503
+Au-dessus de cinquante pour cent,
+
+21
+00:01:12,503 --> 00:01:17,669
+le résultat est l’arrière-plan plus deux fois la couleur supérieure moins un,
+
+22
+00:01:17,669 --> 00:01:20,252
+fois une valeur auxiliaire moins l’arrière-plan.
+
+23
+00:01:20,252 --> 00:01:25,590
+Cet auxiliaire est une courbe de l’arrière-plan seul : sous un quart,
+
+24
+00:01:25,590 --> 00:01:29,593
+c’est un cubique — seize fois l’arrière-plan moins douze,
+
+25
+00:01:29,593 --> 00:01:34,486
+fois l’arrière-plan plus quatre, fois l’arrière-plan — et au-dessus d’un quart,
+
+26
+00:01:34,486 --> 00:01:37,154
+c’est la racine carrée de l’arrière-plan.
+
+27
+00:01:37,154 --> 00:01:42,361
+Les deux morceaux se rejoignent exactement à un quart, où tous deux rendent un demi,
+
+28
+00:01:42,361 --> 00:01:44,791
+et à une couleur supérieure de zéro,
+
+29
+00:01:44,791 --> 00:01:47,567
+toute la réponse s’effondre sur l’arrière-plan au carré.
+
+30
+00:01:48,483 --> 00:01:53,892
+Le concurrent est la formule de Pegtop, nommée d’après le site qui l’a publiée :
+
+31
+00:01:53,892 --> 00:01:57,859
+un moins deux fois la couleur supérieure, fois l’arrière-plan au carré,
+
+32
+00:01:57,859 --> 00:02:00,744
+plus deux fois la couleur supérieure fois l’arrière-plan.
+
+33
+00:02:00,744 --> 00:02:04,446
+C’est une courbe unique et lisse, sans couture et sans auxiliaire,
+
+34
+00:02:04,446 --> 00:02:07,812
+et c’est la forme que GIMP utilise par défaut et
+
+35
+00:02:07,812 --> 00:02:10,505
+que la plupart des bibliothèques de shaders copient.
+
+36
+00:02:10,505 --> 00:02:13,352
+Les deux réponses publiées s’accordent aux ancres :
+
+37
+00:02:13,352 --> 00:02:17,624
+à une couleur supérieure de zéro, toutes deux donnent l’arrière-plan au carré,
+
+38
+00:02:17,624 --> 00:02:21,896
+et à cinquante pour cent de gris, toutes deux rendent l’arrière-plan intact.
+
+39
+00:02:21,896 --> 00:02:25,946
+Au-dessus de la couture, elles se séparent : à une couleur supérieure blanche,
+
+40
+00:02:25,946 --> 00:02:28,439
+la spécification atterrit sur sa courbe auxiliaire —
+
+41
+00:02:28,439 --> 00:02:32,801
+la racine carrée de l’arrière-plan sur la plus grande partie de la plage —
+
+42
+00:02:32,801 --> 00:02:36,852
+tandis que Pegtop atterrit sur un moins le complément de l’arrière-plan au carré,
+
+43
+00:02:36,852 --> 00:02:38,722
+plus clair dans les hautes lumières.
+
+44
+00:02:38,722 --> 00:02:41,181
+Sur les images de démonstration de cet épisode,
+
+45
+00:02:41,181 --> 00:02:45,484
+les deux formes ne diffèrent jamais de plus de onze pour cent de l’échelle
+
+46
+00:02:45,484 --> 00:02:49,480
+et s’écartent en moyenne de moins d’un pour cent — un petit écart,
+
+47
+00:02:49,480 --> 00:02:51,940
+et un écart visible dans les tons clairs.
+
+48
+00:02:52,789 --> 00:02:58,183
+Photoshop, le programme qui a rendu ce mode célèbre, n’a jamais publié sa formule,
+
+49
+00:02:58,183 --> 00:03:02,422
+et une rétro-ingénierie soigneuse constate qu’elle ne correspond exactement à aucune
+
+50
+00:03:02,422 --> 00:03:03,963
+des deux réponses publiées.
+
+51
+00:03:03,963 --> 00:03:07,527
+Les ajustements les plus proches sont des variantes de style gamma,
+
+52
+00:03:07,527 --> 00:03:11,090
+et les mesures signalent une discontinuité de pente à la couture,
+
+53
+00:03:11,090 --> 00:03:14,006
+là où la couleur supérieure traverse cinquante pour cent.
+
+54
+00:03:14,006 --> 00:03:17,372
+Soft light est séparable, chaque canal calculé seul,
+
+55
+00:03:17,372 --> 00:03:22,001
+et Photoshop le garde hors du travail en trente-deux bits :
+
+56
+00:03:22,001 --> 00:03:27,471
+sa liste trente-deux bits va de normal et dissolve, par multiply et lighten,
+
+57
+00:03:27,471 --> 00:03:30,416
+jusqu’à difference, hue, saturation, color et luminosity,
+
+58
+00:03:30,416 --> 00:03:32,941
+et soft light n’y figure pas.
+
+59
+00:03:32,941 --> 00:03:33,931
+Pour le HDR,
+
+60
+00:03:33,931 --> 00:03:38,553
+les deux formes publiées sont soudées à partir de pièces de l’ancienne plage —
+
+61
+00:03:38,553 --> 00:03:41,853
+une racine carrée, un cubique, un terme au carré —
+
+62
+00:03:41,853 --> 00:03:44,494
+et si l’arithmétique calcule encore au-delà de un,
+
+63
+00:03:44,494 --> 00:03:49,115
+la soudure douce qu’elles décrivent a été conçue à l’intérieur de zéro à un.
+
+64
+00:03:49,115 --> 00:03:53,340
+Le même fichier peut donc s’afficher légèrement différemment dans un navigateur,
+
+65
+00:03:53,340 --> 00:03:58,333
+dans GIMP et dans Photoshop : soft light est une ressemblance de famille,
+
+66
+00:03:58,333 --> 00:03:59,485
+pas une fonction.
+
+67
+00:03:59,485 --> 00:04:00,072
+Hard Light.

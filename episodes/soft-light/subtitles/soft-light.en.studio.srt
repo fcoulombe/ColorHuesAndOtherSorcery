@@ -1,0 +1,283 @@
+1
+00:00:10,000 --> 00:00:12,457
+Overlay welded multiply to screen
+
+2
+00:00:12,457 --> 00:00:15,152
+and let the backdrop hold the key;
+
+3
+00:00:15,152 --> 00:00:18,848
+soft light keeps the weld's shape and softens it —
+
+4
+00:00:18,848 --> 00:00:21,761
+the gentlest touch in this atlas.
+
+5
+00:00:21,761 --> 00:00:24,435
+Below fifty percent in the top color,
+
+6
+00:00:24,435 --> 00:00:28,435
+the result leans darker than the backdrop; above fifty percent,
+
+7
+00:00:28,435 --> 00:00:30,326
+it leans lighter.
+
+8
+00:00:30,326 --> 00:00:34,413
+A top color of fifty percent gray is the neutral element,
+
+9
+00:00:34,413 --> 00:00:36,326
+returning the backdrop untouched,
+
+10
+00:00:36,326 --> 00:00:39,141
+exactly as it did for overlay.
+
+11
+00:00:39,141 --> 00:00:43,348
+What soft light does not have is a single formula:
+
+12
+00:00:43,348 --> 00:00:45,652
+ask three authorities what it computes
+
+13
+00:00:45,652 --> 00:00:48,435
+and you get three different answers.
+
+14
+00:00:48,435 --> 00:00:50,913
+A specification publishes one,
+
+15
+00:00:50,913 --> 00:00:53,543
+a simpler challenger circulates beside it,
+
+16
+00:00:53,543 --> 00:00:58,000
+and the most famous editor of all has never published its own.
+
+17
+00:00:58,654 --> 00:01:04,197
+The specification answer lives in the W3C compositing document,
+
+18
+00:01:04,197 --> 00:01:08,741
+inherited from the PDF standard, keyed to the top color.
+
+19
+00:01:08,741 --> 00:01:10,697
+At or below fifty percent,
+
+20
+00:01:10,697 --> 00:01:16,284
+the result is the backdrop minus one minus twice the top color,
+
+21
+00:01:16,284 --> 00:01:20,350
+times the backdrop, times one minus the backdrop.
+
+22
+00:01:20,350 --> 00:01:21,784
+Above fifty percent,
+
+23
+00:01:21,784 --> 00:01:26,632
+the result is the backdrop plus twice the top color minus one,
+
+24
+00:01:26,632 --> 00:01:30,252
+times a helper value minus the backdrop.
+
+25
+00:01:30,252 --> 00:01:34,045
+That helper is a curve of the backdrop alone:
+
+26
+00:01:34,045 --> 00:01:36,176
+a cubic below a quarter —
+
+27
+00:01:36,176 --> 00:01:39,284
+sixteen times the backdrop minus twelve,
+
+28
+00:01:39,284 --> 00:01:42,676
+times the backdrop plus four, times the backdrop —
+
+29
+00:01:42,676 --> 00:01:47,154
+and the square root of the backdrop above a quarter.
+
+30
+00:01:47,154 --> 00:01:49,784
+The pieces meet exactly at a quarter,
+
+31
+00:01:49,784 --> 00:01:52,219
+where both return one half,
+
+32
+00:01:52,219 --> 00:01:56,654
+and at a top color of zero the answer collapses to the
+
+33
+00:01:56,654 --> 00:01:57,567
+backdrop squared.
+
+34
+00:01:58,483 --> 00:02:01,026
+The challenger is the Pegtop formula,
+
+35
+00:02:01,026 --> 00:02:05,179
+named for its publishing site: one minus twice the top color,
+
+36
+00:02:05,179 --> 00:02:07,070
+times the backdrop squared,
+
+37
+00:02:07,070 --> 00:02:10,744
+plus twice the top color times the backdrop.
+
+38
+00:02:10,744 --> 00:02:15,418
+It is one smooth curve with no seam and no helper —
+
+39
+00:02:15,418 --> 00:02:20,505
+the form Gimp uses by default and most shader libraries copy.
+
+40
+00:02:20,505 --> 00:02:22,896
+The two answers agree at the anchors:
+
+41
+00:02:22,896 --> 00:02:26,505
+at a top color of zero both give the backdrop squared,
+
+42
+00:02:26,505 --> 00:02:30,244
+and at fifty percent gray both hand the backdrop back
+
+43
+00:02:30,244 --> 00:02:31,896
+untouched.
+
+44
+00:02:31,896 --> 00:02:35,483
+Above the seam they part: with a white top color,
+
+45
+00:02:35,483 --> 00:02:38,331
+the specification lands on its helper curve —
+
+46
+00:02:38,331 --> 00:02:41,657
+the square root of the backdrop across most of the range —
+
+47
+00:02:41,657 --> 00:02:45,766
+while Pegtop lands on one minus the backdrop's complement
+
+48
+00:02:45,766 --> 00:02:48,722
+squared, brighter in the highlights.
+
+49
+00:02:48,722 --> 00:02:51,700
+On this episode's own demo images,
+
+50
+00:02:51,700 --> 00:02:55,613
+the two forms never differ by more than eleven percent of the
+
+51
+00:02:55,613 --> 00:02:59,700
+scale and average under one percent apart — small,
+
+52
+00:02:59,700 --> 00:03:01,940
+and visible in bright tones.
+
+53
+00:03:02,789 --> 00:03:06,028
+Photoshop, the program that made the mode famous,
+
+54
+00:03:06,028 --> 00:03:10,159
+has never published its formula, and reverse engineering finds
+
+55
+00:03:10,159 --> 00:03:13,963
+that it matches neither published answer exactly.
+
+56
+00:03:13,963 --> 00:03:17,267
+The closest fits are gamma-style variants,
+
+57
+00:03:17,267 --> 00:03:21,419
+and measurements report a slope discontinuity at the seam,
+
+58
+00:03:21,419 --> 00:03:24,006
+where the top color crosses fifty percent.
+
+59
+00:03:24,006 --> 00:03:27,985
+Soft light is separable, channel by channel,
+
+60
+00:03:27,985 --> 00:03:31,550
+and Photoshop keeps it out of thirty-two-bit work:
+
+61
+00:03:31,550 --> 00:03:35,246
+its list runs from normal and dissolve through multiply
+
+62
+00:03:35,246 --> 00:03:40,572
+and lighten to difference, hue, saturation, color and luminosity,
+
+63
+00:03:40,572 --> 00:03:42,941
+and soft light is not on it.
+
+64
+00:03:42,941 --> 00:03:47,941
+For HDR, both forms are welded from old-range pieces —
+
+65
+00:03:47,941 --> 00:03:51,354
+a square root, a cubic, a squared term —
+
+66
+00:03:51,354 --> 00:03:54,941
+and while the arithmetic still computes past one,
+
+67
+00:03:54,941 --> 00:03:59,115
+the gentle weld was designed inside zero to one.
+
+68
+00:03:59,115 --> 00:04:03,528
+So the same file can render slightly differently in a browser,
+
+69
+00:04:03,528 --> 00:04:08,115
+in Gimp, and in Photoshop: soft light is a family resemblance,
+
+70
+00:04:08,115 --> 00:04:09,485
+not a function.
+
+71
+00:04:09,485 --> 00:04:10,072
+Hard Light.
