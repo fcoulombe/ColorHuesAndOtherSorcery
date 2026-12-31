@@ -368,18 +368,18 @@ def beat1(t):
         _chip(im, dr, (70, 520, 560, 608), "Level for the long direction",
               "The markings across the road blur into soup",
               ease((t - A[5]) / 0.6))
-    if A[6] <= t < A[8]:
+    if A[6] <= t < A[7]:
         _chip(im, dr, (720, 520, 1210, 608), "Level for the short direction",
               "The surface shimmers, under-averaged along its length",
               ease((t - A[6]) / 0.6))
-    w_an = word_start(1, 8, 14)   # "anisotropy"
+    w_an = word_start(1, 7, 14)   # "anisotropy"
     if t >= w_an:
         _chip(im, dr, (830, 96, 1190, 184), "Anisotropy",
               "Direction matters", ease((t - w_an) / 0.6))
-    if t >= A[10]:
-        _paste_band(im, ease((t - A[10]) / 0.6))
+    if t >= A[9]:
+        _paste_band(im, ease((t - A[9]) / 0.6))
         _band_fit(im, 610, "Not a smaller square problem — a different shape of problem",
-                  ease((t - A[10]) / 0.6))
+                  ease((t - A[9]) / 0.6))
     return im
 
 
@@ -414,11 +414,11 @@ def beat2(t):
     f_big = F(FB, 32); f_lab = F(FB, 26); f_sm = F(FR, 21)
     text_a(im, (110, 84), "Probing the footprint", f_big, FG, ease(t / 0.8))
     draw_grid(dr, 340, 170, 50, 12, 8)
-    if t < A[7]:
+    if t < A[6]:
         _footprint(im, dr, 640, 370, 520, 64, 0, 8, ease((t - A[1]) / 0.7),
                    "Probes along the long axis — each one a filtered mip sample")
     else:
-        a = ease((t - A[7]) / 0.7)
+        a = ease((t - A[6]) / 0.7)
         _footprint(im, dr, 640, 370, 520, 64, -24, 8, a,
                    "Tipped diagonally — the probes tip with the surface")
     if t >= A[4]:
@@ -454,17 +454,17 @@ def beat3(t):
     if t >= A[2]:
         text_a(im, (1030, 190 + 3 * 96 + 20), "The ceiling", f_lab, GOLD,
                ease((t - A[2]) / 0.6), anchor="lm")
+    if t >= A[3]:
+        _paste_band(im, ease((t - A[3]) / 0.6))
+        _band_fit(im, 610, "Under a tenth of the frame is stretched enough to need the high ratios",
+                  ease((t - A[3]) / 0.6))
     if t >= A[4]:
         _paste_band(im, ease((t - A[4]) / 0.6))
-        _band_fit(im, 610, "Under a tenth of the frame is stretched enough to need the high ratios",
+        _band_fit(im, 560, "16 probes × 2 levels × 4 texels = 128 texel reads for one pixel",
                   ease((t - A[4]) / 0.6))
     if t >= A[5]:
-        _paste_band(im, ease((t - A[5]) / 0.6))
-        _band_fit(im, 560, "16 probes × 2 levels × 4 texels = 128 texel reads for one pixel",
-                  ease((t - A[5]) / 0.6))
-    if t >= A[6]:
         text_a(im, (W / 2, 130), "A bandwidth feature wearing a quality feature's clothes",
-               f_lab, CYAN, ease((t - A[6]) / 0.6), anchor="mm")
+               f_lab, CYAN, ease((t - A[5]) / 0.6), anchor="mm")
     return im
 
 

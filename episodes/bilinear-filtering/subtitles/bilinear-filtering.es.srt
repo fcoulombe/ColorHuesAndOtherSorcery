@@ -1,355 +1,247 @@
 1
-00:00:00,000 --> 00:00:04,978
+00:00:00,000 --> 00:00:04,783
 El filtrado bilineal responde a la pregunta de la consulta con un comité de cuatro.
 
 2
-00:00:04,978 --> 00:00:10,324
-Toma los cuatro téxeles alrededor del punto de aterrizaje —el bloque de dos por dos
+00:00:04,783 --> 00:00:08,479
+Toma los cuatro téxeles alrededor del punto de aterrizaje y promédialos,
 
 3
-00:00:10,324 --> 00:00:13,889
-en el que cae— y promédialos, pero no por igual:
+00:00:08,479 --> 00:00:12,174
+ponderados según lo cerca que está el punto de cada uno.
 
 4
-00:00:13,889 --> 00:00:18,522
-cada téxel se pondera según lo cerca que está el punto de él.
-
-5
-00:00:18,522 --> 00:00:20,587
-La regla es geométrica.
-
-6
-00:00:20,587 --> 00:00:26,361
+00:00:12,174 --> 00:00:17,739
 El peso de un téxel es el área del rectángulo situado al otro lado del punto:
 
+5
+00:00:17,739 --> 00:00:23,304
+siéntate encima de un téxel y se lleva casi todo el peso; justo en el centro,
+
+6
+00:00:23,304 --> 00:00:25,043
+los cuatro comparten por igual.
+
 7
-00:00:26,361 --> 00:00:31,052
-siéntate casi encima de un téxel y se lleva casi todo el peso;
+00:00:25,043 --> 00:00:29,807
+La aritmética son tres mezclas lineales: el par superior a lo largo de un eje,
 
 8
-00:00:31,052 --> 00:00:35,022
-siéntate justo en el centro y los cuatro comparten por igual.
+00:00:29,807 --> 00:00:33,935
+el par inferior y luego los dos resultados a lo largo del otro.
 
 9
-00:00:35,022 --> 00:00:37,052
-La aritmética son tres mezclas lineales:
+00:00:33,935 --> 00:00:38,391
+A un cuarto del recorrido y a mitad de camino hacia abajo,
 
 10
-00:00:37,052 --> 00:00:40,435
-mezcla el par superior a lo largo de un eje,
-
-11
-00:00:40,435 --> 00:00:45,848
-mezcla el par inferior y luego mezcla los dos resultados a lo largo del otro eje.
-
-12
-00:00:45,848 --> 00:00:50,318
-Haz los ejes en el otro orden y la respuesta es la misma;
-
-13
-00:00:50,318 --> 00:00:53,413
-las matemáticas garantizan que los dos caminos se encuentran.
-
-14
-00:00:53,413 --> 00:00:59,796
-Pon el punto a un cuarto del recorrido del bloque y a mitad de camino hacia abajo:
-
-15
-00:00:59,796 --> 00:01:04,677
+00:00:38,391 --> 00:00:43,218
 el téxel cercano se lleva la mayor parte, la esquina lejana la menor,
 
-16
-00:01:04,677 --> 00:01:09,558
-y los cuatro pesos siempre suman uno: nada se crea, nada se pierde,
+11
+00:00:43,218 --> 00:00:47,674
+y los cuatro pesos siempre suman uno: el color solo se redistribuye.
 
-17
-00:01:09,558 --> 00:01:11,435
-el color solo se redistribuye.
-
-18
-00:01:11,435 --> 00:01:16,326
+12
+00:00:47,674 --> 00:00:53,081
 En procesamiento de imágenes esta operación se llama interpolación bilineal;
 
-19
-00:01:16,326 --> 00:01:19,261
+13
+00:00:53,081 --> 00:00:56,326
 sobre una textura, es filtrado bilineal.
 
-20
-00:01:19,261 --> 00:01:22,620
-Y una propiedad importa para el color:
+14
+00:00:56,326 --> 00:01:01,224
+Una propiedad importa para el color: como estableció el Episodio 8,
 
-21
-00:01:22,620 --> 00:01:27,898
-el promedio se calcula sobre los valores que entrega el muestreador,
+15
+00:01:01,224 --> 00:01:06,568
+los valores promediados son lineales, decodificados de sRGB antes de filtrar —
 
-22
-00:01:27,898 --> 00:01:32,216
-que —como estableció el Episodio 8— son valores lineales,
+16
+00:01:06,568 --> 00:01:10,130
+los promedios solo significan algo en luz lineal.
 
-23
-00:01:32,216 --> 00:01:35,095
-decodificados de sRGB antes de filtrar,
+17
+00:01:10,478 --> 00:01:13,971
+Donde el muestreo puntual salta, el bilineal cruza la frontera gradualmente:
 
-24
-00:01:35,095 --> 00:01:39,413
-porque los promedios solo significan algo en luz lineal.
-
-25
-00:01:39,783 --> 00:01:44,261
-Este es el filtro que hace presentables las texturas de cerca.
-
-26
-00:01:44,261 --> 00:01:48,070
-Donde el muestreo puntual salta de un téxel plano al siguiente,
-
-27
-00:01:48,070 --> 00:01:50,148
-el bilineal cruza la frontera gradualmente:
-
-28
-00:01:50,148 --> 00:01:54,304
+18
+00:01:13,971 --> 00:01:17,781
 a medida que el punto de aterrizaje se mueve, los pesos cambian,
 
-29
-00:01:54,304 --> 00:01:59,500
-y el color se desliza del valor de un téxel hacia el de su vecino.
+19
+00:01:17,781 --> 00:01:20,956
+y el color se desliza hacia el de su vecino.
 
-30
-00:01:59,500 --> 00:02:02,218
+20
+00:01:20,956 --> 00:01:23,804
 Los bloques se disuelven en gradientes.
 
-31
-00:02:02,218 --> 00:02:04,457
+21
+00:01:23,804 --> 00:01:26,000
 Las terrazas se convierten en pendientes.
 
-32
-00:02:04,457 --> 00:02:09,189
+22
+00:01:26,000 --> 00:01:30,483
 Una fotografía magnificada vuelve a parecer una fotografía: suave, inevitablemente,
 
-33
-00:02:09,189 --> 00:02:15,340
-porque ningún filtro puede inventar detalle que la textura no contiene, pero lisa:
+23
+00:01:30,483 --> 00:01:35,413
+porque ningún filtro puede inventar detalle que la textura no contiene.
 
-34
-00:02:15,340 --> 00:02:18,653
-sin bordes de escalera, sin costuras duras.
+24
+00:01:35,413 --> 00:01:41,427
+Lo que no puede hacer es enfocar: un borde nítido —una letra impresa,
 
-35
-00:02:18,653 --> 00:02:21,470
-Lo que no puede hacer es enfocar:
+25
+00:01:41,427 --> 00:01:46,978
+una línea trazada— sale suavizado, con su contraste extendido sobre la frontera.
 
-36
-00:02:21,470 --> 00:02:27,105
-un borde nítido pintado dentro de la textura —una letra impresa, una línea trazada—
+26
+00:01:46,978 --> 00:01:50,491
+El precio es leer cuatro téxeles en lugar de uno —
 
-37
-00:02:27,105 --> 00:02:27,910
-sale suavizado,
+27
+00:01:50,491 --> 00:01:55,282
+el hardware lo hace en función fija, así que es simplemente el ajuste por defecto.
 
-38
-00:02:27,910 --> 00:02:32,740
-con su contraste extendido sobre la frontera en la que debía detenerse.
-
-39
-00:02:32,740 --> 00:02:35,849
-El precio es leer cuatro téxeles en lugar de uno,
-
-40
-00:02:35,849 --> 00:02:39,580
-y el hardware gráfico lo ha hecho en función fija durante décadas,
-
-41
-00:02:39,580 --> 00:02:43,000
-así que en la práctica es simplemente el ajuste por defecto.
-
-42
-00:02:43,000 --> 00:02:49,353
+28
+00:01:55,282 --> 00:02:00,868
 Cuando una API gráfica pide un filtro de magnificación, la respuesta sensata,
 
-43
-00:02:49,353 --> 00:02:52,000
+29
+00:02:00,868 --> 00:02:03,195
 entonces y ahora, es lineal.
 
-44
-00:02:52,000 --> 00:02:54,593
-El muestreo puntual sobrevive a su lado
+30
+00:02:03,609 --> 00:02:07,889
+Pero el bilineal nunca mira más allá de su bloque de dos por dos —
 
-45
-00:02:54,593 --> 00:02:58,669
-como una elección deliberada —arte de píxeles, datos, un borde estilístico—
+31
+00:02:07,889 --> 00:02:10,457
+una sola copia de la textura, a plena resolución.
 
-46
-00:02:58,669 --> 00:03:00,892
-no como el ajuste por defecto.
+32
+00:02:10,457 --> 00:02:16,020
+Encoge la textura hasta que un píxel cubra cien téxeles, y las cuatro muestras
 
-47
-00:03:01,348 --> 00:03:04,423
-Pero fíjate en lo que el bilineal nunca hace:
-
-48
-00:03:04,423 --> 00:03:08,182
-nunca mira más allá de su bloque de dos por dos,
-
-49
-00:03:08,182 --> 00:03:12,283
-y trabaja sobre una sola copia de la textura, a plena resolución.
-
-50
-00:03:12,283 --> 00:03:17,378
-Minifica esa textura —encógela hasta que un píxel cubra diez téxeles, cien—
-
-51
-00:03:17,378 --> 00:03:19,076
-y las cuatro muestras
-
-52
-00:03:19,076 --> 00:03:24,170
+33
+00:02:16,020 --> 00:02:20,789
 que toma el bilineal son cuatro voces de una multitud de cientos,
 
-53
-00:03:24,170 --> 00:03:26,718
+34
+00:02:20,789 --> 00:02:23,174
 elegidas por dónde cae el punto.
 
-54
-00:03:26,718 --> 00:03:28,108
+35
+00:02:23,174 --> 00:02:24,608
 Vuelve el brillo:
 
-55
-00:03:28,108 --> 00:03:33,204
+36
+00:02:24,608 --> 00:02:29,869
 el mismo ruido reptante y centelleante que daba el muestreo puntual,
 
-56
-00:03:33,204 --> 00:03:34,131
+37
+00:02:29,869 --> 00:02:30,826
 apenas suavizado.
 
-57
-00:03:34,131 --> 00:03:37,413
+38
+00:02:30,826 --> 00:02:33,848
 Para una minificación suave la historia es más amable.
 
-58
-00:03:37,413 --> 00:03:39,905
-Una superficie un poco demasiado lejos,
+39
+00:02:33,848 --> 00:02:37,255
+Una textura mostrada a tres cuartos de tamaño:
 
-59
-00:03:39,905 --> 00:03:43,642
-una textura mostrada a tres cuartos de tamaño: ahí,
-
-60
-00:03:43,642 --> 00:03:46,134
+40
+00:02:37,255 --> 00:02:39,811
 las cuatro muestras ponderadas se comportan
 
-61
-00:03:46,134 --> 00:03:49,041
+41
+00:02:39,811 --> 00:02:42,792
 como un pequeño promedio ponderado del vecindario,
 
-62
-00:03:49,041 --> 00:03:53,609
-un sustituto barato del promedio verdadero, y la imagen se sostiene.
+42
+00:02:42,792 --> 00:02:45,348
+un sustituto barato del promedio verdadero.
 
-63
-00:03:53,609 --> 00:03:57,631
-Empuja la proporción más lejos y el sustituto queda expuesto.
-
-64
-00:03:57,631 --> 00:04:00,356
+43
+00:02:45,348 --> 00:02:47,815
 El promedio verdadero visitaría cada téxel
 
-65
-00:04:00,356 --> 00:04:06,262
-que el píxel cubre —cuatrocientas lecturas por un píxel, millones por un suelo—
+44
+00:02:47,815 --> 00:02:51,516
+que el píxel cubre —cuatrocientas lecturas por un píxel—
 
-66
-00:04:06,262 --> 00:04:10,805
-y ningún presupuesto de fotograma sobrevive a una aritmética así.
+45
+00:02:51,516 --> 00:02:55,218
+y ningún presupuesto de fotograma sobrevive a esa aritmética.
 
-67
-00:04:10,805 --> 00:04:14,131
-El problema nunca fue la forma del promedio.
-
-68
-00:04:14,131 --> 00:04:18,842
+46
+00:02:55,218 --> 00:02:59,990
 Es que el promedio se toma sobre el conjunto equivocado: cuatro téxeles,
 
-69
-00:04:18,842 --> 00:04:20,805
+47
+00:02:59,990 --> 00:03:01,979
 cuando el píxel cubre cuatrocientos.
 
-70
-00:04:21,478 --> 00:04:27,641
+48
+00:03:02,696 --> 00:03:08,610
 Una máquina famosa muestra lo profundo que caló el hábito de los cuatro téxeles:
 
-71
-00:04:27,641 --> 00:04:32,924
+49
+00:03:08,610 --> 00:03:13,679
 la Nintendo 64 filtraba con solo tres téxeles en lugar de cuatro,
 
-72
-00:04:32,924 --> 00:04:37,767
+50
+00:03:13,679 --> 00:03:18,326
 un atajo de hardware cuyos pesos desequilibrados sesgan visiblemente la textura,
 
-73
-00:04:37,767 --> 00:04:40,848
+51
+00:03:18,326 --> 00:03:21,283
 una rareza conocida como sesgo de triangulación.
 
-74
-00:04:40,848 --> 00:04:44,456
-Tres, cuatro: el número nunca fue el punto.
+52
+00:03:21,283 --> 00:03:25,979
+Ninguna consulta puede resumir cientos de téxeles visitando cuatro de ellos.
 
-75
-00:04:44,456 --> 00:04:46,947
-Ninguna consulta, por ingeniosa que sea,
+53
+00:03:25,979 --> 00:03:28,981
+Las API mantienen los dos extremos separados:
 
-76
-00:04:46,947 --> 00:04:51,929
-puede resumir cientos de téxeles visitando cuatro de ellos, para cada píxel,
-
-77
-00:04:51,929 --> 00:04:53,174
-en cada fotograma.
-
-78
-00:04:53,174 --> 00:04:57,261
-Así que la industria dejó de intentar resumir sobre la marcha.
-
-79
-00:04:57,261 --> 00:05:01,294
-Las API mantienen los dos extremos separados de todos modos:
-
-80
-00:05:01,294 --> 00:05:04,519
+54
+00:03:28,981 --> 00:03:32,412
 magnificación y minificación toman ajustes de filtro diferentes,
 
-81
-00:05:04,519 --> 00:05:09,761
-y nada obliga a dar la misma respuesta en ambos extremos del zoom.
+55
+00:03:32,412 --> 00:03:37,131
+y nada obliga a dar la misma respuesta en ambos extremos.
 
-82
-00:05:09,761 --> 00:05:13,174
-Es el extremo lejano el que necesita una idea nueva.
+56
+00:03:37,131 --> 00:03:39,489
+Si una superficie se verá pequeña,
 
-83
-00:05:13,174 --> 00:05:18,299
-Si una superficie se verá pequeña, promedia la textura por adelantado, una vez,
+57
+00:03:39,489 --> 00:03:44,991
+promedia la textura por adelantado y guarda la copia más pequeña junto al original;
 
-84
-00:05:18,299 --> 00:05:23,818
-y guarda la copia más pequeña junto al original; cuando la superficie esté lejos,
+58
+00:03:44,991 --> 00:03:46,957
+de lejos, muestrea la copia.
 
-85
-00:05:23,818 --> 00:05:25,000
-muestrea la copia.
-
-86
-00:05:25,000 --> 00:05:31,258
+59
+00:03:46,957 --> 00:03:52,834
 Precalcula el promedio y págalo una vez, en memoria, en lugar de para siempre,
 
-87
-00:05:31,258 --> 00:05:32,152
+60
+00:03:52,834 --> 00:03:53,674
 en lecturas.
 
-88
-00:05:32,152 --> 00:05:35,455
+61
+00:03:53,674 --> 00:03:57,138
 Esa familia de copias prepromediadas es la cadena mip,
 
-89
-00:05:35,455 --> 00:05:38,391
+62
+00:03:57,138 --> 00:04:00,218
 y tendrá el próximo episodio para ella sola.

@@ -1,339 +1,287 @@
 1
-00:00:00,000 --> 00:00:05,239
+00:00:00,000 --> 00:00:05,217
 Fique de pé numa pista, numa rodovia, num piso de azulejos, e olhe ao longo dele.
 
 2
-00:00:05,239 --> 00:00:09,651
-Perto dos seus pés, a textura é enorme; no horizonte,
+00:00:05,217 --> 00:00:09,094
+Aos seus pés, a textura é enorme; no horizonte,
 
 3
-00:00:09,651 --> 00:00:12,739
+00:00:09,094 --> 00:00:12,109
 ela está esmagada num punhado de pixels.
 
 4
-00:00:12,739 --> 00:00:14,267
-No espaço de textura,
+00:00:12,109 --> 00:00:18,305
+No espaço de textura, um pixel da tela cobre uma pegada como uma sombra esticada:
 
 5
-00:00:14,267 --> 00:00:19,235
-um pixel da tela lá fora cobre uma pegada como uma sombra esticada:
-
-6
-00:00:19,235 --> 00:00:22,674
+00:00:18,305 --> 00:00:22,022
 curta na transversal, enormemente longa ao longo da vista.
 
-7
-00:00:22,674 --> 00:00:28,478
+6
+00:00:22,022 --> 00:00:28,065
 A textura é reduzida com força numa direção e quase nada na outra.
 
+7
+00:00:28,065 --> 00:00:34,343
+Tudo nesta seção até aqui filtra isotropicamente — por igual em todas as direções —
+
 8
-00:00:28,478 --> 00:00:33,987
-Tudo nesta seção até aqui filtra isotropicamente — por igual em todas as direções,
+00:00:34,343 --> 00:00:38,109
+e, nesta superfície, o quadrado é a forma errada.
 
 9
-00:00:33,987 --> 00:00:37,529
-a partir de mapas quadrados — e, nesta superfície,
-
-10
-00:00:37,529 --> 00:00:40,283
-o quadrado é simplesmente a forma errada.
-
-11
-00:00:40,283 --> 00:00:43,424
+00:00:38,109 --> 00:00:41,147
 Escolha o nível de mip para a direção longa,
 
-12
-00:00:43,424 --> 00:00:46,913
+10
+00:00:41,147 --> 00:00:44,522
 e as marcações através da estrada borram até virar sopa.
 
-13
-00:00:46,913 --> 00:00:51,358
+11
+00:00:44,522 --> 00:00:48,756
 Escolha-o para a direção curta, e a superfície da estrada cintila,
 
-14
-00:00:51,358 --> 00:00:53,783
+12
+00:00:48,756 --> 00:00:51,065
 sub-mediada ao longo do seu comprimento.
 
-15
-00:00:53,783 --> 00:00:58,462
-Estradas e pistas são onde a filtragem de texturas vai ser julgada,
-
-16
-00:00:58,462 --> 00:01:03,141
-e os filtros quadrados falham ali nas duas direções ao mesmo tempo.
-
-17
-00:01:03,141 --> 00:01:09,846
+13
+00:00:51,065 --> 00:00:57,600
 A palavra para a situação acaba sendo a palavra para a cura: anisotropia —
 
-18
-00:01:09,846 --> 00:01:11,283
+14
+00:00:57,600 --> 00:00:59,000
 a direção importa.
 
-19
-00:01:11,283 --> 00:01:16,957
+15
+00:00:59,000 --> 00:01:04,804
 Uma pegada dez vezes mais longa do que larga não é um problema de quadrado menor.
 
-20
-00:01:16,957 --> 00:01:19,087
+16
+00:01:04,804 --> 00:01:07,087
 É um problema de outra forma.
 
-21
-00:01:19,435 --> 00:01:26,591
+17
+00:01:07,348 --> 00:01:14,458
 A filtragem anisotrópica — não a mesma em todas as direções; o nome é a definição —
 
+18
+00:01:14,458 --> 00:01:16,131
+responde amostrando a pegada.
+
+19
+00:01:16,131 --> 00:01:18,681
+Em vez de uma consulta num nível,
+
+20
+00:01:18,681 --> 00:01:23,782
+o hardware dispõe uma fileira de sondas ao longo do eixo longo da pegada,
+
+21
+00:01:23,782 --> 00:01:25,239
+seguindo a sua orientação.
+
 22
-00:01:26,591 --> 00:01:28,696
-responde amostrando a própria pegada.
+00:01:25,239 --> 00:01:28,545
+Cada sonda é uma amostra de mip filtrada —
 
 23
-00:01:28,696 --> 00:01:34,745
-Em vez de uma consulta num nível, o hardware dispõe uma fileira de amostras, sondas,
-
-24
-00:01:34,745 --> 00:01:40,392
-ao longo do eixo longo da pegada, seguindo a orientação que a superfície apresenta.
-
-25
-00:01:40,392 --> 00:01:44,156
-Cada sonda é ela mesma uma amostra de mip filtrada —
-
-26
-00:01:44,156 --> 00:01:46,893
+00:01:28,545 --> 00:01:31,483
 tipicamente a amostra trilinear do episódio passado —
 
-27
-00:01:46,893 --> 00:01:51,000
+24
+00:01:31,483 --> 00:01:35,891
 e a cor do pixel é montada a partir de todas elas.
 
-28
-00:01:51,000 --> 00:01:53,864
+25
+00:01:35,891 --> 00:01:38,697
 Essa montagem tem um nome: montagem de pegada,
 
-29
-00:01:53,864 --> 00:01:57,801
+26
+00:01:38,697 --> 00:01:42,555
 a construção de um resultado de filtro a partir de sondas
 
-30
-00:01:57,801 --> 00:02:01,739
+27
+00:01:42,555 --> 00:01:46,413
 que preenchem a forma projetada do pixel no espaço de textura.
 
+28
+00:01:46,413 --> 00:01:48,919
+O detalhe através da estrada sobrevive:
+
+29
+00:01:48,919 --> 00:01:54,348
+ao longo da direção que tem detalhe as sondas ficam num nível fino.
+
+30
+00:01:54,348 --> 00:01:55,471
+O cintilamento morre:
+
 31
-00:02:01,739 --> 00:02:04,167
-O detalhe através da estrada sobrevive,
+00:01:55,471 --> 00:02:00,711
+ao longo da direção esmagada as sondas fazem a média de muitos texels —
 
 32
-00:02:04,167 --> 00:02:10,239
-porque ao longo da direção que ainda tem detalhe as sondas ficam num nível fino.
+00:02:00,711 --> 00:02:06,326
+a média que a redução sempre quis, mirada ao longo do eixo que precisa dela.
 
 33
-00:02:10,239 --> 00:02:11,388
-O cintilamento morre,
+00:02:06,326 --> 00:02:10,421
+A fileira não precisa correr ao longo dos próprios eixos da textura:
 
 34
-00:02:11,388 --> 00:02:17,137
-porque ao longo da direção esmagada as sondas juntas fazem a média de muitos texels
-
-35
-00:02:17,137 --> 00:02:20,203
-— a média que a redução sempre quis,
-
-36
-00:02:20,203 --> 00:02:23,652
-finalmente mirada ao longo do eixo que precisa dela.
-
-37
-00:02:23,652 --> 00:02:28,587
-O filtro, enfim, tem a mesma forma da coisa que ele filtra.
-
-38
-00:02:28,587 --> 00:02:32,682
-Nem a fileira precisa correr ao longo dos próprios eixos da textura:
-
-39
-00:02:32,682 --> 00:02:36,437
+00:02:10,421 --> 00:02:14,176
 incline a superfície na diagonal e as sondas inclinam com ela,
 
-40
-00:02:36,437 --> 00:02:38,826
+35
+00:02:14,176 --> 00:02:16,565
 seguindo a pegada em vez da grade.
 
+36
+00:02:16,957 --> 00:02:21,591
+Até que ponto o hardware vai perseguir uma pegada esticada é uma configuração:
+
+37
+00:02:21,591 --> 00:02:25,870
+dois para um, quatro para um, oito para um, dezesseis para um.
+
+38
+00:02:25,870 --> 00:02:29,433
+O número é o alongamento máximo que o filtro trata:
+
+39
+00:02:29,433 --> 00:02:34,066
+uma configuração de quatro para um afia superfícies duas vezes mais oblíquas do
+
+40
+00:02:34,066 --> 00:02:35,848
+que dois para um consegue.
+
 41
-00:02:39,217 --> 00:02:43,827
-Até que ponto o hardware vai perseguir uma pegada esticada é uma configuração,
+00:02:35,848 --> 00:02:40,957
+Dezesseis para um é onde o botão para no hardware de consumo — o teto.
 
 42
-00:02:43,827 --> 00:02:48,437
-citada como uma razão: dois para um, quatro para um, oito para um,
-
-43
-00:02:48,437 --> 00:02:49,500
-dezesseis para um.
-
-44
-00:02:49,500 --> 00:02:53,510
-O número é o alongamento máximo que o filtro trata —
-
-45
-00:02:53,510 --> 00:02:57,883
-uma configuração de quatro para um continua afiando superfícies duas vezes mais
-
-46
-00:02:57,883 --> 00:03:00,434
-oblíquas do que dois para um consegue.
-
-47
-00:03:00,434 --> 00:03:05,529
-Dezesseis para um é onde o botão para no hardware de consumo,
-
-48
-00:03:05,529 --> 00:03:08,500
-o teto que as APIs gráficas expõem.
-
-49
-00:03:08,500 --> 00:03:11,500
-Os retornos diminuem nas duas direções.
-
-50
-00:03:11,500 --> 00:03:15,588
+00:02:40,957 --> 00:02:44,675
 Apenas uma minoria de pixels — os distantes, os rasantes,
 
-51
-00:03:15,588 --> 00:03:19,267
+43
+00:02:44,675 --> 00:02:48,022
 muitas vezes menos de um décimo do quadro —
 
-52
-00:03:19,267 --> 00:03:22,946
+44
+00:02:48,022 --> 00:02:51,368
 está esticada o bastante para precisar das razões altas,
 
-53
-00:03:22,946 --> 00:03:28,260
-então cada dobra da configuração afia visivelmente menos pixels do que a anterior.
+45
+00:02:51,368 --> 00:02:55,087
+então cada dobra afia menos pixels do que a anterior.
 
-54
-00:03:28,260 --> 00:03:33,176
+46
+00:02:55,087 --> 00:02:59,720
 E a conta é real: em dezesseis para um, com sondas trilineares,
 
-55
-00:03:33,176 --> 00:03:38,500
+47
+00:02:59,720 --> 00:03:04,740
 um único pixel pode custar cento e vinte e oito leituras de texels.
 
-56
-00:03:38,500 --> 00:03:44,564
+48
+00:03:04,740 --> 00:03:09,738
 A filtragem anisotrópica é um recurso de largura de banda vestindo roupas de recurso
 
-57
-00:03:44,564 --> 00:03:49,762
-de qualidade — suavizada na prática pelos caches, pela compressão de texturas,
+49
+00:03:09,738 --> 00:03:15,093
+de qualidade — suavizada na prática pelos caches e pelo fato de que, de perto,
 
-58
-00:03:49,762 --> 00:03:54,094
-e pelo simples fato de que, de perto, sob ampliação,
-
-59
-00:03:54,094 --> 00:03:55,826
+50
+00:03:15,093 --> 00:03:16,522
 nenhuma superfície precisa dela.
 
-60
-00:03:55,826 --> 00:04:00,314
-É também a rara configuração que os jogadores são aconselhados a forçar globalmente,
-
-61
-00:04:00,314 --> 00:04:02,731
-no driver, para tudo de uma vez:
-
-62
-00:04:02,731 --> 00:04:07,564
-o custo cai sobre uma largura de banda que o hardware tem de sobra,
-
-63
-00:04:07,564 --> 00:04:13,087
-e o benefício cai exatamente onde o olho já está olhando — ao longo da estrada.
-
-64
-00:04:13,391 --> 00:04:14,761
+51
+00:03:16,870 --> 00:03:18,261
 Esse é o conjunto.
 
-65
-00:04:14,761 --> 00:04:17,728
+52
+00:03:18,261 --> 00:03:21,511
 A amostragem pontual pega o texel mais próximo,
 
-66
-00:04:17,728 --> 00:04:21,065
-e aceita blocos de perto e cintilação de longe.
+53
+00:03:21,511 --> 00:03:24,761
+aceitando blocos de perto e cintilação de longe.
 
-67
-00:04:21,065 --> 00:04:26,913
-O bilinear faz a média dos quatro texels ao redor do ponto, e suaviza o close-up.
+54
+00:03:24,761 --> 00:03:30,457
+O bilinear faz a média dos quatro texels ao redor do ponto e suaviza o close-up.
 
-68
-00:04:26,913 --> 00:04:30,372
+55
+00:03:30,457 --> 00:03:34,109
 O mipmapping pré-media a textura inteira numa pirâmide,
 
-69
-00:04:30,372 --> 00:04:34,695
-para que cada distância tenha um nível esperando por ela.
+56
+00:03:34,109 --> 00:03:37,761
+para que cada distância tenha um nível esperando.
 
-70
-00:04:34,695 --> 00:04:38,348
-O trilinear mistura entre os níveis, e apaga a costura.
+57
+00:03:37,761 --> 00:03:42,196
+O trilinear mistura entre os níveis e apaga a costura.
 
-71
-00:04:38,348 --> 00:04:41,711
-E a filtragem anisotrópica abandona o quadrado,
+58
+00:03:42,196 --> 00:03:46,681
+A filtragem anisotrópica abandona o quadrado e amostra a pegada
 
-72
-00:04:41,711 --> 00:04:47,956
-e amostra a pegada que o pixel realmente cobre, até dezesseis para um.
+59
+00:03:46,681 --> 00:03:50,718
+que o pixel realmente cobre, até dezesseis para um.
 
-73
-00:04:47,956 --> 00:04:53,288
-Cinco filtros, uma pergunta, feita em cinco níveis de honestidade:
+60
+00:03:50,718 --> 00:03:55,533
+Cinco filtros, uma pergunta, em cinco níveis de honestidade:
 
-74
-00:04:53,288 --> 00:04:58,087
+61
+00:03:55,533 --> 00:04:00,348
 quais texels este pixel representa, e em que proporção?
 
-75
-00:04:58,087 --> 00:05:02,837
-Entre eles, cobrem a vida inteira da textura — ampliada, reduzida,
+62
+00:04:00,348 --> 00:04:04,553
+Entre eles, cobrem a vida da textura — ampliada, reduzida,
 
-76
-00:05:02,837 --> 00:05:05,427
+63
+00:04:04,553 --> 00:04:07,076
 misturada entre níveis e esticada —
 
-77
-00:05:05,427 --> 00:05:11,472
+64
+00:04:07,076 --> 00:04:12,963
 e cada configuração de amostrador em cada API gráfica é um ponto no espaço
 
-78
-00:05:11,472 --> 00:05:13,630
-que essas cinco respostas mapeiam.
+65
+00:04:12,963 --> 00:04:15,066
+que as cinco respostas mapeiam.
 
-79
-00:05:13,630 --> 00:05:16,306
+66
+00:04:15,066 --> 00:04:17,551
 Nenhum dos cinco é o melhor filtro;
 
-80
-00:05:16,306 --> 00:05:21,656
-cada um é a melhor resposta a uma combinação de distância, ângulo e orçamento,
+67
+00:04:17,551 --> 00:04:22,877
+cada um é a melhor resposta a uma combinação de distância, ângulo e orçamento —
 
-81
-00:05:21,656 --> 00:05:25,478
-e é por isso que os cinco sobrevivem no menu.
+68
+00:04:22,877 --> 00:04:25,718
+e é por isso que os cinco sobrevivem.
 
-82
-00:05:25,478 --> 00:05:28,399
+69
+00:04:25,718 --> 00:04:28,617
 A técnica é uma configuração padrão, ajustável pelo usuário,
 
-83
-00:05:28,399 --> 00:05:32,294
+70
+00:04:28,617 --> 00:04:32,484
 nas placas gráficas desde o fim dos anos mil novecentos e noventa,
 
-84
-00:05:32,294 --> 00:05:34,565
+71
+00:04:32,484 --> 00:04:34,740
 o que é o seu próprio veredito.
 
-85
-00:05:34,565 --> 00:05:38,521
+72
+00:04:34,740 --> 00:04:38,783
 Mas amostrar uma textura é apenas metade da história do aliasing.

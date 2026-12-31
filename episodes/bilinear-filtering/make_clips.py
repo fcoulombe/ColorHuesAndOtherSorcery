@@ -386,21 +386,21 @@ def beat1(t):
     f_big = F(FB, 32); f_lab = F(FB, 26); f_sm = F(FR, 21)
     text_a(im, (110, 84), "Bilinear filtering — a committee of four",
            f_big, FG, ease(t / 0.8))
-    if t < A[4]:
+    if t < A[3]:
         fx = 0.30 + 0.06 * math.sin(t * 0.4)
         fy = 0.42 + 0.05 * math.sin(t * 0.31 + 1.0)
         _weights_block(im, dr, 240, 170, 150, fx, fy, False,
                        ease(t / 0.8))
-        if t >= A[3]:
+        if t >= A[2]:
             text_a(im, (W / 2, 540),
                    "A texel's weight is the area of the rectangle on the far side",
-                   f_lab, GOLD, ease((t - A[3]) / 0.6), anchor="mm")
+                   f_lab, GOLD, ease((t - A[2]) / 0.6), anchor="mm")
         text_a(im, (W / 2, 600), "Weighted by how close the point sits to it",
                f_sm, MUT, ease((t - A[1]) / 0.6), anchor="mm")
         return im
-    if t < A[6]:
+    if t < A[4]:
         # ---- the three blends ----
-        a = ease((t - A[4]) / 0.7)
+        a = ease((t - A[3]) / 0.7)
         cols = [texel_color(0, 0), texel_color(1, 0), texel_color(0, 1),
                 texel_color(1, 1)]
         for (i, j), c in zip(((0, 0), (1, 0), (0, 1), (1, 1)), cols):
@@ -424,27 +424,23 @@ def beat1(t):
                f_lab, FG, a, anchor="mm")
         text_a(im, (760, 480), "Then blend the two results", f_lab, FG, a,
                anchor="mm")
-        if t >= A[5]:
-            text_a(im, (W / 2, 600),
-                   "Do the axes in the other order — the answer is the same",
-                   f_lab, CYAN, ease((t - A[5]) / 0.6), anchor="mm")
         return im
     # ---- the worked example: a quarter across, halfway down ----
-    a = ease((t - A[6]) / 0.7)
+    a = ease((t - A[4]) / 0.7)
     _weights_block(im, dr, 240, 170, 150, 0.25, 0.5, True, a)
     text_a(im, (900, 260), "A quarter of the way across", f_lab, FG, a)
     text_a(im, (900, 300), "Halfway down", f_lab, FG, a)
     text_a(im, (900, 380), "The four weights always sum to one", f_lab,
            GOLD, a)
-    text_a(im, (900, 420), "Nothing created, nothing lost", f_sm, MUT, a)
-    w_bi = word_start(1, 7, 7)    # "bilinear" (interpolation)
+    text_a(im, (900, 420), "The color only redistributed", f_sm, MUT, a)
+    w_bi = word_start(1, 5, 7)    # "bilinear" (interpolation)
     if t >= w_bi:
         _chip(im, dr, (856, 96, 1216, 184), "Bilinear interpolation",
               "Its name in image processing", ease((t - w_bi) / 0.6))
-    if t >= A[8]:
-        _paste_band(im, ease((t - A[8]) / 0.6))
+    if t >= A[6]:
+        _paste_band(im, ease((t - A[6]) / 0.6))
         _band_fit(im, 610, "Averages only mean anything in linear light — decoded from sRGB first",
-                  ease((t - A[8]) / 0.6))
+                  ease((t - A[6]) / 0.6))
     return im
 
 
@@ -470,14 +466,14 @@ def beat2(t):
            1.0, anchor="mm")
     text_a(im, (955, 640), "Bilinear — the color glides", f_lab, GOLD, 1.0,
            anchor="mm")
-    if A[2] <= t < A[5]:
+    if A[1] <= t < A[4]:
         text_a(im, (W / 2, 130), "The blocks dissolve into gradients",
-               f_lab, CYAN, ease((t - A[2]) / 0.6), anchor="mm")
-    if t >= A[5]:
-        _paste_band(im, ease((t - A[5]) / 0.6))
+               f_lab, CYAN, ease((t - A[1]) / 0.6), anchor="mm")
+    if t >= A[4]:
+        _paste_band(im, ease((t - A[4]) / 0.6))
         _band_fit(im, 560, "What it cannot do is sharpen — a crisp edge comes out softened",
-                  ease((t - A[5]) / 0.6))
-    w_lin = word_start(2, 7, 16)  # "linear"
+                  ease((t - A[4]) / 0.6))
+    w_lin = word_start(2, 6, 16)  # "linear"
     if t >= w_lin:
         _chip(im, dr, (430, 96, 850, 168), "Magnification filter",
               "The sane answer is Linear", ease((t - w_lin) / 0.6))
@@ -523,14 +519,14 @@ def beat3(t):
     text_a(im, (900, 300), "Bilinear reads these four", f_lab, GOLD, 1.0)
     text_a(im, (900, 344), "Four voices out of a crowd of hundreds",
            f_sm, MUT, 1.0)
+    if t >= A[5]:
+        _paste_band(im, ease((t - A[5]) / 0.6))
+        _band_fit(im, 610, "The true average would visit every texel — four hundred fetches for one pixel",
+                  ease((t - A[5]) / 0.6))
     if t >= A[6]:
         _paste_band(im, ease((t - A[6]) / 0.6))
-        _band_fit(im, 610, "The true average would visit every texel — four hundred fetches for one pixel",
-                  ease((t - A[6]) / 0.6))
-    if t >= A[8]:
-        _paste_band(im, ease((t - A[8]) / 0.6))
         _band_fit(im, 560, "The average is taken over the wrong set — four texels, of four hundred",
-                  ease((t - A[8]) / 0.6))
+                  ease((t - A[6]) / 0.6))
     return im
 
 
@@ -542,7 +538,7 @@ def beat4(t):
     im = Image.new("RGBA", (W, H), BG + (255,))
     dr = ImageDraw.Draw(im)
     f_big = F(FB, 32); f_lab = F(FB, 26); f_sm = F(FR, 21)
-    if t < A[4]:
+    if t < A[2]:
         text_a(im, (110, 84), "Three texels instead of four", f_big, FG,
                ease(t / 0.8))
         # the triangle: three texels, lopsided weights
@@ -562,9 +558,9 @@ def beat4(t):
                   "3-point filtering — triangulation bias",
                   ease((t - w_n64) / 0.6))
         return im
-    if t < A[6]:
+    if t < A[3]:
         text_a(im, (110, 84), "The two ends take different settings",
-               f_big, FG, ease((t - A[4]) / 0.6))
+               f_big, FG, ease((t - A[2]) / 0.6))
         for k, (lab, val) in enumerate((("Magnification filter", "Linear"),
                                         ("Minification filter", "Linear"))):
             y = 240 + k * 130
@@ -572,10 +568,10 @@ def beat4(t):
             text_a(im, (280, y + 48), lab, f_lab, FG, 1.0, anchor="lm")
             text_a(im, (1000, y + 48), val, f_lab, GOLD, 1.0, anchor="rm")
         text_a(im, (W / 2, 560), "Nothing forces the same answer at both ends of the zoom",
-               f_lab, FG, ease((t - A[4]) / 0.8), anchor="mm")
+               f_lab, FG, ease((t - A[2]) / 0.8), anchor="mm")
         return im
     # ---- precompute the average ----
-    a = ease((t - A[6]) / 0.7)
+    a = ease((t - A[3]) / 0.7)
     text_a(im, (110, 84), "Average the texture in advance — once", f_big,
            FG, a)
     im.paste(TEX.resize((300, 300), Image.NEAREST), (170, 210))
@@ -588,10 +584,10 @@ def beat4(t):
            anchor="mm")
     text_a(im, (1000, 330), "Pay for it once, in memory", f_lab, GOLD, a)
     text_a(im, (1000, 374), "Instead of forever, in fetches", f_lab, GOLD, a)
-    if t >= A[8]:
-        _paste_band(im, ease((t - A[8]) / 0.6))
+    if t >= A[5]:
+        _paste_band(im, ease((t - A[5]) / 0.6))
         _band_fit(im, 610, "That pre-averaged family of copies is the mip chain",
-                  ease((t - A[8]) / 0.6))
+                  ease((t - A[5]) / 0.6))
     return im
 
 

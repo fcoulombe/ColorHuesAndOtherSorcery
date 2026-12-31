@@ -375,7 +375,7 @@ def beat1(t):
                mix(BG, FG, a), a)
         text_a(im, (180, sy + 62), "Soft, correctly — the next level",
                f_lab, mix(BG, FG, a), a)
-    if t >= A[7]:
+    if t >= A[6]:
         # staircase vs ramp, drawn small at lower left
         gx, gy = 90, 560
         dr.line([gx, gy, gx + 300, gy], fill=MUT, width=2)
@@ -385,11 +385,11 @@ def beat1(t):
                  (gx + 300, gy - 78)], fill=RED, width=3)
         dr.line([gx, gy, gx + 300, gy - 78], fill=CYAN, width=3)
         text_a(im, (gx, gy + 30), "Levels are a staircase; distance is a ramp",
-               f_sm, FG, ease((t - A[7]) / 0.6))
-    if t >= A[10]:
-        _paste_band(im, ease((t - A[10]) / 0.6))
+               f_sm, FG, ease((t - A[6]) / 0.6))
+    if t >= A[8]:
+        _paste_band(im, ease((t - A[8]) / 0.6))
         _band_fit(im, 610, "A crawling artifact is one the eye cannot unsee",
-                  ease((t - A[10]) / 0.6))
+                  ease((t - A[8]) / 0.6))
     return im
 
 
@@ -500,10 +500,10 @@ def beat3(t):
         _chip(im, dr, (800, 96, 1210, 184), "Vulkan",
               "The same menu as two dials — filter × mipmap mode",
               ease((t - A[9]) / 0.6))
-    if t >= A[12]:
-        _paste_band(im, ease((t - A[12]) / 0.6))
+    if t >= A[11]:
+        _paste_band(im, ease((t - A[11]) / 0.6))
         _band_fit(im, 610, "Eight texels where bilinear reads four — the cheaper corners never went away",
-                  ease((t - A[12]) / 0.6))
+                  ease((t - A[11]) / 0.6))
     return im
 
 
@@ -527,27 +527,27 @@ def beat4(t):
     # near footprint: a square; far footprint: long and thin
     dr.rectangle([250, 470, 390, 610], outline=GOLD, width=4)
     text_a(im, (320, 656), "Near — a square", f_sm, GOLD, 1.0, anchor="mm")
-    if t >= A[3]:
-        a = ease((t - A[3]) / 0.7)
+    if t >= A[2]:
+        a = ease((t - A[2]) / 0.7)
         dr.polygon([(560, 268), (880, 268), (960, 300), (500, 300)],
                    outline=mix(BG, CYAN, a), width=4)
         text_a(im, (730, 240), "Far — many texels long, few texels wide",
                f_sm, mix(BG, CYAN, a), a, anchor="mm")
-    if t >= A[5]:
-        _paste_band(im, ease((t - A[5]) / 0.6))
+    if t >= A[3]:
+        _paste_band(im, ease((t - A[3]) / 0.6))
         _band_fit(im, 610, "Fine enough across — and the long direction shimmers, starved of averaging",
-                  ease((t - A[5]) / 0.6))
-    if t >= A[6]:
-        _paste_band(im, ease((t - A[6]) / 0.6))
+                  ease((t - A[3]) / 0.6))
+    if t >= A[4]:
+        _paste_band(im, ease((t - A[4]) / 0.6))
         _band_fit(im, 560, "Coarse enough along — and the wide direction drowns in blur",
-                  ease((t - A[6]) / 0.6))
-    if t >= A[7]:
+                  ease((t - A[4]) / 0.6))
+    if t >= A[5]:
         text_a(im, (W / 2, 130), "On a runway the ratio runs to tens — and worse toward the horizon",
-               f_lab, RED, ease((t - A[7]) / 0.6), anchor="mm")
-    if t >= A[9]:
-        _paste_band(im, ease((t - A[9]) / 0.6))
+               f_lab, RED, ease((t - A[5]) / 0.6), anchor="mm")
+    if t >= A[7]:
+        _paste_band(im, ease((t - A[7]) / 0.6))
         _band_fit(im, 610, "Stop demanding a square — sample the footprint the pixel actually has",
-                  ease((t - A[9]) / 0.6))
+                  ease((t - A[7]) / 0.6))
     return im
 
 

@@ -1,347 +1,247 @@
 1
-00:00:00,000 --> 00:00:04,154
-Toda textura desta série — as fotografias do episódio 8,
+00:00:00,000 --> 00:00:06,159
+Toda textura termina no mesmo lugar: um shader pergunta, para um pixel da tela,
 
 2
-00:00:04,154 --> 00:00:10,385
-os planos de vídeo do episódio 13 — termina no mesmo lugar: um shader pergunta,
+00:00:06,159 --> 00:00:09,239
+que cor a textura tem bem aqui.
 
 3
-00:00:10,385 --> 00:00:15,370
-para um pixel da tela, que cor a textura tem bem aqui.
-
-4
-00:00:15,370 --> 00:00:20,348
-E bem aqui quase nunca significa exatamente sobre um texel.
-
-5
-00:00:20,348 --> 00:00:24,272
+00:00:09,239 --> 00:00:13,262
 Uma textura é uma grade de amostras armazenadas — texels —,
 
-6
-00:00:24,272 --> 00:00:26,413
+4
+00:00:13,262 --> 00:00:15,457
 cada uma de uma única cor.
 
-7
-00:00:26,413 --> 00:00:32,157
+5
+00:00:15,457 --> 00:00:21,005
 Um pixel sobre uma superfície 3D pousa onde a perspectiva o coloca: entre texels,
 
-8
-00:00:32,157 --> 00:00:33,799
-normalmente, em algum ângulo,
+6
+00:00:21,005 --> 00:00:25,761
+cobrindo um pedaço que quase nunca é um quadrado de um texel.
 
-9
-00:00:33,799 --> 00:00:39,543
-cobrindo um pedaço da textura que quase nunca é um quadrado de um texel.
-
-10
-00:00:39,543 --> 00:00:43,287
+7
+00:00:25,761 --> 00:00:29,290
 Então toda consulta precisa responder a uma pergunta:
 
-11
-00:00:43,287 --> 00:00:47,500
+8
+00:00:29,290 --> 00:00:33,261
 quais texels representam este pixel, e em que proporção?
 
-12
-00:00:47,500 --> 00:00:49,957
+9
+00:00:33,261 --> 00:00:35,717
 A pergunta vem em dois formatos.
 
-13
-00:00:49,957 --> 00:00:55,696
-De perto, a superfície se agiganta e cada texel cobre muitos pixels da tela.
-
-14
-00:00:55,696 --> 00:01:00,044
+10
+00:00:35,717 --> 00:00:39,899
 Isso é magnificação, e o problema é dado de menos:
 
-15
-00:01:00,044 --> 00:01:03,087
+11
+00:00:39,899 --> 00:00:42,826
 um texel precisa pintar uma região inteira.
 
-16
-00:01:03,087 --> 00:01:08,283
-De longe, a superfície encolhe até que um pixel cubra muitos texels.
-
-17
-00:01:08,283 --> 00:01:11,848
+12
+00:00:42,826 --> 00:00:46,380
 Isso é minificação, e o problema é excesso:
 
-18
-00:01:11,848 --> 00:01:15,413
+13
+00:00:46,380 --> 00:00:49,935
 dezenas de texels precisam virar uma única cor.
 
-19
-00:01:15,413 --> 00:01:19,596
-Mesmo no tamanho exatamente igual, as grades não precisam concordar:
+14
+00:00:49,935 --> 00:00:53,613
+Mesmo no tamanho igual, as grades não precisam concordar:
 
-20
-00:01:19,596 --> 00:01:22,524
+15
+00:00:53,613 --> 00:00:56,474
 desloque a superfície meio texel, ou gire-a,
 
-21
-00:01:22,524 --> 00:01:27,543
-e um pixel cobre partes de até quatro texels de uma vez.
+16
+00:00:56,474 --> 00:01:00,152
+e um pixel cobre partes de até quatro texels.
 
-22
-00:01:27,543 --> 00:01:31,256
-Cada filtro desta seção é uma resposta a essa única pergunta,
-
-23
-00:01:31,256 --> 00:01:33,957
-ajustada para um formato ou para o outro.
-
-24
-00:01:33,957 --> 00:01:37,543
+17
+00:01:00,152 --> 00:01:03,522
 A primeira resposta é a mais simples imaginável.
 
-25
-00:01:38,273 --> 00:01:40,621
+18
+00:01:04,229 --> 00:01:06,577
 A amostragem pontual não pergunta nada.
 
-26
-00:01:40,621 --> 00:01:45,232
-Encontre o texel cujo centro está mais perto do ponto de pouso do pixel,
+19
+00:01:06,577 --> 00:01:12,490
+Encontre o texel cujo centro está mais perto do ponto de pouso, pegue a cor dele,
 
-27
-00:01:45,232 --> 00:01:47,208
-pegue a cor dele, e pare.
+20
+00:01:12,490 --> 00:01:13,229
+e pare.
 
-28
-00:01:47,208 --> 00:01:50,969
+21
+00:01:13,229 --> 00:01:17,577
 O outro nome do método o entrega: vizinho mais próximo.
 
-29
-00:01:50,969 --> 00:01:54,751
-Os vizinhos existem; ele os ignora por princípio.
-
-30
-00:01:54,751 --> 00:01:58,447
-Uma busca, um texel, nada de aritmética.
-
-31
-00:01:58,447 --> 00:02:01,866
+22
+00:01:17,577 --> 00:01:20,820
 O resultado é uma imagem construída de células planas:
 
-32
-00:02:01,866 --> 00:02:08,704
+23
+00:01:20,820 --> 00:01:27,306
 em todo o interior do território de um texel, a cor é a daquele texel, sem mistura —
 
-33
-00:02:08,704 --> 00:02:14,403
-e na borda do território ela salta, de uma vez, para a do texel seguinte.
+24
+00:01:27,306 --> 00:01:31,990
+e na borda ela salta, de uma vez, para a do texel seguinte.
 
-34
-00:02:14,403 --> 00:02:17,538
+25
+00:01:31,990 --> 00:01:35,321
 Os matemáticos chamam essa forma de constante por partes,
 
-35
-00:02:17,538 --> 00:02:23,112
+26
+00:01:35,321 --> 00:01:41,243
 e o território de cada texel é exatamente a sua célula em um diagrama de Voronoi:
 
-36
-00:02:23,112 --> 00:02:28,338
+27
+00:01:41,243 --> 00:01:46,794
 cada ponto da célula está mais perto do seu texel do que de qualquer outro.
 
-37
-00:02:28,338 --> 00:02:32,045
-Você já encontrou essa escolha uma vez, com outro uniforme:
+28
+00:01:46,794 --> 00:01:52,424
+É a resposta que toda API de gráficos mantém no menu com o nome de mais próximo —
 
-38
-00:02:32,045 --> 00:02:36,494
-o amostrador de vídeo do episódio 13 reconstrói suas amostras de croma
-
-39
-00:02:36,494 --> 00:02:42,056
-que faltam de uma de duas maneiras, e uma delas é a do mais próximo.
-
-40
-00:02:42,056 --> 00:02:45,053
-É a resposta mais antiga, a mais barata,
-
-41
-00:02:45,053 --> 00:02:51,423
-e a que toda API de gráficos mantém no menu com o nome de mais próximo —
-
-42
-00:02:51,423 --> 00:02:56,295
+29
+00:01:52,424 --> 00:01:56,490
 um filtro que você escolhe de propósito, não um improviso que você sofre.
 
-43
-00:02:56,295 --> 00:03:01,990
+30
+00:01:56,490 --> 00:02:02,403
 E de perto e de longe, por razões opostas, é uma resposta visivelmente errada.
 
-44
-00:03:02,716 --> 00:03:05,337
+31
+00:02:03,151 --> 00:02:05,768
 Magnifique uma textura com amostragem pontual
 
-45
-00:03:05,337 --> 00:03:11,890
-e cada texel vira um retângulo de cor plana, tão grande quanto a superfície exige.
+32
+00:02:05,768 --> 00:02:09,694
+e cada texel vira um retângulo de cor plana.
 
-46
-00:03:11,890 --> 00:03:13,868
+33
+00:02:09,694 --> 00:02:11,303
 As bordas viram escadas.
 
-47
-00:03:13,868 --> 00:03:16,346
-Os gradientes viram terraços.
-
-48
-00:03:16,346 --> 00:03:20,675
+34
+00:02:11,303 --> 00:02:15,925
 O detalhe pintado dentro da textura some em blocos,
 
-49
-00:03:20,675 --> 00:03:24,042
+35
+00:02:15,925 --> 00:02:19,521
 porque nenhuma cor intermediária é jamais calculada.
 
-50
-00:03:24,042 --> 00:03:27,738
+36
+00:02:19,521 --> 00:02:23,173
 E mesmo assim, às vezes é exatamente o certo.
 
-51
-00:03:27,738 --> 00:03:31,954
-A pixel art é desenhada texel por texel, de propósito;
+37
+00:02:23,173 --> 00:02:28,897
+A pixel art é desenhada texel por texel; borrar isso é destruir a obra,
 
-52
-00:03:31,954 --> 00:03:34,484
-borrar isso é destruir a obra,
-
-53
-00:03:34,484 --> 00:03:40,808
+38
+00:02:28,897 --> 00:02:35,029
 então jogos de estilo retrô amostram com o mais próximo e mantêm cada pixel duro
 
-54
-00:03:40,808 --> 00:03:41,651
+39
+00:02:35,029 --> 00:02:35,847
 e honesto.
 
-55
-00:03:41,651 --> 00:03:44,755
+40
+00:02:35,847 --> 00:02:39,017
 Gráficos, mapas e interfaces também se apoiam nisso:
 
-56
-00:03:44,755 --> 00:03:50,186
+41
+00:02:39,017 --> 00:02:44,566
 uma borda desenhada com um texel de largura continua com um texel de largura,
 
-57
-00:03:50,186 --> 00:03:51,738
+42
+00:02:44,566 --> 00:02:46,151
 exatamente onde foi desenhada.
 
-58
-00:03:51,738 --> 00:03:53,825
+43
+00:02:46,151 --> 00:02:48,281
 Os dados têm a mesma necessidade.
 
-59
-00:03:53,825 --> 00:03:58,436
+44
+00:02:48,281 --> 00:02:52,911
 Uma textura que guarda rótulos — este texel é o objeto sete,
 
-60
-00:03:58,436 --> 00:04:02,279
+45
+00:02:52,911 --> 00:02:56,770
 aquele é o objeto nove — não pode ser mediada:
 
-61
-00:04:02,279 --> 00:04:06,890
-sete e nove não se mediam em um objeto oito que exista.
+46
+00:02:56,770 --> 00:03:00,629
+sete e nove não se mediam em um objeto oito.
 
-62
-00:04:06,890 --> 00:04:13,086
-O episódio 8 fez o mesmo ponto pelo outro lado: texturas de dados não são cores.
-
-63
-00:04:13,086 --> 00:04:17,839
-Onde um valor é um nome ou uma medida, e não uma cor,
-
-64
-00:04:17,839 --> 00:04:21,129
-o texel mais próximo não é a resposta grosseira.
-
-65
-00:04:21,129 --> 00:04:23,846
+47
+00:03:00,629 --> 00:03:03,499
 É a única que nunca inventa.
 
-66
-00:04:24,575 --> 00:04:28,466
+48
+00:03:04,227 --> 00:03:08,184
 A minificação é onde a amostragem pontual desmorona.
 
-67
-00:04:28,466 --> 00:04:32,111
+49
+00:03:08,184 --> 00:03:11,803
 Um piso distante, uma cerca, uma página de texto:
 
-68
-00:04:32,111 --> 00:04:38,592
-um pixel da tela pode cobrir dez texels, cem, em um piso longo praticamente todos —
+50
+00:03:11,803 --> 00:03:15,825
+um pixel da tela pode cobrir dez texels, cem —
 
-69
-00:04:38,592 --> 00:04:43,858
+51
+00:03:15,825 --> 00:03:21,053
 e a cor honesta é alguma média de tudo o que ele cobre.
 
-70
-00:04:43,858 --> 00:04:48,047
+52
+00:03:21,053 --> 00:03:25,306
 A amostragem pontual escolhe um, aquele cujo centro cair mais perto,
 
-71
-00:04:48,047 --> 00:04:54,521
+53
+00:03:25,306 --> 00:03:31,879
 e conforme a câmera deriva, o vencedor muda de pixel em pixel e de quadro em quadro.
 
-72
-00:04:54,521 --> 00:04:56,640
-A superfície cintila.
-
-73
-00:04:56,640 --> 00:04:58,662
+54
+00:03:31,879 --> 00:03:33,575
 O detalhe fino rasteja.
 
-74
-00:04:58,662 --> 00:05:03,313
+55
+00:03:33,575 --> 00:03:37,896
 Os padrões regulares sofrem mais que todos: um tabuleiro de xadrez,
 
-75
-00:05:03,313 --> 00:05:04,581
-um tecido listrado,
+56
+00:03:37,896 --> 00:03:43,396
+um tecido listrado, desaba em ondas falsas que não pertencem a nenhuma textura —
 
-76
-00:05:04,581 --> 00:05:10,923
-desaba em amplas ondas falsas que não pertencem a nenhuma textura — só à amostragem.
+57
+00:03:43,396 --> 00:03:44,575
+só à amostragem.
 
-77
-00:05:10,923 --> 00:05:16,618
+58
+00:03:44,575 --> 00:03:49,901
 A imagem não está borrada; ela está mentindo, de forma diferente a cada quadro.
 
-78
-00:05:16,618 --> 00:05:19,509
-E aqui está a reviravolta: de longe,
-
-79
-00:05:19,509 --> 00:05:23,227
-o método barato nem sequer é confiável em velocidade.
-
-80
-00:05:23,227 --> 00:05:27,443
-Os pixels vizinhos pousam em texels espalhados por toda a textura,
-
-81
-00:05:27,443 --> 00:05:31,659
-então as buscas saltam em vez de varrer, os caches erram,
-
-82
-00:05:31,659 --> 00:05:34,725
-e a amostragem pontual pode acabar menos eficiente
-
-83
-00:05:34,725 --> 00:05:37,792
-que os métodos com mipmaps construídos para substituí-la.
-
-84
-00:05:37,792 --> 00:05:43,356
+59
+00:03:49,901 --> 00:03:55,324
 Então a resposta mais simples falha nas duas pontas — blocos de perto,
 
-85
-00:05:43,356 --> 00:05:44,640
+60
+00:03:55,324 --> 00:03:56,575
 cintilação de longe.
 
-86
-00:05:44,640 --> 00:05:47,891
+61
+00:03:56,575 --> 00:03:59,785
 O próximo episódio conserta primeiro a ponta próxima:
 
-87
-00:05:47,891 --> 00:05:49,923
+62
+00:03:59,785 --> 00:04:01,792
 ele suaviza a própria consulta.

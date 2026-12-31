@@ -1,351 +1,299 @@
 1
-00:00:00,000 --> 00:00:03,224
+00:00:00,000 --> 00:00:03,210
 Mettiti su una pista, un'autostrada, un pavimento piastrellato,
 
 2
-00:00:03,224 --> 00:00:05,239
+00:00:03,210 --> 00:00:05,217
 e guarda lungo di essa.
 
 3
-00:00:05,239 --> 00:00:08,989
-Vicino ai tuoi piedi la texture è enorme;
+00:00:05,217 --> 00:00:08,433
+Ai tuoi piedi la texture è enorme;
 
 4
-00:00:08,989 --> 00:00:12,739
+00:00:08,433 --> 00:00:12,109
 all'orizzonte è schiacciata in una manciata di pixel.
 
 5
-00:00:12,739 --> 00:00:14,545
+00:00:12,109 --> 00:00:14,092
 Nello spazio della texture,
 
 6
-00:00:14,545 --> 00:00:19,513
-un pixel dello schermo là fuori copre un'impronta come un'ombra allungata:
+00:00:14,092 --> 00:00:19,544
+un pixel dello schermo copre un'impronta come un'ombra allungata: corta attraverso,
 
 7
-00:00:19,513 --> 00:00:22,674
-corta attraverso, enormemente lunga lungo la vista.
+00:00:19,544 --> 00:00:22,022
+enormemente lunga lungo la vista.
 
 8
-00:00:22,674 --> 00:00:28,478
+00:00:22,022 --> 00:00:28,065
 La texture è ridotta forte in una direzione e appena nell'altra.
 
 9
-00:00:28,478 --> 00:00:31,851
+00:00:28,065 --> 00:00:31,413
 Tutto in questa sezione finora filtra isotropicamente —
 
 10
-00:00:31,851 --> 00:00:35,645
-ugualmente in tutte le direzioni, da mappe quadrate —
+00:00:31,413 --> 00:00:33,924
+ugualmente in tutte le direzioni —
 
 11
-00:00:35,645 --> 00:00:40,283
-e su questa superficie il quadrato è semplicemente la forma sbagliata.
+00:00:33,924 --> 00:00:38,109
+e su questa superficie il quadrato è la forma sbagliata.
 
 12
-00:00:40,283 --> 00:00:43,075
+00:00:38,109 --> 00:00:40,809
 Scegli il livello mip per la direzione lunga,
 
 13
-00:00:43,075 --> 00:00:46,913
+00:00:40,809 --> 00:00:44,522
 e le marcature attraverso la strada si sfocano in una zuppa.
 
 14
-00:00:46,913 --> 00:00:51,636
+00:00:44,522 --> 00:00:49,020
 Sceglilo per la direzione corta, e la superficie della strada scintilla,
 
 15
-00:00:51,636 --> 00:00:53,783
+00:00:49,020 --> 00:00:51,065
 sotto-mediata lungo la sua lunghezza.
 
 16
-00:00:53,783 --> 00:00:58,852
-Le strade e le piste sono dove il filtraggio delle texture viene giudicato,
-
-17
-00:00:58,852 --> 00:01:03,141
-e i filtri quadrati vi falliscono in entrambe le direzioni insieme.
-
-18
-00:01:03,141 --> 00:01:09,926
+00:00:51,065 --> 00:00:57,678
 La parola per la situazione si rivela essere la parola per la cura: anisotropia —
 
-19
-00:01:09,926 --> 00:01:11,283
+17
+00:00:57,678 --> 00:00:59,000
 la direzione conta.
 
-20
-00:01:11,283 --> 00:01:13,174
+18
+00:00:59,000 --> 00:01:00,935
 Un'impronta dieci volte più lunga
 
-21
-00:01:13,174 --> 00:01:16,957
+19
+00:01:00,935 --> 00:01:04,804
 che larga non è un problema di quadrato più piccolo.
 
-22
-00:01:16,957 --> 00:01:19,087
+20
+00:01:04,804 --> 00:01:07,087
 È un problema di un'altra forma.
 
-23
-00:01:19,435 --> 00:01:24,286
+21
+00:01:07,348 --> 00:01:12,178
 Il filtraggio anisotropico — non lo stesso in tutte le direzioni;
 
+22
+00:01:12,178 --> 00:01:16,131
+il nome è la definizione — risponde campionando l'impronta.
+
+23
+00:01:16,131 --> 00:01:19,167
+Invece di una consultazione a un livello,
+
 24
-00:01:24,286 --> 00:01:28,696
-il nome è la definizione — risponde campionando l'impronta stessa.
+00:01:19,167 --> 00:01:23,504
+l'hardware dispone una fila di sonde lungo l'asse lungo dell'impronta,
 
 25
-00:01:28,696 --> 00:01:35,031
-Invece di una consultazione a un livello, l'hardware dispone una fila di campioni,
+00:01:23,504 --> 00:01:25,239
+seguendo il suo orientamento.
 
 26
-00:01:35,031 --> 00:01:37,468
-sonde, lungo l'asse lungo dell'impronta,
+00:01:25,239 --> 00:01:28,647
+Ogni sonda è un campione mip filtrato —
 
 27
-00:01:37,468 --> 00:01:40,392
-seguendo l'orientamento che la superficie presenta.
-
-28
-00:01:40,392 --> 00:01:44,321
-Ogni sonda è essa stessa un campione mip filtrato —
-
-29
-00:01:44,321 --> 00:01:47,071
+00:01:28,647 --> 00:01:31,630
 tipicamente il campione trilineare dell'ultimo episodio —
 
-30
-00:01:47,071 --> 00:01:51,000
+28
+00:01:31,630 --> 00:01:35,891
 e il colore del pixel è assemblato da tutte loro.
 
-31
-00:01:51,000 --> 00:01:53,478
+29
+00:01:35,891 --> 00:01:38,319
 Quell'assemblaggio ha un nome: assemblaggio dell'impronta,
 
-32
-00:01:53,478 --> 00:01:57,195
+30
+00:01:38,319 --> 00:01:41,961
 la costruzione di un risultato di filtro da sonde
 
-33
-00:01:57,195 --> 00:02:01,739
+31
+00:01:41,961 --> 00:01:46,413
 che riempiono la forma proiettata del pixel nello spazio della texture.
 
+32
+00:01:46,413 --> 00:01:48,919
+Il dettaglio attraverso la strada sopravvive:
+
+33
+00:01:48,919 --> 00:01:54,348
+lungo la direzione che ha dettaglio le sonde siedono a un livello fine.
+
 34
-00:02:01,739 --> 00:02:05,786
-Il dettaglio attraverso la strada sopravvive, perché lungo la direzione
+00:01:54,348 --> 00:01:59,909
+Lo scintillio muore: lungo la direzione schiacciata le sonde mediano molti texel —
 
 35
-00:02:05,786 --> 00:02:10,239
-che ha ancora dettaglio le sonde siedono a un livello fine.
+00:01:59,909 --> 00:02:06,326
+la media che la riduzione ha sempre voluto, mirata lungo l'asse che ne ha bisogno.
 
 36
-00:02:10,239 --> 00:02:11,537
-Lo scintillio muore,
+00:02:06,326 --> 00:02:10,348
+La fila non deve correre lungo gli assi propri della texture:
 
 37
-00:02:11,537 --> 00:02:16,729
-perché lungo la direzione schiacciata le sonde insieme mediano molti texel —
-
-38
-00:02:16,729 --> 00:02:20,190
-la media che la riduzione ha sempre voluto,
-
-39
-00:02:20,190 --> 00:02:23,652
-finalmente mirata lungo l'asse che ne ha bisogno.
-
-40
-00:02:23,652 --> 00:02:28,587
-Il filtro, finalmente, ha la stessa forma della cosa che filtra.
-
-41
-00:02:28,587 --> 00:02:32,609
-Né la fila deve correre lungo gli assi propri della texture:
-
-42
-00:02:32,609 --> 00:02:36,997
+00:02:10,348 --> 00:02:14,736
 inclina la superficie in diagonale e le sonde si inclinano con essa,
 
-43
-00:02:36,997 --> 00:02:38,826
+38
+00:02:14,736 --> 00:02:16,565
 seguendo l'impronta invece della griglia.
 
+39
+00:02:16,957 --> 00:02:21,648
+Quanto allungata un'impronta l'hardware inseguirà è un'impostazione: due a uno,
+
+40
+00:02:21,648 --> 00:02:25,870
+quattro a uno, otto a uno, sedici a uno.
+
+41
+00:02:25,870 --> 00:02:29,323
+Il numero è l'allungamento massimo che il filtro gestisce:
+
+42
+00:02:29,323 --> 00:02:34,312
+un'impostazione di quattro a uno affina superfici due volte più oblique di quanto
+
+43
+00:02:34,312 --> 00:02:35,848
+due a uno possa.
+
 44
-00:02:39,217 --> 00:02:42,489
-Quanto allungata un'impronta l'hardware inseguirà è un'impostazione,
+00:02:35,848 --> 00:02:40,957
+Sedici a uno è dove la manopola si ferma sull'hardware consumer — il soffitto.
 
 45
-00:02:42,489 --> 00:02:49,500
-citata come rapporto: due a uno, quattro a uno, otto a uno, sedici a uno.
-
-46
-00:02:49,500 --> 00:02:53,145
-Il numero è l'allungamento massimo che il filtro gestisce —
-
-47
-00:02:53,145 --> 00:02:57,519
-un'impostazione di quattro a uno continua ad affinare superfici due volte più
-
-48
-00:02:57,519 --> 00:03:00,434
-oblique di quanto due a uno possa gestire.
-
-49
-00:03:00,434 --> 00:03:05,364
-Sedici a uno è dove la manopola si ferma sull'hardware consumer,
-
-50
-00:03:05,364 --> 00:03:08,500
-il soffitto che le API grafiche espongono.
-
-51
-00:03:08,500 --> 00:03:11,500
-I rendimenti diminuiscono in entrambe le direzioni.
-
-52
-00:03:11,500 --> 00:03:15,690
+00:02:40,957 --> 00:02:44,697
 Solo una minoranza di pixel — quelli distanti, radenti,
 
-53
-00:03:15,690 --> 00:03:19,415
+46
+00:02:44,697 --> 00:02:48,022
 spesso meno di un decimo del fotogramma —
 
-54
-00:03:19,415 --> 00:03:23,605
+47
+00:02:48,022 --> 00:02:51,762
 sono allungati abbastanza da aver bisogno dei rapporti alti,
 
-55
-00:03:23,605 --> 00:03:27,795
-quindi ogni raddoppio dell'impostazione affina visibilmente meno pixel del
+48
+00:02:51,762 --> 00:02:55,087
+quindi ogni raddoppio affina meno pixel del precedente.
 
-56
-00:03:27,795 --> 00:03:28,260
-precedente.
-
-57
-00:03:28,260 --> 00:03:34,112
+49
+00:02:55,087 --> 00:03:00,603
 E il conto è reale: a sedici a uno, con sonde trilineari,
 
-58
-00:03:34,112 --> 00:03:38,500
+50
+00:03:00,603 --> 00:03:04,740
 un singolo pixel può costare centoventotto letture di texel.
 
-59
-00:03:38,500 --> 00:03:44,544
+51
+00:03:04,740 --> 00:03:09,789
 Il filtraggio anisotropico è una funzione di larghezza di banda con i vestiti di una
 
-60
-00:03:44,544 --> 00:03:48,171
-funzione di qualità — ammorbidita in pratica dalle cache,
+52
+00:03:09,789 --> 00:03:13,828
+funzione di qualità — ammorbidita in pratica dalle cache e dal fatto
 
-61
-00:03:48,171 --> 00:03:52,603
-dalla compressione delle texture, e dal semplice fatto che da vicino,
+53
+00:03:13,828 --> 00:03:16,522
+che da vicino nessuna superficie ne ha bisogno.
 
-62
-00:03:52,603 --> 00:03:55,826
-sotto ingrandimento, nessuna superficie ne ha affatto bisogno.
-
-63
-00:03:55,826 --> 00:04:00,601
-È anche la rara impostazione che si consiglia ai giocatori di forzare globalmente,
-
-64
-00:04:00,601 --> 00:04:03,171
-nel driver, per tutto in una volta:
-
-65
-00:04:03,171 --> 00:04:07,946
-il costo cade su una larghezza di banda che l'hardware ha da vendere,
-
-66
-00:04:07,946 --> 00:04:13,087
-e il beneficio cade esattamente dove l'occhio sta già guardando — lungo la strada.
-
-67
-00:04:13,391 --> 00:04:14,761
+54
+00:03:16,870 --> 00:03:18,261
 Questo è l'insieme.
 
-68
-00:04:14,761 --> 00:04:17,416
+55
+00:03:18,261 --> 00:03:21,149
 Il campionamento puntuale prende il texel più vicino,
 
-69
-00:04:17,416 --> 00:04:21,065
-e accetta i blocchi da vicino e lo scintillio da lontano.
+56
+00:03:21,149 --> 00:03:24,761
+accettando i blocchi da vicino e lo scintillio da lontano.
 
-70
-00:04:21,065 --> 00:04:26,913
-Il bilineare media i quattro texel intorno al punto, e liscia il primo piano.
+57
+00:03:24,761 --> 00:03:30,457
+Il bilineare media i quattro texel intorno al punto e liscia il primo piano.
 
-71
-00:04:26,913 --> 00:04:30,575
+58
+00:03:30,457 --> 00:03:33,894
 Il mipmapping pre-media l'intera texture in una piramide,
 
-72
-00:04:30,575 --> 00:04:34,695
+59
+00:03:33,894 --> 00:03:37,761
 così ogni distanza ha un livello che la aspetta.
 
-73
-00:04:34,695 --> 00:04:38,348
-Il trilineare miscela tra i livelli, e cancella la cucitura.
+60
+00:03:37,761 --> 00:03:42,196
+Il trilineare miscela tra i livelli e cancella la cucitura.
 
-74
-00:04:38,348 --> 00:04:41,711
-E il filtraggio anisotropico abbandona il quadrato,
+61
+00:03:42,196 --> 00:03:46,232
+Il filtraggio anisotropico abbandona il quadrato e campiona l'impronta
 
-75
-00:04:41,711 --> 00:04:47,956
-e campiona l'impronta che il pixel copre davvero, fino a sedici a uno.
+62
+00:03:46,232 --> 00:03:50,718
+che il pixel copre davvero, fino a sedici a uno.
 
-76
-00:04:47,956 --> 00:04:53,288
-Cinque filtri, una domanda, posta a cinque livelli di onestà:
+63
+00:03:50,718 --> 00:03:55,533
+Cinque filtri, una domanda, a cinque livelli di onestà:
 
-77
-00:04:53,288 --> 00:04:58,087
+64
+00:03:55,533 --> 00:04:00,348
 quali texel rappresenta questo pixel, e in che proporzione?
 
-78
-00:04:58,087 --> 00:05:02,405
-Tra loro coprono l'intera vita della texture — ingrandita, ridotta,
+65
+00:04:00,348 --> 00:04:04,436
+Tra loro coprono la vita della texture — ingrandita, ridotta,
 
-79
-00:05:02,405 --> 00:05:05,427
+66
+00:04:04,436 --> 00:04:07,298
 miscelata tra i livelli e allungata —
 
-80
-00:05:05,427 --> 00:05:11,472
+67
+00:04:07,298 --> 00:04:13,021
 e ogni impostazione di campionatore in ogni API grafica è un punto nello spazio
 
-81
-00:05:11,472 --> 00:05:13,630
+68
+00:04:13,021 --> 00:04:15,066
 che quelle cinque risposte mappano.
 
-82
-00:05:13,630 --> 00:05:16,306
+69
+00:04:15,066 --> 00:04:17,551
 Nessuno dei cinque è il filtro migliore;
 
-83
-00:05:16,306 --> 00:05:21,274
-ciascuno è la risposta migliore a una combinazione di distanza, angolo e budget,
+70
+00:04:17,551 --> 00:04:22,522
+ciascuno è la risposta migliore a una combinazione di distanza, angolo e budget —
 
-84
-00:05:21,274 --> 00:05:25,478
-ed è per questo che tutti e cinque sopravvivono nel menu.
+71
+00:04:22,522 --> 00:04:25,718
+ed è per questo che tutti e cinque sopravvivono.
 
-85
-00:05:25,478 --> 00:05:28,129
+72
+00:04:25,718 --> 00:04:28,349
 La tecnica è un'impostazione standard, regolabile dall'utente,
 
-86
-00:05:28,129 --> 00:05:31,915
+73
+00:04:28,349 --> 00:04:32,108
 sulle schede grafiche dalla fine degli anni mille novecento novanta,
 
-87
-00:05:31,915 --> 00:05:34,565
+74
+00:04:32,108 --> 00:04:34,740
 il che è il suo stesso verdetto.
 
-88
-00:05:34,565 --> 00:05:38,521
+75
+00:04:34,740 --> 00:04:38,783
 Ma campionare una texture è solo metà della storia dell'aliasing.

@@ -1,407 +1,307 @@
 1
-00:00:10,000 --> 00:00:11,761
+00:00:10,000 --> 00:00:11,565
 In nineteen eighty-three,
 
 2
-00:00:11,761 --> 00:00:15,283
+00:00:11,565 --> 00:00:14,891
 a researcher named Lance Williams published a paper called
 
 3
-00:00:15,283 --> 00:00:16,913
+00:00:14,891 --> 00:00:16,804
 Pyramidal Parametrics,
 
 4
-00:00:16,913 --> 00:00:21,326
+00:00:16,804 --> 00:00:20,978
 and gave texture filtering the structure it still uses.
 
 5
-00:00:21,326 --> 00:00:24,804
+00:00:20,978 --> 00:00:24,239
 His idea: do not store one texture.
 
 6
-00:00:24,804 --> 00:00:26,500
+00:00:24,239 --> 00:00:25,957
 Store a pyramid.
 
 7
-00:00:26,500 --> 00:00:30,565
+00:00:25,957 --> 00:00:30,457
 The levels are called mips, from the Latin multum in parvo —
 
 8
-00:00:30,565 --> 00:00:32,174
+00:00:30,457 --> 00:00:32,022
 much in little.
 
 9
-00:00:32,174 --> 00:00:36,196
+00:00:32,022 --> 00:00:35,826
 Level zero is the texture itself, full size.
 
 10
-00:00:36,196 --> 00:00:40,413
+00:00:35,826 --> 00:00:39,957
 Level one is the same picture at half width and half height,
 
 11
-00:00:40,413 --> 00:00:44,413
-each of its texels the average of a two by two block of the level
+00:00:39,957 --> 00:00:44,500
+each texel the average of a two by two block of the level above.
 
 12
-00:00:44,413 --> 00:00:45,457
-above.
+00:00:44,500 --> 00:00:46,717
+Level two halves it again, and
 
 13
-00:00:45,457 --> 00:00:48,761
-Level two halves it again, and so on down:
+00:00:46,717 --> 00:00:51,087
+so on down to a single texel holding the average of the entire
 
 14
-00:00:48,761 --> 00:00:52,913
-a two hundred fifty-six texel texture runs two fifty-six,
+00:00:51,087 --> 00:00:52,152
+image.
 
 15
-00:00:52,913 --> 00:00:57,457
-one twenty-eight, sixty-four, thirty-two, sixteen, eight, four,
-
-16
-00:00:57,457 --> 00:00:57,587
-two —
-
-17
-00:00:57,587 --> 00:01:03,304
-and ends at a single texel holding the average of the entire image.
-
-18
-00:01:03,304 --> 00:01:07,587
+00:00:52,152 --> 00:00:56,283
 Every level is prefiltered: the averaging is done once,
 
-19
-00:01:07,587 --> 00:01:11,522
+16
+00:00:56,283 --> 00:01:00,630
 when the texture is made, not per pixel per frame.
 
-20
-00:01:11,522 --> 00:01:14,804
-The paper's own summary calls it a prefiltering
+17
+00:01:00,630 --> 00:01:04,826
+Williams's promise was precisely the failure we left behind:
 
-21
-00:01:14,804 --> 00:01:16,717
-and sampling geometry —
+18
+00:01:04,826 --> 00:01:06,087
+prefilter the texture,
 
-22
-00:01:16,717 --> 00:01:20,587
-a way of settling the texture question at every scale in
-
-23
-00:01:20,587 --> 00:01:24,478
-advance, before the first frame is ever drawn.
-
-24
-00:01:24,478 --> 00:01:28,261
-Williams's promise for the pyramid was precisely the failure
-
-25
-00:01:28,261 --> 00:01:31,065
-we left behind: prefilter the texture,
-
-26
-00:01:31,065 --> 00:01:34,957
+19
+00:01:06,087 --> 00:01:09,913
 and a distant surface has something honest to sample.
 
-27
-00:01:35,304 --> 00:01:38,217
+20
+00:01:10,261 --> 00:01:12,718
 A second set of pictures sounds expensive,
 
-28
-00:01:38,217 --> 00:01:41,500
+21
+00:01:12,718 --> 00:01:16,370
 and the arithmetic is kinder than it sounds.
 
-29
-00:01:41,500 --> 00:01:45,456
+22
+00:01:16,370 --> 00:01:20,457
 Each level holds a quarter of the texels of the one above it —
 
-30
-00:01:45,456 --> 00:01:47,434
+23
+00:01:20,457 --> 00:01:22,239
 half in each direction.
 
-31
-00:01:47,434 --> 00:01:51,478
+24
+00:01:22,239 --> 00:01:26,370
 Add the whole staircase: a quarter, plus a sixteenth,
 
-32
-00:01:51,478 --> 00:01:54,543
+25
+00:01:26,370 --> 00:01:28,957
 plus a sixty-fourth, shrinking forever,
 
-33
-00:01:54,543 --> 00:01:58,478
+26
+00:01:28,957 --> 00:01:33,522
 and the sum settles at exactly one third.
 
-34
-00:01:58,478 --> 00:02:02,456
+27
+00:01:33,522 --> 00:01:37,065
 A mipmapped texture costs a third more memory than the bare
 
-35
-00:02:02,456 --> 00:02:04,543
-texture — thirty-three percent,
+28
+00:01:37,065 --> 00:01:40,826
+texture — thirty-three percent — and in exchange,
 
-36
-00:02:04,543 --> 00:02:07,826
-the figure quoted wherever the technique is taught —
-
-37
-00:02:07,826 --> 00:02:09,195
-and in exchange,
-
-38
-00:02:09,195 --> 00:02:13,978
+29
+00:01:40,826 --> 00:01:45,544
 every size the texture will ever be drawn at already exists,
 
-39
-00:02:13,978 --> 00:02:14,847
+30
+00:01:45,544 --> 00:01:47,109
 pre-averaged.
 
-40
-00:02:14,847 --> 00:02:17,826
-On the two hundred fifty-six example,
-
-41
-00:02:17,826 --> 00:02:21,282
-eight smaller copies ride along with the original,
-
-42
-00:02:21,282 --> 00:02:25,391
-and together they still cost only that extra third.
-
-43
-00:02:25,391 --> 00:02:28,065
+31
+00:01:47,109 --> 00:01:49,696
 The levels are usually generated automatically
 
-44
-00:02:28,065 --> 00:02:31,434
+32
+00:01:49,696 --> 00:01:53,891
 when a texture is uploaded, by successive averaging,
 
-45
-00:02:31,434 --> 00:02:35,326
-though more sophisticated generators exist,
+33
+00:01:53,891 --> 00:01:57,218
+though more sophisticated generators exist.
 
-46
-00:02:35,326 --> 00:02:38,521
-and the difference matters for picky content.
+34
+00:01:57,218 --> 00:02:00,739
+And the single texel at the top is no joke:
 
-47
-00:02:38,521 --> 00:02:42,434
-And the single texel at the top is no joke entry:
-
-48
-00:02:42,434 --> 00:02:46,456
+35
+00:02:00,739 --> 00:02:04,826
 a texture seen from far enough away is, correctly,
 
-49
-00:02:46,456 --> 00:02:48,369
-its own average color,
+36
+00:02:04,826 --> 00:02:08,935
+its own average color, and the pyramid keeps that color ready.
 
-50
-00:02:48,369 --> 00:02:51,043
-and the pyramid simply keeps that color ready.
+37
+00:02:09,217 --> 00:02:13,087
+The hardware picks the level where one texel is about one
 
-51
-00:02:51,348 --> 00:02:55,261
-At sampling time the hardware picks the level where one texel is
+38
+00:02:13,087 --> 00:02:17,695
+pixel — the level whose texel size matches the footprint this pixel
 
-52
-00:02:55,261 --> 00:02:56,870
-about one pixel —
+39
+00:02:17,695 --> 00:02:18,847
+covers.
 
-53
-00:02:56,870 --> 00:03:00,805
-the level whose texel size matches the footprint this pixel
+40
+00:02:18,847 --> 00:02:21,760
+It can tell by watching the texture coordinates:
 
-54
-00:03:00,805 --> 00:03:02,805
-covers on the surface.
-
-55
-00:03:02,805 --> 00:03:06,305
-It can tell, because it watches the texture coordinates:
-
-56
-00:03:06,305 --> 00:03:10,826
+41
+00:02:21,760 --> 00:02:26,347
 how fast they change from one screen pixel to the next is exactly
 
-57
-00:03:10,826 --> 00:03:14,305
+42
+00:02:26,347 --> 00:02:29,978
 how much texture each pixel strides across.
 
-58
-00:03:14,305 --> 00:03:18,522
+43
+00:02:29,978 --> 00:02:34,087
 Fast change means deep minification and a small level;
 
-59
-00:03:18,522 --> 00:03:21,957
+44
+00:02:34,087 --> 00:02:37,000
 slow change keeps the sample near level zero.
 
-60
-00:03:21,957 --> 00:03:24,218
-Put numbers on it:
+45
+00:02:37,000 --> 00:02:41,065
+A two hundred fifty-six texel texture drawn into a forty by
 
-61
-00:03:24,218 --> 00:03:27,652
-a two hundred fifty-six texel texture drawn into a forty by
-
-62
-00:03:27,652 --> 00:03:31,870
+46
+00:02:41,065 --> 00:02:45,760
 forty patch of screen is served by the thirty-two by thirty-two
 
-63
-00:03:31,870 --> 00:03:34,152
-level, slightly magnified —
+47
+00:02:45,760 --> 00:02:48,260
+level, slightly magnified.
 
-64
-00:03:34,152 --> 00:03:38,305
-or by a blend of the sixty-four and thirty-two levels,
-
-65
-00:03:38,305 --> 00:03:41,152
-a refinement that gets the next episode.
-
-66
-00:03:41,152 --> 00:03:45,718
+48
+00:02:48,260 --> 00:02:52,413
 Either way, the texels a pixel touches stay few and fixed,
 
-67
-00:03:45,718 --> 00:03:49,261
+49
+00:02:52,413 --> 00:02:56,543
 where unaided minification might have needed all sixty-five
 
-68
-00:03:49,261 --> 00:03:50,022
+50
+00:02:56,543 --> 00:02:57,782
 thousand.
 
-69
-00:03:50,022 --> 00:03:55,761
-The choice is made per pixel, silently, millions of times a frame:
+51
+00:02:57,782 --> 00:03:01,826
+The choice is made per pixel, millions of times a frame:
 
-70
-00:03:55,761 --> 00:03:60,000
+52
+00:03:01,826 --> 00:03:05,782
 two pixels side by side on a sloping floor can legitimately
 
-71
-00:03:60,000 --> 00:04:02,652
+53
+00:03:05,782 --> 00:03:08,282
 read different levels, and do.
 
-72
-00:04:02,652 --> 00:04:05,174
+54
+00:03:08,282 --> 00:03:10,608
 The second win is quieter:
 
-73
-00:04:05,174 --> 00:04:08,544
-neighboring pixels now fetch neighboring texels out of one
+55
+00:03:10,608 --> 00:03:13,652
+neighboring pixels fetch neighboring texels out of one
 
-74
-00:04:08,544 --> 00:04:13,565
+56
+00:03:13,652 --> 00:03:18,413
 small level, so the cache works the way caches want to work.
 
-75
-00:04:13,565 --> 00:04:17,348
+57
+00:03:18,413 --> 00:03:21,913
 The pyramid is as much a memory layout as an image trick.
 
-76
-00:04:17,783 --> 00:04:21,522
+58
+00:03:22,217 --> 00:03:25,913
 With mipmaps the distant floor stops shimmering:
 
-77
-00:04:21,522 --> 00:04:25,783
+59
+00:03:25,913 --> 00:03:30,108
 each pixel reads a pre-averaged texture at its own scale,
 
-78
-00:04:25,783 --> 00:04:29,000
-so the color holds still as the camera moves.
+60
+00:03:30,108 --> 00:03:32,369
+so the color holds still.
 
-79
-00:04:29,000 --> 00:04:33,653
+61
+00:03:32,369 --> 00:03:36,934
 But the pyramid trades the old artifact for a subtler one.
 
-80
-00:04:33,653 --> 00:04:37,305
+62
+00:03:36,934 --> 00:03:40,587
 Levels are discrete — a staircase, not a ramp —
 
-81
-00:04:37,305 --> 00:04:39,761
+63
+00:03:40,587 --> 00:03:43,174
 while distance is continuous.
 
-82
-00:04:39,761 --> 00:04:43,522
+64
+00:03:43,174 --> 00:03:46,674
 Walk toward a textured floor and the surface crosses,
 
-83
-00:04:43,522 --> 00:04:45,174
+65
+00:03:46,674 --> 00:03:48,152
 one after another,
 
-84
-00:04:45,174 --> 00:04:48,696
+66
+00:03:48,152 --> 00:03:51,782
 the depths where the hardware hands over from one level to the
 
-85
-00:04:48,696 --> 00:04:49,609
+67
+00:03:51,782 --> 00:03:52,108
 next.
 
-86
-00:04:49,609 --> 00:04:53,022
+68
+00:03:52,108 --> 00:03:56,021
 At each handover the sharpness steps:
 
-87
-00:04:53,022 --> 00:04:56,131
+69
+00:03:56,021 --> 00:03:58,674
 the texture is suddenly one notch softer,
 
-88
-00:04:56,131 --> 00:04:58,870
-everywhere along a line across the floor,
+70
+00:03:58,674 --> 00:04:01,782
+everywhere along a line across the floor.
 
-89
-00:04:58,870 --> 00:05:01,544
-all at the same distance from you.
-
-90
-00:05:01,544 --> 00:05:04,957
-Sample within each level the ways this section has built
-
-91
-00:05:04,957 --> 00:05:08,370
-so far — nearest, or bilinear —
-
-92
-00:05:08,370 --> 00:05:12,957
-and those steps show as visible bands, one per level,
-
-93
-00:05:12,957 --> 00:05:15,544
-marching through the scene as you move.
-
-94
-00:05:15,544 --> 00:05:19,087
+71
+00:04:01,782 --> 00:04:05,478
 It is worst exactly where the pyramid should shine:
 
-95
-00:05:19,087 --> 00:05:23,826
+72
+00:04:05,478 --> 00:04:09,956
 the long floor, the road, the wall receding in perspective —
 
-96
-00:05:23,826 --> 00:05:24,522
-the surfaces
+73
+00:04:09,956 --> 00:04:13,782
+surfaces that cross every level in a single view,
 
-97
-00:05:24,522 --> 00:05:29,805
-that cross every level in a single view wear one band per level,
+74
+00:04:13,782 --> 00:04:18,434
+wearing one band per level, like contour lines on a map.
 
-98
-00:05:29,805 --> 00:05:32,326
-like contour lines on a map.
-
-99
-00:05:32,326 --> 00:05:33,870
+75
+00:04:18,434 --> 00:04:20,152
 The shimmer is gone.
 
-100
-00:05:33,870 --> 00:05:38,305
-In its place stands a seam with a regular address.
-
-101
-00:05:38,305 --> 00:05:42,218
+76
+00:04:20,152 --> 00:04:23,782
 Blending that seam away takes one more interpolation —
 
-102
-00:05:42,218 --> 00:05:44,457
+77
+00:04:23,782 --> 00:04:26,434
 this time, between the levels themselves.

@@ -1,347 +1,279 @@
 1
-00:00:00,000 --> 00:00:06,522
+00:00:00,000 --> 00:00:06,391
 El filtrado trilineal existe por una vergüenza específica: la banda.
 
 2
-00:00:06,522 --> 00:00:11,696
-Toma el suelo del episodio anterior: con mipmaps, bilineal dentro de cada nivel.
+00:00:06,391 --> 00:00:11,543
+El suelo del episodio anterior: con mipmaps, bilineal dentro de cada nivel.
 
 3
-00:00:11,696 --> 00:00:13,978
+00:00:11,543 --> 00:00:13,478
 Cerca de la cámara es nítido.
 
 4
-00:00:13,978 --> 00:00:16,761
+00:00:13,478 --> 00:00:16,435
 Lejos es suave, correctamente.
 
 5
-00:00:16,761 --> 00:00:18,328
+00:00:16,435 --> 00:00:18,048
 Pero entre los dos,
 
 6
-00:00:18,328 --> 00:00:23,812
-exactamente a la distancia donde el hardware entrega de un nivel mip al siguiente,
+00:00:18,048 --> 00:00:23,290
+a la distancia donde el hardware entrega de un nivel mip al siguiente,
 
 7
-00:00:23,812 --> 00:00:25,770
-la calidad cambia de golpe:
+00:00:23,290 --> 00:00:27,725
+la calidad cambia de golpe: una línea visible cruza la superficie,
 
 8
-00:00:25,770 --> 00:00:30,471
-una línea visible cruza la superficie donde la textura baja un peldaño,
+00:00:27,725 --> 00:00:33,370
+y cuando te mueves, la línea se mueve contigo, como una línea de marea.
 
 9
-00:00:30,471 --> 00:00:33,996
-y cuando te mueves, la línea se mueve contigo,
-
-10
-00:00:33,996 --> 00:00:37,130
-barriendo el mundo como una línea de marea.
-
-11
-00:00:37,130 --> 00:00:39,543
-Nada está mal en ninguna de las dos regiones.
-
-12
-00:00:39,543 --> 00:00:43,391
+00:00:33,370 --> 00:00:37,000
 El artefacto vive enteramente en la transición.
 
-13
-00:00:43,391 --> 00:00:47,421
+10
+00:00:37,000 --> 00:00:41,095
 Los niveles mip son una escalera; la distancia es una rampa;
 
-14
-00:00:47,421 --> 00:00:53,283
-y el ojo es muy bueno encontrando el borde donde una escalera finge ser una rampa.
+11
+00:00:41,095 --> 00:00:45,935
+y el ojo encuentra el borde donde una escalera finge ser una rampa.
 
-15
-00:00:53,283 --> 00:00:57,328
+12
+00:00:45,935 --> 00:00:50,359
 Cada filtro hasta ahora en esta sección ha suavizado una elección
 
+13
+00:00:50,359 --> 00:00:55,587
+que antes era un salto: de téxel a téxel, en el Episodio 103.
+
+14
+00:00:55,587 --> 00:01:00,092
+Quédate quieto y la línea puede esconderse dentro del detalle de la textura;
+
+15
+00:01:00,092 --> 00:01:05,289
+en el momento en que la cámara se mueve —un lento avance— las bandas reptan,
+
 16
-00:00:57,328 --> 00:01:02,109
-que antes era un salto: de téxel a téxel, en el Episodio 95.
+00:01:05,289 --> 00:01:07,022
+imposibles de dejar de ver.
 
 17
-00:01:02,109 --> 00:01:05,087
-El nivel es el salto que queda.
-
-18
-00:01:05,087 --> 00:01:06,137
-Quédate perfectamente quieto
-
-19
-00:01:06,137 --> 00:01:10,339
-y la línea puede esconderse dentro del propio detalle de la textura;
-
-20
-00:01:10,339 --> 00:01:15,241
-en el momento en que la cámara respira —un lento avance, una deriva panorámica—
-
-21
-00:01:15,241 --> 00:01:21,543
-las bandas reptan, y un artefacto que repta es uno que el ojo no puede dejar de ver.
-
-22
-00:01:21,826 --> 00:01:27,250
+00:01:07,391 --> 00:01:12,660
 La solución trata el nivel como el bilineal trató el téxel: no como una elección,
 
-23
-00:01:27,250 --> 00:01:28,696
+18
+00:01:12,660 --> 00:01:14,065
 sino como un peso.
 
-24
-00:01:28,696 --> 00:01:33,518
-El hardware ya calcula un nivel continuo para cada píxel:
+19
+00:01:14,065 --> 00:01:18,340
+El hardware calcula un nivel continuo para cada píxel:
 
-25
-00:01:33,518 --> 00:01:39,304
-una posición fraccionaria entre dos niveles vecinos; llámalo nivel tres punto seis.
+20
+00:01:18,340 --> 00:01:23,565
+una posición fraccionaria entre dos niveles vecinos; llámalo tres punto seis.
 
-26
-00:01:39,304 --> 00:01:42,630
+21
+00:01:23,565 --> 00:01:27,152
 El filtrado trilineal simplemente honra la fracción.
 
-27
-00:01:42,630 --> 00:01:47,987
+22
+00:01:27,152 --> 00:01:33,152
 Ejecuta la consulta bilineal en el nivel inferior: nivel tres, cuatro téxeles,
 
-28
-00:01:47,987 --> 00:01:49,326
+23
+00:01:33,152 --> 00:01:34,652
 ponderados por distancia.
 
-29
-00:01:49,326 --> 00:01:54,956
+24
+00:01:34,652 --> 00:01:40,804
 Ejecuta la consulta bilineal en el nivel superior: nivel cuatro, cuatro téxeles más.
 
-30
-00:01:54,956 --> 00:01:57,695
+25
+00:01:40,804 --> 00:01:43,487
 Luego mezcla los dos resultados según la fracción:
 
-31
-00:01:57,695 --> 00:02:02,489
+26
+00:01:43,487 --> 00:01:48,181
 tres punto seis está al sesenta por ciento del camino hacia el nivel cuatro,
 
-32
-00:02:02,489 --> 00:02:07,283
-así que el color final se apoya en las dos consultas en esa proporción.
+27
+00:01:48,181 --> 00:01:51,869
+así que el color se apoya en ellos en esa proporción.
 
-33
-00:02:07,283 --> 00:02:11,435
+28
+00:01:51,869 --> 00:01:56,848
 Ocho téxeles por muestra: dos consultas bilineales y una mezcla.
 
-34
-00:02:11,435 --> 00:02:18,201
-Como la fracción se honra, una superficie que se aleja de la cámara ahora se suaviza
+29
+00:01:56,848 --> 00:02:00,897
+Una superficie que se aleja de la cámara se suaviza
 
-35
-00:02:18,201 --> 00:02:21,583
-como la distancia misma suaviza las cosas: continuamente,
+30
+00:02:00,897 --> 00:02:03,731
+como la distancia suaviza las cosas: continuamente,
 
-36
-00:02:21,583 --> 00:02:24,543
+31
+00:02:03,731 --> 00:02:06,565
 sin una dirección donde viva el cambio.
 
-37
-00:02:24,543 --> 00:02:28,952
-Ese es todo el mecanismo, y el nombre es la cuenta de sus amabilidades:
+32
+00:02:06,565 --> 00:02:12,451
+Ese es todo el mecanismo: lineal a lo largo de un eje, lineal a lo largo del otro,
 
-38
-00:02:28,952 --> 00:02:33,046
-lineal a lo largo de un eje, lineal a lo largo del otro,
+33
+00:02:12,451 --> 00:02:14,413
+lineal a través de los niveles.
 
-39
-00:02:33,046 --> 00:02:35,565
-y ahora lineal a través de los niveles.
-
-40
-00:02:35,565 --> 00:02:37,652
+34
+00:02:14,413 --> 00:02:16,739
 Tres lineales: trilineal.
 
-41
-00:02:37,870 --> 00:02:39,894
-Visto desde el lado del muestreador,
+35
+00:02:16,957 --> 00:02:21,783
+El trilineal es la esquina lejana de un menú que estuvo ahí todo el tiempo.
 
-42
-00:02:39,894 --> 00:02:44,280
-el trilineal es menos un invento que la esquina lejana de un menú
-
-43
-00:02:44,280 --> 00:02:46,305
-que estuvo ahí todo el tiempo.
-
-44
-00:02:46,305 --> 00:02:48,913
+36
+00:02:21,783 --> 00:02:24,609
 El muestreador hace tres preguntas.
 
-45
-00:02:48,913 --> 00:02:52,522
+37
+00:02:24,609 --> 00:02:28,674
 El filtro de magnificación: ¿el más cercano, o lineal?
 
-46
-00:02:52,522 --> 00:02:56,283
+38
+00:02:28,674 --> 00:02:32,500
 El filtro de minificación: ¿el más cercano, o lineal?
 
-47
-00:02:56,283 --> 00:03:02,039
+39
+00:02:32,500 --> 00:02:37,939
 Y una vez que entran los mipmaps, una tercera: cuando un píxel cae entre niveles,
 
-48
-00:03:02,039 --> 00:03:06,261
-¿saltar al nivel más cercano, o mezclar los dos más cercanos?
+40
+00:02:37,939 --> 00:02:41,566
+¿saltar al más cercano, o mezclar los dos más cercanos?
 
-49
-00:03:06,261 --> 00:03:09,272
-El más cercano o lineal, tres veces,
+41
+00:02:41,566 --> 00:02:46,935
+El más cercano o lineal, tres veces, y las combinaciones deletrean esta sección.
 
-50
-00:03:09,272 --> 00:03:12,283
-y las combinaciones deletrean toda esta sección.
-
-51
-00:03:12,283 --> 00:03:16,044
+42
+00:02:46,935 --> 00:02:50,827
 El muestreo puntual con un salto de nivel duro es una esquina.
 
-52
-00:03:16,044 --> 00:03:20,500
+43
+00:02:50,827 --> 00:02:55,348
 Bilineal dentro de un nivel, con los niveles aún saltando, es el medio.
 
-53
-00:03:20,500 --> 00:03:26,259
+44
+00:02:55,348 --> 00:03:01,237
 Lineal por dentro, lineal entre: eso es el trilineal, la esquina suave,
 
-54
-00:03:26,259 --> 00:03:32,979
+45
+00:03:01,237 --> 00:03:08,109
 y su nombre completo en OpenGL se lee como la receta: lineal mipmap lineal.
 
-55
-00:03:32,979 --> 00:03:39,180
+46
+00:03:08,109 --> 00:03:13,968
 Vulkan corta el mismo menú en un filtro y un modo mipmap: mismas elecciones,
 
-56
-00:03:39,180 --> 00:03:40,066
+47
+00:03:13,968 --> 00:03:14,805
 dos diales.
 
-57
-00:03:40,066 --> 00:03:42,283
-Dos notas al pie lo acompañan.
+48
+00:03:14,805 --> 00:03:20,074
+Más cerca que el nivel cero no hay nada con qué mezclar, así que de cerca,
 
-58
-00:03:42,283 --> 00:03:48,985
-Más cerca que el nivel cero no hay nada arriba con qué mezclar, así que de cerca,
+49
+00:03:20,074 --> 00:03:21,392
+el trilineal es bilineal.
 
-59
-00:03:48,985 --> 00:03:50,957
-el trilineal tranquilamente es bilineal.
+50
+00:03:21,392 --> 00:03:25,851
+El coste es real —ocho téxeles donde el bilineal lee cuatro—
 
-60
-00:03:50,957 --> 00:03:55,720
-Y el coste es real —ocho téxeles donde el bilineal lee cuatro—
+51
+00:03:25,851 --> 00:03:29,500
+por lo que las esquinas más baratas nunca desaparecieron.
 
-61
-00:03:55,720 --> 00:04:00,087
-por lo que las esquinas más baratas del menú nunca desaparecieron.
-
-62
-00:04:00,087 --> 00:04:05,788
-Durante una generación de juegos, el menú de calidad gráfica fue, en gran parte,
-
-63
-00:04:05,788 --> 00:04:09,046
-este menú: bilineal para velocidad, trilineal para calidad,
-
-64
-00:04:09,046 --> 00:04:12,305
-el ajuste que los jugadores aprendieron a marcar.
-
-65
-00:04:12,696 --> 00:04:15,805
+52
+00:03:29,826 --> 00:03:33,022
 Y aun así el suelo no ha terminado con nosotros.
 
-66
-00:04:15,805 --> 00:04:18,075
+53
+00:03:33,022 --> 00:03:35,405
 Cada filtro de esta sección supone
 
-67
-00:04:18,075 --> 00:04:22,615
-que la huella del píxel sobre la textura es aproximadamente un cuadrado:
+54
+00:03:35,405 --> 00:03:38,979
+que la huella del píxel es aproximadamente un cuadrado:
 
-68
-00:04:22,615 --> 00:04:27,913
-un bloque de dos por dos téxeles, un nivel mip cuadrado, una mezcla cuadrada.
+55
+00:03:38,979 --> 00:03:43,348
+un bloque de dos por dos téxeles, un nivel mip cuadrado.
 
-69
-00:04:27,913 --> 00:04:31,935
-Un suelo en ángulo rasante no ofrece cuadrados.
+56
+00:03:43,348 --> 00:03:48,119
+La perspectiva aprieta la textura a lo largo de la dirección de la vista
 
-70
-00:04:31,935 --> 00:04:37,525
-La perspectiva aprieta la textura con fuerza a lo largo de la dirección de la vista
+57
+00:03:48,119 --> 00:03:53,571
+y apenas a través de ella, así que la huella se estira en una forma larga:
 
-71
-00:04:37,525 --> 00:04:43,815
-y apenas a través de ella, así que la huella se estira en una forma larga y fina:
-
-72
-00:04:43,815 --> 00:04:46,261
+58
+00:03:53,571 --> 00:03:55,956
 muchos téxeles de largo, pocos de ancho.
 
-73
-00:04:46,261 --> 00:04:49,392
-Un filtro cuadrado debe elegir su veneno.
-
-74
-00:04:49,392 --> 00:04:53,109
+59
+00:03:55,956 --> 00:03:59,823
 Toma el nivel suficientemente fino para la dirección ancha,
 
-75
-00:04:53,109 --> 00:04:56,413
+60
+00:03:59,823 --> 00:04:03,261
 y la dirección larga brilla, hambrienta de promedio.
 
-76
-00:04:56,413 --> 00:04:59,854
+61
+00:04:03,261 --> 00:04:06,794
 Toma el nivel suficientemente grueso para la dirección larga,
 
-77
-00:04:59,854 --> 00:05:02,913
+62
+00:04:06,794 --> 00:04:09,935
 y la dirección ancha se ahoga en borrosidad.
 
-78
-00:05:02,913 --> 00:05:09,291
-En una pista, la proporción entre las dos direcciones de la huella no es dos o tres:
+63
+00:04:09,935 --> 00:04:15,462
+En una pista, la proporción no es dos o tres: llega a decenas,
 
-79
-00:05:09,291 --> 00:05:12,292
-llega a decenas, y peor hacia el horizonte,
+64
+00:04:15,462 --> 00:04:17,587
+y peor hacia el horizonte.
 
-80
-00:05:12,292 --> 00:05:16,044
-más allá de la capacidad de compromiso de cualquier cuadrado.
+65
+00:04:17,587 --> 00:04:20,646
+El trilineal, isótropo —el mismo en todas direcciones—
 
-81
-00:05:16,044 --> 00:05:19,721
-El trilineal, dócilmente isótropo —el mismo en todas direcciones—
+66
+00:04:20,646 --> 00:04:26,764
+paga ambos impuestos a la vez: un poco de brillo, cambiado por un poco de suavidad,
 
-82
-00:05:19,721 --> 00:05:25,441
-elige el compromiso y paga ambos impuestos a la vez: un poco de brillo,
-
-83
-00:05:25,441 --> 00:05:27,893
-cambiado por un poco de suavidad,
-
-84
-00:05:27,893 --> 00:05:31,979
+67
+00:04:26,764 --> 00:04:30,587
 en todas partes donde la superficie huye de la cámara.
 
-85
-00:05:31,979 --> 00:05:35,272
-La salida es dejar de exigir un cuadrado:
+68
+00:04:30,587 --> 00:04:34,120
+La salida: dejar de exigir un cuadrado —
 
-86
-00:05:35,272 --> 00:05:38,566
+69
+00:04:34,120 --> 00:04:37,652
 muestrear la huella que el píxel realmente tiene.
 
-87
-00:05:38,566 --> 00:05:40,979
+70
+00:04:37,652 --> 00:04:40,000
 Ese es el último filtro de la sección.

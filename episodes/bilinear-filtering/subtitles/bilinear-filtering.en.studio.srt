@@ -1,375 +1,279 @@
 1
-00:00:10,000 --> 00:00:13,500
+00:00:10,000 --> 00:00:13,348
 Bilinear filtering answers the lookup question with a
 
 2
-00:00:13,500 --> 00:00:14,978
+00:00:13,348 --> 00:00:14,783
 committee of four.
 
 3
-00:00:14,978 --> 00:00:18,022
-Take the four texels around the landing point —
+00:00:14,783 --> 00:00:18,739
+Take the four texels around the landing point and average them,
 
 4
-00:00:18,022 --> 00:00:22,370
-the two by two block it falls inside — and average them,
+00:00:18,739 --> 00:00:22,174
+weighted by how close the point sits to each.
 
 5
-00:00:22,370 --> 00:00:24,152
-but not evenly:
-
-6
-00:00:24,152 --> 00:00:28,522
-each texel is weighted by how close the point sits to it.
-
-7
-00:00:28,522 --> 00:00:30,587
-The rule is geometric.
-
-8
-00:00:30,587 --> 00:00:35,000
+00:00:22,174 --> 00:00:26,674
 A texel's weight is the area of the rectangle on the far side of the
 
+6
+00:00:26,674 --> 00:00:31,913
+point: sit on top of one texel and it takes nearly all the weight;
+
+7
+00:00:31,913 --> 00:00:35,043
+dead center, all four share equally.
+
+8
+00:00:35,043 --> 00:00:37,609
+The arithmetic is three linear blends:
+
 9
-00:00:35,000 --> 00:00:35,826
-point:
+00:00:37,609 --> 00:00:41,239
+the top pair along one axis, the bottom pair,
 
 10
-00:00:35,826 --> 00:00:41,000
-sit almost on top of one texel and it takes nearly all the weight;
+00:00:41,239 --> 00:00:43,935
+then the two results along the other.
 
 11
-00:00:41,000 --> 00:00:45,022
-sit dead center and all four share equally.
+00:00:43,935 --> 00:00:47,348
+A quarter of the way across and halfway down,
 
 12
-00:00:45,022 --> 00:00:48,152
-The arithmetic is three linear blends —
+00:00:47,348 --> 00:00:52,109
+the near texel takes the largest share, the far corner the least,
 
 13
-00:00:48,152 --> 00:00:52,239
-blend the top pair along one axis, blend the bottom pair,
+00:00:52,109 --> 00:00:55,261
+and the four weights always sum to one —
 
 14
-00:00:52,239 --> 00:00:55,848
-then blend the two results along the other axis.
+00:00:55,261 --> 00:00:57,674
+the color only redistributed.
 
 15
-00:00:55,848 --> 00:00:59,804
-Do the axes in the other order and the answer is the same;
-
-16
-00:00:59,804 --> 00:01:03,413
-the mathematics guarantees the two paths meet.
-
-17
-00:01:03,413 --> 00:01:06,174
-Put the point a quarter of the way across the block
-
-18
-00:01:06,174 --> 00:01:10,848
-and halfway down: the near texel takes the largest share,
-
-19
-00:01:10,848 --> 00:01:12,696
-the far corner the least,
-
-20
-00:01:12,696 --> 00:01:17,565
-and the four weights always sum to one — nothing created,
-
-21
-00:01:17,565 --> 00:01:21,435
-nothing lost, the color only redistributed.
-
-22
-00:01:21,435 --> 00:01:25,261
+00:00:57,674 --> 00:01:01,370
 In image processing this operation is called bilinear
 
-23
-00:01:25,261 --> 00:01:29,261
+16
+00:01:01,370 --> 00:01:06,326
 interpolation; on a texture, it is bilinear filtering.
 
-24
-00:01:29,261 --> 00:01:32,565
-And one property matters for color:
+17
+00:01:06,326 --> 00:01:10,500
+One property matters for color: as Episode 8 established,
 
-25
-00:01:32,565 --> 00:01:37,630
-the average is computed on the values the sampler hands over,
+18
+00:01:10,500 --> 00:01:13,000
+the values averaged are linear,
 
-26
-00:01:37,630 --> 00:01:41,370
-which — as Episode 8 established — are linear values,
+19
+00:01:13,000 --> 00:01:17,022
+decoded from sRGB before filtering —
 
-27
-00:01:41,370 --> 00:01:45,022
-decoded from sRGB before filtering,
+20
+00:01:17,022 --> 00:01:20,130
+averages only mean anything in linear light.
 
-28
-00:01:45,022 --> 00:01:49,413
-because averages only mean anything in linear light.
+21
+00:01:20,478 --> 00:01:22,065
+Where point sampling steps,
 
-29
-00:01:49,783 --> 00:01:54,261
-This is the filter that makes textures presentable up close.
-
-30
-00:01:54,261 --> 00:01:58,566
-Where point sampling steps from one flat texel to the next,
-
-31
-00:01:58,566 --> 00:02:01,609
+22
+00:01:22,065 --> 00:01:24,804
 bilinear crosses the border gradually:
 
-32
-00:02:01,609 --> 00:02:04,783
+23
+00:01:24,804 --> 00:01:27,956
 as the landing point moves, the weights shift,
 
-33
-00:02:04,783 --> 00:02:08,305
-and the color glides from one texel's value toward its
+24
+00:01:27,956 --> 00:01:30,956
+and the color glides toward the neighbor's.
 
-34
-00:02:08,305 --> 00:02:09,500
-neighbor's.
-
-35
-00:02:09,500 --> 00:02:12,218
+25
+00:01:30,956 --> 00:01:33,804
 The blocks dissolve into gradients.
 
-36
-00:02:12,218 --> 00:02:14,457
+26
+00:01:33,804 --> 00:01:36,000
 Terraces become slopes.
 
-37
-00:02:14,457 --> 00:02:18,392
+27
+00:01:36,000 --> 00:01:40,195
 A magnified photograph looks like a photograph again — soft,
 
-38
-00:02:18,392 --> 00:02:19,000
+28
+00:01:40,195 --> 00:01:40,717
 inevitably,
 
-39
-00:02:19,000 --> 00:02:24,022
-because no filter can invent detail the texture does not hold,
+29
+00:01:40,717 --> 00:01:45,413
+because no filter can invent detail the texture does not hold.
 
-40
-00:02:24,022 --> 00:02:28,653
-but smooth: no staircase edges, no hard seams.
+30
+00:01:45,413 --> 00:01:51,130
+What it cannot do is sharpen: a crisp edge — a printed letter,
 
-41
-00:02:28,653 --> 00:02:31,326
-What it cannot do is sharpen:
-
-42
-00:02:31,326 --> 00:02:35,413
-a crisp edge painted inside the texture — a printed letter,
-
-43
-00:02:35,413 --> 00:02:38,348
+31
+00:01:51,130 --> 00:01:53,978
 a ruled line — comes out softened,
 
-44
-00:02:38,348 --> 00:02:42,740
-its contrast spread across the border it was meant to stop at.
+32
+00:01:53,978 --> 00:01:56,978
+its contrast spread across the border.
 
-45
-00:02:42,740 --> 00:02:46,218
-The price is four texels read instead of one,
+33
+00:01:56,978 --> 00:02:00,543
+The price is four texels read instead of one —
 
-46
-00:02:46,218 --> 00:02:50,631
-and graphics hardware has done this in fixed function for decades,
+34
+00:02:00,543 --> 00:02:02,913
+hardware does it in fixed function,
 
-47
-00:02:50,631 --> 00:02:53,000
-so in practice it is simply the default.
+35
+00:02:02,913 --> 00:02:05,282
+so it is simply the default.
 
-48
-00:02:53,000 --> 00:02:57,979
+36
+00:02:05,282 --> 00:02:09,695
 When a graphics API asks for a magnification filter,
 
-49
-00:02:57,979 --> 00:03:02,000
+37
+00:02:09,695 --> 00:02:13,195
 the sane answer, then and now, is linear.
 
-50
-00:03:02,000 --> 00:03:06,261
-Point sampling survives beside it as a deliberate choice —
+38
+00:02:13,609 --> 00:02:17,305
+But bilinear never looks beyond its two by two block —
 
-51
-00:03:06,261 --> 00:03:10,892
-pixel art, data, a stylistic edge — not as the default.
+39
+00:02:17,305 --> 00:02:20,457
+one copy of the texture, at full resolution.
 
-52
-00:03:11,348 --> 00:03:14,131
-But notice what bilinear never does:
+40
+00:02:20,457 --> 00:02:24,348
+Shrink the texture until one pixel covers a hundred texels,
 
-53
-00:03:14,131 --> 00:03:17,239
-it never looks beyond its two by two block,
-
-54
-00:03:17,239 --> 00:03:22,283
-and it works on one copy of the texture, at full resolution.
-
-55
-00:03:22,283 --> 00:03:27,131
-Minify that texture — shrink it until one pixel covers ten texels,
-
-56
-00:03:27,131 --> 00:03:28,261
-a hundred —
-
-57
-00:03:28,261 --> 00:03:32,087
+41
+00:02:24,348 --> 00:02:28,479
 and the four samples bilinear takes are four voices out of a
 
-58
-00:03:32,087 --> 00:03:36,718
+42
+00:02:28,479 --> 00:02:33,174
 crowd of hundreds, chosen by where the point happens to land.
 
-59
-00:03:36,718 --> 00:03:39,565
+43
+00:02:33,174 --> 00:02:36,261
 The shimmer comes back: the same crawling,
 
-60
-00:03:39,565 --> 00:03:44,131
+44
+00:02:36,261 --> 00:02:40,826
 sparkling noise point sampling gave us, barely softened.
 
-61
-00:03:44,131 --> 00:03:47,413
+45
+00:02:40,826 --> 00:02:43,848
 For gentle minification the story is kinder.
 
-62
-00:03:47,413 --> 00:03:49,848
-A surface a little too far away,
+46
+00:02:43,848 --> 00:02:47,196
+A texture shown at three quarter size:
 
-63
-00:03:49,848 --> 00:03:53,391
-a texture shown at three quarter size: there,
-
-64
-00:03:53,391 --> 00:03:57,087
+47
+00:02:47,196 --> 00:02:50,566
 the four weighted samples behave like a tiny weighted
 
-65
-00:03:57,087 --> 00:03:59,044
-average of the neighborhood,
+48
+00:02:50,566 --> 00:02:52,370
+average of the neighborhood —
 
-66
-00:03:59,044 --> 00:04:01,870
-a cheap stand-in for the true average,
+49
+00:02:52,370 --> 00:02:55,348
+a cheap stand-in for the true average.
 
-67
-00:04:01,870 --> 00:04:03,609
-and the picture holds up.
-
-68
-00:04:03,609 --> 00:04:07,631
-Push the ratio further and the stand-in is exposed.
-
-69
-00:04:07,631 --> 00:04:11,326
+50
+00:02:55,348 --> 00:02:59,305
 The true average would visit every texel the pixel covers —
 
-70
-00:04:11,326 --> 00:04:16,848
-four hundred fetches for one pixel, millions for one floor —
+51
+00:02:59,305 --> 00:03:01,457
+four hundred fetches for one pixel —
 
-71
-00:04:16,848 --> 00:04:20,805
-and no frame budget survives arithmetic like that.
+52
+00:03:01,457 --> 00:03:05,218
+and no frame budget survives that arithmetic.
 
-72
-00:04:20,805 --> 00:04:24,131
-The problem was never the shape of the average.
-
-73
-00:04:24,131 --> 00:04:28,609
+53
+00:03:05,218 --> 00:03:09,935
 It is that the average is taken over the wrong set — four texels,
 
-74
-00:04:28,609 --> 00:04:30,805
+54
+00:03:09,935 --> 00:03:11,979
 when the pixel covers four hundred.
 
-75
-00:04:31,478 --> 00:04:36,608
+55
+00:03:12,696 --> 00:03:17,261
 One famous machine shows how deep the four-texel habit ran:
 
-76
-00:04:36,608 --> 00:04:41,848
+56
+00:03:17,261 --> 00:03:22,457
 the Nintendo 64 filtered with only three texels instead of four,
 
-77
-00:04:41,848 --> 00:04:45,695
+57
+00:03:22,457 --> 00:03:26,196
 a hardware shortcut whose lopsided weights skew the
 
-78
-00:04:45,695 --> 00:04:50,848
+58
+00:03:26,196 --> 00:03:31,283
 texture visibly — a quirk known as triangulation bias.
 
-79
-00:04:50,848 --> 00:04:54,456
-Three, four: the count was never the point.
+59
+00:03:31,283 --> 00:03:34,479
+No lookup can summarize hundreds of texels by visiting
 
-80
-00:04:54,456 --> 00:04:56,717
-No lookup, however clever,
+60
+00:03:34,479 --> 00:03:35,979
+four of them.
 
-81
-00:04:56,717 --> 00:05:00,348
-can summarize hundreds of texels by visiting four of them,
+61
+00:03:35,979 --> 00:03:39,022
+The APIs keep the two ends separate —
 
-82
-00:05:00,348 --> 00:05:03,174
-for every pixel, every frame.
-
-83
-00:05:03,174 --> 00:05:07,261
-So the industry stopped trying to summarize on the fly.
-
-84
-00:05:07,261 --> 00:05:10,782
-The APIs keep the two ends separate anyway —
-
-85
-00:05:10,782 --> 00:05:14,891
+62
+00:03:39,022 --> 00:03:42,957
 magnification and minification take different filter settings,
 
-86
-00:05:14,891 --> 00:05:19,761
-and nothing forces the same answer at both ends of the zoom.
+63
+00:03:42,957 --> 00:03:47,131
+and nothing forces the same answer at both ends.
 
-87
-00:05:19,761 --> 00:05:23,174
-It is the far end that needs a new idea.
+64
+00:03:47,131 --> 00:03:51,044
+If a surface will be seen small, average the texture in advance
 
-88
-00:05:23,174 --> 00:05:27,043
-If a surface will be seen small, average the texture in advance,
+65
+00:03:51,044 --> 00:03:55,435
+and keep the smaller copy beside the original; far away,
 
-89
-00:05:27,043 --> 00:05:31,521
-once, and keep the smaller copy beside the original;
+66
+00:03:55,435 --> 00:03:56,957
+sample the copy.
 
-90
-00:05:31,521 --> 00:05:35,000
-when the surface is far away, sample the copy.
-
-91
-00:05:35,000 --> 00:05:38,913
+67
+00:03:56,957 --> 00:04:00,392
 Precompute the average, and pay for it once, in memory,
 
-92
-00:05:38,913 --> 00:05:42,152
+68
+00:04:00,392 --> 00:04:03,674
 instead of forever, in fetches.
 
-93
-00:05:42,152 --> 00:05:45,587
+69
+00:04:03,674 --> 00:04:07,696
 That pre-averaged family of copies is the mip chain —
 
-94
-00:05:45,587 --> 00:05:48,391
+70
+00:04:07,696 --> 00:04:10,218
 and it gets the next episode to itself.

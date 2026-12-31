@@ -1,331 +1,243 @@
 1
-00:00:00,000 --> 00:00:04,978
+00:00:00,000 --> 00:00:04,783
 A filtragem bilinear responde à pergunta da consulta com um comitê de quatro.
 
 2
-00:00:04,978 --> 00:00:08,703
-Pegue os quatro texels ao redor do ponto de pouso —
+00:00:04,783 --> 00:00:09,402
+Pegue os quatro texels ao redor do ponto de pouso e tire a média deles,
 
 3
-00:00:08,703 --> 00:00:15,475
-o bloco de dois por dois em que ele cai — e tire a média deles, mas não por igual:
+00:00:09,402 --> 00:00:12,174
+ponderada conforme a proximidade do ponto a cada um.
 
 4
-00:00:15,475 --> 00:00:18,522
-cada texel é ponderado conforme a proximidade do ponto.
-
-5
-00:00:18,522 --> 00:00:20,587
-A regra é geométrica.
-
-6
-00:00:20,587 --> 00:00:26,000
+00:00:12,174 --> 00:00:17,391
 O peso de um texel é a área do retângulo do outro lado do ponto:
 
+5
+00:00:17,391 --> 00:00:23,304
+sente-se em cima de um texel e ele fica com quase todo o peso; bem no centro,
+
+6
+00:00:23,304 --> 00:00:25,043
+os quatro dividem por igual.
+
 7
-00:00:26,000 --> 00:00:31,413
-sente-se quase em cima de um texel e ele fica com quase todo o peso;
+00:00:25,043 --> 00:00:29,807
+A aritmética são três misturas lineares: o par de cima ao longo de um eixo,
 
 8
-00:00:31,413 --> 00:00:35,022
-sente-se bem no centro e os quatro dividem por igual.
+00:00:29,807 --> 00:00:33,935
+o par de baixo e depois os dois resultados ao longo do outro.
 
 9
-00:00:35,022 --> 00:00:40,599
-A aritmética são três misturas lineares — misture o par de cima ao longo de um eixo,
+00:00:33,935 --> 00:00:40,423
+A um quarto do caminho e metade para baixo, o texel próximo fica com a maior parte,
 
 10
-00:00:40,599 --> 00:00:45,848
-misture o par de baixo e depois misture os dois resultados ao longo do outro eixo.
+00:00:40,423 --> 00:00:45,766
+o canto distante com a menor, e os quatro pesos sempre somam um —
 
 11
-00:00:45,848 --> 00:00:50,171
-Faça os eixos na outra ordem e a resposta é a mesma;
-
-12
-00:00:50,171 --> 00:00:53,413
-a matemática garante que os dois caminhos se encontram.
-
-13
-00:00:53,413 --> 00:00:58,781
-Coloque o ponto a um quarto do caminho pelo bloco e metade para baixo:
-
-14
-00:00:58,781 --> 00:01:04,150
-o texel próximo fica com a maior parte, o canto distante com a menor,
-
-15
-00:01:04,150 --> 00:01:09,518
-e os quatro pesos sempre somam um — nada se cria, nada se perde,
-
-16
-00:01:09,518 --> 00:01:11,435
+00:00:45,766 --> 00:00:47,674
 a cor apenas se redistribui.
 
-17
-00:01:11,435 --> 00:01:16,652
+12
+00:00:47,674 --> 00:00:53,442
 Em processamento de imagens, essa operação se chama interpolação bilinear;
 
-18
-00:01:16,652 --> 00:01:19,261
+13
+00:00:53,442 --> 00:00:56,326
 numa textura, é filtragem bilinear.
 
+14
+00:00:56,326 --> 00:01:01,071
+Uma propriedade importa para a cor: como o Episódio 8 estabeleceu,
+
+15
+00:01:01,071 --> 00:01:07,110
+a média é tirada sobre valores lineares, decodificados de sRGB antes da filtragem —
+
+16
+00:01:07,110 --> 00:01:10,130
+médias só significam algo em luz linear.
+
+17
+00:01:10,478 --> 00:01:14,453
+Onde a amostragem pontual salta, o bilinear cruza a fronteira gradualmente:
+
+18
+00:01:14,453 --> 00:01:18,066
+conforme o ponto de pouso se move, os pesos mudam,
+
 19
-00:01:19,261 --> 00:01:22,542
-E uma propriedade importa para a cor:
+00:01:18,066 --> 00:01:20,956
+e a cor desliza para o do vizinho.
 
 20
-00:01:22,542 --> 00:01:28,634
-a média é calculada sobre os valores que o amostrador entrega, que —
-
-21
-00:01:28,634 --> 00:01:32,852
-como o Episódio 8 estabeleceu — são valores lineares,
-
-22
-00:01:32,852 --> 00:01:35,664
-decodificados de sRGB antes da filtragem,
-
-23
-00:01:35,664 --> 00:01:39,413
-porque médias só significam algo em luz linear.
-
-24
-00:01:39,783 --> 00:01:44,261
-Este é o filtro que torna as texturas apresentáveis de perto.
-
-25
-00:01:44,261 --> 00:01:48,721
-Onde a amostragem pontual salta de um texel plano para o próximo,
-
-26
-00:01:48,721 --> 00:01:53,553
-o bilinear cruza a fronteira gradualmente: conforme o ponto de pouso se move,
-
-27
-00:01:53,553 --> 00:01:59,500
-os pesos mudam, e a cor desliza do valor de um texel para o do vizinho.
-
-28
-00:01:59,500 --> 00:02:02,218
+00:01:20,956 --> 00:01:23,804
 Os blocos se dissolvem em gradientes.
 
-29
-00:02:02,218 --> 00:02:04,457
+21
+00:01:23,804 --> 00:01:26,000
 Terraços viram encostas.
 
-30
-00:02:04,457 --> 00:02:09,494
+22
+00:01:26,000 --> 00:01:30,707
 Uma fotografia ampliada volta a parecer uma fotografia — suave, inevitavelmente,
 
-31
-00:02:09,494 --> 00:02:15,447
-porque nenhum filtro pode inventar detalhes que a textura não tem, mas lisa:
+23
+00:01:30,707 --> 00:01:35,413
+porque nenhum filtro pode inventar detalhes que a textura não tem.
 
-32
-00:02:15,447 --> 00:02:18,653
-sem bordas de escada, sem costuras duras.
+24
+00:01:35,413 --> 00:01:42,022
+O que ela não consegue fazer é deixar nítido: uma borda nítida — uma letra impressa,
 
-33
-00:02:18,653 --> 00:02:22,174
-O que ela não consegue fazer é deixar nítido:
+25
+00:01:42,022 --> 00:01:46,978
+uma linha traçada — sai suavizada, com o contraste espalhado pela fronteira.
 
-34
-00:02:22,174 --> 00:02:28,044
-uma borda nítida pintada dentro da textura — uma letra impressa, uma linha traçada —
+26
+00:01:46,978 --> 00:01:53,477
+O preço é ler quatro texels em vez de um — o hardware faz isso em função fixa,
 
-35
-00:02:28,044 --> 00:02:32,740
-sai suavizada, com o contraste espalhado pela fronteira em que devia parar.
+27
+00:01:53,477 --> 00:01:55,282
+então é simplesmente o padrão.
 
-36
-00:02:32,740 --> 00:02:36,404
-O preço é ler quatro texels em vez de um,
-
-37
-00:02:36,404 --> 00:02:41,534
-e o hardware gráfico faz isso em função fixa há décadas, então, na prática,
-
-38
-00:02:41,534 --> 00:02:43,000
-é simplesmente o padrão.
-
-39
-00:02:43,000 --> 00:02:49,353
+28
+00:01:55,282 --> 00:02:00,868
 Quando uma API gráfica pede um filtro de ampliação, a resposta sensata,
 
-40
-00:02:49,353 --> 00:02:52,000
+29
+00:02:00,868 --> 00:02:03,195
 antes e agora, é linear.
 
-41
-00:02:52,000 --> 00:02:57,658
-A amostragem pontual sobrevive ao lado dela como uma escolha deliberada — pixel art,
+30
+00:02:03,609 --> 00:02:07,967
+Mas o bilinear nunca olha além do seu bloco de dois por dois —
 
-42
-00:02:57,658 --> 00:03:00,892
-dados, uma borda estilística — não como padrão.
+31
+00:02:07,967 --> 00:02:10,457
+uma única cópia da textura, em resolução total.
 
-43
-00:03:01,348 --> 00:03:04,264
-Mas repare no que o bilinear nunca faz:
+32
+00:02:10,457 --> 00:02:14,559
+Encolha a textura até que um pixel cubra cem texels,
 
-44
-00:03:04,264 --> 00:03:08,273
-ele nunca olha além do seu bloco de dois por dois,
-
-45
-00:03:08,273 --> 00:03:12,283
-e trabalha sobre uma única cópia da textura, em resolução total.
-
-46
-00:03:12,283 --> 00:03:18,057
-Reduza essa textura — encolha-a até que um pixel cubra dez texels, cem —
-
-47
-00:03:18,057 --> 00:03:24,243
+33
+00:02:14,559 --> 00:02:20,712
 e as quatro amostras que o bilinear pega são quatro vozes numa multidão de centenas,
 
-48
-00:03:24,243 --> 00:03:26,718
+34
+00:02:20,712 --> 00:02:23,174
 escolhidas conforme onde o ponto cai.
 
-49
-00:03:26,718 --> 00:03:28,108
+35
+00:02:23,174 --> 00:02:24,608
 O cintilamento volta:
 
-50
-00:03:28,108 --> 00:03:34,131
+36
+00:02:24,608 --> 00:02:30,826
 o mesmo ruído rastejante e faiscante que a amostragem pontual dava, mal suavizado.
 
-51
-00:03:34,131 --> 00:03:37,413
+37
+00:02:30,826 --> 00:02:33,848
 Para uma redução suave, a história é mais gentil.
 
-52
-00:03:37,413 --> 00:03:39,905
-Uma superfície um pouco longe demais,
+38
+00:02:33,848 --> 00:02:37,255
+Uma textura mostrada em três quartos do tamanho:
 
-53
-00:03:39,905 --> 00:03:43,642
-uma textura mostrada em três quartos do tamanho: ali,
-
-54
-00:03:43,642 --> 00:03:46,134
+39
+00:02:37,255 --> 00:02:39,811
 as quatro amostras ponderadas se comportam
 
-55
-00:03:46,134 --> 00:03:49,041
+40
+00:02:39,811 --> 00:02:42,792
 como uma pequena média ponderada da vizinhança,
 
-56
-00:03:49,041 --> 00:03:53,609
-um substituto barato da média verdadeira, e a imagem se sustenta.
+41
+00:02:42,792 --> 00:02:45,348
+um substituto barato da média verdadeira.
 
-57
-00:03:53,609 --> 00:03:57,631
-Empurre a proporção mais longe e o substituto é exposto.
-
-58
-00:03:57,631 --> 00:04:02,305
+42
+00:02:45,348 --> 00:02:49,523
 A média verdadeira visitaria cada texel que o pixel cobre —
 
-59
-00:04:02,305 --> 00:04:06,555
-quatrocentas leituras por um pixel, milhões por um piso —
+43
+00:02:49,523 --> 00:02:51,801
+quatrocentas leituras por um pixel —
 
-60
-00:04:06,555 --> 00:04:10,805
-e nenhum orçamento de quadro sobrevive a uma aritmética dessas.
+44
+00:02:51,801 --> 00:02:55,218
+e nenhum orçamento de quadro sobrevive a essa aritmética.
 
-61
-00:04:10,805 --> 00:04:14,131
-O problema nunca foi a forma da média.
-
-62
-00:04:14,131 --> 00:04:18,842
+45
+00:02:55,218 --> 00:02:59,990
 É que a média é tirada do conjunto errado — quatro texels,
 
-63
-00:04:18,842 --> 00:04:20,805
+46
+00:02:59,990 --> 00:03:01,979
 quando o pixel cobre quatrocentos.
 
-64
-00:04:21,478 --> 00:04:27,201
+47
+00:03:02,696 --> 00:03:08,187
 Uma máquina famosa mostra o quanto o hábito dos quatro texels era profundo:
 
-65
-00:04:27,201 --> 00:04:32,484
+48
+00:03:08,187 --> 00:03:13,256
 o Nintendo 64 filtrava com apenas três texels em vez de quatro,
 
-66
-00:04:32,484 --> 00:04:37,767
+49
+00:03:13,256 --> 00:03:18,326
 um atalho de hardware cujos pesos desequilibrados inclinam a textura visivelmente —
 
-67
-00:04:37,767 --> 00:04:40,848
+50
+00:03:18,326 --> 00:03:21,283
 uma esquisitice conhecida como viés de triangulação.
 
-68
-00:04:40,848 --> 00:04:44,456
-Três, quatro: a contagem nunca foi o ponto.
+51
+00:03:21,283 --> 00:03:25,979
+Nenhuma consulta pode resumir centenas de texels visitando quatro deles.
 
-69
-00:04:44,456 --> 00:04:46,750
-Nenhuma consulta, por mais engenhosa,
+52
+00:03:25,979 --> 00:03:29,547
+As APIs mantêm as duas pontas separadas —
 
-70
-00:04:46,750 --> 00:04:51,798
-pode resumir centenas de texels visitando quatro deles, para cada pixel,
-
-71
-00:04:51,798 --> 00:04:53,174
-a cada quadro.
-
-72
-00:04:53,174 --> 00:04:57,261
-Então a indústria parou de tentar resumir na hora.
-
-73
-00:04:57,261 --> 00:05:01,845
-As APIs mantêm as duas pontas separadas de qualquer forma —
-
-74
-00:05:01,845 --> 00:05:05,178
+53
+00:03:29,547 --> 00:03:33,116
 ampliação e redução recebem configurações de filtro diferentes,
 
-75
-00:05:05,178 --> 00:05:09,761
-e nada obriga a mesma resposta nos dois extremos do zoom.
+54
+00:03:33,116 --> 00:03:37,131
+e nada obriga a mesma resposta nos dois extremos.
 
-76
-00:05:09,761 --> 00:05:13,174
-É a ponta distante que precisa de uma ideia nova.
+55
+00:03:37,131 --> 00:03:39,587
+Se uma superfície vai ser vista pequena,
 
-77
-00:05:13,174 --> 00:05:18,191
-Se uma superfície vai ser vista pequena, tire a média da textura com antecedência,
+56
+00:03:39,587 --> 00:03:45,202
+tire a média da textura com antecedência e guarde a cópia menor ao lado do original;
 
-78
-00:05:18,191 --> 00:05:22,133
-uma vez, e guarde a cópia menor ao lado do original;
+57
+00:03:45,202 --> 00:03:46,957
+de longe, amostre a cópia.
 
-79
-00:05:22,133 --> 00:05:25,000
-quando a superfície estiver longe, amostre a cópia.
-
-80
-00:05:25,000 --> 00:05:31,358
+58
+00:03:46,957 --> 00:03:52,927
 Pré-calcule a média e pague por ela uma vez, em memória, em vez de para sempre,
 
-81
-00:05:31,358 --> 00:05:32,152
+59
+00:03:52,927 --> 00:03:53,674
 em leituras.
 
-82
-00:05:32,152 --> 00:05:35,436
+60
+00:03:53,674 --> 00:03:57,118
 Essa família pré-mediada de cópias é a cadeia mip —
 
-83
-00:05:35,436 --> 00:05:38,391
+61
+00:03:57,118 --> 00:04:00,218
 e ela ganha o próximo episódio só para si.

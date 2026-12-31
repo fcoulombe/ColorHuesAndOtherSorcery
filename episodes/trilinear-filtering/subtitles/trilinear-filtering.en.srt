@@ -3,393 +3,321 @@
 Trilinear filtering exists because of one specific embarrassment:
 
 2
-00:00:05,174 --> 00:00:06,522
+00:00:05,174 --> 00:00:06,391
 the band.
 
 3
-00:00:06,522 --> 00:00:09,522
-Take the last episode's floor — mipmapped,
+00:00:06,391 --> 00:00:09,130
+The last episode's floor — mipmapped,
 
 4
-00:00:09,522 --> 00:00:11,696
+00:00:09,130 --> 00:00:11,543
 bilinear within each level.
 
 5
-00:00:11,696 --> 00:00:13,978
+00:00:11,543 --> 00:00:13,478
 Near the camera it is crisp.
 
 6
-00:00:13,978 --> 00:00:16,761
+00:00:13,478 --> 00:00:16,435
 Far away it is soft, correctly.
 
 7
-00:00:16,761 --> 00:00:18,217
+00:00:16,435 --> 00:00:17,957
 But between the two,
 
 8
-00:00:18,217 --> 00:00:21,957
-at exactly the distance where the hardware hands over from one
+00:00:17,957 --> 00:00:21,500
+at the distance where the hardware hands over from one
 
 9
-00:00:21,957 --> 00:00:26,370
+00:00:21,500 --> 00:00:26,000
 mip level to the next, the quality changes all at once:
 
 10
-00:00:26,370 --> 00:00:31,000
-a visible line across the surface where the texture drops a notch,
+00:00:26,000 --> 00:00:30,065
+a visible line across the surface, and as you move,
 
 11
-00:00:31,000 --> 00:00:34,022
-and as you move, the line moves with you,
+00:00:30,065 --> 00:00:33,370
+the line moves with you, like a tide line.
 
 12
-00:00:34,022 --> 00:00:37,130
-sweeping through the world like a tide line.
-
-13
-00:00:37,130 --> 00:00:39,543
-Nothing is wrong in either region.
-
-14
-00:00:39,543 --> 00:00:43,391
+00:00:33,370 --> 00:00:37,000
 The artifact lives entirely in the transition.
 
-15
-00:00:43,391 --> 00:00:47,000
+13
+00:00:37,000 --> 00:00:41,043
 Mip levels are a staircase; distance is a ramp;
 
+14
+00:00:41,043 --> 00:00:45,043
+and the eye finds the edge where a staircase pretends to be a
+
+15
+00:00:45,043 --> 00:00:45,935
+ramp.
+
 16
-00:00:47,000 --> 00:00:50,478
-and the eye is very good at finding the edge where a
-
-17
-00:00:50,478 --> 00:00:53,283
-staircase pretends to be a ramp.
-
-18
-00:00:53,283 --> 00:00:57,087
+00:00:45,935 --> 00:00:50,087
 Every filter so far in this section has smoothed a choice
 
+17
+00:00:50,087 --> 00:00:55,587
+that used to be a jump — texel to texel, in Episode 103.
+
+18
+00:00:55,587 --> 00:00:59,674
+Hold still and the line can hide inside the texture's detail;
+
 19
-00:00:57,087 --> 00:01:02,109
-that used to be a jump — texel to texel, in Episode 95.
+00:00:59,674 --> 00:01:03,891
+the moment the camera moves — a slow push-in —
 
 20
-00:01:02,109 --> 00:01:05,087
-The level is the jump that remains.
+00:01:03,891 --> 00:01:07,022
+the bands crawl, impossible to unsee.
 
 21
-00:01:05,087 --> 00:01:06,978
-Hold perfectly still
+00:01:07,391 --> 00:01:12,282
+The fix treats the level as bilinear treated the texel: not as a choice,
 
 22
-00:01:06,978 --> 00:01:10,935
-and the line can hide inside the texture's own detail;
+00:01:12,282 --> 00:01:14,065
+but as a weight.
 
 23
-00:01:10,935 --> 00:01:14,630
-the moment the camera breathes — a slow push-in,
+00:01:14,065 --> 00:01:18,282
+The hardware computes a continuous level for each pixel —
 
 24
-00:01:14,630 --> 00:01:18,043
-a drifting pan — the bands crawl,
+00:01:18,282 --> 00:01:21,848
+a fractional position between two neighboring levels:
 
 25
-00:01:18,043 --> 00:01:21,543
-and a crawling artifact is one the eye cannot unsee.
+00:01:21,848 --> 00:01:23,565
+three point six.
 
 26
-00:01:21,826 --> 00:01:26,022
-The fix treats the level the way bilinear treated the texel:
-
-27
-00:01:26,022 --> 00:01:28,696
-not as a choice, but as a weight.
-
-28
-00:01:28,696 --> 00:01:32,935
-The hardware already computes a continuous level for each pixel
-
-29
-00:01:32,935 --> 00:01:36,609
-— a fractional position between two neighboring levels;
-
-30
-00:01:36,609 --> 00:01:39,304
-call it level three point six.
-
-31
-00:01:39,304 --> 00:01:42,630
+00:01:23,565 --> 00:01:27,152
 Trilinear filtering simply honors the fraction.
 
-32
-00:01:42,630 --> 00:01:46,522
+27
+00:01:27,152 --> 00:01:31,608
 It runs the bilinear lookup in the level below: level three,
 
-33
-00:01:46,522 --> 00:01:49,326
+28
+00:01:31,608 --> 00:01:34,652
 four texels, weighted by distance.
 
-34
-00:01:49,326 --> 00:01:53,304
+29
+00:01:34,652 --> 00:01:39,043
 It runs the bilinear lookup in the level above: level four,
 
-35
-00:01:53,304 --> 00:01:54,956
+30
+00:01:39,043 --> 00:01:40,804
 four more texels.
 
-36
-00:01:54,956 --> 00:01:58,413
-Then it blends the two results by the fraction —
+31
+00:01:40,804 --> 00:01:43,956
+It blends the two results by the fraction —
 
-37
-00:01:58,413 --> 00:02:02,652
+32
+00:01:43,956 --> 00:01:48,152
 three point six sits sixty percent of the way toward level four,
 
-38
-00:02:02,652 --> 00:02:07,283
-so the final color leans on the two lookups in that proportion.
+33
+00:01:48,152 --> 00:01:51,869
+so the color leans on them in that proportion.
 
-39
-00:02:07,283 --> 00:02:11,435
+34
+00:01:51,869 --> 00:01:56,848
 Eight texels per sample: two bilinear lookups and a blend.
 
-40
-00:02:11,435 --> 00:02:13,848
-Because the fraction is honored,
+35
+00:01:56,848 --> 00:02:01,000
+A surface gliding away from the camera softens the way distance
 
-41
-00:02:13,848 --> 00:02:17,804
-a surface gliding away from the camera now softens the way
+36
+00:02:01,000 --> 00:02:03,630
+softens things: continuously,
 
-42
-00:02:17,804 --> 00:02:21,609
-distance itself softens things: continuously,
-
-43
-00:02:21,609 --> 00:02:24,543
+37
+00:02:03,630 --> 00:02:06,565
 with no address where the change lives.
 
-44
-00:02:24,543 --> 00:02:26,609
-That is the whole mechanism,
+38
+00:02:06,565 --> 00:02:10,500
+That is the whole mechanism: linear along one axis,
 
-45
-00:02:26,609 --> 00:02:29,696
-and the name is the count of its kindnesses —
+39
+00:02:10,500 --> 00:02:14,413
+linear along the other, linear across the levels.
 
-46
-00:02:29,696 --> 00:02:33,217
-linear along one axis, linear along the other,
-
-47
-00:02:33,217 --> 00:02:35,565
-and now linear across the levels.
-
-48
-00:02:35,565 --> 00:02:37,652
+40
+00:02:14,413 --> 00:02:16,739
 Three linears: trilinear.
 
-49
-00:02:37,870 --> 00:02:39,892
-Seen from the sampler's side,
+41
+00:02:16,957 --> 00:02:21,783
+Trilinear is the far corner of a menu that was there all along.
 
-50
-00:02:39,892 --> 00:02:44,174
-trilinear is less an invention than the far corner of a menu
-
-51
-00:02:44,174 --> 00:02:46,305
-that was there all along.
-
-52
-00:02:46,305 --> 00:02:48,913
+42
+00:02:21,783 --> 00:02:24,609
 The sampler asks three questions.
 
-53
-00:02:48,913 --> 00:02:52,522
+43
+00:02:24,609 --> 00:02:28,674
 The magnification filter: nearest, or linear?
 
-54
-00:02:52,522 --> 00:02:56,283
+44
+00:02:28,674 --> 00:02:32,500
 The minification filter: nearest, or linear?
 
-55
-00:02:56,283 --> 00:03:02,044
-And once mipmaps enter, a third: when a pixel falls between levels,
+45
+00:02:32,500 --> 00:02:37,718
+Once mipmaps enter, a third: when a pixel falls between levels,
 
-56
-00:03:02,044 --> 00:03:06,261
-jump to the nearest level, or blend the two nearest?
+46
+00:02:37,718 --> 00:02:41,566
+jump to the nearest, or blend the two nearest?
 
-57
-00:03:06,261 --> 00:03:08,913
+47
+00:02:41,566 --> 00:02:44,327
 Nearest or linear, three times —
 
-58
-00:03:08,913 --> 00:03:12,283
-and the combinations spell this whole section.
+48
+00:02:44,327 --> 00:02:46,935
+the combinations spell this section.
 
-59
-00:03:12,283 --> 00:03:16,044
+49
+00:02:46,935 --> 00:02:50,827
 Point sampling with a hard level jump is one corner.
 
-60
-00:03:16,044 --> 00:03:20,500
+50
+00:02:50,827 --> 00:02:55,348
 Bilinear within a level, levels still jumping, is the middle.
 
-61
-00:03:20,500 --> 00:03:24,848
+51
+00:02:55,348 --> 00:02:59,870
 Linear within, linear between: that is trilinear,
 
-62
-00:03:24,848 --> 00:03:26,479
+52
+00:02:59,870 --> 00:03:01,566
 the smooth corner,
 
-63
-00:03:26,479 --> 00:03:30,457
+53
+00:03:01,566 --> 00:03:05,370
 and its full name in OpenGL reads like the recipe —
 
-64
-00:03:30,457 --> 00:03:32,979
+54
+00:03:05,370 --> 00:03:08,109
 linear mipmap linear.
 
-65
-00:03:32,979 --> 00:03:37,457
+55
+00:03:08,109 --> 00:03:12,370
 Vulkan cuts the same menu into a filter and a mipmap mode:
 
-66
-00:03:37,457 --> 00:03:40,066
+56
+00:03:12,370 --> 00:03:14,805
 same choices, two dials.
 
-67
-00:03:40,066 --> 00:03:42,283
-Two footnotes ride along.
+57
+00:03:14,805 --> 00:03:18,283
+Nearer than level zero there is nothing to blend with,
 
-68
-00:03:42,283 --> 00:03:46,500
-Nearer than level zero there is nothing above to blend with,
+58
+00:03:18,283 --> 00:03:21,392
+so up close trilinear is bilinear.
 
-69
-00:03:46,500 --> 00:03:50,957
-so up close, trilinear quietly is bilinear.
+59
+00:03:21,392 --> 00:03:26,587
+The cost is real — eight texels where bilinear reads four —
 
-70
-00:03:50,957 --> 00:03:52,848
-And the cost is real —
+60
+00:03:26,587 --> 00:03:29,500
+which is why the cheaper corners never went away.
 
-71
-00:03:52,848 --> 00:03:55,957
-eight texels where bilinear reads four —
-
-72
-00:03:55,957 --> 00:03:59,109
-which is why the cheaper corners of the menu never went
-
-73
-00:03:59,109 --> 00:04:00,087
-away.
-
-74
-00:04:00,087 --> 00:04:03,827
-For a generation of games, the graphics quality menu was,
-
-75
-00:04:03,827 --> 00:04:10,240
-in large part, this menu: bilinear for speed, trilinear for quality —
-
-76
-00:04:10,240 --> 00:04:12,305
-the setting players learned to tick.
-
-77
-00:04:12,696 --> 00:04:15,805
+61
+00:03:29,826 --> 00:03:33,022
 And still the floor is not finished with us.
 
-78
-00:04:15,805 --> 00:04:20,000
-Every filter in this section assumes the pixel's footprint on
+62
+00:03:33,022 --> 00:03:37,087
+Every filter in this section assumes the pixel's footprint is
 
-79
-00:04:20,000 --> 00:04:24,805
-the texture is roughly a square: a two by two block of texels,
+63
+00:03:37,087 --> 00:03:41,239
+roughly a square: a two by two block of texels,
 
-80
-00:04:24,805 --> 00:04:27,913
-a square mip level, a square blend.
+64
+00:03:41,239 --> 00:03:43,348
+a square mip level.
 
-81
-00:04:27,913 --> 00:04:31,935
-A floor at a grazing angle offers no squares.
+65
+00:03:43,348 --> 00:03:46,956
+Perspective squeezes the texture along the direction of view
 
-82
-00:04:31,935 --> 00:04:36,044
-Perspective squeezes the texture hard along the direction of view
+66
+00:03:46,956 --> 00:03:48,826
+and barely across it,
 
-83
-00:04:36,044 --> 00:04:41,218
-and barely at all across it, so the footprint stretches into a long,
+67
+00:03:48,826 --> 00:03:54,022
+so the footprint stretches into a long shape — many texels long,
 
-84
-00:04:41,218 --> 00:04:46,261
-thin shape — many texels long, few texels wide.
+68
+00:03:54,022 --> 00:03:55,956
+few texels wide.
 
-85
-00:04:46,261 --> 00:04:49,392
-A square filter must choose its poison.
-
-86
-00:04:49,392 --> 00:04:52,261
+69
+00:03:55,956 --> 00:03:58,880
 Take the level fine enough for the wide direction,
 
-87
-00:04:52,261 --> 00:04:56,413
+70
+00:03:58,880 --> 00:04:03,261
 and the long direction shimmers, starved of averaging.
 
-88
-00:04:56,413 --> 00:04:59,392
+71
+00:04:03,261 --> 00:04:06,272
 Take the level coarse enough for the long direction,
 
-89
-00:04:59,392 --> 00:05:02,913
+72
+00:04:06,272 --> 00:04:09,935
 and the wide direction drowns in blur.
 
-90
-00:05:02,913 --> 00:05:06,935
-On a runway the ratio between the footprint's two directions is
+73
+00:04:09,935 --> 00:04:14,543
+On a runway the ratio is not two or three — it runs to tens,
 
-91
-00:05:06,935 --> 00:05:12,218
-not two or three — it runs to tens, and worse toward the horizon,
+74
+00:04:14,543 --> 00:04:17,587
+and worse toward the horizon.
 
-92
-00:05:12,218 --> 00:05:16,044
-beyond any square's ability to compromise.
+75
+00:04:17,587 --> 00:04:21,500
+Trilinear, isotropic — the same in all directions —
 
-93
-00:05:16,044 --> 00:05:20,870
-Trilinear, dutifully isotropic — the same in all directions —
+76
+00:04:21,500 --> 00:04:24,674
+pays both taxes at once: a little shimmer,
 
-94
-00:05:20,870 --> 00:05:24,653
-picks the compromise and pays both taxes at once:
+77
+00:04:24,674 --> 00:04:26,869
+traded against a little softness,
 
-95
-00:05:24,653 --> 00:05:27,870
-a little shimmer, traded against a little softness,
-
-96
-00:05:27,870 --> 00:05:31,979
+78
+00:04:26,869 --> 00:04:30,587
 everywhere the surface runs away from the camera.
 
-97
-00:05:31,979 --> 00:05:35,261
-The way out is to stop demanding a square:
+79
+00:04:30,587 --> 00:04:34,196
+The way out: stop demanding a square —
 
-98
-00:05:35,261 --> 00:05:38,566
+80
+00:04:34,196 --> 00:04:37,652
 sample the footprint the pixel actually has.
 
-99
-00:05:38,566 --> 00:05:40,979
+81
+00:04:37,652 --> 00:04:40,000
 That is the section's last filter.

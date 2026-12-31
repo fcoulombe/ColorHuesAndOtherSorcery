@@ -353,25 +353,25 @@ def beat1(t):
     A = anchors(1)
     im = Image.new("RGBA", (W, H), BG + (255,))
     f_big = F(FB, 32); f_lab = F(FB, 26); f_sm = F(FR, 21)
-    if t < A[5]:
+    if t < A[4]:
         pr = _plate("plate-floor.mp4", tail_from=0.0)
         im.paste(pr.frame(_pingpong(t, 0.45)).convert("RGBA"), (0, 0))
         dr = ImageDraw.Draw(im)
         _paste_top_band(im, ease(t / 0.8))
-        if t < A[2]:
+        if t < A[1]:
             text_a(im, (110, 84), "Every texture ends up in the same place",
                    f_big, FG, ease(t / 0.8))
         else:
             text_a(im, (110, 84), "A texture is a grid of stored samples — texels",
-                   f_big, FG, ease((t - A[2]) / 0.6))
-            _paste_band(im, ease((t - A[4]) / 0.6))
+                   f_big, FG, ease((t - A[1]) / 0.6))
+            _paste_band(im, ease((t - A[3]) / 0.6))
             _band_fit(im, 610, "Which texels stand for this pixel, and in what proportion?",
-                      ease((t - A[4]) / 0.6))
+                      ease((t - A[3]) / 0.6))
         return im
     dr = ImageDraw.Draw(im)
-    if t < A[10]:
+    if t < A[7]:
         # ---- the two shapes of the question ----
-        a = ease((t - A[5]) / 0.7)
+        a = ease((t - A[4]) / 0.7)
         text_a(im, (110, 84), "The question comes in two shapes", f_big, FG, a)
         # left: magnification — one texel paints many pixels
         panel_box(dr, [90, 150, 610, 600])
@@ -399,7 +399,7 @@ def beat1(t):
                f_sm, FG, a, anchor="mm")
         return im
     # ---- matched size, misaligned grids ----
-    a = ease((t - A[10]) / 0.7)
+    a = ease((t - A[7]) / 0.7)
     text_a(im, (110, 84), "Even at matched size, the grids need not agree",
            f_big, FG, a)
     draw_grid(dr, 340, 190, 100, 6, 4)
@@ -412,10 +412,10 @@ def beat1(t):
     text_a(im, (fx + 50, fy - 34), "One pixel", f_lab, CYAN, a, anchor="mm")
     text_a(im, (W / 2, 652), "Shifted half a texel, one pixel covers parts of four texels",
            f_lab, FG, a, anchor="mm")
-    if t >= A[12]:
-        _paste_band(im, ease((t - A[12]) / 0.6))
+    if t >= A[8]:
+        _paste_band(im, ease((t - A[8]) / 0.6))
         _band_fit(im, 610, "The first answer is the simplest imaginable",
-                  ease((t - A[12]) / 0.6))
+                  ease((t - A[8]) / 0.6))
     return im
 
 
@@ -435,7 +435,7 @@ def beat2(t):
     x0, y0, cell = 340, 180, 100
     ni = min(5, max(0, int((px - x0) // cell)))
     nj = min(3, max(0, int((py - y0) // cell)))
-    bold = t >= A[6]
+    bold = t >= A[4]
     draw_grid(dr, x0, y0, cell, 6, 4, hl=(ni, nj),
               hl_col=GOLD, hl_w=7 if bold else 5)
     if bold:
@@ -443,11 +443,11 @@ def beat2(t):
                       y0 + (nj + 1) * cell], outline=FG, width=2)
         text_a(im, (x0 + ni * cell + cell / 2, y0 + nj * cell - 30),
                "Its cell — every point here is closest to this texel",
-               f_sm, FG, ease((t - A[6]) / 0.6), anchor="mm")
+               f_sm, FG, ease((t - A[4]) / 0.6), anchor="mm")
     dr.ellipse([px - 9, py - 9, px + 9, py + 9], fill=(255, 255, 255),
                outline=(10, 10, 12), width=3)
     text_a(im, (px + 18, py - 26), "The pixel lands here", f_sm, FG, 1.0)
-    if t >= A[6]:
+    if t >= A[4]:
         # piecewise-constant step trace along the point's path row
         gx, gy = 340, 620
         dr.line([gx, gy, gx + 600, gy], fill=MUT, width=2)
@@ -458,19 +458,19 @@ def beat2(t):
             pts.append((gx + dx, gy - lv * 22))
         dr.line(pts, fill=CYAN, width=3)
         text_a(im, (gx + 600, gy + 26), "Piecewise constant — flat, then a step",
-               f_sm, CYAN, ease((t - A[6]) / 0.6), anchor="rm")
+               f_sm, CYAN, ease((t - A[4]) / 0.6), anchor="rm")
     w_nn = word_start(2, 2, 7)    # "nearest" (neighbor)
     if t >= w_nn:
         _chip(im, dr, (880, 96, 1210, 184), "Nearest neighbor",
               "The method's other name", ease((t - w_nn) / 0.6))
-    w_v = word_start(2, 6, 16)    # "Voronoi"
+    w_v = word_start(2, 4, 16)    # "Voronoi"
     if t >= w_v:
         _chip(im, dr, (70, 96, 400, 184), "Voronoi diagram",
               "Each texel owns its cell", ease((t - w_v) / 0.6))
-    if t >= A[9]:
-        _paste_band(im, ease((t - A[9]) / 0.6))
+    if t >= A[6]:
+        _paste_band(im, ease((t - A[6]) / 0.6))
         _band_fit(im, 610, "A filter you choose on purpose — not a fallback you suffer",
-                  ease((t - A[9]) / 0.6))
+                  ease((t - A[6]) / 0.6))
     return im
 
 
@@ -492,7 +492,7 @@ def beat3(t):
     im = Image.new("RGBA", (W, H), BG + (255,))
     dr = ImageDraw.Draw(im)
     f_big = F(FB, 32); f_lab = F(FB, 26); f_sm = F(FR, 21)
-    if t < A[4]:
+    if t < A[3]:
         text_a(im, (110, 84), "Magnified with point sampling: honest blocks",
                f_big, FG, ease(t / 0.8))
         small = TEX.crop((32, 32, 96, 96)).resize((150, 150), Image.NEAREST)
@@ -505,9 +505,9 @@ def beat3(t):
         text_a(im, (700, 652), "Edges stair-step — no in-between color is ever computed",
                f_lab, FG, ease((t - A[1]) / 0.6), anchor="mm")
         return im
-    if t < A[8]:
+    if t < A[7]:
         text_a(im, (110, 84), "Sometimes the blocks are exactly right",
-               f_big, FG, ease((t - A[4]) / 0.6))
+               f_big, FG, ease((t - A[3]) / 0.6))
         cell = 56
         x0, y0 = 150, 190
         for j, row in enumerate(_SPRITE):
@@ -519,7 +519,7 @@ def beat3(t):
                                  width=2)
         text_a(im, (x0 + 3 * cell, y0 + 7 * cell + 34),
                "Pixel art — drawn texel by texel", f_lab, FG,
-               ease((t - A[5]) / 0.6), anchor="mm")
+               ease((t - A[4]) / 0.6), anchor="mm")
         # a one-texel border that stays one texel wide
         bx, by = 760, 230
         dr.rectangle([bx, by, bx + 360, by + 240], outline=None)
@@ -529,11 +529,11 @@ def beat3(t):
         dr.rectangle([bx, by, bx + 360, by + 240], outline=GOLD, width=4)
         text_a(im, (bx + 180, by + 274),
                "A border drawn one texel wide stays one texel wide",
-               f_sm, FG, ease((t - A[7]) / 0.6), anchor="mm")
+               f_sm, FG, ease((t - A[6]) / 0.6), anchor="mm")
         return im
     # ---- data labels: 7 and 9 do not average ----
     text_a(im, (110, 84), "Data is not color — labels cannot be averaged",
-           f_big, FG, ease((t - A[8]) / 0.6))
+           f_big, FG, ease((t - A[7]) / 0.6))
     for k, (lab, col) in enumerate((("7", CYAN), ("9", GOLD))):
         x = 240 + k * 340
         dr.rectangle([x, 220, x + 260, 480], fill=mix(BG, col, 0.35),
@@ -541,17 +541,17 @@ def beat3(t):
         text_a(im, (x + 130, 350), lab, F(FB, 120), FG, 1.0, anchor="mm")
         text_a(im, (x + 130, 512), f"Object {lab}", f_lab, FG, 1.0,
                anchor="mm")
-    if t >= A[9]:
-        a = ease((t - A[9]) / 0.6)
+    if t >= A[7]:
+        a = ease((t - A[7]) / 0.6)
         dr.rectangle([890, 220, 1150, 480], fill=(30, 30, 36),
                      outline=MUT, width=3)
         text_a(im, (1020, 350), "8?", F(FB, 120), MUT, a, anchor="mm")
         dr.line([905, 465, 1135, 235], fill=RED, width=6)
         text_a(im, (1020, 512), "Does not exist", f_lab, RED, a, anchor="mm")
-    if t >= A[11]:
-        _paste_band(im, ease((t - A[11]) / 0.6))
+    if t >= A[8]:
+        _paste_band(im, ease((t - A[8]) / 0.6))
         _band_fit(im, 610, "The nearest texel is the only answer that never invents",
-                  ease((t - A[11]) / 0.6))
+                  ease((t - A[8]) / 0.6))
     return im
 
 
@@ -590,42 +590,29 @@ def _shimmer_frame(t):
 
 
 def beat4(t):
+    # Trim (Dec 31, 2026): the cache-twist sentences were cut, so the
+    # twist phase (grid + jumping fetches) went with them; the shimmer
+    # phase now runs the whole beat, closing band included.
     A = anchors(4)
     im = Image.new("RGBA", (W, H), BG + (255,))
     f_big = F(FB, 32); f_lab = F(FB, 26); f_sm = F(FR, 21)
-    if t < A[8]:
-        im.paste(_shimmer_frame(t).convert("RGBA"), (0, 0))
-        dr = ImageDraw.Draw(im)
-        _paste_top_band(im, ease(t / 0.8))
-        text_a(im, (110, 84), "Minification — one pixel covers hundreds of texels",
-               f_big, FG, ease(t / 0.8))
-        if t >= A[5]:
-            _paste_band(im, ease((t - A[5]) / 0.6))
-            _band_fit(im, 610, "Regular patterns collapse into broad false waves",
-                      ease((t - A[5]) / 0.6))
-        if t >= A[6]:
-            _paste_band(im, ease((t - A[6]) / 0.6))
-            _band_fit(im, 560, "The picture is not blurred; it is lying — differently every frame",
-                      ease((t - A[6]) / 0.6))
-        return im
+    im.paste(_shimmer_frame(t).convert("RGBA"), (0, 0))
     dr = ImageDraw.Draw(im)
-    text_a(im, (110, 84), "The twist: far away, the cheap method is not even fast",
-           f_big, FG, ease((t - A[8]) / 0.6))
-    draw_grid(dr, 150, 190, 62, 8, 6)
-    # neighboring pixels fetch scattered texels: jumping arrows
-    pts = [(1, 1), (6, 4), (2, 5), (7, 0), (0, 3), (5, 2)]
-    xy = [(150 + i * 62 + 31, 190 + j * 62 + 31) for i, j in pts]
-    for k in range(len(xy) - 1):
-        arrow(dr, xy[k], xy[k + 1], fill=RED, width=3, head=12)
-    for (x, y) in xy:
-        dr.ellipse([x - 8, y - 8, x + 8, y + 8], fill=(255, 255, 255))
-    text_a(im, (930, 300), "Fetches jump", f_lab, RED, 1.0)
-    text_a(im, (930, 340), "instead of sweeping", f_lab, RED, 1.0)
-    text_a(im, (930, 404), "Caches miss", f_lab, FG, 1.0)
-    if t >= A[9]:
-        _paste_band(im, ease((t - A[9]) / 0.6))
+    _paste_top_band(im, ease(t / 0.8))
+    text_a(im, (110, 84), "Minification — one pixel covers hundreds of texels",
+           f_big, FG, ease(t / 0.8))
+    if t >= A[4]:
+        _paste_band(im, ease((t - A[4]) / 0.6))
+        _band_fit(im, 610, "Regular patterns collapse into false waves",
+                  ease((t - A[4]) / 0.6))
+    if t >= A[5]:
+        _paste_band(im, ease((t - A[5]) / 0.6))
+        _band_fit(im, 560, "The picture is not blurred; it is lying — differently every frame",
+                  ease((t - A[5]) / 0.6))
+    if t >= A[6]:
+        _paste_band(im, ease((t - A[6]) / 0.6))
         _band_fit(im, 610, "Blocks up close, shimmer far away — the simplest answer fails at both ends",
-                  ease((t - A[9]) / 0.6))
+                  ease((t - A[6]) / 0.6))
     return im
 
 

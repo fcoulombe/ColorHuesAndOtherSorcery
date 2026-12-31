@@ -415,15 +415,15 @@ def beat2(t):
     im = Image.new("RGBA", (W, H), BG + (255,))
     dr = ImageDraw.Draw(im)
     f_big = F(FB, 32); f_lab = F(FB, 26); f_sm = F(FR, 21)
-    if t >= A[6]:
+    if t >= A[5]:
         text_a(im, (110, 84), "The single texel at the top is no joke",
-               f_big, FG, ease((t - A[6]) / 0.6))
+               f_big, FG, ease((t - A[5]) / 0.6))
         avg = LEVELS[8].resize((300, 300), Image.NEAREST)
         im.paste(avg, (490, 180))
         dr = ImageDraw.Draw(im)
         text_a(im, (W / 2, 540),
                "Seen from far enough away, a texture correctly is its own average color",
-               f_lab, FG, ease((t - A[6]) / 0.7), anchor="mm")
+               f_lab, FG, ease((t - A[5]) / 0.7), anchor="mm")
         return im
     text_a(im, (110, 84), "The price of the pyramid", f_big, FG,
            ease(t / 0.8))
@@ -452,16 +452,6 @@ def beat2(t):
                ease((t - A[3]) / 0.7), anchor="mm")
         text_a(im, (W / 2, 545), "More memory than the bare texture — a third more",
                f_lab, FG, ease((t - A[3]) / 0.7), anchor="mm")
-    if t >= A[4]:
-        # the eight smaller copies ride along
-        x = 240
-        for k in range(1, 9):
-            s = [64, 48, 36, 27, 20, 15, 11, 8][k - 1]
-            im.paste(LEVELS[k].resize((s, s), Image.NEAREST), (x, 600))
-            x += s + 10
-        dr = ImageDraw.Draw(im)
-        text_a(im, (x + 16, 622), "Eight smaller copies — still only the extra third",
-               f_sm, FG, ease((t - A[4]) / 0.6), anchor="lm")
     return im
 
 
@@ -532,14 +522,14 @@ def beat4(t):
             dr.line([60, yy, 1220, yy - 26], fill=mix(BG, col, a), width=4)
             text_a(im, (1180, yy - 52), f"Level {k}", f_sm,
                    mix(BG, col, a), a, anchor="rm")
-    if t >= A[6]:
-        _paste_band(im, ease((t - A[6]) / 0.6))
+    if t >= A[5]:
+        _paste_band(im, ease((t - A[5]) / 0.6))
         _band_fit(im, 610, "One band per level — like contour lines on a map",
-                  ease((t - A[6]) / 0.6))
-    if t >= A[9]:
-        _paste_band(im, ease((t - A[9]) / 0.6))
+                  ease((t - A[5]) / 0.6))
+    if t >= A[7]:
+        _paste_band(im, ease((t - A[7]) / 0.6))
         _band_fit(im, 560, "Blending the seam away takes one more interpolation — between the levels",
-                  ease((t - A[9]) / 0.6))
+                  ease((t - A[7]) / 0.6))
     return im
 
 
